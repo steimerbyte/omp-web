@@ -274,6 +274,22 @@ Released 2026-12-05.
   in der kollabierten Zeile), `xd://`-Pfade zählen nicht mehr als geschriebene
   Datei (`lib/turn-written-files.ts`).
 
+### Verifiziert
+
+- **Suite und Coverage-Gate sind auf dem Release-Commit grün.**
+  `bun run verify` in einem sauberen Worktree des Commits: 3523 pass, 3 skip,
+  0 fail (3526 Tests, 420 Dateien), Gate bestanden — 378 Quelldateien, 358
+  erreichbar, 20 Debt, 4740 von 5420 Funktionen ausgeführt (87,5 %). Alle acht
+  neuen Quelldateien ohne ungedeckte Funktion.
+
+- **Die Oberfläche ist im Browser gemessen.** Gegen eine isolierte Instanz
+  (eigenes Agent-Verzeichnis, Wegwerf-Identität): Randleiste auf dem Desktop
+  48 px breit, 9 Knöpfe, alte Panel-Knöpfe 0; auf dem Telefon als Icon-Zeile im
+  Drawer mit 44-px-Treffern. Bot anlegen über den Dialog: `POST /api/bots` →
+  201, Zeile mit Initial-Avatar, Name, Zweck, Alter und Chat-Zahl. Nach „New
+  session" im Bot bleibt die Projektliste leer — das Bot-Home wird nicht zur
+  Projektzeile.
+
 ### Nicht geprüft
 
 - **Der erste Prompt in einem Bot-Chat wurde nicht ausgelöst.** Ein Modellauf
@@ -296,13 +312,6 @@ Released 2026-12-05.
   unveränderten Baum (`HEAD`) gemessen identisch, also nicht von dieser
   Änderung verursacht; die Ursache ist nicht untersucht. Auf dem Desktop ist er
   im selben Zustand vorhanden.
-
-- **Der vollständige Coverage-Gate-Lauf (`bun run test`) kam nicht zu Ende.**
-  Die Maschine war während der Abnahme von fremder Arbeit gesättigt (Last bis
-  17 auf 12 Kernen), zwei volle Läufe brachen ab. Gemessen ist stattdessen: die
-  Suite mit **3524 pass, 3 skip, 0 fail** (3527 Tests, 420 Dateien) und alle
-  acht neuen Quelldateien mit **0 ungedeckten Funktionen** in einem Scope, der
-  jede Suite einschließt, die sie berührt (92 Tests grün).
 
 ## v0.30.2
 Released 2026-11-14.
