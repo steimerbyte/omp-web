@@ -1611,78 +1611,134 @@ html.dark .chat-session-column::before {
   }
 }
 
-/* Die Knoepfe der Kopfzeile.
+/* Die Leiste ganz links.
  *
- * Zwei Spalten, nicht eine Zeile: bei der schmalsten Leiste (180px) bleibt
- * in einer Zeile zu wenig Breite fuer die Trefferflaeche und den Text neben
- * dem Symbol. Das Raster gibt jedem Knopf die halbe Innenbreite, und die
- * Beschriftung bleibt lesbar. `minmax(0, 1fr)` ist die Vorgabe, die ein
- * Raster-Element wirklich schrumpfen laesst; ohne sie schiebt der laengste
- * Text die Spalte auf.
+ * 48px und nicht skalierbar: sie liegt ausserhalb der resizable `Group`
+ * (siehe `AppShell.tsx`) und traegt die globalen Ziele, die vorher im Panel
+ * standen. Bewusst KEIN `z-index`: `position: relative` plus `z-index` wuerde
+ * einen Stapelkontext erzeugen, in dem das grosse Explorer-Fenster (1300)
+ * gefangen bliebe.
  *
- * Alle Eintraege sind gleich: sechs Zellen in drei Zeilen zu zwei, ohne
- * Ausnahme und ohne volle Zeile. Die Zeilenzahl ergibt sich aus der Anzahl,
- * das Raster selbst kennt nur die zwei Spalten. */
-.sidebar-nav {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px;
+ * `aria-pressed` ist der Zustand der gewaehlten Ansicht — eine eigene
+ * Zustandsklasse waere ein zweiter Weg fuer dieselbe Sache, und Screenreader
+ * lesen den Zustand ohnehin dort.
+ */
+.app-rail {
+  position: relative;
+  flex: 0 0 48px;
+  width: 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px;
+  min-height: 0;
+  background: var(--bg-panel);
+  border-right: 1px solid var(--border);
 }
-.sidebar-nav-button {
+.app-rail-button {
   display: flex;
   align-items: center;
-  gap: 7px;
-  min-width: 0;
-  min-height: 44px; /* Trefferflaeche, auch mit dem Finger */
-  padding: 0 10px;
-  border: 1px solid var(--border);
-  border-radius: 7px;
-  background: var(--bg-hover);
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  background: none;
   color: var(--text-muted);
-  font-family: inherit;
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  text-align: left;
   cursor: pointer;
   transition:
     background var(--duration-hover) var(--ease-standard),
     color var(--duration-hover) var(--ease-standard),
     border-color var(--duration-hover) var(--ease-standard);
 }
-.sidebar-nav-button:hover {
-  background: var(--bg-selected);
-  border-color: color-mix(in srgb, var(--accent) 35%, var(--border));
-  color: var(--accent);
+.app-rail-button:hover {
+  background: var(--bg-hover);
+  color: var(--text);
 }
-.sidebar-nav-button[aria-pressed="true"] {
+.app-rail-button[aria-pressed="true"] {
   background: var(--bg-selected);
   border-color: var(--accent);
   color: var(--accent);
 }
-.sidebar-nav-button:disabled {
-  background: var(--bg-hover);
-  border-color: var(--border);
+.app-rail-button:disabled {
   color: var(--text-dim);
   cursor: not-allowed;
 }
-.sidebar-nav-button:focus-visible {
+.app-rail-button:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
-.sidebar-nav-button__icon {
-  display: flex;
-  flex: 0 0 auto;
+.app-rail-spacer {
+  flex: 1 1 auto;
+  min-height: 8px;
 }
-.sidebar-nav-button__label {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+
+/* Auf dem Telefon liegt die Leiste im Schubfach: eine waagerechte Zeile ueber
+ * dem Panel-Inhalt, mit 44px Trefferflaechen und ohne Schubfach-Schalter
+ * (der bleibt in der Kopfzeile, weil die Leiste selbst im Schubfach liegt). */
+.app-rail--drawer {
+  display: none;
+}
+@media (max-width: 640px) {
+  .app-rail--desktop {
+    display: none;
+  }
+  .app-rail--drawer {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    flex: 0 0 auto;
+    width: 100%;
+    min-width: 0;
+    gap: 2px;
+    padding: 6px;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+  .app-rail--drawer .app-rail-button {
+    width: 44px;
+    height: 44px;
+  }
+  .app-rail--drawer .app-rail-spacer {
+    display: none;
+  }
+}
+
+/* Der einzige Textknopf der Leiste (der Wiederholen-Knopf des Fehlerblocks).
+ * Lag vorher im Raster der alten Kopfzeilen-Knoepfe. */
+.sidebar-text-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  min-height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--bg-hover);
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.sidebar-text-button:hover {
+  background: var(--bg-selected);
+  color: var(--text);
+}
+.sidebar-text-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 /* Das Suchfeld der Leiste war das einzige Eingabefeld ohne Fokusring
- * (`outline: none` inline). Dieselbe Signatur wie `.sidebar-nav-button`. */
+ * (`outline: none` inline). Dieselbe Signatur wie `.app-rail-button`. */
 .sidebar-search:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 1px;
@@ -1702,6 +1758,16 @@ html.dark .chat-session-column::before {
   .sidebar-row-action {
     opacity: 1 !important;
     pointer-events: auto !important;
+  }
+  /* Die Bot-Zeile und ihre Chat-Zeilen tragen auf dem Finger 44px; die
+   * Desktop-Hoehe kommt aus dem Innenabstand. */
+  .bots-row-button,
+  .bots-chat-button {
+    min-height: 44px;
+  }
+  .bots-chat-button {
+    padding-top: 12px !important;
+    padding-bottom: 12px !important;
   }
 }
 

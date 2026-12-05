@@ -166,6 +166,10 @@ let runningIds = [];
 const requests = [];
 /** Die Antwort der Inhaltssuche; jeder Test setzt sie vor dem Tippen. */
 let searchAnswer = null;
+/** Die Bots des Kontos; die Projektliste filtert ihre Homes heraus. */
+let botViews = [];
+/** Die Sitzungsliste; einzelne Tests haengen Bot-Chats an. */
+let sessionList = [SESSION];
 function json(body, status = 200) {
   return { ok: status < 400, status, json: async () => body };
 }
@@ -180,9 +184,14 @@ function installFetch() {
       if (searchAnswer?.error) return json({ error: searchAnswer.error }, 503);
       return json(searchAnswer ?? { matches: [], truncated: false, scanned: 0 });
     }
+    if (url.startsWith("/api/bots")) return json({ bots: botViews, exists: botViews.length > 0 });
     if (url.startsWith("/api/sessions?archived=1")) return json({ sessions: [] });
-    if (url.startsWith("/api/sessions")) return json({ sessions: [SESSION] });
+    if (url.startsWith("/api/sessions")) return json({ sessions: sessionList });
     if (url.startsWith("/api/agent/running")) return json({ runningSessionIds: runningIds });
+    // Ein Bot-Home ist kein Git-Projekt; der echte Endpunkt liefert dort keinen
+    // projectRoot. Sonst wuerde der Test das Home ueber den Worktree-Zweig
+    // wieder zum Projekt machen.
+    if (url === `/api/worktrees?cwd=${BOT_HOME}`) return json({ error: "not a git repository" });
     if (url.startsWith("/api/worktrees?cwd=")) {
       return json({
         projectRoot: CWD,
@@ -245,6 +254,7 @@ async function search(container, value) {
 const jiti = createJiti(import.meta.url, { jsx: { runtime: "automatic" }, tsconfigPaths: true });
 const { I18nProvider } = await jiti.import("../hooks/useI18n.tsx");
 const { SessionSidebar } = await jiti.import("./SessionSidebar.tsx");
+const { AppRail } = await jiti.import("./AppRail.tsx");
 
 async function mount(props = {}) {
   installFetch();
@@ -628,39 +638,55 @@ test("Kontextmenue-Ereignis ruft refresh und der Explorer meldet Aenderungen", a
   }
 });
 
-test("die sechs Navigations-Knoepfe stehen in fester Reihenfolge im Raster", async () => {
-  storage.clear();
+test("die Navigations-Knoepfe stehen in der linken Randleiste, in fester Reihenfolge", async () => {
+  window.document.body.innerHTML = "";
+  const container = window.document.createElement("div");
+  window.document.body.appendChild(container);
+  const root = createRoot(container);
+  globalThis.IS_REACT_ACT_ENVIRONMENT = true;
   let opened = 0;
-  const { container } = await mount({
-    onShowNewsletters: () => { opened += 1; },
-    showNewsletters: false,
-  });
 
-  // Sechs gleiche Zellen: kein Knopf traegt eine Sonderbreite ueber eine
-  // zusaetzliche Klasse, und keiner steht ausserhalb des Rasters.
-  const nav = container.querySelector(".sidebar-nav");
-  const buttons = [...nav.querySelectorAll("button")];
-  assert.equal(buttons.length, 6, "die Leiste hat nicht sechs Ziele");
+  await act(async () => {
+    root.render(
+      React.createElement(I18nProvider, null,
+        React.createElement(AppRail, {
+          variant: "desktop",
+          activeView: "chat",
+          isAdmin: false,
+          sessionCwd: CWD,
+          sidebarOpen: true,
+          onNewSession: () => {},
+          onSelectView: (view) => { if (view === "newsletters") opened += 1; },
+          onOpenSettings: () => {},
+        })),
+    );
+  });
+  await settle(20);
+
+  // Acht Ziele: Schalter, Neue Sitzung, Projekte, Kalender, Zeitplan, Skills,
+  // Newsletter, Einstellungen. Stats fehlt fuer ein Nicht-Admin-Konto.
+  const buttons = [...container.querySelectorAll("nav.app-rail button")];
+  assert.equal(buttons.length, 8, "die Leiste hat nicht acht Ziele");
   assert.deepEqual(
-    buttons.map((node) => node.className),
-    Array(6).fill("sidebar-nav-button"),
-    "ein Knopf traegt eine Modifier-Klasse",
+    buttons.map((node) => node.getAttribute("title")),
+    [
+      "Hide sidebar",
+      "New session in /home/alice/work",
+      "Projects",
+      "Kalender öffnen",
+      "Open scheduled tasks",
+      "Skills",
+      "Open newsletters",
+      "Settings",
+    ],
   );
 
-  // Projekte, Kalender, Zeitplan, Neue Sitzung, Skills, Newsletter — Skills
-  // links unten, Newsletter rechts unten.
-  const titles = buttons.map((node) => node.getAttribute("title"));
-  assert.equal(titles[0], "Projects");
-  assert.equal(titles[2], "Open scheduled tasks");
-  assert.equal(titles[4], "Skills");
-  assert.equal(titles[5], "Open newsletters", "der Newsletter-Knopf steht nicht am Ende");
-
-  // Keine Rollenangabe im Spiel: die Leiste bekommt keine, also ist der Knopf
-  // fuer jedes Konto da — anders als der Statistik-Knopf der Shell.
-  const newsletter = buttons[5];
+  const newsletter = buttons[6];
   assert.equal(newsletter.getAttribute("aria-pressed"), "false");
   await act(async () => { newsletter.click(); });
   assert.equal(opened, 1);
+
+  await act(async () => { root.unmount(); });
 });
 
 // --- Inhaltssuche -----------------------------------------------------------------
@@ -750,4 +776,106 @@ test("eine abgelehnte Inhaltssuche ist eine stille Zeile, kein Absturz", async (
   // bedienbar — ein Fehler der Inhaltssuche ist kein Fehler der Liste.
   assert.ok(container.querySelector(".sidebar-search"), "die Leiste ist verschwunden");
   await act(async () => { root.unmount(); });
+});
+
+// --- Bots in der Projektliste -------------------------------------------------------
+//
+// Ein Bot-Chat ist eine gewoehnliche Sitzung, deren `cwd` das Bot-Home ist. Er
+// steht im Bots-Abschnitt; in der Projektliste waere er ein zweites Mal da.
+
+const BOT_HOME = "/home/alice/bots/researcher";
+const BOT_CHAT = {
+  ...SESSION,
+  id: "bot-1",
+  path: "/tmp/bot-1.jsonl",
+  cwd: BOT_HOME,
+  projectRoot: BOT_HOME,
+  name: "Bot chat",
+  firstMessage: "bot chat",
+};
+const BOT_VIEW = {
+  id: "b1",
+  name: "Researcher",
+  slug: "researcher",
+  purpose: "Reads sources",
+  workspace: null,
+  model: null,
+  createdAt: "2026-01-01T00:00:00.000Z",
+  updatedAt: "2026-01-02T00:00:00.000Z",
+  homePath: BOT_HOME,
+};
+
+test("eine Sitzung aus einem Bot-Home steht beim Bot, nicht in der Projektliste", async () => {
+  storage.clear();
+  botViews = [BOT_VIEW];
+  sessionList = [SESSION, BOT_CHAT];
+  try {
+    const { container, root } = await mount();
+
+    assert.match(container.textContent, /Researcher/, "der Bots-Abschnitt fehlt");
+    assert.equal(container.textContent.includes("Bot chat"), false, "der Bot-Chat steht schon vor dem Aufklappen in der Liste");
+    assert.equal(
+      [...container.querySelectorAll("button")].some((node) => node.getAttribute("title") === BOT_HOME),
+      false,
+      "das Bot-Home steht als Projektzeile in der Liste",
+    );
+
+    const botRow = [...container.querySelectorAll("button")].find((node) => node.getAttribute("title") === "Researcher");
+    assert.ok(botRow, "die Bot-Zeile fehlt");
+    await act(async () => { botRow.click(); });
+    await settle();
+
+    const chat = [...container.querySelectorAll("button")].find((node) => node.getAttribute("title") === "Bot chat");
+    assert.ok(chat, "der Chat des Bots fehlt nach dem Aufklappen");
+    await act(async () => { chat.click(); });
+    await settle();
+
+    // Genau einmal da: der Klick hat die Sitzung geoeffnet, nicht die
+    // Projektliste aufgemacht.
+    assert.equal([...container.querySelectorAll('[title="Bot chat"]')].length, 1);
+    await act(async () => { root.unmount(); });
+  } finally {
+    botViews = [];
+    sessionList = [SESSION];
+  }
+});
+
+test("ein Bot-Home als gewaehlter Pfad wird keine leere Projektzeile", async () => {
+  storage.clear();
+  botViews = [BOT_VIEW];
+  // Eine fremde Sitzung, deren projectRoot das Bot-Home ist, darf es ebenfalls
+  // nicht als Projekt in die Liste tragen.
+  const foreign = {
+    ...SESSION,
+    id: "s2",
+    path: "/tmp/s2.jsonl",
+    cwd: "/home/alice/elsewhere",
+    projectRoot: BOT_HOME,
+    name: "Foreign chat",
+  };
+  sessionList = [SESSION, BOT_CHAT, foreign];
+  try {
+    // "New session" im Bot setzt dessen Home als gewaelten Pfad; der Chat
+    // selbst ist noch keine Sitzung. Ohne den Filter stuende das Home als
+    // Projektzeile mit "No sessions found" in der Liste.
+    const { container, root } = await mount({ selectedCwd: BOT_HOME });
+
+    const titles = [...container.querySelectorAll("button")].map((node) => node.getAttribute("title"));
+    assert.ok(titles.includes(CWD), "die Projektzeile des normalen Arbeitsordners fehlt");
+    assert.equal(titles.includes(BOT_HOME), false, "das gewaehlte Bot-Home steht als Projektzeile in der Liste");
+    assert.equal(container.textContent.includes("No sessions found"), false, "das Bot-Home rendert als leeres Projekt");
+
+    const botRow = [...container.querySelectorAll("button")].find((node) => node.getAttribute("title") === "Researcher");
+    assert.ok(botRow, "die Bot-Zeile fehlt");
+    await act(async () => { botRow.click(); });
+    await settle();
+    assert.ok(
+      [...container.querySelectorAll("button")].some((node) => node.getAttribute("title") === "Bot chat"),
+      "der Chat des Bots verschwindet mit dem Home aus der Bots-Sektion",
+    );
+    await act(async () => { root.unmount(); });
+  } finally {
+    botViews = [];
+    sessionList = [SESSION];
+  }
 });

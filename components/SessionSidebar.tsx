@@ -11,7 +11,8 @@ import { skillExpansionToCommand } from "@/lib/slash-display";
 import { useI18n } from "@/hooks/useI18n";
 import { useIsMobile } from "@/hooks/useIsMobile";
 import { CONTENT_SEARCH_MIN_LENGTH, useSessionContentSearch } from "@/hooks/useSessionContentSearch";
-import { useCalendarText } from "./calendar/useCalendarText";
+import { useBots } from "@/hooks/useBots";
+import { BotsSection } from "./BotsSection";
 import { Pressable } from "./motion/Pressable";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "./ui/dropdown-menu";
 import { Skeleton } from "./motion/Skeleton";
@@ -79,49 +80,6 @@ function ToolbarIconButton({
   );
 }
 
-/**
- * Ein Knopf der Kopfzeile: Symbol, Beschriftung, ein Zustand.
- *
- * Die Beschriftung ist der Grund, warum es diese Komponente gibt: vier
- * Symbole ohne Text waren in einer Leiste von 32px nicht zu erkennen und
- * nicht zu treffen. Die volle Handlung steht weiter in `title`/`aria-label`
- * — die kurze Beschriftung daneben ist die sichtbare Fassung davon.
- *
- * Das Aussehen steht in `globals.css` (`.sidebar-nav-button`): eine
- * Zustandsvariable als Klasse waere hier ein zweiter Weg fuer dieselbe
- * Sache, und `aria-pressed` ist der Zustand, den Screenreader ohnehin lesen.
- */
-function SidebarNavButton({
-  onClick,
-  title,
-  label,
-  active,
-  disabled,
-  children,
-}: {
-  onClick?: () => void;
-  title: string;
-  label: string;
-  active?: boolean;
-  disabled?: boolean;
-  children: ReactNode;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      title={title}
-      aria-label={title}
-      aria-pressed={active}
-      disabled={disabled}
-      className="sidebar-nav-button"
-    >
-      <span className="sidebar-nav-button__icon" aria-hidden="true">{children}</span>
-      <span className="sidebar-nav-button__label">{label}</span>
-    </button>
-  );
-}
-
 interface Props {
   selectedSessionId: string | null;
   optimisticSession?: SessionInfo | null;
@@ -145,26 +103,6 @@ interface Props {
   onExplorerPopupOpenChange?: (open: boolean) => void;
   onAtMention?: (relativePath: string, isDir: boolean) => void;
   onAtMentions?: (relativePaths: string[]) => void;
-  /** Show the projects dashboard instead of the chat. */
-  onShowProjectsDashboard?: () => void;
-  /** `true` while the dashboard is showing, so the button can read as pressed. */
-  showProjectsDashboard?: boolean;
-  /** Show the calendar instead of the chat. */
-  onShowCalendar?: () => void;
-  /** `true` while the calendar is showing, so the button can read as pressed. */
-  showCalendar?: boolean;
-  /** Show the scheduled tasks instead of the chat. */
-  onShowScheduledTasks?: () => void;
-  /** `true` while the scheduled tasks are showing, so the button can read as pressed. */
-  showScheduledTasks?: boolean;
-  /** Show the newsletters instead of the chat. */
-  onShowNewsletters?: () => void;
-  /** `true` while the newsletters are showing, so the button can read as pressed. */
-  showNewsletters?: boolean;
-  /** Show the skills manager instead of the chat. */
-  onShowSkills?: () => void;
-  /** `true` while the skills manager is showing, so the button can read as pressed. */
-  showSkills?: boolean;
   /** Fired when a session that is not currently selected finishes running.
    *  Lets the app play a cross-workspace completion tone. */
   onBackgroundTaskDone?: () => void;
@@ -464,24 +402,36 @@ function SidebarVirtuosoFooter() {
   return <div style={{ height: 10 }} />;
 }
 
-export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectSession, onNewSession, initialSessionId, skipInitialProjectSelection, onInitialRestoreDone, refreshKey, onSessionDeleted, selectedCwd: selectedCwdProp, onCwdChange, onOpenFile, explorerRefreshKey, onExplorerRefresh, onExplorerPopupOpenChange, onAtMention, onAtMentions, onShowProjectsDashboard, showProjectsDashboard, onShowCalendar, showCalendar, onShowScheduledTasks, showScheduledTasks, onShowNewsletters, showNewsletters, onShowSkills, showSkills, onBackgroundTaskDone }: Props) {
+export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectSession, onNewSession, initialSessionId, skipInitialProjectSelection, onInitialRestoreDone, refreshKey, onSessionDeleted, selectedCwd: selectedCwdProp, onCwdChange, onOpenFile, explorerRefreshKey, onExplorerRefresh, onExplorerPopupOpenChange, onAtMention, onAtMentions, onBackgroundTaskDone }: Props) {
   const { t } = useI18n();
   // `.sidebar-row-action` is 44px on touch (globals.css), so the desktop row
   // height would clip it there. One derived value feeds the row CSS,
   // Virtuoso's estimate and the loading skeletons.
   const rowHeight = useIsMobile() ? 44 : SESSION_ROW_HEIGHT;
-  // Der Kalender ist ein deutsches Kalendersystem — auch sein Knopf im
-  // Kopfbereich heisst auf Deutsch. Siehe `components/calendar/useCalendarText.ts`.
-  const calendarText = useCalendarText();
   const [allSessions, setAllSessions] = useState<SessionInfo[]>([]);
-  // Memoized so the derived lists below keep a stable identity across the many
-  // renders a running-session poll causes — Virtuoso compares `data` by
-  // reference and reuses its measurements when it does not change.
-  const sessionsForDisplay = useMemo(
+  // Chats eines Bots sind gewoehnliche Sitzungen mit dem Bot-Home als `cwd`.
+  // Sie stehen im Bots-Abschnitt; in der Projektliste waeren sie ein zweites
+  // Mal da. `allSessionsForDisplay` ist die ungefilterte Sicht fuer den
+  // Bots-Abschnitt, `sessionsForDisplay` die Projektliste.
+  const allSessionsForDisplay = useMemo(
     () => (optimisticSession && !allSessions.some((session) => session.id === optimisticSession.id)
       ? [optimisticSession, ...allSessions]
       : allSessions),
     [optimisticSession, allSessions],
+  );
+  const { bots } = useBots();
+  const botHomes = useMemo(() => new Set(bots.map((bot) => bot.homePath)), [bots]);
+  /** Bot-Homes in der Normalform, in der Projektpfade verglichen werden. */
+  const botHomeKeys = useMemo(
+    () => new Set([...botHomes].map((home) => normalizeProjectKey(home))),
+    [botHomes],
+  );
+  // Memoized so the derived lists below keep a stable identity across the many
+  // renders a running-session poll causes — Virtuoso compares `data` by
+  // reference and reuses its measurements when it does not change.
+  const sessionsForDisplay = useMemo(
+    () => allSessionsForDisplay.filter((session) => !botHomes.has(session.cwd)),
+    [allSessionsForDisplay, botHomes],
   );
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -991,13 +941,23 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
 
   const selectedProject = projectRootFor(selectedCwd);
   const projectPaths = useMemo(() => {
+    // Ein Bot-Home ist kein Projekt: die Chats stehen im Bots-Abschnitt, und
+    // eine Projektzeile bliebe dort leer. Das gilt fuer den gewaehlten Pfad
+    // (nach "New session" im Bot) genauso wie fuer einen `projectRoot`, den
+    // eine fremde Sitzung mitbringt.
+    const isBotHome = (project: string) => botHomeKeys.has(normalizeProjectKey(project));
     const paths = getRecentProjects(sessionsForDisplay)
-      .filter((project) => !removedProjects.has(normalizeProjectKey(project)));
-    if (selectedProject && !removedProjects.has(normalizeProjectKey(selectedProject)) && !paths.includes(selectedProject)) {
+      .filter((project) => !isBotHome(project) && !removedProjects.has(normalizeProjectKey(project)));
+    if (
+      selectedProject
+      && !isBotHome(selectedProject)
+      && !removedProjects.has(normalizeProjectKey(selectedProject))
+      && !paths.includes(selectedProject)
+    ) {
       paths.unshift(selectedProject);
     }
     return paths;
-  }, [sessionsForDisplay, removedProjects, selectedProject]);
+  }, [sessionsForDisplay, removedProjects, selectedProject, botHomeKeys]);
   const handleRemoveProject = (project: string) => {
     const key = normalizeProjectKey(project);
     setRemovedProjects((current) => {
@@ -1224,99 +1184,11 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
       )}
 
 
-      <div
-        style={{
-          padding: "12px 10px 10px",
-          borderBottom: "1px solid var(--border)",
-          flexShrink: 0,
-        }}
-      >
-        {/* Sechs Ziele der Leiste, je mit Beschriftung. Das Wortzeichen
-            stand hier und hat ihnen die Breite genommen; es liegt jetzt als
-            ruhiger Hintergrund hinter dem Chat (globals.css,
-            `.chat-session-column::before`). Ein Raster und keine Zeile: bei
-            der schmalsten Leiste (180px) bleibt so genug Breite fuer Symbol
-            und Wort, und sechs gleiche Zellen (drei Zeilen zu zwei) statt
-            einer Sonderzeile fuer einen Eintrag. */}
-        <div className="sidebar-nav">
-          <SidebarNavButton
-            onClick={onShowProjectsDashboard}
-            title={t("projects.title")}
-            label={t("sidebar.projects")}
-            active={showProjectsDashboard}
-          >
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <rect x="3" y="3" width="7" height="7" />
-              <rect x="14" y="3" width="7" height="7" />
-              <rect x="3" y="14" width="7" height="7" />
-              <rect x="14" y="14" width="7" height="7" />
-            </svg>
-          </SidebarNavButton>
-          <SidebarNavButton
-            onClick={onShowCalendar}
-            title={calendarText("calendar.open")}
-            label={calendarText("calendar.short")}
-            active={showCalendar}
-          >
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <rect x="3" y="4" width="18" height="17" rx="2" />
-              <line x1="3" y1="10" x2="21" y2="10" />
-              <line x1="8" y1="2" x2="8" y2="6" />
-              <line x1="16" y1="2" x2="16" y2="6" />
-            </svg>
-          </SidebarNavButton>
-          <SidebarNavButton
-            onClick={onShowScheduledTasks}
-            title={t("scheduled.open")}
-            label={t("scheduled.short")}
-            active={showScheduledTasks}
-          >
-            {/* Eine Uhr: der Zeitplan ist die Eigenschaft, die die Ansicht
-                von allen anderen unterscheidet. */}
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <circle cx="12" cy="12" r="9" />
-              <polyline points="12 7 12 12 15.5 14" />
-            </svg>
-          </SidebarNavButton>
-          <SidebarNavButton
-            onClick={() => handleNewSession()}
-            disabled={!selectedCwd}
-            title={selectedCwd ? t("sidebar.newSessionTitle", { path: selectedCwd }) : t("sidebar.selectProject")}
-            label={t("sidebar.new")}
-          >
-            <svg width="13" height="13" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
-              <line x1="6" y1="1" x2="6" y2="11" />
-              <line x1="1" y1="6" x2="11" y2="6" />
-            </svg>
-          </SidebarNavButton>
-          <SidebarNavButton
-            onClick={onShowSkills}
-            title={t("skills.title")}
-            label={t("skills.title")}
-            active={showSkills}
-          >
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
-              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
-            </svg>
-          </SidebarNavButton>
-          <SidebarNavButton
-            onClick={onShowNewsletters}
-            title={t("newsletters.open")}
-            label={t("newsletters.short")}
-            active={showNewsletters}
-          >
-            {/* Eine Zeitung: was der Newsletter ist — eine Ausgabe zum Lesen. */}
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0V9" />
-              <path d="M18 14h-8" />
-              <path d="M15 18h-5" />
-              <path d="M10 6h8v4h-8V6z" />
-            </svg>
-          </SidebarNavButton>
-        </div>
-      </div>
-
+      <BotsSection
+        sessions={allSessionsForDisplay}
+        onSelectSession={handleSelectSessionFromList}
+        onNewSession={handleNewSession}
+      />
 
       <div
         style={{
@@ -1580,7 +1452,7 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
                 <button
                   type="button"
                   onClick={() => loadSessions(true)}
-                  className="sidebar-nav-button"
+                  className="sidebar-text-button"
                   style={{ justifyContent: "center" }}
                 >
                   {t("sidebar.retry")}

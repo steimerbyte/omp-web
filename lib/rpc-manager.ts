@@ -27,6 +27,9 @@ import { existsSync, realpathSync, writeFileSync } from "fs";
 import { resolve } from "path";
 import { validateAgentImages } from "./image-attachments";
 import { persistPromptImages } from "./chat-attachments";
+import { parseBotModelRef } from "./bots";
+import { botByHome } from "./bots-store";
+import { botPromptAppend } from "./bots-prompt";
 import { invalidateModelsCache } from "./models-cache";
 import { resolveVisibleModels, selectInitialModelScope } from "./model-scope";
 import { cacheSessionPath, invalidateSessionListCache } from "./session-reader";
@@ -2767,6 +2770,24 @@ export async function startRpcSession(
       // and only from the roots this identity owns.
       const systemPrompts = loads.systemPrompts;
 
+      // Ein Bot ist eine Persoenlichkeit, die an einen Ordner gebunden ist:
+      // alle seine Chats laufen in seinem Home, und der Prompt traegt
+      // `SOUL.md` und `MEMORY.md` von dort. `botByHome` vergleicht den `cwd`;
+      // fuer jede andere Sitzung bleibt `systemPrompts` unveraendert.
+      const bot = options.identity ? botByHome(options.identity, sessionCwd) : null;
+      if (bot) {
+        const append = botPromptAppend(bot.homePath);
+        if (append) {
+          systemPrompts.appendPrompt = systemPrompts.appendPrompt
+            ? `${systemPrompts.appendPrompt}\n\n${append}`
+            : append;
+        }
+      }
+      // Der Modellwunsch des Bots ist eine Voreinstellung, keine Wahl des
+      // Clients: ein ausdruecklich gesetztes `initialModel` gewinnt. Ein
+      // unlesbarer Wert wird ignoriert, nicht geworfen.
+      const requestedModel = initialModel ?? parseBotModelRef(bot?.model) ?? undefined;
+
       const { modelRegistry } = runtime;
       const scope = await resolveVisibleModels(modelRegistry, cfgEnabledModels.get(settings), settings);
       const defaultRole = readDefaultModelRole(settings);
@@ -2774,7 +2795,7 @@ export async function startRpcSession(
       const initial = hasExistingMessages
         ? { scopedModels: [...scope.scopedModels], model: undefined, thinkingLevel: undefined }
         : selectInitialModelScope(scope, {
-          ...(initialModel ? { requestedModel: initialModel } : {}),
+          ...(requestedModel ? { requestedModel } : {}),
           ...(defaultRole ? { defaultModel: defaultRole } : {}),
           ...(thinkingLevel ? { thinkingLevel } : {}),
         });

@@ -15,6 +15,7 @@ import {
 } from "react-resizable-panels";
 import { useGlobalKeyboardShortcuts } from "@/hooks/useKeyboardShortcuts";
 import { SessionSidebar } from "./SessionSidebar";
+import { AppRail } from "./AppRail";
 import { ProjectsDashboard } from "./ProjectsDashboard";
 import { CalendarView } from "./CalendarView";
 import { ScheduledTasksView } from "./ScheduledTasksView";
@@ -857,6 +858,12 @@ export function AppShell() {
     router.replace("/", { scroll: false });
   }, [invalidateWorkspaceRestore, router, isMobile]);
 
+  /** "Neue Sitzung" der Randleiste: der vorhandene Weg mit dem aktiven cwd. */
+  const handleNewSessionFromRail = useCallback(() => {
+    if (!activeCwd) return;
+    handleNewSession(`rail-${Date.now()}`, activeCwd);
+  }, [activeCwd, handleNewSession]);
+
   /**
    * A skill action opens a *new* chat with the text in its composer, for the
    * project the sidebar has selected. The draft store is the established seam
@@ -1277,6 +1284,17 @@ export function AppShell() {
 
   const sidebarContent = (
     <>
+      {/* Auf dem Telefon liegt die Randleiste im Schubfach; auf dem Desktop
+          steht sie ausserhalb der `Group` und diese hier ist `display:none`. */}
+      <AppRail
+        variant="drawer"
+        activeView={activeView}
+        isAdmin={isAdmin}
+        sessionCwd={activeCwd}
+        onNewSession={handleNewSessionFromRail}
+        onSelectView={setActiveView}
+        onOpenSettings={() => setSettingsConfigOpen(true)}
+      />
       <SessionSidebar
         selectedSessionId={selectedSession?.id ?? null}
         optimisticSession={selectedSession}
@@ -1295,77 +1313,10 @@ export function AppShell() {
         onExplorerPopupOpenChange={handleExplorerPopupOpenChange}
         onAtMention={handleAtMention}
         onAtMentions={handleAtMentions}
-        onShowProjectsDashboard={() => setActiveView("projects")}
-        showProjectsDashboard={activeView === "projects"}
-        onShowCalendar={() => setActiveView("calendar")}
-        showCalendar={activeView === "calendar"}
-        onShowScheduledTasks={() => setActiveView("scheduled")}
-        showScheduledTasks={activeView === "scheduled"}
-        onShowNewsletters={() => setActiveView("newsletters")}
-        showNewsletters={activeView === "newsletters"}
-        onShowSkills={() => setActiveView("skills")}
-        showSkills={activeView === "skills"}
         onBackgroundTaskDone={handleBackgroundTaskDone}
       />
       <div style={{ padding: "0 8px", flexShrink: 0 }}>
         <OmpUpdateIndicator />
-      </div>
-      {/* Die Statistik-Seite gehört dem Betreiber: `GET /api/stats` antwortet
-          einem Tenant mit 403 (die Datenbank liegt im gemeinsamen omp-Baum).
-          Der Knopf wird deshalb nicht angeboten, statt angeboten und dann
-          abgelehnt zu werden — dieselbe Rolle, die `/api/whoami` oben schon
-          meldet. */}
-      {isAdmin && (
-        <div style={{ padding: "8px 8px 0", flexShrink: 0 }}>
-          <button
-            type="button"
-            onClick={() => setActiveView("stats")}
-            title={translate("stats.open")}
-            aria-label={translate("stats.open")}
-            aria-pressed={activeView === "stats"}
-            style={{
-              width: "100%", height: 34, display: "flex", alignItems: "center", justifyContent: "center", gap: 8,
-              background: activeView === "stats" ? "var(--bg-selected)" : "none",
-              border: `1px solid ${activeView === "stats" ? "var(--accent)" : "var(--border)"}`,
-              borderRadius: 9,
-              color: activeView === "stats" ? "var(--text)" : "var(--text-muted)",
-              cursor: "pointer", fontSize: 12,
-              fontFamily: "var(--font-mono)", transition: HOVER_TRANSITION,
-            }}
-            onMouseEnter={(e) => { e.currentTarget.style.background = "var(--bg-hover)"; e.currentTarget.style.color = "var(--text)"; e.currentTarget.style.borderColor = "var(--text-dim)"; }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.background = activeView === "stats" ? "var(--bg-selected)" : "none";
-              e.currentTarget.style.color = activeView === "stats" ? "var(--text)" : "var(--text-muted)";
-              e.currentTarget.style.borderColor = activeView === "stats" ? "var(--accent)" : "var(--border)";
-            }}
-          >
-            {/* Eine Aktivitätslinie: der Puls dessen, was die Seite zählt. */}
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <polyline points="3 12 7 12 10 5 14 19 17 12 21 12" />
-            </svg>
-            {translate("stats.open")}
-          </button>
-        </div>
-      )}
-      <div style={{ padding: "8px", flexShrink: 0 }}>
-        <button
-          onClick={() => setSettingsConfigOpen(true)}
-          title={translate("common.settings")}
-          style={{
-            width: "100%", height: 34, display: "flex", alignItems: "center", justifyContent: "center", gap: 8,
-            background: "none", border: "1px solid var(--border)", borderRadius: 9,
-            color: "var(--text-muted)", cursor: "pointer", fontSize: 12,
-            fontFamily: "var(--font-mono)", transition: HOVER_TRANSITION,
-          }}
-          onMouseEnter={(e) => { e.currentTarget.style.background = "var(--bg-hover)"; e.currentTarget.style.color = "var(--text)"; e.currentTarget.style.borderColor = "var(--text-dim)"; }}
-          onMouseLeave={(e) => { e.currentTarget.style.background = "none"; e.currentTarget.style.color = "var(--text-muted)"; e.currentTarget.style.borderColor = "var(--border)"; }}
-        >
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-            <circle cx="12" cy="12" r="3" />
-            <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.83 2.83-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 .6 1.7 1.7 0 0 0-.4 1.1V21h-4v-.09A1.7 1.7 0 0 0 8.5 19.4a1.7 1.7 0 0 0-1.88.34l-.06.06-2.83-2.83.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-.6-1 1.7 1.7 0 0 0-1.1-.4H3v-4h.09A1.7 1.7 0 0 0 4.6 8.5a1.7 1.7 0 0 0-.34-1.88l-.06-.06 2.83-2.83.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-.6 1.7 1.7 0 0 0 .4-1.1V3h4v.09A1.7 1.7 0 0 0 15.5 4.6a1.7 1.7 0 0 0 1.88-.34l.06-.06 2.83 2.83-.06.06A1.7 1.7 0 0 0 19.4 9c.12.39.33.74.6 1 .3.28.69.42 1.1.4h.09v4h-.09A1.7 1.7 0 0 0 19.4 15Z" />
-          </svg>
-          {translate("common.settings")}
-        </button>
       </div>
     </>
   );
@@ -1411,6 +1362,20 @@ export function AppShell() {
             ? "opacity var(--duration-enter) var(--ease-standard)"
             : "opacity var(--duration-exit) linear",
         }}
+      />
+
+      {/* Die Randleiste liegt NEBEN der Group, nicht in ihr: sie ist nicht
+          skalierbar. Kein `z-index` (siehe `AppRail.tsx`). */}
+      <AppRail
+        variant="desktop"
+        sidebarOpen={sidebarOpen}
+        onToggleSidebar={handleSidebarToggle}
+        activeView={activeView}
+        isAdmin={isAdmin}
+        sessionCwd={activeCwd}
+        onNewSession={handleNewSessionFromRail}
+        onSelectView={setActiveView}
+        onOpenSettings={() => setSettingsConfigOpen(true)}
       />
 
       {/* The three-column split. `Group` is a plain flex row without a
@@ -1514,36 +1479,41 @@ export function AppShell() {
           style={{ position: "relative", flexShrink: 0 }}
         >
         <div data-testid="topbar-scroll" ref={topBarRef} style={{ display: "flex", alignItems: "center", flexShrink: 0, overflowX: "auto", overflowY: "hidden", scrollbarWidth: "none", borderBottom: "1px solid var(--border)", height: "calc(36px + env(safe-area-inset-top))", paddingTop: "env(safe-area-inset-top)", background: "var(--bg-panel)" }}>
-          <Pressable
-             tint
-             onClick={handleSidebarToggle}
-             title={sidebarOpen ? translate("sidebar.hide") : translate("sidebar.show")}
-             aria-label={sidebarOpen ? translate("sidebar.hide") : translate("sidebar.show")}
-            style={{
-              // Der System-Badge traegt auf dem Telefon `order: -1`; ohne
-              // eigenen negativeren Wert ruecke der Schalter einen Platz nach
-              // rechts, und der linke Rand der Leiste (scrollLeft 0) waere der
-              // Messwert statt des Menue-Knopfs. Gemeldet vom Operator: die
-              // Seitenleiste war an der linken Ecke nicht mehr zu oeffnen.
-              order: isMobile ? -2 : 0,
-              display: "flex", alignItems: "center", justifyContent: "center",
-              width: TOP_BAR_ICON_BUTTON_SIZE, height: TOP_BAR_ICON_BUTTON_SIZE, padding: 0,
-              background: "none", border: "none", borderRight: "1px solid var(--border)",
-              color: "var(--text-muted)", cursor: "pointer", flexShrink: 0, transition: HOVER_TRANSITION,
-            }}
-            onMouseEnter={(e) => { e.currentTarget.style.color = "var(--text)"; }}
-            onMouseLeave={(e) => { e.currentTarget.style.color = "var(--text-muted)"; }}
-          >
-            {sidebarOpen ? (
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <rect x="3" y="3" width="18" height="18" rx="2" /><line x1="9" y1="3" x2="9" y2="21" />
-              </svg>
-            ) : (
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-                <line x1="3" y1="6" x2="21" y2="6" /><line x1="3" y1="12" x2="21" y2="12" /><line x1="3" y1="18" x2="21" y2="18" />
-              </svg>
-            )}
-          </Pressable>
+          {/* Auf dem Desktop lebt dieser Schalter in der Randleiste; hier
+              bleibt er nur auf dem Telefon, wo die Leiste selbst im Schubfach
+              liegt und sich sonst nicht schliessen liesse. */}
+          {isMobile && (
+            <Pressable
+               tint
+               onClick={handleSidebarToggle}
+               title={sidebarOpen ? translate("sidebar.hide") : translate("sidebar.show")}
+               aria-label={sidebarOpen ? translate("sidebar.hide") : translate("sidebar.show")}
+              style={{
+                // Der System-Badge traegt auf dem Telefon `order: -1`; ohne
+                // eigenen negativeren Wert ruecke der Schalter einen Platz nach
+                // rechts, und der linke Rand der Leiste (scrollLeft 0) waere der
+                // Messwert statt des Menue-Knopfs. Gemeldet vom Operator: die
+                // Seitenleiste war an der linken Ecke nicht mehr zu oeffnen.
+                order: -2,
+                display: "flex", alignItems: "center", justifyContent: "center",
+                width: TOP_BAR_ICON_BUTTON_SIZE, height: TOP_BAR_ICON_BUTTON_SIZE, padding: 0,
+                background: "none", border: "none", borderRight: "1px solid var(--border)",
+                color: "var(--text-muted)", cursor: "pointer", flexShrink: 0, transition: HOVER_TRANSITION,
+              }}
+              onMouseEnter={(e) => { e.currentTarget.style.color = "var(--text)"; }}
+              onMouseLeave={(e) => { e.currentTarget.style.color = "var(--text-muted)"; }}
+            >
+              {sidebarOpen ? (
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="2" /><line x1="9" y1="3" x2="9" y2="21" />
+                </svg>
+              ) : (
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
+                  <line x1="3" y1="6" x2="21" y2="6" /><line x1="3" y1="12" x2="21" y2="12" /><line x1="3" y1="18" x2="21" y2="18" />
+                </svg>
+              )}
+            </Pressable>
+          )}
           <button
             onClick={(e) => {
               const rect = e.currentTarget.getBoundingClientRect();

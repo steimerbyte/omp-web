@@ -328,7 +328,7 @@ test("auf dem Telefon steht der System-Badge vor den Werkzeugen", async () => {
   await act(async () => root.unmount());
 });
 
-test("the sidebar toggle stays the first item in the top bar on every width", async () => {
+test("the sidebar toggle stays the first item in the top bar on mobile and in the rail on desktop", async () => {
   FakeEventSource.instances = [];
   FakeNotification.instances = [];
 
@@ -356,14 +356,24 @@ test("the sidebar toggle stays the first item in the top bar on every width", as
   const desktop = await mountShell("?session=s1");
   await settle(100);
   const desktopBar = desktop.container.querySelector('[data-testid="topbar-scroll"]');
-  const desktopToggle = desktopBar.firstElementChild;
-  assert.equal(desktopToggle.style.order, "0", "the toggle keeps DOM order on the desktop");
+  assert.equal(
+    desktopBar.querySelector('[aria-controls="session-sidebar"]'),
+    null,
+    "the desktop top bar still carries the sidebar toggle",
+  );
+  const desktopRail = desktop.container.querySelector("nav.app-rail--desktop");
+  assert.ok(desktopRail, "the desktop rail is missing");
+  assert.equal(
+    desktopRail.querySelector('[aria-controls="session-sidebar"]'),
+    desktopRail.firstElementChild,
+    "the desktop toggle is not the rail's first item",
+  );
   assert.equal(
     desktop.container.querySelector('[data-testid="topbar-system-badge"]').style.order,
     "0",
     "the badge keeps its place on the desktop",
   );
-  await act(async () => desktop.root.unmount());
+  await act(async () => { desktop.root.unmount(); });
 });
 
 test("die Kopfleiste endet mit Freiraum und blendet verborgene Seiten ab", async () => {

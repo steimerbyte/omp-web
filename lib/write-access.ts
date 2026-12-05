@@ -114,6 +114,20 @@ export async function getWritableRoots(identity: WebIdentity | null): Promise<Se
 }
 
 /**
+ * Drop every cached write set.
+ *
+ * The 5 s TTL is too slow for a grant whose very next request depends on it:
+ * `POST /api/bots` grants an admin the new bot home, and the session started
+ * right after checks that same path. Mirrors `allowFileRoot`, which invalidates
+ * the read cache.
+ */
+export function invalidateWritableRoots(): void {
+  if (globalThis.__ompWriteRootsCache) {
+    for (const key of globalThis.__ompWriteRootsCache.keys()) globalThis.__ompWriteRootsCache.delete(key);
+  }
+}
+
+/**
  * True when `target` is inside a writable root, after symlink resolution.
  *
  * `mustExist` distinguishes the two ways the realpath check can fail. A path

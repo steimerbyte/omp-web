@@ -3,9 +3,36 @@
 All notable changes to this distribution. Versions are independent of the
 upstream line — see the Provenance section in the README.
 
-## Unreleased
+## v0.31.0
+Released 2026-12-05.
 
 ### Neu
+
+- **Bots: persistente Persönlichkeiten mit eigenen Chats.** Ein Bot ist ein
+  Datensatz plus Home `<Agent-Verzeichnis>/omp-web-bots/<slug>/` mit `SOUL.md`
+  (Persönlichkeit) und `MEMORY.md` (Gedächtnis); das Home ist die Session-`cwd`.
+  Dadurch gehören alle Chats eines Bots eindeutig zu ihm, ohne Buchhaltung über
+  Session-IDs, und ein Fork bleibt bei ihm. Die Aufgabe steht als Feld
+  `workspace` im Datensatz und im Prompt; der System-Prompt wird angehängt, nicht
+  ersetzt (`applyResolvedSystemPromptInputs` bleibt die einzige Setzstelle).
+  Routen: `GET`/`POST /api/bots`, `PATCH`/`DELETE /api/bots/[id]`. Im Browser
+  steht der Bots-Abschnitt über den Projekten, mit Zweck, letzter Aktivität,
+  Chat-Zahl, aufklappbaren Chats und Dialogen für Anlegen, Bearbeiten und
+  Löschen; Bot-Chats erscheinen nicht in der Projektliste. Das ist bewusst
+  **kein** Automations-Feature: Zeitpläne und Trigger bleiben bei den geplanten
+  Aufgaben. Für einen Admin wird das Home beim Anlegen als erlaubte Wurzel
+  eingetragen (`allowFileRoot` plus `invalidateWritableRoots`) — ohne das ist ein
+  frisches Bot-Home nicht schreibbar und der erste Chat antwortet 403.
+
+- **Die globalen Knöpfe der Seitenleiste stehen in einer schmalen Randleiste.**
+  `components/AppRail.tsx` (neu) ist ein 48 px breiter, nicht skalierbarer
+  Streifen links neben der skalierbaren Gruppe; `lib/panel-layout.ts` und die
+  Layout-Persistenz bleiben unverändert. Reihenfolge: Schalter, Neue Sitzung,
+  Projekte, Kalender, Zeitplan, Skills, Newsletter, Stats (nur Admin),
+  Einstellungen. Die sechs Knöpfe im Panel und die untere Aktionsleiste sind
+  entfernt, der Schalter sitzt auf dem Desktop nur noch in der Randleiste. Auf
+  dem Telefon rendert dieselbe Komponente als Icon-Zeile im Drawer (44 px
+  Trefferflächen) und enthält keinen Schalter.
 
 - **Ein gemeinsamer „Agent arbeitet"-Indikator ersetzt jeden Spinner und
   jeden Punkt für denselben Zustand.** `components/motion/ThinkingDots.tsx`
@@ -246,6 +273,36 @@ upstream line — see the Provenance section in the README.
   violette Schraubenschlüssel trägt den Gerätenamen (`MessageView.tsx`, auch
   in der kollabierten Zeile), `xd://`-Pfade zählen nicht mehr als geschriebene
   Datei (`lib/turn-written-files.ts`).
+
+### Nicht geprüft
+
+- **Der erste Prompt in einem Bot-Chat wurde nicht ausgelöst.** Ein Modellauf
+  hätte über die Zugangsdaten des Kontos echte Kosten verursacht. Belegt ist
+  die Kette bis dorthin: `POST /api/bots` → 201, Home mit `SOUL.md` und
+  `MEMORY.md`, `isWritePathAllowed` für einen Admin wahr, `botByHome(cwd)`
+  findet den Bot, `botPromptAppend` liefert `SOUL.md` und `workspace`; im
+  Browser öffnet „New session" den leeren Chat mit dem Bot-Home als `cwd`.
+  Die Prompt-Einhängung selbst ist damit auf Modulebene belegt, nicht im
+  Live-Turn.
+
+- **Mandanten bekommen keinen Bot-Prompt.** Der Tenant-Worker reicht
+  `RpcSessionStartOptions` nicht weiter (`lib/rpc-manager.ts`), also greifen
+  dort weder Bot-Prompt noch Bot-Modell — dieselbe bestehende Grenze wie bei
+  Tool-Preset und Initialmodell. Für einen Admin gilt das nicht.
+
+- **`bun run ui:audit` ist rot, und war es vorher schon.** Der einzige
+  inhaltliche FAIL ist `390x844/topbar:session-trust`: der Trust-Streifen
+  („Eingeschränkter Modus") fehlt auf dem Telefon, wo er erwartet wird. Auf dem
+  unveränderten Baum (`HEAD`) gemessen identisch, also nicht von dieser
+  Änderung verursacht; die Ursache ist nicht untersucht. Auf dem Desktop ist er
+  im selben Zustand vorhanden.
+
+- **Der vollständige Coverage-Gate-Lauf (`bun run test`) kam nicht zu Ende.**
+  Die Maschine war während der Abnahme von fremder Arbeit gesättigt (Last bis
+  17 auf 12 Kernen), zwei volle Läufe brachen ab. Gemessen ist stattdessen: die
+  Suite mit **3524 pass, 3 skip, 0 fail** (3527 Tests, 420 Dateien) und alle
+  acht neuen Quelldateien mit **0 ungedeckten Funktionen** in einem Scope, der
+  jede Suite einschließt, die sie berührt (92 Tests grün).
 
 ## v0.30.2
 Released 2026-11-14.
