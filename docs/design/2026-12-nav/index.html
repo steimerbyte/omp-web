@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>omp-web — Navigation-Redesign-Mocks 2026-12</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+  :root {
+    color-scheme: dark;
+    --page: #08090b;
+    --bg: #121212;
+    --fg: #ededed;
+    --muted: #ffffff80;
+    --faint: #ffffff4d;
+    --border: #ffffff14;
+    --mint: #34e3a0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--page);
+    color: var(--fg);
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  header {
+    border-bottom: 1px solid var(--border);
+    padding: 28px 32px 24px;
+    background: var(--bg);
+  }
+  header h1 {
+    font-family: "Stack Sans Notch", sans-serif;
+    font-weight: 300;
+    font-size: 30px;
+    letter-spacing: 0;
+  }
+  header p {
+    margin-top: 8px;
+    color: var(--muted);
+    max-width: 720px;
+  }
+  header .mono {
+    font-family: "Geist Mono", monospace;
+    font-size: 11px;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: var(--faint);
+    margin-top: 12px;
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 16px 32px;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    background: #121212cc;
+    backdrop-filter: blur(16px);
+    z-index: 10;
+  }
+  nav a {
+    font-family: "Geist Mono", monospace;
+    font-size: 11px;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 0;
+    transition: color .3s cubic-bezier(.16,1,.3,1),
+                border-color .3s cubic-bezier(.16,1,.3,1);
+  }
+  nav a:hover { color: var(--fg); border-color: #ffffff29; }
+  main { padding: 32px; display: flex; flex-direction: column; gap: 48px; }
+  section { border: 1px solid var(--border); background: var(--bg); }
+  section > h2 {
+    font-family: "Geist Mono", monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: #ffffffb3;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    background: #ffffff05;
+  }
+  section .frame { padding: 16px; }
+  section img { display: block; width: 100%; height: auto; border: 1px solid var(--border); }
+  section .note {
+    padding: 0 16px 14px;
+    color: var(--muted);
+    font-size: 13px;
+    max-width: 860px;
+  }
+  .mobile-pair { display: flex; gap: 32px; align-items: flex-start; }
+  .mobile-pair > div { flex: 0 0 320px; }
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 20px 32px 32px;
+    color: var(--faint);
+    font-family: "Geist Mono", monospace;
+    font-size: 11px;
+    letter-spacing: 0.6px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    nav a { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>omp-web — Navigation-Redesign-Mocks 2026-12</h1>
+  <p>Ein Navigationsmodell pro Größe — Desktop Rail + Sidebar + Header, Portrait Sidebar
+     als Overlay, Handy Bottom-Bar —, sodass jede Fläche genau eine Aufgabe hat und der
+     Header nicht mehr waagerecht scrollt. Anforderungen und Ist-Messungen stehen in
+     <a href="BRIEF.md" style="color:var(--mint)">BRIEF.md</a>, die Empfehlungen in
+     <a href="gen/DECISIONS.md" style="color:var(--mint)">gen/DECISIONS.md</a>, das
+     vollständige Modell in <a href="NAV-DESIGN.md" style="color:var(--mint)">NAV-DESIGN.md</a>.</p>
+  <div class="mono">// 2026-12 · desktop 1440×900 · portrait 1080×1920 · mobil 390×844 · png @2x unter png/ //</div>
+</header>
+
+<nav>
+  <a href="#desktop">Desktop (1440×900)</a>
+  <a href="#handy">Handy (390×844)</a>
+  <a href="#portrait">Portrait (1080×1920)</a>
+  <a href="#varianten">Varianten-Board</a>
+  <a href="NAV-DESIGN.md">Nav-Design</a>
+</nav>
+
+<main>
+
+<section id="desktop">
+  <h2>// Desktop (1440×900) — Rail, Sidebar, Header, Aktionen, Status //</h2>
+  <div class="frame"><img src="chat-desktop.svg" alt="D1 Chat Desktop: Rail, Sidebar, Header 1440×900"></div>
+  <p class="note">D1 Normalfall: 48 px Rail, 300 px Sidebar mit Sticky-Headern
+     (BOTS / PROJECTS / EXPLORER), 48 px Header mit Kontext, Titel, zwei primären
+     Aktionen, „⋯" und Status-Chip. Keine horizontale Scroll-Zone.</p>
+  <div class="frame"><img src="projects-desktop.svg" alt="D2 Projects Desktop: Header-Slots und Sidebar 1440×900"></div>
+  <p class="note">D2 Projects: gleiche Header-Slots im anderen Kontext (Breadcrumb
+     statt Chat-Titel), Sidebar unverändert mit aktiver Projektzeile und Mint-Kante.</p>
+  <div class="frame"><img src="session-menu-desktop.svg" alt="D3 Session-Aktionen-Menü offen 1440×900"></div>
+  <p class="note">D3 „⋯"-Popover ersetzt die fünf Dauertextknöpfe: Vollständiger
+     Verlauf, Titel generieren, Branches, Terminal, System — mit ⌘K-Hinweis, nicht
+     als einziger Weg.</p>
+  <div class="frame"><img src="status-desktop.svg" alt="D4 Status-Panel offen 1440×900"></div>
+  <p class="note">D4 Status-Popover am Chip: zwei Gruppen (SYSTEM: CPU/RAM/GPU;
+     SESSION: Tokens, Kosten, Context), 44-px-Zeilen, Einheiten tabellarisch in Mono.</p>
+  <div class="frame"><img src="sidebar-collapsed-desktop.svg" alt="D5 Sidebar eingeklappt, nur Rail 1440×900"></div>
+  <p class="note">D5 eingeklappte Sidebar: nur die Rail bleibt, der Chat gewinnt 300 px;
+     der Toggle sitzt am Sidebar-Kopf bzw. in der Rail.</p>
+  <div class="frame"><img src="chat-desktop-light.svg" alt="D1 Chat Desktop in Light 1440×900"></div>
+  <p class="note">Light-Variante von D1: gleiche Grammatik, Hairlines und Mint in der
+     hellen Palette — Radius 0 und Mono-Eyebrows bleiben.</p>
+</section>
+
+<section id="handy">
+  <h2>// Handy (390×844) — Bottom-Bar, „⋯", Status-Sheet, Drawer //</h2>
+  <div class="frame mobile-pair">
+    <div><img src="chat-mobile-nav.svg" alt="M1 Chat mobil: kompakter Header und Bottom-Bar 390×844"></div>
+    <div><img src="mobile-nav-open.svg" alt="M2 Handy-Navigation offen: Bottom-Bar und Sheet 390×844"></div>
+  </div>
+  <p class="note">M1 Chat: 44-px-Header mit Zurück/Kontext, Titel (Ellipsis), „⋯" und
+     Stats-Chip; unten die Bottom-Bar mit Chat, Projects, Kalender, Bots, Mehr.
+     M2: „Mehr" öffnet das Sheet mit Scheduled, Skills, Newsletters, Stats, Settings —
+     die Alternative (Schubfach) steht daneben als Variante.</p>
+  <div class="frame mobile-pair">
+    <div><img src="status-sheet-mobile.svg" alt="M3 Status-Sheet am Handy 390×844"></div>
+    <div><img src="sidebar-drawer-mobile.svg" alt="M4 Sidebar-Drawer mit Explorer am Handy 390×844"></div>
+  </div>
+  <p class="note">M3 Status-Sheet: dieselben zwei Gruppen wie D4, vom Chip geöffnet,
+     volle Breite, Safe-Area unten. M4 Drawer: Sidebar als 280-px-Overlay mit
+     Workspace-Kopf, globaler Suche und Explorer im selben Scroll.</p>
+</section>
+
+<section id="portrait">
+  <h2>// Portrait (1080×1920) — Sidebar als Overlay //</h2>
+  <div class="frame"><img src="portrait-overlay.svg" alt="P1 Portrait 1080×1920: Sidebar als Overlay"></div>
+  <p class="note">P1: Rail 48 px fix, Sidebar als 300-px-Overlay über dem Chat, Header
+     einzeilig; der Chat behält ≥ 60 % der Breite. Die 1015-px-Topleiste entfällt.</p>
+</section>
+
+<section id="varianten">
+  <h2>// Varianten-Board A–F //</h2>
+  <div class="frame"><img src="variants.svg" alt="V1 Varianten-Board für Entscheidungen A–F"></div>
+  <p class="note">V1 stellt die Alternativen je Entscheidung nebeneinander (A Handy-Nav,
+     B Header-Aktionen, C Rail, D Sidebar, E Stats, F Portrait); ★ markiert die
+     Empfehlung aus gen/DECISIONS.md. Der Owner entscheidet.</p>
+</section>
+
+</main>
+
+<footer>
+  Fonts: Stack Sans Notch · Inter · Geist Mono (OFL, lokal unter fonts/) — kein CDN.
+  Generator-Skripte unter gen/ (python3, svgkit.py). PNG @2x unter png/.
+</footer>
+
+</body>
+</html>
