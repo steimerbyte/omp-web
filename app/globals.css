@@ -334,7 +334,11 @@ body::after {
    animates, so nothing here costs a frame, and `prefers-reduced-motion` has
    nothing to switch off. */
 :root {
-  --dither-dot: radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--text) 6%, transparent) 1px, transparent 1.6px);
+  /* OpenScale (2026-12-09): der Nothing-Dither ist aus den Mocks gestrichen.
+     Die Token bleibt (eine Definition, Theme-Tests sitzen), aber jede Fläche
+     malt nichts mehr: kein Dither auf dunkel und hell. Wer die Textur
+     zurueckwill, stellt den Verlauf hier her — nicht an den Einzel-flaechen. */
+  --dither-dot: none;
   --dither-tile: 4px 4px;
 }
 

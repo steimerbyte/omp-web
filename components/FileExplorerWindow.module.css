@@ -46,8 +46,7 @@
 .backdrop {
   position: fixed;
   inset: 0;
-  /* Kurzform wuerde das Punktmuster von `dot-field` (globals.css)
-     loeschen; der Schleier bleibt derselbe. */
+  /* OpenScale: `dot-field` steht auf `none`; der Schleier bleibt derselbe. */
   background-color: rgba(0, 0, 0, 0.6);
 }
 
