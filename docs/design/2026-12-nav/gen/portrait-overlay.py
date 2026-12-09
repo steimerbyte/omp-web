@@ -9,10 +9,13 @@ from svgkit import *
 
 W, HGT = 1080, 1920
 RAIL, HEAD, SB = 48, 48, 300
-CHAT_X, CHAT_W = RAIL, W - RAIL              # 48, 1032
-VIS_X, VIS_W = RAIL + SB, W - RAIL - SB      # 348, 732  (>= 60 % = 648)
-COL_X, COL_W = 376, 676                      # Transkript-Spalte, 28 px Rand
-COL_R = COL_X + COL_W                        # 1052
+# Overlay, nicht Push: der Chat behält seine volle Breite (1032 px); die
+# Sidebar liegt DARÜBER und verdeckt nur die linke Spalte.
+CHAT_X, CHAT_W = RAIL, W - RAIL              # 48, 1032  (Chat bleibt voll)
+COL_X = CHAT_X + 28                          # 76  (Transkript-Spalte)
+COL_R = W - 28                               # 1052
+COL_W = COL_R - COL_X                        # 976
+VIS_X, VIS_W = RAIL + SB, W - RAIL - SB      # 348, 732 (sichtbar hinter Drawer)
 
 
 def glyph_panel(cx, cy, col=MINT, sw=1.3):
@@ -45,7 +48,7 @@ s.append(mono_label(COL_R, 182, "LIVE · NAVIGATOR", fill=FAINT, size=9,
                     anchor="end"))
 s.append(hairline(COL_X, 196, COL_R, 196))
 
-s.append(user_msg(620, 214, 432, 112, "DU · 14:22",
+s.append(user_msg(COL_R - 432, 214, 432, 112, "DU · 14:22",
                   ["Die Topleiste scrollt auf vertikalen",
                    "Screens. Bitte Sidebar als Overlay,",
                    "Header einzeilig."]))
@@ -61,7 +64,8 @@ for i, (num, txt) in enumerate([
     s.append(t(COL_X, 432 + i * 28, num, fill=MINT, size=10, family=MONO,
                ls=0.6))
     s.append(t(COL_X + 38, 432 + i * 28, txt, fill=MUTED, size=14))
-s.append(t(COL_X, 524, "Der Chat behält 732 px, also 67,8 % der Breite.",
+s.append(t(COL_X, 524,
+           "Overlay offen: Chat 1032 px (95,6 %), sichtbar 732 px (67,8 %).",
            fill=MUTED, size=14))
 
 s.append(panel(COL_X, 548, COL_W, 208,
@@ -79,7 +83,7 @@ s.append(t(COL_X, 792,
            "Kein horizontales Scrollen mehr — der Header bleibt in einer Zeile.",
            fill=MUTED, size=14))
 
-s.append(user_msg(852, 818, 200, 88, "DU · 14:24", ["Und der Explorer?"]))
+s.append(user_msg(COL_R - 200, 818, 200, 88, "DU · 14:24", ["Und der Explorer?"]))
 
 s.append(eyebrow(COL_X, 938, "NAVIGATOR", size=10))
 s.append(t(COL_X, 974,
@@ -103,7 +107,7 @@ s.append(t(COL_X, 1218,
            fill=MUTED, size=14))
 s.append(t(COL_X, 1242, "Sidebar offen ist.", fill=MUTED, size=14))
 
-s.append(user_msg(596, 1272, 456, 88, "DU · 14:26",
+s.append(user_msg(COL_R - 456, 1272, 456, 88, "DU · 14:26",
                   ["Und die Rail auf Touch? Acht Icons sind zu viel."]))
 
 s.append(eyebrow(COL_X, 1392, "NAVIGATOR", size=10))
@@ -130,13 +134,14 @@ s.append(t(COL_X + 18, 1810, "Nachricht an den Agenten …", fill=FAINT,
 s.append(mono_label(COL_X + 18, 1844,
                     "Shift+Enter Zeilenumbruch · / Befehle", fill=FAINT,
                     size=9))
-s.append(mono_label(984, 1844, "V4 · 128K", fill=FAINT, size=9,
+s.append(mono_label(COL_R - 68, 1844, "V4 · 128K", fill=FAINT, size=9,
                     anchor="end"))
-s.append(rect(1000, 1796, 40, 40, fill=MINT, stroke="none"))
-s.append(glyph_chevron(1020, 1816, col=INK, sw=1.6, direction="right"))
+s.append(rect(COL_R - 52, 1796, 40, 40, fill=MINT, stroke="none"))
+s.append(glyph_chevron(COL_R - 32, 1816, col=INK, sw=1.6, direction="right"))
 
 # ---- overlay state: scrim, wafer, chrome --------------------------------
-s.append(scrim(W, HGT, 0.45))
+s.append(f'<rect x="{CHAT_X}" y="{HEAD}" width="{CHAT_W}" height="{HGT - HEAD}" '
+         f'fill="#000000" opacity="0.45"/>')
 s.append(wafer(420, 1660, 180, 60, rot=90, opacity=0.14, blur=40))
 
 # rail
@@ -235,12 +240,13 @@ s.append(t(88, 1851, "omp", size=13, weight=500))
 s.append(mono_label(332, 1851, "Tenant", fill=FAINT, size=9, anchor="end"))
 s.append(mono_label(64, 1886, "Sidebar 300 px · Overlay", fill=FAINT, size=9))
 
-# ---- measurement note: chat 1080 - 48 - 300 = 732 px = 67,8 % -----------
+# ---- Messung: Overlay, nicht Push. Chat bleibt 1032 px (95,6 %), sichtbar
+# hinter dem Drawer 732 px (67,8 %) — beide groesser als 60 % (648 px).
 s.append(hairline(VIS_X, 1904, W, 1904, color=BORDER_STRONG))
 s.append(hairline(VIS_X, 1899, VIS_X, 1909, color=BORDER_STRONG))
 s.append(hairline(W - 1, 1899, W - 1, 1909, color=BORDER_STRONG))
-s.append(mono_label(714, 1896, "CHAT 732 PX ≥ 60 %", fill=FAINT, size=9,
-                    anchor="middle"))
+s.append(mono_label(714, 1896, "OVERLAY OFFEN: CHAT 1032 PX (95,6 %), SICHTBAR 732 PX (67,8 %)",
+                    fill=FAINT, size=9, anchor="middle"))
 s.append(mono_label(COL_X, 1896, "P1 · 1080×1920 · Entscheidung F",
                     fill=FAINT, size=9))
 

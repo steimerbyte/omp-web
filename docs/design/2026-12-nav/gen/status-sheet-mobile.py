@@ -98,7 +98,7 @@ s.append(stats_panel(12, 486, 366, system_rows=[
     ("GPU", "3%", FG, 3),
 ], session_rows=[
     ("Tokens", "128.4K", FG, None),
-    ("Kosten", "0,42 €", FG, None),
+    ("Kosten", "$0.42", FG, None),
     ("Context", "18%", MINT, 18),
 ]))
 
