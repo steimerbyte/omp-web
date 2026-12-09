@@ -1,23 +1,119 @@
 .page {
+  position: relative;
   min-height: 100dvh;
-  display: grid;
-  place-items: center;
+  display: flex;
+  flex-direction: column;
   padding: 24px;
+  overflow: hidden;
+  /* `background-color`, nicht die Kurzform: die Punktflaeche kommt aus
+     `dot-field` in `globals.css` — eine Definition fuer Login, Recover,
+     leeren Chat und Dialog-Hintergrund. */
   background-color: var(--bg);
-  /* Die Punktflaeche kommt aus `dot-field` in `globals.css` — eine Definition
-     fuer Login, Recover, leeren Chat und Dialog-Hintergrund. */
   color: var(--text);
   font-family: var(--font-body);
 }
 
+/* Die zwei vertikalen Rahmen-Linien des Mocks, auf 11 % der Breite. Auf
+   Telefonen entfallen sie: dort laegen sie 16 px vom Rand und wuerden als
+   doppelter Rand gelesen. */
+.rails {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--border), var(--border)) left 11vw / 1px 100% no-repeat,
+    linear-gradient(var(--border), var(--border)) right 11vw / 1px 100% no-repeat;
+}
+
+.frame {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 960px);
+  margin: auto;
+}
+
+.wafer {
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  rotate: -10deg;
+  width: min(600px, 90vw);
+  aspect-ratio: 2 / 1;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.topMeta {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 56px 0 48px;
+  text-align: center;
+}
+
+/* Stack Sans Notch 300 ist die Display-Ebene; 36 px haelt die Groesse der
+   frueheren Seite (und `lib/theme-dither.test.mjs`) fest, mobil 28 px. */
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.lead {
+  margin: 0;
+  max-width: 42ch;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Eck-Klammern und Platte sind zwei Knoten: die Platte clippt ihre Scanline
+   (`overflow: hidden`), die Klammern des Utils liegen auf dem Rahmen. */
+.plateFrame {
+  position: relative;
+  width: min(100%, 420px);
+  margin: 0 auto;
+}
+
 .card {
+  position: relative;
   width: 100%;
-  max-width: 470px;
-  padding: 26px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-panel);
+  border: 1px solid var(--border-strong);
+  border-radius: 0;
   background: var(--bg-panel);
 }
+
+.strip { height: 36px; }
+
+.stripStatus {
+  display: inline-flex;
+  align-items: center;
+  margin-left: auto;
+}
+
+.body { padding: 24px; }
 
 /* Eine Scanline faehrt dreimal durch die Karte und ruht dann.
  *
@@ -298,185 +394,104 @@
   .scanline::after { animation: none; }
 }
 
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 18px;
-}
-
-/* Doto ab 36 px ist die Anzeige-Ebene der Nothing-Typografie; darunter bleibt
-   Doto unlesbar und die Hierarchie erledigt Space Grotesk. Der Titel ist der
-   einzige Anzeige-Moment dieser Seite — die Karte selbst traegt keine Groesse
-   mehr als die ihres Inhalts, und `login-motion.test.mjs` haelt weiter fest,
-   dass sie ihre Box waehrend der Scanline nicht aendert. */
-.title {
-  margin: 0 0 14px;
-  font-family: var(--font-display);
-  font-size: 36px;
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.01em;
-}
-
-.lead, .aside, .error {
-  margin: 0 0 12px;
-  font-size: 12px;
-  line-height: 1.6;
-}
-
-.lead { color: var(--text-muted); }
-.aside { color: var(--text-dim); }
-.error { color: var(--danger); }
-
-.lead code {
-  padding: 1px 4px;
-  border-radius: 4px;
-  background: var(--bg-subtle);
-  color: var(--text);
-}
-
-.aside a {
-  color: var(--accent);
-  text-decoration: none;
-}
-
-.aside a:hover { color: var(--accent-hover); text-decoration: underline; }
 
 .field {
   display: block;
-  margin-bottom: 12px;
+  margin-bottom: 16px;
 }
 
 .field > span {
   display: block;
-  margin-bottom: 5px;
+  margin-bottom: 6px;
   font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: .08em;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .8px;
   text-transform: uppercase;
   color: var(--text-muted);
 }
 
 /* The reveal button sits inside the field, so the border wraps both. */
-.control {
-  display: flex;
-  align-items: stretch;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-control);
-  background: var(--bg);
-  overflow: hidden;
-}
-
-.control:focus-within { border-color: var(--accent); }
-
-/* The username field has no inner button, so the wrapper is the whole control.
- * Same tokens as `.control` — using `--bg` on both means the input reads as a
- * well inside the card in light and in dark, because `--bg` is the page colour
- * and `--bg-panel` is the card colour in either scheme. */
-.fieldGroup {
-  border: 1px solid var(--border);
-  border-radius: var(--radius-control);
-  background: var(--bg);
-  overflow: hidden;
-}
-
-/* `.input` sizes itself with `flex`, which does nothing here — this wrapper is
- * a block, not a flex row. Give it the same 36px the `.control` row produces so
- * both fields come out the same height. */
-.fieldGroup > .input {
-  display: block;
-  width: 100%;
-}
-
-.fieldGroup:focus-within { border-color: var(--accent); }
-
-/* Der Rahmen der beiden Feld-Wrapper wechselt auf Fokus die Farbe. Ohne
-   Übergang schnappt er; 120 ms auf der Standardkurve ist derselbe Takt wie
-   jeder Hover in der App. */
 .control,
 .fieldGroup {
+  display: flex;
+  align-items: stretch;
+  height: 38px;
+  border: 1px solid var(--border);
+  border-radius: 0;
+  background: var(--bg);
+  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.35);
+  overflow: hidden;
   transition: border-color var(--duration-hover) var(--ease-standard);
+}
+
+/* Fokus ist ein 1-px-Weiss-Ring mit 2 px Abstand, kein Glow. */
+.control:focus-within,
+.fieldGroup:focus-within {
+  border-color: var(--border-strong);
+  outline: 1px solid var(--text);
+  outline-offset: 2px;
 }
 
 .input {
   flex: 1;
   min-width: 0;
-  height: 36px;
-  padding: 0 10px;
+  height: 100%;
+  padding: 0 12px;
   border: 0;
   background: transparent;
   color: var(--text);
-  font: 12px var(--font-mono);
+  font: 13px var(--font-mono);
 }
 
 .input:focus { outline: none; }
 .input:disabled { opacity: .6; }
+.input::placeholder { color: var(--text-dim); }
 
 .reveal {
   flex: none;
-  padding: 0 10px;
+  padding: 0 12px;
   border: 0;
   border-left: 1px solid var(--border);
   background: transparent;
   color: var(--text-dim);
   cursor: pointer;
-  font: 650 10px var(--font-mono);
-  letter-spacing: .08em;
+  font: 500 10px var(--font-mono);
+  letter-spacing: .8px;
   text-transform: uppercase;
   transition: color var(--duration-hover) var(--ease-standard);
 }
 
 .reveal:hover { color: var(--text); }
+.reveal:focus-visible { outline: 1px solid var(--text); outline-offset: -1px; }
 
+/* Die gestufte weisse Platte kommt aus `.os-btn-primary`; hier steht nur die
+   Breite. */
 .primary {
-  display: block;
   width: 100%;
-  height: 36px;
-  margin-bottom: 14px;
-  border: 1px solid var(--accent);
-  border-radius: 999px;
-  background: var(--accent);
-  color: var(--bg);
-  cursor: pointer;
-  font: 700 11px var(--font-mono);
-  line-height: 34px;
-  letter-spacing: .08em;
-  text-transform: uppercase;
-  text-align: center;
-  text-decoration: none;
+  height: 40px;
 }
 
-/* Ein deaktivierter Accent-Knopf ist kein halbtransparenter Accent, sondern
- * eine gedaempfte Flaeche. `opacity: .5` ueber #0a0a0a bzw. #fff ergab
- * rgb(128,128,128) — genau das Grau, das auf dem Login-Screenshot als Fehler
- * gelesen wurde. Die Palette-Mitglieder sind --bg-hover (Flaeche), --border
+/* Ein deaktivierter Knopf ist eine gedaempfte Flaeche, kein halbtransparenter
+ * Primaer-Knopf. Die Palette-Mitglieder sind --bg-hover (Flaeche), --border
  * (Rahmen) und --text-dim (Schrift). */
 .primary:disabled {
   cursor: not-allowed;
-  border-color: var(--border);
   background: var(--bg-hover);
   color: var(--text-dim);
 }
 
-/* A rejected attempt replays the same press the 401 fallback page uses, but
-   tinted with the theme's danger colour and with a short recoil at the end so
-   it reads as "no" rather than as another attempt. The key on the button in
-   page.tsx remounts the node per rejection, which is what restarts the
+/* A rejected attempt sniffles the plate red and recoils; the key on the
+   button in page.tsx remounts the node per rejection, which restarts the
    animation instead of letting it sit already-finished after the first miss.
-
-   360 ms (`--duration-alert`) statt 480: die Rückweisung erzählt Hinschlagen
-   und Zurückfedern in zwei Schlägen, und 480 ms ließen den nächsten Versuch
-   spürbar warten. `background-color`, nie `background` — die Kurzform würde
-   ein `background-image` löschen, das ein anderes Theme hier später setzt. */
+ * `background-color`, nie `background` — die Kurzform würde ein
+ * `background-image` löschen, das ein anderes Theme hier später setzt. */
 .rejected {
   animation: login-reject var(--duration-alert) var(--ease-standard);
 }
 @keyframes login-reject {
   0% {
-    background-color: var(--accent);
-    border-color: transparent;
+    background-color: var(--text);
     transform: scale(1);
   }
   35% {
@@ -487,10 +502,58 @@
     transform: scale(1.02);
   }
   100% {
-    background-color: var(--accent);
+    background-color: var(--text);
     transform: scale(1);
   }
 }
 @media (prefers-reduced-motion: reduce) {
   .rejected { animation-duration: 1ms; }
+}
+
+.error {
+  min-height: 16px;
+  margin: 0 0 12px;
+  color: var(--danger);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.aside {
+  margin: 16px 0 0;
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.aside a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.aside a:hover { color: var(--text); text-decoration: underline; }
+
+.foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 56px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .8px;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+@media (max-width: 640px) {
+  .page { padding: 16px; }
+  .rails { display: none; }
+  .hero { padding: 40px 0 32px; }
+  .title { font-size: 28px; }
+  .topMeta { display: none; }
+  .body { padding: 20px; }
+  .foot { flex-direction: column; gap: 6px; margin-top: 40px; }
 }

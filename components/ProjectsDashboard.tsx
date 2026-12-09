@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState, type CSSProperties } from "react";
 import { Reveal } from "@/components/motion/Reveal";
 import { useI18n } from "@/hooks/useI18n";
 import { useProjectSizes } from "@/hooks/useProjectSizes";
@@ -11,6 +11,19 @@ import { PriorityFilterBar } from "./projects/PriorityFilterBar";
 import { ProjectGrid, ProjectGridSkeleton } from "./projects/ProjectGrid";
 import { encodeFilePathForApi } from "@/lib/file-paths";
 import type { PriorityDef, PriorityId, ProjectSizeEntry, ProjectView } from "@/lib/projects-schema";
+
+/** A failed action, said once: hairline, 10 % danger fill, no radius. */
+const ALERT_STYLE: CSSProperties = {
+  fontFamily: "var(--font-mono)",
+  fontSize: 11,
+  letterSpacing: "0.2px",
+  color: "var(--danger)",
+  background: "color-mix(in srgb, var(--danger) 10%, transparent)",
+  border: "1px solid var(--danger)",
+  borderRadius: 0,
+  padding: "7px 11px",
+  marginBottom: 10,
+};
 
 /**
  * The projects dashboard.
@@ -270,42 +283,51 @@ export function ProjectsDashboard({
       // greps for visible text cannot tell this apart from the sidebar's own
       // "Search projects & sessions" filter.
       data-projects-dashboard=""
-      style={{ height: "100%", overflowY: "auto", display: "flex", flexDirection: "column" }}
+      style={{
+        position: "relative",
+        /* The wafer is a negative-z child of the dashboard's own stacking
+           context, so it sits above the page ground and behind every panel
+           and card without a wrapper element. */
+        isolation: "isolate",
+        height: "100%",
+        overflowY: "auto",
+        display: "flex",
+        flexDirection: "column",
+        background: "var(--bg)",
+      }}
     >
+      {/* The one wafer for this screen: light at the panel edge, never a hero
+          surface. */}
+      <div
+        className="os-wafer"
+        aria-hidden="true"
+        style={{ top: -160, right: -60, width: 560, height: 420, zIndex: -1 }}
+      />
       <DashboardTopbar
         projectCount={projects?.length ?? 0}
         chatCount={chatCount}
+        query={query}
+        onQueryChange={setQuery}
         canCreate={isAdmin}
         loading={projects === null}
         onNewProject={() => setShowNew(true)}
       />
 
-      <div style={{ padding: "0 24px 10px" }}>
+      <div style={{ padding: "14px 24px 10px" }}>
         {notice ? (
-          <Reveal
-            role="alert"
-            style={{
-              fontSize: 12,
-              color: "var(--danger)",
-              background: "var(--bg-panel)",
-              border: "1px solid var(--danger)",
-              borderRadius: 7,
-              padding: "7px 11px",
-              marginBottom: 10,
-            }}
-          >
+          <Reveal role="alert" style={ALERT_STYLE}>
             {notice}
           </Reveal>
         ) : null}
 
         {error ? (
-          <Reveal role="alert" style={{ fontSize: 12, color: "var(--danger)", padding: "7px 0" }}>
+          <Reveal role="alert" style={ALERT_STYLE}>
             {t("projects.error")}
           </Reveal>
         ) : null}
 
         {sizeError ? (
-          <Reveal role="alert" style={{ fontSize: 12, color: "var(--danger)", padding: "7px 0" }}>
+          <Reveal role="alert" style={ALERT_STYLE}>
             {t("projects.sizeErrorNotice")}
           </Reveal>
         ) : null}
@@ -314,8 +336,6 @@ export function ProjectsDashboard({
           priorities={priorities}
           activeId={activePriority}
           onActiveChange={setActivePriority}
-          query={query}
-          onQueryChange={setQuery}
           counts={counts}
           loading={projects === null}
         />

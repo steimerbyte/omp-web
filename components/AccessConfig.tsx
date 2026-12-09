@@ -238,7 +238,7 @@ export function AccessConfig() {
             <div style={{ display: "flex", gap: 8 }}>
               <button
                 type="button"
-                className={styles.primaryButton}
+                className="os-btn-primary" style={{ height: 34 }}
                 disabled={!canSaveUsername}
                 onClick={() => void saveUsername()}
               >
@@ -299,7 +299,7 @@ export function AccessConfig() {
                   Remove password
                 </button>
               )}
-              <button type="button" className={styles.primaryButton} disabled={!canSavePassword} onClick={() => void savePassword()}>
+              <button type="button" className="os-btn-primary" style={{ height: 34 }} disabled={!canSavePassword} onClick={() => void savePassword()}>
                 {busy ? "Saving…" : "Save password"}
               </button>
             </div>

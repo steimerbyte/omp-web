@@ -326,7 +326,7 @@ export function UsersConfig() {
             </span>
             <button
               type="button"
-              className={styles.primaryButton}
+              className="os-btn-primary" style={{ height: 34 }}
               disabled={!canCreate}
               onClick={() => {
                 void (async () => {
@@ -383,7 +383,7 @@ export function UsersConfig() {
                 <button type="button" className={styles.dangerButton} disabled={busy} onClick={() => setPending(null)}>Cancel</button>
                 <button
                   type="button"
-                  className={styles.primaryButton}
+                  className="os-btn-primary" style={{ height: 34 }}
                   disabled={busy}
                   onClick={() => {
                     const target = pending;

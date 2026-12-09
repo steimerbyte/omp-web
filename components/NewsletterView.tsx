@@ -108,12 +108,12 @@ const inputStyle = {
   width: "100%",
   minWidth: 0,
   padding: "6px 8px",
-  fontSize: 13,
-  fontFamily: "inherit",
+  fontSize: 12,
+  fontFamily: "var(--font-mono)",
   color: "var(--text)",
   background: "var(--bg)",
   border: "1px solid var(--border)",
-  borderRadius: 7,
+  borderRadius: 0,
   boxSizing: "border-box" as const,
 };
 
@@ -127,32 +127,46 @@ const DEFAULT_NEWSLETTER_CRON = "0 8 * * 1";
 
 const labelStyle = {
   display: "block",
-  fontSize: 11,
+  fontSize: 9.5,
+  fontFamily: "var(--font-mono)",
+  letterSpacing: "0.6px",
+  textTransform: "uppercase" as const,
   color: "var(--text-muted)",
   marginBottom: 4,
 };
 
 const secondaryButton = {
-  padding: "5px 10px",
-  fontSize: 12,
-  fontFamily: "inherit",
+  height: 28,
+  padding: "0 11px",
+  fontSize: 11.5,
+  fontFamily: "var(--font-body, inherit)",
   cursor: "pointer",
   border: "1px solid var(--border)",
   background: "none",
-  color: "var(--text)",
-  borderRadius: 6,
+  color: "var(--text-muted)",
+  borderRadius: 0,
 } as const;
 
+/** Die weisse Platte: der eine Primaerknopf der Ansicht. */
 const primaryButton = {
-  padding: "6px 12px",
+  height: 30,
+  padding: "0 14px",
   fontSize: 12,
-  fontWeight: 550,
-  fontFamily: "inherit",
+  fontWeight: 500,
+  fontFamily: "var(--font-body, inherit)",
   cursor: "pointer",
-  border: "1px solid var(--accent)",
-  background: "var(--accent)",
+  border: "none",
+  background: "var(--text)",
   color: "var(--bg)",
-  borderRadius: 7,
+  borderRadius: 0,
+} as const;
+
+/** Loeschen als Fehlerflaeche, nicht als solide rote Platte. */
+const dangerButton = {
+  ...secondaryButton,
+  color: "var(--danger)",
+  border: "1px solid color-mix(in srgb, var(--danger) 45%, transparent)",
+  background: "color-mix(in srgb, var(--danger) 12%, transparent)",
 } as const;
 
 export function NewsletterView() {
@@ -251,12 +265,13 @@ export function NewsletterView() {
           alignItems: "center",
           gap: 8,
           flexWrap: "wrap",
-          padding: "12px 16px",
+          padding: "14px 20px",
           borderBottom: "1px solid var(--border)",
+          background: "var(--bg-subtle)",
           flexShrink: 0,
         }}
       >
-        <h1 style={{ margin: 0, fontSize: 15, fontWeight: 600 }}>
+        <h1 style={{ margin: 0, fontFamily: "var(--font-display)", fontSize: 20, fontWeight: 300, letterSpacing: "-0.2px" }}>
           {selected ? selected.name : t("newsletters.title")}
         </h1>
         {selected && selected.topics.length > 0 ? (
@@ -265,11 +280,14 @@ export function NewsletterView() {
               <span
                 key={topic}
                 style={{
-                  padding: "1px 8px",
-                  fontSize: 11,
+                  padding: "1px 7px",
+                  fontFamily: "var(--font-mono)",
+                  fontSize: 9,
+                  letterSpacing: "0.5px",
+                  textTransform: "uppercase",
                   color: "var(--text-muted)",
                   border: "1px solid var(--border)",
-                  borderRadius: 999,
+                  borderRadius: 0,
                 }}
               >
                 {topic}
@@ -308,7 +326,7 @@ export function NewsletterView() {
               <button
                 type="button"
                 onClick={() => { setActionError(null); setDialog({ mode: "edit", newsletter: selected, confirmingDelete: true }); }}
-                style={{ ...secondaryButton, color: "var(--danger)", borderColor: "var(--danger)" }}
+                style={dangerButton}
               >
                 {t("newsletters.delete")}
               </button>
@@ -318,12 +336,12 @@ export function NewsletterView() {
       </header>
 
       {selected ? (
-        <div style={{ padding: "6px 16px", fontSize: 12, color: "var(--text-muted)", borderBottom: "1px solid var(--border)", flexShrink: 0 }}>
-          {scheduleLine(selected.schedule)}
+        <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap", padding: "6px 20px", fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--text-muted)", background: "var(--bg-subtle)", borderBottom: "1px solid var(--border)", flexShrink: 0 }}>
+          <span className="os-num">{scheduleLine(selected.schedule)}</span>
           {/* Der Ordner steht hier, nicht nur im Dialog: "wo laeuft das" ist
               die Frage, die man sich beim Ansehen der Liste stellt. */}
           {runCwdLabel ? (
-            <span style={{ marginLeft: 8, fontFamily: "var(--font-mono, monospace)", fontSize: 11 }}>
+            <span style={{ marginLeft: "auto", fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--text-dim)" }}>
               {t("newsletters.cwd")}: {runCwdLabel}
             </span>
           ) : null}
@@ -331,17 +349,17 @@ export function NewsletterView() {
       ) : null}
 
       {actionError ? (
-        <p style={{ margin: 0, padding: "8px 16px", fontSize: 12, color: "var(--danger)" }} role="alert">
+        <p style={{ margin: 0, padding: "8px 20px", fontFamily: "var(--font-mono)", fontSize: 10.5, color: "var(--danger)", background: "color-mix(in srgb, var(--danger) 8%, transparent)", borderBottom: "1px solid color-mix(in srgb, var(--danger) 40%, transparent)" }} role="alert">
           {actionError}
         </p>
       ) : null}
       {runError ? (
-        <p style={{ margin: 0, padding: "8px 16px", fontSize: 12, color: "var(--warning, var(--danger))" }} role="alert">
+        <p style={{ margin: 0, padding: "8px 20px", fontFamily: "var(--font-mono)", fontSize: 10.5, color: "var(--warning)" }} role="alert">
           {runError}
         </p>
       ) : null}
 
-      <div style={{ flex: "1 1 auto", minHeight: 0, overflowY: "auto", padding: 16 }}>
+      <div style={{ flex: "1 1 auto", minHeight: 0, overflowY: "auto", padding: 20 }}>
         {list && list.length > 1 ? (
           <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: 12 }}>
             {list.map((entry) => (
@@ -352,7 +370,13 @@ export function NewsletterView() {
                 aria-pressed={entry.id === selected?.id}
                 style={{
                   ...secondaryButton,
-                  background: entry.id === selected?.id ? "color-mix(in srgb, var(--accent) 16%, transparent)" : "none",
+                  fontFamily: "var(--font-mono)",
+                  fontSize: 10,
+                  letterSpacing: "0.4px",
+                  textTransform: "uppercase",
+                  color: entry.id === selected?.id ? "var(--text)" : "var(--text-muted)",
+                  background: entry.id === selected?.id ? "var(--bg-selected)" : "none",
+                  borderColor: entry.id === selected?.id ? "var(--border-strong)" : "var(--border)",
                 }}
               >
                 {entry.name}
@@ -370,12 +394,12 @@ export function NewsletterView() {
           <div aria-busy="true" style={{ display: "flex", flexDirection: "column", gap: 12 }}>
             <Skeleton width="45%" height={20} />
             <Skeleton width="70%" height={13} />
-            <Skeleton height={110} radius={9} />
-            <Skeleton height={110} radius={9} />
+            <Skeleton height={110} radius={0} />
+            <Skeleton height={110} radius={0} />
           </div>
         ) : list !== null && list.length === 0 ? (
           <div data-newsletter-state="empty" style={{ maxWidth: 520 }}>
-            <p style={{ margin: 0, fontSize: 14, fontWeight: 550 }}>{t("newsletters.empty")}</p>
+            <p style={{ margin: 0, fontFamily: "var(--font-display)", fontSize: 19, fontWeight: 300 }}>{t("newsletters.empty")}</p>
             <p style={{ margin: "6px 0 12px", fontSize: 12, color: "var(--text-muted)", lineHeight: 1.5 }}>
               {t("newsletters.emptyHint")}
             </p>
@@ -400,7 +424,7 @@ export function NewsletterView() {
               <IssueCard issue={issue} nowMs={nowMs} />
             ) : (
               <div data-newsletter-state="no-issue" style={{ maxWidth: 520 }}>
-                <p style={{ margin: 0, fontSize: 14, fontWeight: 550 }}>{t("newsletters.noIssue")}</p>
+                <p style={{ margin: 0, fontFamily: "var(--font-display)", fontSize: 19, fontWeight: 300 }}>{t("newsletters.noIssue")}</p>
                 <p style={{ margin: "6px 0 0", fontSize: 12, color: "var(--text-muted)", lineHeight: 1.5 }}>
                   {t("newsletters.noIssueHint")}
                 </p>
@@ -409,7 +433,7 @@ export function NewsletterView() {
 
             {olderIssues.length > 0 ? (
               <section style={{ marginTop: 20 }}>
-                <h2 style={{ margin: "0 0 8px", fontSize: 12, fontWeight: 600, color: "var(--text-muted)" }}>
+                <h2 className="os-eyebrow" style={{ margin: "0 0 8px" }}>
                   {t("newsletters.history")}
                 </h2>
                 <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
@@ -419,7 +443,8 @@ export function NewsletterView() {
                     aria-pressed={issue === selected.issues[0]}
                     style={{
                       ...secondaryButton,
-                      background: issue === selected.issues[0] ? "color-mix(in srgb, var(--accent) 16%, transparent)" : "none",
+                      background: issue === selected.issues[0] ? "var(--bg-selected)" : "none",
+                      color: issue === selected.issues[0] ? "var(--text)" : "var(--text-muted)",
                     }}
                   >
                     {t("newsletters.newest")}
@@ -434,7 +459,8 @@ export function NewsletterView() {
                         aria-pressed={issue?.id === entry.id}
                         style={{
                           ...secondaryButton,
-                          background: issue?.id === entry.id ? "color-mix(in srgb, var(--accent) 16%, transparent)" : "none",
+                          background: issue?.id === entry.id ? "var(--bg-selected)" : "none",
+                          color: issue?.id === entry.id ? "var(--text)" : "var(--text-muted)",
                         }}
                       >
                         {Number.isNaN(day) ? entry.generatedAt : absoluteTime(day).slice(0, 10)}
@@ -492,42 +518,44 @@ export function NewsletterView() {
 function IssueCard({ issue, nowMs }: { issue: NewsletterIssue; nowMs: number }) {
   const { t } = useI18n();
   return (
-    <article data-newsletter-issue={issue.id}>
-      <div style={{ display: "flex", alignItems: "baseline", gap: 8, flexWrap: "wrap" }}>
-        <h2 style={{ margin: 0, fontSize: 14, fontWeight: 600 }}>
-          {issue.title ?? t("newsletters.latest")}
-        </h2>
-        <span style={{ fontSize: 11, color: "var(--text-dim)" }}>
+    <article data-newsletter-issue={issue.id} style={{ border: "1px solid var(--border)", background: "var(--bg-panel)" }}>
+      <div className="os-plate-strip" style={{ justifyContent: "space-between" }}>
+        <span>{t("newsletters.latest")}</span>
+        <span className="os-num" style={{ color: "var(--text-dim)" }}>
           {t("newsletters.generatedAt", { time: absoluteTime(Date.parse(issue.generatedAt) || nowMs) })}
         </span>
       </div>
-      {issue.intro ? (
-        <p style={{ margin: "6px 0 0", fontSize: 13, color: "var(--text-muted)", lineHeight: 1.5, maxWidth: "80ch" }}>
-          {issue.intro}
-        </p>
-      ) : null}
-      <div
-        style={{
-          marginTop: 12,
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
-          gap: 10,
-        }}
-      >
+      <div style={{ padding: "16px 18px 18px" }}>
+        {issue.title ? (
+          <h2 style={{ margin: 0, fontFamily: "var(--font-display)", fontSize: 21, fontWeight: 300, letterSpacing: "-0.3px" }}>
+            {issue.title}
+          </h2>
+        ) : null}
+        {issue.intro ? (
+          <p style={{ margin: "8px 0 0", fontSize: 13, color: "var(--text-muted)", lineHeight: 1.55, maxWidth: "80ch" }}>
+            {issue.intro}
+          </p>
+        ) : null}
+        <div
+          style={{
+            marginTop: 14,
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
+            gap: 1,
+            background: "var(--border)",
+            border: "1px solid var(--border)",
+          }}
+        >
         {issue.sections.map((section, index) => (
           <section
             key={`${section.topic}-${index}`}
             style={{
-              padding: "10px 12px",
-              border: "1px solid var(--border)",
-              borderRadius: 9,
+              padding: "12px 14px 14px",
               background: "var(--bg-panel)",
               minWidth: 0,
             }}
           >
-            <div style={{ fontSize: 10, fontWeight: 600, letterSpacing: "0.05em", textTransform: "uppercase", color: "var(--text-dim)" }}>
-              {section.topic}
-            </div>
+            <div className="os-eyebrow">{section.topic}</div>
             {section.headline ? (
               <h3 style={{ margin: "4px 0 0", fontSize: 13, fontWeight: 600 }}>{section.headline}</h3>
             ) : null}
@@ -549,7 +577,7 @@ function IssueCard({ issue, nowMs }: { issue: NewsletterIssue; nowMs: number }) 
                         href={item.url.trim()}
                         target="_blank"
                         rel="noopener noreferrer"
-                        style={{ fontSize: 11, color: "var(--accent)" }}
+                        style={{ fontSize: 11, color: "var(--text)", textDecoration: "underline", textUnderlineOffset: 3, textDecorationColor: "var(--border-strong)" }}
                       >
                         {t("newsletters.source")}
                       </a>
@@ -560,6 +588,7 @@ function IssueCard({ issue, nowMs }: { issue: NewsletterIssue; nowMs: number }) 
             ) : null}
           </section>
         ))}
+        </div>
       </div>
     </article>
   );
@@ -675,6 +704,7 @@ function NewsletterDialog({ newsletter, startConfirmingDelete, busy, error, home
           display: "flex",
           flexDirection: "column",
           overflow: "hidden",
+          borderRadius: 0,
         }}
       >
         <form
@@ -683,7 +713,7 @@ function NewsletterDialog({ newsletter, startConfirmingDelete, busy, error, home
           style={{ display: "flex", flexDirection: "column", minHeight: 0, flex: "1 1 auto" }}
         >
           <DialogHeader style={{ flexShrink: 0 }}>
-            <DialogTitle style={{ fontSize: 15, color: "var(--text)" }}>
+            <DialogTitle style={{ fontFamily: "var(--font-display)", fontSize: 18, fontWeight: 300, color: "var(--text)" }}>
               {newsletter ? t("newsletters.editTitle") : t("newsletters.new")}
             </DialogTitle>
             <DialogDescription style={{ fontSize: 12, color: "var(--text-muted)" }}>
@@ -872,7 +902,7 @@ function NewsletterDialog({ newsletter, startConfirmingDelete, busy, error, home
           >
             {confirmingDelete ? (
               <>
-                <div style={{ flexBasis: "100%", marginBottom: 2, fontSize: 12, fontWeight: 550, color: "var(--danger)" }}>
+                <div style={{ flexBasis: "100%", marginBottom: 2, fontFamily: "var(--font-mono)", fontSize: 10, letterSpacing: "0.4px", color: "var(--danger)" }}>
                   {t("newsletters.deleteConfirm", { name: newsletter?.name?.trim() || t("newsletters.title") })}
                 </div>
                 <div style={{ display: "flex", gap: 8, marginLeft: "auto", flexShrink: 0 }}>
@@ -888,18 +918,7 @@ function NewsletterDialog({ newsletter, startConfirmingDelete, busy, error, home
                     type="button"
                     onClick={() => { setConfirmingDelete(false); if (newsletter) void onDelete(newsletter.id); }}
                     disabled={busy}
-                    style={{
-                      padding: "6px 12px",
-                      fontSize: 12,
-                      fontWeight: 550,
-                      fontFamily: "inherit",
-                      cursor: busy ? "not-allowed" : "pointer",
-                      border: "1px solid var(--danger)",
-                      background: "var(--danger)",
-                      color: "var(--bg)",
-                      borderRadius: 7,
-                      opacity: busy ? 0.6 : 1,
-                    }}
+                    style={{ ...dangerButton, cursor: busy ? "not-allowed" : "pointer", opacity: busy ? 0.6 : 1 }}
                   >
                     {t("newsletters.deleteNewsletter")}
                   </button>
@@ -914,14 +933,9 @@ function NewsletterDialog({ newsletter, startConfirmingDelete, busy, error, home
                     disabled={busy}
                     style={{
                       flexShrink: 0,
-                      padding: "6px 12px",
-                      fontSize: 12,
-                      fontFamily: "inherit",
-                      cursor: busy ? "not-allowed" : "pointer",
-                      border: "1px solid var(--danger)",
+                      ...dangerButton,
                       background: "none",
-                      color: "var(--danger)",
-                      borderRadius: 7,
+                      cursor: busy ? "not-allowed" : "pointer",
                     }}
                   >
                     {t("newsletters.delete")}

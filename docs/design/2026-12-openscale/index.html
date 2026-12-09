@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>omp-web — OpenScale-Design-Mocks 2026-12</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+  :root {
+    color-scheme: dark;
+    --page: #08090b;
+    --bg: #121212;
+    --fg: #ededed;
+    --muted: #ffffff80;
+    --faint: #ffffff4d;
+    --border: #ffffff14;
+    --mint: #34e3a0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--page);
+    color: var(--fg);
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  header {
+    border-bottom: 1px solid var(--border);
+    padding: 28px 32px 24px;
+    background: var(--bg);
+  }
+  header h1 {
+    font-family: "Stack Sans Notch", sans-serif;
+    font-weight: 300;
+    font-size: 30px;
+    letter-spacing: 0;
+  }
+  header p {
+    margin-top: 8px;
+    color: var(--muted);
+    max-width: 720px;
+  }
+  header .mono {
+    font-family: "Geist Mono", monospace;
+    font-size: 11px;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: var(--faint);
+    margin-top: 12px;
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 16px 32px;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    background: #121212cc;
+    backdrop-filter: blur(16px);
+    z-index: 10;
+  }
+  nav a {
+    font-family: "Geist Mono", monospace;
+    font-size: 11px;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 0;
+    transition: color .3s cubic-bezier(.16,1,.3,1),
+                border-color .3s cubic-bezier(.16,1,.3,1);
+  }
+  nav a:hover { color: var(--fg); border-color: #ffffff29; }
+  main { padding: 32px; display: flex; flex-direction: column; gap: 48px; }
+  section { border: 1px solid var(--border); background: var(--bg); }
+  section > h2 {
+    font-family: "Geist Mono", monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: #ffffffb3;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    background: #ffffff05;
+  }
+  section .frame { padding: 16px; }
+  section img { display: block; width: 100%; height: auto; border: 1px solid var(--border); }
+  section .note {
+    padding: 0 16px 14px;
+    color: var(--muted);
+    font-size: 13px;
+    max-width: 860px;
+  }
+  .mobile-pair { display: flex; gap: 32px; align-items: flex-start; }
+  .mobile-pair > div { flex: 0 0 320px; }
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 20px 32px 32px;
+    color: var(--faint);
+    font-family: "Geist Mono", monospace;
+    font-size: 11px;
+    letter-spacing: 0.6px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    nav a { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>omp-web — Redesign unter OpenScale-Design</h1>
+  <p>Phase-1-Mockups (nur Design, kein App-Code). Grundlage ist der lokale Skill
+     openscale-design: Near-Black-Grund, 1px-Haarlinien, Radius 0, White-Alpha-Elevation,
+     Mono-Mikrolabels, Mint #34e3a0 als einziger Akzent, genau ein irisierender
+     Wafer-Gradient pro Screen, Stack Sans Notch 200–300 für Display, Inter für Body,
+     Geist Mono für Labels und Zahlen.</p>
+  <div class="mono">// 2026-12 · desktop 1440×900 · mobil 390×844 · png @2x unter png/ //</div>
+</header>
+
+<nav>
+  <a href="#chat">Chat (Kern)</a>
+  <a href="#login">Login</a>
+  <a href="#projects">Projects</a>
+  <a href="#settings">Settings</a>
+  <a href="#terminal">Terminal</a>
+  <a href="#calendar">Calendar</a>
+  <a href="#mobile">Mobil</a>
+  <a href="DESIGN.md">Design.md</a>
+</nav>
+
+<main>
+
+<section id="chat">
+  <h2>// Chat — Kernscreen: Sidebar, Transcript, Tool-Call, Composer //</h2>
+  <div class="frame"><img src="chat.svg" alt="Chat-Mockup 1440×900"></div>
+  <p class="note">Drei Spalten wie im Ist-Stand (Rail 48px, Sidebar, Chat, Rechtspanel
+     Context). Zustände im Bild: Tool-Call-Zeile (Mono, Status rechts), Streaming mit
+     Mint-Caret und Phasen-Label, laufender Befehl als Shimmer-Streifen über dem
+     Composer. Trust-Streifen „Restricted mode" unter der Kopfzeile. Der Wafer liegt
+     als einzelner Lichtschatten an der Panel-Grenze — nicht als Deko-Fläche.</p>
+</section>
+
+<section id="login">
+  <h2>// Login // desktop //</h2>
+  <div class="frame"><img src="login.svg" alt="Login-Mockup 1440×900"></div>
+  <p class="note">Eine zentrale Platte, Hairline-Rahmen, ein Wafer dahinter. Eingabefelder
+     als Wells (inset), Primär-Button als gestufte weiße Platte (kein Radius, 3px-Staircase).</p>
+</section>
+
+<section id="projects">
+  <h2>// Projects — Dashboard // desktop //</h2>
+  <div class="frame"><img src="projects.svg" alt="Projects-Mockup 1440×900"></div>
+  <p class="note">Kartenraster mit Priority-Chips oben; Karten tragen Plate-Strip
+     (Priorität, Live-Dot), Name, Branch, Metrics (Chats, Größe, tabular). Der
+     Create-Dialog ist als Overlord-Zustand eingeblendet (Scrim + Platte).</p>
+</section>
+
+<section id="settings">
+  <h2>// Settings — Dialog // desktop //</h2>
+  <div class="frame"><img src="settings.svg" alt="Settings-Mockup 1440×900"></div>
+  <p class="note">Zwei-Spalten-Dialog: Sections-Navigation links, Inhalte rechts.
+     Gezeigt: Models-Section mit Provider-Zeilen (Status mono rechts) und Rollentabelle
+     (Role/Model/Test in Mono, tabular).</p>
+</section>
+
+<section id="terminal">
+  <h2>// Terminal // desktop //</h2>
+  <div class="frame"><img src="terminal.svg" alt="Terminal-Mockup 1440×900"></div>
+  <p class="note">Terminal als Hauptfläche: Tab-Leiste oben, Panel mit Plate-Strip,
+     Mono-Output 13px, Mint für Prompts und Erfolge, Caret am laufenden Prompt,
+     Statuszeile unten (exit, encoding).</p>
+</section>
+
+<section id="calendar">
+  <h2>// Calendar // desktop //</h2>
+  <div class="frame"><img src="calendar.svg" alt="Calendar-Mockup 1440×900"></div>
+  <p class="note">Monatsraster 7×6, Tageszellen mit Hairline, Heute-Zelle mit Mint-Kante
+     und Crosshair. Events als Mono-Chips (Zeit + Titel). Wochen-/Agenda-Umschalter als
+     Tabs, „Today" als Primär-Button.</p>
+</section>
+
+<section id="mobile">
+  <h2>// Mobil — 390×844 //</h2>
+  <div class="frame mobile-pair">
+    <div><img src="chat-mobile.svg" alt="Chat mobil 390×844"></div>
+    <div><img src="login-mobile.svg" alt="Login mobil 390×844"></div>
+  </div>
+  <p class="note">Chat mobil: Rail wird waagerechte Drawer-Zeile, Transcript 13px Body,
+     Composer mit gestufter Send-Platte. Login mobil: gleiche Platten-Grammatik in
+     326px Breite. Der Hairline-Rahmen bleibt auf Mobil — das ist das OpenScale-Zeichen.</p>
+</section>
+
+</main>
+
+<footer>
+  Fonts: Stack Sans Notch · Inter · Geist Mono (OFL, lokal unter fonts/) — kein CDN.
+  Generator-Skripte unter gen/ (python3, svgkit.py). PNG @2x unter png/.
+</footer>
+
+</body>
+</html>

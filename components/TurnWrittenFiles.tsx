@@ -33,14 +33,18 @@ export function TurnWrittenFiles({ files, onOpenFile }: {
               alignItems: "center",
               gap: 4,
               padding: "2px 8px",
-              fontSize: 12,
+              fontSize: 10,
+              letterSpacing: "0.6px",
+              textTransform: "uppercase",
               fontFamily: "var(--font-mono)",
-              color: "var(--text)",
-              background: "var(--bg-subtle)",
+              color: "var(--text-muted)",
+              background: "transparent",
               border: "1px solid var(--border)",
-              borderRadius: 6,
+              borderRadius: 0,
               cursor: "pointer",
             }}
+            onMouseEnter={(event) => { event.currentTarget.style.borderColor = "var(--border-strong)"; event.currentTarget.style.color = "var(--text)"; }}
+            onMouseLeave={(event) => { event.currentTarget.style.borderColor = "var(--border)"; event.currentTarget.style.color = "var(--text-muted)"; }}
           >
             {getFileIcon(name, 12)}
             <span>{name}</span>

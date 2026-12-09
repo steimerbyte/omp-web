@@ -23,7 +23,9 @@
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: var(--radius-panel);
-  background: var(--bg);
+  background: var(--bg-panel);
+  /* Popups duerfen als einzige Flaeche einen Schatten tragen (DESIGN.md). */
+  box-shadow: 0 12px 32px -12px #000c;
 }
 
 /* ---- Kopfzeile ---- */
@@ -34,16 +36,18 @@
   justify-content: space-between;
   gap: 10px;
   flex-shrink: 0;
-  padding: 10px 12px 10px 16px;
+  height: 34px;
+  padding: 0 10px 0 16px;
   border-bottom: 1px solid var(--border);
+  background: var(--bg-subtle);
 }
 
 .title {
   min-width: 0;
   overflow: hidden;
-  color: var(--text);
-  font-size: 13px;
-  font-weight: 600;
+  color: var(--text-muted);
+  font: 500 10px var(--font-mono);
+  letter-spacing: 0.6px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -118,7 +122,7 @@
   padding: 2px 5px;
   overflow: hidden;
   border: none;
-  border-radius: 4px;
+  border-radius: 0;
   background: transparent;
   color: inherit;
   cursor: pointer;
@@ -140,7 +144,7 @@
 
 .crumbCurrent {
   color: var(--text);
-  font-weight: 600;
+  font-weight: 500;
   cursor: default;
 }
 
@@ -241,6 +245,8 @@
   border-color: var(--border);
   background: var(--bg-selected);
   color: var(--text);
+  /* Aktiv = Flaeche plus eine 1-px-Signalkante, nie ein Pill. */
+  box-shadow: inset 0 -1px 0 var(--accent);
 }
 
 /* ---- Raster ---- */
@@ -289,6 +295,7 @@
 
 .tileSelected {
   background: var(--bg-selected);
+  box-shadow: inset 0 -1px 0 var(--accent);
 }
 
 .tileActive {
@@ -321,7 +328,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: 4px;
+  border-radius: 0;
 }
 
 .tileName {
@@ -359,6 +366,8 @@
   cursor: pointer;
   font: 11px var(--font-mono);
   text-align: left;
+  /* Hairline-Trenner zwischen den Zeilen; die linke Kante bleibt frei. */
+  box-shadow: inset 0 -1px 0 var(--border);
 }
 
 .entry:hover:not(:disabled) {
@@ -379,6 +388,7 @@
  * --bg-selected, damit "wo bin ich" nicht nur ueber den Fokusring lesbar ist. */
 .entry[data-active="true"] {
   background: var(--bg-selected);
+  border-left-color: var(--accent);
 }
 
 /* Mit `allowFiles` sind Dateien echte Ziele; die Auswahl des Aufrufers bleibt
@@ -448,7 +458,7 @@
   flex: 0 0 auto;
   padding: 1px 7px;
   border: 1px solid var(--border);
-  border-radius: 4px;
+  border-radius: 0;
   background: transparent;
   color: var(--text-muted);
   cursor: pointer;
@@ -483,7 +493,7 @@
   padding: 4px 8px;
   border: 1px solid var(--border);
   border-radius: var(--radius-control);
-  background: var(--bg-panel);
+  background: var(--tool-bg);
   color: var(--text);
   font: 11px var(--font-mono);
   text-overflow: ellipsis;
@@ -517,17 +527,4 @@
   opacity: 0.5;
 }
 
-.primary {
-  border-color: var(--accent);
-  background: var(--accent);
-  color: var(--bg);
-  font-weight: 600;
-}
 
-/* Der Hover verschiebt nur die Kante: --accent-hover als Flaeche traegt den
- * hellen Text im hellen Modus nicht, deshalb bleibt die Flaeche --accent. */
-.primary:hover:not(:disabled) {
-  border-color: var(--accent-hover);
-  background: var(--accent);
-  color: var(--bg);
-}

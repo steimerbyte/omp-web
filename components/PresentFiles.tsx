@@ -65,12 +65,12 @@ function PresentItemCard({ item, t }: { item: PresentItem; t: Translate }) {
       data-present-item={item.abs}
       style={{
         border: "1px solid var(--border)",
-        borderRadius: 8,
+        borderRadius: 0,
         overflow: "hidden",
-        background: "var(--bg-subtle)",
+        background: "var(--bg-panel)",
       }}
     >
-      <div style={{ padding: "8px 10px", display: "flex", alignItems: "baseline", gap: 8 }}>
+      <div style={{ padding: "7px 10px", display: "flex", alignItems: "baseline", gap: 8, borderBottom: "1px solid var(--border)" }}>
         <span
           style={{
             fontFamily: "var(--font-mono)",
@@ -84,13 +84,13 @@ function PresentItemCard({ item, t }: { item: PresentItem; t: Translate }) {
         >
           {item.name}
         </span>
-        <span style={{ fontSize: 11, color: "var(--text-dim)", flexShrink: 0 }}>
+        <span className="os-num" style={{ fontSize: 10, color: "var(--text-dim)", flexShrink: 0, fontFamily: "var(--font-mono)", letterSpacing: "0.4px" }}>
           {item.kind === "dir" ? t("i18n.presentFilesDirectory") : formatPresentBytes(item.size)}
         </span>
       </div>
 
       {item.caption && (
-        <div style={{ padding: "0 10px 6px", fontSize: 12, color: "var(--text-muted)" }}>
+        <div style={{ padding: "6px 10px 0", fontSize: 12.5, color: "var(--text-muted)" }}>
           {item.caption}
         </div>
       )}
@@ -181,17 +181,20 @@ function PresentItemCard({ item, t }: { item: PresentItem; t: Translate }) {
 }
 
 const linkStyle: React.CSSProperties = {
-  fontSize: 11,
+  fontSize: 10,
+  letterSpacing: "0.6px",
+  textTransform: "uppercase",
+  fontFamily: "var(--font-mono)",
   padding: "2px 8px",
-  borderRadius: 5,
+  borderRadius: 0,
   border: "1px solid var(--border)",
-  color: "var(--text)",
+  color: "var(--text-muted)",
   textDecoration: "none",
-  background: "var(--bg-panel)",
+  background: "transparent",
   cursor: "pointer",
 };
 
-const buttonStyle: React.CSSProperties = { ...linkStyle, font: "inherit" };
+const buttonStyle: React.CSSProperties = { ...linkStyle, font: "inherit", fontFamily: "var(--font-mono)", fontSize: 10 };
 
 export function PresentFiles({ details }: { details: PresentFilesDetails }) {
   const { t } = useI18n();

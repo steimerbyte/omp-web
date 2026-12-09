@@ -222,11 +222,12 @@ export function SkillsManagerView({
         style={{
           display: "flex",
           alignItems: "flex-start",
-          gap: 7,
+          gap: 8,
           width: "100%",
-          padding: "8px",
-          borderRadius: 5,
+          padding: "8px 8px 8px 10px",
+          borderRadius: 0,
           border: "none",
+          borderLeft: active ? "2px solid var(--accent)" : "2px solid transparent",
           textAlign: "left",
           cursor: "pointer",
           background: active ? "var(--bg-selected)" : "none",
@@ -244,10 +245,10 @@ export function SkillsManagerView({
           aria-hidden="true"
           style={{
             flexShrink: 0,
-            marginTop: 5,
-            width: 7,
-            height: 7,
-            borderRadius: "50%",
+            marginTop: 6,
+            width: 6,
+            height: 6,
+            borderRadius: 0,
             background: badge > 0 ? "var(--warning)" : "var(--accent)",
           }}
         />
@@ -258,7 +259,7 @@ export function SkillsManagerView({
               alignItems: "center",
               gap: 5,
               fontSize: 12,
-              fontWeight: active ? 600 : 400,
+              fontWeight: 500,
               fontFamily: "var(--font-mono)",
               overflow: "hidden",
               textOverflow: "ellipsis",
@@ -279,8 +280,8 @@ export function SkillsManagerView({
             style={{
               marginTop: 2,
               fontSize: 11,
-              lineHeight: 1.35,
-              color: "var(--text-dim)",
+              lineHeight: 1.4,
+              color: "var(--text-muted)",
               overflow: "hidden",
               display: "-webkit-box",
               WebkitLineClamp: 2,
@@ -292,14 +293,26 @@ export function SkillsManagerView({
           <span
             style={{
               display: "block",
-              marginTop: 3,
-              fontSize: 10,
-              color: "var(--text-dim)",
+              marginTop: 4,
               fontFamily: "var(--font-mono)",
+              fontSize: 9,
+              letterSpacing: "0.5px",
+              textTransform: "uppercase",
+              color: "var(--text-dim)",
             }}
           >
-            {skill.source === "native:user" ? "user" : "custom"}
-            {skill.mtimeMs !== null ? ` · ${formatModified(locale, skill.mtimeMs)}` : ""}
+            <span
+              style={{
+                padding: "0 4px",
+                marginRight: 4,
+                border: skill.source === "native:user" ? "1px solid color-mix(in srgb, var(--accent) 40%, transparent)" : "1px solid var(--border)",
+                background: skill.source === "native:user" ? "color-mix(in srgb, var(--accent) 12%, transparent)" : "none",
+                color: skill.source === "native:user" ? "var(--text)" : "var(--text-dim)",
+              }}
+            >
+              {skill.source === "native:user" ? "user" : "custom"}
+            </span>
+            {skill.mtimeMs !== null ? formatModified(locale, skill.mtimeMs) : ""}
           </span>
         </span>
       </button>
@@ -314,13 +327,14 @@ export function SkillsManagerView({
           alignItems: "center",
           justifyContent: "space-between",
           gap: 12,
-          padding: "12px 18px",
+          padding: "14px 20px",
           borderBottom: "1px solid var(--border)",
+          background: "var(--bg-subtle)",
           flexShrink: 0,
         }}
       >
         <div style={{ display: "flex", alignItems: "baseline", gap: 10, minWidth: 0 }}>
-          <span style={{ fontSize: 15, fontWeight: 700, color: "var(--text)" }}>
+          <span style={{ fontFamily: "var(--font-display)", fontSize: 20, fontWeight: 300, letterSpacing: "-0.2px", color: "var(--text)" }}>
             {t("skills.title")}
           </span>
           {data && (
@@ -347,14 +361,15 @@ export function SkillsManagerView({
             title={dirty ? t("skills.dirty") : t("skills.reload")}
             aria-label={t("skills.reload")}
             style={{
-              width: 30,
-              height: 30,
-              borderRadius: 7,
+              width: 28,
+              height: 28,
+              fontFamily: "var(--font-mono)",
+              borderRadius: 0,
               border: "1px solid var(--border)",
               background: "none",
               color: "var(--text-muted)",
               cursor: "pointer",
-              fontSize: 14,
+              fontSize: 13,
             }}
           >
             ↻
@@ -365,11 +380,12 @@ export function SkillsManagerView({
             disabled={!data || !canStartChat}
             title={canStartChat ? t("skills.new") : t("skills.needProject")}
             style={{
-              padding: "6px 12px",
-              borderRadius: 7,
-              border: "1px solid var(--border)",
-              background: "none",
-              color: canStartChat ? "var(--text)" : "var(--text-dim)",
+              height: 30,
+              padding: "0 14px",
+              borderRadius: 0,
+              border: canStartChat ? "none" : "1px solid var(--border)",
+              background: canStartChat ? "var(--text)" : "none",
+              color: canStartChat ? "var(--bg)" : "var(--text-dim)",
               cursor: canStartChat ? "pointer" : "not-allowed",
               fontSize: 12,
               fontWeight: 500,
@@ -420,7 +436,7 @@ export function SkillsManagerView({
                 {t("skills.loadFailed")} {loadError}
               </div>
             ) : skills.length === 0 ? (
-              <div style={{ padding: "10px 8px", fontSize: 11, color: "var(--text-dim)" }}>
+              <div style={{ padding: "10px 8px", fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--text-dim)" }}>
                 {t("i18n.noSkills")}
               </div>
             ) : (
@@ -440,7 +456,7 @@ export function SkillsManagerView({
                 gap: 10,
                 marginBottom: 14,
                 padding: "10px 12px",
-                borderRadius: 7,
+                borderRadius: 0,
                 border: "1px solid color-mix(in srgb, var(--warning) 50%, transparent)",
                 background: "color-mix(in srgb, var(--warning) 8%, transparent)",
                 fontSize: 12,
@@ -467,7 +483,7 @@ export function SkillsManagerView({
                 gap: 12,
               }}
             >
-              <h2 style={{ margin: 0, fontSize: 20, fontWeight: 700 }}>{t("skills.emptyTitle")}</h2>
+              <h2 style={{ margin: 0, fontFamily: "var(--font-display)", fontSize: 24, fontWeight: 300, letterSpacing: "-0.3px" }}>{t("skills.emptyTitle")}</h2>
               <p style={{ margin: 0, fontSize: 13, lineHeight: 1.55, color: "var(--text-muted)" }}>
                 {t("skills.emptyBody")}
               </p>
@@ -477,14 +493,15 @@ export function SkillsManagerView({
                 disabled={!data || !canStartChat}
                 title={canStartChat ? t("skills.new") : t("skills.needProject")}
                 style={{
-                  padding: "8px 14px",
-                  borderRadius: 7,
-                  border: "1px solid var(--accent)",
-                  background: "var(--bg-selected)",
-                  color: "var(--accent)",
+                  height: 34,
+                  padding: "0 16px",
+                  borderRadius: 0,
+                  border: "none",
+                  background: "var(--text)",
+                  color: "var(--bg)",
                   cursor: canStartChat ? "pointer" : "not-allowed",
                   fontSize: 13,
-                  fontWeight: 600,
+                  fontWeight: 500,
                 }}
               >
                 + {t("skills.new")}
@@ -506,8 +523,8 @@ export function SkillsManagerView({
                   <h2
                     style={{
                       margin: 0,
-                      fontSize: 17,
-                      fontWeight: 700,
+                      fontSize: 18,
+                      fontWeight: 500,
                       fontFamily: "var(--font-mono)",
                       overflowWrap: "anywhere",
                     }}
@@ -520,9 +537,11 @@ export function SkillsManagerView({
                       flexWrap: "wrap",
                       gap: 8,
                       marginTop: 4,
-                      fontSize: 11,
-                      color: "var(--text-dim)",
                       fontFamily: "var(--font-mono)",
+                      fontSize: 9.5,
+                      letterSpacing: "0.4px",
+                      textTransform: "uppercase",
+                      color: "var(--text-dim)",
                     }}
                   >
                     <span>{detail.skill.source}</span>
@@ -540,7 +559,10 @@ export function SkillsManagerView({
                     title={canStartChat ? t("skills.editWithAi") : t("skills.needProject")}
                     style={{
                       ...smallButton,
-                      color: canStartChat ? "var(--accent)" : "var(--text-dim)",
+                      color: canStartChat ? "var(--text)" : "var(--text-dim)",
+                      textDecoration: canStartChat ? "underline" : "none",
+                      textUnderlineOffset: 3,
+                      textDecorationColor: "var(--border-strong)",
                       cursor: canStartChat ? "pointer" : "not-allowed",
                     }}
                   >
@@ -564,7 +586,7 @@ export function SkillsManagerView({
                   role="status"
                   style={{
                     padding: "8px 10px",
-                    borderRadius: 6,
+                    borderRadius: 0,
                     border: "1px solid color-mix(in srgb, var(--warning) 45%, transparent)",
                     background: "color-mix(in srgb, var(--warning) 7%, transparent)",
                     fontSize: 12,
@@ -593,7 +615,7 @@ export function SkillsManagerView({
                   minHeight: 420,
                   resize: "vertical",
                   padding: 12,
-                  borderRadius: 7,
+                  borderRadius: 0,
                   border: "1px solid var(--border)",
                   background: "var(--bg)",
                   color: "var(--text)",
@@ -614,7 +636,8 @@ export function SkillsManagerView({
                 </div>
               )}
               {savedNotice && (
-                <div role="status" style={{ fontSize: 12, color: "var(--accent)" }}>
+                <div role="status" style={{ display: "flex", alignItems: "center", gap: 6, fontFamily: "var(--font-mono)", fontSize: 10, letterSpacing: "0.4px", textTransform: "uppercase", color: "var(--text)" }}>
+                  <span aria-hidden="true" className="os-live-dot" />
                   {t("skills.saved")}
                 </div>
               )}
@@ -684,15 +707,15 @@ export function SkillsManagerView({
               width: 420,
               maxWidth: "100%",
               background: "var(--bg)",
-              border: "1px solid var(--border)",
-              borderRadius: "var(--radius-panel)",
+              border: "1px solid var(--border-strong)",
+              borderRadius: 0,
               padding: 18,
               display: "flex",
               flexDirection: "column",
               gap: 12,
             }}
           >
-            <h3 style={{ margin: 0, fontSize: 16, fontWeight: 700 }}>
+            <h3 style={{ margin: 0, fontFamily: "var(--font-display)", fontSize: 18, fontWeight: 300 }}>
               {t("skills.deleteTitle", { name: detail.skill.name })}
             </h3>
             <p style={{ margin: 0, fontSize: 12, lineHeight: 1.55, color: "var(--text-muted)" }}>
@@ -718,14 +741,15 @@ export function SkillsManagerView({
                 onClick={() => void confirmDelete()}
                 disabled={deleting}
                 style={{
-                  padding: "6px 12px",
-                  borderRadius: 7,
-                  border: "1px solid color-mix(in srgb, var(--danger) 60%, transparent)",
+                  height: 30,
+                  padding: "0 12px",
+                  borderRadius: 0,
+                  border: "1px solid color-mix(in srgb, var(--danger) 45%, transparent)",
                   background: "color-mix(in srgb, var(--danger) 12%, transparent)",
                   color: "var(--danger)",
                   cursor: deleting ? "wait" : "pointer",
                   fontSize: 12,
-                  fontWeight: 600,
+                  fontWeight: 500,
                 }}
               >
                 {deleting ? t("skills.deleting") : t("skills.delete")}
@@ -739,32 +763,37 @@ export function SkillsManagerView({
 }
 
 const smallButton: CSSProperties = {
-  padding: "6px 12px",
-  borderRadius: 7,
+  height: 28,
+  padding: "0 11px",
+  borderRadius: 0,
   border: "1px solid var(--border)",
   background: "none",
   color: "var(--text-muted)",
   cursor: "pointer",
-  fontSize: 12,
+  fontSize: 11.5,
 };
 
+/** Die Primaerplatte: weiss, Tinte, Radius 0. */
 const primaryButton: CSSProperties = {
-  padding: "7px 16px",
-  borderRadius: 7,
-  border: "1px solid var(--accent)",
-  background: "var(--bg-selected)",
-  color: "var(--accent)",
+  height: 32,
+  padding: "0 16px",
+  borderRadius: 0,
+  border: "none",
+  background: "var(--text)",
+  color: "var(--bg)",
   cursor: "pointer",
-  fontSize: 13,
-  fontWeight: 600,
+  fontSize: 12,
+  fontWeight: 500,
 };
 
 const linkButton: CSSProperties = {
   padding: 0,
   border: "none",
   background: "none",
-  color: "var(--accent)",
+  color: "var(--text)",
   cursor: "pointer",
   fontSize: 12,
   textDecoration: "underline",
+  textUnderlineOffset: 3,
+  textDecorationColor: "var(--border-strong)",
 };

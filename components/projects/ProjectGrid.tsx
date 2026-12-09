@@ -9,12 +9,8 @@ import { PRIORITY_IDS, type PriorityColorValue, type PriorityDef, type ProjectVi
  * The card grid, in ONE place.
  *
  * The real grid and the loading skeleton both lay their cards out with this
- * string. It was two rules until 2026-10-21: the skeleton asked for a fixed
- * `repeat(3, minmax(0, 1fr))` while the real grid asked for the auto-fill
- * below, so the two could not agree about the column count. Measured at
- * 390x844: three 106px placeholder columns, then one 342px card column. At
- * 1440x900: three 369px placeholder columns, then four 274px ones. Thirty
- * seconds of the endpoint measuring folder sizes, and then the board jumped.
+ * string, so the column count cannot drift apart between the wait and the
+ * answer.
  *
  * `auto-fill` rather than `auto-fit` on purpose: `auto-fit` collapses the
  * empty tracks, so a group with two cards in a four-column grid would stretch
@@ -63,7 +59,6 @@ const CARD_HEIGHT = PROJECT_CARD_HEIGHT;
  * not from this registry, so a second entry point would need the projects
  * again — a second `GET /api/projects`, a second load state, and a second
  * answer to "which projects exist" that could disagree with the dashboard's.
- * The categories are visible as the dashboard's own sections instead.
  */
 export function ProjectGrid({
   projects,
@@ -97,14 +92,24 @@ export function ProjectGrid({
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          gap: 8,
-          padding: "60px 24px",
-          color: "var(--text-muted)",
+          gap: 6,
+          padding: "56px 24px",
+          border: "1px solid var(--border)",
+          background: "var(--bg-panel)",
           textAlign: "center",
         }}
       >
-        <div style={{ fontSize: 15, color: "var(--text)" }}>{t("projects.empty")}</div>
-        <div style={{ fontSize: 13 }}>{t("projects.emptyHint")}</div>
+        <div
+          style={{
+            fontFamily: "var(--font-display)",
+            fontSize: 18,
+            fontWeight: 300,
+            color: "var(--text)",
+          }}
+        >
+          {t("projects.empty")}
+        </div>
+        <div style={{ fontSize: 13, color: "var(--text-muted)" }}>{t("projects.emptyHint")}</div>
       </div>
     );
   }
@@ -122,25 +127,28 @@ export function ProjectGrid({
               style={{
                 display: "flex",
                 alignItems: "center",
-                gap: 10,
+                gap: 8,
                 minHeight: GROUP_HEADER_HEIGHT,
               }}
             >
-              <span
-                aria-hidden="true"
+              <h2
                 style={{
-                  width: 7,
-                  height: 7,
-                  borderRadius: "50%",
-                  background: priority?.colorValue ?? "var(--text-dim)",
-                  flexShrink: 0,
+                  margin: 0,
+                  fontFamily: "var(--font-mono)",
+                  fontSize: 10,
+                  fontWeight: 500,
+                  letterSpacing: "0.8px",
+                  textTransform: "uppercase",
+                  color: "var(--text-muted)",
                 }}
-              />
-              <h2 style={{ margin: 0, fontSize: 13, fontWeight: 600, color: "var(--text)" }}>
+              >
                 {priority?.name ?? id}
               </h2>
-              <span style={{ fontSize: 11, color: "var(--text-dim)" }}>
-                {group.length === 1 ? "1" : group.length}
+              <span
+                className="os-num"
+                style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--text-dim)" }}
+              >
+                {group.length}
               </span>
               <span style={{ flex: 1, height: 1, background: "var(--border)" }} />
             </div>
@@ -181,26 +189,17 @@ export function ProjectGrid({
  * height and the card height — so the placeholder stands where the cards
  * will stand.
  *
- * ### What that costs, honestly
- *
  * What it does NOT know is how many groups there will be: `priorities` is
- * empty until the same response that brings the projects arrives. The board
- * therefore shows `rows` groups while loading and up to five afterwards, and
- * the content below the first group grows. The *first* group is the part that
- * does not move — its header, its grid and its first card land on the same
- * pixels — and that is what a user staring at a thirty-second wait is looking
- * at. Anything past the first group moves because the answer was longer than
- * the placeholder, not because the two disagreed about a rule.
- *
- * The endpoint needs up to 30 seconds (`lib/project-size.ts` measures folder
- * sizes synchronously), so this state is not a blink. It is the board.
+ * empty until the same response that brings the projects arrives. The *first*
+ * group is the part that does not move; anything past it moves because the
+ * answer was longer than the placeholder.
  */
 export function ProjectGridSkeleton({ rows = 2 }: { rows?: number }) {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 26 }}>
       {Array.from({ length: rows }, (_, row) => (
         <div key={row} style={{ display: "flex", flexDirection: "column", gap: GROUP_GAP }}>
-          <Skeleton width={140} height={GROUP_HEADER_HEIGHT} />
+          <Skeleton width={140} height={GROUP_HEADER_HEIGHT} radius={0} />
           <div
             style={{
               display: "grid",
@@ -213,7 +212,7 @@ export function ProjectGridSkeleton({ rows = 2 }: { rows?: number }) {
                 is only "enough to fill the widest board", because a grid track
                 beyond the last card stays empty either way. */}
             {Array.from({ length: 4 }, (_, column) => (
-              <Skeleton key={column} height={CARD_HEIGHT} radius={10} />
+              <Skeleton key={column} height={CARD_HEIGHT} radius={0} />
             ))}
           </div>
         </div>

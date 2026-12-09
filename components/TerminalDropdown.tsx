@@ -24,11 +24,11 @@ interface TerminalSummary {
 // in 280 px. Ein fester Wert haelt die Klemme im Viewport berechenbar.
 const MENU_WIDTH = 280;
 
-// Ein Zeichen der Terminal-Schrift (JetBrains Mono, 14 px im Viewer) ist
-// 8,4 px breit — 0,6 em, im FitAddon-Panel gemessen. `script(1)` besitzt die
-// PTY-Master-Seite, also bleibt die beim Spawn gesetzte Geometrie: breiter
-// gespawnt heisst auf dem Telefon (390 px) umgebrochene Zeilen.
-const TERMINAL_CELL_PX = 8.4;
+// Ein Zeichen der Terminal-Schrift ist 7,8 px breit: Geist Mono (0,6 em) bei
+// 13 px, wie im Viewer gesetzt. `script(1)` besitzt die PTY-Master-Seite, also
+// bleibt die beim Spawn gesetzte Geometrie: breiter gespawnt heisst auf dem
+// Telefon (390 px) umgebrochene Zeilen.
+const TERMINAL_CELL_PX = 7.8;
 // Dieselbe Messgrenze wie `isMeasuredTerminal` in `TerminalViewer.tsx`: darunter
 // ist das Panel nicht gemessen, sondern FitAddons Kleinstwert.
 const MIN_READY_COLS = 20;
@@ -176,6 +176,7 @@ export function TerminalDropdown({ cwd, onOpenTerminal }: Props) {
         aria-haspopup="menu"
         aria-expanded={open}
         style={{
+          position: "relative",
           display: "flex",
           alignItems: "center",
           gap: 6,
@@ -183,13 +184,18 @@ export function TerminalDropdown({ cwd, onOpenTerminal }: Props) {
           padding: "0 12px",
           background: open ? "var(--bg-selected)" : "none",
           border: "none",
-          borderTop: open ? "2px solid var(--accent)" : "2px solid transparent",
           borderRight: "1px solid var(--border)",
+          // Offen: Mint-Kante unten, wie der aktive Tab im Mock.
+          boxShadow: open ? "inset 0 -2px 0 var(--accent)" : "inset 0 -2px 0 transparent",
           color: open ? "var(--text)" : "var(--text-muted)",
           cursor: "pointer",
-          fontSize: 11,
+          fontFamily: "var(--font-mono)",
+          fontSize: 10,
+          fontWeight: 500,
+          letterSpacing: "0.6px",
+          textTransform: "uppercase",
           whiteSpace: "nowrap",
-          transition: "color var(--duration-hover) var(--ease-standard), background-color var(--duration-hover) var(--ease-standard)",
+          transition: "color var(--duration-hover) var(--ease-standard), background-color var(--duration-hover) var(--ease-standard), box-shadow var(--duration-hover) var(--ease-standard)",
         }}
         onMouseEnter={(e) => { e.currentTarget.style.color = "var(--text)"; }}
         onMouseLeave={(e) => { e.currentTarget.style.color = open ? "var(--text)" : "var(--text-muted)"; }}
@@ -202,18 +208,20 @@ export function TerminalDropdown({ cwd, onOpenTerminal }: Props) {
         {runningCount > 0 && (
           <span
             aria-label={`${runningCount} running`}
+            className="os-num"
             style={{
               display: "inline-flex",
               alignItems: "center",
               justifyContent: "center",
-              minWidth: 16,
+              minWidth: 18,
               height: 16,
               padding: "0 4px",
-              borderRadius: 8,
-              background: "var(--accent)",
-              color: "var(--accent-fg, var(--bg))",
+              borderRadius: 0,
+              background: "color-mix(in srgb, var(--accent) 12%, transparent)",
+              border: "1px solid color-mix(in srgb, var(--accent) 30%, transparent)",
+              color: "var(--accent)",
               fontSize: 10,
-              fontWeight: 600,
+              fontWeight: 500,
             }}
           >
             {runningCount}
@@ -230,66 +238,79 @@ export function TerminalDropdown({ cwd, onOpenTerminal }: Props) {
             left: menuPos.left,
             width: menuPos.width,
             maxHeight: menuPos.maxHeight,
-            // Nur senkrecht rollen; waagerecht bleibt der Radius scharf.
+            // Nur senkrecht rollen; waagerecht bleibt der Rahmen schnittig.
             overflow: "hidden auto",
             marginTop: 0,
             background: "var(--bg-panel)",
-            border: "1px solid var(--border)",
-            borderRadius: 6,
+            border: "1px solid var(--border-strong)",
+            borderRadius: 0,
+            // Popups sind die eine erlaubte Schatten-Ausnahme der Grammatik.
+            boxShadow: "0 12px 32px -12px #000c",
             zIndex: 250,
           }}
         >
-          <Pressable
-            type="button"
-            role="menuitem"
-            onClick={() => void handleNew()}
-            disabled={busy}
-            aria-busy={busy || undefined}
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: 8,
-              width: "100%",
-              padding: "8px 12px",
-              background: "transparent",
-              border: "none",
-              borderBottom: "1px solid var(--border)",
-              color: busy ? "var(--text-dim)" : "var(--text)",
-              cursor: busy ? "not-allowed" : "pointer",
-              fontSize: 12,
-              textAlign: "left",
-            }}
-          >
-            <span style={{ fontSize: 14, lineHeight: 1, flexShrink: 0 }}>+</span>
-            {/* The spawn is a server round trip that takes seconds — measured
-                5.8s warm and 55s on a cold dev server — and until it answers
-                there is no terminal id, no tab and no open panel. Dimming the
-                row alone left the click looking like it had done nothing at
-                all, which is what it looked like. The row now says what it is
-                doing, in the same wash every other loading surface in the app
-                uses. */}
-            {busy ? (
-              <Shimmer radius={4} style={{ flex: 1, padding: "1px 0", whiteSpace: "nowrap" }}>Starting…</Shimmer>
-            ) : (
-              // Eine Zeile pro Eintrag: der Name bleibt ganz, der Pfad daneben
-              // gibt nach und kuerzt sich. Mit `flex: 1` am Namen bekam er nur
-              // den Rest nach dem 160-px-Pfad und brach bei 280 px um.
-              <span style={{ flexShrink: 0, whiteSpace: "nowrap" }}>New terminal</span>
-            )}
-            {cwd && (
-              <span title={cwd} style={{ fontSize: 10, color: "var(--text-dim)", fontFamily: "var(--font-mono)", flex: "0 1 auto", minWidth: 0, maxWidth: 160, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-                {cwd}
-              </span>
-            )}
-          </Pressable>
+          <div className="os-plate-strip" style={{ height: 30, position: "sticky", top: 0, zIndex: 1, justifyContent: "space-between" }}>
+            <span>Terminals</span>
+            <span className="os-num" style={{ color: runningCount > 0 ? "var(--accent)" : "var(--text-dim)" }}>
+              {runningCount}/{terminals.length}
+            </span>
+          </div>
+          {/* Die einzige Primaerplatte im Menue: weisse Stufe, Ink-Text. */}
+          <div style={{ padding: 8, borderBottom: "1px solid var(--border)" }}>
+            <Pressable
+              className="os-btn-primary"
+              type="button"
+              role="menuitem"
+              onClick={() => void handleNew()}
+              disabled={busy}
+              aria-busy={busy || undefined}
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "flex-start",
+                gap: 8,
+                width: "100%",
+                height: 36,
+                padding: "0 12px",
+                textAlign: "left",
+                // Inline, weil `.os-btn-primary:hover` (lead-owned) auf
+                // --bg-selected umfaerbt und Ink-Text dort unlesbar waere.
+                background: "var(--text)",
+                color: "var(--bg)",
+                cursor: busy ? "not-allowed" : "pointer",
+              }}
+            >
+              <span aria-hidden="true" style={{ fontSize: 14, lineHeight: 1, flexShrink: 0 }}>+</span>
+              {/* The spawn is a server round trip that takes seconds — measured
+                  5.8s warm and 55s on a cold dev server — and until it answers
+                  there is no terminal id, no tab and no open panel. Dimming the
+                  row alone left the click looking like it had done nothing at
+                  all, which is what it looked like. The row now says what it is
+                  doing, in the same wash every other loading surface in the app
+                  uses. */}
+              {busy ? (
+                <Shimmer radius={0} style={{ flex: 1, padding: "1px 0", whiteSpace: "nowrap" }}>Starting…</Shimmer>
+              ) : (
+                // Eine Zeile pro Eintrag: der Name bleibt ganz, der Pfad daneben
+                // gibt nach und kuerzt sich. Mit `flex: 1` am Namen bekam er nur
+                // den Rest nach dem 160-px-Pfad und brach bei 280 px um.
+                <span style={{ flexShrink: 0, whiteSpace: "nowrap" }}>New terminal</span>
+              )}
+              {cwd && (
+                <span title={cwd} style={{ fontSize: 10, color: "rgba(8, 9, 11, 0.55)", fontFamily: "var(--font-mono)", flex: "0 1 auto", minWidth: 0, maxWidth: 140, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                  {cwd}
+                </span>
+              )}
+            </Pressable>
+          </div>
           {error && (
-            <div style={{ padding: "8px 12px", color: "var(--danger)", fontSize: 11, background: "color-mix(in srgb, var(--danger) 8%, transparent)" }}>
+            <div style={{ padding: "8px 12px", color: "var(--danger)", fontSize: 10, fontFamily: "var(--font-mono)", letterSpacing: "0.4px", background: "color-mix(in srgb, var(--danger) 8%, transparent)", borderBottom: "1px solid var(--border)" }}>
               {error}
             </div>
           )}
           <div style={{ maxHeight: 320, overflow: "auto" }}>
             {terminals.length === 0 && (
-              <div style={{ padding: "12px", color: "var(--text-dim)", fontSize: 11, textAlign: "center" }}>
+              <div style={{ padding: 12, color: "var(--text-dim)", fontSize: 10, fontFamily: "var(--font-mono)", letterSpacing: "0.6px", textTransform: "uppercase", textAlign: "center" }}>
                 No terminals yet
               </div>
             )}
@@ -305,7 +326,7 @@ export function TerminalDropdown({ cwd, onOpenTerminal }: Props) {
                   display: "flex",
                   alignItems: "center",
                   gap: 8,
-                  padding: "6px 12px",
+                  padding: "7px 12px",
                   cursor: t.status === "running" ? "pointer" : "default",
                   opacity: t.status === "running" ? 1 : 0.55,
                   borderBottom: "1px solid var(--border)",
@@ -325,11 +346,10 @@ export function TerminalDropdown({ cwd, onOpenTerminal }: Props) {
                   animate={mode !== "off" && t.status === "running" ? { opacity: [1, 0.35, 1] } : undefined}
                   transition={PULSE_TRANSITION}
                   style={{
-                    width: 8,
-                    height: 8,
+                    width: 6,
+                    height: 6,
                     borderRadius: "50%",
-                    background: t.status === "running" ? "var(--success)" : "var(--text-dim)",
-                    boxShadow: t.status === "running" ? "0 0 4px var(--success)" : "none",
+                    background: t.status === "running" ? "var(--accent)" : "var(--text-dim)",
                     flexShrink: 0,
                   }}
                 />
@@ -340,7 +360,7 @@ export function TerminalDropdown({ cwd, onOpenTerminal }: Props) {
                   <div title={t.cwd} style={{ fontSize: 12, color: "var(--text)", fontFamily: "var(--font-mono)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                     {t.cwd}
                   </div>
-                  <div style={{ fontSize: 10, color: "var(--text-dim)", fontFamily: "var(--font-mono)" }}>
+                  <div className="os-num" style={{ fontSize: 10, color: "var(--text-dim)", fontFamily: "var(--font-mono)", letterSpacing: "0.4px" }}>
                     {t.shell} · pid {t.pid}
                   </div>
                 </div>
@@ -361,7 +381,7 @@ export function TerminalDropdown({ cwd, onOpenTerminal }: Props) {
                     padding: 0,
                     background: "transparent",
                     border: "1px solid var(--border)",
-                    borderRadius: 4,
+                    borderRadius: 0,
                     color: "var(--text-muted)",
                     cursor: "pointer",
                     fontSize: 11,
@@ -370,7 +390,7 @@ export function TerminalDropdown({ cwd, onOpenTerminal }: Props) {
                 >
                   ×
                 </Pressable>
-        </motion.div>
+              </motion.div>
             ))}
           </div>
         </Enter>

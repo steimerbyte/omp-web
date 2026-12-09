@@ -28,7 +28,7 @@ export function CollapsibleMessage({ id, open, onToggle, label, preview, meta = 
   if (timestamp) parts.push(TIME_FORMAT.format(timestamp));
 
   return (
-    <div style={{ marginBottom: 14 }}>
+    <div style={{ marginBottom: 12 }}>
       <button
         type="button"
         aria-expanded={open}
@@ -41,32 +41,34 @@ export function CollapsibleMessage({ id, open, onToggle, label, preview, meta = 
           gap: 8,
           width: "100%",
           minWidth: 0,
-          minHeight: 24,
-          padding: "2px 0",
-          border: "none",
-          background: "transparent",
+          minHeight: 26,
+          padding: "3px 8px",
+          border: "1px solid var(--border)",
+          borderRadius: 0,
+          background: "var(--bg-subtle)",
           color: "var(--text-muted)",
           cursor: "pointer",
-          fontSize: 12,
+          fontSize: 11,
           textAlign: "left",
+          fontFamily: "var(--font-mono)",
         }}
       >
-        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, transform: open ? "rotate(90deg)" : "none" }}>
+        <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, transform: open ? "rotate(90deg)" : "none" }}>
           <polyline points="4 2.5 7.5 6 4 9.5" />
         </svg>
-        <span style={{ flexShrink: 0, color: "var(--text)" }}>{label}</span>
+        <span style={{ flexShrink: 0, color: "var(--text-muted)", fontSize: 10, fontWeight: 500, letterSpacing: "0.6px", textTransform: "uppercase" }}>{label}</span>
         {!open && preview && (
-          <span style={{ minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", color: "var(--text-dim)" }}>
+          <span style={{ minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", color: "var(--text-dim)", fontSize: 11 }}>
             {preview}
           </span>
         )}
         {parts.length > 0 && (
-          <span style={{ marginLeft: "auto", flexShrink: 0, color: "var(--text-dim)", fontSize: 11, fontVariantNumeric: "tabular-nums" }}>
+          <span className="os-num" style={{ marginLeft: "auto", flexShrink: 0, color: "var(--text-dim)", fontSize: 10, letterSpacing: "0.4px" }}>
             {parts.join(" · ")}
           </span>
         )}
       </button>
-      <div id={id} style={{ marginTop: open ? 8 : 0 }}>
+      <div id={id} style={{ marginTop: open ? 10 : 0 }}>
         {open && children}
       </div>
     </div>

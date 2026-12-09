@@ -70,7 +70,7 @@ test("local image paths go through the file route, remote ones stay as they are"
 test("fenced code keeps its language and never highlights it into markup", () => {
   const html = renderMarkdown("```js\nconst x = 1 < 2;\n```");
   assert.match(html, /markdown-code-block/);
-  assert.match(html, /markdown-code-lang">js</);
+  assert.match(html, /markdown-code-lang"[^>]*>js</);
   assert.match(html, /\bconst\b/);
 });
 

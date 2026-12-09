@@ -528,6 +528,7 @@ export function FileContextMenu({ target, onClose, onMutated, onNotify, onOpenIm
             if (phaseRef.current === "confirm-delete") cancelRef.current?.focus();
           }}
           onContextMenu={(event) => event.preventDefault()}
+          className="os-corner-ticks"
           style={{
             zIndex: MENU_Z_INDEX,
             minWidth: MENU_MIN_WIDTH,
@@ -578,7 +579,7 @@ export function FileContextMenu({ target, onClose, onMutated, onNotify, onOpenIm
             zIndex: MENU_Z_INDEX,
             maxWidth: `min(${MENU_MAX_WIDTH}px, calc(100vw - ${MENU_MARGIN * 2}px))`,
           }}
-          className="rounded-lg border border-border bg-popover p-1.5 text-popover-foreground shadow-md outline-none"
+          className="os-corner-ticks rounded-none border border-border bg-popover p-1.5 text-popover-foreground outline-none"
         >
           {(phase === "rename" || phase === "new-folder") && (
             <form
@@ -590,7 +591,7 @@ export function FileContextMenu({ target, onClose, onMutated, onNotify, onOpenIm
               className="flex flex-col gap-1.5"
               style={{ width: PANEL_CONTENT_WIDTH, maxWidth: "100%" }}
             >
-              <span title={target.path} className="truncate text-[10px] text-muted-foreground">
+              <span title={target.path} className="truncate font-mono text-[10px] text-muted-foreground">
                 {phase === "rename" ? target.name : target.path}
               </span>
               <Input
@@ -691,8 +692,9 @@ export function FileActionToast({ notice, onDismiss }: { notice: FileActionNotic
         maxWidth: 360,
         padding: "7px 8px",
         background: "var(--bg-panel)",
-        border: `1px solid color-mix(in srgb, ${isError ? "var(--danger)" : "var(--accent)"} 52%, var(--border))`,
-        borderRadius: 6,
+        border: "1px solid var(--border)",
+        borderLeft: `2px solid ${isError ? "var(--danger)" : "var(--accent)"}`,
+        borderRadius: 0,
       }}
     >
       <span style={{ minWidth: 0, flex: 1, fontSize: 11, lineHeight: 1.35, color: isError ? "var(--danger)" : "var(--text)", overflowWrap: "anywhere" }}>
@@ -703,7 +705,7 @@ export function FileActionToast({ notice, onDismiss }: { notice: FileActionNotic
         onClick={onDismiss}
         title={t("files.dismissError")}
         aria-label={t("files.dismissError")}
-        style={{ width: 24, height: 24, padding: 0, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, border: "none", borderRadius: 4, background: "transparent", color: "var(--text-dim)", cursor: "pointer" }}
+        style={{ width: 24, height: 24, padding: 0, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, border: "none", borderRadius: 0, background: "transparent", color: "var(--text-dim)", cursor: "pointer" }}
       >
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
           <path d="m6 6 12 12" />

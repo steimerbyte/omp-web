@@ -10,7 +10,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { useIsMobile } from "@/hooks/useIsMobile";
-import { formatGermanLongDate, type CalendarEvent } from "@/lib/calendar";
+import { formatGermanLongDate, resolveEventColor, type CalendarEvent } from "@/lib/calendar";
 import { useCalendarText } from "./useCalendarText";
 
 /**
@@ -89,6 +89,7 @@ export function DayEventsSheet({
         style={{
           background: "var(--bg-panel)",
           border: "1px solid var(--border)",
+          borderRadius: 0,
           color: "var(--text)",
           maxWidth: 420,
           width: "calc(100% - 32px)",
@@ -96,6 +97,7 @@ export function DayEventsSheet({
           display: "flex",
           flexDirection: "column",
           overflow: "hidden",
+          boxShadow: "0 12px 32px -12px #000c",
         }}
         onCloseAutoFocus={(event) => {
           const target = returnFocus.current;
@@ -104,11 +106,40 @@ export function DayEventsSheet({
           target.focus();
         }}
       >
-        <DialogHeader style={{ flexShrink: 0 }}>
-          <DialogTitle style={{ fontSize: 15, color: "var(--text)" }}>
+        <DialogHeader
+          style={{
+            flexShrink: 0,
+            // Der Plattenkopf sitzt auf der Kante des Dialogs, nicht im
+            // Innenabstand: 34-px-Streifen, Mono-Label, Hairline darunter.
+            margin: "-16px -16px 2px",
+            padding: "10px 16px 11px",
+            background: "var(--bg-subtle)",
+            borderBottom: "1px solid var(--border)",
+            gap: 3,
+          }}
+        >
+          <DialogTitle
+            style={{
+              fontFamily: "var(--font-display)",
+              fontSize: 18,
+              fontWeight: 300,
+              letterSpacing: "-0.01em",
+              color: "var(--text)",
+            }}
+          >
             {formatGermanLongDate(date)}
           </DialogTitle>
-          <DialogDescription style={{ fontSize: 12, color: "var(--text-muted)" }}>
+          <DialogDescription
+            className="os-num"
+            style={{
+              fontFamily: "var(--font-mono)",
+              fontSize: 10,
+              fontWeight: 500,
+              letterSpacing: "0.6px",
+              textTransform: "uppercase",
+              color: "var(--text-muted)",
+            }}
+          >
             {count === 0
               ? t("calendar.emptyDay")
               : t(count === 1 ? "calendar.eventCountOne" : "calendar.eventCountMany", { count })}
@@ -124,14 +155,16 @@ export function DayEventsSheet({
           style={{
             display: "flex",
             flexDirection: "column",
-            gap: 4,
+            gap: 0,
             flex: "1 1 auto",
             minHeight: 0,
             overflowY: "auto",
             overscrollBehavior: "contain",
+            border: "1px solid var(--border)",
+            background: "var(--bg)",
           }}
         >
-          {events.map((event) => (
+          {events.map((event, index) => (
             <button
               key={event.id}
               type="button"
@@ -146,20 +179,33 @@ export function DayEventsSheet({
                 gap: 10,
                 minHeight: 44,
                 width: "100%",
-                padding: "6px 9px",
-                border: "1px solid var(--border)",
-                borderRadius: 8,
-                background: "var(--bg)",
+                padding: "6px 10px",
+                // Hairline-Trenner zwischen Zeilen, kein Kasten pro Zeile:
+                // die Liste ist eine Platte, nicht eine Reihe von Karten.
+                border: "none",
+                borderTop: index === 0 ? "none" : "1px solid var(--border)",
+                borderRadius: 0,
+                background: "transparent",
                 color: "var(--text)",
                 fontFamily: "inherit",
                 cursor: "pointer",
                 textAlign: "left",
+                transition: "background-color var(--duration-hover) var(--ease-standard)",
               }}
             >
               <span style={{ minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", fontSize: 13 }}>
                 {event.title}
               </span>
-              <span style={{ flexShrink: 0, fontSize: 11, color: "var(--text-muted)" }}>
+              <span
+                className="os-num"
+                style={{
+                  flexShrink: 0,
+                  fontFamily: "var(--font-mono)",
+                  fontSize: 10,
+                  letterSpacing: "0.4px",
+                  color: event.allDay ? "var(--text-muted)" : resolveEventColor(event),
+                }}
+              >
                 {event.allDay
                   ? t("calendar.allDay")
                   : `${event.start.slice(11, 16)}–${event.end.slice(11, 16)}`}
@@ -183,10 +229,12 @@ export function DayEventsSheet({
           <button
             type="button"
             onClick={onClose}
+            className="os-corner-ticks"
             style={{
-              padding: "8px 12px", minHeight: 44, fontSize: 12, fontWeight: 500,
-              borderRadius: 8, cursor: "pointer", fontFamily: "inherit",
-              border: "1px solid var(--border)", background: "var(--bg-hover)", color: "var(--text-muted)",
+              padding: "0 12px", minHeight: 44, fontSize: 10, fontWeight: 500,
+              letterSpacing: "0.5px", textTransform: "uppercase", fontFamily: "var(--font-mono)",
+              borderRadius: 0, cursor: "pointer",
+              border: "1px solid var(--border)", background: "var(--bg-subtle)", color: "var(--text-muted)",
             }}
           >
             {t("calendar.close")}
@@ -194,16 +242,15 @@ export function DayEventsSheet({
           <button
             type="button"
             onClick={() => onCreate(date)}
+            className="os-btn-primary"
             style={{
               display: "flex", alignItems: "center", justifyContent: "center", gap: 8,
               flex: "1 1 auto", width: compact ? "100%" : undefined,
-              padding: "12px 16px",
+              padding: "0 16px",
               // 48 Pixel: der Hauptweg dieses Bildschirms — groesser als die
               // 44-Pixel-Zeilen darueber, weil er das Ziel ist.
               minHeight: 48,
-              fontSize: 14, fontWeight: 650,
-              borderRadius: 10, cursor: "pointer", fontFamily: "inherit",
-              border: "1px solid var(--accent)", background: "var(--accent)", color: "var(--bg)",
+              fontSize: 13, fontWeight: 500, cursor: "pointer", fontFamily: "inherit",
             }}
           >
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">

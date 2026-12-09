@@ -77,6 +77,7 @@ export function MermaidBlock({ code, isStreaming, defaultPreview = false }: Merm
       disabled={isStreaming}
       title={isStreaming ? t("i18n.previewAfterStreaming") : (previewVisible ? t("i18n.showMermaidSource") : t("i18n.previewMermaid"))}
       className={["markdown-code-action", previewVisible ? "is-active" : ""].filter(Boolean).join(" ")}
+      style={{ borderRadius: 0, fontFamily: "var(--font-mono)", fontSize: 9.5, letterSpacing: "0.6px", textTransform: "uppercase", padding: "2px 7px", background: "transparent" }}
     >
       {previewVisible ? t("i18n.source") : t("i18n.preview")}
     </button>
@@ -107,9 +108,17 @@ export function MermaidBlock({ code, isStreaming, defaultPreview = false }: Merm
     );
 
   return (
-    <div className="markdown-code-block">
-      <div className="markdown-code-header">
-        <span className="markdown-code-lang">mermaid</span>
+    <div className="markdown-code-block" style={{ borderRadius: 0, borderColor: "var(--border)", background: "var(--tool-bg)", boxShadow: "none", margin: "8px 0" }}>
+      <div
+        className="markdown-code-header"
+        style={{ background: "var(--bg-subtle)", borderBottomColor: "var(--border)", padding: "5px 10px", height: 26 }}
+      >
+        <span
+          className="markdown-code-lang"
+          style={{ fontFamily: "var(--font-mono)", fontSize: 9.5, fontWeight: 500, letterSpacing: "0.6px", textTransform: "uppercase", color: "var(--text-dim)" }}
+        >
+          mermaid
+        </span>
         {previewButton}
       </div>
       {body}
@@ -249,14 +258,23 @@ export const CodeBlock = memo(function CodeBlock({ code, lang, headerAction, isS
   };
 
   return (
-    <div className="markdown-code-block">
-      <div className="markdown-code-header">
-        <span className="markdown-code-lang">{lang || "text"}</span>
+    <div className="markdown-code-block" style={{ borderRadius: 0, borderColor: "var(--border)", background: "var(--tool-bg)", boxShadow: "none", margin: "8px 0" }}>
+      <div
+        className="markdown-code-header"
+        style={{ background: "var(--bg-subtle)", borderBottomColor: "var(--border)", padding: "5px 10px", height: 26 }}
+      >
+        <span
+          className="markdown-code-lang"
+          style={{ fontFamily: "var(--font-mono)", fontSize: 9.5, fontWeight: 500, letterSpacing: "0.6px", textTransform: "uppercase", color: "var(--text-dim)" }}
+        >
+          {lang || "text"}
+        </span>
         <div className="markdown-code-actions">
           {headerAction}
           <button
             onClick={copy}
             className="markdown-code-action"
+            style={{ borderRadius: 0, fontFamily: "var(--font-mono)", fontSize: 9.5, letterSpacing: "0.6px", textTransform: "uppercase", padding: "2px 7px", background: "transparent" }}
           >
             {copied ? t("i18n.copied") : t("i18n.copy")}
           </button>
@@ -268,9 +286,9 @@ export const CodeBlock = memo(function CodeBlock({ code, lang, headerAction, isS
             margin: 0,
             padding: "11px 13px",
             fontSize: 12.5,
-            lineHeight: 1.62,
+            lineHeight: 1.6,
             overflowX: "auto",
-            background: "color-mix(in srgb, var(--bg) 92%, var(--bg-panel))",
+            background: "var(--tool-bg)",
           }}
         >
           <code style={{ fontFamily: "var(--font-mono)" }}>{code}</code>
@@ -285,9 +303,9 @@ export const CodeBlock = memo(function CodeBlock({ code, lang, headerAction, isS
             margin: 0,
             padding: "11px 13px",
             fontSize: 12.5,
-            lineHeight: 1.62,
+            lineHeight: 1.6,
             borderRadius: 0,
-            background: "color-mix(in srgb, var(--bg) 92%, var(--bg-panel))",
+            background: "var(--tool-bg)",
           }}
           codeTagProps={{ style: { fontFamily: "var(--font-mono)" } }}
         >

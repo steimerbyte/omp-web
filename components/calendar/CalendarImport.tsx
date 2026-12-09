@@ -370,16 +370,26 @@ export function CalendarImportButton({
             maxWidth: 520,
             maxHeight: "80vh",
             overflowY: "auto",
-            borderRadius: 12,
+            borderRadius: 0,
             border: "1px solid var(--border)",
-            background: "var(--bg)",
-            padding: 20,
+            background: "var(--bg-panel)",
+            boxShadow: "0 12px 32px -12px #000c",
+            padding: "16px 18px",
             display: "flex",
             flexDirection: "column",
             gap: 13,
           }}
         >
-          <h2 style={{ margin: 0, fontSize: 15, fontWeight: 620, color: "var(--text)" }}>
+          <h2
+            style={{
+              margin: 0,
+              fontFamily: "var(--font-display)",
+              fontSize: 18,
+              fontWeight: 300,
+              letterSpacing: "-0.01em",
+              color: "var(--text)",
+            }}
+          >
             {t("calendar.import.title")}
           </h2>
 
@@ -400,12 +410,12 @@ export function CalendarImportButton({
                 flexDirection: "column",
                 gap: 4,
                 padding: "9px 11px",
-                borderRadius: 8,
-                border: "1px solid var(--danger)",
+                borderRadius: 0,
+                border: "1px solid color-mix(in srgb, var(--danger) 55%, transparent)",
                 background: "color-mix(in srgb, var(--danger) 10%, transparent)",
               }}
             >
-              <span style={{ fontSize: 13, fontWeight: 550, color: "var(--danger)" }}>
+              <span style={{ fontSize: 13, fontWeight: 500, color: "var(--danger)" }}>
                 {error.headline}
               </span>
               {error.detail ? (
@@ -430,7 +440,7 @@ export function CalendarImportButton({
 
           {preview && phase === "preview" ? (
             <>
-              <div style={{ fontSize: 13, color: "var(--text)" }}>
+              <div className="os-num" style={{ fontSize: 13, color: "var(--text)" }}>
                 {previewCount > 0
                   ? t("calendar.import.previewCount", { count: previewCount, countSuffix: pluralSuffix(previewCount) })
                   : t("calendar.import.noEvents")}
@@ -438,7 +448,7 @@ export function CalendarImportButton({
 
               {preview.skipped.length > 0 ? (
                 <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-                  <div style={{ fontSize: 12, fontWeight: 550, color: "var(--text-muted)" }}>
+                  <div style={{ fontFamily: "var(--font-mono)", fontSize: 10, fontWeight: 500, letterSpacing: "0.6px", textTransform: "uppercase", color: "var(--text-muted)" }}>
                     {t("calendar.import.skippedTitle", { count: preview.skipped.length, countSuffix: pluralSuffix(preview.skipped.length) })}
                   </div>
                   <ul style={{ margin: 0, paddingLeft: 18, display: "flex", flexDirection: "column", gap: 4 }}>
@@ -456,7 +466,7 @@ export function CalendarImportButton({
 
               {preview.warnings.length > 0 ? (
                 <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-                  <div style={{ fontSize: 12, fontWeight: 550, color: "var(--text-muted)" }}>
+                  <div style={{ fontFamily: "var(--font-mono)", fontSize: 10, fontWeight: 500, letterSpacing: "0.6px", textTransform: "uppercase", color: "var(--text-muted)" }}>
                     {t("calendar.import.warningsTitle")}
                   </div>
                   <ul style={{ margin: 0, paddingLeft: 18, display: "flex", flexDirection: "column", gap: 4 }}>
@@ -477,7 +487,7 @@ export function CalendarImportButton({
 
               {ignoredEntries.length > 0 ? (
                 <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-                  <div style={{ fontSize: 12, fontWeight: 550, color: "var(--text-muted)" }}>
+                  <div style={{ fontFamily: "var(--font-mono)", fontSize: 10, fontWeight: 500, letterSpacing: "0.6px", textTransform: "uppercase", color: "var(--text-muted)" }}>
                     {t("calendar.import.ignoredTitle")}
                   </div>
                   <ul style={{ margin: 0, paddingLeft: 18, display: "flex", flexDirection: "column", gap: 3 }}>
@@ -503,7 +513,7 @@ export function CalendarImportButton({
 
               {applied.warnings.length > 0 ? (
                 <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-                  <div style={{ fontSize: 12, fontWeight: 550, color: "var(--text-muted)" }}>
+                  <div style={{ fontFamily: "var(--font-mono)", fontSize: 10, fontWeight: 500, letterSpacing: "0.6px", textTransform: "uppercase", color: "var(--text-muted)" }}>
                     {t("calendar.import.warningsTitle")}
                   </div>
                   <ul style={{ margin: 0, paddingLeft: 18, display: "flex", flexDirection: "column", gap: 4 }}>
@@ -518,7 +528,7 @@ export function CalendarImportButton({
 
               {applied.skipped.length > 0 ? (
                 <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-                  <div style={{ fontSize: 12, fontWeight: 550, color: "var(--text-muted)" }}>
+                  <div style={{ fontFamily: "var(--font-mono)", fontSize: 10, fontWeight: 500, letterSpacing: "0.6px", textTransform: "uppercase", color: "var(--text-muted)" }}>
                     {t("calendar.import.skippedTitle", { count: applied.skipped.length, countSuffix: pluralSuffix(applied.skipped.length) })}
                   </div>
                   <ul style={{ margin: 0, paddingLeft: 18, display: "flex", flexDirection: "column", gap: 4 }}>
@@ -541,15 +551,19 @@ export function CalendarImportButton({
               <button
                 type="button"
                 onClick={handleCancel}
+                className="os-corner-ticks"
                 style={{
-                  padding: "7px 13px",
-                  fontSize: 12,
-                  fontFamily: "inherit",
+                  padding: "0 12px",
+                  height: 32,
+                  fontSize: 10,
+                  letterSpacing: "0.5px",
+                  textTransform: "uppercase",
+                  fontFamily: "var(--font-mono)",
                   cursor: "pointer",
                   border: "1px solid var(--border)",
-                  background: "var(--bg)",
+                  background: "var(--bg-subtle)",
                   color: "var(--text-muted)",
-                  borderRadius: 7,
+                  borderRadius: 0,
                 }}
               >
                 {t("calendar.import.close")}
@@ -560,15 +574,19 @@ export function CalendarImportButton({
                   type="button"
                   onClick={handleCancel}
                   disabled={busy}
+                  className="os-corner-ticks"
                   style={{
-                    padding: "7px 13px",
-                    fontSize: 12,
-                    fontFamily: "inherit",
+                    padding: "0 12px",
+                    height: 32,
+                    fontSize: 10,
+                    letterSpacing: "0.5px",
+                    textTransform: "uppercase",
+                    fontFamily: "var(--font-mono)",
                     cursor: busy ? "default" : "pointer",
                     border: "1px solid var(--border)",
-                    background: "var(--bg)",
+                    background: "var(--bg-subtle)",
                     color: "var(--text-muted)",
-                    borderRadius: 7,
+                    borderRadius: 0,
                     opacity: busy ? 0.6 : 1,
                   }}
                 >
@@ -589,17 +607,12 @@ export function CalendarImportButton({
                     type="button"
                     onClick={() => { void handleApply(); }}
                     disabled={busy || previewCount === 0}
+                    className="os-btn-primary"
                     style={{
-                      padding: "7px 13px",
-                      fontSize: 12,
-                      fontWeight: 550,
-                      fontFamily: "inherit",
+                      padding: "0 14px",
+                      height: 32,
+                      fontSize: 13,
                       cursor: busy || previewCount === 0 ? "not-allowed" : "pointer",
-                      border: "1px solid var(--accent)",
-                      background: "var(--accent)",
-                      color: "var(--bg)",
-                      borderRadius: 7,
-                      opacity: busy || previewCount === 0 ? 0.6 : 1,
                     }}
                   >
                     {phase === "applying" ? t("calendar.import.busyApplying") : t("calendar.import.apply")}
@@ -619,19 +632,23 @@ export function CalendarImportButton({
       <button
         type="button"
         onClick={() => fileInputRef.current?.click()}
+        className="os-corner-ticks"
         style={{
           display: "inline-flex",
           alignItems: "center",
           gap: 6,
-          padding: "6px 12px",
-          fontSize: 12,
-          fontWeight: 550,
-          borderRadius: 8,
+          height: 32,
+          padding: "0 12px",
+          fontSize: 10,
+          fontWeight: 500,
+          letterSpacing: "0.5px",
+          textTransform: "uppercase",
+          fontFamily: "var(--font-mono)",
+          borderRadius: 0,
           cursor: "pointer",
           border: "1px solid var(--border)",
-          background: "none",
+          background: "var(--bg-subtle)",
           color: "var(--text-muted)",
-          fontFamily: "inherit",
           whiteSpace: "nowrap",
           flexShrink: 0,
         }}

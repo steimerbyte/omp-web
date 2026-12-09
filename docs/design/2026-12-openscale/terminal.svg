@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900">
+<rect width="1440" height="900" fill="#08090b"/>
+<rect x="0.5" y="0.5" width="1439" height="899" fill="none" stroke="#ffffff14" stroke-width="1"/>
+<line x1="0" y1="56" x2="1440" y2="56" stroke="#ffffff14" stroke-width="1"/>
+<text x="24" y="36" font-family="Stack Sans Notch" font-size="18" font-weight="300" fill="#ededed" text-anchor="start">Terminal</text>
+<text x="110" y="35" font-family="Geist Mono" font-size="10" font-weight="500" fill="#ffffff80" text-anchor="start" letter-spacing="0.8">3 SESSIONS · 1 RUNNING</text>
+<rect x="300" y="14" width="82.0" height="30" fill="#ffffff0a" stroke="#ffffff29" stroke-width="1"/>
+<rect x="300" y="42" width="82.0" height="2" fill="#34e3a0" stroke="#ffffff14" stroke-width="1"/>
+<text x="341.0" y="34" font-family="Geist Mono" font-size="12" font-weight="400" fill="#ededed" text-anchor="middle">agent-1</text>
+<rect x="390.0" y="14" width="82.0" height="30" fill="none" stroke="#ffffff14" stroke-width="1"/>
+<text x="431.0" y="34" font-family="Geist Mono" font-size="12" font-weight="400" fill="#ffffff80" text-anchor="middle">agent-2</text>
+<rect x="480.0" y="14" width="66.4" height="30" fill="none" stroke="#ffffff14" stroke-width="1"/>
+<text x="513.2" y="34" font-family="Geist Mono" font-size="12" font-weight="400" fill="#ffffff80" text-anchor="middle">build</text>
+<path d="M 1323 12 H 1413 V 15 H 1416 V 41 H 1413 V 44 H 1323 V 41 H 1320 V 15 Z" fill="#ededed"/><text x="1368.0" y="33.5" font-family="Inter" font-size="14" font-weight="500" fill="#08090b" text-anchor="middle" letter-spacing="-0.16">+ New</text>
+<rect x="24" y="80" width="1392" height="796" fill="#0c0c0c" stroke="#ffffff29" stroke-width="1"/>
+<path d="M 24 85 L 24 80 L 29 80" fill="none" stroke="#ffffff" stroke-width="1"/><path d="M 1416 85 L 1416 80 L 1411 80" fill="none" stroke="#ffffff" stroke-width="1"/><path d="M 24 871 L 24 876 L 29 876" fill="none" stroke="#ffffff" stroke-width="1"/><path d="M 1416 871 L 1416 876 L 1411 876" fill="none" stroke="#ffffff" stroke-width="1"/>
+<rect x="24" y="80" width="1392" height="32" fill="#ffffff05" stroke="#ffffff14" stroke-width="1"/>
+<line x1="24" y1="112" x2="1416" y2="112" stroke="#ffffff14" stroke-width="1"/>
+<text x="38" y="101" font-family="Geist Mono" font-size="10" font-weight="400" fill="#ffffff80" text-anchor="start" letter-spacing="0.6">agent-1 · bash · 80×24</text>
+<circle cx="1396" cy="96" r="3" fill="#34e3a0"/>
+<text x="44" y="140" font-family="Geist Mono" font-size="13" font-weight="500" fill="#34e3a0" text-anchor="start">$</text>
+<text x="64" y="140" font-family="Geist Mono" font-size="13" font-weight="400" fill="#ededed" text-anchor="start">cd ~/workspace/omp-web &amp;&amp; bun run verify</text>
+<text x="44" y="160" font-family="Geist Mono" font-size="13" font-weight="400" fill="#ffffff80" text-anchor="start">typecheck ... 0 errors in 1.2s</text>
+<text x="44" y="180" font-family="Geist Mono" font-size="13" font-weight="400" fill="#ffffff80" text-anchor="start">lint ... 0 warnings</text>
+<text x="44" y="200" font-family="Geist Mono" font-size="13" font-weight="400" fill="#34e3a0" text-anchor="start">test ... 214 pass · 0 fail · 3 skip</text>
+<text x="44" y="220" font-family="Geist Mono" font-size="13" font-weight="400" fill="#ededed" text-anchor="start"></text>
+<text x="44" y="240" font-family="Geist Mono" font-size="13" font-weight="500" fill="#34e3a0" text-anchor="start">$</text>
+<text x="64" y="240" font-family="Geist Mono" font-size="13" font-weight="400" fill="#ededed" text-anchor="start">git status --short</text>
+<text x="44" y="260" font-family="Geist Mono" font-size="13" font-weight="400" fill="#ffffff80" text-anchor="start"> M docs/design/2026-12-openscale/chat.svg</text>
+<text x="44" y="280" font-family="Geist Mono" font-size="13" font-weight="400" fill="#ffffff80" text-anchor="start"> M docs/design/2026-12-openscale/login.svg</text>
+<text x="44" y="300" font-family="Geist Mono" font-size="13" font-weight="400" fill="#ffffff80" text-anchor="start">?? docs/design/2026-12-openscale/</text>
+<text x="44" y="320" font-family="Geist Mono" font-size="13" font-weight="400" fill="#ededed" text-anchor="start"></text>
+<text x="44" y="340" font-family="Geist Mono" font-size="13" font-weight="500" fill="#34e3a0" text-anchor="start">$</text>
+<text x="64" y="340" font-family="Geist Mono" font-size="13" font-weight="400" fill="#ededed" text-anchor="start">bun test components/chat</text>
+<text x="44" y="360" font-family="Geist Mono" font-size="13" font-weight="400" fill="#ffffff80" text-anchor="start">chat.test.mjs:</text>
+<text x="44" y="380" font-family="Geist Mono" font-size="13" font-weight="400" fill="#34e3a0" text-anchor="start">  ✓ renders tool call row (12ms)</text>
+<text x="44" y="400" font-family="Geist Mono" font-size="13" font-weight="400" fill="#34e3a0" text-anchor="start">  ✓ streams partial text with caret (8ms)</text>
+<text x="44" y="420" font-family="Geist Mono" font-size="13" font-weight="400" fill="#34e3a0" text-anchor="start">  ✓ collapse/expand process header (5ms)</text>
+<text x="44" y="440" font-family="Geist Mono" font-size="13" font-weight="400" fill="#ededed" text-anchor="start"></text>
+<text x="44" y="460" font-family="Geist Mono" font-size="13" font-weight="500" fill="#34e3a0" text-anchor="start">$</text>
+<text x="64" y="460" font-family="Geist Mono" font-size="13" font-weight="400" fill="#ededed" text-anchor="start">sudo -n systemctl restart omp-web-live</text>
+<text x="44" y="480" font-family="Geist Mono" font-size="13" font-weight="400" fill="#f5b14b" text-anchor="start">● omp-web-live.service — restarting…</text>
+<text x="368.4" y="480" font-family="Geist Mono" font-size="13" font-weight="400" fill="#34e3a0" text-anchor="start">▌</text>
+<line x1="24" y1="848" x2="1416" y2="848" stroke="#ffffff14" stroke-width="1"/>
+<text x="38" y="866" font-family="Geist Mono" font-size="10" font-weight="500" fill="#ffffff4d" text-anchor="start" letter-spacing="0.8">EXIT 0 · 0.8S</text>
+<text x="1402" y="866" font-family="Geist Mono" font-size="10" font-weight="500" fill="#ffffff4d" text-anchor="end" letter-spacing="0.8">UTF-8 · 80×24</text>
+<g transform="translate(1280 120) rotate(8)" opacity="0.12">
+  <defs>
+    <linearGradient id="wTerm" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0.00" stop-color="#2b4bd8"/><stop offset="0.20" stop-color="#3d9a92"/><stop offset="0.40" stop-color="#b9d48a"/><stop offset="0.60" stop-color="#e7c35a"/><stop offset="0.80" stop-color="#c7783f"/><stop offset="1.00" stop-color="#a33a3a"/>
+    </linearGradient>
+    <filter id="wTermb" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="60"/>
+    </filter>
+  </defs>
+  <ellipse rx="200" ry="90" fill="url(#wTerm)" filter="url(#wTermb)"/>
+</g>
+</svg>

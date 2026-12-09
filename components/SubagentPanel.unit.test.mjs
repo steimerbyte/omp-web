@@ -67,28 +67,30 @@ const { I18nProvider } = await jiti.import("../hooks/useI18n.tsx");
 
 const calls = [];
 globalThis.fetch = async (url, init) => {
+  // Andere Testdateien teilen sich in Bun dieses globale fetch. Nur die
+  // Agent-Kommandos gehoeren diesem Test; alles andere geht unveraendert
+  // weiter, statt in `calls` zu landen (sonst zaehlt der Test fremde
+  // FileExplorer-Requests mit).
+  if (!String(url).includes("/api/agent/")) return ORIGINALS.fetch(url, init);
   const body = init?.body ? JSON.parse(init.body) : null;
   calls.push({ url: String(url), body });
-  if (String(url).includes("/api/agent/")) {
-    return {
-      ok: true,
-      status: 200,
-      json: async () => ({
-        success: true,
-        data: {
-          fromByte: 0,
-          nextByte: 42,
-          reset: false,
-          entries: [
-            { id: "e1", type: "message", message: { role: "user", content: "Inspect the logs" } },
-            { id: "e2", type: "message", message: { role: "assistant", content: [{ type: "text", text: "Found three errors" }] } },
-            { id: "e3", type: "session_info" },
-          ],
-        },
-      }),
-    };
-  }
-  return { ok: true, status: 200, json: async () => ({}) };
+  return {
+    ok: true,
+    status: 200,
+    json: async () => ({
+      success: true,
+      data: {
+        fromByte: 0,
+        nextByte: 42,
+        reset: false,
+        entries: [
+          { id: "e1", type: "message", message: { role: "user", content: "Inspect the logs" } },
+          { id: "e2", type: "message", message: { role: "assistant", content: [{ type: "text", text: "Found three errors" }] } },
+          { id: "e3", type: "session_info" },
+        ],
+      },
+    }),
+  };
 };
 
 const running = {
@@ -277,7 +279,7 @@ test("the button counts live work and opens one dialog with the list", async () 
   // 40x40 mit eigener Form: ein Knopf, keine Pille.
   assert.equal(button.style.width, "40px");
   assert.equal(button.style.height, "40px");
-  assert.equal(button.style.borderRadius, "10px");
+  assert.equal(button.style.borderRadius, "0");
 
   await act(async () => { reactProps(button).onClick(); });
   await act(async () => { await new Promise((resolve) => setTimeout(resolve, 10)); });

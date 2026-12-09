@@ -1,109 +1,221 @@
 .page {
+  position: relative;
   min-height: 100dvh;
-  display: grid;
-  place-items: center;
+  display: flex;
+  flex-direction: column;
   padding: 24px;
+  overflow: hidden;
   /* `background-color`, nicht die Kurzform: die Kurzform wuerde das
      Punktmuster von `dot-field` (globals.css) wieder auf `none` setzen. */
   background-color: var(--bg);
   color: var(--text);
+  font-family: var(--font-body);
+}
+
+/* Dieselben Rahmen-Linien wie auf der Login-Seite; auf Telefonen entfallen
+   sie, dort laegen sie zu nah am Rand. */
+.rails {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--border), var(--border)) left 11vw / 1px 100% no-repeat,
+    linear-gradient(var(--border), var(--border)) right 11vw / 1px 100% no-repeat;
+}
+
+.frame {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 960px);
+  margin: auto;
+}
+
+/* Ein Wafer pro Seite, hinter der Platte. `translate`/`rotate` sind getrennte
+   Eigenschaften, damit `os-wafer-breathe` seine `transform`-Achse behaelt. */
+.wafer {
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  rotate: -10deg;
+  width: min(600px, 90vw);
+  aspect-ratio: 2 / 1;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.topMeta {
   font-family: var(--font-mono);
-}
-
-.card {
-  width: 100%;
-  max-width: 470px;
-  padding: 26px;
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  background: var(--bg-panel);
-}
-
-.eyebrow {
-  color: var(--text-dim);
   font-size: 10px;
-  letter-spacing: .16em;
+  font-weight: 500;
+  letter-spacing: 0.8px;
   text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 56px 0 40px;
+  text-align: center;
 }
 
 .title {
-  margin: 6px 0 14px;
+  margin: 0;
   font-family: var(--font-display);
   font-size: 36px;
-  font-weight: 700;
+  font-weight: 300;
   line-height: 1.1;
   letter-spacing: -0.01em;
 }
 
+/* Eck-Klammern und Platte sind zwei Knoten: die Platte ist die Flaeche, die
+   Klammern des Utils liegen auf dem Rahmen. */
+.plateFrame {
+  position: relative;
+  width: min(100%, 420px);
+  margin: 0 auto;
+}
+
+.card {
+  width: 100%;
+  border: 1px solid var(--border-strong);
+  border-radius: 0;
+  background: var(--bg-panel);
+}
+
+.strip { height: 36px; }
+
+.body { padding: 24px; }
+
 .lead, .aside, .notice, .error {
   margin: 0 0 12px;
-  font-size: 12px;
-  line-height: 1.6;
+  font-size: 13px;
+  line-height: 1.5;
 }
 
 .lead { color: var(--text-muted); }
-.aside { color: var(--text-dim); }
-.notice { color: var(--success); }
-.error { color: var(--danger); }
+.aside { color: var(--text-dim); font-size: 12px; }
+.notice { color: var(--accent); font-family: var(--font-mono); font-size: 11px; line-height: 1.5; }
+.error { color: var(--danger); font-family: var(--font-mono); font-size: 11px; line-height: 1.5; }
 
 .lead code, .aside code {
   padding: 1px 4px;
-  border-radius: 4px;
+  border: 1px solid var(--border);
   background: var(--bg-subtle);
   color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 11px;
 }
+
+.lead strong { color: var(--text); font-weight: 500; }
 
 .field {
   display: block;
-  margin-bottom: 12px;
+  margin-bottom: 16px;
 }
 
 .field > span {
   display: block;
-  margin-bottom: 5px;
-  font-size: 11px;
-  font-weight: 650;
+  margin-bottom: 6px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .8px;
+  text-transform: uppercase;
   color: var(--text-muted);
 }
 
 .input {
   width: 100%;
-  height: 36px;
-  padding: 0 10px;
+  height: 38px;
+  padding: 0 12px;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 0;
   background: var(--bg);
+  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.35);
   color: var(--text);
-  font: 12px var(--font-mono);
+  font: 13px var(--font-mono);
+  transition: border-color var(--duration-hover) var(--ease-standard);
 }
 
-.input:focus { border-color: var(--accent); outline: none; }
+/* Fokus ist ein 1-px-Weiss-Ring mit 2 px Abstand, kein Glow. */
+.input:focus {
+  border-color: var(--border-strong);
+  outline: 1px solid var(--text);
+  outline-offset: 2px;
+}
+
 .input:disabled { opacity: .6; }
+.input::placeholder { color: var(--text-dim); }
 
-/* Der Fokusrahmen wechselt die Farbe; 120 ms auf der Standardkurve, derselbe
-   Takt wie der Fokusrahmen der Login-Seite und jeder Hover in der App. */
-.input { transition: border-color var(--duration-hover) var(--ease-standard); }
-
-.primary, .secondary {
-  display: block;
+/* Die gestufte weisse Platte kommt aus `.os-btn-primary`; hier steht nur die
+   Breite. */
+.primary {
   width: 100%;
-  height: 36px;
-  margin-bottom: 14px;
-  border: 0;
-  border-radius: 8px;
-  background: var(--accent);
-  color: var(--bg);
-  cursor: pointer;
-  font: 700 11px var(--font-mono);
-  line-height: 36px;
-  text-align: center;
-  text-decoration: none;
+  height: 40px;
 }
 
+.primary:disabled {
+  cursor: not-allowed;
+  background: var(--bg-hover);
+  color: var(--text-dim);
+}
+
+/* Sekundaer ist eine Platte, kein Geist: 1 px Hairline, Flaeche, Klammern. */
 .secondary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 40px;
+  margin-bottom: 16px;
   border: 1px solid var(--border);
-  background: transparent;
+  border-radius: 0;
+  background: var(--bg-hover);
   color: var(--text);
+  cursor: pointer;
+  font: 500 13px var(--font-body);
+  letter-spacing: -0.16px;
+  transition:
+    border-color var(--duration-hover) var(--ease-standard),
+    background-color var(--duration-hover) var(--ease-standard);
 }
 
-.primary:disabled, .secondary:disabled { cursor: not-allowed; opacity: .5; }
+.secondary:hover { border-color: var(--border-strong); }
+.secondary:disabled { cursor: not-allowed; opacity: .5; }
+
+.foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 56px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .8px;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+@media (max-width: 640px) {
+  .page { padding: 16px; }
+  .rails { display: none; }
+  .hero { padding: 40px 0 32px; }
+  .title { font-size: 28px; }
+  .topMeta { display: none; }
+  .body { padding: 20px; }
+  .foot { flex-direction: column; gap: 6px; margin-top: 40px; }
+}

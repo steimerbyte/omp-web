@@ -15,6 +15,7 @@ import {
 } from "react-resizable-panels";
 import { useGlobalKeyboardShortcuts } from "@/hooks/useKeyboardShortcuts";
 import { SessionSidebar } from "./SessionSidebar";
+import { AppRail } from "./AppRail";
 import { ProjectsDashboard } from "./ProjectsDashboard";
 import { CalendarView } from "./CalendarView";
 import { ScheduledTasksView } from "./ScheduledTasksView";
@@ -31,6 +32,7 @@ import { SettingsConfig } from "./SettingsConfig";
 import { Reveal } from "./motion/Reveal";
 import { Shimmer } from "./motion/Shimmer";
 import { Pressable } from "./motion/Pressable";
+import { Spin } from "./motion/Enter";
 import { ProjectTrustDialog } from "./ProjectTrustDialog";
 import { OmpUpdateIndicator } from "./OmpUpdateIndicator";
 import { BranchNavigator } from "./BranchNavigator";
@@ -856,6 +858,12 @@ export function AppShell() {
     router.replace("/", { scroll: false });
   }, [invalidateWorkspaceRestore, router, isMobile]);
 
+  /** "Neue Sitzung" der Randleiste: der vorhandene Weg mit dem aktiven cwd. */
+  const handleNewSessionFromRail = useCallback(() => {
+    if (!activeCwd) return;
+    handleNewSession(`rail-${Date.now()}`, activeCwd);
+  }, [activeCwd, handleNewSession]);
+
   /**
    * A skill action opens a *new* chat with the text in its composer, for the
    * project the sidebar has selected. The draft store is the established seam
@@ -1262,6 +1270,15 @@ export function AppShell() {
   const activeFileTab = fileTabs.find((t) => t.id === activeFileTabId) ?? null;
   const activeCwdName = activeCwd ? getFileName(activeCwd) || activeCwd : null;
   const windowTitle = activeCwdName ? `${activeCwdName} - omp-web` : "omp-web";
+  // Der Kopf der Instrumententafel: Session-Titel oben, Pfad und Branch als
+  // Mono-Zeile darunter (Mock: chat.svg, Kopfleiste).
+  const topBarTitle = selectedSession
+    ? selectedSession.name || selectedSession.firstMessage.slice(0, 64) || selectedSession.id
+    : null;
+  const shortenHome = (path: string | null | undefined) => path?.replace(/^\/home\/[^/]+/, "~") ?? null;
+  const topBarMeta = selectedSession
+    ? [shortenHome(selectedSession.cwd), selectedSession.worktreeBranch].filter(Boolean).join(" · ")
+    : shortenHome(activeCwd);
 
   useEffect(() => {
     const syncWindowTitle = () => {
@@ -1276,6 +1293,17 @@ export function AppShell() {
 
   const sidebarContent = (
     <>
+      {/* Auf dem Telefon liegt die Randleiste im Schubfach; auf dem Desktop
+          steht sie ausserhalb der `Group` und diese hier ist `display:none`. */}
+      <AppRail
+        variant="drawer"
+        activeView={activeView}
+        isAdmin={isAdmin}
+        sessionCwd={activeCwd}
+        onNewSession={handleNewSessionFromRail}
+        onSelectView={setActiveView}
+        onOpenSettings={() => setSettingsConfigOpen(true)}
+      />
       <SessionSidebar
         selectedSessionId={selectedSession?.id ?? null}
         optimisticSession={selectedSession}
@@ -1294,77 +1322,10 @@ export function AppShell() {
         onExplorerPopupOpenChange={handleExplorerPopupOpenChange}
         onAtMention={handleAtMention}
         onAtMentions={handleAtMentions}
-        onShowProjectsDashboard={() => setActiveView("projects")}
-        showProjectsDashboard={activeView === "projects"}
-        onShowCalendar={() => setActiveView("calendar")}
-        showCalendar={activeView === "calendar"}
-        onShowScheduledTasks={() => setActiveView("scheduled")}
-        showScheduledTasks={activeView === "scheduled"}
-        onShowNewsletters={() => setActiveView("newsletters")}
-        showNewsletters={activeView === "newsletters"}
-        onShowSkills={() => setActiveView("skills")}
-        showSkills={activeView === "skills"}
         onBackgroundTaskDone={handleBackgroundTaskDone}
       />
       <div style={{ padding: "0 8px", flexShrink: 0 }}>
         <OmpUpdateIndicator />
-      </div>
-      {/* Die Statistik-Seite gehört dem Betreiber: `GET /api/stats` antwortet
-          einem Tenant mit 403 (die Datenbank liegt im gemeinsamen omp-Baum).
-          Der Knopf wird deshalb nicht angeboten, statt angeboten und dann
-          abgelehnt zu werden — dieselbe Rolle, die `/api/whoami` oben schon
-          meldet. */}
-      {isAdmin && (
-        <div style={{ padding: "8px 8px 0", flexShrink: 0 }}>
-          <button
-            type="button"
-            onClick={() => setActiveView("stats")}
-            title={translate("stats.open")}
-            aria-label={translate("stats.open")}
-            aria-pressed={activeView === "stats"}
-            style={{
-              width: "100%", height: 34, display: "flex", alignItems: "center", justifyContent: "center", gap: 8,
-              background: activeView === "stats" ? "var(--bg-selected)" : "none",
-              border: `1px solid ${activeView === "stats" ? "var(--accent)" : "var(--border)"}`,
-              borderRadius: 9,
-              color: activeView === "stats" ? "var(--text)" : "var(--text-muted)",
-              cursor: "pointer", fontSize: 12,
-              fontFamily: "var(--font-mono)", transition: HOVER_TRANSITION,
-            }}
-            onMouseEnter={(e) => { e.currentTarget.style.background = "var(--bg-hover)"; e.currentTarget.style.color = "var(--text)"; e.currentTarget.style.borderColor = "var(--text-dim)"; }}
-            onMouseLeave={(e) => {
-              e.currentTarget.style.background = activeView === "stats" ? "var(--bg-selected)" : "none";
-              e.currentTarget.style.color = activeView === "stats" ? "var(--text)" : "var(--text-muted)";
-              e.currentTarget.style.borderColor = activeView === "stats" ? "var(--accent)" : "var(--border)";
-            }}
-          >
-            {/* Eine Aktivitätslinie: der Puls dessen, was die Seite zählt. */}
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <polyline points="3 12 7 12 10 5 14 19 17 12 21 12" />
-            </svg>
-            {translate("stats.open")}
-          </button>
-        </div>
-      )}
-      <div style={{ padding: "8px", flexShrink: 0 }}>
-        <button
-          onClick={() => setSettingsConfigOpen(true)}
-          title={translate("common.settings")}
-          style={{
-            width: "100%", height: 34, display: "flex", alignItems: "center", justifyContent: "center", gap: 8,
-            background: "none", border: "1px solid var(--border)", borderRadius: 9,
-            color: "var(--text-muted)", cursor: "pointer", fontSize: 12,
-            fontFamily: "var(--font-mono)", transition: HOVER_TRANSITION,
-          }}
-          onMouseEnter={(e) => { e.currentTarget.style.background = "var(--bg-hover)"; e.currentTarget.style.color = "var(--text)"; e.currentTarget.style.borderColor = "var(--text-dim)"; }}
-          onMouseLeave={(e) => { e.currentTarget.style.background = "none"; e.currentTarget.style.color = "var(--text-muted)"; e.currentTarget.style.borderColor = "var(--border)"; }}
-        >
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-            <circle cx="12" cy="12" r="3" />
-            <path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.83 2.83-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 .6 1.7 1.7 0 0 0-.4 1.1V21h-4v-.09A1.7 1.7 0 0 0 8.5 19.4a1.7 1.7 0 0 0-1.88.34l-.06.06-2.83-2.83.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-.6-1 1.7 1.7 0 0 0-1.1-.4H3v-4h.09A1.7 1.7 0 0 0 4.6 8.5a1.7 1.7 0 0 0-.34-1.88l-.06-.06 2.83-2.83.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-.6 1.7 1.7 0 0 0 .4-1.1V3h4v.09A1.7 1.7 0 0 0 15.5 4.6a1.7 1.7 0 0 0 1.88-.34l.06-.06 2.83 2.83-.06.06A1.7 1.7 0 0 0 19.4 9c.12.39.33.74.6 1 .3.28.69.42 1.1.4h.09v4h-.09A1.7 1.7 0 0 0 19.4 15Z" />
-          </svg>
-          {translate("common.settings")}
-        </button>
       </div>
     </>
   );
@@ -1412,6 +1373,20 @@ export function AppShell() {
         }}
       />
 
+      {/* Die Randleiste liegt NEBEN der Group, nicht in ihr: sie ist nicht
+          skalierbar. Kein `z-index` (siehe `AppRail.tsx`). */}
+      <AppRail
+        variant="desktop"
+        sidebarOpen={sidebarOpen}
+        onToggleSidebar={handleSidebarToggle}
+        activeView={activeView}
+        isAdmin={isAdmin}
+        sessionCwd={activeCwd}
+        onNewSession={handleNewSessionFromRail}
+        onSelectView={setActiveView}
+        onOpenSettings={() => setSettingsConfigOpen(true)}
+      />
+
       {/* The three-column split. `Group` is a plain flex row without a
           `position` of its own, so it introduces no stacking context and the
           layering rules the explorer window depends on are unchanged. */}
@@ -1430,7 +1405,9 @@ export function AppShell() {
           id={SIDEBAR_PANEL_ID}
           className={`sidebar-container${sidebarOpen ? " sidebar-open" : " sidebar-closed"}${mobileSidebarReady ? "" : " sidebar-mobile-pending"}`}
           style={{
-            background: "var(--bg-panel)",
+            /* Der Grund der Leiste ist die dunkle Seite (#08090b); das
+               Chat-Panel hebt sich als #121212 ab. */
+            background: "var(--bg)",
             borderRight: "1px solid var(--border)",
             display: "flex",
             flexDirection: "column",
@@ -1497,10 +1474,27 @@ export function AppShell() {
         <Panel
           id={CHAT_PANEL_ID}
           panelRef={chatPanelRef}
-          style={{ display: "flex", flexDirection: "column", overflow: "hidden" }}
+          style={{ position: "relative", display: "flex", flexDirection: "column", overflow: "hidden", background: "var(--bg-panel)" }}
           defaultSize={`${startingPanelLayout[CHAT_PANEL_ID]}%`}
           minSize={getChatMinWidth(isSplitViewport)}
         >
+        {/* Der eine Wafer des Screens: gedimmt, weich, an der Kante zum
+            Datei-Panel. `pointer-events: none`, damit er nie einen Klick
+            abfaengt. */}
+        <div
+          aria-hidden="true"
+          className="os-wafer"
+          style={{
+            position: "absolute",
+            right: -40,
+            top: "38%",
+            width: 180,
+            height: 480,
+            opacity: 0.12,
+            zIndex: 0,
+            pointerEvents: "none",
+          }}
+        />
         {/* Die Kopfleiste des Chats ist eine Zeile, und auf 390px oder in einem
             schmalen Chatbereich (768px Viewport minus 260px Leiste) passen
             ihre Werkzeuge nicht mehr hinein: gemessen 656px bzw. 1015px
@@ -1512,37 +1506,92 @@ export function AppShell() {
           data-topbar-fade={barFade.left && barFade.right ? "both" : barFade.left ? "left" : barFade.right ? "right" : "none"}
           style={{ position: "relative", flexShrink: 0 }}
         >
-        <div data-testid="topbar-scroll" ref={topBarRef} style={{ display: "flex", alignItems: "center", flexShrink: 0, overflowX: "auto", overflowY: "hidden", scrollbarWidth: "none", borderBottom: "1px solid var(--border)", height: "calc(36px + env(safe-area-inset-top))", paddingTop: "env(safe-area-inset-top)", background: "var(--bg-panel)" }}>
-          <Pressable
-             tint
-             onClick={handleSidebarToggle}
-             title={sidebarOpen ? translate("sidebar.hide") : translate("sidebar.show")}
-             aria-label={sidebarOpen ? translate("sidebar.hide") : translate("sidebar.show")}
-            style={{
-              // Der System-Badge traegt auf dem Telefon `order: -1`; ohne
-              // eigenen negativeren Wert ruecke der Schalter einen Platz nach
-              // rechts, und der linke Rand der Leiste (scrollLeft 0) waere der
-              // Messwert statt des Menue-Knopfs. Gemeldet vom Operator: die
-              // Seitenleiste war an der linken Ecke nicht mehr zu oeffnen.
-              order: isMobile ? -2 : 0,
-              display: "flex", alignItems: "center", justifyContent: "center",
-              width: TOP_BAR_ICON_BUTTON_SIZE, height: TOP_BAR_ICON_BUTTON_SIZE, padding: 0,
-              background: "none", border: "none", borderRight: "1px solid var(--border)",
-              color: "var(--text-muted)", cursor: "pointer", flexShrink: 0, transition: HOVER_TRANSITION,
-            }}
-            onMouseEnter={(e) => { e.currentTarget.style.color = "var(--text)"; }}
-            onMouseLeave={(e) => { e.currentTarget.style.color = "var(--text-muted)"; }}
-          >
-            {sidebarOpen ? (
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <rect x="3" y="3" width="18" height="18" rx="2" /><line x1="9" y1="3" x2="9" y2="21" />
-              </svg>
-            ) : (
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
-                <line x1="3" y1="6" x2="21" y2="6" /><line x1="3" y1="12" x2="21" y2="12" /><line x1="3" y1="18" x2="21" y2="18" />
-              </svg>
-            )}
-          </Pressable>
+        <div data-testid="topbar-scroll" ref={topBarRef} style={{ display: "flex", alignItems: "center", flexShrink: 0, overflowX: "auto", overflowY: "hidden", scrollbarWidth: "none", borderBottom: "1px solid var(--border)", height: `calc(${isMobile ? 44 : 48}px + env(safe-area-inset-top))`, paddingTop: "env(safe-area-inset-top)", background: "var(--bg-panel)" }}>
+          {/* Auf dem Desktop lebt dieser Schalter in der Randleiste; hier
+              bleibt er nur auf dem Telefon, wo die Leiste selbst im Schubfach
+              liegt und sich sonst nicht schliessen liesse. */}
+          {isMobile && (
+            <Pressable
+               tint
+               onClick={handleSidebarToggle}
+               title={sidebarOpen ? translate("sidebar.hide") : translate("sidebar.show")}
+               aria-label={sidebarOpen ? translate("sidebar.hide") : translate("sidebar.show")}
+              style={{
+                // Der System-Badge traegt auf dem Telefon `order: -1`; ohne
+                // eigenen negativeren Wert ruecke der Schalter einen Platz nach
+                // rechts, und der linke Rand der Leiste (scrollLeft 0) waere der
+                // Messwert statt des Menue-Knopfs. Gemeldet vom Operator: die
+                // Seitenleiste war an der linken Ecke nicht mehr zu oeffnen.
+                order: -2,
+                display: "flex", alignItems: "center", justifyContent: "center",
+                width: TOP_BAR_ICON_BUTTON_SIZE, height: TOP_BAR_ICON_BUTTON_SIZE, padding: 0,
+                background: "none", border: "none", borderRight: "1px solid var(--border)",
+                color: "var(--text-muted)", cursor: "pointer", flexShrink: 0, transition: HOVER_TRANSITION,
+              }}
+              onMouseEnter={(e) => { e.currentTarget.style.color = "var(--text)"; }}
+              onMouseLeave={(e) => { e.currentTarget.style.color = "var(--text-muted)"; }}
+            >
+              {sidebarOpen ? (
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="2" /><line x1="9" y1="3" x2="9" y2="21" />
+                </svg>
+              ) : (
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
+                  <line x1="3" y1="6" x2="21" y2="6" /><line x1="3" y1="12" x2="21" y2="12" /><line x1="3" y1="18" x2="21" y2="18" />
+                </svg>
+              )}
+            </Pressable>
+          )}
+          {showChat && (topBarTitle || topBarMeta) && (
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                justifyContent: "center",
+                gap: 1,
+                padding: "0 14px",
+                minWidth: 0,
+                maxWidth: isMobile ? 220 : 380,
+                flexShrink: 0,
+                borderRight: "1px solid var(--border)",
+                alignSelf: "stretch",
+              }}
+            >
+              {topBarTitle && (
+                <span
+                  style={{
+                    color: "var(--text)",
+                    fontSize: isMobile ? 12.5 : 13,
+                    fontWeight: 500,
+                    letterSpacing: "-0.16px",
+                    lineHeight: 1.2,
+                    whiteSpace: "nowrap",
+                    overflow: "hidden",
+                    textOverflow: "ellipsis",
+                  }}
+                >
+                  {topBarTitle}
+                </span>
+              )}
+              {topBarMeta && (
+                <span
+                  title={topBarMeta}
+                  style={{
+                    color: "var(--text-dim)",
+                    fontFamily: "var(--font-mono)",
+                    fontSize: 10,
+                    letterSpacing: "0.4px",
+                    lineHeight: 1.2,
+                    whiteSpace: "nowrap",
+                    overflow: "hidden",
+                    textOverflow: "ellipsis",
+                  }}
+                >
+                  {topBarMeta}
+                </span>
+              )}
+            </div>
+          )}
           <button
             onClick={(e) => {
               const rect = e.currentTarget.getBoundingClientRect();
@@ -1560,7 +1609,7 @@ export function AppShell() {
             onMouseLeave={(e) => { e.currentTarget.style.color = "var(--text-muted)"; }}
           >
             {preference === "light" ? (
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <circle cx="12" cy="12" r="5" />
                 <line x1="12" y1="1" x2="12" y2="3" /><line x1="12" y1="21" x2="12" y2="23" />
                 <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" /><line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
@@ -1568,11 +1617,11 @@ export function AppShell() {
                 <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" /><line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
               </svg>
             ) : preference === "dark" ? (
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
               </svg>
             ) : (
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <rect x="2" y="3" width="20" height="14" rx="2" />
                 <line x1="8" y1="21" x2="16" y2="21" />
                 <line x1="12" y1="17" x2="12" y2="21" />
@@ -1620,49 +1669,6 @@ export function AppShell() {
                <path d="M14 18h6" />
              </svg>
            </button>
-          {showChat && projectTrust?.requiresTrust && !projectTrust.trusted && (
-            <button
-              type="button"
-              onClick={() => {
-                setProjectTrustError(null);
-                setProjectTrustDialogOpen(true);
-              }}
-              title={translate("trust.resourcesNotLoaded")}
-              aria-label={translate("trust.resourcesNotLoaded")}
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: 6,
-                height: "100%",
-                padding: isMobile ? "0 10px" : "0 12px",
-                background: "none",
-                border: "none",
-                borderRight: "1px solid var(--border)",
-                color: "var(--warning)",
-                cursor: "pointer",
-                flexShrink: 0,
-                fontSize: 11,
-                whiteSpace: "nowrap",
-              }}
-            >
-              <svg
-                width="13"
-                height="13"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
-                <path d="M12 8v4" />
-                <path d="M12 16h.01" />
-              </svg>
-              {!isMobile && <span>{translate("trust.resourcesNotLoaded")}</span>}
-            </button>
-          )}
           {showChat && (
             <div style={{ display: "flex", alignItems: "stretch", height: "100%" }}>
               <button
@@ -1684,7 +1690,10 @@ export function AppShell() {
                   cursor: selectedSession ? "pointer" : "not-allowed",
                   opacity: selectedSession ? 1 : 0.45,
                   flexShrink: 0,
-                  fontSize: 11,
+                  fontFamily: "var(--font-mono)",
+                  fontSize: 10,
+                  letterSpacing: "0.4px",
+                  textTransform: "uppercase",
                   whiteSpace: "nowrap",
                   transition: HOVER_TRANSITION,
                 }}
@@ -1704,7 +1713,7 @@ export function AppShell() {
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
-                  strokeWidth="2"
+                  strokeWidth="1.5"
                   strokeLinecap="round"
                   strokeLinejoin="round"
                   style={{
@@ -1763,7 +1772,8 @@ export function AppShell() {
                       color: isError ? "var(--danger)" : isSuccess ? "var(--accent)" : disabled ? "var(--text-dim)" : "var(--text-muted)",
                       cursor: disabled ? "not-allowed" : "pointer",
                       opacity: disabled && autoNameStatus.kind !== "naming" ? 0.45 : 1,
-                      flexShrink: 0, fontSize: 11, whiteSpace: "nowrap",
+                      flexShrink: 0, fontFamily: "var(--font-mono)", fontSize: 10,
+                      letterSpacing: "0.4px", textTransform: "uppercase", whiteSpace: "nowrap",
                       transition: HOVER_TRANSITION,
                     }}
                     onMouseEnter={(e) => {
@@ -1777,16 +1787,18 @@ export function AppShell() {
                     }}
                   >
                     {autoNameStatus.kind === "naming" ? (
-                      <svg className="animate-spin" width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                        <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="2" opacity="0.25" />
-                        <path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-                      </svg>
+                      <Spin style={{ display: "flex", width: 13, height: 13 }}>
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                          <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.5" opacity="0.25" />
+                          <path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+                        </svg>
+                      </Spin>
                     ) : isSuccess ? (
-                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                         <polyline points="20 6 9 17 4 12" />
                       </svg>
                     ) : (
-                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                         <path d="m15 4 5 5L7 22l-5-5Z" />
                         <path d="m14 5 5 5" />
                         <path d="M6 4V2M5 3H3M19 19v3M17.5 20.5h3" />
@@ -1826,12 +1838,13 @@ export function AppShell() {
                   borderRight: "1px solid var(--border)",
                   cursor: "pointer",
                   color: activeTopPanel === "system" ? "var(--text)" : "var(--text-muted)",
-                  fontSize: 11, whiteSpace: "nowrap", transition: HOVER_TRANSITION,
+                  fontFamily: "var(--font-mono)", fontSize: 10, letterSpacing: "0.4px",
+                  textTransform: "uppercase", whiteSpace: "nowrap", transition: HOVER_TRANSITION,
                 }}
                 onMouseEnter={(e) => { e.currentTarget.style.color = "var(--text)"; }}
                 onMouseLeave={(e) => { e.currentTarget.style.color = activeTopPanel === "system" ? "var(--text)" : "var(--text-muted)"; }}
               >
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ color: systemPrompt ? "var(--accent)" : "var(--text-dim)", flexShrink: 0 }}>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" style={{ color: systemPrompt ? "var(--accent)" : "var(--text-dim)", flexShrink: 0 }}>
                   <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
                   <polyline points="14 2 14 8 20 8" />
                   <line x1="8" y1="13" x2="16" y2="13" />
@@ -1903,7 +1916,8 @@ export function AppShell() {
                   background: activeTopPanel === "session" ? "var(--bg-selected)" : "none",
                   border: "none",
                   borderTop: activeTopPanel === "session" ? "2px solid var(--accent)" : "2px solid transparent",
-                  fontSize: 11, color: "var(--text-muted)",
+                  fontFamily: "var(--font-mono)", fontSize: 10.5,
+                  color: "var(--text-muted)", letterSpacing: "0.3px",
                   whiteSpace: "nowrap", cursor: "pointer",
                   fontVariantNumeric: "tabular-nums",
                   transition: HOVER_TRANSITION,
@@ -1912,7 +1926,7 @@ export function AppShell() {
                 onMouseLeave={(e) => { e.currentTarget.style.color = activeTopPanel === "session" ? "var(--text)" : "var(--text-muted)"; }}
               >
                 {isMobile && (
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <circle cx="12" cy="12" r="10" /><line x1="12" y1="16" x2="12" y2="12" /><line x1="12" y1="8" x2="12.01" y2="8" />
                   </svg>
                 )}
@@ -1982,6 +1996,7 @@ export function AppShell() {
                     borderLeft: "1px solid var(--border)",
                     borderRight: "1px solid var(--border)",
                     borderBottom: "1px solid var(--border)",
+                    boxShadow: "0 12px 32px -12px #000c",
                     overflow: "hidden",
                     padding: 4,
                   }}
@@ -1999,7 +2014,7 @@ export function AppShell() {
                       style={{
                         display: "flex", alignItems: "center",
                         width: "100%", height: 34, padding: "0 10px",
-                        border: "none", borderRadius: 4,
+                        border: "none", borderRadius: 0,
                         background: locale === plugin.id ? "var(--bg-selected)" : "transparent",
                         color: "var(--text)", cursor: "pointer", textAlign: "left", fontSize: 12,
                         transition: HOVER_TRANSITION,
@@ -2100,7 +2115,7 @@ export function AppShell() {
                       compact = false,
                     ) => (
                         <div style={{ minWidth: 0 }}>
-                          <div style={{ fontSize: 11, fontWeight: 700, color: "var(--text)", marginBottom: 6 }}>{title}</div>
+                          <div className="os-eyebrow" style={{ marginBottom: 6 }}>{title}</div>
                           <div style={{
                             display: "grid",
                             gridTemplateColumns: compact ? "max-content max-content" : "auto minmax(0, 1fr)",
@@ -2141,7 +2156,7 @@ export function AppShell() {
                             color: copied ? "var(--accent)" : "var(--text-dim)",
                             background: "transparent",
                             border: "1px solid var(--border)",
-                            borderRadius: 4,
+                            borderRadius: 0,
                             cursor: "pointer",
                             flex: "0 0 auto",
                             transition: HOVER_TRANSITION,
@@ -2158,11 +2173,11 @@ export function AppShell() {
                           }}
                         >
                           {copied ? (
-                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                               <polyline points="20 6 9 17 4 12" />
                             </svg>
                           ) : (
-                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                               <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
                               <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
                             </svg>
@@ -2172,7 +2187,7 @@ export function AppShell() {
                     };
                     const sessionInfoSection = (
                       <div style={{ minWidth: 0 }}>
-                         <div style={{ fontSize: 11, fontWeight: 700, color: "var(--text)", marginBottom: 6 }}>{translate("session.infoSection")}</div>
+                         <div className="os-eyebrow" style={{ marginBottom: 6 }}>{translate("session.infoSection")}</div>
                         <div style={{ display: "grid", gridTemplateColumns: "auto minmax(0, 1fr) auto", columnGap: 12, rowGap: 8, alignItems: "start" }}>
                           {sessionRows.map((row) => (
                             <div key={`session-info:${row.label}`} style={{ display: "contents" }}>
@@ -2218,6 +2233,51 @@ export function AppShell() {
           )}
 
         </div>
+        {/* Der Trust-Streifen sitzt unter der Leiste, nicht in ihr: Amber ist
+            Warning und bleibt so ein eigener Streifen (Mock: chat.svg). Der
+            ganze Streifen ist der Knopf, der den Trust-Dialog oeffnet. */}
+        {showChat && projectTrust?.requiresTrust && !projectTrust.trusted && (
+          <button
+            type="button"
+            onClick={() => {
+              setProjectTrustError(null);
+              setProjectTrustDialogOpen(true);
+            }}
+            title={translate("trust.resourcesNotLoaded")}
+            aria-label={translate("trust.resourcesNotLoaded")}
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: 8,
+              width: "100%",
+              height: 26,
+              padding: "0 20px",
+              background: "color-mix(in srgb, var(--warning) 5%, transparent)",
+              border: "none",
+              borderBottom: "1px solid color-mix(in srgb, var(--warning) 16%, transparent)",
+              color: "var(--warning)",
+              cursor: "pointer",
+              flexShrink: 0,
+              fontFamily: "var(--font-mono)",
+              fontSize: 10,
+              fontWeight: 500,
+              letterSpacing: "0.6px",
+              textTransform: "uppercase",
+              textAlign: "left",
+              whiteSpace: "nowrap",
+              overflow: "hidden",
+            }}
+          >
+            <span aria-hidden="true">⚠</span>
+            <span style={{ overflow: "hidden", textOverflow: "ellipsis" }}>
+              {translate("trust.resourcesNotLoaded")}
+            </span>
+          </button>
+        )}
+        {/* Crosshairs an den Ecken der Kopfleiste — die Panel-Junctions, die
+            der Mock zeigt (chat.svg, y=48). */}
+        <span aria-hidden="true" className="os-crosshair os-crosshair-bl" />
+        <span aria-hidden="true" className="os-crosshair os-crosshair-br" />
         {/* Die Abdunklung liegt ueber der Leiste, nicht als `mask-image` auf
             ihr: die Leiste traegt fest positionierte Popover als Kinder, und
             ob eine Maske die schneidet, haengt an Browser-Details (im
@@ -2315,7 +2375,7 @@ export function AppShell() {
               role="alert"
               style={{ height: "100%", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: 8, padding: 24, color: "var(--text-muted)", textAlign: "center" }}
             >
-               <div style={{ fontSize: 14, color: "var(--danger)" }}>{translate("workspace.unable")}</div>
+               <div style={{ fontFamily: "var(--font-mono)", fontSize: 11, fontWeight: 500, letterSpacing: "0.6px", textTransform: "uppercase", color: "var(--danger)" }}>{translate("workspace.unable")}</div>
               <div style={{ maxWidth: "min(720px, 100%)", overflowWrap: "anywhere", fontFamily: "var(--font-mono)", fontSize: 12 }}>
                 {initialNavigation.requestedCwd}
               </div>
@@ -2323,17 +2383,17 @@ export function AppShell() {
             </div>
           ) : showPlaceholder ? (
             activeCwd ? (
-              <div style={{ height: "100%", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--text-muted)", fontSize: 15 }}>
+              <div style={{ height: "100%", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--text-muted)", fontFamily: "var(--font-display)", fontSize: 18, fontWeight: 300 }}>
                  {translate("workspace.selectSession")}
               </div>
             ) : (
               <div style={{ position: "absolute", top: 12, left: 12, display: "flex", alignItems: "flex-start", gap: 8, userSelect: "none", pointerEvents: "none" }}>
-                <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" style={{ opacity: 0.7, flexShrink: 0 }}>
+                <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="var(--mark-ink)" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" style={{ opacity: 0.5, flexShrink: 0 }}>
                   <line x1="20" y1="12" x2="4" y2="12" /><polyline points="10 6 4 12 10 18" />
                 </svg>
                 <div>
-                   <div style={{ fontSize: 18, fontWeight: 600, color: "var(--text)", marginBottom: 8 }}>{translate("workspace.getStarted")}</div>
-                  <div style={{ fontSize: 12, color: "var(--text-muted)", lineHeight: 1.8 }}>
+                   <div style={{ fontFamily: "var(--font-display)", fontSize: 26, fontWeight: 300, letterSpacing: "-0.3px", color: "var(--text)", marginBottom: 8 }}>{translate("workspace.getStarted")}</div>
+                  <div style={{ fontFamily: "var(--font-mono)", fontSize: 11, color: "var(--text-muted)", lineHeight: 1.8 }}>
                      <span style={{ color: "var(--text-dim)", marginRight: 6 }}>1.</span>{translate("workspace.selectProject")}<br />
                      <span style={{ color: "var(--text-dim)", marginRight: 6 }}>2.</span>{translate("workspace.addModels")}
                   </div>
@@ -2388,7 +2448,7 @@ export function AppShell() {
           disabled={!isSplitViewport}
         >
         {/* Right panel tab bar */}
-        <div style={{
+        <div className="os-plate-strip" style={{
           display: "flex",
           alignItems: "center",
           flexShrink: 0,
@@ -2457,6 +2517,7 @@ export function AppShell() {
     <Pressable
       onClick={() => setRightPanelOpen((v) => !v)}
       tint
+      className="os-corner-ticks"
        aria-controls="file-panel"
        aria-expanded={rightPanelOpen}
        title={rightPanelOpen ? translate("files.hidePanel") : translate("files.showPanel")}
@@ -2472,7 +2533,7 @@ export function AppShell() {
       onMouseEnter={(e) => { e.currentTarget.style.color = "var(--text)"; }}
       onMouseLeave={(e) => { e.currentTarget.style.color = rightPanelOpen ? "var(--text)" : "var(--text-muted)"; }}
     >
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
         <rect x="3" y="3" width="18" height="18" rx="2" /><line x1="15" y1="3" x2="15" y2="21" />
       </svg>
     </Pressable>

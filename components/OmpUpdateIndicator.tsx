@@ -165,12 +165,14 @@ export function OmpUpdateIndicator() {
           justifyContent: "center",
           gap: 8,
           padding: "7px 10px",
-          border: "1px solid color-mix(in srgb, var(--warning) 54%, var(--border))",
-          borderRadius: 9,
-          background: "color-mix(in srgb, var(--warning) 8%, transparent)",
+          border: "1px solid color-mix(in srgb, var(--warning) 40%, var(--border))",
+          borderRadius: 0,
+          background: "color-mix(in srgb, var(--warning) 6%, transparent)",
           color: "var(--warning)",
           cursor: "pointer",
-          fontSize: 11,
+          fontSize: 10,
+          letterSpacing: "0.6px",
+          textTransform: "uppercase",
           fontFamily: "var(--font-mono)",
           transition: "background-color var(--duration-hover) var(--ease-standard), border-color var(--duration-hover) var(--ease-standard), color var(--duration-hover) var(--ease-standard)",
         }}
@@ -183,9 +185,9 @@ export function OmpUpdateIndicator() {
           event.currentTarget.style.borderColor = "color-mix(in srgb, var(--warning) 54%, var(--border))";
         }}
       >
-        <span aria-hidden="true" style={{ width: 6, height: 6, borderRadius: "50%", background: "var(--warning)", boxShadow: "0 0 0 3px color-mix(in srgb, var(--warning) 14%, transparent)" }} />
+        <span aria-hidden="true" style={{ width: 6, height: 6, borderRadius: "50%", background: "var(--warning)" }} />
         <span>{t("updates.available")}</span>
-        <span style={{ color: "var(--text)", fontVariantNumeric: "tabular-nums" }}>{displayVersion(release.version)}</span>
+        <span className="os-num" style={{ color: "var(--text)" }}>{displayVersion(release.version)}</span>
       </button>
 
       {open && panelPosition && (
@@ -207,13 +209,13 @@ export function OmpUpdateIndicator() {
             background: "var(--bg-panel)",
           }}
         >
-          <div style={{ padding: "13px 14px 11px", borderBottom: "1px solid var(--border)", background: "var(--bg-panel)" }}>
+          <div style={{ padding: "13px 14px 11px", borderBottom: "1px solid var(--border)", background: "var(--bg-subtle)" }}>
             <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 12 }}>
               <div>
-                <div style={{ color: "var(--text-dim)", fontSize: 10, letterSpacing: "0.08em", textTransform: "uppercase" }}>{t("updates.dialogEyebrow")}</div>
-                <div style={{ marginTop: 3, color: "var(--text)", fontSize: 15, fontWeight: 650 }}>{t("updates.dialogTitle")}</div>
+                <div className="os-eyebrow">{t("updates.dialogEyebrow")}</div>
+                <div style={{ marginTop: 3, color: "var(--text)", fontFamily: "var(--font-display)", fontSize: 20, fontWeight: 300, lineHeight: 1.1 }}>{t("updates.dialogTitle")}</div>
               </div>
-              <div style={{ color: "var(--warning)", fontFamily: "var(--font-mono)", fontSize: 12, fontVariantNumeric: "tabular-nums" }}>{displayVersion(release.version)}</div>
+              <div className="os-num" style={{ color: "var(--warning)", fontFamily: "var(--font-mono)", fontSize: 12 }}>{displayVersion(release.version)}</div>
             </div>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "4px 14px", marginTop: 9, color: "var(--text-muted)", fontSize: 11, fontFamily: "var(--font-mono)" }}>
               <span>{t("updates.current", { version: displayVersion(status.currentAppVersion) })}</span>
@@ -222,7 +224,7 @@ export function OmpUpdateIndicator() {
           </div>
 
           <div style={{ flex: 1, minHeight: 0, overflowY: "auto", padding: "11px 14px 14px" }}>
-            <div style={{ marginBottom: 7, color: "var(--text-dim)", fontSize: 10, letterSpacing: "0.08em", textTransform: "uppercase" }}>{t("updates.changelog")}</div>
+            <div className="os-eyebrow" style={{ marginBottom: 7 }}>{t("updates.changelog")}</div>
             <div className="update-changelog" style={{ color: "var(--text-muted)", fontSize: 11, lineHeight: 1.5 }}>
               <MarkdownBody>{changelog}</MarkdownBody>
             </div>
@@ -235,7 +237,7 @@ export function OmpUpdateIndicator() {
                 href={release.htmlUrl}
                 target="_blank"
                 rel="noreferrer"
-                style={{ color: "var(--accent)", fontSize: 11, textDecoration: "underline", textUnderlineOffset: 3 }}
+                style={{ color: "var(--text)", fontSize: 11, textDecoration: "underline", textUnderlineOffset: 3 }}
               >
                 {t("updates.viewRelease")}
               </a>

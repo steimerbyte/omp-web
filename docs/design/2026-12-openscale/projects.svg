@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900">
+<rect width="1440" height="900" fill="#08090b"/>
+<rect x="0.5" y="0.5" width="1439" height="899" fill="none" stroke="#ffffff14" stroke-width="1"/>
+<line x1="48" y1="76" x2="1440" y2="76" stroke="#ffffff14" stroke-width="1"/>
+<text x="80" y="40" font-family="Stack Sans Notch" font-size="22" font-weight="300" fill="#ededed" text-anchor="start">Projects</text>
+<rect x="1108" y="22" width="220" height="34" fill="#0c0c0c" stroke="#ffffff14" stroke-width="1"/>
+<text x="1122" y="44" font-family="Inter" font-size="12" font-weight="400" fill="#ffffff4d" text-anchor="start">Search…</text>
+<text x="1088" y="44" font-family="Geist Mono" font-size="10" font-weight="500" fill="#ffffff80" text-anchor="end" letter-spacing="0.8">12 · 4 RUNNING</text>
+<path d="M 1343 22 H 1405 V 25 H 1408 V 53 H 1405 V 56 H 1343 V 53 H 1340 V 25 Z" fill="#ededed"/><text x="1374.0" y="44.5" font-family="Inter" font-size="14" font-weight="500" fill="#08090b" text-anchor="middle" letter-spacing="-0.16">+ New</text>
+<rect x="80" y="100" width="61.0" height="30" fill="#ffffff0f" stroke="#ffffff29" stroke-width="1"/>
+<rect x="80" y="100" width="61.0" height="2" fill="#34e3a0" stroke="#ffffff14" stroke-width="1"/>
+<text x="92" y="120" font-family="Geist Mono" font-size="11" font-weight="500" fill="#ededed" text-anchor="start" letter-spacing="0.6">NOW</text>
+<text x="129.0" y="120" font-family="Geist Mono" font-size="11" font-weight="400" fill="#34e3a0" text-anchor="end" style="font-feature-settings:&quot;tnum&quot; 1">3</text>
+<rect x="151.0" y="100" width="104.19999999999999" height="30" fill="none" stroke="#ffffff14" stroke-width="1"/>
+<text x="163.0" y="120" font-family="Geist Mono" font-size="11" font-weight="500" fill="#ffffff80" text-anchor="start" letter-spacing="0.6">IMPORTANT</text>
+<text x="243.2" y="120" font-family="Geist Mono" font-size="11" font-weight="400" fill="#ffffff4d" text-anchor="end" style="font-feature-settings:&quot;tnum&quot; 1">2</text>
+<rect x="265.2" y="100" width="75.4" height="30" fill="none" stroke="#ffffff14" stroke-width="1"/>
+<text x="277.2" y="120" font-family="Geist Mono" font-size="11" font-weight="500" fill="#ffffff80" text-anchor="start" letter-spacing="0.6">LATER</text>
+<text x="328.6" y="120" font-family="Geist Mono" font-size="11" font-weight="400" fill="#ffffff4d" text-anchor="end" style="font-feature-settings:&quot;tnum&quot; 1">4</text>
+<rect x="350.6" y="100" width="68.2" height="30" fill="none" stroke="#ffffff14" stroke-width="1"/>
+<text x="362.6" y="120" font-family="Geist Mono" font-size="11" font-weight="500" fill="#ffffff80" text-anchor="start" letter-spacing="0.6">DONE</text>
+<text x="406.8" y="120" font-family="Geist Mono" font-size="11" font-weight="400" fill="#ffffff4d" text-anchor="end" style="font-feature-settings:&quot;tnum&quot; 1">2</text>
+<rect x="428.8" y="100" width="82.6" height="30" fill="none" stroke="#ffffff14" stroke-width="1"/>
+<text x="440.8" y="120" font-family="Geist Mono" font-size="11" font-weight="500" fill="#ffffff80" text-anchor="start" letter-spacing="0.6">PARKED</text>
+<text x="499.4" y="120" font-family="Geist Mono" font-size="11" font-weight="400" fill="#ffffff4d" text-anchor="end" style="font-feature-settings:&quot;tnum&quot; 1">1</text>
+<rect x="80.0" y="160" width="320.0" height="168" fill="#1a1a1a" stroke="#ffffff14" stroke-width="1"/>
+<path d="M 80.0 164 L 80.0 160 L 84.0 160" fill="none" stroke="#ffffff" stroke-width="1"/><path d="M 400.0 164 L 400.0 160 L 396.0 160" fill="none" stroke="#ffffff" stroke-width="1"/><path d="M 80.0 324 L 80.0 328 L 84.0 328" fill="none" stroke="#ffffff" stroke-width="1"/><path d="M 400.0 324 L 400.0 328 L 396.0 328" fill="none" stroke="#ffffff" stroke-width="1"/>
+<rect x="80.0" y="160" width="320.0" height="32" fill="#ffffff05" stroke="#ffffff14" stroke-width="1"/>
+<line x1="80.0" y1="192" x2="400.0" y2="192" stroke="#ffffff14" stroke-width="1"/>
+<text x="92.0" y="181" font-family="Geist Mono" font-size="10" font-weight="500" fill="#ffffff80" text-anchor="start" letter-spacing="0.8">NOW</text>
+<circle cx="382.0" cy="176" r="3" fill="#34e3a0"/>
+<text x="96.0" y="222" font-family="Inter" font-size="15" font-weight="500" fill="#ededed" text-anchor="start">omp-web</text>
+<text x="96.0" y="242" font-family="Geist Mono" font-size="10" font-weight="500" fill="#ffffff4d" text-anchor="start" letter-spacing="0.6">FEAT/TRANSCRIPT-REDESIGN</text>
+<text x="96.0" y="272" font-family="Geist Mono" font-size="10" font-weight="500" fill="#ffffff4d" text-anchor="start" letter-spacing="0.8">CHATS</text>
+<text x="96.0" y="292" font-family="Stack Sans Notch" font-size="15" font-weight="300" fill="#ededed" text-anchor="start" style="font-feature-settings:&quot;tnum&quot; 1">14</text>
+<text x="192.0" y="272" font-family="Geist Mono" font-size="10" font-weight="500" fill="#ffffff4d" text-anchor="start" letter-spacing="0.8">SIZE</text>
+<text x="192.0" y="292" font-family="Stack Sans Notch" font-size="15" font-weight="300" fill="#ededed" text-anchor="start" style="font-feature-settings:&quot;tnum&quot; 1">2.1 GB</text>
+<text x="384.0" y="292" font-family="Geist Mono" font-size="10.5" font-weight="400" fill="#ffffff4d" text-anchor="end">14:32</text>
+<line x1="96.0" y1="294" x2="384.0" y2="294" stroke="#ffffff14" stroke-width="1"/>
+<text x="96.0" y="314" font-family="Geist Mono" font-size="10" font-weight="500" fill="#ffffff4d" text-anchor="start" letter-spacing="0.8">LAST ACTIVITY</text>
+<text x="384.0" y="314" font-family="Geist Mono" font-size="11" font-weight="400" fill="#ffffff80" text-anchor="end">open →</text>
+<rect x="416.0" y="160" width="320.0" height="168" fill="#1a1a1a" stroke="#ffffff14" stroke-width="1"/>
+<path d="M 416.0 164 L 416.0 160 L 420.0 160" fill="none" stroke="#ffffff" stroke-width="1"/><path d="M 736.0 164 L 736.0 160 L 732.0 160" fill="none" stroke="#ffffff" stroke-width="1"/><path d="M 416.0 324 L 416.0 328 L 420.0 328" fill="none" stroke="#ffffff" stroke-width="1"/><path d="M 736.0 324 L 736.0 328 L 732.0 328" fill="none" stroke="#ffffff" stroke-width="1"/>
+<rect x="416.0" y="160" width="320.0" height="32" fill="#ffffff05" stroke="#ffffff14" stroke-width="1"/>
+<line x1="416.0" y1="192" x2="736.0" y2="192" stroke="#ffffff14" stroke-width="1"/>
+<text x="428.0" y="181" font-family="Geist Mono" font-size="10" font-weight="500" fill="#ffffff80" text-anchor="start" letter-spacing="0.8">NOW</text>
+<circle cx="718.0" cy="176" r="3" fill="#34e3a0"/>
+<text x="432.0" y="222" font-family="Inter" font-size="15" font-weight="500" fill="#ededed" text-anchor="start">omp-companion</text>
+<text x="432.0" y="242" font-family="Geist Mono" font-size="10" font-weight="500" fill="#ffffff4d" text-anchor="start" letter-spacing="0.6">MAIN</text>
+<text x="432.0" y="272" font-family="Geist Mono" font-size="10" font-weight="500" fill="#ffffff4d" text-anchor="start" letter-spacing="0.8">CHATS</text>
+<text x="432.0" y="292" font-family="Stack Sans Notch" font-size="15" font-weight="300" fill="#ededed" text-anchor="start" style="font-feature-settings:&quot;tnum&quot; 1">3</text>
+<text x="528.0" y="272" font-family="Geist Mono" font-size="10" font-weight="500" fill="#ffffff4d" text-anchor="start" letter-spacing="0.8">SIZE</text>
+<text x="528.0" y="292" font-family="Stack Sans Notch" font-size="15" font-weight="300" fill="#ededed" text-anchor="start" style="font-feature-settings:&quot;tnum&quot; 1">410 MB</text>
+<text x="720.0" y="292" font-family="Geist Mono" font-size="10.5" font-weight="400" fill="#ffffff4d" text-anchor="end">yesterday</text>
+<line x1="432.0" y1="294" x2="720.0" y2="294" stroke="#ffffff14" stroke-width="1"/>
+<text x="432.0" y="314" font-family="Geist Mono" font-size="10" font-weight="500" fill="#ffffff4d" text-anchor="start" letter-spacing="0.8">LAST ACTIVITY</text>
+<text x="720.0" y="314" font-family="Geist Mono" font-size="11" font-weight="400" fill="#ffffff80" text-anchor="end">open →</text>
+<rect x="752.0" y="160" width="320.0" height="168" fill="#1a1a1a" stroke="#ffffff14" stroke-width="1"/>
+<path d="M 752.0 164 L 752.0 160 L 756.0 160" fill="none" stroke="#ffffff" stroke-width="1"/><path d="M 1072.0 164 L 1072.0 160 L 1068.0 160" fill="none" stroke="#ffffff" stroke-width="1"/><path d="M 752.0 324 L 752.0 328 L 756.0 328" fill="none" stroke="#ffffff" stroke-width="1"/><path d="M 1072.0 324 L 1072.0 328 L 1068.0 328" fill="none" stroke="#ffffff" stroke-width="1"/>
+<rect x="752.0" y="160" width="320.0" height="32" fill="#ffffff05" stroke="#ffffff14" stroke-width="1"/>
+<line x1="752.0" y1="192" x2="1072.0" y2="192" stroke="#ffffff14" stroke-width="1"/>
+<text x="764.0" y="181" font-family="Geist Mono" font-size="10" font-weight="500" fill="#ffffff80" text-anchor="start" letter-spacing="0.8">IMPORTANT</text>
+<text x="768.0" y="222" font-family="Inter" font-size="15" font-weight="500" fill="#ededed" text-anchor="start">zgx-infra</text>
+<text x="768.0" y="242" font-family="Geist Mono" font-size="10" font-weight="500" fill="#ffffff4d" text-anchor="start" letter-spacing="0.6">K3S-MANIFESTS</text>
+<text x="768.0" y="272" font-family="Geist Mono" font-size="10" font-weight="500" fill="#ffffff4d" text-anchor="start" letter-spacing="0.8">CHATS</text>
+<text x="768.0" y="292" font-family="Stack Sans Notch" font-size="15" font-weight="300" fill="#ededed" text-anchor="start" style="font-feature-settings:&quot;tnum&quot; 1">7</text>
+<text x="864.0" y="272" font-family="Geist Mono" font-size="10" font-weight="500" fill="#ffffff4d" text-anchor="start" letter-spacing="0.8">SIZE</text>
+<text x="864.0" y="292" font-family="Stack Sans Notch" font-size="15" font-weight="300" fill="#ededed" text-anchor="start" style="font-feature-settings:&quot;tnum&quot; 1">88 MB</text>
+<text x="1056.0" y="292" font-family="Geist Mono" font-size="10.5" font-weight="400" fill="#ffffff4d" text-anchor="end">mon</text>
+<line x1="768.0" y1="294" x2="1056.0" y2="294" stroke="#ffffff14" stroke-width="1"/>
+<text x="768.0" y="314" font-family="Geist Mono" font-size="10" font-weight="500" fill="#ffffff4d" text-anchor="start" letter-spacing="0.8">LAST ACTIVITY</text>
+<text x="1056.0" y="314" font-family="Geist Mono" font-size="11" font-weight="400" fill="#ffffff80" text-anchor="end">open →</text>
+<rect x="1088.0" y="160" width="320.0" height="168" fill="#1a1a1a" stroke="#ffffff14" stroke-width="1"/>
+<path d="M 1088.0 164 L 1088.0 160 L 1092.0 160" fill="none" stroke="#ffffff" stroke-width="1"/><path d="M 1408.0 164 L 1408.0 160 L 1404.0 160" fill="none" stroke="#ffffff" stroke-width="1"/><path d="M 1088.0 324 L 1088.0 328 L 1092.0 328" fill="none" stroke="#ffffff" stroke-width="1"/><path d="M 1408.0 324 L 1408.0 328 L 1404.0 328" fill="none" stroke="#ffffff" stroke-width="1"/>
+<rect x="1088.0" y="160" width="320.0" height="32" fill="#ffffff05" stroke="#ffffff14" stroke-width="1"/>
+<line x1="1088.0" y1="192" x2="1408.0" y2="192" stroke="#ffffff14" stroke-width="1"/>
+<text x="1100.0" y="181" font-family="Geist Mono" font-size="10" font-weight="500" fill="#ffffff80" text-anchor="start" letter-spacing="0.8">LATER</text>
+<text x="1104.0" y="222" font-family="Inter" font-size="15" font-weight="500" fill="#ededed" text-anchor="start">pkm-vault</text>
+<text x="1104.0" y="242" font-family="Geist Mono" font-size="10" font-weight="500" fill="#ffffff4d" text-anchor="start" letter-spacing="0.6">—</text>
+<text x="1104.0" y="272" font-family="Geist Mono" font-size="10" font-weight="500" fill="#ffffff4d" text-anchor="start" letter-spacing="0.8">CHATS</text>
+<text x="1104.0" y="292" font-family="Stack Sans Notch" font-size="15" font-weight="300" fill="#ededed" text-anchor="start" style="font-feature-settings:&quot;tnum&quot; 1">2</text>
+<text x="1200.0" y="272" font-family="Geist Mono" font-size="10" font-weight="500" fill="#ffffff4d" text-anchor="start" letter-spacing="0.8">SIZE</text>
+<text x="1200.0" y="292" font-family="Stack Sans Notch" font-size="15" font-weight="300" fill="#ededed" text-anchor="start" style="font-feature-settings:&quot;tnum&quot; 1">1.4 GB</text>
+<text x="1392.0" y="292" font-family="Geist Mono" font-size="10.5" font-weight="400" fill="#ffffff4d" text-anchor="end">dec 2</text>
+<line x1="1104.0" y1="294" x2="1392.0" y2="294" stroke="#ffffff14" stroke-width="1"/>
+<text x="1104.0" y="314" font-family="Geist Mono" font-size="10" font-weight="500" fill="#ffffff4d" text-anchor="start" letter-spacing="0.8">LAST ACTIVITY</text>
+<text x="1392.0" y="314" font-family="Geist Mono" font-size="11" font-weight="400" fill="#ffffff80" text-anchor="end">open →</text>
+<rect x="80.0" y="344" width="320.0" height="168" fill="#1a1a1a" stroke="#ffffff14" stroke-width="1"/>
+<path d="M 80.0 348 L 80.0 344 L 84.0 344" fill="none" stroke="#ffffff" stroke-width="1"/><path d="M 400.0 348 L 400.0 344 L 396.0 344" fill="none" stroke="#ffffff" stroke-width="1"/><path d="M 80.0 508 L 80.0 512 L 84.0 512" fill="none" stroke="#ffffff" stroke-width="1"/><path d="M 400.0 508 L 400.0 512 L 396.0 512" fill="none" stroke="#ffffff" stroke-width="1"/>
+<rect x="80.0" y="344" width="320.0" height="32" fill="#ffffff05" stroke="#ffffff14" stroke-width="1"/>
+<line x1="80.0" y1="376" x2="400.0" y2="376" stroke="#ffffff14" stroke-width="1"/>
+<text x="92.0" y="365" font-family="Geist Mono" font-size="10" font-weight="500" fill="#ffffff80" text-anchor="start" letter-spacing="0.8">LATER</text>
+<text x="96.0" y="406" font-family="Inter" font-size="15" font-weight="500" fill="#ededed" text-anchor="start">starsearch</text>
+<text x="96.0" y="426" font-family="Geist Mono" font-size="10" font-weight="500" fill="#ffffff4d" text-anchor="start" letter-spacing="0.6">MAIN</text>
+<text x="96.0" y="456" font-family="Geist Mono" font-size="10" font-weight="500" fill="#ffffff4d" text-anchor="start" letter-spacing="0.8">CHATS</text>
+<text x="96.0" y="476" font-family="Stack Sans Notch" font-size="15" font-weight="300" fill="#ededed" text-anchor="start" style="font-feature-settings:&quot;tnum&quot; 1">0</text>
+<text x="192.0" y="456" font-family="Geist Mono" font-size="10" font-weight="500" fill="#ffffff4d" text-anchor="start" letter-spacing="0.8">SIZE</text>
+<text x="192.0" y="476" font-family="Stack Sans Notch" font-size="15" font-weight="300" fill="#ededed" text-anchor="start" style="font-feature-settings:&quot;tnum&quot; 1">62 MB</text>
+<text x="384.0" y="476" font-family="Geist Mono" font-size="10.5" font-weight="400" fill="#ffffff4d" text-anchor="end">nov 28</text>
+<line x1="96.0" y1="478" x2="384.0" y2="478" stroke="#ffffff14" stroke-width="1"/>
+<text x="96.0" y="498" font-family="Geist Mono" font-size="10" font-weight="500" fill="#ffffff4d" text-anchor="start" letter-spacing="0.8">LAST ACTIVITY</text>
+<text x="384.0" y="498" font-family="Geist Mono" font-size="11" font-weight="400" fill="#ffffff80" text-anchor="end">open →</text>
+<rect x="416.0" y="344" width="320.0" height="168" fill="#1a1a1a" stroke="#ffffff14" stroke-width="1"/>
+<path d="M 416.0 348 L 416.0 344 L 420.0 344" fill="none" stroke="#ffffff" stroke-width="1"/><path d="M 736.0 348 L 736.0 344 L 732.0 344" fill="none" stroke="#ffffff" stroke-width="1"/><path d="M 416.0 508 L 416.0 512 L 420.0 512" fill="none" stroke="#ffffff" stroke-width="1"/><path d="M 736.0 508 L 736.0 512 L 732.0 512" fill="none" stroke="#ffffff" stroke-width="1"/>
+<rect x="416.0" y="344" width="320.0" height="32" fill="#ffffff05" stroke="#ffffff14" stroke-width="1"/>
+<line x1="416.0" y1="376" x2="736.0" y2="376" stroke="#ffffff14" stroke-width="1"/>
+<text x="428.0" y="365" font-family="Geist Mono" font-size="10" font-weight="500" fill="#ffffff80" text-anchor="start" letter-spacing="0.8">DONE</text>
+<text x="432.0" y="406" font-family="Inter" font-size="15" font-weight="500" fill="#ededed" text-anchor="start">dotfiles</text>
+<text x="432.0" y="426" font-family="Geist Mono" font-size="10" font-weight="500" fill="#ffffff4d" text-anchor="start" letter-spacing="0.6">MAIN</text>
+<text x="432.0" y="456" font-family="Geist Mono" font-size="10" font-weight="500" fill="#ffffff4d" text-anchor="start" letter-spacing="0.8">CHATS</text>
+<text x="432.0" y="476" font-family="Stack Sans Notch" font-size="15" font-weight="300" fill="#ededed" text-anchor="start" style="font-feature-settings:&quot;tnum&quot; 1">5</text>
+<text x="528.0" y="456" font-family="Geist Mono" font-size="10" font-weight="500" fill="#ffffff4d" text-anchor="start" letter-spacing="0.8">SIZE</text>
+<text x="528.0" y="476" font-family="Stack Sans Notch" font-size="15" font-weight="300" fill="#ededed" text-anchor="start" style="font-feature-settings:&quot;tnum&quot; 1">12 MB</text>
+<text x="720.0" y="476" font-family="Geist Mono" font-size="10.5" font-weight="400" fill="#ffffff4d" text-anchor="end">dec 1</text>
+<line x1="432.0" y1="478" x2="720.0" y2="478" stroke="#ffffff14" stroke-width="1"/>
+<text x="432.0" y="498" font-family="Geist Mono" font-size="10" font-weight="500" fill="#ffffff4d" text-anchor="start" letter-spacing="0.8">LAST ACTIVITY</text>
+<text x="720.0" y="498" font-family="Geist Mono" font-size="11" font-weight="400" fill="#ffffff80" text-anchor="end">open →</text>
+<rect x="752.0" y="344" width="320.0" height="168" fill="#1a1a1a" stroke="#ffffff14" stroke-width="1"/>
+<path d="M 752.0 348 L 752.0 344 L 756.0 344" fill="none" stroke="#ffffff" stroke-width="1"/><path d="M 1072.0 348 L 1072.0 344 L 1068.0 344" fill="none" stroke="#ffffff" stroke-width="1"/><path d="M 752.0 508 L 752.0 512 L 756.0 512" fill="none" stroke="#ffffff" stroke-width="1"/><path d="M 1072.0 508 L 1072.0 512 L 1068.0 512" fill="none" stroke="#ffffff" stroke-width="1"/>
+<rect x="752.0" y="344" width="320.0" height="32" fill="#ffffff05" stroke="#ffffff14" stroke-width="1"/>
+<line x1="752.0" y1="376" x2="1072.0" y2="376" stroke="#ffffff14" stroke-width="1"/>
+<text x="764.0" y="365" font-family="Geist Mono" font-size="10" font-weight="500" fill="#ffffff80" text-anchor="start" letter-spacing="0.8">PARKED</text>
+<text x="768.0" y="406" font-family="Inter" font-size="15" font-weight="500" fill="#ededed" text-anchor="start">omp-web — backup</text>
+<text x="768.0" y="426" font-family="Geist Mono" font-size="10" font-weight="500" fill="#ffffff4d" text-anchor="start" letter-spacing="0.6">BACKUP/2026-12</text>
+<text x="768.0" y="456" font-family="Geist Mono" font-size="10" font-weight="500" fill="#ffffff4d" text-anchor="start" letter-spacing="0.8">CHATS</text>
+<text x="768.0" y="476" font-family="Stack Sans Notch" font-size="15" font-weight="300" fill="#ededed" text-anchor="start" style="font-feature-settings:&quot;tnum&quot; 1">0</text>
+<text x="864.0" y="456" font-family="Geist Mono" font-size="10" font-weight="500" fill="#ffffff4d" text-anchor="start" letter-spacing="0.8">SIZE</text>
+<text x="864.0" y="476" font-family="Stack Sans Notch" font-size="15" font-weight="300" fill="#ededed" text-anchor="start" style="font-feature-settings:&quot;tnum&quot; 1">2.1 GB</text>
+<text x="1056.0" y="476" font-family="Geist Mono" font-size="10.5" font-weight="400" fill="#ffffff4d" text-anchor="end">dec 5</text>
+<line x1="768.0" y1="478" x2="1056.0" y2="478" stroke="#ffffff14" stroke-width="1"/>
+<text x="768.0" y="498" font-family="Geist Mono" font-size="10" font-weight="500" fill="#ffffff4d" text-anchor="start" letter-spacing="0.8">LAST ACTIVITY</text>
+<text x="1056.0" y="498" font-family="Geist Mono" font-size="11" font-weight="400" fill="#ffffff80" text-anchor="end">open →</text>
+<rect x="1088.0" y="344" width="320.0" height="168" fill="#1a1a1a" stroke="#ffffff14" stroke-width="1"/>
+<path d="M 1088.0 348 L 1088.0 344 L 1092.0 344" fill="none" stroke="#ffffff" stroke-width="1"/><path d="M 1408.0 348 L 1408.0 344 L 1404.0 344" fill="none" stroke="#ffffff" stroke-width="1"/><path d="M 1088.0 508 L 1088.0 512 L 1092.0 512" fill="none" stroke="#ffffff" stroke-width="1"/><path d="M 1408.0 508 L 1408.0 512 L 1404.0 512" fill="none" stroke="#ffffff" stroke-width="1"/>
+<rect x="1088.0" y="344" width="320.0" height="32" fill="#ffffff05" stroke="#ffffff14" stroke-width="1"/>
+<line x1="1088.0" y1="376" x2="1408.0" y2="376" stroke="#ffffff14" stroke-width="1"/>
+<text x="1100.0" y="365" font-family="Geist Mono" font-size="10" font-weight="500" fill="#ffffff80" text-anchor="start" letter-spacing="0.8">DONE</text>
+<text x="1104.0" y="406" font-family="Inter" font-size="15" font-weight="500" fill="#ededed" text-anchor="start">omp-web — archive</text>
+<text x="1104.0" y="426" font-family="Geist Mono" font-size="10" font-weight="500" fill="#ffffff4d" text-anchor="start" letter-spacing="0.6">ARCHIVE/PRE-TRANSCRIPT</text>
+<text x="1104.0" y="456" font-family="Geist Mono" font-size="10" font-weight="500" fill="#ffffff4d" text-anchor="start" letter-spacing="0.8">CHATS</text>
+<text x="1104.0" y="476" font-family="Stack Sans Notch" font-size="15" font-weight="300" fill="#ededed" text-anchor="start" style="font-feature-settings:&quot;tnum&quot; 1">9</text>
+<text x="1200.0" y="456" font-family="Geist Mono" font-size="10" font-weight="500" fill="#ffffff4d" text-anchor="start" letter-spacing="0.8">SIZE</text>
+<text x="1200.0" y="476" font-family="Stack Sans Notch" font-size="15" font-weight="300" fill="#ededed" text-anchor="start" style="font-feature-settings:&quot;tnum&quot; 1">1.9 GB</text>
+<text x="1392.0" y="476" font-family="Geist Mono" font-size="10.5" font-weight="400" fill="#ffffff4d" text-anchor="end">nov 30</text>
+<line x1="1104.0" y1="478" x2="1392.0" y2="478" stroke="#ffffff14" stroke-width="1"/>
+<text x="1104.0" y="498" font-family="Geist Mono" font-size="10" font-weight="500" fill="#ffffff4d" text-anchor="start" letter-spacing="0.8">LAST ACTIVITY</text>
+<text x="1392.0" y="498" font-family="Geist Mono" font-size="11" font-weight="400" fill="#ffffff80" text-anchor="end">open →</text>
+<rect x="48" y="0" width="1392" height="900" fill="#000000b3" stroke="#ffffff14" stroke-width="1"/>
+<rect x="1028" y="560" width="380" height="300" fill="#1a1a1a" stroke="#ffffff29" stroke-width="1"/>
+<path d="M 1028 565 L 1028 560 L 1033 560" fill="none" stroke="#ffffff" stroke-width="1"/><path d="M 1408 565 L 1408 560 L 1403 560" fill="none" stroke="#ffffff" stroke-width="1"/><path d="M 1028 855 L 1028 860 L 1033 860" fill="none" stroke="#ffffff" stroke-width="1"/><path d="M 1408 855 L 1408 860 L 1403 860" fill="none" stroke="#ffffff" stroke-width="1"/>
+<rect x="1028" y="560" width="380" height="36" fill="#ffffff05" stroke="#ffffff14" stroke-width="1"/>
+<text x="1044" y="583" font-family="Geist Mono" font-size="10" font-weight="500" fill="#ffffff80" text-anchor="start" letter-spacing="0.8">// NEW PROJECT //</text>
+<text x="1392" y="583" font-family="Inter" font-size="13" font-weight="400" fill="#ffffff80" text-anchor="end">✕</text>
+<text x="1048" y="632" font-family="Geist Mono" font-size="10" font-weight="500" fill="#ffffff80" text-anchor="start" letter-spacing="0.8">FOLDER PATH</text>
+<rect x="1048" y="640" width="340" height="38" fill="#0c0c0c" stroke="#ffffff14" stroke-width="1"/>
+<text x="1060" y="664" font-family="Geist Mono" font-size="13" font-weight="400" fill="#ededed" text-anchor="start">~/workspace/</text>
+<rect x="1146" y="648" width="1.5" height="22" fill="#34e3a0" stroke="#ffffff14" stroke-width="1"/>
+<text x="1048" y="702" font-family="Geist Mono" font-size="10" font-weight="500" fill="#ffffff80" text-anchor="start" letter-spacing="0.8">PRIORITY</text>
+<rect x="1048" y="710" width="41.0" height="28" fill="#ffffff0f" stroke="#ffffff29" stroke-width="1"/>
+<text x="1068.5" y="728" font-family="Geist Mono" font-size="11" font-weight="400" fill="#ededed" text-anchor="middle">now</text>
+<rect x="1097.0" y="710" width="84.19999999999999" height="28" fill="none" stroke="#ffffff14" stroke-width="1"/>
+<text x="1139.1" y="728" font-family="Geist Mono" font-size="11" font-weight="400" fill="#ffffff80" text-anchor="middle">important</text>
+<rect x="1189.2" y="710" width="55.4" height="28" fill="none" stroke="#ffffff14" stroke-width="1"/>
+<text x="1216.9" y="728" font-family="Geist Mono" font-size="11" font-weight="400" fill="#ffffff80" text-anchor="middle">later</text>
+<rect x="1252.6000000000001" y="710" width="48.2" height="28" fill="none" stroke="#ffffff14" stroke-width="1"/>
+<text x="1276.7" y="728" font-family="Geist Mono" font-size="11" font-weight="400" fill="#ffffff80" text-anchor="middle">done</text>
+<rect x="1308.8000000000002" y="710" width="62.599999999999994" height="28" fill="none" stroke="#ffffff14" stroke-width="1"/>
+<text x="1340.1000000000001" y="728" font-family="Geist Mono" font-size="11" font-weight="400" fill="#ffffff80" text-anchor="middle">parked</text>
+<path d="M 1051 802 H 1165 V 805 H 1168 V 839 H 1165 V 842 H 1051 V 839 H 1048 V 805 Z" fill="#ededed"/><text x="1108.0" y="827.5" font-family="Inter" font-size="14" font-weight="500" fill="#08090b" text-anchor="middle" letter-spacing="-0.16">Create</text>
+<rect x="1180" y="802" width="90" height="40" fill="#1a1a1a" stroke="#ffffff14" stroke-width="1"/><path d="M 1180 806 L 1180 802 L 1184 802" fill="none" stroke="#ffffff" stroke-width="1"/><path d="M 1270 806 L 1270 802 L 1266 802" fill="none" stroke="#ffffff" stroke-width="1"/><path d="M 1180 838 L 1180 842 L 1184 842" fill="none" stroke="#ffffff" stroke-width="1"/><path d="M 1270 838 L 1270 842 L 1266 842" fill="none" stroke="#ffffff" stroke-width="1"/><text x="1225.0" y="827.0" font-family="Inter" font-size="14" font-weight="500" fill="#ededed" text-anchor="middle" letter-spacing="-0.16">Cancel</text>
+<g transform="translate(1220 720) rotate(12)" opacity="0.14">
+  <defs>
+    <linearGradient id="wProj" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0.00" stop-color="#2b4bd8"/><stop offset="0.20" stop-color="#3d9a92"/><stop offset="0.40" stop-color="#b9d48a"/><stop offset="0.60" stop-color="#e7c35a"/><stop offset="0.80" stop-color="#c7783f"/><stop offset="1.00" stop-color="#a33a3a"/>
+    </linearGradient>
+    <filter id="wProjb" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="70"/>
+    </filter>
+  </defs>
+  <ellipse rx="240" ry="130" fill="url(#wProj)" filter="url(#wProjb)"/>
+</g>
+</svg>

@@ -236,7 +236,7 @@ test("spawnt ein Terminal und nennt den Fehler, wenn der Server ablehnt", async 
   const post = calls.find((call) => call.options.method === "POST");
   assert.equal(post.url, "/api/terminal");
   assert.equal(post.options.headers["Content-Type"], "application/json");
-  assert.deepEqual(JSON.parse(post.options.body), { cwd: "/work", cols: 62, rows: 30 });
+  assert.deepEqual(JSON.parse(post.options.body), { cwd: "/work", cols: 66, rows: 30 });
   removePanel();
   assert.match(container.textContent, /spawn failed/);
   assert.deepEqual(opened, [], "bei einem Fehler wird kein Terminal geoeffnet");
@@ -261,9 +261,9 @@ test("auf dem Telefon spawnt die Shell in die Overlay-Breite", async () => {
       await new Promise((resolve) => setTimeout(resolve, 10));
     });
     const post = calls.find((call) => call.options.method === "POST");
-    // Kein messbares Panel (geschlossen, display: none) → (390 − 32) / 8,4 =
-    // 42 Spalten; 62 waeren auf diesem Bild umgebrochene Zeilen.
-    assert.deepEqual(JSON.parse(post.options.body), { cwd: "/work", cols: 42, rows: 30 });
+    // Kein messbares Panel (geschlossen, display: none) → (390 − 32) / 7,8 =
+    // 45 Spalten; 66 waeren auf diesem Bild umgebrochene Zeilen.
+    assert.deepEqual(JSON.parse(post.options.body), { cwd: "/work", cols: 45, rows: 30 });
 
     await act(async () => root.unmount());
     mounted.splice(0, mounted.length);
@@ -274,11 +274,11 @@ test("auf dem Telefon spawnt die Shell in die Overlay-Breite", async () => {
 });
 
 test("die Spalten folgen der gemessenen Breite, sonst dem Viewport", () => {
-  // Gemessenes Panel gewinnt: 522 / 8,4 = 62.
-  assert.equal(terminalSpawnCols(522, 1280), 62);
-  // Ohne Messung: Telefon-Overlay (390 − 32) / 8,4 = 42; Desktop (1200 − 32) / 8,4 = 139.
-  assert.equal(terminalSpawnCols(null, 390), 42);
-  assert.equal(terminalSpawnCols(null, 1280), 139);
+  // Gemessenes Panel gewinnt: 522 / 7,8 = 66.
+  assert.equal(terminalSpawnCols(522, 1280), 66);
+  // Ohne Messung: Telefon-Overlay (390 − 32) / 7,8 = 45; Desktop (1200 − 32) / 7,8 = 149.
+  assert.equal(terminalSpawnCols(null, 390), 45);
+  assert.equal(terminalSpawnCols(null, 1280), 149);
   // Klemmen: nie unter die Messgrenze, nie ueber 200 Spalten.
   assert.equal(terminalSpawnCols(10, 390), 20);
   assert.equal(terminalSpawnCols(2400, 1280), 200);

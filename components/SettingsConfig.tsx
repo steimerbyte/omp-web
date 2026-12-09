@@ -390,6 +390,10 @@ export function SettingsConfig({ cwd, sessionId, initialSection = "models", onCl
         overlayClassName={styles.backdrop}
         className={`${styles.window} ${styles.withRail}`}
       >
+        <span className={`${styles.corner} ${styles.cornerTl}`} aria-hidden="true" />
+        <span className={`${styles.corner} ${styles.cornerTr}`} aria-hidden="true" />
+        <span className={`${styles.corner} ${styles.cornerBl}`} aria-hidden="true" />
+        <span className={`${styles.corner} ${styles.cornerBr}`} aria-hidden="true" />
         <aside className={styles.sidebar}>
           <div className={styles.brand}><div className={styles.eyebrow}>omp /settings</div><h1 className={styles.title}>Settings</h1><code className={styles.context} title={cwd ?? "Global configuration"}>{cwd ?? "Global configuration"}</code></div>
           <div className={styles.searchWrap}><svg className={styles.searchIcon} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input className={styles.search} value={query} placeholder="Search /settings" onChange={(event) => setQuery(event.target.value)} /></div>
@@ -402,6 +406,8 @@ export function SettingsConfig({ cwd, sessionId, initialSection = "models", onCl
           <div className={styles.closeRail}><button type="button" className={styles.closeButton} onClick={close}><span>Close settings</span><span aria-hidden="true">×</span></button></div>
         </aside>
         <main className={styles.content}>
+          {/* The one iridescent gradient of this screen, behind the panels. */}
+          <div className="os-wafer" aria-hidden="true" style={{ width: 460, height: 200, right: -90, bottom: -50 }} />
           {query.trim() ? renderGenericSettings() : section === "models" ? <ModelsConfig cwd={cwd} embedded onClose={close} onModelsChanged={onModelsChanged} /> : section === "themes" ? renderThemeSection() : section === "skills" && cwd ? <SkillsConfig cwd={cwd} embedded onClose={close} /> : section === "plugins" && cwd ? <PluginsConfig cwd={cwd} sessionId={sessionId} embedded onClose={close} onReloaded={onReloaded} /> : section === "mcp" ? <McpSettings cwd={cwd} sessionId={sessionId} onReloaded={onReloaded} /> : section === "access" ? <AccessConfig /> : section === "users" ? <UsersConfig /> : section === "quickPhrases" ? <QuickPhrasesConfig /> : section === "scheduled" ? <ScheduledTasksSettings /> : section === "chat" ? <ChatDisplayConfig /> : section === "animations" ? <AnimationsConfig /> : renderGenericSettings()}
         </main>
       </DialogContent>
@@ -611,7 +617,7 @@ function McpSettings({ cwd, sessionId, onReloaded }: { cwd?: string | null; sess
                       {error && <div className={styles.error}>{error}</div>}
                       <div className={styles.saveState}>{server.source?.path ?? currentScope?.path}</div>
                     </div>
-                    {server.editable !== false && <button type="button" className={styles.primaryButton} disabled={saving} onClick={() => void save()}>{saving ? "Saving…" : "Save MCP"}</button>}
+                    {server.editable !== false && <button type="button" className="os-btn-primary" style={{ height: 34 }} disabled={saving} onClick={() => void save()}>{saving ? "Saving…" : "Save MCP"}</button>}
                   </div>
                 </>
               ) : <div className={styles.empty}>Add or select an MCP server.</div>}

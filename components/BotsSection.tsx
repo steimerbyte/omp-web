@@ -1,0 +1,558 @@
+"use client";
+
+import { useMemo, useState, type FormEvent, type ReactNode } from "react";
+import { MoreVertical } from "lucide-react";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "./ui/dialog";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "./ui/dropdown-menu";
+import { useI18n } from "@/hooks/useI18n";
+import { createBot, deleteBot, updateBot, useBots } from "@/hooks/useBots";
+import { formatRelativeTime } from "@/lib/i18n/format";
+import type { BotView } from "@/lib/bots";
+import type { SessionInfo } from "@/lib/types";
+
+/**
+ * Die Bots im Panel: eine Persoenlichkeit pro Zeile, ihre Chats darunter.
+ *
+ * Ein Bot ist keine Automation — geplante Aufgaben liegen in
+ * `lib/scheduled-tasks-store.ts`. Seine Chats sind gewoehnliche Sitzungen,
+ * deren `cwd` das Bot-Home ist; deshalb steht in der Projektliste der
+ * Seitenleiste keine davon doppelt.
+ *
+ * Der Abschnitt ist nicht virtualisiert: Bots sind wenige, und eine
+ * aufklappbare Zeile braucht eine Hoehe, die eine Liste messen muesste.
+ * Stattdessen rollt der Abschnitt selbst und ist bei 40 % gedeckelt — dieselbe
+ * Grenze wie der Trefferblock der Inhaltssuche.
+ */
+
+interface Props {
+  /** Alle geladenen Sitzungen, inklusive derer, die in einem Bot-Home leben. */
+  sessions: SessionInfo[];
+  onSelectSession: (session: SessionInfo) => void;
+  onNewSession: (cwd: string) => void;
+}
+
+type DialogState =
+  | { kind: "create" }
+  | { kind: "edit"; bot: BotView }
+  | { kind: "delete"; bot: BotView };
+
+const labelStyle = {
+  display: "block",
+  fontSize: 9.5,
+  fontFamily: "var(--font-mono)",
+  letterSpacing: "0.6px",
+  textTransform: "uppercase" as const,
+  color: "var(--text-muted)",
+  marginBottom: 4,
+} as const;
+
+const inputStyle = {
+  width: "100%",
+  minWidth: 0,
+  padding: "6px 8px",
+  fontSize: 12,
+  fontFamily: "var(--font-mono)",
+  color: "var(--text)",
+  background: "var(--bg)",
+  border: "1px solid var(--border)",
+  borderRadius: 0,
+  boxSizing: "border-box",
+} as const;
+
+const secondaryButton = {
+  height: 30,
+  padding: "0 12px",
+  fontSize: 12,
+  fontFamily: "var(--font-body, inherit)",
+  cursor: "pointer",
+  border: "1px solid var(--border)",
+  background: "none",
+  color: "var(--text)",
+  borderRadius: 0,
+} as const;
+
+/** Die eine Bestaetigung des Dialogs: weisse Platte, Tinte. */
+const primaryButtonStyle = {
+  height: 30,
+  padding: "0 14px",
+  fontSize: 12,
+  fontWeight: 500,
+  fontFamily: "var(--font-body, inherit)",
+  cursor: "pointer",
+  border: "none",
+  background: "var(--text)",
+  color: "var(--bg)",
+  borderRadius: 0,
+} as const;
+
+/** Zerstören ist eine Fehlerflaeche, keine solide rote Platte. */
+const dangerButton = {
+  ...secondaryButton,
+  color: "var(--danger)",
+  border: "1px solid color-mix(in srgb, var(--danger) 45%, transparent)",
+  background: "color-mix(in srgb, var(--danger) 12%, transparent)",
+} as const;
+
+const dialogPanel = {
+  background: "var(--bg)",
+  border: "1px solid var(--border-strong)",
+  color: "var(--text)",
+  width: "calc(100% - 32px)",
+  maxHeight: "calc(100dvh - 32px)",
+  display: "flex",
+  flexDirection: "column",
+  overflow: "hidden",
+  borderRadius: 0,
+} as const;
+
+function sessionLabel(session: SessionInfo): string {
+  return session.name || session.firstMessage.slice(0, 50) || session.id.slice(0, 12);
+}
+
+export function BotsSection({ sessions, onSelectSession, onNewSession }: Props) {
+  const { t, locale } = useI18n();
+  const { bots, loaded, error } = useBots();
+  const [expanded, setExpanded] = useState<Set<string>>(() => new Set());
+  const [dialog, setDialog] = useState<DialogState | null>(null);
+
+  const chatsByHome = useMemo(() => {
+    const map = new Map<string, SessionInfo[]>();
+    for (const session of sessions) {
+      const list = map.get(session.cwd);
+      if (list) list.push(session);
+      else map.set(session.cwd, [session]);
+    }
+    for (const list of map.values()) list.sort((a, b) => b.modified.localeCompare(a.modified));
+    return map;
+  }, [sessions]);
+
+  const toggleExpanded = (id: string) => {
+    setExpanded((current) => {
+      const next = new Set(current);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  };
+
+  return (
+    <section
+      aria-label={t("bots.title")}
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        flexShrink: 0,
+        maxHeight: "40%",
+        minHeight: 0,
+        padding: "8px 8px 6px",
+        borderBottom: "1px solid var(--border)",
+      }}
+    >
+      <header style={{ display: "flex", alignItems: "center", gap: 6, flexShrink: 0, padding: "0 2px 6px 4px" }}>
+        <h2 style={{ margin: 0, color: "var(--text-muted)", fontFamily: "var(--font-mono)", fontSize: 9.5, fontWeight: 500, letterSpacing: "0.6px", lineHeight: 1.2, textTransform: "uppercase" }}>
+          {t("bots.title")}
+        </h2>
+        <span className="os-num" style={{ color: "var(--text-dim)", fontFamily: "var(--font-mono)", fontSize: 9.5 }}>{bots.length}</span>
+        <div style={{ flex: 1 }} />
+        <button
+          type="button"
+          onClick={() => setDialog({ kind: "create" })}
+          title={t("bots.new")}
+          aria-label={t("bots.new")}
+          className="sidebar-icon-button os-corner-ticks"
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            width: 24,
+            height: 24,
+            padding: 0,
+            border: "1px solid var(--border)",
+            borderRadius: 0,
+            background: "transparent",
+            color: "var(--text-muted)",
+            cursor: "pointer",
+          }}
+        >
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" aria-hidden="true">
+            <line x1="6" y1="1.5" x2="6" y2="10.5" />
+            <line x1="1.5" y1="6" x2="10.5" y2="6" />
+          </svg>
+        </button>
+      </header>
+
+      <div style={{ minHeight: 0, overflowY: "auto", overflowX: "hidden" }}>
+        {error !== null && (
+          <p role="status" style={{ margin: "4px 6px", fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--danger)" }}>
+            {t("bots.loadFailed")} {error}
+          </p>
+        )}
+        {!loaded && error === null && (
+          <p style={{ margin: "4px 6px", fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--text-dim)" }}>{t("bots.loading")}</p>
+        )}
+        {loaded && bots.length === 0 && (
+          <div style={{ padding: "4px 6px 6px" }}>
+            <p style={{ margin: 0, fontSize: 12, color: "var(--text-muted)" }}>{t("bots.empty")}</p>
+            <p style={{ margin: "2px 0 0", fontSize: 10.5, color: "var(--text-dim)", lineHeight: 1.4 }}>{t("bots.emptyHint")}</p>
+          </div>
+        )}
+
+        {bots.map((bot) => {
+          const chats = chatsByHome.get(bot.homePath) ?? [];
+          const isOpen = expanded.has(bot.id);
+          const lastActivity = chats[0]?.modified ?? bot.updatedAt;
+          return (
+            <div key={bot.id} style={{ borderTop: "1px solid var(--border)" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 2 }}>
+                <button
+                  type="button"
+                  onClick={() => toggleExpanded(bot.id)}
+                  aria-expanded={isOpen}
+                  title={bot.name}
+                  className="bots-row-button"
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 8,
+                    flex: 1,
+                    minWidth: 0,
+                    padding: "6px 2px",
+                    border: "none",
+                    background: "transparent",
+                    color: "var(--text)",
+                    cursor: "pointer",
+                    textAlign: "left",
+                  }}
+                >
+                  <span
+                    aria-hidden="true"
+                    style={{
+                      display: "grid",
+                      placeItems: "center",
+                      width: 22,
+                      height: 22,
+                      flexShrink: 0,
+                      borderRadius: 0,
+                      border: "1px solid var(--border)",
+                      background: "var(--bg-subtle)",
+                      color: "var(--text-muted)",
+                      fontFamily: "var(--font-mono)",
+                      fontSize: 10,
+                    }}
+                  >
+                    {Array.from(bot.name.trim())[0]?.toUpperCase() ?? "?"}
+                  </span>
+                  <span style={{ display: "flex", flexDirection: "column", minWidth: 0, flex: 1 }}>
+                    <span style={{ fontFamily: "var(--font-mono)", fontSize: 11, letterSpacing: "0.02em", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                      {bot.name}
+                    </span>
+                    <span style={{ fontSize: 11, color: "var(--text-muted)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                      {bot.purpose}
+                    </span>
+                  </span>
+                  <span style={{ flexShrink: 0, textAlign: "right", color: "var(--text-dim)", fontFamily: "var(--font-mono)", fontSize: 9, lineHeight: 1.4 }}>
+                    <span style={{ display: "block" }}>{formatRelativeTime(lastActivity, locale)}</span>
+                    <span className="os-num" style={{ display: "block" }}>{t("bots.chatCount", { count: chats.length })}</span>
+                  </span>
+                </button>
+
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <button
+                      type="button"
+                      title={t("bots.actions")}
+                      aria-label={t("bots.actions")}
+                      className="sidebar-row-action"
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        width: 24,
+                        height: 24,
+                        padding: 0,
+                        border: "none",
+                        borderRadius: 0,
+                        background: "transparent",
+                        color: "var(--text-dim)",
+                        cursor: "pointer",
+                        flexShrink: 0,
+                      }}
+                    >
+                      <MoreVertical size={14} aria-hidden="true" />
+                    </button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="end" layer={300}>
+                    <DropdownMenuItem onSelect={() => setDialog({ kind: "edit", bot })}>
+                      {t("bots.edit")}
+                    </DropdownMenuItem>
+                    <DropdownMenuItem onSelect={() => onNewSession(bot.homePath)}>
+                      {t("bots.newChat")}
+                    </DropdownMenuItem>
+                    <DropdownMenuItem variant="destructive" onSelect={() => setDialog({ kind: "delete", bot })}>
+                      {t("bots.delete")}
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              </div>
+
+              {isOpen && (
+                chats.length > 0 ? (
+                  <ul style={{ listStyle: "none", margin: "0 0 6px", padding: "0 0 0 11px", borderLeft: "1px solid var(--border)", marginLeft: 11 }}>
+                    {chats.map((chat) => (
+                      <li key={chat.id}>
+                        <button
+                          type="button"
+                          onClick={() => onSelectSession(chat)}
+                          title={sessionLabel(chat)}
+                          className="bots-chat-button"
+                          style={{
+                            display: "block",
+                            width: "100%",
+                            padding: "4px 6px",
+                            border: "none",
+                            background: "transparent",
+                            color: "var(--text-muted)",
+                            cursor: "pointer",
+                            textAlign: "left",
+                            fontSize: 11.5,
+                            overflow: "hidden",
+                            textOverflow: "ellipsis",
+                            whiteSpace: "nowrap",
+                          }}
+                        >
+                          {sessionLabel(chat)}
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                ) : (
+                  <p style={{ margin: "0 0 6px", padding: "2px 6px 2px 23px", fontSize: 11, color: "var(--text-dim)" }}>
+                    {t("sidebar.noSessions")}
+                  </p>
+                )
+              )}
+            </div>
+          );
+        })}
+      </div>
+
+      {dialog !== null && dialog.kind !== "delete" && (
+        <BotFormDialog
+          bot={dialog.kind === "edit" ? dialog.bot : null}
+          onClose={() => setDialog(null)}
+        />
+      )}
+      {dialog !== null && dialog.kind === "delete" && (
+        <BotDeleteDialog bot={dialog.bot} onClose={() => setDialog(null)} />
+      )}
+    </section>
+  );
+}
+
+function Field({ label, htmlFor, hint, children }: { label: string; htmlFor: string; hint?: string; children: ReactNode }) {
+  return (
+    <div>
+      <label style={labelStyle} htmlFor={htmlFor}>{label}</label>
+      {children}
+      {hint ? <p style={{ margin: "2px 0 0", fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--text-dim)" }}>{hint}</p> : null}
+    </div>
+  );
+}
+
+function BotFormDialog({ bot, onClose }: { bot: BotView | null; onClose: () => void }) {
+  const { t } = useI18n();
+  const [name, setName] = useState(bot?.name ?? "");
+  const [purpose, setPurpose] = useState(bot?.purpose ?? "");
+  const [soul, setSoul] = useState("");
+  const [workspace, setWorkspace] = useState(bot?.workspace ?? "");
+  const [model, setModel] = useState(bot?.model ?? "");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const canSave = !busy && name.trim() !== "" && purpose.trim() !== "";
+
+  const handleSubmit = async (event: FormEvent) => {
+    event.preventDefault();
+    if (!canSave) return;
+    setBusy(true);
+    setError(null);
+    // Leere optionale Felder sind `null`, nicht "nicht gesetzt": die Route
+    // unterscheidet beides, und ein leerer Soul-Text ist ungueltig. Beim
+    // Bearbeiten bleibt ein leeres Soul-Feld deshalb weg — der gespeicherte
+    // Text ist ueber `BotView` nicht lesbar.
+    const input = {
+      name: name.trim(),
+      purpose: purpose.trim(),
+      workspace: workspace.trim() === "" ? null : workspace.trim(),
+      model: model.trim() === "" ? null : model.trim(),
+      ...(soul.trim() === "" ? {} : { soul: soul.trim() }),
+    };
+    try {
+      if (bot) await updateBot(bot.id, input);
+      else await createBot(input);
+      onClose();
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : String(cause));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <Dialog open onOpenChange={(open) => { if (!open && !busy) onClose(); }}>
+      <DialogContent layer={300} showCloseButton={false} style={{ ...dialogPanel, maxWidth: 460 }}>
+        <form onSubmit={handleSubmit} noValidate style={{ display: "flex", flexDirection: "column", minHeight: 0, flex: "1 1 auto" }}>
+          <DialogHeader style={{ flexShrink: 0 }}>
+            <DialogTitle style={{ fontFamily: "var(--font-display)", fontSize: 18, fontWeight: 300, color: "var(--text)" }}>
+              {bot ? t("bots.editTitle") : t("bots.new")}
+            </DialogTitle>
+            <DialogDescription style={{ fontSize: 12, color: "var(--text-muted)" }}>
+              {t("bots.formHint")}
+            </DialogDescription>
+          </DialogHeader>
+
+          <div style={{ display: "flex", flexDirection: "column", gap: 12, marginTop: 8, flex: "1 1 auto", minHeight: 0, overflowY: "auto", paddingRight: 2 }}>
+            <Field label={t("bots.name")} htmlFor="bot-name">
+              <input
+                id="bot-name"
+                type="text"
+                autoFocus
+                value={name}
+                onChange={(event) => setName(event.target.value)}
+                style={inputStyle}
+              />
+            </Field>
+            <Field label={t("bots.purpose")} htmlFor="bot-purpose">
+              <input
+                id="bot-purpose"
+                type="text"
+                value={purpose}
+                onChange={(event) => setPurpose(event.target.value)}
+                style={inputStyle}
+              />
+            </Field>
+            <Field label={t("bots.soul")} htmlFor="bot-soul" hint={t("bots.soulHint")}>
+              <textarea
+                id="bot-soul"
+                value={soul}
+                rows={4}
+                onChange={(event) => setSoul(event.target.value)}
+                style={{ ...inputStyle, resize: "vertical", lineHeight: 1.5 }}
+              />
+            </Field>
+            <Field label={t("bots.workspace")} htmlFor="bot-workspace" hint={t("bots.workspaceHint")}>
+              <input
+                id="bot-workspace"
+                type="text"
+                value={workspace}
+                placeholder={t("bots.workspacePlaceholder")}
+                spellCheck={false}
+                onChange={(event) => setWorkspace(event.target.value)}
+                style={{ ...inputStyle, fontFamily: "var(--font-mono)" }}
+              />
+            </Field>
+            <Field label={t("bots.model")} htmlFor="bot-model" hint={t("bots.modelHint")}>
+              <input
+                id="bot-model"
+                type="text"
+                value={model}
+                placeholder={t("bots.modelPlaceholder")}
+                spellCheck={false}
+                onChange={(event) => setModel(event.target.value)}
+                style={{ ...inputStyle, fontFamily: "var(--font-mono)" }}
+              />
+            </Field>
+          </div>
+
+          {error !== null && (
+            <p role="alert" style={{ margin: "8px 0 0", fontSize: 11, color: "var(--danger)" }}>{error}</p>
+          )}
+
+          <DialogFooter style={{ flexShrink: 0, marginTop: 12 }}>
+            <button type="button" onClick={onClose} disabled={busy} style={secondaryButton}>
+              {t("common.cancel")}
+            </button>
+            <button
+              type="submit"
+              disabled={!canSave}
+              style={{
+                ...primaryButtonStyle,
+                cursor: canSave ? "pointer" : "not-allowed",
+                opacity: canSave ? 1 : 0.6,
+              }}
+            >
+              {busy ? t("bots.saving") : t("bots.save")}
+            </button>
+          </DialogFooter>
+        </form>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+function BotDeleteDialog({ bot, onClose }: { bot: BotView; onClose: () => void }) {
+  const { t } = useI18n();
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const handleDelete = async () => {
+    setBusy(true);
+    setError(null);
+    try {
+      // Ohne `deleteFiles`: das Home ist Nutzerinhalt, und ein Loeschen des
+      // Bots soll die Chats nicht mitnehmen. Dafuer gibt es keinen zweiten
+      // Schalter in der Oberflaeche.
+      await deleteBot(bot.id);
+      onClose();
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : String(cause));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <Dialog open onOpenChange={(open) => { if (!open && !busy) onClose(); }}>
+      <DialogContent layer={300} showCloseButton={false} style={{ ...dialogPanel, maxWidth: 420 }}>
+        <DialogHeader>
+          <DialogTitle style={{ fontFamily: "var(--font-display)", fontSize: 18, fontWeight: 300, color: "var(--text)" }}>{t("bots.deleteTitle")}</DialogTitle>
+          <DialogDescription style={{ fontSize: 12, color: "var(--text-muted)" }}>
+            {t("bots.deleteConfirm", { name: bot.name })}
+          </DialogDescription>
+        </DialogHeader>
+        {error !== null && (
+          <p role="alert" style={{ margin: "8px 0 0", fontSize: 11, color: "var(--danger)" }}>{error}</p>
+        )}
+        <DialogFooter style={{ marginTop: 12 }}>
+          <button type="button" onClick={onClose} disabled={busy} style={secondaryButton}>
+            {t("common.cancel")}
+          </button>
+          <button
+            type="button"
+            onClick={() => void handleDelete()}
+            disabled={busy}
+            style={{
+              ...dangerButton,
+              cursor: busy ? "not-allowed" : "pointer",
+              opacity: busy ? 0.6 : 1,
+            }}
+          >
+            {busy ? t("bots.deleting") : t("bots.delete")}
+          </button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+}

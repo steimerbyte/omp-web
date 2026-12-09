@@ -113,90 +113,128 @@ export default function LoginPage() {
   return (
     <AnimationProvider>
       <main className={`${styles.page} dot-field`}>
-        {/* Kein `Reveal`: die Karte betritt nichts, sie ist da. Die eine Bewegung
-            der Seite ist die Scanline auf `::after` — eine Animation, ein Element,
-            und nichts, womit ein Inline-`transform` kollidieren könnte. */}
-        <div className={`${styles.card} ${styles.scanline}`}>
-        <div className={styles.brand}>
-          <OmpWordmark markSize={20} />
-        </div>
+        {/* Ein Wafer pro Seite, hinter der Platte; `translate`/`rotate` stehen
+            getrennt von `transform`, damit die 26-s-Atmung des Utils ihre
+            eigene Achse behaelt. */}
+        <div className={`os-wafer ${styles.wafer}`} aria-hidden="true" />
+        <div className={styles.rails} aria-hidden="true" />
 
-        <h1 className={styles.title}>Sign in</h1>
-        <p className={styles.lead}>
-          omp-web is locked. Sign in with the configured username and password.
-        </p>
+        <div className={styles.frame}>
+          <header className={styles.top}>
+            <OmpWordmark
+              markSize={18}
+              labelStyle={{ fontFamily: "var(--font-display)", fontSize: 15, fontWeight: 300, letterSpacing: "2px" }}
+            />
+            <span className={styles.topMeta}>Local · No telemetry</span>
+          </header>
 
-        <form
-          onSubmit={(event) => {
-            event.preventDefault();
-            void signIn();
-          }}
-        >
-          <label className={styles.field}>
-            <span>Username</span>
-            <div className={styles.fieldGroup}>
-              <input
-                className={styles.input}
-                type="text"
-                autoComplete="username"
-                autoCapitalize="off"
-                autoCorrect="off"
-                spellCheck={false}
-                value={username}
-                disabled={busy}
-                onChange={(event) => setUsername(event.target.value)}
-              />
+          <div className={styles.hero}>
+            <p className="os-eyebrow">Single operator instance</p>
+            <h1 className={styles.title}>Welcome back</h1>
+            <p className={styles.lead}>
+              omp-web is locked. Sign in with the configured username and password.
+            </p>
+          </div>
+
+          {/* Kein `Reveal`: die Platte betritt nichts, sie ist da. Die eine
+              Bewegung der Seite ist die Scanline auf `::after` — eine
+              Animation, ein Element, und nichts, womit ein
+              Inline-`transform` kollidieren könnte. Die Eck-Klammern sitzen
+              auf dem Rahmen, nicht auf der geclippten Platte. */}
+          <div className={`${styles.plateFrame} os-corner-ticks`}>
+            <div className={`${styles.card} ${styles.scanline}`}>
+              <div className={`os-plate-strip ${styles.strip}`}>
+                <span className="os-eyebrow">Secure access</span>
+                <span className={styles.stripStatus} aria-hidden="true">
+                  <span className="os-live-dot" />
+                </span>
+              </div>
+
+              <div className={styles.body}>
+                <form
+                  onSubmit={(event) => {
+                    event.preventDefault();
+                    void signIn();
+                  }}
+                >
+                  <label className={styles.field}>
+                    <span>Username</span>
+                    <div className={styles.fieldGroup}>
+                      <input
+                        className={styles.input}
+                        type="text"
+                        autoComplete="username"
+                        autoCapitalize="off"
+                        autoCorrect="off"
+                        spellCheck={false}
+                        value={username}
+                        disabled={busy}
+                        onChange={(event) => setUsername(event.target.value)}
+                      />
+                    </div>
+                  </label>
+
+                  <label className={styles.field}>
+                    <span>Password</span>
+                    <div className={styles.control}>
+                      <input
+                        ref={inputRef}
+                        className={styles.input}
+                        type={revealed ? "text" : "password"}
+                        autoComplete="current-password"
+                        value={password}
+                        disabled={busy}
+                        onChange={(event) => setPassword(event.target.value)}
+                      />
+                      <button
+                        type="button"
+                        className={styles.reveal}
+                        aria-label={revealed ? "Hide password" : "Show password"}
+                        aria-pressed={revealed}
+                        onClick={() => {
+                          setRevealed((current) => !current);
+                          // Toggling visibility is a read of the value, so the
+                          // same helper as everywhere else: the caret goes back
+                          // to the password instead of staying on the toggle,
+                          // and the text is ready to be replaced by the next
+                          // keystroke.
+                          focusPassword();
+                        }}
+                      >
+                        {revealed ? "Hide" : "Show"}
+                      </button>
+                    </div>
+                  </label>
+
+                  <p className={styles.error} role="alert" aria-live="polite">
+                    {error ?? ""}
+                  </p>
+
+                  <button
+                    type="submit"
+                    key={rejected}
+                    className={
+                      error
+                        ? `os-btn-primary ${styles.primary} ${styles.rejected}`
+                        : `os-btn-primary ${styles.primary}`
+                    }
+                    disabled={busy || username.length === 0 || password.length === 0}
+                  >
+                    {busy ? "Signing in…" : "Sign in"}
+                  </button>
+                </form>
+
+                <p className={styles.aside}>
+                  <Link href="/recover">Forgot password?</Link>
+                </p>
+              </div>
             </div>
-          </label>
+          </div>
 
-          <label className={styles.field}>
-            <span>Password</span>
-            <div className={styles.control}>
-              <input
-                ref={inputRef}
-                className={styles.input}
-                type={revealed ? "text" : "password"}
-                autoComplete="current-password"
-                value={password}
-                disabled={busy}
-                onChange={(event) => setPassword(event.target.value)}
-              />
-              <button
-                type="button"
-                className={styles.reveal}
-                aria-label={revealed ? "Hide password" : "Show password"}
-                aria-pressed={revealed}
-                onClick={() => {
-                  setRevealed((current) => !current);
-                  // Toggling visibility is a read of the value, so the same
-                  // helper as everywhere else: the caret goes back to the
-                  // password instead of staying on the toggle, and the text is
-                  // ready to be replaced by the next keystroke.
-                  focusPassword();
-                }}
-              >
-                {revealed ? "Hide" : "Show"}
-              </button>
-            </div>
-          </label>
-
-          <p className={styles.error} role="alert" aria-live="polite">
-            {error ?? ""}
-          </p>
-
-          <button
-            type="submit"
-            key={rejected}
-            className={error ? `${styles.primary} ${styles.rejected}` : styles.primary}
-            disabled={busy || username.length === 0 || password.length === 0}
-          >
-            {busy ? "Signing in…" : "Sign in"}
-          </button>
-        </form>
-
-        <p className={styles.aside}>
-          <Link href="/recover">Forgot password?</Link>
-        </p>
+          <footer className={styles.foot}>
+            <span>Single operator instance</span>
+            <span>No telemetry · local sessions only</span>
+          </footer>
         </div>
       </main>
     </AnimationProvider>

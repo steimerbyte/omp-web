@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900">
+<rect width="1440" height="900" fill="#08090b"/>
+<rect x="0.5" y="0.5" width="1439" height="899" fill="none" stroke="#ffffff14" stroke-width="1"/>
+<line x1="0" y1="56" x2="1440" y2="56" stroke="#ffffff14" stroke-width="1"/>
+<text x="24" y="37" font-family="Stack Sans Notch" font-size="18" font-weight="300" fill="#ededed" text-anchor="start">December 2026</text>
+<text x="190" y="36" font-family="Geist Mono" font-size="10" font-weight="500" fill="#ffffff80" text-anchor="start" letter-spacing="0.8">WEEK 50 · 3 EVENTS</text>
+<rect x="1096" y="14" width="55.4" height="28" fill="#ffffff0a" stroke="#ffffff29" stroke-width="1"/>
+<rect x="1096" y="40" width="55.4" height="2" fill="#34e3a0" stroke="#ffffff14" stroke-width="1"/>
+<text x="1123.7" y="33" font-family="Geist Mono" font-size="11" font-weight="400" fill="#ededed" text-anchor="middle">month</text>
+<rect x="1159.4" y="14" width="48.2" height="28" fill="none" stroke="#ffffff14" stroke-width="1"/>
+<text x="1183.5" y="33" font-family="Geist Mono" font-size="11" font-weight="400" fill="#ffffff80" text-anchor="middle">week</text>
+<rect x="1215.6000000000001" y="14" width="62.599999999999994" height="28" fill="none" stroke="#ffffff14" stroke-width="1"/>
+<text x="1246.9" y="33" font-family="Geist Mono" font-size="11" font-weight="400" fill="#ffffff80" text-anchor="middle">agenda</text>
+<path d="M 1347 12 H 1413 V 15 H 1416 V 41 H 1413 V 44 H 1347 V 41 H 1344 V 15 Z" fill="#ededed"/><text x="1380.0" y="33.5" font-family="Inter" font-size="14" font-weight="500" fill="#08090b" text-anchor="middle" letter-spacing="-0.16">Today</text>
+<rect x="24" y="80" width="1392" height="28" fill="#ffffff05" stroke="#ffffff14" stroke-width="1"/>
+<text x="36.0" y="99" font-family="Geist Mono" font-size="10" font-weight="500" fill="#ffffff80" text-anchor="start" letter-spacing="0.6">MON</text>
+<text x="234.85714285714286" y="99" font-family="Geist Mono" font-size="10" font-weight="500" fill="#ffffff80" text-anchor="start" letter-spacing="0.6">TUE</text>
+<text x="433.7142857142857" y="99" font-family="Geist Mono" font-size="10" font-weight="500" fill="#ffffff80" text-anchor="start" letter-spacing="0.6">WED</text>
+<text x="632.5714285714286" y="99" font-family="Geist Mono" font-size="10" font-weight="500" fill="#ffffff80" text-anchor="start" letter-spacing="0.6">THU</text>
+<text x="831.4285714285714" y="99" font-family="Geist Mono" font-size="10" font-weight="500" fill="#ffffff80" text-anchor="start" letter-spacing="0.6">FRI</text>
+<text x="1030.2857142857142" y="99" font-family="Geist Mono" font-size="10" font-weight="500" fill="#ffffff80" text-anchor="start" letter-spacing="0.6">SAT</text>
+<text x="1229.142857142857" y="99" font-family="Geist Mono" font-size="10" font-weight="500" fill="#ffffff80" text-anchor="start" letter-spacing="0.6">SUN</text>
+<rect x="222.85714285714286" y="108.0" width="198.85714285714286" height="128.0" fill="#ffffff03" stroke="#ffffff14" stroke-width="1"/>
+<text x="232.85714285714286" y="128.0" font-family="Geist Mono" font-size="12" font-weight="400" fill="#ffffffb3" text-anchor="start" style="font-feature-settings:&quot;tnum&quot; 1">1</text>
+<rect x="421.7142857142857" y="108.0" width="198.85714285714286" height="128.0" fill="#ffffff03" stroke="#ffffff14" stroke-width="1"/>
+<text x="431.7142857142857" y="128.0" font-family="Geist Mono" font-size="12" font-weight="400" fill="#ffffffb3" text-anchor="start" style="font-feature-settings:&quot;tnum&quot; 1">2</text>
+<rect x="620.5714285714286" y="108.0" width="198.85714285714286" height="128.0" fill="#ffffff03" stroke="#ffffff14" stroke-width="1"/>
+<text x="630.5714285714286" y="128.0" font-family="Geist Mono" font-size="12" font-weight="400" fill="#ffffffb3" text-anchor="start" style="font-feature-settings:&quot;tnum&quot; 1">3</text>
+<rect x="819.4285714285714" y="108.0" width="198.85714285714286" height="128.0" fill="#ffffff03" stroke="#ffffff14" stroke-width="1"/>
+<text x="829.4285714285714" y="128.0" font-family="Geist Mono" font-size="12" font-weight="400" fill="#ffffffb3" text-anchor="start" style="font-feature-settings:&quot;tnum&quot; 1">4</text>
+<rect x="1018.2857142857143" y="108.0" width="198.85714285714286" height="128.0" fill="#ffffff03" stroke="#ffffff14" stroke-width="1"/>
+<text x="1028.2857142857142" y="128.0" font-family="Geist Mono" font-size="12" font-weight="400" fill="#ffffffb3" text-anchor="start" style="font-feature-settings:&quot;tnum&quot; 1">5</text>
+<rect x="1217.142857142857" y="108.0" width="198.85714285714286" height="128.0" fill="#ffffff03" stroke="#ffffff14" stroke-width="1"/>
+<text x="1227.142857142857" y="128.0" font-family="Geist Mono" font-size="12" font-weight="400" fill="#ffffffb3" text-anchor="start" style="font-feature-settings:&quot;tnum&quot; 1">6</text>
+<rect x="24.0" y="236.0" width="198.85714285714286" height="128.0" fill="#ffffff03" stroke="#ffffff14" stroke-width="1"/>
+<text x="34.0" y="256.0" font-family="Geist Mono" font-size="12" font-weight="400" fill="#ffffffb3" text-anchor="start" style="font-feature-settings:&quot;tnum&quot; 1">7</text>
+<rect x="222.85714285714286" y="236.0" width="198.85714285714286" height="128.0" fill="#ffffff03" stroke="#ffffff14" stroke-width="1"/>
+<text x="232.85714285714286" y="256.0" font-family="Geist Mono" font-size="12" font-weight="400" fill="#ffffffb3" text-anchor="start" style="font-feature-settings:&quot;tnum&quot; 1">8</text>
+<rect x="421.7142857142857" y="236.0" width="198.85714285714286" height="128.0" fill="#ffffff08" stroke="#ffffff14" stroke-width="1"/>
+<rect x="421.7142857142857" y="236.0" width="3" height="128.0" fill="#34e3a0" stroke="#ffffff14" stroke-width="1"/>
+<line x1="418.7142857142857" y1="236.0" x2="424.7142857142857" y2="236.0" stroke="#ffffff" stroke-width="1"/><line x1="421.7142857142857" y1="233.0" x2="421.7142857142857" y2="239.0" stroke="#ffffff" stroke-width="1"/>
+<text x="431.7142857142857" y="256.0" font-family="Geist Mono" font-size="12" font-weight="500" fill="#ededed" text-anchor="start" style="font-feature-settings:&quot;tnum&quot; 1">9</text>
+<rect x="429.7142857142857" y="264.0" width="182.85714285714286" height="17" fill="#ffffff0a" stroke="#ffffff14" stroke-width="1"/>
+<text x="434.7142857142857" y="276.0" font-family="Geist Mono" font-size="9" font-weight="400" fill="#34e3a0" text-anchor="start" style="font-feature-settings:&quot;tnum&quot; 1">10:00</text>
+<text x="465.7142857142857" y="276.0" font-family="Inter" font-size="9.5" font-weight="400" fill="#ffffffb3" text-anchor="start">Design review — openscale mocks</text>
+<rect x="620.5714285714286" y="236.0" width="198.85714285714286" height="128.0" fill="#ffffff03" stroke="#ffffff14" stroke-width="1"/>
+<text x="630.5714285714286" y="256.0" font-family="Geist Mono" font-size="12" font-weight="400" fill="#ffffffb3" text-anchor="start" style="font-feature-settings:&quot;tnum&quot; 1">10</text>
+<rect x="819.4285714285714" y="236.0" width="198.85714285714286" height="128.0" fill="#ffffff03" stroke="#ffffff14" stroke-width="1"/>
+<text x="829.4285714285714" y="256.0" font-family="Geist Mono" font-size="12" font-weight="400" fill="#ffffffb3" text-anchor="start" style="font-feature-settings:&quot;tnum&quot; 1">11</text>
+<rect x="827.4285714285714" y="264.0" width="182.85714285714286" height="17" fill="#ffffff0a" stroke="#ffffff14" stroke-width="1"/>
+<text x="832.4285714285714" y="276.0" font-family="Geist Mono" font-size="9" font-weight="400" fill="#f5b14b" text-anchor="start" style="font-feature-settings:&quot;tnum&quot; 1">09:30</text>
+<text x="863.4285714285714" y="276.0" font-family="Inter" font-size="9.5" font-weight="400" fill="#ffffffb3" text-anchor="start">Weekly sync</text>
+<rect x="1018.2857142857143" y="236.0" width="198.85714285714286" height="128.0" fill="#ffffff03" stroke="#ffffff14" stroke-width="1"/>
+<text x="1028.2857142857142" y="256.0" font-family="Geist Mono" font-size="12" font-weight="400" fill="#ffffffb3" text-anchor="start" style="font-feature-settings:&quot;tnum&quot; 1">12</text>
+<rect x="1217.142857142857" y="236.0" width="198.85714285714286" height="128.0" fill="#ffffff03" stroke="#ffffff14" stroke-width="1"/>
+<text x="1227.142857142857" y="256.0" font-family="Geist Mono" font-size="12" font-weight="400" fill="#ffffffb3" text-anchor="start" style="font-feature-settings:&quot;tnum&quot; 1">13</text>
+<rect x="24.0" y="364.0" width="198.85714285714286" height="128.0" fill="#ffffff03" stroke="#ffffff14" stroke-width="1"/>
+<text x="34.0" y="384.0" font-family="Geist Mono" font-size="12" font-weight="400" fill="#ffffffb3" text-anchor="start" style="font-feature-settings:&quot;tnum&quot; 1">14</text>
+<rect x="222.85714285714286" y="364.0" width="198.85714285714286" height="128.0" fill="#ffffff03" stroke="#ffffff14" stroke-width="1"/>
+<text x="232.85714285714286" y="384.0" font-family="Geist Mono" font-size="12" font-weight="400" fill="#ffffffb3" text-anchor="start" style="font-feature-settings:&quot;tnum&quot; 1">15</text>
+<rect x="230.85714285714286" y="392.0" width="182.85714285714286" height="17" fill="#ffffff0a" stroke="#ffffff14" stroke-width="1"/>
+<text x="235.85714285714286" y="404.0" font-family="Geist Mono" font-size="9" font-weight="400" fill="#34e3a0" text-anchor="start" style="font-feature-settings:&quot;tnum&quot; 1">14:00</text>
+<text x="266.8571428571429" y="404.0" font-family="Inter" font-size="9.5" font-weight="400" fill="#ffffffb3" text-anchor="start">Release v0.32 cut</text>
+<rect x="421.7142857142857" y="364.0" width="198.85714285714286" height="128.0" fill="#ffffff03" stroke="#ffffff14" stroke-width="1"/>
+<text x="431.7142857142857" y="384.0" font-family="Geist Mono" font-size="12" font-weight="400" fill="#ffffffb3" text-anchor="start" style="font-feature-settings:&quot;tnum&quot; 1">16</text>
+<rect x="620.5714285714286" y="364.0" width="198.85714285714286" height="128.0" fill="#ffffff03" stroke="#ffffff14" stroke-width="1"/>
+<text x="630.5714285714286" y="384.0" font-family="Geist Mono" font-size="12" font-weight="400" fill="#ffffffb3" text-anchor="start" style="font-feature-settings:&quot;tnum&quot; 1">17</text>
+<rect x="819.4285714285714" y="364.0" width="198.85714285714286" height="128.0" fill="#ffffff03" stroke="#ffffff14" stroke-width="1"/>
+<text x="829.4285714285714" y="384.0" font-family="Geist Mono" font-size="12" font-weight="400" fill="#ffffffb3" text-anchor="start" style="font-feature-settings:&quot;tnum&quot; 1">18</text>
+<rect x="827.4285714285714" y="392.0" width="182.85714285714286" height="17" fill="#ffffff0a" stroke="#ffffff14" stroke-width="1"/>
+<text x="832.4285714285714" y="404.0" font-family="Geist Mono" font-size="9" font-weight="400" fill="#ffffff4d" text-anchor="start" style="font-feature-settings:&quot;tnum&quot; 1">16:00</text>
+<text x="863.4285714285714" y="404.0" font-family="Inter" font-size="9.5" font-weight="400" fill="#ffffffb3" text-anchor="start">Retro</text>
+<rect x="1018.2857142857143" y="364.0" width="198.85714285714286" height="128.0" fill="#ffffff03" stroke="#ffffff14" stroke-width="1"/>
+<text x="1028.2857142857142" y="384.0" font-family="Geist Mono" font-size="12" font-weight="400" fill="#ffffffb3" text-anchor="start" style="font-feature-settings:&quot;tnum&quot; 1">19</text>
+<rect x="1217.142857142857" y="364.0" width="198.85714285714286" height="128.0" fill="#ffffff03" stroke="#ffffff14" stroke-width="1"/>
+<text x="1227.142857142857" y="384.0" font-family="Geist Mono" font-size="12" font-weight="400" fill="#ffffffb3" text-anchor="start" style="font-feature-settings:&quot;tnum&quot; 1">20</text>
+<rect x="24.0" y="492.0" width="198.85714285714286" height="128.0" fill="#ffffff03" stroke="#ffffff14" stroke-width="1"/>
+<text x="34.0" y="512.0" font-family="Geist Mono" font-size="12" font-weight="400" fill="#ffffffb3" text-anchor="start" style="font-feature-settings:&quot;tnum&quot; 1">21</text>
+<rect x="222.85714285714286" y="492.0" width="198.85714285714286" height="128.0" fill="#ffffff03" stroke="#ffffff14" stroke-width="1"/>
+<text x="232.85714285714286" y="512.0" font-family="Geist Mono" font-size="12" font-weight="400" fill="#ffffffb3" text-anchor="start" style="font-feature-settings:&quot;tnum&quot; 1">22</text>
+<rect x="421.7142857142857" y="492.0" width="198.85714285714286" height="128.0" fill="#ffffff03" stroke="#ffffff14" stroke-width="1"/>
+<text x="431.7142857142857" y="512.0" font-family="Geist Mono" font-size="12" font-weight="400" fill="#ffffffb3" text-anchor="start" style="font-feature-settings:&quot;tnum&quot; 1">23</text>
+<rect x="620.5714285714286" y="492.0" width="198.85714285714286" height="128.0" fill="#ffffff03" stroke="#ffffff14" stroke-width="1"/>
+<text x="630.5714285714286" y="512.0" font-family="Geist Mono" font-size="12" font-weight="400" fill="#ffffffb3" text-anchor="start" style="font-feature-settings:&quot;tnum&quot; 1">24</text>
+<rect x="628.5714285714286" y="520.0" width="182.85714285714286" height="17" fill="#ffffff0a" stroke="#ffffff14" stroke-width="1"/>
+<text x="633.5714285714286" y="532.0" font-family="Geist Mono" font-size="9" font-weight="400" fill="#f5b14b" text-anchor="start" style="font-feature-settings:&quot;tnum&quot; 1">08:00</text>
+<text x="664.5714285714286" y="532.0" font-family="Inter" font-size="9.5" font-weight="400" fill="#ffffffb3" text-anchor="start">Deploy freeze</text>
+<rect x="819.4285714285714" y="492.0" width="198.85714285714286" height="128.0" fill="#ffffff03" stroke="#ffffff14" stroke-width="1"/>
+<text x="829.4285714285714" y="512.0" font-family="Geist Mono" font-size="12" font-weight="400" fill="#ffffffb3" text-anchor="start" style="font-feature-settings:&quot;tnum&quot; 1">25</text>
+<rect x="1018.2857142857143" y="492.0" width="198.85714285714286" height="128.0" fill="#ffffff03" stroke="#ffffff14" stroke-width="1"/>
+<text x="1028.2857142857142" y="512.0" font-family="Geist Mono" font-size="12" font-weight="400" fill="#ffffffb3" text-anchor="start" style="font-feature-settings:&quot;tnum&quot; 1">26</text>
+<rect x="1217.142857142857" y="492.0" width="198.85714285714286" height="128.0" fill="#ffffff03" stroke="#ffffff14" stroke-width="1"/>
+<text x="1227.142857142857" y="512.0" font-family="Geist Mono" font-size="12" font-weight="400" fill="#ffffffb3" text-anchor="start" style="font-feature-settings:&quot;tnum&quot; 1">27</text>
+<rect x="24.0" y="620.0" width="198.85714285714286" height="128.0" fill="#ffffff03" stroke="#ffffff14" stroke-width="1"/>
+<text x="34.0" y="640.0" font-family="Geist Mono" font-size="12" font-weight="400" fill="#ffffffb3" text-anchor="start" style="font-feature-settings:&quot;tnum&quot; 1">28</text>
+<rect x="222.85714285714286" y="620.0" width="198.85714285714286" height="128.0" fill="#ffffff03" stroke="#ffffff14" stroke-width="1"/>
+<text x="232.85714285714286" y="640.0" font-family="Geist Mono" font-size="12" font-weight="400" fill="#ffffffb3" text-anchor="start" style="font-feature-settings:&quot;tnum&quot; 1">29</text>
+<rect x="421.7142857142857" y="620.0" width="198.85714285714286" height="128.0" fill="#ffffff03" stroke="#ffffff14" stroke-width="1"/>
+<text x="431.7142857142857" y="640.0" font-family="Geist Mono" font-size="12" font-weight="400" fill="#ffffffb3" text-anchor="start" style="font-feature-settings:&quot;tnum&quot; 1">30</text>
+<rect x="620.5714285714286" y="620.0" width="198.85714285714286" height="128.0" fill="#ffffff03" stroke="#ffffff14" stroke-width="1"/>
+<text x="630.5714285714286" y="640.0" font-family="Geist Mono" font-size="12" font-weight="400" fill="#ffffffb3" text-anchor="start" style="font-feature-settings:&quot;tnum&quot; 1">31</text>
+<g transform="translate(1240 180) rotate(-6)" opacity="0.1">
+  <defs>
+    <linearGradient id="wCal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0.00" stop-color="#2b4bd8"/><stop offset="0.20" stop-color="#3d9a92"/><stop offset="0.40" stop-color="#b9d48a"/><stop offset="0.60" stop-color="#e7c35a"/><stop offset="0.80" stop-color="#c7783f"/><stop offset="1.00" stop-color="#a33a3a"/>
+    </linearGradient>
+    <filter id="wCalb" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="64"/>
+    </filter>
+  </defs>
+  <ellipse rx="220" ry="100" fill="url(#wCal)" filter="url(#wCalb)"/>
+</g>
+</svg>

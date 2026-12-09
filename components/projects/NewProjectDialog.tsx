@@ -8,7 +8,6 @@ import {
   PRIORITY_IDS,
   isValidProjectFolderName,
   type PriorityDef,
-  type PriorityColorValue,
   type PriorityId,
 } from "@/lib/projects-schema";
 
@@ -65,154 +64,212 @@ export function NewProjectDialog({
         showCloseButton={false}
         aria-modal="true"
         aria-label={t("projects.new")}
+        className="os-corner-ticks"
         overlayClassName="supports-backdrop-filter:backdrop-blur-none"
-        overlayStyle={{ background: "color-mix(in srgb, var(--bg-panel) 74%, transparent)" }}
+        overlayStyle={{ background: "color-mix(in srgb, var(--bg) 78%, transparent)" }}
         style={{
           width: "100%",
           maxWidth: 430,
-          borderRadius: 12,
+          borderRadius: 0,
           border: "1px solid var(--border)",
-          background: "var(--bg)",
-          padding: 20,
+          background: "var(--bg-panel)",
+          padding: 0,
           display: "flex",
           flexDirection: "column",
-          gap: 14,
+          boxShadow: "0 12px 32px -12px #000c",
         }}
       >
-        <h2 style={{ margin: 0, fontSize: 15, fontWeight: 620, color: "var(--text)" }}>
-          {t("projects.new")}
-        </h2>
-
-        <div style={{ fontSize: 12, color: "var(--text-muted)" }}>
-          {t("projects.create.lede")}{" "}
-          <code style={{ fontFamily: "var(--font-mono)", color: "var(--text)" }}>
-            {home}/workspace/
-          </code>
-        </div>
-
-        <div style={{ display: "flex", flexDirection: "column", gap: 5 }}>
-          <label htmlFor="omp-project-name" style={{ fontSize: 11, color: "var(--text-dim)" }}>
-            {t("projects.create.name")}
-          </label>
-          <input
-            id="omp-project-name"
-            value={name}
-            autoFocus
-            onChange={(event) => setName(event.target.value)}
-            placeholder={t("projects.create.namePlaceholder")}
+        <div className="os-plate-strip" style={{ height: 38, padding: "0 20px", flexShrink: 0 }}>
+          <h2
             style={{
-              padding: "8px 10px",
-              fontSize: 13,
-              fontFamily: "var(--font-mono)",
-              color: "var(--text)",
-              background: "var(--bg-panel)",
-              border: `1px solid ${invalid ? "var(--danger)" : "var(--border)"}`,
-              borderRadius: 7,
-              outline: "none",
+              margin: 0,
+              font: "inherit",
+              letterSpacing: "inherit",
+              textTransform: "inherit",
+              color: "inherit",
             }}
-          />
-          {invalid ? (
-            <span style={{ fontSize: 11, color: "var(--danger)" }}>{t("projects.create.nameInvalid")}</span>
-          ) : (
-            <span style={{ fontSize: 11, color: "var(--text-dim)" }}>{t("projects.create.nameHelp")}</span>
-          )}
+          >
+            {t("projects.new")}
+          </h2>
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-          <span style={{ fontSize: 11, color: "var(--text-dim)" }}>{t("projects.create.priority")}</span>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
-            {PRIORITY_IDS.map((id) => {
-              const def = priorities.find((entry) => entry.id === id);
-              const selected = priority === id;
-              return (
-                <Pressable
-                  key={id}
-                  onClick={() => setPriority(id)}
-                  style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: 6,
-                    padding: "5px 10px",
-                    fontSize: 12,
-                    borderRadius: 999,
-                    cursor: "pointer",
-                    fontFamily: "inherit",
-                    border: `1px solid ${selected ? "var(--accent)" : "var(--border)"}`,
-                    background: selected ? "var(--bg-hover)" : "var(--bg)",
-                    color: selected ? "var(--text)" : "var(--text-muted)",
-                  }}
-                >
-                  <span
-                    aria-hidden="true"
-                    style={{
-                      width: 6,
-                      height: 6,
-                      borderRadius: "50%",
-                      background: (def?.colorValue ?? "var(--text-dim)") as PriorityColorValue,
-                    }}
-                  />
-                  {def?.name ?? id}
-                </Pressable>
-              );
-            })}
+        <div style={{ display: "flex", flexDirection: "column", gap: 14, padding: "16px 20px 20px" }}>
+          <div style={{ fontSize: 12, lineHeight: 1.5, color: "var(--text-muted)" }}>
+            {t("projects.create.lede")}{" "}
+            <code
+              style={{
+                fontFamily: "var(--font-mono)",
+                color: "var(--text)",
+                background: "var(--bg-subtle)",
+                padding: "1px 4px",
+              }}
+            >
+              {home}/workspace/
+            </code>
           </div>
-        </div>
 
-        <label style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 12, color: "var(--text-muted)", cursor: "pointer" }}>
-          <input type="checkbox" checked={initGit} onChange={(event) => setInitGit(event.target.checked)} />
-          {t("projects.create.initGit")}
-        </label>
+          <div style={{ display: "flex", flexDirection: "column", gap: 5 }}>
+            <label
+              htmlFor="omp-project-name"
+              style={{
+                fontFamily: "var(--font-mono)",
+                fontSize: 10,
+                fontWeight: 500,
+                letterSpacing: "0.6px",
+                textTransform: "uppercase",
+                color: "var(--text-dim)",
+              }}
+            >
+              {t("projects.create.name")}
+            </label>
+            <input
+              id="omp-project-name"
+              value={name}
+              autoFocus
+              onChange={(event) => setName(event.target.value)}
+              placeholder={t("projects.create.namePlaceholder")}
+              style={{
+                height: 32,
+                padding: "0 10px",
+                fontSize: 13,
+                fontFamily: "var(--font-mono)",
+                color: "var(--text)",
+                background: "var(--user-bg)",
+                border: `1px solid ${invalid ? "var(--danger)" : "var(--border)"}`,
+                borderRadius: 0,
+                boxShadow: "inset 0 1px 2px rgba(0, 0, 0, 0.5)",
+                outline: "none",
+              }}
+              onFocus={(event) => {
+                event.currentTarget.style.outline = "1px solid var(--text)";
+                event.currentTarget.style.outlineOffset = "2px";
+              }}
+              onBlur={(event) => {
+                event.currentTarget.style.outline = "none";
+                event.currentTarget.style.outlineOffset = "0px";
+              }}
+            />
+            {invalid ? (
+              <span style={{ fontSize: 11, color: "var(--danger)" }}>{t("projects.create.nameInvalid")}</span>
+            ) : (
+              <span style={{ fontSize: 11, color: "var(--text-dim)" }}>{t("projects.create.nameHelp")}</span>
+            )}
+          </div>
 
-        <div
-          style={{
-            fontSize: 11,
-            lineHeight: 1.5,
-            color: "var(--text-muted)",
-            background: "var(--bg-panel)",
-            border: "1px solid var(--border)",
-            borderRadius: 7,
-            padding: "9px 11px",
-          }}
-        >
-          {t("projects.create.deleteNote")}
-        </div>
+          <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+            <span
+              style={{
+                fontFamily: "var(--font-mono)",
+                fontSize: 10,
+                fontWeight: 500,
+                letterSpacing: "0.6px",
+                textTransform: "uppercase",
+                color: "var(--text-dim)",
+              }}
+            >
+              {t("projects.create.priority")}
+            </span>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+              {PRIORITY_IDS.map((id) => {
+                const def = priorities.find((entry) => entry.id === id);
+                const selected = priority === id;
+                return (
+                  <Pressable
+                    key={id}
+                    onClick={() => setPriority(id)}
+                    style={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      height: 28,
+                      padding: "0 10px",
+                      fontFamily: "var(--font-mono)",
+                      fontSize: 10,
+                      fontWeight: 500,
+                      letterSpacing: "0.6px",
+                      textTransform: "uppercase",
+                      borderRadius: 0,
+                      cursor: "pointer",
+                      border: `1px solid ${selected ? "var(--border-strong)" : "var(--border)"}`,
+                      background: selected ? "rgba(237, 237, 237, 0.06)" : "transparent",
+                      boxShadow: selected ? "inset 0 2px 0 var(--accent)" : "none",
+                      color: selected ? "var(--text)" : "var(--text-muted)",
+                    }}
+                  >
+                    {def?.name ?? id}
+                  </Pressable>
+                );
+              })}
+            </div>
+          </div>
 
-        <div style={{ display: "flex", gap: 9, justifyContent: "flex-end" }}>
-          <Pressable
-            onClick={onCancel}
-            disabled={busy}
+          <label
             style={{
-              padding: "7px 13px",
+              display: "flex",
+              alignItems: "center",
+              gap: 8,
               fontSize: 12,
-              borderRadius: 7,
-              cursor: busy ? "default" : "pointer",
-              border: "1px solid var(--border)",
-              background: "var(--bg)",
               color: "var(--text-muted)",
-              fontFamily: "inherit",
-              opacity: busy ? 0.6 : 1,
+              cursor: "pointer",
             }}
           >
-            {t("common.cancel")}
-          </Pressable>
-          <Pressable
-            onClick={() => onSubmit({ name: trimmed, priority, initGit })}
-            disabled={!canSubmit}
+            <input
+              type="checkbox"
+              checked={initGit}
+              onChange={(event) => setInitGit(event.target.checked)}
+              style={{ accentColor: "var(--accent)", width: 14, height: 14 }}
+            />
+            {t("projects.create.initGit")}
+          </label>
+
+          <div
             style={{
-              padding: "7px 13px",
-              fontSize: 12,
-              fontWeight: 550,
-              borderRadius: 7,
-              cursor: canSubmit ? "pointer" : "default",
-              border: "1px solid var(--accent)",
-              background: "var(--accent)",
-              color: "var(--bg)",
-              fontFamily: "inherit",
-              opacity: canSubmit ? 1 : 0.5,
+              fontSize: 11,
+              lineHeight: 1.6,
+              color: "var(--text-muted)",
+              background: "var(--bg-subtle)",
+              border: "1px solid var(--border)",
+              borderRadius: 0,
+              padding: "9px 11px",
             }}
           >
-            {busy ? t("projects.create.working") : t("projects.create.submit")}
-          </Pressable>
+            {t("projects.create.deleteNote")}
+          </div>
+
+          <div style={{ display: "flex", gap: 8, justifyContent: "flex-end" }}>
+            <Pressable
+              onClick={onCancel}
+              disabled={busy}
+              style={{
+                height: 32,
+                padding: "0 14px",
+                fontSize: 13,
+                borderRadius: 0,
+                cursor: busy ? "default" : "pointer",
+                border: "1px solid var(--border)",
+                background: "transparent",
+                color: "var(--text-muted)",
+                fontFamily: "var(--font-body)",
+                opacity: busy ? 0.6 : 1,
+              }}
+            >
+              {t("common.cancel")}
+            </Pressable>
+            <Pressable
+              onClick={() => onSubmit({ name: trimmed, priority, initGit })}
+              disabled={!canSubmit}
+              className="os-btn-primary"
+              style={{
+                height: 32,
+                padding: "0 16px",
+                fontSize: 13,
+                letterSpacing: "-0.16px",
+                cursor: canSubmit ? "pointer" : "default",
+                opacity: canSubmit ? 1 : 0.5,
+              }}
+            >
+              {busy ? t("projects.create.working") : t("projects.create.submit")}
+            </Pressable>
+          </div>
         </div>
       </DialogContent>
     </Dialog>

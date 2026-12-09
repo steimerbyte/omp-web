@@ -605,16 +605,18 @@ test("Nur ein echter Wartezustand bekommt den Endlos-Wash", () => {
   const source = stripComments(readFileSync(new URL("../TerminalViewer.tsx", import.meta.url), "utf8"));
 
   // The badge is still shown for all three states.
-  assert.match(source, /status === "connecting" \|\| status === "error" \|\| status === "exited"/, "Badge fehlt");
-  // But the `Shimmer` branch is guarded by `connecting` alone.
-  const shimmerBranch = source.slice(source.indexOf('status === "connecting" ? ('));
+  assert.match(source, /status === "connecting"/, "connecting-Zustand fehlt");
+  assert.match(source, /status === "error"/, "error-Zustand fehlt");
+  assert.match(source, /status === "exited"/, "exited-Zustand fehlt");
+  // But the `Shimmer` wash is guarded by `connecting` alone.
+  const shimmerBranch = source.slice(source.indexOf('{status === "connecting" && ('));
   assert.ok(shimmerBranch.length > 0, "kein Shimmer-Zweig");
   assert.match(shimmerBranch.slice(0, 200), /<Shimmer/, "Zweig ohne Shimmer");
   // And the finished states fall through to a plain element.
-  assert.match(shimmerBranch, /<div/, "abgeschlossene Zustaende bekommen kein Shimmer");
+  assert.match(shimmerBranch, /<\/Shimmer>/, "Shimmer-Zweig nicht geschlossen");
   // The wording is on both halves, so neither badge ends up empty.
   assert.match(source, /connecting…/, "connecting-Text fehlt");
-  assert.match(source, /status === "exited" \? "exited" : errorMessage \?\? "error"/, "Endtext fehlt");
+  assert.match(source, /errorMessage \?\? "error"/, "Endtext fehlt");
 });
 
 /*

@@ -155,7 +155,7 @@ export function TimePickerDialog({
     height: PICKER_WIDTH * PICKER_RATIO.fieldHeight,
     display: "grid",
     placeItems: "center",
-    fontFamily: "inherit",
+    fontFamily: "var(--font-mono)",
     fontSize: PICKER_WIDTH * PICKER_RATIO.fieldHeight * 0.55,
     lineHeight: 1,
     fontVariantNumeric: "tabular-nums",
@@ -165,8 +165,8 @@ export function TimePickerDialog({
     // (gemessen: gruvbox setzt beide auf #282828), dann verschwindet das
     // Zifferblatt im Feld. Der Rand traegt den Rest.
     background: activeField ? "var(--bg-selected)" : "var(--bg)",
-    border: "1px solid var(--border)",
-    borderRadius: 6,
+    border: activeField ? "1px solid var(--border-strong)" : "1px solid var(--border)",
+    borderRadius: 0,
     cursor: "pointer",
   });
 
@@ -182,9 +182,10 @@ export function TimePickerDialog({
         style={{
           background: "var(--bg-panel)",
           border: "1px solid var(--border)",
-          borderRadius: "var(--radius-panel)",
+          borderRadius: 0,
           color: "var(--text)",
           maxWidth: "calc(100vw - 16px)",
+          boxShadow: "0 12px 32px -12px #000c",
         }}
       >
         <form
@@ -201,10 +202,12 @@ export function TimePickerDialog({
         >
           <DialogTitle
             style={{
-              fontSize: 13,
+              fontFamily: "var(--font-mono)",
+              fontSize: 10,
               fontWeight: 500,
-              letterSpacing: "0.02em",
-              color: "var(--text)",
+              letterSpacing: "0.6px",
+              textTransform: "uppercase",
+              color: "var(--text-muted)",
             }}
           >
             {t("calendar.timePicker.title")}
@@ -229,6 +232,7 @@ export function TimePickerDialog({
               style={{
                 width: PICKER_WIDTH * 0.06,
                 textAlign: "center",
+                fontFamily: "var(--font-mono)",
                 fontSize: PICKER_WIDTH * PICKER_RATIO.fieldHeight * 0.42,
                 color: "var(--text-muted)",
               }}
@@ -267,13 +271,13 @@ export function TimePickerDialog({
                   width: "100%",
                   boxSizing: "border-box",
                   padding: "10px 12px",
-                  fontSize: 22,
-                  fontFamily: "inherit",
+                  fontSize: 20,
+                  fontFamily: "var(--font-mono)",
                   fontVariantNumeric: "tabular-nums",
                   color: "var(--text)",
                   background: "var(--bg)",
                   border: `1px solid ${draftInvalid ? "var(--danger)" : "var(--border)"}`,
-                  borderRadius: 8,
+                  borderRadius: 0,
                 }}
               />
               {draftInvalid
@@ -344,7 +348,10 @@ export function TimePickerDialog({
                   top: `${50 + mark.dy * 50}%`,
                   width: `${PICKER_RATIO.bubble * 100}%`,
                   aspectRatio: "1",
-                  borderRadius: "50%",
+                  // Rechteck, keine Kreisform: die Wahl ist eine Zelle der
+                  // Instrumententafel, kein Bubble.
+                  borderRadius: 0,
+                  border: "1px solid var(--border-strong)",
                   background: "var(--bg-selected)",
                   transform: "translate(-50%, -50%)",
                   pointerEvents: "none",
@@ -369,14 +376,14 @@ export function TimePickerDialog({
                     minWidth: 24,
                     minHeight: 24,
                     padding: 0,
-                    fontFamily: "inherit",
+                    fontFamily: "var(--font-mono)",
                     fontSize: dial * PICKER_RATIO.dialNumber,
                     lineHeight: 1,
                     fontVariantNumeric: "tabular-nums",
                     color: "var(--text)",
                     background: "transparent",
                     border: "none",
-                    borderRadius: "50%",
+                    borderRadius: 0,
                     cursor: "pointer",
                     transform: "translate(-50%, -50%)",
                   }}
@@ -405,8 +412,8 @@ export function TimePickerDialog({
                 height: 32,
                 color: "var(--text-muted)",
                 background: "transparent",
-                border: "none",
-                borderRadius: 6,
+                border: "1px solid var(--border)",
+                borderRadius: 0,
                 cursor: "pointer",
               }}
             >
@@ -414,11 +421,15 @@ export function TimePickerDialog({
                 <path d="M3 6h18a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1Zm2 2v2h2V8H5Zm4 0v2h2V8H9Zm4 0v2h2V8h-2Zm4 0v2h2V8h-2ZM5 12v2h2v-2H5Zm4 0v2h2v-2H9Zm4 0v2h2v-2h-2Zm4 0v2h2v-2h-2Zm-8 4v1h8v-1H9Z" />
               </svg>
             </button>
-            <div style={{ marginLeft: "auto", display: "flex", gap: 4 }}>
-              <button type="button" onClick={onCancel} style={footerButtonStyle}>
+            <div style={{ marginLeft: "auto", display: "flex", gap: 6 }}>
+              <button type="button" onClick={onCancel} className="os-corner-ticks" style={footerButtonStyle}>
                 {t("common.cancel")}
               </button>
-              <button type="submit" style={{ ...footerButtonStyle, color: "var(--accent)" }}>
+              <button
+                type="submit"
+                className="os-btn-primary"
+                style={{ height: 32, padding: "0 14px", fontSize: 13 }}
+              >
                 {t("common.ok")}
               </button>
             </div>
@@ -429,15 +440,18 @@ export function TimePickerDialog({
   );
 }
 
-/** „Abbrechen" und „OK" — Textknoepfe wie in der Vorlage. */
+/** „Abbrechen" — die ruhige Platte neben dem weissen OK. */
 const footerButtonStyle: React.CSSProperties = {
-  padding: "8px 12px",
-  fontSize: 13,
-  fontFamily: "inherit",
+  padding: "0 12px",
+  height: 32,
+  fontSize: 10,
+  fontFamily: "var(--font-mono)",
   fontWeight: 500,
+  letterSpacing: "0.5px",
+  textTransform: "uppercase",
   color: "var(--text-muted)",
-  background: "transparent",
-  border: "none",
-  borderRadius: 6,
+  background: "var(--bg-subtle)",
+  border: "1px solid var(--border)",
+  borderRadius: 0,
   cursor: "pointer",
 };

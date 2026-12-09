@@ -66,7 +66,74 @@ function ensureContrast(color: string, target: string, backgrounds: string[], mi
   return mixHex(color, target, high);
 }
 
+/**
+ * The app's own palettes, selectable in Settings -> Themes next to omp's.
+ *
+ * They are the same values as `app/globals.css` (the login page renders before
+ * `/api/theme` is asked, so the stylesheet cannot be derived from here), and
+ * `lib/omp-theme.unit.test.mjs` compares the two — a drift fails the suite
+ * instead of showing up as a login page in another palette.
+ */
+const APP_THEMES: Record<string, WebThemePalette> = {
+  noctalia: {
+    name: "noctalia",
+    colorScheme: "dark",
+    variables: {
+      "--bg": "#08090b",
+      "--bg-panel": "#121212",
+      "--bg-hover": "#1a1a1a",
+      "--bg-selected": "#222222",
+      "--border": "#252525",
+      "--border-strong": "#383838",
+      "--text": "#ededed",
+      "--text-muted": "#8a8a8a",
+      "--text-dim": "#7a7a7a",
+      "--accent": "#34e3a0",
+      "--accent-fg": "#04140d",
+      "--accent-hover": "#25c98a",
+      "--user-bg": "#0c0c0c",
+      "--assistant-bg": "#08090b",
+      "--tool-bg": "#0c0c0c",
+      "--bg-subtle": "rgba(237,237,237,0.04)",
+      "--success": "#34e3a0",
+      "--danger": "#ff6b6b",
+      "--warning": "#f5b14b",
+      "--violet": "#b3b8ed",
+      "--mark-ink": "#ffffff",
+    },
+  },
+  "noctalia-light": {
+    name: "noctalia-light",
+    colorScheme: "light",
+    variables: {
+      "--bg": "#dcddea",
+      "--bg-panel": "#cfd2e4",
+      "--bg-hover": "#c2c6dd",
+      "--bg-selected": "#b5bad5",
+      "--border": "#a4aac9",
+      "--border-strong": "#8b91b5",
+      "--text": "#292b45",
+      "--text-muted": "#414765",
+      "--text-dim": "#505675",
+      "--accent": "#5058b1",
+      "--accent-fg": "#f0eff7",
+      "--accent-hover": "#373b91",
+      "--user-bg": "#d5d7e7",
+      "--assistant-bg": "#dcddea",
+      "--tool-bg": "#cfd2e4",
+      "--bg-subtle": "rgba(41,43,69,0.05)",
+      "--success": "#4b6056",
+      "--danger": "#a53c59",
+      "--warning": "#685b1b",
+      "--violet": "#555e88",
+      "--mark-ink": "#6f6862",
+    },
+  },
+};
+
 export async function getWebThemePalette(name: string): Promise<WebThemePalette> {
+  const appTheme = APP_THEMES[name];
+  if (appTheme) return appTheme;
   const [colors, exported] = await Promise.all([
     getResolvedThemeColors(name),
     getThemeExportColors(name),
@@ -126,5 +193,10 @@ export async function getWebThemeConfig(settings: Settings): Promise<WebThemeCon
 
 export async function getAvailableWebThemes(): Promise<Array<{ name: string; colorScheme: "dark" | "light" }>> {
   const names = await getAvailableThemes();
-  return names.map((name) => ({ name, colorScheme: isLightTheme(name) ? "light" : "dark" }));
+  return [
+    ...Object.values(APP_THEMES).map((theme) => ({ name: theme.name, colorScheme: theme.colorScheme })),
+    ...names
+      .filter((name) => !(name in APP_THEMES))
+      .map((name) => ({ name, colorScheme: isLightTheme(name) ? "light" as const : "dark" as const })),
+  ];
 }

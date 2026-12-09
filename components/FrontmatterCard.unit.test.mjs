@@ -36,14 +36,14 @@ test("renders a title, tag chips and the remaining rows", () => {
     draft: false,
   });
 
-  assert.match(html, /markdown-frontmatter-title">Release notes</);
-  assert.match(html, /markdown-frontmatter-tag">alpha</);
-  assert.match(html, /markdown-frontmatter-tag">beta</);
-  assert.match(html, /<dt>owner<\/dt><dd>ada<\/dd>/);
-  assert.match(html, /<dt>draft<\/dt><dd>false<\/dd>/);
+  assert.match(html, /markdown-frontmatter-title"[^>]*>Release notes</);
+  assert.match(html, /markdown-frontmatter-tag"[^>]*>alpha</);
+  assert.match(html, /markdown-frontmatter-tag"[^>]*>beta</);
+  assert.match(html, /<dt[^>]*>owner<\/dt><dd>ada<\/dd>/);
+  assert.match(html, /<dt[^>]*>draft<\/dt><dd>false<\/dd>/);
   // The title row is not repeated in the list and the tag array is not a row.
-  assert.doesNotMatch(html, /<dt>title<\/dt>/);
-  assert.doesNotMatch(html, /<dt>tags<\/dt>/);
+  assert.doesNotMatch(html, /<dt[^>]*>title<\/dt>/);
+  assert.doesNotMatch(html, /<dt[^>]*>tags<\/dt>/);
 });
 
 test("turns http, mailto and other string values into the right element", () => {
@@ -55,7 +55,7 @@ test("turns http, mailto and other string values into the right element", () => 
 
   assert.match(html, /<a href="https:\/\/example\.com\/docs" target="_blank" rel="noopener noreferrer">https:\/\/example\.com\/docs<\/a>/);
   assert.match(html, /<a href="mailto:ada@example\.com" target="_blank" rel="noopener noreferrer">mailto:ada@example\.com<\/a>/);
-  assert.match(html, /<dt>relative<\/dt><dd>notes\/readme\.md<\/dd>/);
+  assert.match(html, /<dt[^>]*>relative<\/dt><dd>notes\/readme\.md<\/dd>/);
   assert.doesNotMatch(html, /href="notes/);
 });
 
@@ -65,8 +65,8 @@ test("formats arrays and objects as inline text, not nested markup", () => {
     meta: { branch: "main" },
   });
 
-  assert.match(html, /<dt>authors<\/dt><dd>ada, grace<\/dd>/);
-  assert.match(html, /<dt>meta<\/dt><dd>\{&quot;branch&quot;:&quot;main&quot;\}<\/dd>/);
+  assert.match(html, /<dt[^>]*>authors<\/dt><dd>ada, grace<\/dd>/);
+  assert.match(html, /<dt[^>]*>meta<\/dt><dd>\{&quot;branch&quot;:&quot;main&quot;\}<\/dd>/);
 });
 
 test("uses the first array-valued tag key in TAG_KEYS order", () => {
@@ -78,25 +78,25 @@ test("uses the first array-valued tag key in TAG_KEYS order", () => {
   });
 
   // TAG_KEYS starts with "tags", so it wins over a later "categories".
-  assert.match(html, /markdown-frontmatter-tag">primary</);
-  assert.doesNotMatch(html, /markdown-frontmatter-tag">docs</);
+  assert.match(html, /markdown-frontmatter-tag"[^>]*>primary</);
+  assert.doesNotMatch(html, /markdown-frontmatter-tag"[^>]*>docs</);
   // The chosen tag key is not repeated as a row; the other one is.
-  assert.match(html, /<dt>categories<\/dt><dd>docs<\/dd>/);
+  assert.match(html, /<dt[^>]*>categories<\/dt><dd>docs<\/dd>/);
   // Empty strings and null produce an empty <dd> rather than a value.
-  assert.match(html, /<dt>empty<\/dt><dd><\/dd>/);
-  assert.match(html, /<dt>nothing<\/dt><dd><\/dd>/);
+  assert.match(html, /<dt[^>]*>empty<\/dt><dd><\/dd>/);
+  assert.match(html, /<dt[^>]*>nothing<\/dt><dd><\/dd>/);
 });
 
 test("falls back to categories when tags is not an array", () => {
   const html = render({ categories: ["handbook"], keywords: ["x"] });
 
-  assert.match(html, /markdown-frontmatter-tag">handbook</);
-  assert.match(html, /<dt>keywords<\/dt><dd>x<\/dd>/);
+  assert.match(html, /markdown-frontmatter-tag"[^>]*>handbook</);
+  assert.match(html, /<dt[^>]*>keywords<\/dt><dd>x<\/dd>/);
 });
 
 test("a blank title row falls back to the type name", () => {
   const html = render({ title: "   ", status: "ok" });
 
   assert.doesNotMatch(html, /markdown-frontmatter-title/);
-  assert.match(html, /<dt>title<\/dt><dd>   <\/dd>/);
+  assert.match(html, /<dt[^>]*>title<\/dt><dd>   <\/dd>/);
 });

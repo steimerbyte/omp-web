@@ -198,7 +198,7 @@ function TreeNodeView({ node, activePathIds, depth, isLast, parentLines, onSelec
             color: role === "user" ? "var(--accent)" : "var(--text-dim)",
             background: role === "user" ? "var(--bg-selected)" : "var(--bg-hover)",
             border: "1px solid var(--border)",
-            borderRadius: 3,
+            borderRadius: 0,
             padding: "0 4px",
             marginRight: 5,
             flexShrink: 0,
@@ -314,7 +314,10 @@ export function BranchNavigator({ tree, activeLeafId, onLeafChange, inline, cont
             borderRight: "1px solid var(--border)",
             cursor: "pointer",
             color: open ? "var(--text)" : "var(--text-muted)",
-            fontSize: 11,
+            fontFamily: "var(--font-mono)",
+            fontSize: 10,
+            letterSpacing: "0.4px",
+            textTransform: "uppercase",
             whiteSpace: "nowrap",
             transition: "color var(--duration-hover) var(--ease-standard), background-color var(--duration-hover) var(--ease-standard)",
           }}
@@ -334,7 +337,9 @@ export function BranchNavigator({ tree, activeLeafId, onLeafChange, inline, cont
             left: dropdownPos.left,
             width: dropdownPos.width,
             background: "var(--bg-panel)",
-            borderBottom: "1px solid var(--border)",
+            border: "1px solid var(--border)",
+            borderTop: "none",
+            boxShadow: "0 12px 32px -12px #000c",
             zIndex: 500,
           }}>
             {hasContent ? (
@@ -377,7 +382,11 @@ export function BranchNavigator({ tree, activeLeafId, onLeafChange, inline, cont
           border: "none",
           cursor: "pointer",
           color: "var(--text-muted)",
-          fontSize: 11,
+          fontFamily: "var(--font-mono)",
+          fontSize: 10,
+          fontWeight: 500,
+          letterSpacing: "0.6px",
+          textTransform: "uppercase",
           textAlign: "left",
         }}
       >
@@ -393,8 +402,10 @@ export function BranchNavigator({ tree, activeLeafId, onLeafChange, inline, cont
           top: "100%",
           left: 0,
           right: 0,
-          background: "var(--bg)",
-          borderBottom: "1px solid var(--border)",
+          background: "var(--bg-panel)",
+          border: "1px solid var(--border)",
+          borderTop: "none",
+          boxShadow: "0 12px 32px -12px #000c",
           zIndex: 100,
         }}>
           {hasContent ? (

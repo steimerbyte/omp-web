@@ -2,36 +2,55 @@
 @import "shadcn/tailwind.css";
 @import "tw-animate-css";
 
-/* Self-hosted Nothing typefaces (SIL OFL, licence files in public/fonts).
+/* Self-hosted OpenScale typefaces (SIL OFL, licence files in public/fonts).
    omp-web is a local tool and must not depend on a font CDN at build or at
-   runtime, so the WOFF2 files ship with the app. */
+   runtime, so the WOFF2 files ship with the app.
+   Stack Sans Notch 200-700 (variable) — display; Inter 100-900 (variable) —
+   body; Geist Mono — labels, code, numbers. */
 @font-face {
-  font-family: "Space Grotesk";
-  src: url("/fonts/space-grotesk.woff2") format("woff2");
-  font-weight: 300 700;
+  font-family: "Stack Sans Notch";
+  src: url("/fonts/stack-sans-notch-400.woff2") format("woff2");
+  font-weight: 200 700;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: "Space Mono";
-  src: url("/fonts/space-mono-400.woff2") format("woff2");
-  font-weight: 400;
+  font-family: "Stack Sans Notch";
+  src: url("/fonts/stack-sans-notch-latin-ext.woff2") format("woff2");
+  font-weight: 200 700;
   font-style: normal;
   font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
-  font-family: "Space Mono";
-  src: url("/fonts/space-mono-700.woff2") format("woff2");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Doto";
-  src: url("/fonts/doto.woff2") format("woff2");
+  font-family: "Inter";
+  src: url("/fonts/inter-variable.woff2") format("woff2");
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/inter-latin-ext.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/fonts/geist-mono-400.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/fonts/geist-mono-latin-ext.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 @custom-variant dark (&:is(.dark *));
@@ -50,30 +69,49 @@
      Tailwind as `brand`, the hover surface stays `accent`. */
   --color-accent: var(--bg-hover);
   --color-accent-hover: var(--bg-selected);
+  --color-accent-fg: var(--accent-fg);
   --color-brand: var(--accent);
   --color-brand-hover: var(--accent-hover);
   --color-user-bg: var(--user-bg);
   --color-assistant-bg: var(--assistant-bg);
   --color-tool-bg: var(--tool-bg);
   --color-bg-subtle: var(--bg-subtle);
+  --color-success: var(--success);
+  --color-danger: var(--danger);
+  --color-warning: var(--warning);
+  --color-violet: var(--violet);
   --font-mono-font: var(--font-mono);
-  --font-body: 'Space Grotesk', 'DM Sans', system-ui, sans-serif;
-  --font-display: 'Doto', 'Space Mono', monospace;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-display: "Stack Sans Notch", "Inter", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 /* ---------------------------------------------------------------------------
-   Nothing palette
+   Noctalia palette
    ---------------------------------------------------------------------------
-   Monochrome surfaces with one signal colour: red marks destructive intent and
-   errors, never decoration and never a primary action. `--accent` is the
-   interactive colour and is deliberately monochrome — links, focus rings,
-   active rows and the primary button invert to text-on-surface instead of
-   introducing a second hue.
+   The palette is the Noctalia shell's (noctalia 5.6.0, builtin theme
+   "Noctalia"), taken from `lib/ui/palette.h` and
+   `src/theme/builtin_palettes.cpp` through the design-token styleguide. Both
+   modes are documented there: dark is the builtin theme, light the same
+   theme's light projection. A value marked `derived` follows one of the
+   styleguide's three derivation rules — the 30 % accent-in-surface mix, the
+   surface ladder, contrast forced by shifting Oklch lightness — and is held
+   by lib/theme-contrast.test.mjs.
 
-   Both modes are first-class: warm off-white `#f5f5f5` by day, OLED black
-   `#000` by night. `--danger` is the exact Nothing red `#d71921` in the light
-   theme and a lighter red in the dark one, where the brand red falls below the
-   contrast floor. Contrast is held by lib/theme-contrast.test.mjs.
+   Roles, not shades: `--accent` is the interactive colour (Noctalia
+   `primary`); `--success`, `--danger` and `--warning` are the semantic status
+   colours. Noctalia has no `warning` role, so it is the 35 % mix of primary
+   and error — inside the palette instead of a hue the shell does not own.
+   `--violet` is Noctalia's `secondary`, the fifth calendar preset.
+
+   The role names follow Noctalia's own Tailwind site (`@theme`:
+   `--color-void`/`-surface-raised`/`-fg`/`-fg-dim`/`-accent`/`-accent-2`/
+   `-accent-3`/`-on-accent`, light block on the theme selector): `--bg` is
+   `void`, `--bg-panel` is `surface-raised`, `--accent-fg` is `on-accent`.
+   Its `--m*` shell aliases are for plugin pages that build their own HTML;
+   omp-web has no such consumer. The theme selector stays `html.dark` — that
+   is what `useTheme` and the SSR bootstrap toggle, and the site's
+   `data-theme="light"` is the same switch with the other default.
    --------------------------------------------------------------------------- */
 
 :root {
@@ -81,50 +119,67 @@
      writes the same property inline when an imported palette is active, so
      this is the fallback for the built-in themes. */
   color-scheme: light;
-  --bg: #f5f5f5;
-  --bg-panel: #ffffff;
-  --bg-hover: #ececec;
-  --bg-selected: #e3e3e3;
-  --border: #d6d6d6;
-  --text: #111111;
-  --text-muted: #5f5f5f;
+  /* Noctalia light: the surface ladder from #dcddea (page) down to #b5bad5
+     (selected). A surface separates by lightness, never by a shadow. */
+  --bg: #dcddea;
+  --bg-panel: #cfd2e4;
+  --bg-hover: #c2c6dd;
+  --bg-selected: #b5bad5;
+  --border: #a4aac9;
+  --border-strong: #8b91b5;
+  --text: #292b45;
+  --text-muted: #414765;
   /* Dim is still text (11-px labels) and doubles as the file-icon colour, so it
-     has to clear 4.5:1 on --bg. Held by lib/theme-contrast.test.mjs. */
-  --text-dim: #6b6b6b;
-  --accent: #111111;
-  --accent-hover: #333333;
-  --user-bg: #ebebeb;
-  --assistant-bg: #ffffff;
-  --tool-bg: #efefef;
-  --bg-subtle: rgba(0,0,0,0.04);
-  --success: #1f7a3d;
-  --danger: #d71921;
-  --warning: #7a5b16;
-  /* Git status in the explorer tree. Renamed stays monochrome: the letter
-     carries the meaning, the colour is not an accent. Letters are 11 px, so
-     every value has to clear 4.5:1 on --bg-panel. */
-  --git-modified: #7a5b16;
-  --git-added: #1f7a3d;
-  --git-deleted: #d71921;
-  --git-renamed: #5f5f5f;
-  /* The calendar's fifth preset colour, desaturated to sit inside the
-     monochrome language. `applyOmpPalette` does not map this colour (that
-     mapper knows accent, success, error and warning only), so an imported
-     theme keeps the application value. */
-  --violet: #5b5563;
+     has to clear 4.5:1 on --bg. derived: on_surface_variant lightened until it
+     sits at 5.3:1 on --bg. Held by lib/theme-contrast.test.mjs. */
+  --text-dim: #505675;
+  --accent: #5058b1;
+  /* Text on the accent fill — Noctalia's `on_primary`. The palette carried the
+     slot all along: eleven call sites already ask for
+     `var(--accent-fg, var(--bg))`. */
+  --accent-fg: #f0eff7;
+  /* derived: primary darkened until it clears 7:1 on --bg. */
+  --accent-hover: #373b91;
+  --user-bg: #d5d7e7;
+  --assistant-bg: #dcddea;
+  --tool-bg: #cfd2e4;
+  --bg-subtle: rgba(41,43,69,0.05);
+  /* derived: Noctalia's dark tertiary mint, lightness shifted down to 4.5:1 on
+     --bg-panel; the palette's only green. */
+  --success: #4b6056;
+  --danger: #a53c59;
+  /* derived: primary's yellow shifted down to 4.5:1 on --bg-panel. */
+  --warning: #685b1b;
+  /* Git status in the explorer tree; the letter carries the meaning. Letters
+     are 11 px, so every value has to clear 4.5:1 on --bg-panel. `git-deleted`
+     is `derived`: error shifted down to the same floor. */
+  --git-modified: #685b1b;
+  --git-added: #4b6056;
+  --git-deleted: #9e3653;
+  --git-renamed: #414765;
+  /* The calendar's fifth preset colour. `applyOmpPalette` does not map this
+     colour (that mapper knows accent, success, error and warning only), so an
+     imported theme keeps the application value. */
+  --violet: #555e88;
+  /* OpenScale instrument marks: hairline crosshairs and corner ticks.
+     Declared in both theme blocks because they are geometry, like `--violet`.
+     Dark uses pure white ink (the one place that is not --text); light uses
+     the label grey so the marks stay visible on stone. */
+  --mark-ink: #6f6862;
   /* Geometry, not colour, but declared in both blocks for the same reason as
      `--violet`: a value that exists in one theme only would be invisible in
-     the other. `--radius-control` is the radius of buttons, inputs and the
-     rows of the dense lists, `--radius-panel` that of menus, dialogs and
-     cards, `--duration-hover` the one duration of a hover or state change.
+     the other. The scale is Noctalia's — radii 3/6/9/12, of which the two
+     roles below are 6 (buttons, inputs, the rows of the dense lists) and 12
+     (menus, dialogs, cards); `--duration-hover` is the styleguide's fast
+     100 ms.
 
      Exceptions stay numbers because they are tied to a size, not a role:
      `4` for the 24/28-px tree and dialog rows, `1` for hairline bars, `0`
      for flush edges, `14` and `999` for the composer bar and the pills.
      Held by lib/theme-tokens.test.mjs. */
-  --radius-control: 6px;
-  --radius-panel: 16px;
-  --duration-hover: 120ms;
+  --radius-control: 0px;
+  --radius-panel: 0px;
+  --duration-hover: 100ms;
 
   /* Die Taktung der Bewegung, gespiegelt aus `components/motion/animations.ts`.
      Sie steht nur hier und nicht auch im dunklen Block: Bewegung hängt nicht
@@ -134,55 +189,59 @@
      Sekunden. `components/motion/motion.test.mjs` rechnet beide Seiten
      gegeneinander und schlägt fehl, sobald sie sich unterscheiden.
 
-     Rollen:
-       --duration-enter        Menü, Popover, Backdrop (180 ms)
-       --duration-enter-panel  Panel, Dialog, Karte (220 ms)
-       --duration-exit         alles, was verschwindet (140 ms)
-       --duration-alert        die Login-Rückweisung (360 ms)
-       --ease-standard         Hover, Zustand, kleine Einblenden
-       --ease-emphasized       große Flächen, weite Wege
-       --ease-exit             Abgänge (beschleunigt weg) */
-  --duration-enter: 180ms;
-  --duration-enter-panel: 220ms;
-  --duration-exit: 140ms;
+     Rollen (Noctalia: fast 100, base 200, slow 400):
+       --duration-hover        reagieren (100 ms, fast)
+       --duration-enter        Menü, Popover, Backdrop (200 ms, base)
+       --duration-enter-panel  Panel, Dialog, Karte (400 ms, slow)
+       --duration-exit         alles, was verschwindet (100 ms, fast)
+       --duration-alert        die Login-Rückweisung (360 ms, omp-web-eigen)
+       --ease-standard         EaseOutQuad, Noctalias Default
+       --ease-emphasized       EaseOutCubic, Noctalias Kurve für weite Wege
+       --ease-exit             Abgänge; Noctalia hat keine eigene Abgangskurve */
+  --duration-enter: 200ms;
+  --duration-enter-panel: 400ms;
+  --duration-exit: 100ms;
   --duration-alert: 360ms;
-  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
-  --ease-emphasized: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-standard: cubic-bezier(0.33, 0.66, 0.66, 1);
+  --ease-emphasized: cubic-bezier(0.33, 1, 0.68, 1);
   --ease-exit: cubic-bezier(0.4, 0, 1, 1);
 }
 
 html.dark {
   color-scheme: dark;
-  --bg: #000000;
-  --bg-panel: #0a0a0a;
-  --bg-hover: #161616;
-  --bg-selected: #1f1f1f;
-  --border: #262626;
-  --text: #f2f2f2;
-  --text-muted: #a3a3a3;
-  --text-dim: #8c8c8c;    /* must clear 4.5:1 on --bg like the light one */
-  --accent: #f2f2f2;
-  --accent-hover: #ffffff;
-  --user-bg: #0a0a0a;
-  --assistant-bg: #000000;
-  --tool-bg: #0e0e0e;
-  --bg-subtle: rgba(255,255,255,0.06);
-  --success: #4a9e5c;
-  --danger: #ff5a5f;
-  --warning: #d4a843;
-  /* The status hues are the readable variants for a black surface; renamed
-     stays monochrome, as in the light theme. */
-  --git-modified: #d4a843;
-  --git-added: #4a9e5c;
-  --git-deleted: #ff5a5f;
-  --git-renamed: #a3a3a3;
-  /* Same fifth preset colour, lightened for the black surface. Both blocks
-     define it because the calendar's colour swatches read the variable. */
-  --violet: #9b94a6;
+  /* OpenScale instrument-panel palette (docs/design/2026-12-openscale).
+     Ground #08090b (page) / #121212 (panels), white-alpha elevation, mint
+     #34e3a0 as the single accent. Borders are the 6-digit equivalent of
+     8 % / 16 % white so theme-contrast.test.mjs can parse them. */
+  --bg: #08090b;
+  --bg-panel: #121212;
+  --bg-hover: #1a1a1a;
+  --bg-selected: #222222;
+  --border: #252525;          /* 8 % white on --bg-panel */
+  --border-strong: #383838;   /* 16 % white on --bg-panel */
+  --text: #ededed;
+  --text-muted: #8a8a8a;      /* ~50 % white, 6-digit so the contrast test parses it */
+  --text-dim: #7a7a7a;        /* ~30 % white, decoration/labels only */
+  --accent: #34e3a0;
+  --accent-fg: #04140d;       /* ink on the mint fill */
+  --accent-hover: #25c98a;
+  --user-bg: #0c0c0c;
+  --assistant-bg: #08090b;
+  --tool-bg: #0c0c0c;
+  --bg-subtle: rgba(237,237,237,0.04);
+  --success: #34e3a0;
+  --danger: #ff6b6b;
+  --warning: #f5b14b;
+  --git-modified: #f5b14b;
+  --git-added: #34e3a0;
+  --git-deleted: #ff6b6b;
+  --git-renamed: #8a8a8a;
+  --violet: #b3b8ed;
+  --mark-ink: #ffffff;
   /* Same geometry as the light theme; see the long note in `:root`. */
-  --radius-control: 6px;
-  --radius-panel: 16px;
-  --duration-hover: 120ms;
+  --radius-control: 0px;
+  --radius-panel: 0px;
+  --duration-hover: 100ms;
 }
 
 .catppuccin-file-icon {
@@ -306,6 +365,7 @@ body::after {
 body {
   display: flex;
   flex-direction: column;
+  font-size: var(--fs-body);
 }
 
 ::-webkit-scrollbar {
@@ -345,11 +405,21 @@ body {
 }
 
 :root {
-  /* Nothing's three layers: Doto for display (36 px and up only), Space
-     Grotesk for body, Space Mono for labels and code. The stack keeps CJK
-     fallbacks last; the terminal-native faces remain available behind Space
-     Mono. */
-  --font-mono: 'Space Mono', 'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'Noto Sans Mono', 'DejaVu Sans Mono', Consolas, 'Liberation Mono', 'PingFang SC', 'Microsoft YaHei', monospace;
+  /* Noctalia's type scale (Pango sizes, base 14) and its spacing grid — these
+     four steps only, plus the 14-px card and panel padding. The families stay
+     the self-hosted Nothing faces: Noctalia asks for Noto Sans, a system font,
+     and a local tool must not depend on one being installed. */
+  --fs-mini: 11px;
+  --fs-caption: 13px;
+  --fs-body: 14px;
+  --fs-title: 16px;
+  --fs-header: 20px;
+  --s-xs: 4px;
+  --s-sm: 8px;
+  --s-md: 12px;
+  --s-lg: 16px;
+  --pad: 14px;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, "DejaVu Sans Mono", Consolas, "Liberation Mono", "PingFang SC", "Microsoft YaHei", monospace;
 }
 
 pre, code {
@@ -730,7 +800,7 @@ pre, code {
   margin: 0;
   overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--border) 78%, var(--text-muted));
-  border-radius: 6px;
+  border-radius: 12px;
   background: var(--tool-bg);
   color: var(--text-muted);
   font-family: var(--font-mono);
@@ -1572,78 +1642,134 @@ html.dark .chat-session-column::before {
   }
 }
 
-/* Die Knoepfe der Kopfzeile.
+/* Die Leiste ganz links.
  *
- * Zwei Spalten, nicht eine Zeile: bei der schmalsten Leiste (180px) bleibt
- * in einer Zeile zu wenig Breite fuer die Trefferflaeche und den Text neben
- * dem Symbol. Das Raster gibt jedem Knopf die halbe Innenbreite, und die
- * Beschriftung bleibt lesbar. `minmax(0, 1fr)` ist die Vorgabe, die ein
- * Raster-Element wirklich schrumpfen laesst; ohne sie schiebt der laengste
- * Text die Spalte auf.
+ * 48px und nicht skalierbar: sie liegt ausserhalb der resizable `Group`
+ * (siehe `AppShell.tsx`) und traegt die globalen Ziele, die vorher im Panel
+ * standen. Bewusst KEIN `z-index`: `position: relative` plus `z-index` wuerde
+ * einen Stapelkontext erzeugen, in dem das grosse Explorer-Fenster (1300)
+ * gefangen bliebe.
  *
- * Alle Eintraege sind gleich: sechs Zellen in drei Zeilen zu zwei, ohne
- * Ausnahme und ohne volle Zeile. Die Zeilenzahl ergibt sich aus der Anzahl,
- * das Raster selbst kennt nur die zwei Spalten. */
-.sidebar-nav {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px;
+ * `aria-pressed` ist der Zustand der gewaehlten Ansicht — eine eigene
+ * Zustandsklasse waere ein zweiter Weg fuer dieselbe Sache, und Screenreader
+ * lesen den Zustand ohnehin dort.
+ */
+.app-rail {
+  position: relative;
+  flex: 0 0 48px;
+  width: 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px;
+  min-height: 0;
+  background: var(--bg-panel);
+  border-right: 1px solid var(--border);
 }
-.sidebar-nav-button {
+.app-rail-button {
   display: flex;
   align-items: center;
-  gap: 7px;
-  min-width: 0;
-  min-height: 44px; /* Trefferflaeche, auch mit dem Finger */
-  padding: 0 10px;
-  border: 1px solid var(--border);
-  border-radius: 7px;
-  background: var(--bg-hover);
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  background: none;
   color: var(--text-muted);
-  font-family: inherit;
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  text-align: left;
   cursor: pointer;
   transition:
     background var(--duration-hover) var(--ease-standard),
     color var(--duration-hover) var(--ease-standard),
     border-color var(--duration-hover) var(--ease-standard);
 }
-.sidebar-nav-button:hover {
-  background: var(--bg-selected);
-  border-color: color-mix(in srgb, var(--accent) 35%, var(--border));
-  color: var(--accent);
-}
-.sidebar-nav-button[aria-pressed="true"] {
-  background: var(--bg-selected);
-  border-color: var(--accent);
-  color: var(--accent);
-}
-.sidebar-nav-button:disabled {
+.app-rail-button:hover {
   background: var(--bg-hover);
-  border-color: var(--border);
+  color: var(--text);
+}
+.app-rail-button[aria-pressed="true"] {
+  background: var(--bg-subtle);
+  box-shadow: inset 3px 0 0 var(--accent);
+  color: var(--accent);
+}
+.app-rail-button:disabled {
   color: var(--text-dim);
   cursor: not-allowed;
 }
-.sidebar-nav-button:focus-visible {
+.app-rail-button:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
-.sidebar-nav-button__icon {
-  display: flex;
-  flex: 0 0 auto;
+.app-rail-spacer {
+  flex: 1 1 auto;
+  min-height: 8px;
 }
-.sidebar-nav-button__label {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+
+/* Auf dem Telefon liegt die Leiste im Schubfach: eine waagerechte Zeile ueber
+ * dem Panel-Inhalt, mit 44px Trefferflaechen und ohne Schubfach-Schalter
+ * (der bleibt in der Kopfzeile, weil die Leiste selbst im Schubfach liegt). */
+.app-rail--drawer {
+  display: none;
+}
+@media (max-width: 640px) {
+  .app-rail--desktop {
+    display: none;
+  }
+  .app-rail--drawer {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    flex: 0 0 auto;
+    width: 100%;
+    min-width: 0;
+    gap: 2px;
+    padding: 6px;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+  .app-rail--drawer .app-rail-button {
+    width: 44px;
+    height: 44px;
+  }
+  .app-rail--drawer .app-rail-spacer {
+    display: none;
+  }
+}
+
+/* Der einzige Textknopf der Leiste (der Wiederholen-Knopf des Fehlerblocks).
+ * Lag vorher im Raster der alten Kopfzeilen-Knoepfe. */
+.sidebar-text-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  min-height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--bg-hover);
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.sidebar-text-button:hover {
+  background: var(--bg-selected);
+  color: var(--text);
+}
+.sidebar-text-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 /* Das Suchfeld der Leiste war das einzige Eingabefeld ohne Fokusring
- * (`outline: none` inline). Dieselbe Signatur wie `.sidebar-nav-button`. */
+ * (`outline: none` inline). Dieselbe Signatur wie `.app-rail-button`. */
 .sidebar-search:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 1px;
@@ -1663,6 +1789,16 @@ html.dark .chat-session-column::before {
   .sidebar-row-action {
     opacity: 1 !important;
     pointer-events: auto !important;
+  }
+  /* Die Bot-Zeile und ihre Chat-Zeilen tragen auf dem Finger 44px; die
+   * Desktop-Hoehe kommt aus dem Innenabstand. */
+  .bots-row-button,
+  .bots-chat-button {
+    min-height: 44px;
+  }
+  .bots-chat-button {
+    padding-top: 12px !important;
+    padding-bottom: 12px !important;
   }
 }
 
@@ -1871,196 +2007,12 @@ html.dark .chat-session-column::before {
   }
 }
 
-/* The gradient border around the chat input.
- *
- * The ring is a ring, not a frame. The bar keeps its own padding and its own
- * border; the gradient is painted over its border box by a pseudo element and
- * the interior is painted back over it, so the bar does not move by a pixel
- * when the effect comes and goes. The bar sets its own border colour to
- * transparent while the ring is painted — the width stays, so nothing shifts.
- *
- * The angle is a registered custom property, and it inherits: the ring and the
- * halo are two pseudo elements of the same bar, and both read the angle the
- * bar animates. Without the registration the angle would jump from one end
- * to the other instead of turning.
- *
- * The halo is a second copy of the same gradient, blurred and held behind the
- * bar. The ring above it paints the middle over, so the light stays outside
- * the edge.
- *
- * The rules live here and not in a motion primitive because the gradient and
- * the movement have to live in one place: a class that carries both comes and
- * goes together, and the bar keeps painting the same thing whether the
- * movement is running or not. `GradientBorder.tsx` decides whether the class
- * is there at all. */
-@property --bg-angle {
-  syntax: "<angle>";
-  inherits: true;
-  initial-value: 0deg;
-}
 
-@keyframes omp-gradient-spin {
-  to { --bg-angle: 360deg; }
-}
-
-@keyframes omp-gradient-rotate {
-  from { transform: translate(-50%, -50%) rotate(0deg); }
-  to { transform: translate(-50%, -50%) rotate(360deg); }
-}
-
-@supports (background-image: conic-gradient(from 0deg,#000,#fff)) {
-  .omp-gradient-border {
-    --omp-gradient-bg: conic-gradient(
-      from var(--bg-angle, 0deg),
-      var(--omp-gradient-c1, var(--accent)),
-      var(--omp-gradient-c2, var(--accent)),
-      var(--omp-gradient-c3, var(--accent)),
-      var(--omp-gradient-c4, var(--accent)),
-      var(--omp-gradient-c1, var(--accent))
-    );
-    position: relative;
-    isolation: isolate;
-  }
-
-  /* The ring.
-   *
-   * The ring is a band around the bar, and it must not eat into the padding
-   * the content lives in — not at any width. The numbers below are the
-   * geometry, and they are worth writing down, because the two boxes of this
-   * layer are one pixel apart from what one would guess.
-   *
-   * The containing block of an absolutely positioned element is the PADDING
-   * box of its positioned ancestor, not the border box. The bar's border is
-   * one pixel, so the bar's padding box starts one pixel inside the bar's
-   * border box.
-   *
-   * `inset: -O` puts the layer's border box O pixels outside the bar's
-   * padding box, so it starts at 1 - O in the bar's border box.
-   * `padding: P` puts the layer's padding box P pixels inside that, so it
-   * starts at 1 - O + P. The gradient is clipped to the border box, the
-   * solid cover to the padding box, and the band that is left over between
-   * them is the ring.
-   *
-   * With O = P = W + 1:
-   *
-   *   W = 2:  the band runs from 1 - 3 = -2 to 1 - 3 + 3 = 1.
-   *           Two pixels outside the bar's border box, over its one pixel
-   *           border, and not one pixel into the padding.
-   *   W = 6:  the band runs from 1 - 7 = -6 to 1 - 7 + 7 = 1.
-   *           Six pixels outside, over the border, and not one pixel into
-   *           the padding.
-   *
-   * So the ring always ends at the inner edge of the bar's border and never
-   * reaches into the content. The old form, `inset: -1px` with the same
-   * padding as the width, put the band from the bar's edge to W pixels
-   * inside it — at W = 6 that ate four pixels of the padding and pushed the
-   * text to the left.
-   *
-   * The layer reaches W pixels beyond the bar's border box, so it is asked
-   * for by name: `GradientBorder.tsx` writes the two offsets down as
-   * variables and `gradient-border-settings.ts` holds the formula that
-   * computes them. */
-  .omp-gradient-border::after {
-    content: "";
-    position: absolute;
-    inset: var(--omp-gradient-ring-inset, -7px);
-    border-radius: inherit;
-    padding: var(--omp-gradient-ring-padding, 7px);
-    background:
-      linear-gradient(var(--bg), var(--bg)) padding-box,
-      var(--omp-gradient-bg) border-box;
-    z-index: 1;
-    pointer-events: none;
-  }
-
-  /* The content sits over the layer that paints the interior back over. */
-  .omp-gradient-border > *:not(.omp-gradient-rotate-clip) {
-    position: relative;
-    z-index: 2;
-  }
-
-  /* The halo behind the bar. It is the same gradient in a box that reaches
-   * past the ring, blurred, and the ring above it paints the middle over —
-   * so the light stays outside the edge without a mask whose middle would
-   * have to know how wide the bar is.
-   *
-   * The spread is not a free number: it is derived from the width of the
-   * ring, because a halo that lies inside the ring is not a halo but a
-   * smear. The ring ends W pixels beyond the bar's border box, so the halo
-   * has to start further out than that; `GradientBorder.tsx` writes the sum
-   * down as a variable. */
-  .omp-gradient-border::before {
-    content: "";
-    position: absolute;
-    inset: calc(-1 * var(--omp-gradient-glow-spread, 0px));
-    border-radius: inherit;
-    background: var(--omp-gradient-bg);
-    filter: blur(var(--omp-gradient-glow-blur, 0px));
-    opacity: var(--omp-gradient-glow-opacity, 0);
-    z-index: -1;
-    pointer-events: none;
-  }
-
-  /* The turning layer, for a browser that cannot animate a custom property.
-   * It is a square so that its corners cover the whole frame at every
-   * angle, and the frame clips it. Its box is the ring's box, so the band
-   * that is left over is the same band the angle variant paints. */
-  .omp-gradient-rotate-clip {
-    position: absolute;
-    inset: var(--omp-gradient-ring-inset, -7px);
-    border-radius: inherit;
-    overflow: hidden;
-    z-index: 0;
-    pointer-events: none;
-  }
-  .omp-gradient-rotate-layer {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    width: 115%;
-    aspect-ratio: 1 / 1;
-    min-height: 100%;
-    transform: translate(-50%, -50%);
-    background: var(--omp-gradient-bg);
-  }
-
-  .omp-gradient-border.is-running {
-    animation: omp-gradient-spin var(--omp-gradient-duration, 2400ms) linear infinite;
-  }
-  .omp-gradient-border.is-running .omp-gradient-rotate-layer {
-    animation: omp-gradient-rotate var(--omp-gradient-duration, 2400ms) linear infinite;
-  }
-
-  /* In the layer variant the ring comes from the turning layer, so the
-   * pseudo element only has to paint the interior back over it. */
-  .omp-gradient-border.omp-gradient-rotate::after {
-    background: linear-gradient(var(--bg), var(--bg)) padding-box;
-  }
-}
-
-/* The halo is the one part that is not a border but a light, and it is gone
- * when the animations are off. The rotation itself is stopped by the block at
- * the end of this file that shortens every animation, so a `transitionend`
- * still fires. */
-html[data-omp-animations="off"] .omp-gradient-border::before {
-  opacity: 0;
-}
-
-/* An operating system that asks for reduced motion gets a border that does
- * not turn and no halo. */
-@media (prefers-reduced-motion: reduce) {
-  .omp-gradient-border.is-running {
-    animation: none;
-  }
-  .omp-gradient-border::before {
-    opacity: 0;
-  }
-}
 
 /* Der heutige Tag im Kalender: ein harter Ring auf der Zellkante.
  *
- * Vorher lag ein Conic-Verlauf im Zellhintergrund und drehte ueber
- * `--bg-angle`. Ein Verlauf deckt die ganze Zelle, also wanderte ein Keil
+ * Vorher lag ein Conic-Verlauf im Zellhintergrund und drehte ueber einen
+ * animierten Winkel. Ein Verlauf deckt die ganze Zelle, also wanderte ein Keil
  * unter Tageszahl und Terminen hindurch — man sah die Flaeche atmen, nicht den
  * Tag markiert. Jetzt sitzt die Markierung auf der Zellkante und der Inhalt
  * bleibt unbewegt. Ein Element traegt `data-cal-today` — die Monatszelle oder
@@ -2169,6 +2121,14 @@ html[data-omp-animations="off"] .omp-gradient-border::before {
   100% { background-position: -90% 0%; }
 }
 
+/* One cell of the working indicator. Only `opacity` moves: the glow is the
+ * cell's own static `box-shadow`, so it rises and falls with the cell and never
+ * costs a second animated property. */
+@keyframes omp-thinking-dot {
+  0%, 100% { opacity: 0.22; }
+  50%      { opacity: 1; }
+}
+
 .omp-shimmer {
   background-image: linear-gradient(
     90deg,
@@ -2209,6 +2169,49 @@ html[data-omp-animations="off"] .omp-gradient-border::before {
   animation: omp-shimmer-wash var(--omp-shimmer-duration, 1.6s) linear infinite;
 }
 
+/* The working indicator: a 7x7 dither field whose cells twinkle out of step.
+ *
+ * One grid layer, one cell per grid area, and a cell animates nothing but its
+ * own opacity. The glow is a static `box-shadow` on the cell, so it fades with
+ * the cell — no animated spread and no animated `filter`. The colours are
+ * `--accent` and `color-mix` only, because `applyOmpPalette` rewrites the
+ * palette at runtime and a literal would be wrong in the next theme.
+ *
+ * `ThinkingDots.tsx` writes the per-cell delay and period as custom properties.
+ * The fallback duration here is the same number as `THINKING_DOT_DURATION`, and
+ * `ThinkingDots.test.mjs` reads both so they cannot drift.
+ *
+ * The box is invisible while no agent works, but it stays in the layout — that
+ * is what keeps the composer from jumping when work starts and ends. */
+.omp-thinking-dots {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  grid-template-rows: repeat(7, 1fr);
+  place-items: center;
+  flex-shrink: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+.omp-thinking-dots[data-working="true"] {
+  opacity: 1;
+}
+
+.omp-thinking-dot {
+  width: 64%;
+  aspect-ratio: 1 / 1;
+  /* Rounded squares, as in the reference: at this cell size a 50 % radius
+     reads as a circle, and dotted grids are a square motif. */
+  border-radius: 22%;
+  background: color-mix(in srgb, var(--accent) 80%, transparent);
+  box-shadow: 0 0 4px color-mix(in srgb, var(--accent) 55%, transparent);
+  opacity: 0.22;
+}
+
+.omp-thinking-dot.is-live {
+  animation: omp-thinking-dot var(--omp-thinking-dot-duration, 2.4s) ease-in-out infinite;
+  animation-delay: var(--omp-thinking-dot-delay, 0s);
+}
+
 /* Animations off.
  *
  * `AnimationProvider` sets `data-omp-animations` on the root element, and
@@ -2235,12 +2238,25 @@ html[data-omp-animations="off"] .omp-shimmer {
   background-image: none;
 }
 
+/* The working indicator is a loop the catch-all above only shortens. In this
+ * mode the class is not rendered at all; the rule is the second line for a page
+ * that set the attribute without React, and it keeps the 1 ms run the rest of
+ * the block uses so an animationend still arrives. */
+html[data-omp-animations="off"] .omp-thinking-dot.is-live {
+  animation-duration: 1ms;
+  animation-iteration-count: 1;
+}
+
 /* An OS that asks for reduced motion gets no loop either, and again without
  * the gradient, because a motionless band is the very defect this replaced. */
 @media (prefers-reduced-motion: reduce) {
   .omp-shimmer {
     animation: none;
     background-image: none;
+  }
+  .omp-thinking-dot.is-live {
+    animation-duration: 1ms;
+    animation-iteration-count: 1;
   }
 }
 
@@ -2296,7 +2312,7 @@ html[data-omp-animations="off"] .omp-shimmer {
   --sidebar-accent-foreground: var(--text);
   --sidebar-border: var(--border);
   --sidebar-ring: var(--accent);
-  --radius: 0.5rem;
+  --radius: 0rem;
   --font-sans: var(--font-body);
 }
 
@@ -2338,9 +2354,8 @@ html[data-omp-animations="off"] .omp-shimmer {
    Die Radix-Flächen (Dialog, Menü, Tooltip)
    ---------------------------------------------------------------------------
    Diese Flächen laufen über `tw-animate-css` und nicht über
-   `components/motion/` — die Zustände (`data-open` / `data-closed`) gehören
-   Radix, und ein zweiter Fahrweg daneben wäre genau die Doppelung, die es
-   nicht geben soll. Die Taktung kommt trotzdem aus derselben Tabelle:
+   `components/motion/` — die Zustände (`data-state`) gehören Radix, und ein
+   zweiter Fahrweg daneben wäre genau die Doppelung, die es nicht geben soll. Die Taktung kommt trotzdem aus derselben Tabelle:
    `tw-animate-css` liest seine Dauer aus `--tw-animation-duration` und seine
    Kurve aus `--tw-ease`, und beide Variablen lassen sich hier setzen.
 
@@ -2401,6 +2416,178 @@ html[data-omp-animations="off"] .omp-shimmer {
   .right-panel-container.right-panel-open,
   .right-panel-overlay-backdrop,
   .right-panel-overlay-backdrop.is-open {
+    transition: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   OpenScale instrument-panel utilities (2026-12 redesign)
+   ---------------------------------------------------------------------------
+   The grammar from docs/design/2026-12-openscale/DESIGN.md, as reusable
+   classes so components do not re-invent the marks:
+
+   - `.os-crosshair`      7×7 plus mark, drawn on a corner (position: relative)
+   - `.os-corner-ticks`   4px L-brackets on all four corners, 8px on hover
+   - `.os-plate-strip`    32–36px panel head: white-alpha fill, hairline bottom,
+                          mono uppercase label
+   - `.os-eyebrow`        `// LABEL //` mono micro-label, uppercase, +0.48px
+   - `.os-wafer`          the one iridescent gradient per screen, blurred,
+                          low opacity, breathing on a 26s loop
+   - `.os-btn-primary`    the stepped white plate (3px staircase), ink text
+   - `.os-live-dot`       6px mint dot with an opacity pulse
+   - `.os-num`            tabular numerals for every metric
+
+   All marks are 1px, one ink (--mark-ink), pointer-events: none. Reduced
+   motion kills the wafer breathe and the dot pulse. */
+
+.os-crosshair {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--mark-ink), var(--mark-ink)) 50% 50% / 7px 1px no-repeat,
+    linear-gradient(var(--mark-ink), var(--mark-ink)) 50% 50% / 1px 7px no-repeat;
+}
+.os-crosshair-tl { top: -4px; left: -4px; }
+.os-crosshair-tr { top: -4px; right: -4px; }
+.os-crosshair-bl { bottom: -4px; left: -4px; }
+.os-crosshair-br { bottom: -4px; right: -4px; }
+
+.os-corner-ticks {
+  position: relative;
+  border-radius: 0;
+}
+.os-corner-ticks::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  --os-tick: linear-gradient(var(--mark-ink), var(--mark-ink));
+  --os-tick-len: 4px;
+  background:
+    var(--os-tick) 0    0    / var(--os-tick-len) 1px no-repeat,
+    var(--os-tick) 0    0    / 1px var(--os-tick-len) no-repeat,
+    var(--os-tick) 100% 0    / var(--os-tick-len) 1px no-repeat,
+    var(--os-tick) 100% 0    / 1px var(--os-tick-len) no-repeat,
+    var(--os-tick) 0    100% / var(--os-tick-len) 1px no-repeat,
+    var(--os-tick) 0    100% / 1px var(--os-tick-len) no-repeat,
+    var(--os-tick) 100% 100% / var(--os-tick-len) 1px no-repeat,
+    var(--os-tick) 100% 100% / 1px var(--os-tick-len) no-repeat;
+  transition: --os-tick-len var(--duration-enter) var(--ease-standard);
+}
+.os-corner-ticks:hover::after {
+  --os-tick-len: 8px;
+}
+
+.os-plate-strip {
+  display: flex;
+  align-items: center;
+  gap: var(--s-sm);
+  height: 34px;
+  padding: 0 var(--s-md);
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.os-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.os-eyebrow::before { content: "// "; color: var(--text-dim); }
+.os-eyebrow::after { content: " //"; color: var(--text-dim); }
+
+.os-wafer {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 50%;
+  filter: blur(56px);
+  opacity: 0.16;
+  background: linear-gradient(
+    100deg,
+    #2b4bd8 0%,
+    #3d9a92 22%,
+    #b9d48a 44%,
+    #e7c35a 66%,
+    #c7783f 84%,
+    #a33a3a 100%
+  );
+  animation: os-wafer-breathe 26s var(--ease-standard) infinite;
+}
+@keyframes os-wafer-breathe {
+  0%, 100% { transform: scale(1); opacity: 0.16; }
+  50% { transform: scale(1.06); opacity: 0.2; }
+}
+
+.os-btn-primary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 20px;
+  border: none;
+  border-radius: 0;
+  background: var(--text);
+  color: var(--bg);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.16px;
+  cursor: pointer;
+  clip-path: polygon(
+    3px 0, calc(100% - 3px) 0,
+    calc(100% - 3px) 1px, calc(100% - 2px) 1px,
+    calc(100% - 2px) 2px, calc(100% - 1px) 2px,
+    calc(100% - 1px) 3px, 100% 3px,
+    100% calc(100% - 3px), calc(100% - 1px) calc(100% - 3px),
+    calc(100% - 1px) calc(100% - 2px), calc(100% - 2px) calc(100% - 2px),
+    calc(100% - 2px) calc(100% - 1px), calc(100% - 3px) calc(100% - 1px),
+    calc(100% - 3px) 100%, 3px 100%,
+    3px calc(100% - 1px), 2px calc(100% - 1px),
+    2px calc(100% - 2px), 1px calc(100% - 2px),
+    1px calc(100% - 3px), 0 calc(100% - 3px), 0 3px,
+    1px 3px, 1px 2px, 2px 2px, 2px 1px, 3px 1px
+  );
+  transition: background-color var(--duration-enter) var(--ease-standard);
+}
+.os-btn-primary:hover { background: color-mix(in srgb, var(--text) 88%, var(--bg)); }
+.os-btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.os-live-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: os-live-pulse 2s var(--ease-standard) infinite;
+}
+@keyframes os-live-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+.os-num {
+  font-feature-settings: "lnum" 1, "tnum" 1;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .os-wafer,
+  .os-live-dot {
+    animation: none;
+  }
+  .os-corner-ticks::after {
     transition: none;
   }
 }

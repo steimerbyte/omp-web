@@ -6,7 +6,9 @@ import { Skeleton } from "@/components/motion/Skeleton";
 import { useI18n } from "@/hooks/useI18n";
 
 /**
- * The dashboard header: title, counts, and the create button.
+ * The dashboard header band: display title, mono count line, search well and
+ * the create plate — the screen's top rail, separated from the board by a
+ * hairline.
  *
  * Counts are derived from the list the parent already holds. Asking the server
  * again for "9 projects" would be a second answer that could disagree with the
@@ -20,20 +22,23 @@ import { useI18n } from "@/hooks/useI18n";
  * "0 projects · 0 chats" for the whole wait. That reads as "this board is
  * empty", which is a different statement from "this board is still loading".
  *
- * So `loading` replaces the line with a bar of the same height (13px, the
- * measured height of the text it stands in for). The header does not change
- * size between the two states, so nothing below it moves when the numbers
- * arrive.
+ * So `loading` replaces the line with a bar of the same height. The header
+ * does not change size between the two states, so nothing below it moves when
+ * the numbers arrive.
  */
 export function DashboardTopbar({
   projectCount,
   chatCount,
+  query,
+  onQueryChange,
   onNewProject,
   canCreate,
   loading = false,
 }: {
   projectCount: number;
   chatCount: number;
+  query: string;
+  onQueryChange: (value: string) => void;
   onNewProject: () => void;
   /**
    * False for a tenant. Creating a project widens the allow-list, which is an
@@ -52,52 +57,118 @@ export function DashboardTopbar({
         display: "flex",
         alignItems: "center",
         gap: 14,
-        padding: "20px 24px 12px",
+        rowGap: 10,
+        padding: "18px 24px 14px",
+        borderBottom: "1px solid var(--border)",
+        flexWrap: "wrap",
       }}
     >
-      <div>
-        <h1 style={{ margin: 0, fontSize: 19, fontWeight: 650, color: "var(--text)" }}>
+      <div style={{ minWidth: 0 }}>
+        <h1
+          style={{
+            margin: 0,
+            fontFamily: "var(--font-display)",
+            fontSize: 22,
+            fontWeight: 300,
+            lineHeight: 1.1,
+            color: "var(--text)",
+          }}
+        >
           {t("projects.title")}
         </h1>
         {loading ? (
           // Wrapped in an inline-flex span on purpose: a bare block-level
-          // placeholder collapses the line box and the header loses 8px, so
-          // everything below it would move up and then back down. Measured:
-          // the text gives 81.5px, a block child 73.5px, this wrapper 81.5px.
-          <span style={{ fontSize: 12, display: "inline-flex", alignItems: "center" }}>
-            <Skeleton width={124} height={13} />
+          // placeholder collapses the line box and the header loses height, so
+          // everything below it would move up and then back down.
+          <span
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              minHeight: 14,
+              marginTop: 4,
+            }}
+          >
+            <Skeleton width={124} height={10} radius={0} />
           </span>
         ) : (
-          <span style={{ fontSize: 12, color: "var(--text-muted)" }}>
+          <span
+            className="os-num"
+            style={{
+              display: "inline-block",
+              marginTop: 4,
+              lineHeight: "14px",
+              fontFamily: "var(--font-mono)",
+              fontSize: 10,
+              fontWeight: 500,
+              letterSpacing: "0.8px",
+              textTransform: "uppercase",
+              color: "var(--text-muted)",
+            }}
+          >
             {t("projects.subtitle", { count: projectCount, chats: chatCount })}
           </span>
         )}
       </div>
 
-      <div style={{ flex: 1 }} />
-
-      {canCreate ? (
-        <Pressable
-          onClick={onNewProject}
+      <div
+        style={{
+          marginLeft: "auto",
+          display: "flex",
+          alignItems: "center",
+          gap: 10,
+          flexWrap: "wrap",
+          justifyContent: "flex-end",
+        }}
+      >
+        <input
+          value={query}
+          onChange={(event) => onQueryChange(event.target.value)}
+          placeholder={t("projects.search")}
+          aria-label={t("projects.search")}
           style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: 7,
-            padding: "7px 13px",
+            flex: "0 1 220px",
+            minWidth: 150,
+            maxWidth: "100%",
+            height: 32,
+            padding: "0 10px",
             fontSize: 12,
-            fontWeight: 550,
-            borderRadius: 8,
-            cursor: "pointer",
-            border: "1px solid var(--accent)",
-            background: "var(--accent)",
-            color: "var(--bg)",
-            fontFamily: "inherit",
+            fontFamily: "var(--font-mono)",
+            color: "var(--text)",
+            background: "var(--user-bg)",
+            border: "1px solid var(--border)",
+            borderRadius: 0,
+            boxShadow: "inset 0 1px 2px rgba(0, 0, 0, 0.5)",
+            outline: "none",
           }}
-        >
-          <Plus size={13} strokeWidth={2.5} />
-          {t("projects.new")}
-        </Pressable>
-      ) : null}
+          onFocus={(event) => {
+            // OpenScale focus: a 1px white ring with 2px offset, never a glow.
+            event.currentTarget.style.outline = "1px solid var(--text)";
+            event.currentTarget.style.outlineOffset = "2px";
+          }}
+          onBlur={(event) => {
+            event.currentTarget.style.outline = "none";
+            event.currentTarget.style.outlineOffset = "0px";
+          }}
+        />
+
+        {canCreate ? (
+          <Pressable
+            onClick={onNewProject}
+            className="os-btn-primary"
+            style={{
+              height: 32,
+              padding: "0 16px",
+              gap: 7,
+              fontSize: 13,
+              letterSpacing: "-0.16px",
+              flexShrink: 0,
+            }}
+          >
+            <Plus size={13} strokeWidth={2.5} />
+            {t("projects.new")}
+          </Pressable>
+        ) : null}
+      </div>
     </header>
   );
 }

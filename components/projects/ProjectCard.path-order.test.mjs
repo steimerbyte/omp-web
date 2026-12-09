@@ -305,6 +305,8 @@ test("the header says nothing countable until the registry answers", async () =>
     React.createElement(DashboardTopbar, {
       projectCount: 0,
       chatCount: 0,
+      query: "",
+      onQueryChange() {},
       canCreate: false,
       loading: true,
       onNewProject() {},
@@ -317,6 +319,8 @@ test("the header says nothing countable until the registry answers", async () =>
     React.createElement(DashboardTopbar, {
       projectCount: 18,
       chatCount: 153,
+      query: "",
+      onQueryChange() {},
       canCreate: false,
       loading: false,
       onNewProject() {},
@@ -346,8 +350,6 @@ test("the chip strip cannot wrap, so the bar cannot change height", async () => 
   const props = {
     activeId: null,
     onActiveChange() {},
-    query: "",
-    onQueryChange() {},
   };
 
   const loading = await mount(

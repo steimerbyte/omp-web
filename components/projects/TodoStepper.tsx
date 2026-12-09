@@ -8,8 +8,7 @@ import { useI18n } from "@/hooks/useI18n";
  *
  * A counter, not a checklist, on purpose. The value is a note to self, it is
  * settable to zero without deleting anything, and it fits on one card line
- * where a list would not. The stepper is therefore the whole feature — no
- * second artefact, no text to store.
+ * where a list would not.
  *
  * Server-deaf: it holds no state of its own. The parent owns the value and
  * re-renders with the new one, so the number on screen is never a guess.
@@ -25,7 +24,17 @@ export function TodoStepper({
 
   return (
     <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
-      <span style={{ fontVariantNumeric: "tabular-nums", color: "var(--text)" }}>{value}</span>
+      <span
+        className="os-num"
+        style={{
+          fontFamily: "var(--font-display)",
+          fontSize: 15,
+          fontWeight: 300,
+          color: "var(--text)",
+        }}
+      >
+        {value}
+      </span>
       <StepButton
         label="−"
         ariaLabel={`${t("projects.metric.todos")} −`}
@@ -37,13 +46,7 @@ export function TodoStepper({
   );
 }
 
-/**
- * One stepper button.
- *
- * Kept as its own component because the hover-only reveal is shared by both
- * buttons: the card is dense, and two permanent 20px buttons on every metric
- * line would compete with the numbers they belong to.
- */
+/** One stepper button: a hairline square, mono glyph, no radius. */
 function StepButton({
   label,
   ariaLabel,
@@ -61,15 +64,16 @@ function StepButton({
       disabled={disabled}
       aria-label={ariaLabel}
       style={{
-        width: 18,
-        height: 18,
+        width: 20,
+        height: 20,
         display: "inline-flex",
         alignItems: "center",
         justifyContent: "center",
-        borderRadius: 4,
+        borderRadius: 0,
         border: "1px solid var(--border)",
-        background: "var(--bg)",
+        background: "transparent",
         color: disabled ? "var(--text-dim)" : "var(--text-muted)",
+        fontFamily: "var(--font-mono)",
         fontSize: 12,
         lineHeight: 1,
         cursor: disabled ? "default" : "pointer",

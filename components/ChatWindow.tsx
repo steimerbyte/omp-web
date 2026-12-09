@@ -28,11 +28,8 @@ import {
   EASE_EMPHASIZED,
   EASE_EXIT,
   EASE_STANDARD,
-  PULSE_TRANSITION,
 } from "./motion/animations";
-import { Shimmer } from "./motion/Shimmer";
 import { Skeleton } from "./motion/Skeleton";
-import { useAnimationMode } from "./motion/hooks";
 import { MarkdownBody } from "./MarkdownBody";
 import { ChatInput, type ChatInputHandle } from "./ChatInput";
 import { SubagentAgentButton } from "./SubagentPanel";
@@ -91,6 +88,20 @@ function phaseLabel(phase: AgentPhase, t: (key: string, params?: Record<string, 
 }
 
 const CHAT_COLUMN_PADDING = 16;
+
+/** Live-Zeile unter dem Transkript: mint Punkt als Signal, Label in Mono. */
+function StatusStrip({ label }: { label: string }) {
+  return (
+    <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "6px 0" }}>
+      <span className="os-live-dot" aria-hidden="true" />
+      <span style={{ fontFamily: "var(--font-mono)", fontSize: 9.5, fontWeight: 500, letterSpacing: "0.8px", textTransform: "uppercase", color: "var(--text-dim)", flexShrink: 0 }}>
+        RUNNING
+      </span>
+      <span style={{ fontFamily: "var(--font-mono)", fontSize: 11, color: "var(--text-muted)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{label}</span>
+      <span style={{ flex: 1, height: 1, background: "var(--border)" }} />
+    </div>
+  );
+}
 
 function hasFinalAssistantAnswer(message: AgentMessage, options: DisplayOptions): boolean {
   if (message.role !== "assistant") return false;
@@ -187,21 +198,26 @@ function ProcessDetailsGroup({ collapsed, onToggle, messageCount, toolCallCount,
           alignItems: "center",
           gap: 8,
           width: "auto",
-          minHeight: 24,
-          padding: "2px 0",
-          border: "none",
-          background: "transparent",
+          minHeight: 26,
+          padding: "3px 10px",
+          border: "1px solid var(--border)",
+          borderRadius: 0,
+          background: "var(--bg-subtle)",
           color: "var(--text-muted)",
           cursor: "pointer",
-          fontSize: 12,
+          fontFamily: "var(--font-mono)",
+          fontSize: 9.5,
+          fontWeight: 500,
+          letterSpacing: "0.6px",
+          textTransform: "uppercase",
           textAlign: "left",
         }}
         title={expanded ? t("chat.collapseProcess") : t("chat.expandProcess")}
       >
-        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, transform: expanded ? "rotate(90deg)" : "none", transition: "transform var(--duration-hover) var(--ease-standard)" }}>
+        <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, transform: expanded ? "rotate(90deg)" : "none", transition: "transform var(--duration-hover) var(--ease-standard)" }}>
           <polyline points="4 2.5 7.5 6 4 9.5" />
         </svg>
-        <span style={{ minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+        <span className="os-num" style={{ minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
           {parts.join(" · ")}
         </span>
       </button>
@@ -216,7 +232,6 @@ function ProcessDetailsGroup({ collapsed, onToggle, messageCount, toolCallCount,
 
 export function ChatWindow({ session, newSessionCwd, onAgentEnd, onAttentionNeeded, onSessionCreated, onSessionForked, modelsRefreshKey, chatInputRef, onBranchDataChange, onSystemPromptChange, onSessionStatsChange, onSessionStatsPanelOpen, onContextUsageChange, onOpenFile, soundEnabled = true, onSoundToggle, playDoneSound = () => {}, unlockAudio }: Props) {
   const { t } = useI18n();
-  const animationMode = useAnimationMode();
 
   // Wrap onAgentEnd to play the completion sound. This is more reliable than
   // wrapping handleAgentEventRef because useAgentSession overwrites that ref
@@ -427,6 +442,9 @@ export function ChatWindow({ session, newSessionCwd, onAgentEnd, onAttentionNeed
 
   const isMobile = useIsMobile();
   const isEmptyNew = isNew && messages.length === 0 && !streamState.isStreaming && !sessionBusy;
+  const liveStatusLabel = (agentRunning && agentPhase ? phaseLabel(agentPhase, t) : null)
+    ?? (streamState.isStreaming ? t("chat.thinking") : null)
+    ?? (bashRunning ? t("chat.runningCommand") : null);
   const messageCwd = session?.cwd ?? newSessionCwd ?? undefined;
 
   const availableThinkingLevels = displayModelValue
@@ -531,42 +549,15 @@ export function ChatWindow({ session, newSessionCwd, onAgentEnd, onAttentionNeed
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: DURATION_ENTER, ease: EASE_STANDARD }}
         >
-          <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-            {/* Ein Ring, nicht drei. Drei gestaffelte 720-px-Ringe mit 1.5-px-
-                Rand waren das Teuerste an dieser Fläche: drei große Ebenen, die
-                dauerhaft neu skaliert werden, für ein Bild, das „hier kannst du
-                fallen lassen" sagt. Ein Ring im selben Takt wie jeder andere
-                Wartezustand (`PULSE_TRANSITION`, 1.5 s) sagt dasselbe. */}
-            <motion.div
-              className="absolute h-[720px] w-[720px] rounded-full border-[1.5px] border-solid"
-              style={{ transformOrigin: "center", borderColor: "color-mix(in srgb, var(--accent) 50%, transparent)" }}
-              initial={{ scale: 0, opacity: 0.6 }}
-              // An endless ring must not survive the stand-still setting.
-              animate={animationMode === "off" ? { opacity: 0.35 } : { scale: [0, 1], opacity: [0.6, 0] }}
-              transition={{
-                duration: PULSE_TRANSITION.duration,
-                ease: EASE_EMPHASIZED,
-                repeat: animationMode === "off" ? 0 : Infinity,
-              }}
-            />
+          <div className="os-corner-ticks pointer-events-none flex flex-col items-center justify-center gap-2" style={{ width: 280, height: 160, border: "1px solid var(--border-strong)", background: "color-mix(in srgb, var(--bg-panel) 92%, transparent)" }}>
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="var(--text-muted)" strokeWidth="1.2" aria-hidden="true">
+              <rect x="3" y="3" width="22" height="22" />
+              <path d="M14 8v12M8 14h12" />
+            </svg>
+            <span style={{ fontFamily: "var(--font-mono)", fontSize: 9.5, fontWeight: 500, letterSpacing: "0.8px", textTransform: "uppercase", color: "var(--text-muted)" }}>
+              drop to attach
+            </span>
           </div>
-          <svg
-            width="280" height="280" viewBox="0 0 140 140" fill="none" xmlns="http://www.w3.org/2000/svg"
-          >
-            <rect x="28" y="44" width="84" height="60" rx="8" style={{ fill: "color-mix(in srgb, var(--accent) 8%, transparent)", stroke: "color-mix(in srgb, var(--accent) 50%, transparent)" }} strokeWidth="1.8"/>
-            <path d="M36 100 L54 72 L68 88 L80 74 L104 100Z" style={{ fill: "color-mix(in srgb, var(--accent) 16%, transparent)", stroke: "color-mix(in srgb, var(--accent) 40%, transparent)" }} strokeWidth="1.4" strokeLinejoin="round"/>
-            <circle cx="96" cy="58" r="8" style={{ fill: "color-mix(in srgb, var(--accent) 22%, transparent)", stroke: "color-mix(in srgb, var(--accent) 55%, transparent)" }} strokeWidth="1.6"/>
-            <g style={{ stroke: "color-mix(in srgb, var(--accent) 45%, transparent)" }} strokeWidth="1.4" strokeLinecap="round">
-              <line x1="96" y1="46" x2="96" y2="43"/>
-              <line x1="96" y1="70" x2="96" y2="73"/>
-              <line x1="84" y1="58" x2="81" y2="58"/>
-              <line x1="108" y1="58" x2="111" y2="58"/>
-              <line x1="87.5" y1="49.5" x2="85.4" y2="47.4"/>
-              <line x1="104.5" y1="66.5" x2="106.6" y2="68.6"/>
-              <line x1="104.5" y1="49.5" x2="106.6" y2="47.4"/>
-              <line x1="87.5" y1="66.5" x2="85.4" y2="68.6"/>
-            </g>
-          </svg>
         </motion.div>
       )}
 
@@ -590,31 +581,19 @@ export function ChatWindow({ session, newSessionCwd, onAgentEnd, onAttentionNeed
            beim Fokus um die halbe Hoehe. Desktop bleibt zentriert. */
         <div
           className="dot-field flex flex-1 flex-col items-center overflow-y-auto px-4 py-8"
-          style={isMobile ? { justifyContent: "flex-end", paddingBottom: 0 } : { justifyContent: "center" }}
+          style={isMobile ? { justifyContent: "flex-end", paddingBottom: 0, backgroundImage: "none" } : { justifyContent: "center", backgroundImage: "none" }}
         >
-          <div className="w-full max-w-[820px]">
-            <div
-              className="mb-3"
-              style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-                gap: 12,
-                marginLeft: 16,
-                marginRight: 52,
-                fontFamily: "var(--font-mono)",
-              }}
-            >
-              <div style={{ minWidth: 0, flex: 1, overflow: "hidden" }}>
-                <OmpWordmark />
+          <div className="w-full max-w-[760px]">
+            <div className="mb-3" style={{ border: "1px solid var(--border)", borderRadius: 0, background: "var(--bg-panel)" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 8, height: 26, padding: "0 10px", borderBottom: "1px solid var(--border)", background: "var(--bg-subtle)" }}>
+                <span className="os-eyebrow">NEW SESSION</span>
+                <span style={{ flex: 1, height: 1, background: "var(--border)" }} />
+                <span className="os-num" style={{ fontFamily: "var(--font-mono)", fontSize: 9.5, letterSpacing: "0.4px", color: "var(--text-dim)", whiteSpace: "nowrap" }}>
+                  web v{process.env.NEXT_PUBLIC_APP_VERSION ?? "0.0.0"} · omp v{process.env.NEXT_PUBLIC_OMP_VERSION ?? "0.0.0"}
+                </span>
               </div>
-              <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: 2, flexShrink: 0 }}>
-                <span style={{ fontSize: 11, color: "var(--text-muted)" }}>
-                  web <span style={{ color: "var(--text)" }}>v{process.env.NEXT_PUBLIC_APP_VERSION ?? "0.0.0"}</span>
-                </span>
-                <span style={{ fontSize: 11, color: "var(--text-muted)" }}>
-                  omp <span style={{ color: "var(--text)" }}>v{process.env.NEXT_PUBLIC_OMP_VERSION ?? "0.0.0"}</span>
-                </span>
+              <div style={{ padding: "18px 16px" }}>
+                <OmpWordmark />
               </div>
             </div>
             <NoticeShelf notices={notices} align="right" />
@@ -635,13 +614,13 @@ export function ChatWindow({ session, newSessionCwd, onAgentEnd, onAttentionNeed
             pointerEvents: "none",
           }}
         >
-          <div style={{ maxWidth: 820, margin: "0 auto" }}>
+          <div style={{ maxWidth: 760, margin: "0 auto" }}>
             <NoticeShelf notices={notices} floating align="right" />
           </div>
         </div>
         <div ref={scrollContainerRef} className="chat-session-scroll min-w-0 flex-1 overflow-x-hidden overflow-y-auto pt-4 [scrollbar-width:none]">
           <div style={{ minWidth: 0, padding: `0 ${CHAT_COLUMN_PADDING}px` }}>
-            <div style={{ width: "100%", minWidth: 0, maxWidth: 820, margin: "0 auto" }}>
+            <div style={{ width: "100%", minWidth: 0, maxWidth: 760, margin: "0 auto" }}>
               <ExtensionWidgets widgets={aboveEditorWidgets} />
 
             {(() => {
@@ -885,27 +864,6 @@ export function ChatWindow({ session, newSessionCwd, onAgentEnd, onAttentionNeed
             {/* "Agent schreibt": solange Tokens kommen, laeuft der Phasentext
              *  nicht mehr (Bedingung oben), deshalb sitzt hier der eigene
              *  Indikator. Ohne ihn ist ein Stream ohne Bash unsichtbar. */}
-            {streamState.isStreaming && !pendingBash && (
-              <div className="flex items-center gap-[5px] py-2" aria-hidden="true">
-                <Shimmer radius={999} style={{ display: "flex", alignItems: "center", gap: 5 }}>
-                  {[0, 1, 2].map((dot) => (
-                    <span key={dot} style={{ width: 4, height: 4, borderRadius: "50%", background: "var(--accent)" }} />
-                  ))}
-                </Shimmer>
-              </div>
-            )}
-
-            {agentRunning && !streamState.streamingMessage && agentPhase && (
-              <div className="py-2 text-[13px] text-text-muted">
-                <Shimmer>{phaseLabel(agentPhase, t)}</Shimmer>
-              </div>
-            )}
-
-            {bashRunning && !pendingBash && (
-              <div className="py-2 text-[13px] text-text-muted">
-                 <Shimmer>{t("chat.runningCommand")}</Shimmer>
-              </div>
-            )}
 
             {pendingBash && (
               <MessageView
@@ -940,11 +898,14 @@ export function ChatWindow({ session, newSessionCwd, onAgentEnd, onAttentionNeed
               alignItems: "center",
               gap: 6,
               padding: "6px 12px",
-              borderRadius: 999,
-              border: "1px solid var(--border)",
+              borderRadius: 0,
+              border: "1px solid var(--border-strong)",
               background: "var(--bg-panel)",
               color: "var(--text-muted)",
-              fontSize: 11,
+              fontSize: 9.5,
+              fontWeight: 500,
+              letterSpacing: "0.6px",
+              textTransform: "uppercase",
               fontFamily: "var(--font-mono)",
               cursor: "pointer",
             }}
@@ -964,7 +925,8 @@ export function ChatWindow({ session, newSessionCwd, onAgentEnd, onAttentionNeed
             padding: `0 ${CHAT_COLUMN_PADDING}px`,
           }}
         >
-          <div style={{ maxWidth: 820, margin: "0 auto" }}>
+          <div style={{ maxWidth: 760, margin: "0 auto" }}>
+            {!pendingBash && liveStatusLabel && <StatusStrip label={liveStatusLabel} />}
             <GoalBar goal={goalStatus} t={t} />
             {/* Die Zeile ueber dem Composer: Vibe-Leiste links, der eine
                 Einstieg in laufende Hintergrundarbeit rechts. Der Platzhalter
@@ -1013,24 +975,24 @@ function GoalBar({ goal, t }: { goal: GoalStatusInfo | null; t: (key: string, pa
         marginBottom: 8,
         padding: "5px 10px",
         border: "1px solid var(--border)",
-        borderRadius: 7,
-        background: "var(--bg-panel)",
+        borderRadius: 0,
+        background: "var(--bg-subtle)",
         color: "var(--text-muted)",
         fontSize: 11,
         fontFamily: "var(--font-mono)",
         opacity: paused ? 0.7 : 1,
       }}
     >
-      <span style={{ color: paused ? "var(--text-dim)" : "var(--accent)", fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase", flexShrink: 0 }}>
+      <span style={{ color: paused ? "var(--text-dim)" : "var(--accent)", fontWeight: 500, letterSpacing: "0.6px", textTransform: "uppercase", flexShrink: 0, fontSize: 9.5 }}>
         {t("chat.goalLabel")}
       </span>
       <span style={{ minWidth: 0, flex: 1, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", color: "var(--text)" }}>
         {goal.objective}
       </span>
-      <span style={{ flexShrink: 0, color: "var(--text-dim)" }}>
+      <span style={{ flexShrink: 0, color: "var(--text-dim)", fontSize: 9.5, letterSpacing: "0.6px", textTransform: "uppercase" }}>
         {paused ? t("chat.goalPaused") : goal.status}
       </span>
-      <span style={{ flexShrink: 0, color: "var(--text-dim)" }}>{budget}</span>
+      <span className="os-num" style={{ flexShrink: 0, color: "var(--text-dim)", fontSize: 10 }}>{budget}</span>
     </div>
   );
 }
@@ -1049,17 +1011,17 @@ function VibeBar({ vibe, t }: { vibe: VibeStatusInfo | null; t: (key: string, pa
         gap: 8,
         padding: "5px 10px",
         border: "1px solid var(--border)",
-        borderRadius: 7,
-        background: "var(--bg-panel)",
+        borderRadius: 0,
+        background: "var(--bg-subtle)",
         color: "var(--text-muted)",
         fontSize: 11,
         fontFamily: "var(--font-mono)",
       }}
     >
-      <span style={{ color: "var(--accent)", fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase", flexShrink: 0 }}>
+      <span style={{ color: "var(--accent)", fontWeight: 500, letterSpacing: "0.6px", textTransform: "uppercase", flexShrink: 0, fontSize: 9.5 }}>
         {t("chat.vibeLabel")}
       </span>
-      <span style={{ flexGrow: 1, flexShrink: 0, whiteSpace: "nowrap", color: "var(--text)" }}>
+      <span className="os-num" style={{ flexGrow: 1, flexShrink: 0, whiteSpace: "nowrap", color: "var(--text)" }}>
         {vibe.workers === 1 ? t("chat.vibeWorkerOne") : t("chat.vibeWorkers", { count: vibe.workers })}
       </span>
       <span style={{ minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", color: "var(--text-dim)" }}>{t("chat.vibeReadOnly")}</span>
@@ -1076,15 +1038,15 @@ function ExtensionWidgets({ widgets }: { widgets: Array<{ key: string; lines: st
           key={widget.key}
           style={{
             border: "1px solid var(--border)",
-            borderRadius: 7,
+            borderRadius: 0,
             background: "var(--bg-panel)",
             overflow: "hidden",
           }}
         >
-          <div style={{ padding: "5px 9px", borderBottom: "1px solid var(--border)", color: "var(--text-dim)", fontSize: 11, fontFamily: "var(--font-mono)" }}>
+          <div style={{ padding: "4px 9px", borderBottom: "1px solid var(--border)", background: "var(--bg-subtle)", color: "var(--text-dim)", fontSize: 9.5, fontWeight: 500, letterSpacing: "0.6px", textTransform: "uppercase", fontFamily: "var(--font-mono)" }}>
             {widget.key}
           </div>
-          <pre style={{ margin: 0, padding: "8px 9px", color: "var(--text-muted)", fontSize: 12, lineHeight: 1.5, whiteSpace: "pre-wrap", wordBreak: "break-word", fontFamily: "var(--font-mono)" }}>
+          <pre style={{ margin: 0, padding: "8px 9px", color: "var(--text-muted)", fontSize: 11.5, lineHeight: 1.55, whiteSpace: "pre-wrap", wordBreak: "break-word", fontFamily: "var(--font-mono)" }}>
             {widget.lines.join("\n")}
           </pre>
         </div>
@@ -1146,9 +1108,10 @@ function NoticeShelf({ notices, floating = false, align = "left" }: { notices: N
                 flexShrink: 0,
                 marginBottom: index === notices.length - 1 ? 0 : 6,
                 overflow: "hidden",
-                borderRadius: "var(--radius-panel)",
+                borderRadius: 0,
                 border: "1px solid color-mix(in srgb, var(--border) 70%, transparent)",
-                background: "var(--bg)",
+                borderLeft: `2px solid ${color}`,
+                background: "var(--bg-panel)",
                 color: "var(--text-muted)",
                 width: "fit-content",
                 maxWidth: "min(100%, 620px)",
@@ -1160,14 +1123,13 @@ function NoticeShelf({ notices, floating = false, align = "left" }: { notices: N
             >
               <span
                 style={{
-                  width: 7,
-                  height: 7,
-                  borderRadius: "50%",
+                  width: 6,
+                  height: 6,
                   background: color,
                   flexShrink: 0,
                 }}
               />
-              <span style={{ padding: "14px 0", minWidth: 0, maxWidth: "100%", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+              <span style={{ padding: "14px 0", minWidth: 0, maxWidth: "100%", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", fontFamily: "var(--font-mono)", fontSize: 12, letterSpacing: "0.2px" }}>
                 {notice.message}
               </span>
             </motion.div>
@@ -1289,7 +1251,7 @@ function ExtensionDialog({
             background: "var(--bg)",
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "14px 16px", borderBottom: "1px solid var(--border)" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 10, padding: "8px 14px", borderBottom: "1px solid var(--border)", background: "var(--bg-subtle)" }}>
             <span
               aria-hidden="true"
               style={{
@@ -1297,18 +1259,20 @@ function ExtensionDialog({
                 placeItems: "center",
                 width: 24,
                 height: 24,
-                borderRadius: 6,
-                background: "color-mix(in srgb, var(--accent) 12%, var(--bg-panel))",
-                color: "var(--accent)",
-                fontSize: 13,
-                fontWeight: 750,
+                borderRadius: 0,
+                border: "1px solid var(--border)",
+                background: "var(--bg-subtle)",
+                color: "var(--text-muted)",
+                fontFamily: "var(--font-mono)",
+                fontSize: 11,
+                fontWeight: 500,
               }}
             >
               ?
             </span>
             <div style={{ minWidth: 0 }}>
-              <div style={{ color: "var(--text)", fontSize: 14, fontWeight: 680 }}>{t("chat.agentQuestion")}</div>
-              <div style={{ marginTop: 2, color: "var(--text-dim)", fontSize: 11 }}>{t("chat.agentQuestionHint")}</div>
+              <div style={{ color: "var(--text)", fontFamily: "var(--font-mono)", fontSize: 10, fontWeight: 500, letterSpacing: "0.8px", textTransform: "uppercase" }}>{t("chat.agentQuestion")}</div>
+              <div style={{ marginTop: 1, color: "var(--text-dim)", fontSize: 11 }}>{t("chat.agentQuestionHint")}</div>
             </div>
           </div>
 
@@ -1322,13 +1286,13 @@ function ExtensionDialog({
                     style={{
                       padding: 14,
                       border: "1px solid var(--border)",
-                      borderRadius: 8,
+                      borderRadius: 0,
                       background: "var(--bg-panel)",
                     }}
                   >
                     <div style={{ display: "flex", alignItems: "baseline", gap: 8, marginBottom: 10 }}>
                       {question.header && (
-                        <span style={{ color: "var(--accent)", fontSize: 10, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase" }}>
+                        <span style={{ color: "var(--text-muted)", fontFamily: "var(--font-mono)", fontSize: 9.5, fontWeight: 500, letterSpacing: "0.8px", textTransform: "uppercase" }}>
                           {question.header}
                         </span>
                       )}
@@ -1364,8 +1328,9 @@ function ExtensionDialog({
                               width: "100%",
                               padding: "9px 10px",
                               border: `1px solid ${checked ? "color-mix(in srgb, var(--accent) 55%, var(--border))" : "var(--border)"}`,
-                              borderRadius: 7,
-                              background: checked ? "color-mix(in srgb, var(--accent) 8%, var(--bg))" : "var(--bg)",
+                              borderLeft: checked ? "2px solid var(--accent)" : "1px solid var(--border)",
+                              borderRadius: 0,
+                              background: checked ? "var(--bg-selected)" : "var(--bg)",
                               color: "var(--text)",
                               cursor: "pointer",
                               textAlign: "left",
@@ -1380,7 +1345,7 @@ function ExtensionDialog({
                                 height: 16,
                                 marginTop: 1,
                                 border: `1px solid ${checked ? "var(--accent)" : "var(--text-dim)"}`,
-                                borderRadius: question.multi ? 4 : "50%",
+                                borderRadius: 0,
                                 background: checked ? "var(--accent)" : "transparent",
                                 color: "var(--accent-fg, var(--bg))",
                                 fontSize: 10,
@@ -1392,7 +1357,7 @@ function ExtensionDialog({
                                   <polyline points="2 5.2 4.1 7.2 8 2.8" />
                                 </svg>
                               ) : (
-                                <span style={{ width: 5, height: 5, borderRadius: "50%", background: "currentColor" }} />
+                                <span style={{ width: 5, height: 5, borderRadius: 0, background: "currentColor" }} />
                               ))}
                             </span>
                             <span style={{ minWidth: 0 }}>
@@ -1409,7 +1374,7 @@ function ExtensionDialog({
                               )}
                             </span>
                             {recommended && (
-                              <span style={{ color: "var(--accent)", fontSize: 9, fontWeight: 700, letterSpacing: "0.05em", textTransform: "uppercase" }}>
+                              <span style={{ color: "var(--text-dim)", fontFamily: "var(--font-mono)", fontSize: 9, fontWeight: 500, letterSpacing: "0.6px", textTransform: "uppercase", whiteSpace: "nowrap" }}>
                                 {t("chat.recommended")}
                               </span>
                             )}
@@ -1431,7 +1396,7 @@ function ExtensionDialog({
                         marginTop: 9,
                         padding: "0 10px",
                         border: "1px solid var(--border)",
-                        borderRadius: 7,
+                        borderRadius: 0,
                         outline: "none",
                         background: "var(--bg)",
                         color: "var(--text)",
@@ -1449,14 +1414,14 @@ function ExtensionDialog({
             <button
               type="button"
               onClick={() => onRespond(request, { cancelled: true })}
-              style={{ padding: "7px 10px", border: "1px solid var(--border)", borderRadius: 6, background: "var(--bg)", color: "var(--text-muted)", cursor: "pointer" }}
+              style={{ height: 28, padding: "0 12px", border: "1px solid var(--border-strong)", borderRadius: 0, background: "transparent", color: "var(--text-muted)", cursor: "pointer", fontFamily: "var(--font-mono)", fontSize: 9.5, fontWeight: 500, letterSpacing: "0.6px", textTransform: "uppercase" }}
             >
               {t("chat.cancel")}
             </button>
             <button
               type="button"
               onClick={() => onRespond(request, { value: JSON.stringify({ kind: "chat" }) })}
-              style={{ padding: "7px 10px", border: "1px solid var(--border)", borderRadius: 6, background: "var(--bg)", color: "var(--text)", cursor: "pointer" }}
+              style={{ height: 28, padding: "0 12px", border: "1px solid var(--border-strong)", borderRadius: 0, background: "transparent", color: "var(--text)", cursor: "pointer", fontFamily: "var(--font-mono)", fontSize: 9.5, fontWeight: 500, letterSpacing: "0.6px", textTransform: "uppercase" }}
             >
               {t("chat.chatAboutThis")}
             </button>
@@ -1464,15 +1429,13 @@ function ExtensionDialog({
               type="button"
               disabled={!canSubmit}
               onClick={submitAnswers}
+              className="os-btn-primary"
               style={{
-                padding: "7px 12px",
-                border: "1px solid var(--accent)",
-                borderRadius: 6,
-                background: "var(--accent)",
-                color: "var(--accent-fg, var(--bg))",
+                height: 28,
+                padding: "0 12px",
+                fontSize: 12,
                 cursor: canSubmit ? "pointer" : "not-allowed",
                 opacity: canSubmit ? 1 : 0.45,
-                fontWeight: 650,
               }}
             >
               {t("chat.submitAnswer")}
@@ -1512,11 +1475,11 @@ function ExtensionDialog({
             background: "var(--bg)",
           }}
         >
-          <div style={{ padding: "14px 16px", borderBottom: "1px solid var(--border)" }}>
-            <div style={{ color: "var(--accent)", fontSize: 10, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase" }}>
+          <div style={{ padding: "10px 16px 12px", borderBottom: "1px solid var(--border)", background: "var(--bg-subtle)" }}>
+            <div style={{ color: "var(--text-dim)", fontFamily: "var(--font-mono)", fontSize: 9.5, fontWeight: 500, letterSpacing: "0.8px", textTransform: "uppercase" }}>
               {t("chat.planApproval")}
             </div>
-            <div id={`plan-review-${request.id}`} style={{ marginTop: 4, color: "var(--text)", fontSize: 15, fontWeight: 680 }}>
+            <div id={`plan-review-${request.id}`} style={{ marginTop: 2, color: "var(--text)", fontFamily: "var(--font-display)", fontSize: 20, fontWeight: 300, letterSpacing: "-0.2px" }}>
               {request.title}
             </div>
             <div style={{ marginTop: 5, color: "var(--text-dim)", fontFamily: "var(--font-mono)", fontSize: 10, overflowWrap: "anywhere" }}>
@@ -1540,7 +1503,7 @@ function ExtensionDialog({
                 maxHeight: 150,
                 padding: "9px 10px",
                 border: "1px solid var(--border)",
-                borderRadius: 7,
+                borderRadius: 0,
                 outline: "none",
                 resize: "vertical",
                 background: "var(--bg)",
@@ -1556,14 +1519,15 @@ function ExtensionDialog({
                 onClick={() => onRespond(request, {
                   value: JSON.stringify({ action: "refine", feedback: planFeedback.trim() }),
                 })}
-                style={{ padding: "7px 11px", border: "1px solid var(--border)", borderRadius: 6, background: "var(--bg)", color: "var(--text)", cursor: "pointer" }}
+                style={{ height: 28, padding: "0 12px", border: "1px solid var(--border-strong)", borderRadius: 0, background: "transparent", color: "var(--text)", cursor: "pointer", fontFamily: "var(--font-mono)", fontSize: 9.5, fontWeight: 500, letterSpacing: "0.6px", textTransform: "uppercase" }}
               >
                 {t("chat.refinePlan")}
               </button>
               <button
                 type="button"
                 onClick={() => onRespond(request, { value: JSON.stringify({ action: "approve" }) })}
-                style={{ padding: "7px 12px", border: "1px solid var(--accent)", borderRadius: 6, background: "var(--accent)", color: "var(--accent-fg, var(--bg))", cursor: "pointer", fontWeight: 650 }}
+                className="os-btn-primary"
+                style={{ height: 28, padding: "0 12px", fontSize: 12, cursor: "pointer" }}
               >
                 {t("chat.approvePlan")}
               </button>
@@ -1593,15 +1557,15 @@ function ExtensionDialog({
         aria-modal="true"
         style={{
           width: "min(560px, 100%)",
-          border: "1px solid var(--border)",
-          borderRadius: 8,
+          border: "1px solid var(--border-strong)",
+          borderRadius: 0,
           background: "var(--bg)",
           overflow: "hidden",
         }}
       >
-        <div style={{ padding: "12px 14px", borderBottom: "1px solid var(--border)" }}>
-          <div style={{ color: "var(--text)", fontSize: 14, fontWeight: 650 }}>{request.title}</div>
-          <div style={{ marginTop: 3, color: "var(--text-dim)", fontSize: 11, fontFamily: "var(--font-mono)" }}>{t("chat.extensionRequest")}</div>
+        <div style={{ padding: "8px 14px", borderBottom: "1px solid var(--border)", background: "var(--bg-subtle)" }}>
+          <div style={{ color: "var(--text)", fontFamily: "var(--font-mono)", fontSize: 10, fontWeight: 500, letterSpacing: "0.8px", textTransform: "uppercase" }}>{request.title}</div>
+          <div style={{ marginTop: 1, color: "var(--text-dim)", fontSize: 10.5, fontFamily: "var(--font-mono)" }}>{t("chat.extensionRequest")}</div>
         </div>
 
         <div style={{ padding: 14 }}>
@@ -1617,7 +1581,7 @@ function ExtensionDialog({
                   style={{
                     width: "100%",
                     padding: "9px 10px",
-                    borderRadius: 7,
+                    borderRadius: 0,
                     border: "1px solid var(--border)",
                     background: "var(--bg-panel)",
                     color: "var(--text)",
@@ -1644,9 +1608,9 @@ function ExtensionDialog({
               style={{
                 width: "100%",
                 padding: "9px 10px",
-                borderRadius: 7,
+                borderRadius: 0,
                 border: "1px solid var(--border)",
-                background: "var(--bg-panel)",
+                background: "var(--bg-subtle)",
                 color: "var(--text)",
                 outline: "none",
                 fontSize: 13,
@@ -1666,9 +1630,9 @@ function ExtensionDialog({
                 width: "100%",
                 minHeight: 220,
                 padding: 10,
-                borderRadius: 7,
+                borderRadius: 0,
                 border: "1px solid var(--border)",
-                background: "var(--bg-panel)",
+                background: "var(--bg-subtle)",
                 color: "var(--text)",
                 outline: "none",
                 resize: "vertical",
@@ -1684,12 +1648,18 @@ function ExtensionDialog({
           <button
             onClick={() => onRespond(request, { cancelled: true })}
             style={{
-              padding: "6px 10px",
-              borderRadius: 6,
-              border: "1px solid var(--border)",
-              background: "var(--bg)",
+              height: 28,
+              padding: "0 12px",
+              borderRadius: 0,
+              border: "1px solid var(--border-strong)",
+              background: "transparent",
               color: "var(--text-muted)",
               cursor: "pointer",
+              fontFamily: "var(--font-mono)",
+              fontSize: 9.5,
+              fontWeight: 500,
+              letterSpacing: "0.6px",
+              textTransform: "uppercase",
             }}
           >
              {t("chat.cancel")}
@@ -1697,28 +1667,16 @@ function ExtensionDialog({
           {request.method === "confirm" ? (
             <button
               onClick={submitValue}
-              style={{
-                padding: "6px 10px",
-                borderRadius: 6,
-                border: "1px solid var(--accent)",
-                background: "var(--accent)",
-                color: "var(--accent-fg, var(--bg))",
-                cursor: "pointer",
-              }}
+              className="os-btn-primary"
+              style={{ height: 28, padding: "0 12px", fontSize: 12, cursor: "pointer" }}
             >
                {t("chat.confirm")}
             </button>
           ) : request.method !== "select" ? (
             <button
               onClick={submitValue}
-              style={{
-                padding: "6px 10px",
-                borderRadius: 6,
-                border: "1px solid var(--accent)",
-                background: "var(--accent)",
-                color: "var(--accent-fg, var(--bg))",
-                cursor: "pointer",
-              }}
+              className="os-btn-primary"
+              style={{ height: 28, padding: "0 12px", fontSize: 12, cursor: "pointer" }}
             >
                {t("chat.submit")}
             </button>
@@ -1778,8 +1736,8 @@ function ExtensionCustomPanel({
           position: "relative",
           width: "min(920px, 100%)",
           maxHeight: "min(760px, calc(100vh - 40px))",
-          border: "1px solid var(--border)",
-          borderRadius: 8,
+          border: "1px solid var(--border-strong)",
+          borderRadius: 0,
           background: "var(--bg)",
           overflow: "hidden",
           outline: "none",
@@ -1833,18 +1791,22 @@ function ExtensionCustomPanel({
             pointerEvents: "none",
           }}
         />
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, padding: "10px 12px", borderBottom: "1px solid var(--border)" }}>
-           <div style={{ color: "var(--text)", fontSize: 13, fontWeight: 650 }}>{t("chat.extensionPanel")}</div>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, padding: "5px 10px", borderBottom: "1px solid var(--border)", background: "var(--bg-subtle)" }}>
+           <div style={{ color: "var(--text)", fontFamily: "var(--font-mono)", fontSize: 9.5, fontWeight: 500, letterSpacing: "0.8px", textTransform: "uppercase" }}>{t("chat.extensionPanel")}</div>
           <button
             onClick={() => onInput(request, "\x03")}
             style={{
-              padding: "5px 9px",
-              borderRadius: 6,
-              border: "1px solid var(--border)",
-              background: "var(--bg-panel)",
+              padding: "3px 9px",
+              borderRadius: 0,
+              border: "1px solid var(--border-strong)",
+              background: "transparent",
               color: "var(--text-muted)",
               cursor: "pointer",
-              fontSize: 12,
+              fontFamily: "var(--font-mono)",
+              fontSize: 9.5,
+              fontWeight: 500,
+              letterSpacing: "0.6px",
+              textTransform: "uppercase",
             }}
           >
              {t("chat.close")}
@@ -1856,7 +1818,7 @@ function ExtensionCustomPanel({
             padding: 14,
             maxHeight: "calc(min(760px, 100vh - 40px) - 48px)",
             overflow: "auto",
-            background: "var(--bg-panel)",
+            background: "var(--tool-bg)",
             color: "var(--text)",
             fontFamily: "var(--font-mono)",
             fontSize: 13,

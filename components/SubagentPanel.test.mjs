@@ -32,7 +32,7 @@ test("one entry point above the composer instead of a column and a phone pill", 
 test("the mock is a 40px robot button with a dialog", () => {
   assert.match(source, /width: 40,/);
   assert.match(source, /height: 40,/);
-  assert.match(source, /borderRadius: 10,/);
+  assert.match(source, /borderRadius: 0,/);
   assert.match(source, /border: `1px solid \$\{active \? "var\(--accent\)" : "var\(--border\)"\}`/);
   assert.match(source, /background: "var\(--bg-hover\)"/);
   assert.match(source, /aria-haspopup="dialog"/);
