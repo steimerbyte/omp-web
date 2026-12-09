@@ -151,7 +151,11 @@ function installDom({ mobile = false } = {}) {
       });
     }
   };
-  globalThis.getComputedStyle = window.getComputedStyle ?? (() => ({}));
+  // linkedom hat kein echtes CSSStyleDeclaration: ein Stub mit
+  // getPropertyValue, damit xterm-fit und Layout-Effects (TerminalViewer-
+  // Mount nach Terminal-Klick) nicht an undefined-crashen.
+  const styleStub = { getPropertyValue: () => "", setProperty: () => {}, removeProperty: () => {} };
+  globalThis.getComputedStyle = () => styleStub;
   globalThis.requestAnimationFrame = (cb) => setTimeout(() => cb(Date.now()), 0);
   globalThis.cancelAnimationFrame = (id) => clearTimeout(id);
   const matchMedia = (query) => ({
@@ -268,7 +272,8 @@ test("Session-Statistik zeigt Dauer und kopiert Felder", async () => {
   const badgeSlot = container.querySelector('[data-testid="topbar-system-badge"]');
   assert.ok(badgeSlot, "der System-Badge fehlt");
   assert.equal(badgeSlot.style.order, "0", "auf dem Desktop bleibt der Badge an seinem Platz");
-  assert.ok(container.querySelector('button[aria-label="Terminal"]'), "auf dem Desktop bleibt das Terminal in der Leiste");
+  // Decision B: das Terminal liegt im "⋯"-Menue, nicht mehr inline.
+  assert.ok(container.querySelector('[aria-label="Session tools"]'), "das Session-Werkzeuge-Menue fehlt");
   await act(async () => { statsButton.click(); });
   await settle();
 
@@ -295,12 +300,10 @@ test("auf dem Telefon steht der System-Badge vor den Werkzeugen", async () => {
   // Menue-Knopf (`order: -2`); die Leiste selbst bleibt in DOM-Reihenfolge und
   // Desktop-Layout unberuehrt.
   assert.equal(badgeSlot.style.order, "-1", "der Badge steht auf dem Telefon nicht vorn");
-  // Das Terminal ist auch auf dem Telefon erreichbar: der Knopf ist gerendert
-  // (teilweise sichtbar, der Rest liegt im Rollweg) und oeffnet das
-  // Vollbild-Overlay des rechten Panels.
-  const terminal = container.querySelector('button[aria-label="Terminal"]');
-  assert.ok(terminal, "das Terminal fehlt auf dem Telefon");
-  assert.equal(terminal.hasAttribute("disabled"), false, "das Terminal ist auf dem Telefon nicht gesperrt");
+  // Decision B: die Session-Werkzeuge (inkl. Terminal) liegen im "⋯"-Menue,
+  // nicht mehr inline. Das Menue ist auf dem Telefon ein Sheet.
+  const toolsTrigger = container.querySelector('[aria-label="Session tools"]');
+  assert.ok(toolsTrigger, "das Session-Werkzeuge-Menue fehlt auf dem Telefon");
 
   const button = badgeSlot.querySelector("button");
   assert.match(button.textContent, /CPU42%RAM50%/, "Punkt + Prozent passen als Erstes in die 390 px");
@@ -315,20 +318,28 @@ test("auf dem Telefon steht der System-Badge vor den Werkzeugen", async () => {
   assert.ok(dialog, "das Popover bleibt auf dem Telefon erreichbar");
   assert.match(dialog.textContent, /mem: 8\.0 GB \/ 16\.0 GB/);
 
-  // Der Knopf ist erreichbar und oeffnet sein Menue; das Menue selbst ist
-  // fest im Viewport verankert. (Der xterm-Viewer laesst sich in linkedom
-  // nicht mounten, deshalb endet der Test vor dem Spawn.)
-  await act(async () => { terminal.click(); });
+  // Das "⋯"-Menue oeffnet auf dem Telefon als Sheet mit den 5 Werkzeugen.
+  await act(async () => { toolsTrigger.click(); });
   await settle(50);
-  const terminalMenu = container.querySelector('[role="menu"]');
-  assert.ok(terminalMenu, "das Terminal-Menue oeffnet auf dem Telefon nicht");
-  assert.match(terminalMenu.textContent, /New terminal/);
-  assert.equal(terminalMenu.style.position, "fixed", "das Menue liegt nicht fest im Viewport");
+  const toolsMenu = container.querySelector('[role="menu"]');
+  assert.ok(toolsMenu, "das Session-Werkzeuge-Menue oeffnet auf dem Telefon nicht");
+  assert.match(toolsMenu.textContent, /Terminal/);
+  assert.match(toolsMenu.textContent, /Branch/);
 
+  // Decision B: der Terminal-Eintrag im "⋯"-Menue spawnnt ein Terminal
+  // (handleSpawnTerminal). Der Klick deckt die Funktion ab; der
+  // TerminalViewer mountet danach im rechten Panel.
+  const terminalRow = [...toolsMenu.querySelectorAll('[role="menuitem"]')]
+    .find((row) => row.textContent.includes("Terminal"));
+  assert.ok(terminalRow, "der Terminal-Eintrag fehlt im Menue");
+  await act(async () => { terminalRow.click(); });
+  await settle(50);
   await act(async () => root.unmount());
 });
 
-test("the sidebar toggle stays the first item in the top bar on mobile and in the rail on desktop", async () => {
+
+
+test("the mobile nav toggle stays the first item in the top bar and in the rail on desktop", async () => {
   FakeEventSource.instances = [];
   FakeNotification.instances = [];
 
@@ -337,19 +348,26 @@ test("the sidebar toggle stays the first item in the top bar on mobile and in th
   const mobileBar = mobile.container.querySelector('[data-testid="topbar-scroll"]');
   assert.ok(mobileBar, "the top bar is missing");
   const mobileToggle = mobileBar.firstElementChild;
-  // Nothing may sort itself in front of the sidebar toggle: with `order: -1`
-  // on the badge and no order here, the badge took slot 0 and the drawer
-  // button sat one place right of the left edge (operator report).
+  // Decision A: the first top-bar item on mobile is the 3x3-grid toggle,
+  // not the sidebar drawer. Nothing may sort itself in front of it: with
+  // `order: -1` on the badge and no order here, the badge took slot 0.
   assert.match(
     mobileToggle.getAttribute("aria-label") ?? "",
-    /Seitenleiste|sidebar/i,
-    "the sidebar toggle is not the first top-bar item",
+    /Navigation|navigation/i,
+    "the mobile nav toggle is not the first top-bar item",
   );
+  assert.equal(mobileToggle.getAttribute("aria-expanded"), "false", "the grid starts closed");
   assert.equal(mobileToggle.style.order, "-2", "the toggle must sort before the badge on mobile");
   assert.equal(
     mobile.container.querySelector('[data-testid="topbar-system-badge"]').style.order,
     "-1",
     "the badge belongs directly behind the toggle on mobile",
+  );
+  // The grid is not in the DOM while closed.
+  assert.equal(
+    mobile.container.querySelector(".mobile-nav-grid"),
+    null,
+    "the grid must not render while closed",
   );
   await act(async () => mobile.root.unmount());
 

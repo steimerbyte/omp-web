@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844">
+<rect width="390" height="844" fill="#08090b"/>
+<rect x="0.5" y="0.5" width="389" height="843" fill="none" stroke="#ffffff14" stroke-width="1"/>
+<rect x="0" y="0" width="390" height="44" fill="#121212" stroke="none" stroke-width="1"/>
+<line x1="0" y1="44" x2="390" y2="44" stroke="#ffffff14" stroke-width="1"/>
+<path d="M 25 17 L 19 22 L 25 27" fill="none" stroke="#ffffffb3" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="44" y1="12" x2="44" y2="32" stroke="#ffffff14" stroke-width="1"/>
+<text x="52" y="26.5" font-family="Geist Mono" font-size="9" font-weight="500" fill="#ffffff4d" text-anchor="start" letter-spacing="0.8">OMP</text>
+<text x="78" y="27" font-family="Inter" font-size="13" font-weight="500" fill="#ededed" text-anchor="start">Topleiste &amp; Sidebars …</text>
+<rect x="338" y="6" width="34" height="32" fill="#34e3a01f" stroke="#34e3a040" stroke-width="1"/>
+<circle cx="348" cy="14" r="1.6" fill="#34e3a0"/>
+<circle cx="348" cy="22" r="1.6" fill="#34e3a0"/>
+<circle cx="348" cy="30" r="1.6" fill="#34e3a0"/>
+<circle cx="355" cy="14" r="1.6" fill="#34e3a0"/>
+<circle cx="355" cy="22" r="1.6" fill="#34e3a0"/>
+<circle cx="355" cy="30" r="1.6" fill="#34e3a0"/>
+<circle cx="362" cy="14" r="1.6" fill="#34e3a0"/>
+<circle cx="362" cy="22" r="1.6" fill="#34e3a0"/>
+<circle cx="362" cy="30" r="1.6" fill="#34e3a0"/>
+<rect x="43.0" y="56" width="96" height="96" fill="#34e3a01f" stroke="#34e3a040" stroke-width="1"/>
+<rect x="43.0" y="56" width="3" height="96" fill="#34e3a0" stroke="none" stroke-width="1"/>
+<g transform="translate(91.0 94.0) scale(1.5) translate(-91.0 -94.0)"><rect x="84.0" y="88.5" width="14" height="10" rx="0" fill="none" stroke="#34e3a0" stroke-width="1.3"/><path d="M 88.0 98.5 L 88.0 102.0 L 92.0 98.5" fill="none" stroke="#34e3a0" stroke-width="1.3" stroke-linejoin="round"/></g>
+<text x="91.0" y="138" font-family="Geist Mono" font-size="9" font-weight="500" fill="#34e3a0" text-anchor="middle" letter-spacing="0.5">CHAT</text>
+<rect x="129.0" y="62" width="4" height="4" fill="#ffffff29" stroke="none" stroke-width="1"/>
+<rect x="147.0" y="56" width="96" height="96" fill="#1a1a1a" stroke="#ffffff14" stroke-width="1"/>
+<g transform="translate(195.0 94.0) scale(1.5) translate(-195.0 -94.0)"><rect x="189.0" y="88.0" width="5" height="5" fill="none" stroke="#ffffffb3" stroke-width="1.3"/><rect x="189.0" y="95.0" width="5" height="5" fill="none" stroke="#ffffffb3" stroke-width="1.3"/><rect x="196.0" y="88.0" width="5" height="5" fill="none" stroke="#ffffffb3" stroke-width="1.3"/><rect x="196.0" y="95.0" width="5" height="5" fill="none" stroke="#ffffffb3" stroke-width="1.3"/></g>
+<text x="195.0" y="138" font-family="Geist Mono" font-size="9" font-weight="500" fill="#ffffffb3" text-anchor="middle" letter-spacing="0.5">PROJEKTE</text>
+<rect x="251.0" y="56" width="96" height="96" fill="#1a1a1a" stroke="#ffffff14" stroke-width="1"/>
+<g transform="translate(299.0 94.0) scale(1.5) translate(-299.0 -94.0)"><rect x="292.0" y="89.0" width="14" height="12" fill="none" stroke="#ffffffb3" stroke-width="1.3"/><line x1="292.0" y1="93.0" x2="306.0" y2="93.0" stroke="#ffffffb3" stroke-width="1.3"/></g>
+<text x="299.0" y="138" font-family="Geist Mono" font-size="9" font-weight="500" fill="#ffffffb3" text-anchor="middle" letter-spacing="0.5">KALENDER</text>
+<rect x="43.0" y="160" width="96" height="96" fill="#1a1a1a" stroke="#ffffff14" stroke-width="1"/>
+<g transform="translate(91.0 198.0) scale(1.5) translate(-91.0 -198.0)"><circle cx="91.0" cy="198.0" r="6" fill="none" stroke="#ffffffb3" stroke-width="1.3"/><line x1="91.0" y1="198.0" x2="91.0" y2="194.0" stroke="#ffffffb3" stroke-width="1.3"/><line x1="91.0" y1="198.0" x2="94.0" y2="199.0" stroke="#ffffffb3" stroke-width="1.3"/></g>
+<text x="91.0" y="242" font-family="Geist Mono" font-size="9" font-weight="500" fill="#ffffffb3" text-anchor="middle" letter-spacing="0.5">SCHEDULED</text>
+<rect x="147.0" y="160" width="96" height="96" fill="#1a1a1a" stroke="#ffffff14" stroke-width="1"/>
+<g transform="translate(195.0 198.0) scale(1.5) translate(-195.0 -198.0)"><path d="M 195.0 191.0 L 197.0 196.0 L 202.0 198.0 L 197.0 200.0 L 195.0 205.0 L 193.0 200.0 L 188.0 198.0 L 193.0 196.0 Z" fill="none" stroke="#ffffffb3" stroke-width="1.3" stroke-linejoin="round"/></g>
+<text x="195.0" y="242" font-family="Geist Mono" font-size="9" font-weight="500" fill="#ffffffb3" text-anchor="middle" letter-spacing="0.5">SKILLS</text>
+<rect x="233.0" y="166" width="4" height="4" fill="#ffffff29" stroke="none" stroke-width="1"/>
+<rect x="251.0" y="160" width="96" height="96" fill="#1a1a1a" stroke="#ffffff14" stroke-width="1"/>
+<g transform="translate(299.0 198.0) scale(1.5) translate(-299.0 -198.0)"><circle cx="299.0" cy="196.0" r="5" fill="none" stroke="#ffffffb3" stroke-width="1.3"/><line x1="296.0" y1="205.0" x2="302.0" y2="205.0" stroke="#ffffffb3" stroke-width="1.3"/><circle cx="299.0" cy="196.0" r="1.4" fill="#ffffffb3"/></g>
+<text x="299.0" y="242" font-family="Geist Mono" font-size="9" font-weight="500" fill="#ffffffb3" text-anchor="middle" letter-spacing="0.5">NEWSLETTER</text>
+<rect x="43.0" y="264" width="96" height="96" fill="#1a1a1a" stroke="#ffffff14" stroke-width="1"/>
+<g transform="translate(91.0 302.0) scale(1.5) translate(-91.0 -302.0)"><line x1="85.0" y1="308.0" x2="85.0" y2="303.0" stroke="#ffffffb3" stroke-width="1.3"/><line x1="90.0" y1="308.0" x2="90.0" y2="299.0" stroke="#ffffffb3" stroke-width="1.3"/><line x1="95.0" y1="308.0" x2="95.0" y2="296.0" stroke="#ffffffb3" stroke-width="1.3"/><line x1="83.0" y1="308.0" x2="98.0" y2="308.0" stroke="#ffffffb3" stroke-width="1.3"/></g>
+<text x="91.0" y="346" font-family="Geist Mono" font-size="9" font-weight="500" fill="#ffffffb3" text-anchor="middle" letter-spacing="0.5">STATS</text>
+<rect x="147.0" y="264" width="96" height="96" fill="#1a1a1a" stroke="#ffffff14" stroke-width="1"/>
+<g transform="translate(195.0 302.0) scale(1.5) translate(-195.0 -302.0)"><line x1="190.0" y1="302.0" x2="200.0" y2="302.0" stroke="#ffffffb3" stroke-width="1"/><line x1="195.0" y1="297.0" x2="195.0" y2="307.0" stroke="#ffffffb3" stroke-width="1"/><circle cx="195.0" cy="302.0" r="2.5" fill="none" stroke="#ffffffb3" stroke-width="1.3"/></g>
+<text x="195.0" y="346" font-family="Geist Mono" font-size="9" font-weight="500" fill="#ffffffb3" text-anchor="middle" letter-spacing="0.5">SETTINGS</text>
+<rect x="251.0" y="264" width="96" height="96" fill="#1a1a1a" stroke="#ffffff14" stroke-width="1"/>
+<g transform="translate(299.0 302.0) scale(1.5) translate(-299.0 -302.0)"><line x1="294.0" y1="302.0" x2="304.0" y2="302.0" stroke="#ffffffb3" stroke-width="1.5"/><line x1="299.0" y1="297.0" x2="299.0" y2="307.0" stroke="#ffffffb3" stroke-width="1.5"/></g>
+<text x="299.0" y="346" font-family="Geist Mono" font-size="9" font-weight="500" fill="#ffffffb3" text-anchor="middle" letter-spacing="0.5">NEU</text>
+<rect x="337.0" y="270" width="4" height="4" fill="#ffffff29" stroke="none" stroke-width="1"/>
+<rect x="0" y="376" width="390" height="468" fill="#121212" stroke="none" stroke-width="1"/>
+<line x1="0" y1="376" x2="390" y2="376" stroke="#ffffff14" stroke-width="1"/>
+<text x="16" y="404" font-family="Inter" font-size="12" font-weight="400" fill="#ffffff4d" text-anchor="start">Chat läuft darunter …</text>
+<rect x="12" y="672" width="366" height="160" fill="#1a1a1a" stroke="#ffffff14" stroke-width="1"/>
+<text x="24" y="692" font-family="Geist Mono" font-size="10" font-weight="500" fill="#ffffffb3" text-anchor="start" letter-spacing="0.8">// ANIMATIONS-SPEC //</text>
+<text x="24" y="712" font-family="Geist Mono" font-size="10" font-weight="400" fill="#ffffff80" text-anchor="start">Öffnen:  Stagger 40 ms/Zelle (0→8),</text>
+<text x="24" y="727" font-family="Geist Mono" font-size="10" font-weight="400" fill="#ffffff80" text-anchor="start">          220 ms, opacity 0→1, translateY 8→0,</text>
+<text x="24" y="742" font-family="Geist Mono" font-size="10" font-weight="400" fill="#ffffff80" text-anchor="start">          ease cubic-bezier(.16,1,.3,1).</text>
+<text x="24" y="757" font-family="Geist Mono" font-size="10" font-weight="400" fill="#ffffff80" text-anchor="start">Schliessen: umgekehrt (8→0), 160 ms, ohne Y.</text>
+<text x="24" y="772" font-family="Geist Mono" font-size="10" font-weight="400" fill="#ffffff80" text-anchor="start">Hover:   Zelle #ffffff0a, Icon 1.0→1.06, 160 ms.</text>
+<text x="24" y="787" font-family="Geist Mono" font-size="10" font-weight="400" fill="#ffffff80" text-anchor="start">Press:   Icon 0.96, 90 ms, Release springt zurueck.</text>
+<text x="24" y="802" font-family="Geist Mono" font-size="10" font-weight="400" fill="#ffffff80" text-anchor="start">Aktiv:   3 px Mint-Kante links + Mint-soft (kein Puls).</text>
+<text x="24" y="817" font-family="Geist Mono" font-size="10" font-weight="400" fill="#ffffff80" text-anchor="start">Reduced-motion: alles entfaellt, Grid sofort.</text>
+<text x="16" y="660" font-family="Geist Mono" font-size="9" font-weight="500" fill="#ffffff4d" text-anchor="start" letter-spacing="0.8">DRAFT · ENTSCHEIDUNG A (GEAENDERT) · 3×3-GRID OBEN</text>
+</svg>

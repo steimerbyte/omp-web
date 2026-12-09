@@ -16,6 +16,8 @@ import {
 import { useGlobalKeyboardShortcuts } from "@/hooks/useKeyboardShortcuts";
 import { SessionSidebar } from "./SessionSidebar";
 import { AppRail } from "./AppRail";
+import { MobileNavGrid } from "./MobileNavGrid";
+import { SessionActionsMenu, type SessionAction } from "./SessionActionsMenu";
 import { ProjectsDashboard } from "./ProjectsDashboard";
 import { CalendarView } from "./CalendarView";
 import { ScheduledTasksView } from "./ScheduledTasksView";
@@ -25,7 +27,7 @@ import { StatsView } from "./StatsView";
 import { ChatWindow } from "./ChatWindow";
 import { FileViewer } from "./FileViewer";
 import { TabBar, type Tab } from "./TabBar";
-import { TerminalDropdown } from "./TerminalDropdown";
+
 import { TerminalViewer } from "./TerminalViewer";
 import { SystemStatsBadge } from "./SystemStatsBadge";
 import { SettingsConfig } from "./SettingsConfig";
@@ -35,7 +37,7 @@ import { Pressable } from "./motion/Pressable";
 import { Spin } from "./motion/Enter";
 import { ProjectTrustDialog } from "./ProjectTrustDialog";
 import { OmpUpdateIndicator } from "./OmpUpdateIndicator";
-import { BranchNavigator } from "./BranchNavigator";
+
 import { useTheme } from "@/hooks/useTheme";
 import { useI18n } from "@/hooks/useI18n";
 import { useIsMobile } from "@/hooks/useIsMobile";
@@ -279,6 +281,7 @@ export function AppShell() {
   const [projectTrustBusy, setProjectTrustBusy] = useState(false);
   const [projectTrustError, setProjectTrustError] = useState<string | null>(null);
   const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [rightPanelOpen, setRightPanelOpen] = useState(false);
   const [mobileSidebarReady, setMobileSidebarReady] = useState(false);
   // Ist das grosse Explorer-Fenster offen? Gemeldet von dem Explorer in der
@@ -533,7 +536,7 @@ export function AppShell() {
   }, []);
 
   const [systemPrompt, setSystemPrompt] = useState<string | null>(null);
-  const systemBtnRef = useRef<HTMLButtonElement>(null);
+
 
   const handleSystemPromptChange = useCallback((prompt: string | null) => {
     setSystemPrompt(prompt);
@@ -576,17 +579,17 @@ export function AppShell() {
   const [topPanelPos, setTopPanelPos] = useState<{ top: number; left: number; width: number } | null>(null);
 
   const toggleTopPanel = useCallback((panel: "branches" | "system" | "session" | "language") => {
-    if (isMobile) setSidebarOpen(false);
+    if (isMobile) { setSidebarOpen(false); setMobileNavOpen(false); }
     setActiveTopPanel((cur) => cur === panel ? null : panel);
   }, [isMobile]);
 
   const openSessionStatsPanel = useCallback(() => {
-    if (isMobile) setSidebarOpen(false);
+    if (isMobile) { setSidebarOpen(false); setMobileNavOpen(false); }
     setActiveTopPanel("session");
   }, [isMobile]);
 
   const handleSidebarToggle = useCallback(() => {
-    if (isMobile) setActiveTopPanel(null);
+    if (isMobile) { setActiveTopPanel(null); setMobileNavOpen(false); }
     setSidebarOpen((open) => !open);
   }, [isMobile]);
 
@@ -1157,6 +1160,23 @@ export function AppShell() {
     setRightPanelOpen(true);
   }, []);
 
+  // Terminal aus dem "⋯"-Menue spawnen (Entscheidung B): bisher tat das der
+  // Inline-Knopf von TerminalDropdown; das Menue ersetzt den Knopf, nicht die
+  // Funktion. Gleiche Spawn-Geometrie wie TerminalDropdown.
+  const handleSpawnTerminal = useCallback(async () => {
+    if (!activeCwd) return;
+    try {
+      const res = await fetch("/api/terminal", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ cwd: activeCwd, cols: 80, rows: 30 }),
+      });
+      if (!res.ok) return;
+      const data = await res.json().catch(() => ({})) as { terminal?: { id: string } };
+      if (data.terminal) handleOpenTerminalTab(data.terminal.id);
+    } catch { /* Netzwerkfehler: kein Terminal, kein Absturz */ }
+  }, [activeCwd, handleOpenTerminalTab]);
+
   const handleViewFullHistory = useCallback(() => {
     if (!selectedSession) return;
     window.open(
@@ -1513,9 +1533,10 @@ export function AppShell() {
           {isMobile && (
             <Pressable
                tint
-               onClick={handleSidebarToggle}
-               title={sidebarOpen ? translate("sidebar.hide") : translate("sidebar.show")}
-               aria-label={sidebarOpen ? translate("sidebar.hide") : translate("sidebar.show")}
+               onClick={() => setMobileNavOpen((open) => !open)}
+               title={mobileNavOpen ? translate("mobileNav.close") : translate("mobileNav.open")}
+               aria-label={mobileNavOpen ? translate("mobileNav.close") : translate("mobileNav.open")}
+               aria-expanded={mobileNavOpen}
               style={{
                 // Der System-Badge traegt auf dem Telefon `order: -1`; ohne
                 // eigenen negativeren Wert ruecke der Schalter einen Platz nach
@@ -1531,15 +1552,18 @@ export function AppShell() {
               onMouseEnter={(e) => { e.currentTarget.style.color = "var(--text)"; }}
               onMouseLeave={(e) => { e.currentTarget.style.color = "var(--text-muted)"; }}
             >
-              {sidebarOpen ? (
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                  <rect x="3" y="3" width="18" height="18" rx="2" /><line x1="9" y1="3" x2="9" y2="21" />
-                </svg>
-              ) : (
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
-                  <line x1="3" y1="6" x2="21" y2="6" /><line x1="3" y1="12" x2="21" y2="12" /><line x1="3" y1="18" x2="21" y2="18" />
-                </svg>
-              )}
+              {/* 3×3-Punkte-Raster: das Grid-Oeffnen-Symbol (Draft). */}
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
+                <circle cx="6" cy="6" r="1.4" fill="currentColor" stroke="none" />
+                <circle cx="12" cy="6" r="1.4" fill="currentColor" stroke="none" />
+                <circle cx="18" cy="6" r="1.4" fill="currentColor" stroke="none" />
+                <circle cx="6" cy="12" r="1.4" fill="currentColor" stroke="none" />
+                <circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none" />
+                <circle cx="18" cy="12" r="1.4" fill="currentColor" stroke="none" />
+                <circle cx="6" cy="18" r="1.4" fill="currentColor" stroke="none" />
+                <circle cx="12" cy="18" r="1.4" fill="currentColor" stroke="none" />
+                <circle cx="18" cy="18" r="1.4" fill="currentColor" stroke="none" />
+              </svg>
             </Pressable>
           )}
           {showChat && (topBarTitle || topBarMeta) && (
@@ -1669,191 +1693,89 @@ export function AppShell() {
                <path d="M14 18h6" />
              </svg>
            </button>
-          {showChat && (
-            <div style={{ display: "flex", alignItems: "stretch", height: "100%" }}>
-              <button
-                onClick={handleViewFullHistory}
-                disabled={!selectedSession}
-                 title={selectedSession ? translate("history.full") : translate("history.unsaved")}
-                 aria-label={translate("history.full")}
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 6,
-                  height: "100%",
-                  padding: "0 12px",
-                  background: "none",
-                  border: "none",
-                  borderTop: "2px solid transparent",
-                  borderRight: "1px solid var(--border)",
-                  color: selectedSession ? "var(--text-muted)" : "var(--text-dim)",
-                  cursor: selectedSession ? "pointer" : "not-allowed",
-                  opacity: selectedSession ? 1 : 0.45,
-                  flexShrink: 0,
-                  fontFamily: "var(--font-mono)",
-                  fontSize: 10,
-                  letterSpacing: "0.4px",
-                  textTransform: "uppercase",
-                  whiteSpace: "nowrap",
-                  transition: HOVER_TRANSITION,
-                }}
-                onMouseEnter={(e) => {
-                  if (!selectedSession) return;
-                  e.currentTarget.style.color = "var(--text)";
-                  e.currentTarget.style.background = "var(--bg-hover)";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.color = selectedSession ? "var(--text-muted)" : "var(--text-dim)";
-                  e.currentTarget.style.background = "none";
-                }}
-              >
-                <svg
-                  width="12"
-                  height="12"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  style={{
-                    color: selectedSession ? "var(--text-muted)" : "var(--text-dim)",
-                    flexShrink: 0,
-                  }}
-                >
-                  <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
-                  <path d="M3 3v5h5" />
-                  <path d="M12 7v5l3 2" />
-                </svg>
-                 {!isMobile && <span>{translate("history.label")}</span>}
-              </button>
-              {(() => {
-                // 上下文压缩后当前消息可能不再包含 user 消息，需同时参考会话文件的消息总数。
-                const hasMessages = Boolean(
-                  selectedSession
-                  && ((sessionStats?.userMessages ?? 0) > 0 || selectedSession.messageCount > 0),
-                );
-                const disabled = !selectedSession || selectedSession.transient || !hasMessages || autoNameStatus.kind === "naming";
-                const isSuccess = autoNameStatus.kind === "success";
-                const isSkipped = autoNameStatus.kind === "skipped";
-                const isError = autoNameStatus.kind === "error";
-                const label = autoNameStatus.kind === "naming"
-                   ? translate("title.generating")
-                    : isSuccess
-                    ? translate("title.updated")
-                    : isError
-                      ? translate("title.failed")
-                      : isSkipped
-                        ? translate("title.skipped")
-                        : translate("title.generate");
-                const title = !selectedSession || selectedSession.transient
-                   ? translate("title.unsaved")
-                   : !hasMessages
-                     ? translate("title.noMessages")
-                     : isError
-                       ? autoNameStatus.message
-                       : isSkipped
-                         ? translate("title.skippedHint")
-                         : translate("title.generateSession");
-
-                return (
-                  <button
-                    type="button"
-                    onClick={() => void handleAutoName()}
-                    disabled={disabled}
-                    title={title}
-                    aria-label={label}
-                    style={{
-                      display: "flex", alignItems: "center", gap: 6,
-                      height: "100%", padding: "0 12px",
-                      background: "none", border: "none",
-                      borderTop: "2px solid transparent",
-                      borderRight: "1px solid var(--border)",
-                      color: isError ? "var(--danger)" : isSuccess ? "var(--accent)" : disabled ? "var(--text-dim)" : "var(--text-muted)",
-                      cursor: disabled ? "not-allowed" : "pointer",
-                      opacity: disabled && autoNameStatus.kind !== "naming" ? 0.45 : 1,
-                      flexShrink: 0, fontFamily: "var(--font-mono)", fontSize: 10,
-                      letterSpacing: "0.4px", textTransform: "uppercase", whiteSpace: "nowrap",
-                      transition: HOVER_TRANSITION,
-                    }}
-                    onMouseEnter={(e) => {
-                      if (disabled) return;
-                      e.currentTarget.style.color = isError ? "var(--danger)" : "var(--text)";
-                      e.currentTarget.style.background = "var(--bg-hover)";
-                    }}
-                    onMouseLeave={(e) => {
-                      e.currentTarget.style.color = isError ? "var(--danger)" : isSuccess ? "var(--accent)" : disabled ? "var(--text-dim)" : "var(--text-muted)";
-                      e.currentTarget.style.background = "none";
-                    }}
-                  >
-                    {autoNameStatus.kind === "naming" ? (
-                      <Spin style={{ display: "flex", width: 13, height: 13 }}>
-                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                          <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="1.5" opacity="0.25" />
-                          <path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-                        </svg>
-                      </Spin>
-                    ) : isSuccess ? (
-                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                        <polyline points="20 6 9 17 4 12" />
-                      </svg>
-                    ) : (
-                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                        <path d="m15 4 5 5L7 22l-5-5Z" />
-                        <path d="m14 5 5 5" />
-                        <path d="M6 4V2M5 3H3M19 19v3M17.5 20.5h3" />
-                      </svg>
-                    )}
-                    {!isMobile && <span>{label}</span>}
-                  </button>
-                );
-              })()}
-              <BranchNavigator
-                tree={branchTree}
-                activeLeafId={branchActiveLeafId}
-                onLeafChange={handleBranchLeafChange}
-                inline
-                compact={isMobile}
-                containerRef={topBarRef}
-                open={activeTopPanel === "branches"}
-                onToggle={() => toggleTopPanel("branches")}
-                hasSession
-              />
-              <TerminalDropdown
-                cwd={activeCwd}
-                onOpenTerminal={handleOpenTerminalTab}
-              />
-              <button
-                ref={systemBtnRef}
-                onClick={() => toggleTopPanel("system")}
-                 title={translate("system.prompt")}
-                 aria-label={translate("system.prompt")}
-                aria-pressed={activeTopPanel === "system"}
-                style={{
-                  display: "flex", alignItems: "center", gap: 6,
-                  height: "100%", padding: "0 12px",
-                  background: activeTopPanel === "system" ? "var(--bg-selected)" : "none",
-                  border: "none",
-                  borderTop: activeTopPanel === "system" ? "2px solid var(--accent)" : "2px solid transparent",
-                  borderRight: "1px solid var(--border)",
-                  cursor: "pointer",
-                  color: activeTopPanel === "system" ? "var(--text)" : "var(--text-muted)",
-                  fontFamily: "var(--font-mono)", fontSize: 10, letterSpacing: "0.4px",
-                  textTransform: "uppercase", whiteSpace: "nowrap", transition: HOVER_TRANSITION,
-                }}
-                onMouseEnter={(e) => { e.currentTarget.style.color = "var(--text)"; }}
-                onMouseLeave={(e) => { e.currentTarget.style.color = activeTopPanel === "system" ? "var(--text)" : "var(--text-muted)"; }}
-              >
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" style={{ color: systemPrompt ? "var(--accent)" : "var(--text-dim)", flexShrink: 0 }}>
-                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                  <polyline points="14 2 14 8 20 8" />
-                  <line x1="8" y1="13" x2="16" y2="13" />
-                  <line x1="8" y1="17" x2="13" y2="17" />
-                </svg>
-                 {!isMobile && <span>{translate("system.label")}</span>}
-              </button>
-            </div>
-          )}
+          {/* Decision B: die Disabled-Logik fuer "Titel generieren" bleibt
+              erhalten — ein transienter Session-Chat ohne Nachrichten und
+              ein laufender Namenslauf sperren den Eintrag (wie vorher der
+              Inline-Knopf). */}
+          {showChat && (() => {
+            const hasMessages = Boolean(
+              selectedSession
+              && ((sessionStats?.userMessages ?? 0) > 0 || selectedSession.messageCount > 0),
+            );
+            const titleDisabled = !selectedSession || selectedSession.transient || !hasMessages || autoNameStatus.kind === "naming";
+            return (
+            <SessionActionsMenu
+              isMobile={isMobile}
+              actions={[
+                {
+                  key: "history",
+                  label: translate("history.label"),
+                  disabled: !selectedSession,
+                  onClick: handleViewFullHistory,
+                  icon: (
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                      <path d="M3 3v5h5" />
+                      <path d="M12 7v5l3 2" />
+                    </svg>
+                  ),
+                },
+                {
+                  key: "title",
+                  label: translate("title.generate"),
+                  disabled: titleDisabled,
+                  onClick: () => void handleAutoName(),
+                  icon: (
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="m15 4 5 5L7 22l-5-5Z" />
+                      <path d="m14 5 5 5" />
+                    </svg>
+                  ),
+                },
+                {
+                  key: "branches",
+                  label: translate("i18n.branches"),
+                  active: activeTopPanel === "branches",
+                  onClick: () => toggleTopPanel("branches"),
+                  icon: (
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <line x1="6" y1="3" x2="6" y2="15" />
+                      <circle cx="18" cy="6" r="3" />
+                      <circle cx="6" cy="18" r="3" />
+                      <path d="M18 9a9 9 0 0 1-9 9" />
+                    </svg>
+                  ),
+                },
+                {
+                  key: "terminal",
+                  label: translate("sessionActions.terminal"),
+                  disabled: !activeCwd,
+                  onClick: () => void handleSpawnTerminal(),
+                  icon: (
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <polyline points="4 17 10 11 4 5" />
+                      <line x1="12" y1="19" x2="20" y2="19" />
+                    </svg>
+                  ),
+                },
+                {
+                  key: "system",
+                  label: translate("system.label"),
+                  active: activeTopPanel === "system" || systemPrompt !== null,
+                  onClick: () => toggleTopPanel("system"),
+                  icon: (
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                      <polyline points="14 2 14 8 20 8" />
+                      <line x1="8" y1="13" x2="16" y2="13" />
+                      <line x1="8" y1="17" x2="13" y2="17" />
+                    </svg>
+                  ),
+                },
+              ]}
+            />
+            );
+          })()}
           {/* Auf dem Telefon steht der Live-Messwert direkt hinter dem
               Menue-Knopf (`order: -1`, der Knopf selbst `-2`), ohne die
               DOM-Reihenfolge oder das Desktop-Layout anzufassen (die Leiste
@@ -2239,6 +2161,20 @@ export function AppShell() {
           )}
 
         </div>
+        {/* Mobile-Navigation als 3×3-Grid oben (Entscheidung A). Ersetzt auf
+            dem Telefon die waagerecht scrollende Randleiste im Schubfach. */}
+        {isMobile && mobileNavOpen && (
+          <MobileNavGrid
+            open={mobileNavOpen}
+            activeView={activeView}
+            isAdmin={isAdmin}
+            sessionCwd={activeCwd}
+            onSelectView={(view) => { setActiveView(view); setMobileNavOpen(false); }}
+            onNewSession={() => { handleNewSessionFromRail(); setMobileNavOpen(false); }}
+            onOpenSettings={() => { setSettingsConfigOpen(true); setMobileNavOpen(false); }}
+            onOpenSidebar={() => { setSidebarOpen(true); setMobileNavOpen(false); }}
+          />
+        )}
         {/* Der Trust-Streifen sitzt unter der Leiste, nicht in ihr: Amber ist
             Warning und bleibt so ein eigener Streifen (Mock: chat.svg). Der
             ganze Streifen ist der Knopf, der den Trust-Dialog oeffnet. */}
