@@ -111,6 +111,9 @@ in Mono + Mint-Live-Dot rechts.
 4. **Light Mode bleibt Noctalia-light.** Der Skill definiert ein Warm-Stone-Light
    (`#f5f5f4`/`#0c0a09`). omp-web hat bereits noctalia/noctalia-light als App-Paletten
    (`lib/omp-theme.ts`). Phase 1 designt dunkel; Light bleibt bestehend (Offene Frage 3).
+   Der hellmodus-blau Akzent im Kalender (MONAT-Button, Heute-Marker) ist der
+   native noctalia-light-Akzent `--accent: #5058b1` — kein fehlender Token und
+   kein ungestyltes Native-Control, sondern die dokumentierte Light-Palette.
 5. **Mint-Text auf Weiß-Fläche** ist verboten (`--mint-ink` `#04140d` auf Mint,
    `--ink` auf Weiß-Platte). Kontrast: `#ededed` auf `#08090b` ≈ 15.9:1,
    `--muted` (50% Weiß) ≈ 8.9:1, `--faint` nur Deko.

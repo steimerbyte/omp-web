@@ -1877,10 +1877,13 @@ export function AppShell() {
               const pct = contextUsage.percent;
               if (pct !== null && pct > 90) ctxColor = "var(--danger)";
               else if (pct !== null && pct > 70) ctxColor = "var(--warning)";
-              const used = contextUsage.tokens !== null ? fmt(contextUsage.tokens) : "?";
-              ctxStr = pct !== null
-                ? `${pct.toFixed(0)}% · ${used}/${fmt(contextUsage.contextWindow)}`
-                : `? · ${used}/${fmt(contextUsage.contextWindow)}`;
+              // Unbekannte Werte werden weggelassen, nicht als "?" gerendert.
+              const used = contextUsage.tokens !== null ? fmt(contextUsage.tokens) : null;
+              const limit = fmt(contextUsage.contextWindow);
+              const parts: string[] = [];
+              if (pct !== null) parts.push(`${pct.toFixed(0)}%`);
+              if (used !== null) parts.push(`${used}/${limit}`);
+              ctxStr = parts.length > 0 ? parts.join(" · ") : null;
             }
 
             const tooltipParts: string[] = [];
@@ -1893,7 +1896,10 @@ export function AppShell() {
             }
             if (contextUsage?.contextWindow) {
               const pct = contextUsage.percent;
-              tooltipParts.push(`context: ${contextUsage.tokens !== null ? contextUsage.tokens.toLocaleString(locale) : "?"} / ${contextUsage.contextWindow.toLocaleString(locale)} tokens (${pct !== null ? pct.toFixed(1) + "%" : "unknown"})`);
+              const tokenPart = contextUsage.tokens !== null
+                ? `${contextUsage.tokens.toLocaleString(locale)} / ${contextUsage.contextWindow.toLocaleString(locale)} tokens`
+                : `${contextUsage.contextWindow.toLocaleString(locale)} tokens`;
+              tooltipParts.push(`context: ${tokenPart}${pct !== null ? ` (${pct.toFixed(1)}%)` : ""}`);
             }
             const tooltip = tooltipParts.join("  |  ");
 
