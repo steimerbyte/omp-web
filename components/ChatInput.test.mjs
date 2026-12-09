@@ -398,7 +398,10 @@ test("keeps the context indicator visible before usage is available", () => {
 
   assert.match(html, /role="status"/);
   assert.match(html, /data-context-available="false"/);
-  assert.match(html, /\? \/ \?/);
+  // Der Zaehler bleibt sichtbar, zeigt aber keine Platzhalter mehr:
+  // unbekannte Werte werden weggelassen statt als "?" gerendert.
+  assert.doesNotMatch(html, /\? \/ \?/);
+  assert.doesNotMatch(html, />\?</);
 });
 
 /**

@@ -189,6 +189,14 @@ test("model options are sorted by display name even while the menu is closed", (
   assert.match(html, /Change model/);
 });
 
+test("a model without an id falls back to AUTO instead of undefined", () => {
+  const html = renderStatic({ model: { provider: undefined, modelId: undefined } });
+  // Eine injizierte oder alte Sitzung traegt kein Modell: die Pill darf
+  // weder "undefined" noch leer zeigen.
+  assert.match(html, /AUTO/);
+  assert.doesNotMatch(html, /undefined/i);
+});
+
 test("the context meter is the last control of the desktop toolbar", async () => {
   const ref = React.createRef();
   const { container, root } = await mount(ref, {

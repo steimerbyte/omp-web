@@ -1670,8 +1670,14 @@ export const ChatInput = forwardRef<ChatInputHandle, Props>(function ChatInput({
     ? roleRows.find((role) => role.resolved?.provider === model.provider && role.resolved?.modelId === model.modelId)
     : undefined;
 
+  // Ein Modell ohne Id (alte oder injizierte Sitzungen) darf nicht als
+  // "undefined" durchschlagen: der Fallback ist Auto-Auswahl. Auch die
+  // String-Form "undefined" (aus einer kaputten models.default-Aufloesung)
+  // zaehlt als keine Id.
+  const modelId = model && model.modelId && model.modelId !== "undefined" ? model.modelId : null;
   const displayModelName = model
-    ? (modelOptions.find((o) => o.modelId === model.modelId && o.provider === model.provider)?.name ?? model.modelId)
+    ? (modelOptions.find((o) => o.modelId === model.modelId && o.provider === model.provider)?.name
+        ?? modelId ?? "AUTO")
     : null;
   const currentName = displayModelName;
 
@@ -3441,9 +3447,11 @@ function ContextUsageMeter({
     : level === "warning"
       ? "var(--warning)"
       : "var(--text-muted)";
-  const usedLabel = tokens === null ? "?" : formatTokenCount(tokens);
-  const limitLabel = contextWindow === null ? "?" : formatTokenCount(contextWindow);
-  const percentLabel = percent === null ? "?" : `${percent.toFixed(0)}%`;
+  // Unbekannte Werte werden nicht als "?" gerendert: die Leiste zeigt nur,
+  // was sie weis, und laesst den Rest weg.
+  const usedLabel = tokens === null ? null : formatTokenCount(tokens);
+  const limitLabel = contextWindow === null ? null : formatTokenCount(contextWindow);
+  const percentLabel = percent === null ? null : `${percent.toFixed(0)}%`;
   const progress = percent === null ? 0 : Math.min(100, Math.max(0, percent));
   const status = level === "critical"
     ? t("chat.contextUsageCritical")
@@ -3451,9 +3459,9 @@ function ContextUsageMeter({
       ? t("chat.contextUsageWarning")
       : null;
   const title = t("chat.contextUsageTitle", {
-    used: usedLabel,
-    limit: limitLabel,
-    percent: percentLabel,
+    used: usedLabel ?? "?",
+    limit: limitLabel ?? "?",
+    percent: percentLabel ?? "?",
   });
 
   return (
@@ -3523,8 +3531,12 @@ function ContextUsageMeter({
           <path d="M6 9h.01" />
         </svg>
       )}
-      <span>{usedLabel} / {limitLabel}</span>
-      <span style={{ color: "inherit", opacity: 0.82 }}>{percentLabel}</span>
+      {usedLabel !== null && limitLabel !== null && (
+        <span>{usedLabel} / {limitLabel}</span>
+      )}
+      {percentLabel !== null && (
+        <span style={{ color: "inherit", opacity: 0.82 }}>{percentLabel}</span>
+      )}
     </div>
   );
 }
