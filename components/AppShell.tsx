@@ -1566,6 +1566,31 @@ export function AppShell() {
               </svg>
             </Pressable>
           )}
+          {/* Entscheidung A (Owner): der Schubfach-Zugang ist ein eigener
+              Knopf neben dem Grid-Trigger, keine Grid-Zelle. */}
+          {isMobile && (
+            <Pressable
+               tint
+               onClick={() => setSidebarOpen(true)}
+               title={translate("mobileNav.showSidebar")}
+               aria-label={translate("mobileNav.showSidebar")}
+              style={{
+                order: -2,
+                display: "flex", alignItems: "center", justifyContent: "center",
+                width: TOP_BAR_ICON_BUTTON_SIZE, height: TOP_BAR_ICON_BUTTON_SIZE, padding: 0,
+                background: "none", border: "none", borderRight: "1px solid var(--border)",
+                color: "var(--text-muted)", cursor: "pointer", flexShrink: 0, transition: HOVER_TRANSITION,
+              }}
+              onMouseEnter={(e) => { e.currentTarget.style.color = "var(--text)"; }}
+              onMouseLeave={(e) => { e.currentTarget.style.color = "var(--text-muted)"; }}
+            >
+              {/* Panel-Icon: Rahmen mit linker Spalte (Sidebar-Andeutung). */}
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <line x1="9" y1="3" x2="9" y2="21" />
+              </svg>
+            </Pressable>
+          )}
           {showChat && (topBarTitle || topBarMeta) && (
             <div
               style={{
@@ -2172,7 +2197,6 @@ export function AppShell() {
             onSelectView={(view) => { setActiveView(view); setMobileNavOpen(false); }}
             onNewSession={() => { handleNewSessionFromRail(); setMobileNavOpen(false); }}
             onOpenSettings={() => { setSettingsConfigOpen(true); setMobileNavOpen(false); }}
-            onOpenSidebar={() => { setSidebarOpen(true); setMobileNavOpen(false); }}
           />
         )}
         {/* Der Trust-Streifen sitzt unter der Leiste, nicht in ihr: Amber ist

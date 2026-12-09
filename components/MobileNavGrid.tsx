@@ -55,7 +55,6 @@ export function MobileNavGrid({
   onSelectView,
   onNewSession,
   onOpenSettings,
-  onOpenSidebar,
 }: {
   open: boolean;
   activeView: AppView;
@@ -64,7 +63,6 @@ export function MobileNavGrid({
   onSelectView: (view: Exclude<AppView, "chat">) => void;
   onNewSession: () => void;
   onOpenSettings: () => void;
-  onOpenSidebar: () => void;
 }) {
   const { t } = useI18n();
   const calendarText = useCalendarText();
@@ -83,7 +81,7 @@ export function MobileNavGrid({
     },
     {
       key: "projects",
-      label: t("projects.title"),
+      label: t("mobileNav.projects"),
       active: activeView === "projects",
       onClick: () => onSelectView("projects"),
       icon: (
@@ -97,7 +95,7 @@ export function MobileNavGrid({
     },
     {
       key: "calendar",
-      label: calendarText("calendar.open"),
+      label: t("mobileNav.calendar"),
       active: activeView === "calendar",
       onClick: () => onSelectView("calendar"),
       icon: (
@@ -111,7 +109,7 @@ export function MobileNavGrid({
     },
     {
       key: "scheduled",
-      label: t("scheduled.open"),
+      label: t("mobileNav.scheduled"),
       active: activeView === "scheduled",
       onClick: () => onSelectView("scheduled"),
       icon: (
@@ -123,7 +121,7 @@ export function MobileNavGrid({
     },
     {
       key: "skills",
-      label: t("skills.title"),
+      label: t("mobileNav.skills"),
       active: activeView === "skills",
       onClick: () => onSelectView("skills"),
       icon: (
@@ -135,7 +133,7 @@ export function MobileNavGrid({
     },
     {
       key: "newsletters",
-      label: t("newsletters.open"),
+      label: t("mobileNav.newsletters"),
       active: activeView === "newsletters",
       onClick: () => onSelectView("newsletters"),
       icon: (
@@ -150,7 +148,7 @@ export function MobileNavGrid({
     ...(isAdmin
       ? [{
           key: "stats",
-          label: t("stats.open"),
+          label: t("mobileNav.stats"),
           active: activeView === "stats",
           onClick: () => onSelectView("stats"),
           icon: (
@@ -162,7 +160,7 @@ export function MobileNavGrid({
       : []),
     {
       key: "settings",
-      label: t("common.settings"),
+      label: t("mobileNav.settings"),
       active: false,
       onClick: onOpenSettings,
       icon: (
@@ -174,7 +172,7 @@ export function MobileNavGrid({
     },
     {
       key: "new",
-      label: t("i18n.newSession"),
+      label: t("mobileNav.new"),
       active: false,
       disabled: !sessionCwd,
       onClick: onNewSession,
@@ -187,20 +185,10 @@ export function MobileNavGrid({
     },
   ];
 
-  // Die neunte Zelle: Sidebar öffnen (Projects/Sessions/Explorer).
-  const cells: GridTarget[] = [...targets];
-  cells.push({
-    key: "sidebar",
-    label: t("sidebar.show"),
-    active: false,
-    onClick: onOpenSidebar,
-    icon: (
-      <svg {...ICON_PROPS}>
-        <rect x="3" y="3" width="18" height="18" rx="2" />
-        <line x1="9" y1="3" x2="9" y2="21" />
-      </svg>
-    ),
-  });
+  // Entscheidung A (Owner): 3×3-Raster mit 8 globalen Zielen + „Neu" als
+  // 9. Zelle. Der Schubfach-Zugang ist ein eigener Topbar-Knopf, keine
+  // Grid-Zelle.
+  const cells: GridTarget[] = targets;
 
   return (
     <nav

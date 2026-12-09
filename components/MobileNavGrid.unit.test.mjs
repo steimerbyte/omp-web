@@ -74,7 +74,6 @@ async function mount(props = {}) {
           onSelectView: () => {},
           onNewSession: () => {},
           onOpenSettings: () => {},
-          onOpenSidebar: () => {},
           ...props,
         })),
     );
@@ -86,15 +85,12 @@ async function mount(props = {}) {
 const cells = (container) => [...container.querySelectorAll(".mobile-nav-cell")];
 const labels = (container) => cells(container).map((node) => node.querySelector(".mobile-nav-cell-label")?.textContent);
 
-test("das 3×3-Grid traegt die Ziele in fester Reihenfolge", async () => {
+test("das 3×3-Grid traegt 8 Ziele plus Neu in fester Reihenfolge", async () => {
   const { container, root } = await mount({ isAdmin: true, activeView: "projects" });
 
   const cellLabels = labels(container);
-  // 8 globale Ziele + Stats (Admin) + Settings + New + Sidebar = 12? Nein:
-  // targets = chat, projects, calendar, scheduled, skills, newsletters,
-  // [stats], settings, new = 9 bei Admin; + sidebar = 10. Die Zellen sind
-  // ein 3×3-Raster, aber die letzte Zelle (sidebar) wird angehaengt.
-  assert.equal(cellLabels.length, 10, "Admin sieht 10 Zellen (9 Ziele + sidebar)");
+  // 8 globale Ziele + Stats (Admin) + Settings + New = 9 bei Admin.
+  assert.equal(cellLabels.length, 9, "Admin sieht 9 Zellen (8 Ziele + Stats + Settings + Neu)");
   assert.equal(cellLabels[0], "Chat");
   assert.equal(cellLabels[1], "Projects");
   assert.ok(cellLabels.includes("Stats"), "Admin sieht Stats");
@@ -114,11 +110,11 @@ test("ohne Admin-Recht fehlt die Stats-Zelle und das neu-Ziel ist ohne cwd gespe
   const cellLabels = labels(container);
   assert.ok(!cellLabels.includes("Stats"), "Stats darf ohne Admin-Recht nicht da sein");
   // Ohne Admin: chat, projects, calendar, scheduled, skills, newsletters,
-  // settings, new = 8 + sidebar = 9.
-  assert.equal(cellLabels.length, 9, "ohne Admin bleiben 9 Zellen");
+  // settings, new = 8 Zellen.
+  assert.equal(cellLabels.length, 8, "ohne Admin bleiben 8 Zellen");
 
-  // "New session" ist ohne sessionCwd deaktiviert.
-  const newCell = cells(container).find((node) => node.querySelector(".mobile-nav-cell-label")?.textContent === "New session");
+  // "Neu" ist ohne sessionCwd deaktiviert.
+  const newCell = cells(container).find((node) => node.querySelector(".mobile-nav-cell-label")?.textContent === "New");
   assert.ok(newCell, "die Neu-Zelle fehlt");
   assert.equal(newCell.disabled, true, "Neu ist ohne cwd gesperrt");
 
@@ -127,7 +123,7 @@ test("ohne Admin-Recht fehlt die Stats-Zelle und das neu-Ziel ist ohne cwd gespe
 
 test("mit sessionCwd ist die Neu-Zelle aktivierbar", async () => {
   const { container, root } = await mount({ isAdmin: false, sessionCwd: "/tmp/x" });
-  const newCell = cells(container).find((node) => node.querySelector(".mobile-nav-cell-label")?.textContent === "New session");
+  const newCell = cells(container).find((node) => node.querySelector(".mobile-nav-cell-label")?.textContent === "New");
   assert.ok(newCell);
   assert.equal(newCell.disabled, false, "Neu ist mit cwd nicht gesperrt");
   await act(async () => { root.unmount(); });
@@ -141,12 +137,11 @@ test("die Zellen rufen die Handler auf", async () => {
     onSelectView: (view) => calls.push(["view", view]),
     onNewSession: () => calls.push(["new"]),
     onOpenSettings: () => calls.push(["settings"]),
-    onOpenSidebar: () => calls.push(["sidebar"]),
   });
 
   // Jede Zelle anklicken — deckt alle target-onClick-Handler ab.
   const all = cells(container);
-  assert.ok(all.length >= 9, "es gibt mindestens 9 Zellen");
+  assert.equal(all.length, 9, "es gibt 9 Zellen");
   for (const cell of all) {
     await act(async () => { cell.click(); });
   }
@@ -161,7 +156,6 @@ test("die Zellen rufen die Handler auf", async () => {
   assert.ok(views.includes("stats"), "stats wurde nicht aufgerufen");
   assert.ok(calls.some((c) => c[0] === "new"), "new wurde nicht aufgerufen");
   assert.ok(calls.some((c) => c[0] === "settings"), "settings wurde nicht aufgerufen");
-  assert.ok(calls.some((c) => c[0] === "sidebar"), "sidebar wurde nicht aufgerufen");
 
   await act(async () => { root.unmount(); });
 });

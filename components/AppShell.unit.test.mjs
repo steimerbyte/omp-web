@@ -394,6 +394,32 @@ test("the mobile nav toggle stays the first item in the top bar and in the rail 
   await act(async () => { desktop.root.unmount(); });
 });
 
+test("the sidebar drawer has its own top-bar button on mobile", async () => {
+  FakeEventSource.instances = [];
+  FakeNotification.instances = [];
+
+  const mobile = await mountShell("?session=s1", { mobile: true });
+  await settle(150);
+  const mobileBar = mobile.container.querySelector('[data-testid="topbar-scroll"]');
+  assert.ok(mobileBar, "the top bar is missing");
+  // Der Schubfach-Zugang ist ein eigener Knopf neben dem Grid-Trigger,
+  // keine Grid-Zelle. Er oeffnet die Seitenleiste.
+  const drawerButton = [...mobileBar.querySelectorAll("button")]
+    .find((node) => (node.getAttribute("aria-label") ?? "") === "Show sidebar");
+  assert.ok(drawerButton, "the sidebar drawer button is missing");
+  assert.equal(drawerButton.style.width, "36px", "the drawer button is 36px wide");
+  assert.equal(drawerButton.style.height, "36px", "the drawer button is 36px high");
+  await act(async () => { drawerButton.click(); });
+  await settle(100);
+  // Die Seitenleiste ist auf dem Telefon ein Overlay; nach dem Klick ist
+  // sie sichtbar (der Resize-Handle erscheint nur, wenn sidebarOpen).
+  assert.ok(
+    mobile.container.querySelector('[data-resize-handle="sidebar"]'),
+    "the sidebar did not open after clicking the drawer button",
+  );
+  await act(async () => mobile.root.unmount());
+});
+
 test("die Kopfleiste endet mit Freiraum und blendet verborgene Seiten ab", async () => {
   FakeEventSource.instances = [];
   FakeNotification.instances = [];
