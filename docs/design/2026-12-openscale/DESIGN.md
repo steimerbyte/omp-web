@@ -135,6 +135,14 @@ in Mono + Mint-Live-Dot rechts.
      rechts (OK/RUN/ERR), Streaming-Caret mint, `STREAMING · X.X S` mono.
 11. **Rail 48px bleibt** (Owner-Entscheidung), aktive Position = 3px
      Mint-Kante + `--bg-subtle`-Fläche; Icons 1.3–1.5px-Hairline.
+12. **π-Wasserzeichen nur im Chat.** Das `omp-icon.svg`-Wasserzeichen
+     (`.chat-session-column::before`, opacity 0.08/0.05) ist der Empty-State
+     des Chats. Es geboehrt auf den New-Session-Screen, nicht auf Kalender,
+     Projekte oder Zeitplan — dort liegt es als Geist hinter den Zellen und
+     wirkt wie ein Fehler. `AppShell` setzt `data-view="chat"` nur wenn
+     `activeView === "chat"`; `app/globals.css` blendet das Wasserzeichen
+     über `.chat-session-column:not([data-view="chat"])::before`
+     (`display:none`) in allen anderen Ansichten aus.
 
 ## 5. Offene Fragen / Entscheidungen für den Owner
 

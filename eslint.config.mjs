@@ -20,6 +20,10 @@ const eslintConfig = [
       "**/.next-*/**",
       "**/src-tauri/server/.next",
       "**/src-tauri/server/.next/**",
+      // Demo-/Verifikations-Builds aus OMP_WEB_DIST_DIR (z. B. tmp/openscale-build):
+      // gebauter Code, kein Quelltext — er darf das Lint-Gate nicht aufraumen.
+      "tmp/",
+      "tmp/**",
     ],
   },
   {

@@ -1492,6 +1492,14 @@ span.linenumber {
   background: url("/icons/omp-icon.svg") center / contain no-repeat;
   opacity: 0.08;
 }
+/* Das Wasserzeichen ist der Empty-State des Chats: es geboehrt auf den
+ * New-Session-Screen, nicht auf Kalender, Projekte oder Zeitplan. Dort
+ * liegt es als Geist hinter den Zellen (bei transluzenten Flaechen) und
+ * wirkt wie ein Fehler. `data-view` setzt AppShell auf `chat` genau dann,
+ * wenn der Chat-Bereich aktiv ist. */
+.chat-session-column:not([data-view="chat"])::before {
+  display: none;
+}
 html.dark .chat-session-column::before {
   opacity: 0.05;
 }
