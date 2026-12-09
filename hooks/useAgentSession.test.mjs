@@ -63,7 +63,9 @@ test("reuses an open event stream and hides an empty agent phase", () => {
   assert.match(ensureSource, /eventSourceSessionIdRef\.current === sid/);
   assert.match(ensureSource, /current\.readyState === EventSource\.OPEN/);
   assert.match(ensureSource, /attempt\?\.source === current && attempt\.pending/);
-  assert.match(chatWindowSource, /agentRunning && !streamState\.streamingMessage && agentPhase/);
+  // Der Phasentext kommt jetzt aus `liveStatusLabel` (agentRunning && agentPhase),
+  // nicht mehr aus einer Inline-Bedingung im JSX.
+  assert.match(chatWindowSource, /agentRunning && agentPhase \? phaseLabel\(agentPhase, t\) : null/);
   assert.match(chatWindowSource, /return null;/);
 });
 
