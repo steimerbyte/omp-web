@@ -2311,7 +2311,7 @@ export function AppShell() {
 
         {/* Chat content */}
         <div className="chat-content-layout">
-          <div className="chat-session-column">
+          <div className="chat-session-column" data-view={activeView === "chat" ? "chat" : "other"}>
           {showProjects ? (
             <ProjectsDashboard
               isAdmin={isAdmin}

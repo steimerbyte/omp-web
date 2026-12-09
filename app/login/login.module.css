@@ -5,9 +5,8 @@
   flex-direction: column;
   padding: 24px;
   overflow: hidden;
-  /* `background-color`, nicht die Kurzform: die Punktflaeche kommt aus
-     `dot-field` in `globals.css` — eine Definition fuer Login, Recover,
-     leeren Chat und Dialog-Hintergrund. */
+  /* OpenScale: `dot-field` steht auf `none`; die Klasse bleibt als
+     Platzhalter, bis eine Textur kommt. */
   background-color: var(--bg);
   color: var(--text);
   font-family: var(--font-body);

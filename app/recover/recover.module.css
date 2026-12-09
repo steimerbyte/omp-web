@@ -5,8 +5,7 @@
   flex-direction: column;
   padding: 24px;
   overflow: hidden;
-  /* `background-color`, nicht die Kurzform: die Kurzform wuerde das
-     Punktmuster von `dot-field` (globals.css) wieder auf `none` setzen. */
+  /* OpenScale: `dot-field` steht auf `none`; die Kurzform waere gleichgueltig. */
   background-color: var(--bg);
   color: var(--text);
   font-family: var(--font-body);

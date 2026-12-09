@@ -114,6 +114,35 @@ in Mono + Mint-Live-Dot rechts.
 5. **Mint-Text auf Weiß-Fläche** ist verboten (`--mint-ink` `#04140d` auf Mint,
    `--ink` auf Weiß-Platte). Kontrast: `#ededed` auf `#08090b` ≈ 15.9:1,
    `--muted` (50% Weiß) ≈ 8.9:1, `--faint` nur Deko.
+6. **Dither/Dot-Field entfernt (2026-12-09, Abnahme).** Der Nothing-Punkt-
+   teppich (`--dither-dot`, 4-px-Raster, 6 % Text) war ein Erbstück der
+   Earlier-Nothing-Phase und steht in den OpenScale-Mocks nicht. `--dither-dot` steht jetzt auf
+   `none` (eine Definition in `app/globals.css`, dunkel und hell); die
+   Flächen-Klassen (`dot-field`, Projektkarte-Band) bleiben als Platzhalter,
+   malen aber nichts. `lib/theme-dither.test.mjs` hält die Struktur
+   (eine Definition, Flächen nennen die Klasse, nichts animiert).
+7. **Dialog-Scrim dunkler.** Der Scrim ist von `bg-black/10` auf `bg-black/40`
+   gegangen (Mock: Plate auf fast-schwarzem Grund); die Backdrops der
+   Fenster-Dialoge bleiben bei `rgba(0,0,0,0.6)`.
+8. **Settings-IA bleibt Tree+Detail.** Der Mock zeigt einen flachen Pane;
+   Models/Skills/Plugins behalten ihre bestehende Baum+Detail-Struktur, nur
+   die Grammatik (Radius 0, Hairline, Mono, Plate-Strips) ist übernommen.
+9. **Kalender View-Switcher: „Tag" statt „Agenda".** Der Mock zeigt Month/
+   Week/Agenda; omp-web hat keine Agenda-Ansicht, der dritte Tab bleibt die
+   bestehende Tag-Ansicht.
+10. **Chat-Transkript-Eyebrows.** `// USER //` / `// AGENT //` wie im Mock
+     (Owner-Entscheidung), Tool-Zeilen mono in `--bg-subtle` mit Status
+     rechts (OK/RUN/ERR), Streaming-Caret mint, `STREAMING · X.X S` mono.
+11. **Rail 48px bleibt** (Owner-Entscheidung), aktive Position = 3px
+     Mint-Kante + `--bg-subtle`-Fläche; Icons 1.3–1.5px-Hairline.
+12. **π-Wasserzeichen nur im Chat.** Das `omp-icon.svg`-Wasserzeichen
+     (`.chat-session-column::before`, opacity 0.08/0.05) ist der Empty-State
+     des Chats. Es geboehrt auf den New-Session-Screen, nicht auf Kalender,
+     Projekte oder Zeitplan — dort liegt es als Geist hinter den Zellen und
+     wirkt wie ein Fehler. `AppShell` setzt `data-view="chat"` nur wenn
+     `activeView === "chat"`; `app/globals.css` blendet das Wasserzeichen
+     über `.chat-session-column:not([data-view="chat"])::before`
+     (`display:none`) in allen anderen Ansichten aus.
 
 ## 5. Offene Fragen / Entscheidungen für den Owner
 
