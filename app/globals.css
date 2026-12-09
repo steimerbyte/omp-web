@@ -1460,6 +1460,10 @@ span.linenumber {
   min-width: 0;
   min-height: 0;
   overflow: hidden;
+  /* Panel-Flaeche statt --bg: im echten Chat-Zustand ist der obere Bereich
+     dieser Spalte sonst transparent und das dunkle --bg scheint hinter dem
+     Mobile-Nav-Grid durch (dunkles Band unter dem Grid). */
+  background: var(--bg-panel);
 }
 /* Das Wortzeichen als ruhiger Hintergrund des Chatbereichs.
  *
