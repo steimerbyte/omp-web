@@ -283,6 +283,8 @@ test("Exit setzt exited und ruft onExit, ohne die Meldung doppelt zu schreiben",
   assert.doesNotMatch(container.querySelector(".xterm-rows").textContent, /Process exited/);
   assert.equal(container.querySelector('[aria-label="exited"]') !== null, true);
   assert.equal(exits, 1);
+  // Die Statuszeile zeigt den Code aus dem exit-Ereignis (`EXIT 7`).
+  assert.match(container.textContent, /EXIT 7/);
 
   await act(async () => root.unmount());
   mounted.splice(0, mounted.length);

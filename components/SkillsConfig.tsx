@@ -97,16 +97,21 @@ function SkillDetail({
         <div style={{ display: "flex", alignItems: "center", gap: 7 }}>
           <span
             style={{
-              fontSize: 10,
+              fontSize: 9,
+              fontFamily: "var(--font-mono)",
+              fontWeight: 500,
+              letterSpacing: "0.4px",
+              textTransform: "uppercase",
               padding: "1px 5px",
-              borderRadius: 3,
+              borderRadius: 0,
               flexShrink: 0,
-              background:
+              border:
                 label === "project"
-                  ? "color-mix(in srgb, var(--violet) 12%, transparent)"
-                  : "var(--bg-subtle)",
-              color:
-                label === "project" ? "var(--violet)" : "var(--text-dim)",
+                  ? "1px solid var(--border-strong)"
+                  : "1px solid transparent",
+              background:
+                label === "project" ? "transparent" : "var(--bg-subtle)",
+              color: label === "project" ? "var(--text-muted)" : "var(--text-dim)",
             }}
           >
             {sourceText}
@@ -158,7 +163,7 @@ function SkillDetail({
       {skill.install?.skillsShUrl && (
         <div style={{ display: "flex", flexDirection: "column", gap: 5 }}>
           <span
-            style={{ fontSize: 12, color: "var(--text-muted)", fontWeight: 500 }}
+            style={{ fontSize: 10, color: "var(--text-muted)", fontWeight: 500, fontFamily: "var(--font-mono)", letterSpacing: "0.8px", textTransform: "uppercase" }}
           >
             Source
           </span>
@@ -195,7 +200,7 @@ function SkillDetail({
       {skill.install && (
         <div style={{ display: "flex", flexDirection: "column", gap: 7 }}>
           <span
-            style={{ fontSize: 12, color: "var(--text-muted)", fontWeight: 500 }}
+            style={{ fontSize: 10, color: "var(--text-muted)", fontWeight: 500, fontFamily: "var(--font-mono)", letterSpacing: "0.8px", textTransform: "uppercase" }}
           >
             Version
           </span>
@@ -223,7 +228,7 @@ function SkillDetail({
                 style={{
                   padding: "4px 9px",
                   border: "1px solid var(--border)",
-                  borderRadius: 5,
+                  borderRadius: 0,
                   background: "none",
                   color: "var(--text-muted)",
                   cursor: checkingUpdate || updating ? "not-allowed" : "pointer",
@@ -274,10 +279,10 @@ function SkillDetail({
                 disabled={updating || checkingUpdate}
                 style={{
                   padding: "4px 10px",
-                  border: "none",
-                  borderRadius: 5,
-                  background: "var(--accent)",
-                  color: "var(--accent-fg, var(--bg))",
+                  border: "1px solid var(--text)",
+                  borderRadius: 0,
+                  background: "var(--text)",
+                  color: "var(--bg)",
                   cursor: updating || checkingUpdate ? "not-allowed" : "pointer",
                   opacity: updating || checkingUpdate ? 0.5 : 1,
                   fontSize: 11,
@@ -296,7 +301,7 @@ function SkillDetail({
 
       <div style={{ display: "flex", flexDirection: "column", gap: 5 }}>
         <span
-          style={{ fontSize: 12, color: "var(--text-muted)", fontWeight: 500 }}
+          style={{ fontSize: 10, color: "var(--text-muted)", fontWeight: 500, fontFamily: "var(--font-mono)", letterSpacing: "0.8px", textTransform: "uppercase" }}
         >
           Name
         </span>
@@ -313,7 +318,7 @@ function SkillDetail({
 
       <div style={{ display: "flex", flexDirection: "column", gap: 5 }}>
         <span
-          style={{ fontSize: 12, color: "var(--text-muted)", fontWeight: 500 }}
+          style={{ fontSize: 10, color: "var(--text-muted)", fontWeight: 500, fontFamily: "var(--font-mono)", letterSpacing: "0.8px", textTransform: "uppercase" }}
         >
           Description
         </span>
@@ -444,10 +449,10 @@ function AddSkillPanel({
             style={{
               flex: 1,
               padding: "7px 10px",
-              fontSize: 13,
-              background: "var(--bg-panel)",
+              fontFamily: "var(--font-mono)", fontSize: 12,
+              background: "var(--bg)",
               border: "1px solid var(--border)",
-              borderRadius: 6,
+              borderRadius: 0,
               color: "var(--text)",
               outline: "none",
             }}
@@ -456,12 +461,17 @@ function AddSkillPanel({
             onClick={() => search(query)}
             disabled={searching || !query.trim()}
             style={{
-              padding: "7px 16px",
-              fontSize: 13,
-              borderRadius: 6,
-              border: "none",
-              background: "var(--accent)",
-              color: "var(--accent-fg, var(--bg))",
+              height: 34,
+              padding: "0 16px",
+              fontFamily: "var(--font-mono)",
+              fontSize: 10,
+              fontWeight: 500,
+              letterSpacing: "0.5px",
+              textTransform: "uppercase",
+              borderRadius: 0,
+              border: "1px solid var(--text)",
+              background: "var(--text)",
+              color: "var(--bg)",
               cursor: searching || !query.trim() ? "not-allowed" : "pointer",
               opacity: searching || !query.trim() ? 0.5 : 1,
               flexShrink: 0,
@@ -476,10 +486,15 @@ function AddSkillPanel({
           <div
             style={{
               display: "flex",
-              borderRadius: 5,
+              borderRadius: 0,
               border: "1px solid var(--border)",
               overflow: "hidden",
-              fontSize: 12,
+              height: 26,
+              fontFamily: "var(--font-mono)",
+              fontSize: 9,
+              fontWeight: 500,
+              letterSpacing: "0.6px",
+              textTransform: "uppercase",
               flexShrink: 0,
             }}
           >
@@ -492,8 +507,9 @@ function AddSkillPanel({
                 disabled={s === "project" && !projectResourcesLoaded}
                 title={s === "project" && !projectResourcesLoaded ? t("trust.projectScopeUnavailable") : undefined}
                 style={{
-                  padding: "3px 10px",
+                  padding: "0 10px",
                   border: "none",
+                  height: 26,
                   cursor: s === "project" && !projectResourcesLoaded ? "not-allowed" : "pointer",
                   background: scope === s ? "var(--bg-selected)" : "none",
                   color: scope === s ? "var(--text)" : "var(--text-dim)",
@@ -620,9 +636,8 @@ function AddSkillPanel({
                   style={{
                     flexShrink: 0,
                     padding: "5px 14px",
-                    fontSize: 12,
-                    fontWeight: 500,
-                    borderRadius: 5,
+                    fontFamily: "var(--font-mono)", fontSize: 10, fontWeight: 500, letterSpacing: "0.5px", textTransform: "uppercase",
+                    borderRadius: 0,
                     border: "1px solid var(--border)",
                     cursor:
                       isInstalled || isInstalling || installing !== null
@@ -893,9 +908,9 @@ export function SkillsConfig({
           maxWidth: embedded ? "none" : "calc(100vw - 16px)",
           height: embedded ? "100%" : isMobile ? "calc(100dvh - 16px)" : "78vh",
           maxHeight: embedded ? "none" : "calc(100dvh - 16px)",
-          background: "var(--bg)",
+          background: embedded ? "transparent" : "var(--bg-panel)",
           border: embedded ? "none" : "1px solid var(--border)",
-          borderRadius: embedded ? 0 : 10,
+          borderRadius: 0,
           display: "flex",
           flexDirection: "column",
           overflow: "hidden",
@@ -907,21 +922,23 @@ export function SkillsConfig({
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            padding: "12px 18px",
+            height: 34,
+            padding: "0 14px",
+            background: "var(--bg-subtle)",
             borderBottom: "1px solid var(--border)",
             flexShrink: 0,
           }}
         >
           <div style={{ display: "flex", alignItems: "baseline", gap: 10 }}>
             <span
-              style={{ fontSize: 15, fontWeight: 700, color: "var(--text)" }}
+              style={{ fontSize: 10, fontWeight: 500, fontFamily: "var(--font-mono)", letterSpacing: "0.8px", textTransform: "uppercase", color: "var(--text-muted)" }}
             >
                {t("common.skills")}
             </span>
             <code
               style={{
-                fontSize: 11,
-                color: "var(--text-muted)",
+                fontSize: 10,
+                color: "var(--text-dim)",
                 fontFamily: "var(--font-mono)",
                 maxWidth: 320,
                 overflow: "hidden",
@@ -991,7 +1008,7 @@ export function SkillsConfig({
               display: "flex",
               flexDirection: "column",
               flexShrink: 0,
-              background: "var(--bg-panel)",
+              background: "var(--bg)",
             }}
           >
             <div style={{ flex: 1, overflowY: "auto", padding: "8px 6px" }}>
@@ -1083,8 +1100,9 @@ export function SkillsConfig({
                           alignItems: "center",
                           gap: 7,
                           padding: "8px 8px",
-                          borderRadius: 5,
+                          borderRadius: 0,
                           cursor: "pointer",
+                          boxShadow: isSelected ? "inset 2px 0 0 var(--accent)" : "none",
                           background: isSelected
                             ? "var(--bg-selected)"
                             : "none",
@@ -1226,7 +1244,7 @@ export function SkillsConfig({
                   alignItems: "center",
                   gap: 6,
                   padding: "7px 8px",
-                  borderRadius: 5,
+                  borderRadius: 0,
                   cursor: "pointer",
                   background: addMode ? "var(--bg-selected)" : "none",
                   color: addMode ? "var(--accent)" : "var(--text-dim)",
@@ -1347,17 +1365,18 @@ export function SkillsConfig({
                 onClick={() => void checkForUpdates()}
                 disabled={checkingAll || updatingSkill !== null}
                 style={{
-                  padding: "6px 12px",
+                  padding: "0 12px",
+                  height: 34,
                   background: "none",
                   border: "1px solid var(--border)",
-                  borderRadius: 6,
+                  borderRadius: 0,
                   color: "var(--text-muted)",
                   cursor:
                     checkingAll || updatingSkill !== null
                       ? "not-allowed"
                       : "pointer",
                   opacity: checkingAll || updatingSkill !== null ? 0.5 : 1,
-                  fontSize: 12,
+                  fontFamily: "var(--font-mono)", fontSize: 10, fontWeight: 500, letterSpacing: "0.5px", textTransform: "uppercase",
                 }}
               >
                  {checkingAll ? t("i18n.checking") : t("i18n.checkUpdates")}
@@ -1383,10 +1402,11 @@ export function SkillsConfig({
           <button
             onClick={onClose}
             style={{
-              padding: "6px 14px",
+              padding: "0 14px",
+              height: 34,
               background: "none",
               border: "1px solid var(--border)",
-              borderRadius: 6,
+              borderRadius: 0,
               color: "var(--text-muted)",
               cursor: "pointer",
               fontSize: 13,

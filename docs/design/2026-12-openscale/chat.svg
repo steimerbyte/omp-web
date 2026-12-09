@@ -1,0 +1,157 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900">
+<rect width="1440" height="900" fill="#08090b"/>
+<rect x="0.5" y="0.5" width="1439" height="899" fill="none" stroke="#ffffff14" stroke-width="1"/>
+<rect x="48" y="0" width="1052" height="900" fill="#121212"/>
+<rect x="48" y="0" width="284" height="900" fill="#08090b"/>
+<rect x="1100" y="0" width="340" height="900" fill="#08090b"/>
+<line x1="48" y1="0" x2="48" y2="900" stroke="#ffffff14" stroke-width="1"/>
+<line x1="332" y1="0" x2="332" y2="900" stroke="#ffffff14" stroke-width="1"/>
+<line x1="1100" y1="0" x2="1100" y2="900" stroke="#ffffff14" stroke-width="1"/>
+<g transform="translate(1030 348) rotate(0)" opacity="0.13">
+  <defs>
+    <linearGradient id="wChat" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0.00" stop-color="#2b4bd8"/><stop offset="0.20" stop-color="#3d9a92"/><stop offset="0.40" stop-color="#b9d48a"/><stop offset="0.60" stop-color="#e7c35a"/><stop offset="0.80" stop-color="#c7783f"/><stop offset="1.00" stop-color="#a33a3a"/>
+    </linearGradient>
+    <filter id="wChatb" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="64"/>
+    </filter>
+  </defs>
+  <ellipse rx="90" ry="240" fill="url(#wChat)" filter="url(#wChatb)"/>
+</g>
+<rect x="48" y="0" width="1392" height="48" fill="#121212"/>
+<line x1="48" y1="48" x2="1440" y2="48" stroke="#ffffff14" stroke-width="1"/>
+<text x="72" y="21" font-family="Inter" font-size="14" font-weight="500" fill="#ededed" text-anchor="start">omp-web — transcript redesign</text>
+<text x="72" y="37" font-family="Geist Mono" font-size="10" font-weight="400" fill="#ffffff4d" text-anchor="start" letter-spacing="0.6">~/workspace/omp-web · feat/transcript-redesign</text>
+<circle cx="800.0" cy="24" r="3" fill="#34e3a0"/>
+<text x="1076" y="28" font-family="Inter" font-size="12" font-weight="400" fill="#ffffff80" text-anchor="end" style="font-feature-settings:&quot;tnum&quot; 1">claude-sonnet-4.5 · ctx 84 210 / 200 000</text>
+<rect x="0" y="0" width="48" height="900" fill="#08090b"/>
+<rect x="0" y="72" width="3" height="40" fill="#34e3a0" stroke="#ffffff14" stroke-width="1"/>
+<rect x="4" y="72" width="44" height="40" fill="#ffffff0a" stroke="none" stroke-width="1"/>
+<rect x="17.0" y="86" width="14" height="10" fill="none" stroke="#34e3a0" stroke-width="1"/>
+<rect x="18.0" y="134" width="5" height="5" fill="none" stroke="#ffffffb3" stroke-width="1"/>
+<rect x="18.0" y="141" width="5" height="5" fill="none" stroke="#ffffffb3" stroke-width="1"/>
+<rect x="25.0" y="134" width="5" height="5" fill="none" stroke="#ffffffb3" stroke-width="1"/>
+<rect x="25.0" y="141" width="5" height="5" fill="none" stroke="#ffffffb3" stroke-width="1"/>
+<rect x="17.0" y="183" width="14" height="12" fill="none" stroke="#ffffffb3" stroke-width="1"/>
+<line x1="17.0" y1="187" x2="31.0" y2="187" stroke="#ffffffb3" stroke-width="1"/>
+<path d="M 24.0 229 L 26.0 234 L 31.0 236 L 26.0 238 L 24.0 243 L 22.0 238 L 17.0 236 L 22.0 234 Z" fill="none" stroke="#ffffffb3"/>
+<circle cx="24.0" cy="282" r="5" fill="none" stroke="#ffffffb3"/>
+<line x1="21.0" y1="291" x2="27.0" y2="291" stroke="#ffffffb3" stroke-width="1"/>
+<circle cx="24.0" cy="332" r="6" fill="none" stroke="#ffffffb3"/>
+<line x1="24.0" y1="332" x2="24.0" y2="328" stroke="#ffffffb3" stroke-width="1"/>
+<line x1="24.0" y1="332" x2="27.0" y2="333" stroke="#ffffffb3" stroke-width="1"/>
+<path d="M 18.0 373 h 7 l 5 5 v 9 h -12 Z" fill="none" stroke="#ffffffb3"/>
+<line x1="19.0" y1="850" x2="29.0" y2="850" stroke="#ffffffb3" stroke-width="1"/><line x1="24.0" y1="845" x2="24.0" y2="855" stroke="#ffffffb3" stroke-width="1"/>
+<circle cx="24.0" cy="850" r="2.5" fill="none" stroke="#ffffffb3"/>
+<rect x="64" y="58" width="252" height="36" fill="#1a1a1a" stroke="#ffffff14" stroke-width="1"/>
+<text x="80" y="81" font-family="Inter" font-size="13" font-weight="500" fill="#ededed" text-anchor="start">+  New session</text>
+<text x="300" y="81" font-family="Geist Mono" font-size="11" font-weight="400" fill="#ffffff4d" text-anchor="end">⌘N</text>
+<text x="64" y="116" font-family="Geist Mono" font-size="10" font-weight="500" fill="#ffffff4d" text-anchor="start" letter-spacing="0.8">SEARCH PROJECTS</text>
+<rect x="64" y="124" width="252" height="30" fill="#0c0c0c" stroke="#ffffff14" stroke-width="1"/>
+<text x="76" y="143" font-family="Inter" font-size="12" font-weight="400" fill="#ffffff4d" text-anchor="start">Filter…</text>
+<text x="64" y="178" font-family="Geist Mono" font-size="12" font-weight="400" fill="#ffffff4d" text-anchor="start">/</text><text x="75.2" y="178" font-family="Geist Mono" font-size="12" font-weight="500" fill="#ffffffb3" text-anchor="start" letter-spacing="0.48">PROJECTS</text><text x="140.16" y="178" font-family="Geist Mono" font-size="12" font-weight="400" fill="#ffffff4d" text-anchor="start">/</text>
+<rect x="56" y="190" width="268" height="40" fill="#ffffff0a" stroke="#ffffff14" stroke-width="1"/>
+<rect x="56" y="190" width="2" height="40" fill="#34e3a0" stroke="#ffffff14" stroke-width="1"/>
+<text x="72" y="206" font-family="Inter" font-size="13" font-weight="500" fill="#ededed" text-anchor="start">omp-web</text>
+<text x="72" y="221" font-family="Geist Mono" font-size="10" font-weight="400" fill="#ffffff4d" text-anchor="start" letter-spacing="0.6">feat/transcript-redesign</text>
+<text x="308" y="206" font-family="Inter" font-size="11" font-weight="400" fill="#ffffff80" text-anchor="end" style="font-feature-settings:&quot;tnum&quot; 1">3</text>
+<line x1="64" y1="230" x2="316" y2="230" stroke="#ffffff14" stroke-width="1"/>
+<text x="72" y="246" font-family="Inter" font-size="13" font-weight="500" fill="#ffffffb3" text-anchor="start">omp-companion</text>
+<text x="72" y="261" font-family="Geist Mono" font-size="10" font-weight="400" fill="#ffffff4d" text-anchor="start" letter-spacing="0.6">main</text>
+<text x="308" y="246" font-family="Inter" font-size="11" font-weight="400" fill="#ffffff80" text-anchor="end" style="font-feature-settings:&quot;tnum&quot; 1">1</text>
+<line x1="64" y1="270" x2="316" y2="270" stroke="#ffffff14" stroke-width="1"/>
+<text x="72" y="286" font-family="Inter" font-size="13" font-weight="500" fill="#ffffffb3" text-anchor="start">pkm-vault</text>
+<text x="72" y="301" font-family="Geist Mono" font-size="10" font-weight="400" fill="#ffffff4d" text-anchor="start" letter-spacing="0.6">—</text>
+<line x1="64" y1="310" x2="316" y2="310" stroke="#ffffff14" stroke-width="1"/>
+<text x="72" y="326" font-family="Inter" font-size="13" font-weight="500" fill="#ffffffb3" text-anchor="start">zgx-infra</text>
+<text x="72" y="341" font-family="Geist Mono" font-size="10" font-weight="400" fill="#ffffff4d" text-anchor="start" letter-spacing="0.6">k3s-manifests</text>
+<text x="308" y="326" font-family="Inter" font-size="11" font-weight="400" fill="#ffffff80" text-anchor="end" style="font-feature-settings:&quot;tnum&quot; 1">7</text>
+<line x1="64" y1="350" x2="316" y2="350" stroke="#ffffff14" stroke-width="1"/>
+<text x="64" y="384" font-family="Geist Mono" font-size="12" font-weight="400" fill="#ffffff4d" text-anchor="start">/</text><text x="75.2" y="384" font-family="Geist Mono" font-size="12" font-weight="500" fill="#ffffffb3" text-anchor="start" letter-spacing="0.48">SESSIONS</text><text x="140.16" y="384" font-family="Geist Mono" font-size="12" font-weight="400" fill="#ffffff4d" text-anchor="start">/</text>
+<rect x="56" y="396" width="268" height="38" fill="#ffffff0a" stroke="#ffffff14" stroke-width="1"/>
+<rect x="56" y="396" width="2" height="38" fill="#34e3a0" stroke="#ffffff14" stroke-width="1"/>
+<text x="72" y="410" font-family="Inter" font-size="12.5" font-weight="400" fill="#ededed" text-anchor="start">Redesign: transcript density</text>
+<text x="308" y="410" font-family="Geist Mono" font-size="10.5" font-weight="400" fill="#ffffff4d" text-anchor="end" style="font-feature-settings:&quot;tnum&quot; 1">14:32</text>
+<text x="72" y="448" font-family="Inter" font-size="12.5" font-weight="400" fill="#ffffffb3" text-anchor="start">Tool-call rendering audit</text>
+<text x="308" y="448" font-family="Geist Mono" font-size="10.5" font-weight="400" fill="#ffffff4d" text-anchor="end" style="font-feature-settings:&quot;tnum&quot; 1">yest.</text>
+<text x="72" y="486" font-family="Inter" font-size="12.5" font-weight="400" fill="#ffffffb3" text-anchor="start">SSE stream reconnect fix</text>
+<text x="308" y="486" font-family="Geist Mono" font-size="10.5" font-weight="400" fill="#ffffff4d" text-anchor="end" style="font-feature-settings:&quot;tnum&quot; 1">mon</text>
+<text x="72" y="524" font-family="Inter" font-size="12.5" font-weight="400" fill="#ffffffb3" text-anchor="start">Export HTML — print CSS</text>
+<text x="308" y="524" font-family="Geist Mono" font-size="10.5" font-weight="400" fill="#ffffff4d" text-anchor="end" style="font-feature-settings:&quot;tnum&quot; 1">dec 2</text>
+<circle cx="72" cy="872" r="3" fill="#34e3a0"/>
+<text x="84" y="876" font-family="Geist Mono" font-size="10" font-weight="500" fill="#34e3a0" text-anchor="start" letter-spacing="0.6">AGENT RUNNING · 2 SESSIONS</text>
+<rect x="332" y="48" width="768" height="26" fill="#f5b14b0d" stroke="none" stroke-width="1"/>
+<line x1="332" y1="74" x2="1100" y2="74" stroke="#f5b14b29" stroke-width="1"/>
+<text x="352" y="65" font-family="Geist Mono" font-size="10" font-weight="500" fill="#f5b14b" text-anchor="start" letter-spacing="0.6">⚠  RESTRICTED MODE — WRITES LIMITED TO ~/WORKSPACE/OMP-WEB</text>
+<text x="372" y="110" font-family="Geist Mono" font-size="10" font-weight="400" fill="#ffffff4d" text-anchor="start">/</text><text x="382.0" y="110" font-family="Geist Mono" font-size="10" font-weight="500" fill="#ffffffb3" text-anchor="start" letter-spacing="0.48">USER</text><text x="411.44" y="110" font-family="Geist Mono" font-size="10" font-weight="400" fill="#ffffff4d" text-anchor="start">/</text>
+<text x="372" y="134" font-family="Inter" font-size="14" font-weight="400" fill="#ededed" text-anchor="start">Der Transkript-Redesign-Entwurf soll dichter werden —</text>
+<text x="372" y="154" font-family="Inter" font-size="14" font-weight="400" fill="#ededed" text-anchor="start">12–14px Body im Datenbereich, Mono-Labels für Werkzeugzeilen.</text>
+<text x="1060" y="110" font-family="Geist Mono" font-size="10.5" font-weight="400" fill="#ffffff4d" text-anchor="end" style="font-feature-settings:&quot;tnum&quot; 1">14:32</text>
+<text x="372" y="198" font-family="Geist Mono" font-size="10" font-weight="400" fill="#ffffff4d" text-anchor="start">/</text><text x="382.0" y="198" font-family="Geist Mono" font-size="10" font-weight="500" fill="#ffffffb3" text-anchor="start" letter-spacing="0.48">AGENT</text><text x="417.92" y="198" font-family="Geist Mono" font-size="10" font-weight="400" fill="#ffffff4d" text-anchor="start">/</text>
+<text x="372" y="222" font-family="Inter" font-size="14" font-weight="400" fill="#ededed" text-anchor="start">Verstanden. Ich messe zuerst die aktuelle Dichte im Transkript,</text>
+<text x="372" y="242" font-family="Inter" font-size="14" font-weight="400" fill="#ededed" text-anchor="start">dann passe ich die Token an. Drei Dateien sind betroffen:</text>
+<rect x="372" y="254" width="688" height="62" fill="#0c0c0c" stroke="#ffffff14" stroke-width="1"/>
+<text x="384" y="270" font-family="Geist Mono" font-size="10" font-weight="400" fill="#ffffff80" text-anchor="start" letter-spacing="0.6">components/chat/MessageView.tsx</text>
+<text x="384" y="290" font-family="Geist Mono" font-size="12.5" font-weight="400" fill="#9fd6c9" text-anchor="start">  const body = &#x27;text-[13.5px] leading-[1.55]&#x27;;</text>
+<text x="384" y="308" font-family="Geist Mono" font-size="12.5" font-weight="400" fill="#9fd6c9" text-anchor="start">  const toolRow = &#x27;font-mono text-[11px] uppercase&#x27;;</text>
+<line x1="369" y1="325" x2="375" y2="325" stroke="#ffffff" stroke-width="1"/><line x1="372" y1="322" x2="372" y2="328" stroke="#ffffff" stroke-width="1"/>
+<text x="372" y="342" font-family="Inter" font-size="14" font-weight="400" fill="#ededed" text-anchor="start">Die Werkzeugzeile fällt von 13px auf 11px Mono, der Fließtext</text>
+<text x="372" y="362" font-family="Inter" font-size="14" font-weight="400" fill="#ededed" text-anchor="start">bleibt bei 13.5px. Das ist die Schwelle, ab der Code noch als</text>
+<text x="372" y="382" font-family="Inter" font-size="14" font-weight="400" fill="#ededed" text-anchor="start">Code und nicht als Text liest.</text>
+<text x="1060" y="198" font-family="Geist Mono" font-size="10.5" font-weight="400" fill="#ffffff4d" text-anchor="end">14:33</text>
+<text x="372" y="424" font-family="Geist Mono" font-size="10" font-weight="400" fill="#ffffff4d" text-anchor="start">/</text><text x="382.0" y="424" font-family="Geist Mono" font-size="10" font-weight="500" fill="#ffffffb3" text-anchor="start" letter-spacing="0.48">AGENT</text><text x="417.92" y="424" font-family="Geist Mono" font-size="10" font-weight="400" fill="#ffffff4d" text-anchor="start">/</text>
+<text x="372" y="448" font-family="Inter" font-size="14" font-weight="400" fill="#ededed" text-anchor="start">Ich prüfe noch die callers, bevor ich committe.</text>
+<rect x="372" y="460" width="688" height="30" fill="#ffffff05" stroke="#ffffff14" stroke-width="1"/>
+<text x="384" y="480" font-family="Geist Mono" font-size="12.5" font-weight="400" fill="#ffffffb3" text-anchor="start">⚙  grep &#x27;MessageView&#x27; components/ · app/</text>
+<text x="1048" y="480" font-family="Geist Mono" font-size="10" font-weight="400" fill="#34e3a0" text-anchor="end" letter-spacing="0.8">OK</text>
+<text x="1060" y="454" font-family="Geist Mono" font-size="10.5" font-weight="400" fill="#ffffff4d" text-anchor="end">9 treffer</text>
+<text x="372" y="518" font-family="Inter" font-size="14" font-weight="400" fill="#ededed" text-anchor="start">Neun Aufrufer, alle in components/chat/. Kein Änderungsbedarf.</text>
+<text x="1060" y="424" font-family="Geist Mono" font-size="10.5" font-weight="400" fill="#ffffff4d" text-anchor="end">14:33</text>
+<text x="372" y="560" font-family="Geist Mono" font-size="10" font-weight="400" fill="#ffffff4d" text-anchor="start">/</text><text x="382.0" y="560" font-family="Geist Mono" font-size="10" font-weight="500" fill="#ffffffb3" text-anchor="start" letter-spacing="0.48">AGENT</text><text x="417.92" y="560" font-family="Geist Mono" font-size="10" font-weight="400" fill="#ffffff4d" text-anchor="start">/</text>
+<text x="372" y="584" font-family="Inter" font-size="14" font-weight="400" fill="#ededed" text-anchor="start">Committe jetzt. Die Verify-Stufe läuft schon im Hintergrund.</text>
+<rect x="804" y="572" width="8" height="16" fill="#34e3a0" stroke="#ffffff14" stroke-width="1"/>
+<text x="372" y="608" font-family="Geist Mono" font-size="10" font-weight="500" fill="#ffffff80" text-anchor="start" letter-spacing="0.6">STREAMING · 2.1 S</text>
+<rect x="372" y="724" width="688" height="28" fill="#ffffff05" stroke="#ffffff14" stroke-width="1"/>
+<text x="384" y="742" font-family="Geist Mono" font-size="10" font-weight="400" fill="#ffffff80" text-anchor="start" letter-spacing="0.6">RUNNING · BUN TEST COMPONENTS/CHAT</text>
+<circle cx="1040" cy="738" r="3" fill="#34e3a0"/>
+<rect x="332" y="788" width="768" height="112" fill="#121212"/>
+<line x1="332" y1="788" x2="1100" y2="788" stroke="#ffffff14" stroke-width="1"/>
+<rect x="372" y="796" width="688" height="52" fill="#1a1a1a" stroke="#ffffff29" stroke-width="1"/>
+<path d="M 372 800 L 372 796 L 376 796" fill="none" stroke="#ffffff" stroke-width="1"/><path d="M 1060 800 L 1060 796 L 1056 796" fill="none" stroke="#ffffff" stroke-width="1"/><path d="M 372 844 L 372 848 L 376 848" fill="none" stroke="#ffffff" stroke-width="1"/><path d="M 1060 844 L 1060 848 L 1056 848" fill="none" stroke="#ffffff" stroke-width="1"/>
+<text x="388" y="827" font-family="Inter" font-size="13.5" font-weight="400" fill="#ffffff4d" text-anchor="start">Message…  (/ commands · @ files · history ↑)</text>
+<rect x="372" y="862" width="85.4" height="20" fill="#ffffff0f" stroke="#ffffff29" stroke-width="1"/>
+<text x="382" y="876" font-family="Geist Mono" font-size="10" font-weight="500" fill="#ededed" text-anchor="start" letter-spacing="0.6">SONNET-4.5</text>
+<text x="471.4" y="876" font-family="Geist Mono" font-size="10" font-weight="500" fill="#ffffff80" text-anchor="start" letter-spacing="0.6">REASONING: HIGH</text>
+<text x="603.8" y="876" font-family="Geist Mono" font-size="10" font-weight="500" fill="#ffffff80" text-anchor="start" letter-spacing="0.6">TOOLS: DEFAULT</text>
+<path d="M 967 854 H 1057 V 857 H 1060 V 883 H 1057 V 886 H 967 V 883 H 964 V 857 Z" fill="#ededed"/>
+<text x="1004.0" y="875" font-family="Inter" font-size="13" font-weight="500" fill="#08090b" text-anchor="middle">Send</text>
+<text x="1038.0" y="875" font-family="Geist Mono" font-size="11" font-weight="400" fill="#08090b" text-anchor="middle">⏎</text>
+<text x="1124" y="84" font-family="Geist Mono" font-size="10" font-weight="400" fill="#ffffff4d" text-anchor="start">/</text><text x="1134.0" y="84" font-family="Geist Mono" font-size="10" font-weight="500" fill="#ffffffb3" text-anchor="start" letter-spacing="0.48">CONTEXT</text><text x="1182.88" y="84" font-family="Geist Mono" font-size="10" font-weight="400" fill="#ffffff4d" text-anchor="start">/</text>
+<rect x="1124" y="96" width="292" height="118" fill="#1a1a1a" stroke="#ffffff14" stroke-width="1"/>
+<text x="1138" y="120" font-family="Geist Mono" font-size="10" font-weight="400" fill="#ffffff80" text-anchor="start" letter-spacing="0.6">TOKENS USED</text>
+<text x="1138" y="156" font-family="Stack Sans Notch" font-size="28" font-weight="300" fill="#ededed" text-anchor="start" style="font-feature-settings:&quot;tnum&quot; 1">84 210</text>
+<text x="1402" y="156" font-family="Inter" font-size="13" font-weight="400" fill="#ffffff4d" text-anchor="end" style="font-feature-settings:&quot;tnum&quot; 1">/ 200 000</text>
+<rect x="1138" y="172" width="264" height="4" fill="#ffffff14" stroke="#ffffff14" stroke-width="1"/>
+<rect x="1138" y="172" width="110.88" height="4" fill="#34e3a0" stroke="#ffffff14" stroke-width="1"/>
+<text x="1138" y="198" font-family="Geist Mono" font-size="10" font-weight="400" fill="#ffffff4d" text-anchor="start" letter-spacing="0.6">42 % · COMPACTION AT 85 %</text>
+<text x="1124" y="248" font-family="Geist Mono" font-size="10" font-weight="400" fill="#ffffff4d" text-anchor="start">/</text><text x="1134.0" y="248" font-family="Geist Mono" font-size="10" font-weight="500" fill="#ffffffb3" text-anchor="start" letter-spacing="0.48">FILES IN CWD</text><text x="1215.28" y="248" font-family="Geist Mono" font-size="10" font-weight="400" fill="#ffffff4d" text-anchor="start">/</text>
+<rect x="1124" y="266" width="292" height="34" fill="#ffffff03" stroke="#ffffff14" stroke-width="1"/>
+<text x="1136" y="287" font-family="Geist Mono" font-size="12" font-weight="400" fill="#ffffffb3" text-anchor="start">docs/design/2026-12-openscale/</text>
+<rect x="1124" y="300" width="292" height="34" fill="#ffffff03" stroke="#ffffff14" stroke-width="1"/>
+<text x="1136" y="321" font-family="Geist Mono" font-size="12" font-weight="400" fill="#ffffffb3" text-anchor="start">components/ChatWindow.tsx</text>
+<text x="1404" y="321" font-family="Geist Mono" font-size="10" font-weight="400" fill="#34e3a0" text-anchor="end">mod</text>
+<rect x="1124" y="334" width="292" height="34" fill="#ffffff03" stroke="#ffffff14" stroke-width="1"/>
+<text x="1136" y="355" font-family="Geist Mono" font-size="12" font-weight="400" fill="#ffffffb3" text-anchor="start">docs/spec.md</text>
+<text x="1404" y="355" font-family="Geist Mono" font-size="10" font-weight="400" fill="#34e3a0" text-anchor="end">mod</text>
+<rect x="1124" y="368" width="292" height="34" fill="#ffffff03" stroke="#ffffff14" stroke-width="1"/>
+<text x="1136" y="389" font-family="Geist Mono" font-size="12" font-weight="400" fill="#ffffffb3" text-anchor="start">lib/session-reader.ts</text>
+<text x="1124" y="430" font-family="Geist Mono" font-size="10" font-weight="400" fill="#ffffff4d" text-anchor="start">/</text><text x="1134.0" y="430" font-family="Geist Mono" font-size="10" font-weight="500" fill="#ffffffb3" text-anchor="start" letter-spacing="0.48">AGENT</text><text x="1169.92" y="430" font-family="Geist Mono" font-size="10" font-weight="400" fill="#ffffff4d" text-anchor="start">/</text>
+<rect x="1124" y="442" width="292" height="96" fill="#1a1a1a" stroke="#ffffff14" stroke-width="1"/>
+<circle cx="1140" cy="464" r="3" fill="#34e3a0"/>
+<text x="1152" y="468" font-family="Geist Mono" font-size="10" font-weight="500" fill="#34e3a0" text-anchor="start" letter-spacing="0.6">RUNNING</text>
+<text x="1140" y="492" font-family="Inter" font-size="12" font-weight="400" fill="#ffffff80" text-anchor="start">claude-sonnet-4.5 · high reasoning</text>
+<text x="1140" y="514" font-family="Geist Mono" font-size="11" font-weight="400" fill="#ffffff4d" text-anchor="start">started 14:31 · 4 tool calls</text>
+<line x1="44.5" y1="48" x2="51.5" y2="48" stroke="#ffffff" stroke-width="1"/><line x1="48" y1="44.5" x2="48" y2="51.5" stroke="#ffffff" stroke-width="1"/>
+<line x1="328.5" y1="48" x2="335.5" y2="48" stroke="#ffffff" stroke-width="1"/><line x1="332" y1="44.5" x2="332" y2="51.5" stroke="#ffffff" stroke-width="1"/>
+<line x1="1096.5" y1="48" x2="1103.5" y2="48" stroke="#ffffff" stroke-width="1"/><line x1="1100" y1="44.5" x2="1100" y2="51.5" stroke="#ffffff" stroke-width="1"/>
+</svg>

@@ -44,22 +44,29 @@ export function FrontmatterCard({ data }: FrontmatterCardProps) {
   const rows = entries.filter(([key]) => key !== tagKey && (key !== "title" || !title));
 
   return (
-    <div className="markdown-frontmatter">
-      {title && <div className="markdown-frontmatter-title">{title}</div>}
+    <div
+      className="markdown-frontmatter"
+      style={{ borderRadius: 0, background: "var(--bg-subtle)", padding: "12px 14px 10px", marginBottom: 16 }}
+    >
+      {title && <div className="markdown-frontmatter-title" style={{ fontFamily: "var(--font-display)", fontWeight: 300, fontSize: 20, lineHeight: 1.2, letterSpacing: "-0.2px" }}>{title}</div>}
       {tags.length > 0 && (
-        <div className="markdown-frontmatter-tags">
+        <div className="markdown-frontmatter-tags" style={{ marginTop: 8 }}>
           {tags.map((tag, index) => (
-            <span className="markdown-frontmatter-tag" key={`${tag}-${index}`}>
+            <span
+              className="markdown-frontmatter-tag"
+              key={`${tag}-${index}`}
+              style={{ borderRadius: 0, padding: "1px 7px", fontFamily: "var(--font-mono)", fontSize: 9.5, letterSpacing: "0.6px", textTransform: "uppercase", lineHeight: 1.5 }}
+            >
               {tag}
             </span>
           ))}
         </div>
       )}
       {rows.length > 0 && (
-        <dl className="markdown-frontmatter-rows">
+        <dl className="markdown-frontmatter-rows" style={{ fontSize: 12.5 }}>
           {rows.map(([key, value]) => (
             <div className="markdown-frontmatter-row" key={key}>
-              <dt>{key}</dt>
+              <dt style={{ fontFamily: "var(--font-mono)", fontSize: 10, letterSpacing: "0.4px", textTransform: "uppercase" }}>{key}</dt>
               <dd>{renderValue(value)}</dd>
             </div>
           ))}

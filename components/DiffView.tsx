@@ -37,8 +37,9 @@ const DIFFS_UNSAFE_CSS = `
   background-color: var(--bg);
   color: var(--text);
   font-family: var(--font-mono);
+  border-radius: 0;
   --diffs-font-family: var(--font-mono);
-  --diffs-font-size: 13px;
+  --diffs-font-size: 12.5px;
   --diffs-bg: var(--bg);
   --diffs-fg: var(--text);
   --diffs-fg-number: var(--text-dim);
@@ -99,7 +100,7 @@ function DiffView({ patch }: { patch: string }) {
 
   if (fileDiffs.length === 0) {
     return (
-      <div style={{ padding: "12px 16px", fontSize: 12, color: "var(--text-dim)", fontFamily: "var(--font-mono)" }}>
+      <div style={{ padding: "12px 16px", fontSize: 11, color: "var(--text-dim)", fontFamily: "var(--font-mono)", letterSpacing: "0.4px" }}>
         {t("i18n.noChanges")}
       </div>
     );

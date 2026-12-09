@@ -182,7 +182,7 @@ function SubagentDetail({
           onClick={onBack}
           title={t("subagents.back")}
           aria-label={t("subagents.back")}
-          style={{ display: "grid", placeItems: "center", width: 25, height: 25, padding: 0, border: "1px solid var(--border)", borderRadius: 6, background: "var(--bg)", color: "var(--text-muted)", cursor: "pointer", flexShrink: 0 }}
+          style={{ display: "grid", placeItems: "center", width: 25, height: 25, padding: 0, border: "1px solid var(--border)", borderRadius: 0, background: "var(--bg)", color: "var(--text-muted)", cursor: "pointer", flexShrink: 0 }}
         >
           <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M10.5 3 5.5 8l5 5" />
@@ -191,8 +191,8 @@ function SubagentDetail({
         <span style={{ width: 8, height: 8, marginTop: 6, borderRadius: "50%", background: color, boxShadow: `0 0 0 3px color-mix(in srgb, ${color} 12%, transparent)`, flexShrink: 0 }} />
         <div style={{ minWidth: 0, flex: 1 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-            <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", color: "var(--text)", fontSize: 12, fontWeight: 700 }}>{subagent.id}</span>
-            <span style={{ padding: "1px 5px", border: "1px solid var(--border)", borderRadius: 4, color: "var(--text-dim)", fontSize: 9 }}>{subagent.agent}</span>
+            <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", color: "var(--text)", fontFamily: "var(--font-mono)", fontSize: 11, fontWeight: 500 }}>{subagent.id}</span>
+            <span style={{ padding: "1px 5px", border: "1px solid var(--border)", borderRadius: 0, color: "var(--text-dim)", fontSize: 9 }}>{subagent.agent}</span>
           </div>
         </div>
       </div>
@@ -233,7 +233,7 @@ function SubagentDetail({
           </div>
         )}
         {transcriptError && (
-          <div role="status" style={{ marginTop: 8, padding: "7px 9px", border: "1px solid color-mix(in srgb, var(--warning) 35%, var(--border))", borderRadius: 6, color: "var(--warning)", fontSize: 9.5, overflowWrap: "anywhere" }}>
+          <div role="status" style={{ marginTop: 8, padding: "7px 9px", border: "1px solid color-mix(in srgb, var(--warning) 35%, var(--border))", borderRadius: 0, color: "var(--warning)", fontSize: 9.5, overflowWrap: "anywhere" }}>
             {t("subagents.transcriptUnavailable")}
           </div>
         )}
@@ -261,10 +261,10 @@ function SubagentRow({ subagent, selected, onSelect }: { subagent: SubagentSnaps
         rowGap: 2,
         alignItems: "center",
         width: "100%",
-        minHeight: 47,
+        minHeight: 44,
         padding: "6px 7px",
         border: selected ? "1px solid color-mix(in srgb, var(--accent) 38%, var(--border))" : "1px solid transparent",
-        borderRadius: 7,
+        borderRadius: 0,
         background: selected ? "color-mix(in srgb, var(--accent) 7%, var(--bg-hover))" : "transparent",
         color: "var(--text)",
         cursor: "pointer",
@@ -274,7 +274,7 @@ function SubagentRow({ subagent, selected, onSelect }: { subagent: SubagentSnaps
       <span style={{ gridRow: "1 / span 2", display: "grid", placeItems: "center", width: 18, height: 18 }}><SubagentStatusGlyph subagent={subagent} /></span>
       <span style={{ minWidth: 0, display: "flex", alignItems: "center", gap: 6 }}>
         <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", fontSize: 11, fontWeight: 650 }}>{subagent.id}</span>
-        <span style={{ padding: "1px 4px", border: "1px solid var(--border)", borderRadius: 4, color: "var(--text-dim)", fontSize: 8.5, lineHeight: 1.3 }}>{subagent.agent}</span>
+        <span style={{ padding: "1px 4px", border: "1px solid var(--border)", borderRadius: 0, color: "var(--text-dim)", fontSize: 8.5, lineHeight: 1.3 }}>{subagent.agent}</span>
       </span>
       <span style={{ color: "var(--text-dim)", fontSize: 9, fontVariantNumeric: "tabular-nums" }}>{formatSubagentDuration(progress?.durationMs)}</span>
       <span style={{ minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", color: progress?.retryState ? "var(--warning)" : active ? "var(--text-muted)" : color, fontSize: 9.5 }}>{activity}</span>
@@ -310,7 +310,7 @@ export function SubagentPanel({ sessionId, cwd, subagents, collapsible = true }:
       {collapsible && (
         <svg width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ transform: isCollapsed ? "none" : "rotate(90deg)", transition: "transform var(--duration-hover) var(--ease-standard)" }}><polyline points="3 2 7 5 3 8" /></svg>
       )}
-      <span style={{ fontSize: 10, fontWeight: 750, letterSpacing: "0.08em", textTransform: "uppercase" }}>{t("subagents.title")}</span>
+      <span style={{ fontSize: 10, fontWeight: 500, letterSpacing: "0.6px", textTransform: "uppercase" }}>{t("subagents.title")}</span>
       <span style={{ marginLeft: "auto", display: "inline-flex", alignItems: "center", gap: 7, fontSize: 9.5, fontVariantNumeric: "tabular-nums" }}>
         <span style={{ color: running.length > 0 ? "var(--accent)" : "var(--text-dim)" }}>{t("subagents.runningCount", { count: running.length })}</span>
         <span style={{ color: "var(--text-dim)" }}>{t("subagents.finishedCount", { count: finished.length })}</span>
@@ -340,24 +340,24 @@ export function SubagentPanel({ sessionId, cwd, subagents, collapsible = true }:
       ) : (
         <>
           {collapsible ? (
-            <button type="button" onClick={() => setCollapsed((current) => !current)} aria-expanded={!collapsed} style={headerStyle}>
+            <button type="button" onClick={() => setCollapsed((current) => !current)} aria-expanded={!collapsed} className="os-plate-strip" style={headerStyle}>
               {headerContent}
             </button>
           ) : (
-            <div style={headerStyle}>{headerContent}</div>
+            <div className="os-plate-strip" style={headerStyle}>{headerContent}</div>
           )}
 
           {!isCollapsed && (
             <div style={{ minHeight: 0, overflowY: "auto", padding: "7px 6px 8px" }}>
               {running.length > 0 && (
                 <div role="list" aria-label={t("subagents.running")}>
-                  <div style={{ padding: "0 7px 4px", color: "var(--accent)", fontSize: 9, fontWeight: 700, letterSpacing: "0.07em", textTransform: "uppercase" }}>{t("subagents.running")}</div>
+                  <div style={{ padding: "0 7px 4px", color: "var(--accent)", fontFamily: "var(--font-mono)", fontSize: 9, fontWeight: 500, letterSpacing: "0.6px", textTransform: "uppercase" }}>{t("subagents.running")}</div>
                   {running.map((subagent) => <SubagentRow key={subagent.id} subagent={subagent} selected={false} onSelect={() => setSelectedId(subagent.id)} />)}
                 </div>
               )}
               {finished.length > 0 && (
                 <div role="list" aria-label={t("subagents.history")} style={{ marginTop: running.length > 0 ? 8 : 0, paddingTop: running.length > 0 ? 8 : 0, borderTop: running.length > 0 ? "1px solid var(--border)" : "none" }}>
-                  <div style={{ padding: "0 7px 4px", color: "var(--text-dim)", fontSize: 9, fontWeight: 700, letterSpacing: "0.07em", textTransform: "uppercase" }}>{t("subagents.history")}</div>
+                  <div style={{ padding: "0 7px 4px", color: "var(--text-dim)", fontFamily: "var(--font-mono)", fontSize: 9, fontWeight: 500, letterSpacing: "0.6px", textTransform: "uppercase" }}>{t("subagents.history")}</div>
                   {finished.map((subagent) => <SubagentRow key={subagent.id} subagent={subagent} selected={false} onSelect={() => setSelectedId(subagent.id)} />)}
                 </div>
               )}
@@ -427,7 +427,7 @@ export function SubagentAgentButton({ sessionId, cwd, subagents, vibeWorkers = 0
           padding: 0,
           flexShrink: 0,
           border: `1px solid ${active ? "var(--accent)" : "var(--border)"}`,
-          borderRadius: 10,
+          borderRadius: 0,
           background: "var(--bg-hover)",
           color: active ? "var(--accent)" : "var(--text-muted)",
           cursor: "pointer",
@@ -441,7 +441,7 @@ export function SubagentAgentButton({ sessionId, cwd, subagents, vibeWorkers = 0
           style={{
             position: "absolute",
             inset: -3,
-            borderRadius: 13,
+            borderRadius: 0,
             boxShadow: "0 0 0 2px color-mix(in srgb, var(--accent) 45%, transparent)",
             pointerEvents: "none",
           }}
@@ -479,13 +479,14 @@ export function SubagentAgentButton({ sessionId, cwd, subagents, vibeWorkers = 0
             overflow: "hidden",
             outline: "none",
             border: "1px solid var(--border)",
-            borderRadius: 12,
+            borderRadius: 0,
+            boxShadow: "0 12px 32px -12px #000c",
             background: "var(--bg-panel)",
             color: "var(--text)",
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: 8, flexShrink: 0, padding: "4px 6px 4px 14px", borderBottom: "1px solid var(--border)" }}>
-            <DialogTitle style={{ flex: 1, minWidth: 0, fontSize: 11, fontWeight: 750, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--text-muted)" }}>
+          <div className="os-plate-strip" style={{ display: "flex", alignItems: "center", gap: 8, flexShrink: 0, padding: "4px 6px 4px 14px", borderBottom: "1px solid var(--border)" }}>
+            <DialogTitle className="os-eyebrow" style={{ flex: 1, minWidth: 0 }}>
               {t("subagents.title")}
             </DialogTitle>
             <button
@@ -493,7 +494,7 @@ export function SubagentAgentButton({ sessionId, cwd, subagents, vibeWorkers = 0
               onClick={() => setOpen(false)}
               title={t("i18n.close")}
               aria-label={t("i18n.close")}
-              style={{ display: "grid", placeItems: "center", width: 44, height: 44, padding: 0, border: "none", borderRadius: 8, background: "transparent", color: "var(--text-muted)", cursor: "pointer", flexShrink: 0 }}
+              style={{ display: "grid", placeItems: "center", width: 44, height: 44, padding: 0, border: "none", borderRadius: 0, background: "transparent", color: "var(--text-muted)", cursor: "pointer", flexShrink: 0 }}
             >
               <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true">
                 <path d="m4 4 8 8M12 4l-8 8" />

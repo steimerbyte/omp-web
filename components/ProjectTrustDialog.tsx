@@ -132,7 +132,7 @@ export function ProjectTrustDialog({
         />
         <DialogPrimitive.Content
           data-slot="dialog-content"
-          className="fixed top-1/2 left-1/2 z-50 flex w-auto max-w-none -translate-x-1/2 -translate-y-1/2 gap-0 rounded-none p-0 outline-none ring-0 sm:max-w-none"
+          className="os-corner-ticks fixed top-1/2 left-1/2 z-50 flex w-auto max-w-none -translate-x-1/2 -translate-y-1/2 gap-0 rounded-none p-0 outline-none ring-0 sm:max-w-none"
           style={{
             zIndex: TRUST_Z_INDEX,
             flexDirection: "column",
@@ -140,8 +140,9 @@ export function ProjectTrustDialog({
             maxWidth: "100%",
             overflow: "hidden",
             border: "1px solid var(--border)",
-            borderRadius: 8,
+            borderRadius: 0,
             background: "var(--bg-panel)",
+            boxShadow: "0 12px 32px -12px #000c",
           }}
           onEscapeKeyDown={blockWhileBusy}
           onPointerDownOutside={blockWhileBusy}
@@ -159,10 +160,10 @@ export function ProjectTrustDialog({
             focusFallbackAfterTriggerRemoval(restoreFocusAnchor);
           }}
         >
-          <div style={{ display: "flex", gap: 12, padding: "18px 18px 14px" }}>
+          <div className="os-plate-strip" style={{ padding: "0 18px", color: "var(--text-muted)" }}>
             <svg
-              width="20"
-              height="20"
+              width="13"
+              height="13"
               viewBox="0 0 24 24"
               fill="none"
               stroke="var(--warning)"
@@ -170,23 +171,23 @@ export function ProjectTrustDialog({
               strokeLinecap="round"
               strokeLinejoin="round"
               aria-hidden="true"
-              style={{ flexShrink: 0, marginTop: 1 }}
+              style={{ flexShrink: 0 }}
             >
               <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" />
               <path d="m9 12 2 2 4-4" />
             </svg>
+            {/* `asChild` haelt die vorhandenen `div`s und ihre Styles; Radix
+                haengt nur die `id` an, ueber die der Dialog beschriftet wird. */}
+            <DialogTitle asChild>
+              <div style={{ minWidth: 0, flex: 1, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                {t("trust.dialogTitle")}
+              </div>
+            </DialogTitle>
+          </div>
+          <div style={{ display: "flex", gap: 12, padding: "14px 18px" }}>
             <div style={{ minWidth: 0 }}>
-              {/* `asChild` haelt die vorhandenen `div`s und ihre Styles; Radix
-                  haengt nur die `id` an, ueber die der Dialog beschriftet wird.
-                  Vorher stand hier ein `aria-labelledby` auf eine fest
-                  geschriebene `id`. */}
-              <DialogTitle asChild>
-                <div style={{ fontSize: 15, fontWeight: 700, color: "var(--text)" }}>
-                  {t("trust.dialogTitle")}
-                </div>
-              </DialogTitle>
               <DialogDescription asChild>
-                <div style={{ marginTop: 7, fontSize: 12, lineHeight: 1.6, color: "var(--text-muted)" }}>
+                <div style={{ fontSize: 12.5, lineHeight: 1.6, color: "var(--text-muted)" }}>
                   {t("trust.dialogBody")}
                 </div>
               </DialogDescription>
@@ -196,8 +197,8 @@ export function ProjectTrustDialog({
                   marginTop: 10,
                   padding: "8px 10px",
                   border: "1px solid var(--border)",
-                  borderRadius: 5,
-                  background: "var(--bg)",
+                  borderRadius: 0,
+                  background: "var(--tool-bg)",
                   color: "var(--text)",
                   fontFamily: "var(--font-mono)",
                   fontSize: 11,
@@ -230,7 +231,7 @@ export function ProjectTrustDialog({
                 height: 32,
                 padding: "0 12px",
                 border: "1px solid var(--border)",
-                borderRadius: 5,
+                borderRadius: 0,
                 background: "transparent",
                 color: "var(--text-muted)",
                 cursor: busy ? "not-allowed" : "pointer",
@@ -243,17 +244,20 @@ export function ProjectTrustDialog({
               type="button"
               onClick={onConfirm}
               disabled={busy}
+              className="os-btn-primary"
               style={{
                 height: 32,
-                padding: "0 12px",
-                border: "1px solid var(--accent)",
-                borderRadius: 5,
-                background: "var(--accent)",
-                color: "var(--accent-fg, var(--bg))",
+                padding: "0 16px",
+                border: "none",
+                borderRadius: 0,
+                // Inline, damit der Hover der Utility die weisse Platte nicht
+                // auf --bg-selected umstellt (Text wuerde sonst unlesbar).
+                background: "var(--text)",
+                color: "var(--bg)",
                 cursor: busy ? "wait" : "pointer",
                 opacity: busy ? 0.7 : 1,
                 fontSize: 12,
-                fontWeight: 600,
+                fontWeight: 500,
               }}
             >
               {busy ? t("trust.trusting") : t("trust.trustProject")}

@@ -2,36 +2,55 @@
 @import "shadcn/tailwind.css";
 @import "tw-animate-css";
 
-/* Self-hosted Nothing typefaces (SIL OFL, licence files in public/fonts).
+/* Self-hosted OpenScale typefaces (SIL OFL, licence files in public/fonts).
    omp-web is a local tool and must not depend on a font CDN at build or at
-   runtime, so the WOFF2 files ship with the app. */
+   runtime, so the WOFF2 files ship with the app.
+   Stack Sans Notch 200-700 (variable) — display; Inter 100-900 (variable) —
+   body; Geist Mono — labels, code, numbers. */
 @font-face {
-  font-family: "Space Grotesk";
-  src: url("/fonts/space-grotesk.woff2") format("woff2");
-  font-weight: 300 700;
+  font-family: "Stack Sans Notch";
+  src: url("/fonts/stack-sans-notch-400.woff2") format("woff2");
+  font-weight: 200 700;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: "Space Mono";
-  src: url("/fonts/space-mono-400.woff2") format("woff2");
-  font-weight: 400;
+  font-family: "Stack Sans Notch";
+  src: url("/fonts/stack-sans-notch-latin-ext.woff2") format("woff2");
+  font-weight: 200 700;
   font-style: normal;
   font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
-  font-family: "Space Mono";
-  src: url("/fonts/space-mono-700.woff2") format("woff2");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: "Doto";
-  src: url("/fonts/doto.woff2") format("woff2");
+  font-family: "Inter";
+  src: url("/fonts/inter-variable.woff2") format("woff2");
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("/fonts/inter-latin-ext.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/fonts/geist-mono-400.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/fonts/geist-mono-latin-ext.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 @custom-variant dark (&:is(.dark *));
@@ -62,8 +81,9 @@
   --color-warning: var(--warning);
   --color-violet: var(--violet);
   --font-mono-font: var(--font-mono);
-  --font-body: 'Space Grotesk', 'DM Sans', system-ui, sans-serif;
-  --font-display: 'Doto', 'Space Mono', monospace;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-display: "Stack Sans Notch", "Inter", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 /* ---------------------------------------------------------------------------
@@ -106,6 +126,7 @@
   --bg-hover: #c2c6dd;
   --bg-selected: #b5bad5;
   --border: #a4aac9;
+  --border-strong: #8b91b5;
   --text: #292b45;
   --text-muted: #414765;
   /* Dim is still text (11-px labels) and doubles as the file-icon colour, so it
@@ -140,6 +161,11 @@
      colour (that mapper knows accent, success, error and warning only), so an
      imported theme keeps the application value. */
   --violet: #555e88;
+  /* OpenScale instrument marks: hairline crosshairs and corner ticks.
+     Declared in both theme blocks because they are geometry, like `--violet`.
+     Dark uses pure white ink (the one place that is not --text); light uses
+     the label grey so the marks stay visible on stone. */
+  --mark-ink: #6f6862;
   /* Geometry, not colour, but declared in both blocks for the same reason as
      `--violet`: a value that exists in one theme only would be invisible in
      the other. The scale is Noctalia's — radii 3/6/9/12, of which the two
@@ -151,8 +177,8 @@
      `4` for the 24/28-px tree and dialog rows, `1` for hairline bars, `0`
      for flush edges, `14` and `999` for the composer bar and the pills.
      Held by lib/theme-tokens.test.mjs. */
-  --radius-control: 6px;
-  --radius-panel: 12px;
+  --radius-control: 0px;
+  --radius-panel: 0px;
   --duration-hover: 100ms;
 
   /* Die Taktung der Bewegung, gespiegelt aus `components/motion/animations.ts`.
@@ -183,33 +209,38 @@
 
 html.dark {
   color-scheme: dark;
-  /* Noctalia dark, the builtin theme's raw values. */
-  --bg: #15162e;
-  --bg-panel: #20213d;
-  --bg-hover: #27284a;
-  --bg-selected: #2e2f58;
-  --border: #3e4166;
-  --text: #ece9f4;
-  --text-muted: #a5a7c6;
-  --text-dim: #8c8eac;      /* derived: variant darkened to 5.5:1 on --bg */
-  --accent: #f7e9a8;
-  --accent-fg: #302c1e;     /* Noctalia `on_primary` */
-  --accent-hover: #f9f0c2;  /* derived: 30 % white into primary */
-  --user-bg: #1a1b35;
-  --assistant-bg: #15162e;
-  --tool-bg: #171831;
-  --bg-subtle: rgba(236,233,244,0.06);
-  --success: #a0ddc0;
-  --danger: #ed8296;
-  --warning: #f4c5a2;       /* derived: 35 % error into primary */
-  --git-modified: #f4c5a2;
-  --git-added: #a0ddc0;
-  --git-deleted: #ed8296;
-  --git-renamed: #a5a7c6;
+  /* OpenScale instrument-panel palette (docs/design/2026-12-openscale).
+     Ground #08090b (page) / #121212 (panels), white-alpha elevation, mint
+     #34e3a0 as the single accent. Borders are the 6-digit equivalent of
+     8 % / 16 % white so theme-contrast.test.mjs can parse them. */
+  --bg: #08090b;
+  --bg-panel: #121212;
+  --bg-hover: #1a1a1a;
+  --bg-selected: #222222;
+  --border: #252525;          /* 8 % white on --bg-panel */
+  --border-strong: #383838;   /* 16 % white on --bg-panel */
+  --text: #ededed;
+  --text-muted: #8a8a8a;      /* ~50 % white, 6-digit so the contrast test parses it */
+  --text-dim: #7a7a7a;        /* ~30 % white, decoration/labels only */
+  --accent: #34e3a0;
+  --accent-fg: #04140d;       /* ink on the mint fill */
+  --accent-hover: #25c98a;
+  --user-bg: #0c0c0c;
+  --assistant-bg: #08090b;
+  --tool-bg: #0c0c0c;
+  --bg-subtle: rgba(237,237,237,0.04);
+  --success: #34e3a0;
+  --danger: #ff6b6b;
+  --warning: #f5b14b;
+  --git-modified: #f5b14b;
+  --git-added: #34e3a0;
+  --git-deleted: #ff6b6b;
+  --git-renamed: #8a8a8a;
   --violet: #b3b8ed;
+  --mark-ink: #ffffff;
   /* Same geometry as the light theme; see the long note in `:root`. */
-  --radius-control: 6px;
-  --radius-panel: 12px;
+  --radius-control: 0px;
+  --radius-panel: 0px;
   --duration-hover: 100ms;
 }
 
@@ -388,7 +419,7 @@ body {
   --s-md: 12px;
   --s-lg: 16px;
   --pad: 14px;
-  --font-mono: 'Space Mono', 'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'Noto Sans Mono', 'DejaVu Sans Mono', Consolas, 'Liberation Mono', 'PingFang SC', 'Microsoft YaHei', monospace;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, "DejaVu Sans Mono", Consolas, "Liberation Mono", "PingFang SC", "Microsoft YaHei", monospace;
 }
 
 pre, code {
@@ -1659,8 +1690,8 @@ html.dark .chat-session-column::before {
   color: var(--text);
 }
 .app-rail-button[aria-pressed="true"] {
-  background: var(--bg-selected);
-  border-color: var(--accent);
+  background: var(--bg-subtle);
+  box-shadow: inset 3px 0 0 var(--accent);
   color: var(--accent);
 }
 .app-rail-button:disabled {
@@ -2281,7 +2312,7 @@ html[data-omp-animations="off"] .omp-thinking-dot.is-live {
   --sidebar-accent-foreground: var(--text);
   --sidebar-border: var(--border);
   --sidebar-ring: var(--accent);
-  --radius: 0.5rem;
+  --radius: 0rem;
   --font-sans: var(--font-body);
 }
 
@@ -2385,6 +2416,178 @@ html[data-omp-animations="off"] .omp-thinking-dot.is-live {
   .right-panel-container.right-panel-open,
   .right-panel-overlay-backdrop,
   .right-panel-overlay-backdrop.is-open {
+    transition: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   OpenScale instrument-panel utilities (2026-12 redesign)
+   ---------------------------------------------------------------------------
+   The grammar from docs/design/2026-12-openscale/DESIGN.md, as reusable
+   classes so components do not re-invent the marks:
+
+   - `.os-crosshair`      7×7 plus mark, drawn on a corner (position: relative)
+   - `.os-corner-ticks`   4px L-brackets on all four corners, 8px on hover
+   - `.os-plate-strip`    32–36px panel head: white-alpha fill, hairline bottom,
+                          mono uppercase label
+   - `.os-eyebrow`        `// LABEL //` mono micro-label, uppercase, +0.48px
+   - `.os-wafer`          the one iridescent gradient per screen, blurred,
+                          low opacity, breathing on a 26s loop
+   - `.os-btn-primary`    the stepped white plate (3px staircase), ink text
+   - `.os-live-dot`       6px mint dot with an opacity pulse
+   - `.os-num`            tabular numerals for every metric
+
+   All marks are 1px, one ink (--mark-ink), pointer-events: none. Reduced
+   motion kills the wafer breathe and the dot pulse. */
+
+.os-crosshair {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--mark-ink), var(--mark-ink)) 50% 50% / 7px 1px no-repeat,
+    linear-gradient(var(--mark-ink), var(--mark-ink)) 50% 50% / 1px 7px no-repeat;
+}
+.os-crosshair-tl { top: -4px; left: -4px; }
+.os-crosshair-tr { top: -4px; right: -4px; }
+.os-crosshair-bl { bottom: -4px; left: -4px; }
+.os-crosshair-br { bottom: -4px; right: -4px; }
+
+.os-corner-ticks {
+  position: relative;
+  border-radius: 0;
+}
+.os-corner-ticks::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  --os-tick: linear-gradient(var(--mark-ink), var(--mark-ink));
+  --os-tick-len: 4px;
+  background:
+    var(--os-tick) 0    0    / var(--os-tick-len) 1px no-repeat,
+    var(--os-tick) 0    0    / 1px var(--os-tick-len) no-repeat,
+    var(--os-tick) 100% 0    / var(--os-tick-len) 1px no-repeat,
+    var(--os-tick) 100% 0    / 1px var(--os-tick-len) no-repeat,
+    var(--os-tick) 0    100% / var(--os-tick-len) 1px no-repeat,
+    var(--os-tick) 0    100% / 1px var(--os-tick-len) no-repeat,
+    var(--os-tick) 100% 100% / var(--os-tick-len) 1px no-repeat,
+    var(--os-tick) 100% 100% / 1px var(--os-tick-len) no-repeat;
+  transition: --os-tick-len var(--duration-enter) var(--ease-standard);
+}
+.os-corner-ticks:hover::after {
+  --os-tick-len: 8px;
+}
+
+.os-plate-strip {
+  display: flex;
+  align-items: center;
+  gap: var(--s-sm);
+  height: 34px;
+  padding: 0 var(--s-md);
+  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.os-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.os-eyebrow::before { content: "// "; color: var(--text-dim); }
+.os-eyebrow::after { content: " //"; color: var(--text-dim); }
+
+.os-wafer {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 50%;
+  filter: blur(56px);
+  opacity: 0.16;
+  background: linear-gradient(
+    100deg,
+    #2b4bd8 0%,
+    #3d9a92 22%,
+    #b9d48a 44%,
+    #e7c35a 66%,
+    #c7783f 84%,
+    #a33a3a 100%
+  );
+  animation: os-wafer-breathe 26s var(--ease-standard) infinite;
+}
+@keyframes os-wafer-breathe {
+  0%, 100% { transform: scale(1); opacity: 0.16; }
+  50% { transform: scale(1.06); opacity: 0.2; }
+}
+
+.os-btn-primary {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 20px;
+  border: none;
+  border-radius: 0;
+  background: var(--text);
+  color: var(--bg);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.16px;
+  cursor: pointer;
+  clip-path: polygon(
+    3px 0, calc(100% - 3px) 0,
+    calc(100% - 3px) 1px, calc(100% - 2px) 1px,
+    calc(100% - 2px) 2px, calc(100% - 1px) 2px,
+    calc(100% - 1px) 3px, 100% 3px,
+    100% calc(100% - 3px), calc(100% - 1px) calc(100% - 3px),
+    calc(100% - 1px) calc(100% - 2px), calc(100% - 2px) calc(100% - 2px),
+    calc(100% - 2px) calc(100% - 1px), calc(100% - 3px) calc(100% - 1px),
+    calc(100% - 3px) 100%, 3px 100%,
+    3px calc(100% - 1px), 2px calc(100% - 1px),
+    2px calc(100% - 2px), 1px calc(100% - 2px),
+    1px calc(100% - 3px), 0 calc(100% - 3px), 0 3px,
+    1px 3px, 1px 2px, 2px 2px, 2px 1px, 3px 1px
+  );
+  transition: background-color var(--duration-enter) var(--ease-standard);
+}
+.os-btn-primary:hover { background: color-mix(in srgb, var(--text) 88%, var(--bg)); }
+.os-btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.os-live-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: os-live-pulse 2s var(--ease-standard) infinite;
+}
+@keyframes os-live-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+.os-num {
+  font-feature-settings: "lnum" 1, "tnum" 1;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .os-wafer,
+  .os-live-dot {
+    animation: none;
+  }
+  .os-corner-ticks::after {
     transition: none;
   }
 }

@@ -124,21 +124,59 @@ const inputStyle = {
   width: "100%",
   minWidth: 0,
   padding: "6px 8px",
-  fontSize: 13,
-  fontFamily: "inherit",
+  fontSize: 12,
+  fontFamily: "var(--font-mono)",
   color: "var(--text)",
   background: "var(--bg)",
   border: "1px solid var(--border)",
-  borderRadius: 7,
+  borderRadius: 0,
   boxSizing: "border-box" as const,
 };
 
 const labelStyle = {
   display: "block",
-  fontSize: 11,
+  fontSize: 9.5,
+  fontFamily: "var(--font-mono)",
+  letterSpacing: "0.6px",
+  textTransform: "uppercase" as const,
   color: "var(--text-muted)",
   marginBottom: 4,
 };
+
+/** Ein Handlungsknopf der Zeile oder des Dialogs: Haarlinie, Inter 500. */
+const ghostButton = {
+  height: 26,
+  padding: "0 10px",
+  fontSize: 11,
+  fontFamily: "var(--font-body, inherit)",
+  cursor: "pointer",
+  border: "1px solid var(--border)",
+  background: "none",
+  color: "var(--text-muted)",
+  borderRadius: 0,
+} as const;
+
+/** Der Primaerknopf: weisse Platte, Tinte, Radius 0. */
+const primaryPlate = {
+  height: 32,
+  padding: "0 16px",
+  fontSize: 12,
+  fontWeight: 500,
+  fontFamily: "var(--font-body, inherit)",
+  cursor: "pointer",
+  border: "none",
+  background: "var(--text)",
+  color: "var(--bg)",
+  borderRadius: 0,
+} as const;
+
+/** Loeschen ist eine Fehlerflaeche (12 % Rot + Haarlinie), keine rote Platte. */
+const dangerPlate = {
+  ...ghostButton,
+  color: "var(--danger)",
+  border: "1px solid color-mix(in srgb, var(--danger) 45%, transparent)",
+  background: "color-mix(in srgb, var(--danger) 12%, transparent)",
+} as const;
 
 export function ScheduledTasksView({ onOpenSession }: {
   /**
@@ -279,26 +317,19 @@ export function ScheduledTasksView({ onOpenSession }: {
           alignItems: "center",
           gap: 12,
           flexWrap: "wrap",
-          padding: "12px 16px",
+          padding: "14px 20px",
           borderBottom: "1px solid var(--border)",
+          background: "var(--bg-subtle)",
           flexShrink: 0,
         }}
       >
-        <h1 style={{ margin: 0, fontSize: 15, fontWeight: 600 }}>{t("scheduled.title")}</h1>
+        <h1 style={{ margin: 0, fontFamily: "var(--font-display)", fontSize: 20, fontWeight: 300, letterSpacing: "-0.2px" }}>{t("scheduled.title")}</h1>
         <button
           type="button"
           onClick={() => { setActionError(null); setDialog({ mode: "create" }); }}
           style={{
             marginLeft: "auto",
-            padding: "6px 12px",
-            fontSize: 12,
-            fontWeight: 550,
-            fontFamily: "inherit",
-            cursor: "pointer",
-            border: "1px solid var(--accent)",
-            background: "var(--accent)",
-            color: "var(--bg)",
-            borderRadius: 7,
+            ...primaryPlate,
           }}
         >
           {t("scheduled.newTask")}
@@ -306,12 +337,12 @@ export function ScheduledTasksView({ onOpenSession }: {
       </header>
 
       {actionError ? (
-        <p style={{ margin: 0, padding: "8px 16px", fontSize: 12, color: "var(--danger)" }} role="alert">
+        <p style={{ margin: 0, padding: "8px 20px", fontFamily: "var(--font-mono)", fontSize: 10.5, color: "var(--danger)", borderBottom: "1px solid color-mix(in srgb, var(--danger) 40%, transparent)", background: "color-mix(in srgb, var(--danger) 8%, transparent)" }} role="alert">
           {actionError}
         </p>
       ) : null}
 
-      <div style={{ flex: "1 1 auto", minHeight: 0, overflowY: "auto", padding: 16 }}>
+      <div style={{ flex: "1 1 auto", minHeight: 0, overflowY: "auto", padding: 20 }}>
         {error && list === null ? (
           <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
             <p style={{ margin: 0, fontSize: 13, color: "var(--danger)" }} role="alert">
@@ -320,36 +351,28 @@ export function ScheduledTasksView({ onOpenSession }: {
             <button
               type="button"
               onClick={() => void reload()}
-              style={{
-                padding: "4px 10px",
-                fontSize: 12,
-                fontFamily: "inherit",
-                cursor: "pointer",
-                border: "1px solid var(--border)",
-                background: "none",
-                color: "var(--text)",
-                borderRadius: 6,
-              }}
+              style={ghostButton}
             >
               {t("scheduled.retry")}
             </button>
           </div>
         ) : list === null ? (
-          <p style={{ margin: 0, fontSize: 13, color: "var(--text-muted)" }}>{t("scheduled.loading")}</p>
+          <p style={{ margin: 0, fontFamily: "var(--font-mono)", fontSize: 11, color: "var(--text-muted)" }}>{t("scheduled.loading")}</p>
         ) : list.length === 0 ? (
           <>
-            <p style={{ margin: 0, fontSize: 14, fontWeight: 550 }}>{t("scheduled.empty")}</p>
+            <p style={{ margin: 0, fontFamily: "var(--font-display)", fontSize: 18, fontWeight: 300 }}>{t("scheduled.empty")}</p>
             <p style={{ margin: "6px 0 0", fontSize: 12, color: "var(--text-muted)", maxWidth: "60ch", lineHeight: 1.5 }}>
               {t("scheduled.emptyHint")}
             </p>
           </>
         ) : (
-          <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 8 }}>
-            {list.map((task) => (
+          <ul style={{ listStyle: "none", margin: 0, padding: 0, border: "1px solid var(--border)", background: "var(--bg-panel)" }}>
+            {list.map((task, index) => (
               <TaskRow
                 key={task.id}
                 task={task}
                 nowMs={nowMs}
+                first={index === 0}
                 onToggle={() => void toggleEnabled(task)}
                 onEdit={() => { setActionError(null); setDialog({ mode: "edit", task }); }}
                 onRunNow={() => void handleRunNow(task)}
@@ -396,9 +419,11 @@ export function ScheduledTasksView({ onOpenSession }: {
 }
 
 /** Eine Zeile der Liste. */
-function TaskRow({ task, nowMs, onToggle, onEdit, onRunNow, running, runError, runCwd, onOpenSession }: {
+function TaskRow({ task, nowMs, first, onToggle, onEdit, onRunNow, running, runError, runCwd, onOpenSession }: {
   task: ScheduledTaskView;
   nowMs: number;
+  /** Die erste Zeile der Platte traegt keinen Trenner. */
+  first: boolean;
   onToggle: () => void;
   onEdit: () => void;
   onRunNow: () => void;
@@ -417,28 +442,28 @@ function TaskRow({ task, nowMs, onToggle, onEdit, onRunNow, running, runError, r
   return (
     <li
       style={{
-        border: "1px solid var(--border)",
-        borderRadius: 9,
-        padding: "10px 12px",
-        background: "var(--bg-panel)",
+        borderTop: first ? "none" : "1px solid var(--border)",
+        padding: "12px 14px",
+        background: "none",
         display: "flex",
         flexDirection: "column",
-        gap: 6,
+        gap: 7,
       }}
     >
-      <div style={{ display: "flex", alignItems: "baseline", gap: 8, flexWrap: "wrap" }}>
-        <span style={{ fontSize: 13, fontWeight: 600 }}>{task.name}</span>
-        <span style={{ fontSize: 12, color: "var(--text-muted)" }}>{describeIn(describeSchedule(task.cron), t)}</span>
+      <div style={{ display: "flex", alignItems: "baseline", gap: 10, flexWrap: "wrap" }}>
+        <span style={{ fontSize: 13, fontWeight: 500 }}>{task.name}</span>
+        <span style={{ fontFamily: "var(--font-mono)", fontSize: 10.5, color: "var(--text-muted)" }}>{describeIn(describeSchedule(task.cron), t)}</span>
         {!task.enabled ? (
           <span
             style={{
-              fontSize: 10,
+              fontFamily: "var(--font-mono)",
+              fontSize: 9,
               textTransform: "uppercase",
-              letterSpacing: "0.04em",
+              letterSpacing: "0.6px",
               color: "var(--text-dim)",
               border: "1px solid var(--border)",
-              borderRadius: 999,
-              padding: "1px 7px",
+              borderRadius: 0,
+              padding: "1px 6px",
             }}
           >
             {t("scheduled.disable")}
@@ -446,8 +471,8 @@ function TaskRow({ task, nowMs, onToggle, onEdit, onRunNow, running, runError, r
         ) : null}
       </div>
 
-      <div style={{ display: "flex", gap: 16, flexWrap: "wrap", fontSize: 12, color: "var(--text-muted)" }}>
-        <span>
+      <div style={{ display: "flex", gap: 18, flexWrap: "wrap", fontFamily: "var(--font-mono)", fontSize: 10.5, color: "var(--text-muted)", lineHeight: 1.5 }}>
+        <span className="os-num">
           {t("scheduled.nextRun")}:{" "}
           {nextRun === null
             ? task.enabled
@@ -460,7 +485,7 @@ function TaskRow({ task, nowMs, onToggle, onEdit, onRunNow, running, runError, r
               : t("scheduled.noNextRun")
             : `${relativeTime(nextRun, nowMs, t)} · ${absoluteTime(nextRun)}`}
         </span>
-        <span>
+        <span className="os-num">
           {t("scheduled.lastRun")}:{" "}
           {lastRunMs === null ? t("scheduled.neverRun") : `${relativeTime(lastRunMs, nowMs, t)} · ${absoluteTime(lastRunMs)}`}
           {task.lastRunStatus === "ok"
@@ -473,10 +498,12 @@ function TaskRow({ task, nowMs, onToggle, onEdit, onRunNow, running, runError, r
             Verzeichnis laeuft das" ist die Frage, die man sich beim Ansehen
             einer Liste stellt, und die Antwort darf nicht zwei Klicks
             entfernt sein. */}
-        <span style={{ fontFamily: "var(--font-mono, monospace)", fontSize: 11 }}>{runCwd}</span>
+        <span style={{ color: "var(--text-dim)" }}>{runCwd}</span>
       </div>
 
       <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+        {/* Der Schalter ist eine Zelle, kein Pill: Haarlinie, Mono-Label,
+            Mint nur als Signal „laeuft". */}
         <button
           type="button"
           role="switch"
@@ -487,21 +514,24 @@ function TaskRow({ task, nowMs, onToggle, onEdit, onRunNow, running, runError, r
             display: "inline-flex",
             alignItems: "center",
             gap: 6,
-            padding: "3px 9px",
-            fontSize: 11,
-            fontFamily: "inherit",
+            height: 24,
+            padding: "0 9px",
+            fontSize: 9.5,
+            fontFamily: "var(--font-mono)",
+            letterSpacing: "0.6px",
+            textTransform: "uppercase",
             cursor: "pointer",
             border: "1px solid var(--border)",
-            background: task.enabled ? "color-mix(in srgb, var(--accent) 18%, transparent)" : "none",
+            background: task.enabled ? "color-mix(in srgb, var(--accent) 12%, transparent)" : "none",
             color: task.enabled ? "var(--text)" : "var(--text-muted)",
-            borderRadius: 999,
+            borderRadius: 0,
           }}
         >
           <span
             aria-hidden="true"
             style={{
-              width: 7,
-              height: 7,
+              width: 6,
+              height: 6,
               borderRadius: "50%",
               background: task.enabled ? "var(--accent)" : "var(--text-dim)",
             }}
@@ -512,16 +542,7 @@ function TaskRow({ task, nowMs, onToggle, onEdit, onRunNow, running, runError, r
         <button
           type="button"
           onClick={onEdit}
-          style={{
-            padding: "3px 9px",
-            fontSize: 11,
-            fontFamily: "inherit",
-            cursor: "pointer",
-            border: "1px solid var(--border)",
-            background: "none",
-            color: "var(--text-muted)",
-            borderRadius: 6,
-          }}
+          style={ghostButton}
         >
           {t("scheduled.edit")}
         </button>
@@ -534,17 +555,16 @@ function TaskRow({ task, nowMs, onToggle, onEdit, onRunNow, running, runError, r
           disabled={running}
           aria-busy={running}
           style={{
-            padding: "3px 9px",
-            fontSize: 11,
-            fontFamily: "inherit",
+            ...ghostButton,
+            display: "inline-flex",
+            alignItems: "center",
+            gap: 6,
             cursor: running ? "default" : "pointer",
-            border: "1px solid var(--border)",
-            background: "none",
             color: running ? "var(--text-dim)" : "var(--text-muted)",
-            borderRadius: 6,
             opacity: running ? 0.7 : 1,
           }}
         >
+          {running ? <span aria-hidden="true" className="os-live-dot" /> : null}
           {running ? t("scheduled.running") : t("scheduled.runNow")}
         </button>
 
@@ -552,16 +572,7 @@ function TaskRow({ task, nowMs, onToggle, onEdit, onRunNow, running, runError, r
           <button
             type="button"
             onClick={() => onOpenSession(task.lastRunSessionId!)}
-            style={{
-              padding: "3px 9px",
-              fontSize: 11,
-              fontFamily: "inherit",
-              cursor: "pointer",
-              border: "1px solid var(--border)",
-              background: "none",
-              color: "var(--color-blue, var(--accent))",
-              borderRadius: 6,
-            }}
+            style={{ ...ghostButton, color: "var(--text)", textDecoration: "underline", textUnderlineOffset: 3, textDecorationColor: "var(--border-strong)" }}
           >
             {t("scheduled.openLastRun")}
           </button>
@@ -569,7 +580,7 @@ function TaskRow({ task, nowMs, onToggle, onEdit, onRunNow, running, runError, r
       </div>
 
       {runError ? (
-        <p style={{ margin: 0, fontSize: 11, color: "var(--warning)" }} role="alert">
+        <p style={{ margin: 0, fontFamily: "var(--font-mono)", fontSize: 10.5, color: "var(--warning)" }} role="alert">
           {runError}
         </p>
       ) : null}
@@ -789,6 +800,7 @@ function TaskDialog({ task, busy, error, onCancel, onSave, onDelete, home, folde
           display: "flex",
           flexDirection: "column",
           overflow: "hidden",
+          borderRadius: 0,
         }}
       >
         <form
@@ -797,7 +809,7 @@ function TaskDialog({ task, busy, error, onCancel, onSave, onDelete, home, folde
           style={{ display: "flex", flexDirection: "column", minHeight: 0, flex: "1 1 auto" }}
         >
           <DialogHeader style={{ flexShrink: 0 }}>
-            <DialogTitle style={{ fontSize: 15, color: "var(--text)" }}>
+            <DialogTitle style={{ fontFamily: "var(--font-display)", fontSize: 18, fontWeight: 300, color: "var(--text)" }}>
               {task ? t("scheduled.editTask") : t("scheduled.newTask")}
             </DialogTitle>
             <DialogDescription style={{ fontSize: 12, color: "var(--text-muted)" }}>
@@ -846,13 +858,13 @@ function TaskDialog({ task, busy, error, onCancel, onSave, onDelete, home, folde
                     aria-pressed={cron.trim() === preset.cron}
                     style={{
                       padding: "3px 9px",
-                      fontSize: 11,
-                      fontFamily: "inherit",
+                      fontSize: 10.5,
+                      fontFamily: "var(--font-mono)",
                       cursor: "pointer",
                       border: "1px solid var(--border)",
-                      background: cron.trim() === preset.cron ? "color-mix(in srgb, var(--accent) 16%, transparent)" : "none",
+                      background: cron.trim() === preset.cron ? "var(--bg-selected)" : "none",
                       color: "var(--text)",
-                      borderRadius: 999,
+                      borderRadius: 0,
                     }}
                   >
                     {t(`scheduled.${preset.labelKey}`)}
@@ -1058,7 +1070,7 @@ function TaskDialog({ task, busy, error, onCancel, onSave, onDelete, home, folde
           >
             {confirmingDelete ? (
               <>
-                <div style={{ flexBasis: "100%", marginBottom: 2, fontSize: 12, fontWeight: 550, color: "var(--danger)" }}>
+                <div style={{ flexBasis: "100%", marginBottom: 2, fontFamily: "var(--font-mono)", fontSize: 10, letterSpacing: "0.4px", color: "var(--danger)" }}>
                   {t("scheduled.deleteConfirm", { name: task?.name?.trim() || t("scheduled.title") })}
                 </div>
                 <div style={{ display: "flex", gap: 8, marginLeft: "auto", flexShrink: 0 }}>
@@ -1066,16 +1078,7 @@ function TaskDialog({ task, busy, error, onCancel, onSave, onDelete, home, folde
                     type="button"
                     onClick={() => setConfirmingDelete(false)}
                     disabled={busy}
-                    style={{
-                      padding: "6px 12px",
-                      fontSize: 12,
-                      fontFamily: "inherit",
-                      cursor: busy ? "not-allowed" : "pointer",
-                      border: "1px solid var(--border)",
-                      background: "none",
-                      color: "var(--text-muted)",
-                      borderRadius: 7,
-                    }}
+                    style={{ ...ghostButton, cursor: busy ? "not-allowed" : "pointer" }}
                   >
                     {t("scheduled.cancel")}
                   </button>
@@ -1083,18 +1086,7 @@ function TaskDialog({ task, busy, error, onCancel, onSave, onDelete, home, folde
                     type="button"
                     onClick={() => { setConfirmingDelete(false); if (task) void onDelete(task.id); }}
                     disabled={busy}
-                    style={{
-                      padding: "6px 12px",
-                      fontSize: 12,
-                      fontWeight: 550,
-                      fontFamily: "inherit",
-                      cursor: busy ? "not-allowed" : "pointer",
-                      border: "1px solid var(--danger)",
-                      background: "var(--danger)",
-                      color: "var(--bg)",
-                      borderRadius: 7,
-                      opacity: busy ? 0.6 : 1,
-                    }}
+                    style={{ ...dangerPlate, cursor: busy ? "not-allowed" : "pointer", opacity: busy ? 0.6 : 1 }}
                   >
                     {t("scheduled.deleteTask")}
                   </button>
@@ -1107,17 +1099,7 @@ function TaskDialog({ task, busy, error, onCancel, onSave, onDelete, home, folde
                     type="button"
                     onClick={() => setConfirmingDelete(true)}
                     disabled={busy}
-                    style={{
-                      flexShrink: 0,
-                      padding: "6px 12px",
-                      fontSize: 12,
-                      fontFamily: "inherit",
-                      cursor: busy ? "not-allowed" : "pointer",
-                      border: "1px solid var(--danger)",
-                      background: "none",
-                      color: "var(--danger)",
-                      borderRadius: 7,
-                    }}
+                    style={{ ...dangerPlate, flexShrink: 0, background: "none", cursor: busy ? "not-allowed" : "pointer" }}
                   >
                     {t("scheduled.deleteTask")}
                   </button>
@@ -1127,34 +1109,14 @@ function TaskDialog({ task, busy, error, onCancel, onSave, onDelete, home, folde
                   <button
                     type="button"
                     onClick={onCancel}
-                    style={{
-                      padding: "6px 12px",
-                      fontSize: 12,
-                      fontFamily: "inherit",
-                      cursor: "pointer",
-                      border: "1px solid var(--border)",
-                      background: "none",
-                      color: "var(--text-muted)",
-                      borderRadius: 7,
-                    }}
+                    style={ghostButton}
                   >
                     {t("scheduled.cancel")}
                   </button>
                   <button
                     type="submit"
                     disabled={!canSave}
-                    style={{
-                      padding: "6px 12px",
-                      fontSize: 12,
-                      fontWeight: 550,
-                      fontFamily: "inherit",
-                      cursor: canSave ? "pointer" : "not-allowed",
-                      border: "1px solid var(--accent)",
-                      background: "var(--accent)",
-                      color: "var(--bg)",
-                      borderRadius: 7,
-                      opacity: canSave ? 1 : 0.6,
-                    }}
+                    style={{ ...primaryPlate, cursor: canSave ? "pointer" : "not-allowed", opacity: canSave ? 1 : 0.6 }}
                   >
                     {busy ? t("scheduled.saving") : t("scheduled.save")}
                   </button>

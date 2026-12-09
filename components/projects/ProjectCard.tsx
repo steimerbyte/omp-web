@@ -1,5 +1,3 @@
-"use client";
-
 import { Enter } from "@/components/motion/Enter";
 import { Trash } from "lucide-react";
 import { Pressable } from "@/components/motion/Pressable";
@@ -14,45 +12,28 @@ type Translate = (key: string, params?: TranslationParams) => string;
 /**
  * The height of one card, in pixels.
  *
- * It lives here rather than in `ProjectGrid` because the card is what has
- * this height: `ProjectGridSkeleton` imports it to reserve the same box, so
- * the placeholder and the card cannot drift apart by construction rather
- * than by agreement.
- *
- * `minHeight`, not `height`. Every row inside the card is `white-space:
- * nowrap`, so the natural height is the same at every viewport — measured
- * 2026-10-21 at 320x800, 390x844, 768x1024 and 1440x900: 191px, all four.
- * A floor reserves that box and still lets a card grow if its content ever
- * needs more, which a fixed height would clip.
+ * `ProjectGridSkeleton` imports it to reserve the same box, so the placeholder
+ * and the card cannot drift apart by construction. `minHeight`, not `height`:
+ * a floor reserves the box and still lets a card grow if its content needs
+ * more.
  */
 export const PROJECT_CARD_HEIGHT = 191;
 
 /**
- * One project card.
+ * One project card, as an OpenScale plate: plate-strip head with the priority
+ * in mono and a status dot, then name, branch, metrics, path and footer.
  *
- * ### The status rail, and why it is a rail
+ * Priority and status stay two separate signals. Priority names the category
+ * in the plate strip; status is the dot (mint and pulsing while the project is
+ * running/green, amber or red otherwise). Neither is ever a card tint: a row
+ * of tinted cards reads as noise, and the priority colour is account data, not
+ * a colour the card should own.
  *
- * The status is drawn as a 3px bar on the left edge, not as a tinted card.
- * That is variant B of the prototype and it is deliberate: a 4-card row of
- * background tints reads as noise rather than as status, and the tint also
- * competes with the priority dot on the same card. A rail is legible at a
- * glance and leaves the card itself neutral.
- *
- * Priority and status stay two separate signals, on purpose. Priority sorts
- * the cards; status says how the work is going. Collapsing them into one
- * colour would mean a project could not be important *and* blocked.
- *
- * ### Colours
- *
- * `--status-color` and `--prio-color` are set from the `PriorityColorValue`
- * union, which contains only `var(--…)` references. No literal colour appears
- * here: `applyOmpPalette` rewrites those custom properties at runtime, so a
- * hard-coded hex would survive every theme switch and break every imported
- * theme with it.
+ * `priorityColor` stays in the props for the grid's contract but paints
+ * nothing: the OpenScale grammar allows colour only as status signal.
  */
 export function ProjectCard({
   project,
-  priorityColor,
   priorityName,
   sizeError,
   onTodosChange,
@@ -84,9 +65,8 @@ export function ProjectCard({
 }) {
   const { t } = useI18n();
 
-  // Status → theme token. The status names a condition, not a colour, so the
-  // mapping is explicit rather than an index into the priority union.
-  const statusColor: PriorityColorValue =
+  // Status names a condition, not a colour; the mapping is explicit.
+  const statusColor =
     project.status === "red"
       ? "var(--danger)"
       : project.status === "yellow"
@@ -108,6 +88,8 @@ export function ProjectCard({
   // The tooltip explains the "≥": the number is what `du` could read, not
   // necessarily the whole folder.
   const sizeTitle = project.sizeIsLowerBound ? t("projects.sizeLowerBound") : undefined;
+  // The plural string doubles as the metric label: "chats" as a noun.
+  const chatsLabel = t("projects.chats", { n: "" }).trim();
 
   return (
     <Enter
@@ -115,203 +97,230 @@ export function ProjectCard({
       style={
         {
           "--status-color": statusColor,
-          "--prio-color": priorityColor,
           position: "relative",
           overflow: "hidden",
           borderRadius: "var(--radius-panel)",
           border: "1px solid var(--border)",
-          background: "var(--bg)",
-          padding: "14px 14px 12px 17px",
+          background: "var(--bg-hover)",
           display: "flex",
           flexDirection: "column",
-          gap: 10,
           minWidth: 0,
           minHeight: PROJECT_CARD_HEIGHT,
         } as React.CSSProperties
       }
-      className="omp-project-card"
+      className="omp-project-card os-corner-ticks"
     >
-      {/* The status rail. Painted from the custom property, so it follows the
-          theme exactly as the rest of the card does. */}
-      <span
-        aria-hidden="true"
-        style={{
-          position: "absolute",
-          left: 0,
-          top: 0,
-          bottom: 0,
-          width: 3,
-          background: "var(--status-color)",
-        }}
-      />
-
-      <div style={{ display: "flex", alignItems: "center", gap: 8, minWidth: 0 }}>
-        <FolderIcon />
-        <div style={{ flex: 1, minWidth: 0 }}>
-          <div
-            style={{
-              fontWeight: 600,
-              fontSize: 14,
-              color: "var(--text)",
-              overflow: "hidden",
-              textOverflow: "ellipsis",
-              whiteSpace: "nowrap",
-            }}
-            title={project.name}
-          >
-            {project.name}
-          </div>
-        </div>
+      {/* Plate strip: priority left, status right. The strip is the panel
+          head the grammar gives every plate. */}
+      <div className="os-plate-strip" style={{ height: 30, padding: "0 12px", flexShrink: 0 }}>
         <span
+          title={priorityName}
           style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: 5,
-            fontSize: 11,
+            overflow: "hidden",
+            textOverflow: "ellipsis",
+            whiteSpace: "nowrap",
+            minWidth: 0,
+            flexShrink: 1,
             color: "var(--text-muted)",
-            flexShrink: 0,
           }}
         >
-          <span
-            aria-hidden="true"
-            style={{
-              width: 6,
-              height: 6,
-              borderRadius: "50%",
-              background: "var(--prio-color)",
-            }}
-          />
           {priorityName}
         </span>
-      </div>
-
-      <div
-        style={{
-          fontFamily: "var(--font-mono)",
-          fontSize: 11,
-          color: "var(--text-dim)",
-          overflow: "hidden",
-          textOverflow: "ellipsis",
-          whiteSpace: "nowrap",
-          direction: "rtl",
-          textAlign: "left",
-        }}
-        title={project.root}
-      >
-        {/* `direction: rtl` above is what makes the *truncation* happen at the
-            start, so the informative end of the path stays visible. It also
-            flips the bidi order of the text inside — measured on 2026-10-21,
-            the leading "/" was painted at the END of every card, and the path
-            read "home/steimerbyte/workspace/omp-web/".
-
-            The `<bdi>` puts the path back into its own left-to-right isolate,
-            so the glyphs keep their order while the container still clips at
-            the start. A LEFT-TO-RIGHT MARK (U+200E) prefix does the same, but
-            that is an invisible character in the source that also ends up in
-            anything copied out of the card. See
-            `components/projects/ProjectCard.path-order.test.mjs` for what holds
-            this in place. */}
-        <bdi dir="ltr">{project.root}</bdi>
-      </div>
-
-      <div style={{ display: "flex", gap: 18, alignItems: "baseline" }}>
-        <Metric label={t("projects.metric.todos")}>
-          <TodoStepper
-            value={project.openTodos}
-            onChange={(next) => onTodosChange(project.root, Math.max(0, next))}
-          />
-        </Metric>
-        <Metric label={sizeLabel}>
-          <span
-            style={{
-              fontVariantNumeric: "tabular-nums",
-              // The waiting state is a placeholder, not a value: it is dimmer
-              // than the two states that carry information.
-              color: project.sizeBytes === null || project.sizeBytes === undefined
-                ? "var(--text-dim)"
-                : "var(--text)",
-            }}
-            title={sizeTitle}
-          >
-            {/* Four different facts, four different answers. A folder that
-                has not been measured *yet* is waiting for a number that will
-                come (the measurement runs in the background,
-                `lib/projects-sizes.ts`); a folder whose measurement *failed*
-                has no size, and no number will ever come for it; a folder
-                whose measurement only saw part of the tree has a number that
-                is a lower bound, and the "≥" says so; and a poll that failed
-                means the number is not coming at all right now, which the
-                card has to name instead of waiting in silence. The first
-                two are both `sizeBytes === null`, so the timestamp is what
-                tells them apart. */}
-            {formatSize(project.sizeBytes) === null
-              ? sizeError
-                ? t("projects.sizeError")
-                : project.sizeMeasuredAt
-                  ? t("projects.sizeUnknown")
-                  : t("projects.sizePending")
-              : project.sizeIsLowerBound
-                ? t("projects.sizeAtLeast", { size: formatSize(project.sizeBytes) ?? "" })
-                : formatSize(project.sizeBytes)}
-          </span>
-        </Metric>
-        <Metric label={t("projects.metric.last")}>
-          <span>{relativeTime(t, project.lastActivityAt)}</span>
-        </Metric>
-      </div>
-
-      <div style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 11, color: "var(--text-muted)" }}>
+        <span style={{ flex: 1 }} />
         <span
-          aria-hidden="true"
-          style={{ width: 6, height: 6, borderRadius: "50%", background: "var(--status-color)", flexShrink: 0 }}
+          role="img"
+          title={statusLabel}
+          aria-label={statusLabel}
+          className={project.status === "green" ? "os-live-dot" : undefined}
+          style={{
+            width: 6,
+            height: 6,
+            borderRadius: "50%",
+            background: statusColor,
+            flexShrink: 0,
+          }}
         />
-        <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-          {/* The traffic light has no free-text note; the status itself is the
-              message. A project with no git repo says so, because that is a
-              fact about the folder rather than a state the user chose. */}
-          {project.isGit ? statusLabel : t("projects.noRepo")}
-        </span>
       </div>
 
       <div
         style={{
           display: "flex",
-          alignItems: "center",
-          gap: 10,
-          fontSize: 11,
-          color: "var(--text-dim)",
-          borderTop: "1px solid var(--border)",
-          paddingTop: 9,
+          flexDirection: "column",
+          gap: 8,
+          padding: "10px 12px",
+          flex: 1,
+          minWidth: 0,
         }}
       >
-        <span style={{ display: "inline-flex", alignItems: "center", gap: 4, minWidth: 0 }}>
-          {project.branch ? (
-            <>
-              <BranchIcon />
-              <span
-                style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", maxWidth: 130 }}
-              >
-                {project.branch}
-              </span>
-            </>
-          ) : (
-            <span>{t("projects.noRepo")}</span>
-          )}
-        </span>
-        <span style={{ marginLeft: "auto", flexShrink: 0 }}>
-          {project.chatCount === 1 ? t("projects.oneChat") : t("projects.chats", { n: project.chatCount })}
-        </span>
-        <CardAction
-          label={t("projects.open")}
+        <button
+          type="button"
           onClick={() => onOpen(project)}
-          icon={<OpenIcon />}
-        />
-        <CardAction
-          label={t("projects.delete")}
-          onClick={() => onDelete(project)}
-          icon={<TrashIcon />}
-          danger
-        />
+          title={project.name}
+          style={{
+            margin: 0,
+            padding: 0,
+            border: 0,
+            background: "none",
+            font: "inherit",
+            textAlign: "left",
+            fontSize: 15,
+            fontWeight: 500,
+            color: "var(--text)",
+            overflow: "hidden",
+            textOverflow: "ellipsis",
+            whiteSpace: "nowrap",
+            cursor: "pointer",
+          }}
+        >
+          {project.name}
+        </button>
+
+        <div
+          style={{
+            fontFamily: "var(--font-mono)",
+            fontSize: 10,
+            fontWeight: 500,
+            letterSpacing: "0.6px",
+            textTransform: "uppercase",
+            color: "var(--text-dim)",
+            overflow: "hidden",
+            textOverflow: "ellipsis",
+            whiteSpace: "nowrap",
+            minHeight: 12,
+          }}
+        >
+          {project.branch ? project.branch : t("projects.noRepo")}
+        </div>
+
+        <div style={{ display: "flex", gap: 14, alignItems: "flex-end", minWidth: 0 }}>
+          <Metric label={t("projects.metric.todos")}>
+            <TodoStepper
+              value={project.openTodos}
+              onChange={(next) => onTodosChange(project.root, Math.max(0, next))}
+            />
+          </Metric>
+          <Metric label={chatsLabel}>
+            <span className="os-num">{project.chatCount}</span>
+          </Metric>
+          <Metric label={sizeLabel}>
+            <span
+              className="os-num"
+              // The waiting state is a placeholder, not a value: it is dimmer
+              // than the two states that carry information.
+              style={{
+                color:
+                  project.sizeBytes === null || project.sizeBytes === undefined
+                    ? "var(--text-dim)"
+                    : "var(--text)",
+              }}
+              title={sizeTitle}
+            >
+              {/* Four different facts, four different answers: not measured
+                  yet (a number will come), measured without a result, measured
+                  as a lower bound ("≥"), and a poll that failed (no number is
+                  coming right now). The first two are both `sizeBytes ===
+                  null`, so the timestamp tells them apart. */}
+              {formatSize(project.sizeBytes) === null
+                ? sizeError
+                  ? t("projects.sizeError")
+                  : project.sizeMeasuredAt
+                    ? t("projects.sizeUnknown")
+                    : t("projects.sizePending")
+                : project.sizeIsLowerBound
+                  ? t("projects.sizeAtLeast", { size: formatSize(project.sizeBytes) ?? "" })
+                  : formatSize(project.sizeBytes)}
+            </span>
+          </Metric>
+        </div>
+
+        <div
+          // `direction: rtl` makes the *truncation* happen at the start, so
+          // the informative end of the path stays visible. `<bdi dir="ltr">`
+          // keeps the glyphs left-to-right inside that box; without it the
+          // leading "/" is painted at the END of every path.
+          style={{
+            fontFamily: "var(--font-mono)",
+            fontSize: 10,
+            color: "var(--text-dim)",
+            overflow: "hidden",
+            textOverflow: "ellipsis",
+            whiteSpace: "nowrap",
+            direction: "rtl",
+            textAlign: "left",
+            minHeight: 12,
+          }}
+          title={project.root}
+        >
+          <bdi dir="ltr">{project.root}</bdi>
+        </div>
+
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 7,
+            marginTop: "auto",
+            paddingTop: 8,
+            borderTop: "1px solid var(--border)",
+            fontFamily: "var(--font-mono)",
+            fontSize: 10,
+            color: "var(--text-dim)",
+            minWidth: 0,
+          }}
+        >
+          <span
+            role="img"
+            title={statusLabel}
+            aria-label={statusLabel}
+            style={{
+              width: 6,
+              height: 6,
+              borderRadius: "50%",
+              background: "var(--status-color)",
+              flexShrink: 0,
+            }}
+          />
+          {/* Status keeps its name in the title above; the line itself is the
+              mock's last-activity footer. A project with no git repo says so
+              in the branch line, where the fact belongs. */}
+          <span
+            style={{
+              letterSpacing: "0.8px",
+              textTransform: "uppercase",
+              whiteSpace: "nowrap",
+              overflow: "hidden",
+              textOverflow: "ellipsis",
+            }}
+          >
+            {t("projects.metric.last")}
+          </span>
+          <span
+            className="os-num"
+            style={{ color: "var(--text-muted)", whiteSpace: "nowrap" }}
+          >
+            {relativeTime(t, project.lastActivityAt)}
+          </span>
+          <span style={{ flex: 1 }} />
+          <button
+            type="button"
+            onClick={() => onOpen(project)}
+            title={t("projects.open")}
+            aria-label={`${t("projects.open")}: ${project.name}`}
+            style={{
+              padding: 0,
+              border: 0,
+              background: "none",
+              font: "inherit",
+              fontSize: 11,
+              color: "var(--text-muted)",
+              cursor: "pointer",
+              whiteSpace: "nowrap",
+            }}
+          >
+            {t("projects.open")} →
+          </button>
+          <CardAction label={t("projects.delete")} onClick={() => onDelete(project)} />
+        </div>
       </div>
     </Enter>
   );
@@ -326,7 +335,11 @@ function Metric({ label, children }: { label: string; children: React.ReactNode 
           the skeleton both reserve. */}
       <span
         style={{
-          fontSize: 10,
+          fontFamily: "var(--font-mono)",
+          fontSize: 9,
+          fontWeight: 500,
+          letterSpacing: "0.8px",
+          textTransform: "uppercase",
           color: "var(--text-dim)",
           whiteSpace: "nowrap",
           overflow: "hidden",
@@ -335,42 +348,44 @@ function Metric({ label, children }: { label: string; children: React.ReactNode 
       >
         {label}
       </span>
-      <span style={{ fontSize: 12, color: "var(--text)", whiteSpace: "nowrap" }}>{children}</span>
+      <span
+        style={{
+          fontFamily: "var(--font-display)",
+          fontSize: 15,
+          fontWeight: 300,
+          color: "var(--text)",
+          whiteSpace: "nowrap",
+          display: "flex",
+          alignItems: "center",
+        }}
+      >
+        {children}
+      </span>
     </div>
   );
 }
 
-function CardAction({
-  label,
-  onClick,
-  icon,
-  danger = false,
-}: {
-  label: string;
-  onClick: () => void;
-  icon: React.ReactNode;
-  danger?: boolean;
-}) {
+function CardAction({ label, onClick }: { label: string; onClick: () => void }) {
   return (
     <Pressable
       onClick={onClick}
       title={label}
       aria-label={label}
       style={{
-        width: 24,
-        height: 24,
+        width: 22,
+        height: 22,
         display: "inline-flex",
         alignItems: "center",
         justifyContent: "center",
-        borderRadius: 6,
+        borderRadius: 0,
         border: "1px solid var(--border)",
-        background: "var(--bg)",
-        color: danger ? "var(--danger)" : "var(--text-muted)",
+        background: "transparent",
+        color: "var(--text-muted)",
         cursor: "pointer",
         flexShrink: 0,
       }}
     >
-      {icon}
+      <Trash size={12} strokeWidth={2} style={{ flexShrink: 0 }} />
     </Pressable>
   );
 }
@@ -434,35 +449,4 @@ function relativeTime(t: Translate, iso: string): string {
   if (months < 12) return t("projects.time.months", { n: months });
   const years = Math.round(months / 12);
   return years === 1 ? t("projects.time.year") : t("projects.time.years", { n: years });
-}
-
-function FolderIcon() {
-  return (
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ color: "var(--text-dim)", flexShrink: 0 }}>
-      <path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.7-.9L9.6 3.9A2 2 0 0 0 7.9 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2z" />
-    </svg>
-  );
-}
-
-function BranchIcon() {
-  return (
-    <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" style={{ flexShrink: 0 }}>
-      <circle cx="6" cy="6" r="3" />
-      <circle cx="6" cy="18" r="3" />
-      <path d="M20 4L8.12 15.88M14.47 14.48L20 20M8.12 8.12L12 12" />
-    </svg>
-  );
-}
-
-function OpenIcon() {
-  return (
-    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" style={{ flexShrink: 0 }}>
-      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-      <path d="M15 3h6v6M10 14L21 3" />
-    </svg>
-  );
-}
-
-function TrashIcon() {
-  return <Trash size={13} strokeWidth={2} style={{ flexShrink: 0 }} />;
 }

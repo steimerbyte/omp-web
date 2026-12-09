@@ -160,12 +160,13 @@ function ScopeTag({ scope }: { scope: PluginScope }) {
   return (
     <span
       style={{
-        fontSize: 10,
+        fontFamily: "var(--font-mono)", fontSize: 9, fontWeight: 500, letterSpacing: "0.4px", textTransform: "uppercase",
         padding: "1px 5px",
-        borderRadius: 3,
+        borderRadius: 0,
         flexShrink: 0,
-        background: scope === "project" ? "color-mix(in srgb, var(--violet) 12%, transparent)" : "var(--bg-subtle)",
-        color: scope === "project" ? "var(--violet)" : "var(--text-dim)",
+        border: "1px solid " + (scope === "project" ? "var(--border-strong)" : "transparent"),
+        background: scope === "project" ? "transparent" : "var(--bg-subtle)",
+        color: scope === "project" ? "var(--text-muted)" : "var(--text-dim)",
       }}
     >
       {scope}
@@ -178,10 +179,11 @@ function buttonStyle(disabled?: boolean, danger?: boolean): React.CSSProperties 
     padding: "6px 12px",
     background: danger ? "color-mix(in srgb, var(--danger) 8%, transparent)" : "none",
     border: "1px solid var(--border)",
-    borderRadius: 6,
+    borderRadius: 0,
+    height: 28,
     color: danger ? "var(--danger)" : "var(--text-muted)",
     cursor: disabled ? "not-allowed" : "pointer",
-    fontSize: 12,
+    fontFamily: "var(--font-mono)", fontSize: 10, fontWeight: 500, letterSpacing: "0.5px", textTransform: "uppercase",
     opacity: disabled ? 0.5 : 1,
   };
 }
@@ -201,9 +203,9 @@ function SegmentedScope({
       style={{
         display: "inline-flex",
         border: "1px solid var(--border)",
-        borderRadius: 7,
+        borderRadius: 0,
         overflow: "hidden",
-        height: 30,
+        height: 26,
       }}
     >
       {(["global", "project"] as PluginScope[]).map((scope) => {
@@ -225,7 +227,7 @@ function SegmentedScope({
               color: active ? "var(--text)" : "var(--text-muted)",
               cursor: disabled ? "not-allowed" : "pointer",
               opacity: disabled ? 0.45 : 1,
-              fontSize: 12,
+              fontFamily: "var(--font-mono)", fontSize: 9, fontWeight: 500, letterSpacing: "0.6px", textTransform: "uppercase",
             }}
           >
             {scope}
@@ -269,7 +271,7 @@ function AddPluginPanel({
     <div style={{ display: "flex", flexDirection: "column", gap: 18, maxWidth: 660, minHeight: "100%" }}>
       <div style={{ display: "flex", flexDirection: "column", gap: 5 }}>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
-          <div style={{ fontSize: 14, fontWeight: 700, color: "var(--text)" }}>
+          <div style={{ fontSize: 10, fontWeight: 500, fontFamily: "var(--font-mono)", letterSpacing: "0.8px", textTransform: "uppercase", color: "var(--text-muted)" }}>
             {t("i18n.addPlugin")}
           </div>
           <a
@@ -303,7 +305,7 @@ function AddPluginPanel({
       </div>
 
       <div style={{ display: "flex", flexDirection: "column", gap: 7 }}>
-        <label htmlFor="plugin-source" style={{ fontSize: 12, fontWeight: 600, color: "var(--text-muted)" }}>
+        <label htmlFor="plugin-source" style={{ fontSize: 10, fontWeight: 500, fontFamily: "var(--font-mono)", letterSpacing: "0.6px", textTransform: "uppercase", color: "var(--text-muted)" }}>
           Source
         </label>
         <input
@@ -325,11 +327,12 @@ function AddPluginPanel({
             height: 36,
             padding: "0 11px",
             border: "1px solid var(--border)",
-            borderRadius: 6,
-            background: "var(--bg-panel)",
+            borderRadius: 0,
+            background: "var(--bg)",
+            boxShadow: "inset 0 1px 2px color-mix(in srgb, var(--text) 6%, transparent)",
             color: "var(--text)",
             fontFamily: "var(--font-mono)",
-            fontSize: 13,
+            fontSize: 12,
             outline: "none",
           }}
           onKeyDown={(e) => {
@@ -350,9 +353,9 @@ function AddPluginPanel({
           disabled={busy || !source.trim()}
           style={{
             ...buttonStyle(busy || !source.trim()),
-            background: "var(--accent)",
-            color: "var(--accent-fg, var(--bg))",
-            borderColor: "var(--accent)",
+            background: "var(--text)",
+            color: "var(--bg)",
+            borderColor: "var(--text)",
           }}
         >
           {busy ? t("i18n.installing") : t("i18n.install")}
@@ -375,8 +378,8 @@ function AddPluginPanel({
                 textAlign: "left",
                 padding: "6px 9px",
                 border: "1px solid var(--border)",
-                borderRadius: 6,
-                background: "var(--bg-panel)",
+                borderRadius: 0,
+                background: "var(--bg)",
                 color: "var(--text-dim)",
                 cursor: "pointer",
                 fontFamily: "var(--font-mono)",
@@ -387,7 +390,7 @@ function AddPluginPanel({
                 e.currentTarget.style.color = "var(--text-muted)";
               }}
               onMouseLeave={(e) => {
-                e.currentTarget.style.background = "var(--bg-panel)";
+                e.currentTarget.style.background = "var(--bg)";
                 e.currentTarget.style.color = "var(--text-dim)";
               }}
             >
@@ -447,7 +450,7 @@ function PackageDetail({
               style={{
                 fontSize: 10,
                 padding: "1px 5px",
-                borderRadius: 3,
+                borderRadius: 0,
                 background: "var(--bg-subtle)",
                 color: "var(--text-dim)",
               }}
@@ -459,7 +462,7 @@ function PackageDetail({
               style={{
                 fontSize: 10,
                 padding: "1px 5px",
-                borderRadius: 3,
+                borderRadius: 0,
                 background: "color-mix(in srgb, var(--warning) 12%, transparent)",
                 color: "var(--warning)",
               }}
@@ -516,17 +519,17 @@ function PackageDetail({
           lineHeight: 1.45,
         }}
       >
-        <div style={{ color: "var(--text-dim)" }}>{t("i18n.status")}</div>
+        <div style={{ color: "var(--text-dim)", fontFamily: "var(--font-mono)", fontSize: 9, fontWeight: 500, letterSpacing: "0.6px", textTransform: "uppercase" }}>{t("i18n.status")}</div>
         <div style={{ color: statusColor(pkg.status), textTransform: "capitalize" }}>{pkg.status}</div>
-        <div style={{ color: "var(--text-dim)" }}>{t("i18n.version")}</div>
+        <div style={{ color: "var(--text-dim)", fontFamily: "var(--font-mono)", fontSize: 9, fontWeight: 500, letterSpacing: "0.6px", textTransform: "uppercase" }}>{t("i18n.version")}</div>
          <div style={{ color: "var(--text-muted)", fontFamily: "var(--font-mono)" }}>{versionSummary(pkg, t)}</div>
-        <div style={{ color: "var(--text-dim)" }}>{t("i18n.package")}</div>
+        <div style={{ color: "var(--text-dim)", fontFamily: "var(--font-mono)", fontSize: 9, fontWeight: 500, letterSpacing: "0.6px", textTransform: "uppercase" }}>{t("i18n.package")}</div>
         <div style={{ color: "var(--text-muted)", fontFamily: "var(--font-mono)", overflowWrap: "anywhere" }}>
           {pkg.packageName ?? t("i18n.unknown")}
         </div>
-        <div style={{ color: "var(--text-dim)" }}>{t("i18n.resources")}</div>
+        <div style={{ color: "var(--text-dim)", fontFamily: "var(--font-mono)", fontSize: 9, fontWeight: 500, letterSpacing: "0.6px", textTransform: "uppercase" }}>{t("i18n.resources")}</div>
          <div style={{ color: "var(--text-muted)" }}>{resourceSummary(pkg, t)}</div>
-        <div style={{ color: "var(--text-dim)" }}>{t("i18n.installedPath")}</div>
+        <div style={{ color: "var(--text-dim)", fontFamily: "var(--font-mono)", fontSize: 9, fontWeight: 500, letterSpacing: "0.6px", textTransform: "uppercase" }}>{t("i18n.installedPath")}</div>
         <div
           style={{
             color: pkg.installedPath ? "var(--text-muted)" : "var(--danger)",
@@ -536,14 +539,14 @@ function PackageDetail({
         >
           {pkg.installedPath ? shortenPath(pkg.installedPath) : t("i18n.notFound")}
         </div>
-        <div style={{ color: "var(--text-dim)" }}>{t("i18n.cwd")}</div>
+        <div style={{ color: "var(--text-dim)", fontFamily: "var(--font-mono)", fontSize: 9, fontWeight: 500, letterSpacing: "0.6px", textTransform: "uppercase" }}>{t("i18n.cwd")}</div>
         <div style={{ color: "var(--text-dim)", fontFamily: "var(--font-mono)", overflowWrap: "anywhere" }}>
           {shortenPath(cwd)}
         </div>
       </div>
 
       <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-        <div style={{ fontSize: 12, fontWeight: 700, color: "var(--text)" }}>
+        <div style={{ fontSize: 10, fontWeight: 500, fontFamily: "var(--font-mono)", letterSpacing: "0.8px", textTransform: "uppercase", color: "var(--text-muted)" }}>
           {t("i18n.resolvedResources")}
         </div>
         <ResourceList pkg={pkg} />
@@ -728,9 +731,9 @@ export function PluginsConfig({
           maxWidth: embedded ? "none" : "calc(100vw - 16px)",
           height: embedded ? "100%" : isMobile ? "calc(100dvh - 16px)" : "76vh",
           maxHeight: embedded ? "none" : "calc(100dvh - 16px)",
-          background: "var(--bg)",
+          background: embedded ? "transparent" : "var(--bg-panel)",
           border: embedded ? "none" : "1px solid var(--border)",
-          borderRadius: embedded ? 0 : 8,
+          borderRadius: 0,
           display: "flex",
           flexDirection: "column",
           overflow: "hidden",
@@ -741,19 +744,21 @@ export function PluginsConfig({
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            padding: "12px 18px",
+            height: 34,
+            padding: "0 14px",
+            background: "var(--bg-subtle)",
             borderBottom: "1px solid var(--border)",
             flexShrink: 0,
           }}
         >
           <div style={{ display: "flex", alignItems: "baseline", gap: 10, minWidth: 0 }}>
-            <span style={{ fontSize: 15, fontWeight: 700, color: "var(--text)" }}>
+            <span style={{ fontSize: 10, fontWeight: 500, fontFamily: "var(--font-mono)", letterSpacing: "0.8px", textTransform: "uppercase", color: "var(--text-muted)" }}>
               {t("common.plugins")}
             </span>
             <code
               style={{
-                fontSize: 11,
-                color: "var(--text-muted)",
+                fontSize: 10,
+                color: "var(--text-dim)",
                 fontFamily: "var(--font-mono)",
                 overflow: "hidden",
                 textOverflow: "ellipsis",
@@ -770,9 +775,9 @@ export function PluginsConfig({
               border: "none",
               color: "var(--text-muted)",
               cursor: "pointer",
-              fontSize: 20,
+              fontSize: 16,
               lineHeight: 1,
-              padding: "2px 6px",
+              padding: "2px 4px",
             }}
           >
             ×
@@ -804,7 +809,7 @@ export function PluginsConfig({
               display: "flex",
               flexDirection: "column",
               flexShrink: 0,
-              background: "var(--bg-panel)",
+              background: "var(--bg)",
             }}
           >
             <div style={{ flex: 1, overflowY: "auto", padding: "8px 6px" }}>
@@ -853,8 +858,9 @@ export function PluginsConfig({
                             alignItems: "center",
                             gap: 7,
                             padding: "8px 8px",
-                            borderRadius: 5,
+                            borderRadius: 0,
                             cursor: "pointer",
+                            boxShadow: isSelected ? "inset 2px 0 0 var(--accent)" : "none",
                             background: isSelected ? "var(--bg-selected)" : "none",
                           }}
                           onMouseEnter={(e) => {
@@ -934,7 +940,7 @@ export function PluginsConfig({
                   alignItems: "center",
                   gap: 6,
                   padding: "7px 8px",
-                  borderRadius: 5,
+                  borderRadius: 0,
                   border: "none",
                   width: "100%",
                   cursor: "pointer",
@@ -1030,7 +1036,7 @@ export function PluginsConfig({
             flexShrink: 0,
           }}
         >
-          <div style={{ minWidth: 0, flex: 1, fontSize: 11, color: "var(--text-dim)", overflow: "hidden" }}>
+          <div style={{ minWidth: 0, flex: 1, fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--text-dim)", fontVariantNumeric: "tabular-nums", overflow: "hidden" }}>
             {data?.diagnostics.length ? (
               <span
                 title={data.diagnostics.map((d) => `${d.type}: ${d.source ? `${d.source}: ` : ""}${d.message}`).join("\n")}

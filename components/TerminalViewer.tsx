@@ -59,6 +59,12 @@ export function TerminalViewer({ terminalId, onExit }: Props) {
   const esRef = useRef<EventSource | null>(null);
   const [status, setStatus] = useState<"connecting" | "running" | "exited" | "error">("connecting");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  // Die gefittete Geometrie, wie sie an die PTY gemeldet wurde — die
+  // Plattenleiste und die Statuszeile zeigen sie wie im Mock (`80×24`).
+  const [size, setSize] = useState<{ cols: number; rows: number } | null>(null);
+  // Die Statuszeile zeigt den Exit-Code wie im Mock (`EXIT 0`); die Route
+  // schickt ihn im `exit`-Ereignis (app/api/terminal/[id]/stream/route.ts).
+  const [exitCode, setExitCode] = useState<number | null>(null);
   // Mirrors `status` for the `es.onerror` handler below, which needs the
   // current value but must not be a reason to tear the terminal down. Reading
   // state directly inside a long-lived listener would need `status` in the
@@ -67,31 +73,54 @@ export function TerminalViewer({ terminalId, onExit }: Props) {
   // scrollback each time. The ref is written wherever the state is set.
   const statusRef = useRef(status);
 
+  // A new terminal starts without the previous one's geometry and exit code.
+  // Declared before the xterm effect so the fresh size it reports wins.
+  useEffect(() => {
+    setExitCode(null);
+    setSize(null);
+  }, [terminalId]);
+
   useEffect(() => {
     if (!containerRef.current) return;
 
+    // Geist Mono ist 0,6 em breit: 13 px ergeben die 7,8-px-Zelle, mit der
+    // `terminalSpawnCols` in TerminalDropdown rechnet.
     const term = new XTerm({
-      fontFamily: '"JetBrainsMono NF", "JetBrainsMono Nerd Font", "JetBrains Mono NL", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace',
-      fontSize: 14,
-      lineHeight: 1.25,
+      fontFamily: '"Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace',
+      fontSize: 13,
+      lineHeight: 1.3,
       cursorBlink: true,
       convertEol: false,
       allowProposedApi: true,
       scrollback: 5000,
+      // Dark: the well (#0c0c0c) with mint as cursor and the only ANSI accents —
+      // green success, amber in-progress, red failure. Light keeps noctalia.
       theme: isDark
         ? {
-            background: "#1e1e1e",
-            foreground: "#d4d4d4",
-            cursor: "#d4d4d4",
-            cursorAccent: "#1e1e1e",
-            selectionBackground: "rgba(38, 79, 120, 0.5)",
+            background: "#0c0c0c",
+            foreground: "#ededed",
+            cursor: "#34e3a0",
+            cursorAccent: "#0c0c0c",
+            selectionBackground: "rgba(52, 227, 160, 0.22)",
+            green: "#34e3a0",
+            brightGreen: "#34e3a0",
+            yellow: "#f5b14b",
+            brightYellow: "#f5b14b",
+            red: "#ff6b6b",
+            brightRed: "#ff6b6b",
           }
         : {
-            background: "#ffffff",
-            foreground: "#1f2328",
-            cursor: "#1f2328",
+            background: "#cfd2e4",
+            foreground: "#292b45",
+            cursor: "#5058b1",
             cursorAccent: "#ffffff",
-            selectionBackground: "rgba(38, 79, 120, 0.3)",
+            selectionBackground: "rgba(80, 88, 177, 0.2)",
+            green: "#4b6056",
+            brightGreen: "#4b6056",
+            yellow: "#685b1b",
+            brightYellow: "#685b1b",
+            red: "#a53c59",
+            brightRed: "#a53c59",
           },
     });
     const fit = new FitAddon();
@@ -104,6 +133,11 @@ export function TerminalViewer({ terminalId, onExit }: Props) {
     // umgroessen (siehe TerminalManager.resize). Das Panel bestimmt trotzdem
     // die Anzeige: fit() auf den Container, dann die gefittete Groesse melden —
     // einmal pro Aenderung, nicht pro Tick.
+    const reportSize = () => {
+      setSize((prev) => prev && prev.cols === term.cols && prev.rows === term.rows
+        ? prev
+        : { cols: term.cols, rows: term.rows });
+    };
     let resizeTimer: ReturnType<typeof setTimeout> | null = null;
     let sentSize = "";
     const sendResize = (cols: number, rows: number) => {
@@ -168,6 +202,7 @@ export function TerminalViewer({ terminalId, onExit }: Props) {
           // der Verlauf ist die einzige Quelle.
           term.reset();
           fitIfMeasured();
+          reportSize();
           // Der Spawn hat die PTY schon auf diese Groesse gesetzt (stty in
           // TerminalManager.spawn); nur eine Abweichung ist ein POST wert.
           sentSize = `${payload.cols}x${payload.rows}`;
@@ -189,7 +224,13 @@ export function TerminalViewer({ terminalId, onExit }: Props) {
 
       // Die Exit-Zeile schreibt bereits der Manager in den Byte-Strom; ein
       // zweites `term.write` hier haette sie doppelt gezeigt.
-      const handleExit = () => {
+      const handleExit = (event: Event) => {
+        try {
+          const payload = JSON.parse((event as MessageEvent).data) as { exitCode?: unknown };
+          if (typeof payload.exitCode === "number") setExitCode(payload.exitCode);
+        } catch {
+          // Ohne JSON bleibt es bei "exited"; die Exit-Zeile im Strom nennt den Code.
+        }
         setStatus("exited");
         onExit?.();
       };
@@ -227,14 +268,20 @@ export function TerminalViewer({ terminalId, onExit }: Props) {
     };
 
     const resizeObserver = new ResizeObserver(() => {
-      if (fitIfMeasured()) connect();
+      if (fitIfMeasured()) {
+        reportSize();
+        connect();
+      }
       clearTimeout(resizeTimer ?? undefined);
       resizeTimer = setTimeout(() => {
         resizeTimer = null;
         sendResize(term.cols, term.rows);
       }, RESIZE_DEBOUNCE_MS);
     });
-    if (fitIfMeasured()) connect();
+    if (fitIfMeasured()) {
+      reportSize();
+      connect();
+    }
     resizeObserver.observe(containerRef.current);
 
     return () => {
@@ -255,88 +302,112 @@ export function TerminalViewer({ terminalId, onExit }: Props) {
     statusRef.current = status;
   }, [status]);
 
+  const headLabel = status === "connecting"
+    ? "Connecting…"
+    : status === "exited"
+      ? "Process exited"
+      : status === "error"
+        ? "Stream error"
+        : [terminalId, size ? `${size.cols}×${size.rows}` : null].filter(Boolean).join(" · ");
+  const statusToken = status === "running"
+    ? "running"
+    : status === "exited"
+      ? exitCode === null ? "exited" : `EXIT ${exitCode}`
+      : status === "connecting"
+        ? "connecting…"
+        : errorMessage ?? "error";
+
   return (
-    <Enter direction="down" style={{ position: "relative", height: "100%", width: "100%", display: "flex", flexDirection: "column", background: isDark ? "#1e1e1e" : "#ffffff" }}>
-      <div
-        style={{
-          display: "flex",
-          alignItems: "center",
-          gap: 12,
-          padding: "6px 12px",
-          borderBottom: `1px solid ${isDark ? "#333" : "#e5e7eb"}`,
-          fontSize: 12,
-          fontFamily: '"JetBrainsMono NF", "JetBrainsMono Nerd Font", ui-monospace, monospace',
-          color: isDark ? "#a1a1aa" : "#525252",
-          flexShrink: 0,
-          background: isDark ? "#18181b" : "#fafafa",
-        }}
-      >
+    <Enter
+      direction="down"
+      className="os-corner-ticks"
+      style={{
+        position: "relative",
+        height: "100%",
+        width: "100%",
+        display: "flex",
+        flexDirection: "column",
+        background: "var(--tool-bg)",
+        border: "1px solid var(--border-strong)",
+        overflow: "hidden",
+      }}
+    >
+      {/* Plattenleiste: Session · Groesse links, Live-Punkt rechts (Mock). */}
+      <div className="os-plate-strip" style={{ flexShrink: 0, height: 32, justifyContent: "space-between" }}>
+        <span style={{ flex: 1, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", textTransform: "none" }}>
+          {headLabel}
+        </span>
         <span
           aria-label={status}
           title={status}
           style={{
-            width: 8,
-            height: 8,
+            width: 6,
+            height: 6,
             borderRadius: "50%",
-            background: status === "running" ? "var(--success)" : status === "exited" ? "var(--text-dim)" : "var(--warning)",
-            boxShadow: status === "running" ? "0 0 4px var(--success)" : "none",
+            background: status === "running" ? "var(--accent)" : status === "error" ? "var(--danger)" : status === "exited" ? "var(--text-dim)" : "var(--warning)",
             flexShrink: 0,
           }}
         />
-        <span style={{ flex: 1, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-          {status === "connecting" ? "Connecting…" : status === "exited" ? "Process exited" : terminalId}
-        </span>
-        <span style={{ color: isDark ? "#71717a" : "#a3a3a3" }}>type a command and press Enter</span>
       </div>
-      <div ref={containerRef} style={{ flex: 1, minHeight: 0, padding: 8, position: "relative" }} />
-      {/* The status badge is shown for every state that is not a live
-       * terminal, but only `connecting` is actually a wait. `exited` and
-       * `error` are final: the process is gone or the stream failed, and
-       * neither will change again. Washing them was the same visible defect as
-       * a stuck shimmer — a lilac band looping on a panel that has nothing
-       * left to wait for — reached through a different door, so it survives a
-       * fix that only makes the shimmer well-behaved. `Shimmer` applies no wash
-       * at all when animations are off, which is exactly what a finished badge
-       * wants, so the non-waiting states use a plain `div`. */}
-      {(status === "connecting" || status === "error" || status === "exited") && (
-        (status === "connecting" ? (
+      <div style={{ position: "relative", flex: 1, minHeight: 0, overflow: "hidden" }}>
+        <div ref={containerRef} style={{ position: "absolute", inset: 0, padding: "10px 12px" }} />
+        {/* The one wafer per screen, at the panel boundary, above the opaque
+         * xterm canvas (which would hide it) and under the pointer. */}
+        <div className="os-wafer" aria-hidden="true" style={{ width: 300, height: 140, right: -90, bottom: 10, opacity: 0.1 }} />
+        {status === "connecting" && (
           <Shimmer
-            radius={999}
+            radius={0}
             style={{
               position: "absolute",
               bottom: 12,
               right: 12,
-              fontSize: 11,
+              fontSize: 10,
               padding: "2px 8px",
-              backgroundColor: "rgba(120, 120, 120, 0.2)",
+              border: "1px solid var(--border)",
+              background: "var(--bg-subtle)",
               color: "var(--text-muted)",
               fontFamily: "var(--font-mono)",
+              letterSpacing: "0.6px",
+              textTransform: "uppercase",
               pointerEvents: "none",
               zIndex: 5,
             }}
           >
             connecting…
           </Shimmer>
-        ) : (
-          <div
-            style={{
-              position: "absolute",
-              bottom: 12,
-              right: 12,
-              fontSize: 11,
-              padding: "2px 8px",
-              borderRadius: 999,
-              backgroundColor: status === "error" ? "rgba(239, 68, 68, 0.2)" : "rgba(120, 120, 120, 0.2)",
-              color: status === "error" ? "var(--danger)" : "var(--text-muted)",
-              fontFamily: "var(--font-mono)",
-              pointerEvents: "none",
-              zIndex: 5,
-            }}
-          >
-            {status === "exited" ? "exited" : errorMessage ?? "error"}
-          </div>
-        ))
-      )}
+        )}
+      </div>
+      {/* Statuszeile: Zustand links, Encoding · Groesse rechts (Mock). Kein
+       * Shimmer auf exited/error — die sind final, nicht wartend. */}
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          gap: 12,
+          height: 26,
+          padding: "0 12px",
+          flexShrink: 0,
+          borderTop: "1px solid var(--border)",
+          background: "var(--bg-subtle)",
+          fontFamily: "var(--font-mono)",
+          fontSize: 10,
+          fontWeight: 500,
+          letterSpacing: "0.6px",
+          textTransform: "uppercase",
+          color: "var(--text-dim)",
+        }}
+      >
+        <span
+          className="os-num"
+          style={{ minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", color: status === "error" ? "var(--danger)" : status === "running" ? "var(--text-muted)" : "var(--text-dim)" }}
+        >
+          {statusToken}
+        </span>
+        <span className="os-num" style={{ flexShrink: 0 }}>
+          UTF-8{size ? ` · ${size.cols}×${size.rows}` : ""}
+        </span>
+      </div>
     </Enter>
   );
 }

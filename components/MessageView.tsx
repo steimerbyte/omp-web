@@ -135,11 +135,12 @@ function SafeMarkdownBody({ children, className, ...props }: React.ComponentProp
           margin: "4px 0",
           padding: "7px 10px",
           border: "1px solid var(--border)",
-          borderRadius: 6,
-          background: "var(--bg-panel)",
+          borderRadius: 0,
+          background: "var(--bg-subtle)",
           color: "var(--text-muted)",
           cursor: "pointer",
-          fontSize: 12,
+          fontFamily: "var(--font-mono)",
+          fontSize: 11,
           textAlign: "left",
         }}
       >
@@ -340,153 +341,137 @@ function UserMessageView({ message, cwd, onOpenFile, entryId, onFork, forking, o
 
   return (
     <div
-      style={{ marginBottom: 16, display: "flex", flexDirection: "column", alignItems: "flex-end" }}
+      style={{ marginBottom: 22 }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
-      <div style={{ display: "flex", alignItems: "flex-end", gap: 6, maxWidth: "78%" }}>
-        <div
-          style={{
-            flex: 1,
-            minWidth: 0,
-            background: "var(--user-bg)",
-            border: "1px solid var(--border)",
-            borderRadius: "12px 12px 3px 12px",
-            padding: "12px 16px",
-            fontSize: 14,
-            lineHeight: 1.6,
-            color: "var(--text)",
-            wordBreak: "break-word",
-            maxHeight: USER_BUBBLE_MAX_HEIGHT,
-            overflowY: "auto",
-          }}
-        >
-          {imageBlocks.length > 0 && (
-            <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: content ? 8 : 0 }}>
-              {imageBlocks.map((img, i) => {
-                const src = renderableImageSource(img);
-                // Ein fehlender Blob-Verweis oder ein zu grosser Datenblock ist
-                // ein Text, kein kaputtes Bild.
-                if (!src) return <UnavailableImage key={i} t={t} />;
-                return (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    key={i}
-                    src={src}
-                    alt=""
-                    style={{ maxWidth: 240, maxHeight: 240, borderRadius: 6, objectFit: "contain", display: "block", border: "1px solid var(--border)" }}
-                  />
-                );
-              })}
-            </div>
-          )}
-          {content && <SafeMarkdownBody className="markdown-user-message" cwd={cwd} onOpenFile={onOpenFile}>{content}</SafeMarkdownBody>}
-        </div>
-
+      {/* Abschnittslabel statt Sprechblase: // USER // links, Zeit rechts. */}
+      <div style={{ display: "flex", alignItems: "baseline", gap: 8, marginBottom: 6 }}>
+        <span className="os-eyebrow">USER</span>
+        <span style={{ flex: 1, alignSelf: "center", height: 1, background: "var(--border)" }} />
+        {time && (
+          <span className="os-num" style={{ fontFamily: "var(--font-mono)", fontSize: 10.5, color: "var(--text-dim)", flexShrink: 0 }}>
+            {time}
+          </span>
+        )}
+      </div>
+      <div style={{ minWidth: 0, maxHeight: USER_BUBBLE_MAX_HEIGHT, overflowY: "auto" }}>
+        {imageBlocks.length > 0 && (
+          <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: content ? 8 : 0 }}>
+            {imageBlocks.map((img, i) => {
+              const src = renderableImageSource(img);
+              // Ein fehlender Blob-Verweis oder ein zu grosser Datenblock ist
+              // ein Text, kein kaputtes Bild.
+              if (!src) return <UnavailableImage key={i} t={t} />;
+              return (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  key={i}
+                  src={src}
+                  alt=""
+                  style={{ maxWidth: 240, maxHeight: 240, borderRadius: 0, objectFit: "contain", display: "block", border: "1px solid var(--border)" }}
+                />
+              );
+            })}
+          </div>
+        )}
+        {content && <SafeMarkdownBody className="markdown-user-message" cwd={cwd} onOpenFile={onOpenFile}>{content}</SafeMarkdownBody>}
       </div>
 
-      {/* Bottom row: action buttons + timestamp */}
-      {(time || canFork || canNavigate || true) && (
-        <div style={{
-          display: "flex", alignItems: "center", justifyContent: "flex-end",
-          gap: 6, marginTop: 3,
-        }}>
-          <div style={{
-            display: "flex", gap: 3,
-            opacity: hovered ? 1 : 0,
-            pointerEvents: hovered ? "auto" : "none",
-            transition: HOVER_TRANSITION,
-          }}>
+      {/* Bottom row: action buttons */}
+      <div style={{
+        display: "flex", alignItems: "center", justifyContent: "flex-end",
+        gap: 6, marginTop: 4,
+        opacity: hovered ? 1 : 0,
+        pointerEvents: hovered ? "auto" : "none",
+        transition: HOVER_TRANSITION,
+      }}>
+        <div style={{ display: "flex", gap: 3, marginRight: "auto" }}>
+          <button
+            onClick={copyContent}
+             title={t("i18n.copyMessage")}
+            style={{
+              display: "flex", alignItems: "center", gap: 4,
+              padding: "2px 6px", height: 20,
+              background: "none", border: "none",
+              borderRadius: 0,
+              color: copied ? "var(--accent)" : "var(--text-dim)",
+              cursor: "pointer",
+              fontFamily: "var(--font-mono)",
+              fontSize: 9.5, fontWeight: 500, letterSpacing: "0.6px",
+              textTransform: "uppercase",
+              whiteSpace: "nowrap",
+              transition: HOVER_TRANSITION,
+            }}
+            onMouseEnter={(e) => { if (!copied) e.currentTarget.style.color = "var(--text)"; }}
+            onMouseLeave={(e) => { if (!copied) e.currentTarget.style.color = "var(--text-dim)"; }}
+          >
+            {copied ? (
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+            ) : (
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+            )}
+             {copied ? t("i18n.copied") : t("i18n.copy")}
+          </button>
+          {canNavigate && (
             <button
-              onClick={copyContent}
-               title={t("i18n.copyMessage")}
+              onClick={() => { onNavigate!(prevAssistantEntryId!); onEditContent?.(message); }}
+               title={t("i18n.editFromHereTitle")}
               style={{
                 display: "flex", alignItems: "center", gap: 4,
-                padding: "3px 8px", height: 22,
+                padding: "2px 6px", height: 20,
                 background: "none", border: "none",
-                borderRadius: 5,
-                color: copied ? "var(--accent)" : "var(--text-dim)",
+                borderRadius: 0,
+                color: "var(--text-dim)",
                 cursor: "pointer",
-                fontSize: 11, fontWeight: 400,
+                fontFamily: "var(--font-mono)",
+                fontSize: 9.5, fontWeight: 500, letterSpacing: "0.6px",
+                textTransform: "uppercase",
                 whiteSpace: "nowrap",
                 transition: HOVER_TRANSITION,
               }}
-              onMouseEnter={(e) => { if (!copied) e.currentTarget.style.color = "var(--accent)"; }}
-              onMouseLeave={(e) => { if (!copied) e.currentTarget.style.color = "var(--text-dim)"; }}
+              onMouseEnter={(e) => { e.currentTarget.style.color = "var(--text)"; }}
+              onMouseLeave={(e) => { e.currentTarget.style.color = "var(--text-dim)"; }}
             >
-              {copied ? (
-                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                  <polyline points="20 6 9 17 4 12" />
-                </svg>
-              ) : (
-                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
-                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-                </svg>
-              )}
-               {copied ? t("i18n.copied") : t("i18n.copy")}
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                <polyline points="15 10 20 15 15 20" />
+                <path d="M4 4v7a4 4 0 0 0 4 4h12" />
+              </svg>
+               {t("i18n.editFromHere")}
             </button>
-          </div>
-          {(canFork || canNavigate) && (
-            <div style={{
-              display: "flex", gap: 3,
-              opacity: (hovered || forking) ? 1 : 0,
-              pointerEvents: (hovered || forking) ? "auto" : "none",
-              transition: HOVER_TRANSITION,
-            }}>
-              {canNavigate && (
-                <button
-                  onClick={() => { onNavigate!(prevAssistantEntryId!); onEditContent?.(message); }}
-                   title={t("i18n.editFromHereTitle")}
-                  style={{
-                    display: "flex", alignItems: "center", gap: 4,
-                    padding: "3px 8px", height: 22,
-                    background: "none", border: "none",
-                    borderRadius: 5,
-                    color: "var(--text-dim)",
-                    cursor: "pointer",
-                    fontSize: 11, fontWeight: 400,
-                    whiteSpace: "nowrap",
-                    transition: HOVER_TRANSITION,
-                  }}
-                  onMouseEnter={(e) => { e.currentTarget.style.color = "var(--accent)"; }}
-                  onMouseLeave={(e) => { e.currentTarget.style.color = "var(--text-dim)"; }}
-                >
-                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                    <polyline points="15 10 20 15 15 20" />
-                    <path d="M4 4v7a4 4 0 0 0 4 4h12" />
-                  </svg>
-                   {t("i18n.editFromHere")}
-                </button>
-              )}
-              {canFork && (
-                <button
-                  onClick={() => { onFork!(entryId!); }}
-                  disabled={forking}
-                   title={forking ? t("i18n.creatingSession") : t("i18n.newSessionTitle")}
-                  style={{
-                    display: "flex", alignItems: "center", gap: 4,
-                    padding: "3px 8px", height: 22,
-                    background: "none", border: "none",
-                    borderRadius: 5,
-                    color: forking ? "var(--accent)" : "var(--text-dim)",
-                    cursor: forking ? "not-allowed" : "pointer",
-                    fontSize: 11, fontWeight: 400,
-                    whiteSpace: "nowrap",
-                    transition: HOVER_TRANSITION,
-                  }}
-                  onMouseEnter={(e) => { if (!forking) e.currentTarget.style.color = "var(--accent)"; }}
-                  onMouseLeave={(e) => { if (!forking) e.currentTarget.style.color = "var(--text-dim)"; }}
-                >
-                  <GitBranch size={11} strokeWidth={1.8} />
-                   {forking ? t("i18n.creating") : t("i18n.newSession")}
-                </button>
-              )}
-            </div>
           )}
-          {time && <span style={{ fontSize: 10, color: "var(--text-dim)" }}>{time}</span>}
+          {canFork && (
+            <button
+              onClick={() => { onFork!(entryId!); }}
+              disabled={forking}
+               title={forking ? t("i18n.creatingSession") : t("i18n.newSessionTitle")}
+              style={{
+                display: "flex", alignItems: "center", gap: 4,
+                padding: "2px 6px", height: 20,
+                background: "none", border: "none",
+                borderRadius: 0,
+                color: forking ? "var(--accent)" : "var(--text-dim)",
+                cursor: forking ? "not-allowed" : "pointer",
+                fontFamily: "var(--font-mono)",
+                fontSize: 9.5, fontWeight: 500, letterSpacing: "0.6px",
+                textTransform: "uppercase",
+                whiteSpace: "nowrap",
+                transition: HOVER_TRANSITION,
+              }}
+              onMouseEnter={(e) => { if (!forking) e.currentTarget.style.color = "var(--text)"; }}
+              onMouseLeave={(e) => { if (!forking) e.currentTarget.style.color = "var(--text-dim)"; }}
+            >
+              <GitBranch size={10} strokeWidth={1.8} />
+               {forking ? t("i18n.creating") : t("i18n.newSession")}
+            </button>
+          )}
         </div>
-      )}
+      </div>
     </div>
   );
 }
@@ -528,6 +513,7 @@ function AssistantMessageView({
   const [copied, setCopied] = useState(false);
   const streamStartRef = useRef<number | null>(null);
   const [tps, setTps] = useState<number | null>(null);
+  const [streamElapsed, setStreamElapsed] = useState<number | null>(null);
   const blockItemsRef = useRef(blockItems);
   blockItemsRef.current = blockItems;
   const tokenEstimateCacheRef = useRef<Map<number, TokenEstimateCacheEntry>>(new Map());
@@ -603,6 +589,7 @@ function AssistantMessageView({
       });
       streamStartRef.current = null;
       setTps(null);
+      setStreamElapsed(null);
       return;
     }
     const tick = () => {
@@ -635,6 +622,7 @@ function AssistantMessageView({
       if (tokens === 0) return;
       if (streamStartRef.current === null) streamStartRef.current = now;
       const elapsed = (now - streamStartRef.current) / 1000;
+      if (elapsed > 0) setStreamElapsed(elapsed);
       if (elapsed > 0.5) setTps(tokens / elapsed);
     };
     const id = setInterval(tick, 300);
@@ -649,59 +637,45 @@ function AssistantMessageView({
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
-      {/* Model label: Mono-Caps mit Dither-Tick, wie die Abschnittslabels im Comp. */}
+      {/* Abschnittslabel // AGENT //, Modell als Mono-Meta, alles Tabular. */}
       <div
         style={{
-          fontFamily: "var(--font-mono)",
-          fontSize: 10,
-          fontWeight: 700,
-          letterSpacing: "0.14em",
-          color: "var(--text-dim)",
-          marginBottom: 6,
           display: "flex",
-          alignItems: "center",
-          gap: 6,
+          alignItems: "baseline",
+          gap: 8,
+          marginBottom: 6,
+          minWidth: 0,
         }}
       >
-        <span
-          aria-hidden="true"
-          style={{
-            flexShrink: 0,
-            width: 6,
-            height: 6,
-            backgroundImage: "radial-gradient(var(--text-dim) 1px, transparent 1.2px)",
-            backgroundSize: "4px 4px",
-          }}
-        />
+        <span className="os-eyebrow" style={{ flexShrink: 0 }}>AGENT</span>
         {message.provider && (
-          <span style={{ textTransform: "uppercase" }}>{modelNames?.[`${message.provider}:${message.model}`] ?? modelNames?.[message.model] ?? message.model}</span>
+          <span style={{ fontFamily: "var(--font-mono)", fontSize: 9.5, letterSpacing: "0.6px", textTransform: "uppercase", color: "var(--text-dim)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", flexShrink: 0, maxWidth: "40%" }}>
+            {modelNames?.[`${message.provider}:${message.model}`] ?? modelNames?.[message.model] ?? message.model}
+          </span>
         )}
         {isStreaming && (() => {
           const est = Math.round(estimatedTokens);
+          if (est <= 0) return null;
           return (
-            <>
-
-              {est > 0 && (
-                <span style={{ display: "flex", alignItems: "center", gap: 4, color: "var(--text)" }} title={t("i18n.estimatedTokens")}>
-                  <span style={{ display: "flex", alignItems: "center", gap: 2, fontSize: 11, fontWeight: 400 }}>
-                    <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round">
-                      <line x1="5" y1="1.5" x2="5" y2="8.5" /><polyline points="2 6 5 8.5 8 6" />
-                    </svg>
-                    {est}
-                  </span>
-                  {tps !== null && (() => {
-                    const bg = tps >= 50 ? "var(--success)" : tps >= 15 ? "var(--text-muted)" : "var(--text-dim)";
-                    return (
-                      <span style={{ marginLeft: 6, padding: "1px 6px", borderRadius: 4, background: bg, color: "var(--accent-fg, var(--bg))", fontSize: 11, fontWeight: 400 }}>
-                        {tps.toFixed(1)} t/s
-                      </span>
-                    );
-                  })()}
+            <span style={{ display: "inline-flex", alignItems: "center", gap: 6, color: "var(--text-muted)", flexShrink: 0 }} title={t("i18n.estimatedTokens")}>
+              <span className="os-num" style={{ display: "inline-flex", alignItems: "center", gap: 2, fontFamily: "var(--font-mono)", fontSize: 10, letterSpacing: "0.4px" }}>
+                <svg width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round">
+                  <line x1="5" y1="1.5" x2="5" y2="8.5" /><polyline points="2 6 5 8.5 8 6" />
+                </svg>
+                {est}
+              </span>
+              {tps !== null && (
+                <span className="os-num" style={{ fontFamily: "var(--font-mono)", fontSize: 10, letterSpacing: "0.4px", color: tps >= 50 ? "var(--success)" : "var(--text-dim)" }}>
+                  {tps.toFixed(1)} t/s
                 </span>
               )}
-            </>
+            </span>
           );
         })()}
+        <span style={{ flex: 1, alignSelf: "center", height: 1, background: "var(--border)" }} />
+        {time && !isStreaming && (
+          <span className="os-num" style={{ fontFamily: "var(--font-mono)", fontSize: 10.5, color: "var(--text-dim)", flexShrink: 0 }}>{time}</span>
+        )}
       </div>
 
       <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
@@ -710,6 +684,18 @@ function AssistantMessageView({
         ))}
       </div>
 
+      {isStreaming && (
+        <div style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 8 }}>
+          <span
+            aria-hidden="true"
+            style={{ display: "inline-block", width: 7, height: 13, background: "var(--accent)", animation: "none" }}
+          />
+          <span className="os-num" style={{ fontFamily: "var(--font-mono)", fontSize: 10, fontWeight: 500, letterSpacing: "0.6px", textTransform: "uppercase", color: "var(--text-muted)" }}>
+            STREAMING{streamElapsed !== null ? ` · ${streamElapsed.toFixed(1)} S` : ""}
+          </span>
+        </div>
+      )}
+
       {providerError && (
         <div
           role="alert"
@@ -717,7 +703,7 @@ function AssistantMessageView({
             marginTop: blocks.length > 0 ? 8 : 0,
             padding: "7px 10px",
             border: "1px solid color-mix(in srgb, var(--danger) 30%, transparent)",
-            borderRadius: 6,
+            borderRadius: 0,
             background: "color-mix(in srgb, var(--danger) 7%, transparent)",
             color: "var(--danger)",
             fontFamily: "var(--font-mono)",
@@ -739,7 +725,7 @@ function AssistantMessageView({
         display: "flex", alignItems: "center", gap: 8, marginTop: 4,
       }}>
         {message.usage && !isStreaming && (
-          <div style={{ fontSize: 11, color: "var(--text-dim)" }}>
+          <div className="os-num" style={{ fontFamily: "var(--font-mono)", fontSize: 9.5, letterSpacing: "0.4px", color: "var(--text-dim)" }}>
             {formatUsage(message.usage)}
           </div>
         )}
@@ -749,35 +735,34 @@ function AssistantMessageView({
              title={t("i18n.copyMessage")}
             style={{
               display: "flex", alignItems: "center", gap: 4,
-              padding: "3px 8px", height: 22,
+              padding: "2px 6px", height: 20,
               background: "none", border: "none",
-              borderRadius: 5,
+              borderRadius: 0,
               color: copied ? "var(--accent)" : "var(--text-dim)",
               cursor: "pointer",
-              fontSize: 11, fontWeight: 400,
+              fontFamily: "var(--font-mono)",
+              fontSize: 9.5, fontWeight: 500, letterSpacing: "0.6px",
+              textTransform: "uppercase",
               whiteSpace: "nowrap",
               opacity: hovered ? 1 : 0,
               pointerEvents: hovered ? "auto" : "none",
               transition: HOVER_TRANSITION,
             }}
-            onMouseEnter={(e) => { if (!copied) e.currentTarget.style.color = "var(--accent)"; }}
+            onMouseEnter={(e) => { if (!copied) e.currentTarget.style.color = "var(--text)"; }}
             onMouseLeave={(e) => { if (!copied) e.currentTarget.style.color = "var(--text-dim)"; }}
           >
             {copied ? (
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                 <polyline points="20 6 9 17 4 12" />
               </svg>
             ) : (
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                 <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
                 <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
               </svg>
             )}
              {copied ? t("i18n.copied") : t("i18n.copy")}
           </button>
-        )}
-        {time && !isStreaming && (
-          <span style={{ fontSize: 10, color: "var(--text-dim)", marginLeft: "auto" }}>{time}</span>
         )}
       </div>
     </div>
@@ -855,7 +840,8 @@ function ThinkingBlock({ block, duration, sessionId, entryId, blockIndex }: {
   const hasText = typeof text === "string" && text.trim().length > 0;
 
   return (
-    <div className="markdown-thinking" aria-label={t("i18n.thinking")}>
+    <div className="markdown-thinking" aria-label={t("i18n.thinking")} style={{ gap: 8, margin: "2px 0 12px" }}>
+      <span className="os-eyebrow" style={{ flexShrink: 0, paddingTop: 1 }}>{t("chat.thinking")}</span>
       <div className="markdown-thinking-content">
         {loading ? (
           <span className="markdown-thinking-status">{t("i18n.loadingThinking")}</span>
@@ -868,7 +854,7 @@ function ThinkingBlock({ block, duration, sessionId, entryId, blockIndex }: {
         )}
       </div>
       {duration !== undefined && hasText && (
-        <span className="markdown-thinking-duration">{duration}s</span>
+        <span className="markdown-thinking-duration os-num" style={{ fontFamily: "var(--font-mono)", fontSize: 9.5, letterSpacing: "0.4px" }}>{duration}s</span>
       )}
     </div>
   );
@@ -930,7 +916,7 @@ function VibeScreenWall({ screens }: { screens: VibeScreenRow[] }) {
           >
             <span style={{ color: "var(--text-muted)", fontWeight: 600, flexShrink: 0 }}>{screen.id}</span>
             {screen.cli && (
-              <span style={{ padding: "0 5px", borderRadius: 4, border: "1px solid var(--border)", color: screen.cli === "good" ? "var(--accent)" : "var(--text-dim)", fontSize: 10, flexShrink: 0 }}>{screen.cli}</span>
+              <span style={{ padding: "0 5px", borderRadius: 0, border: "1px solid var(--border)", color: "var(--text-dim)", fontSize: 9.5, letterSpacing: "0.4px", flexShrink: 0 }}>{screen.cli}</span>
             )}
             <span style={{ color: stateColor, flexShrink: 0 }}>{screen.killed ? `${screen.state} · killed` : screen.state}</span>
             <span style={{ color: "var(--text-dim)", flexShrink: 0 }}>{screen.turns}t{screen.queued > 0 ? `+${screen.queued}q` : ""}</span>
@@ -963,11 +949,11 @@ function VibeToolCard({ block, result, duration }: { block: ToolCallContent; res
   return (
     <div
       style={{
-        borderRadius: 7,
+        borderRadius: 0,
         overflow: "hidden",
         fontSize: 12,
         border: `1px solid ${isError ? "var(--danger)" : "var(--border)"}`,
-        background: "var(--bg-panel)",
+        background: "var(--bg-subtle)",
       }}
     >
       {/* Same affordance as the generic card: a pending call must still show its prompt/message. */}
@@ -978,28 +964,41 @@ function VibeToolCard({ block, result, duration }: { block: ToolCallContent; res
         style={{
           display: "flex",
           alignItems: "center",
-          gap: 7,
+          gap: 8,
           width: "100%",
-          padding: "6px 10px",
+          padding: "5px 10px",
           background: "none",
           border: "none",
           color: "var(--text-muted)",
           cursor: "pointer",
-          fontSize: 12,
+          fontSize: 11.5,
           textAlign: "left",
           minWidth: 0,
         }}
       >
         <ToolBlockIcon toolName={block.toolName} input={block.input} isError={isError} />
-        <span style={{ color: isError ? "var(--danger)" : "var(--accent)", fontFamily: "var(--font-mono)", fontWeight: 600, fontSize: 11, flexShrink: 0 }}>
+        <span style={{ color: isError ? "var(--danger)" : "var(--text)", fontFamily: "var(--font-mono)", fontWeight: 500, fontSize: 11.5, flexShrink: 0 }}>
           {block.toolName}
         </span>
-        <span style={{ color: "var(--text-dim)", fontSize: 11, flex: 1, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+        <span style={{ color: "var(--text-dim)", fontFamily: "var(--font-mono)", fontSize: 11.5, flex: 1, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
           {summary}
         </span>
         {duration !== undefined && (
-          <span style={{ fontSize: 11, color: "var(--text-dim)", flexShrink: 0, fontVariantNumeric: "tabular-nums" }}>{duration}s</span>
+          <span className="os-num" style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--text-dim)", flexShrink: 0 }}>{duration}s</span>
         )}
+        <span
+          className="os-num"
+          style={{
+            flexShrink: 0,
+            fontFamily: "var(--font-mono)",
+            fontSize: 10,
+            fontWeight: 500,
+            letterSpacing: "0.8px",
+            color: isError ? "var(--danger)" : result ? "var(--accent)" : "var(--warning)",
+          }}
+        >
+          {isError ? "ERR" : result ? "OK" : "RUN"}
+        </span>
         <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="var(--text-dim)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, transform: expanded ? "rotate(180deg)" : "none", transition: CHEVRON_TRANSITION }}>
           <polyline points="2 3.5 5 6.5 8 3.5" />
         </svg>
@@ -1031,7 +1030,7 @@ function TaskBatchList({ items }: { items: { name: string; agent: string; task: 
           style={{ display: "flex", alignItems: "baseline", gap: 8, padding: "4px 10px", fontFamily: "var(--font-mono)", fontSize: 11, minWidth: 0 }}
         >
           <span style={{ color: "var(--text-muted)", fontWeight: 600, flexShrink: 0 }}>{item.name || `#${index + 1}`}</span>
-          {item.agent && <span style={{ color: "var(--accent)", flexShrink: 0 }}>{item.agent}</span>}
+          {item.agent && <span style={{ color: "var(--text-dim)", flexShrink: 0 }}>{item.agent}</span>}
           <span style={{ color: "var(--text-dim)", flex: 1, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{item.task}</span>
         </div>
       ))}
@@ -1047,10 +1046,10 @@ function PreformattedText({ text, isError }: { text: string; isError?: boolean }
         margin: 0,
         padding: "8px 10px",
         borderTop: "1px solid var(--border)",
-        background: "var(--bg-subtle)",
+        background: "var(--tool-bg)",
         color: isError ? "var(--danger)" : "var(--text-muted)",
-        fontSize: 12,
-        lineHeight: 1.5,
+        fontSize: 11.5,
+        lineHeight: 1.55,
         maxHeight: 320,
         overflow: "auto",
         whiteSpace: "pre-wrap",
@@ -1146,16 +1145,16 @@ function ToolCallBlock({ block, result, duration }: { block: ToolCallContent; re
   const headerPreview = taskItems
     ? `${taskItems.length} ${taskItems.length === 1 ? "task" : "tasks"}`
     : getStructuredToolPreview(block, todoPhases);
-
+  const toolStatus = result ? (isError ? "ERR" : "OK") : "RUN";
 
   return (
     <div
       style={{
-        borderRadius: 12,
+        borderRadius: 0,
         overflow: "hidden",
         fontSize: 12,
         border: isError ? "1px solid color-mix(in srgb, var(--danger) 45%, transparent)" : "1px solid var(--border)",
-        background: isError ? "color-mix(in srgb, var(--danger) 5%, transparent)" : "var(--tool-bg)",
+        background: isError ? "color-mix(in srgb, var(--danger) 5%, transparent)" : "var(--bg-subtle)",
       }}
     >
 
@@ -1165,14 +1164,14 @@ function ToolCallBlock({ block, result, duration }: { block: ToolCallContent; re
         style={{
           display: "flex",
           alignItems: "center",
-          gap: 7,
+          gap: 8,
           width: "100%",
-          padding: "6px 10px",
+          padding: "5px 10px",
           background: "none",
           border: "none",
           color: "var(--text-muted)",
           cursor: "pointer",
-          fontSize: 12,
+          fontSize: 11.5,
           textAlign: "left",
           minWidth: 0,
         }}
@@ -1180,32 +1179,45 @@ function ToolCallBlock({ block, result, duration }: { block: ToolCallContent; re
         <ToolBlockIcon toolName={block.toolName} input={block.input} isError={isError} />
 
 
-        <span style={{ color: isError ? "var(--danger)" : "var(--text)", fontFamily: "var(--font-mono)", fontWeight: 700, fontSize: 11, letterSpacing: "0.06em", flexShrink: 0 }}>
+        <span style={{ color: isError ? "var(--danger)" : "var(--text)", fontFamily: "var(--font-mono)", fontWeight: 500, fontSize: 11.5, flexShrink: 0 }}>
           {toolDisplayName(block.toolName, block.input)}
         </span>
-        <span style={{ color: "var(--text-dim)", fontFamily: "var(--font-mono)", fontSize: 11, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", flex: 1, minWidth: 0 }}>
+        <span style={{ color: "var(--text-dim)", fontFamily: "var(--font-mono)", fontSize: 11.5, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", flex: 1, minWidth: 0 }}>
           {headerPreview}
         </span>
         {diffStats && (
           <span
             title={`${diffStats.added} lines added, ${diffStats.removed} lines removed`}
             aria-label={`${diffStats.added} lines added, ${diffStats.removed} lines removed`}
-            style={{ display: "inline-flex", alignItems: "center", gap: 6, flexShrink: 0, fontFamily: "var(--font-mono)", fontSize: 11, fontVariantNumeric: "tabular-nums" }}
+            style={{ display: "inline-flex", alignItems: "center", gap: 6, flexShrink: 0, fontFamily: "var(--font-mono)", fontSize: 10.5, fontVariantNumeric: "tabular-nums" }}
           >
             <span style={{ color: "var(--success)" }}>+{diffStats.added}</span>
             <span style={{ color: "var(--danger)" }}>−{diffStats.removed}</span>
           </span>
         )}
         {duration !== undefined && (
-          <span style={{ fontSize: 11, color: "var(--text-dim)", flexShrink: 0, fontVariantNumeric: "tabular-nums" }}>{duration}s</span>
+          <span className="os-num" style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--text-dim)", flexShrink: 0 }}>{duration}s</span>
         )}
+        <span
+          className="os-num"
+          style={{
+            flexShrink: 0,
+            fontFamily: "var(--font-mono)",
+            fontSize: 10,
+            fontWeight: 500,
+            letterSpacing: "0.8px",
+            color: toolStatus === "OK" ? "var(--accent)" : toolStatus === "RUN" ? "var(--warning)" : "var(--danger)",
+          }}
+        >
+          {toolStatus}
+        </span>
         <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="var(--text-dim)" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, transform: expanded ? "rotate(180deg)" : "none", transition: CHEVRON_TRANSITION }}>
           <polyline points="2 3.5 5 6.5 8 3.5" />
         </svg>
       </button>
 
       {resultDiff && (
-        <div style={{ maxHeight: expanded ? 560 : 260, overflowY: "auto", overflowX: "hidden", borderTop: "1px solid color-mix(in srgb, var(--success) 15%, transparent)" }}>
+        <div style={{ maxHeight: expanded ? 560 : 260, overflowY: "auto", overflowX: "hidden", borderTop: "1px solid var(--border)" }}>
           <PairedDiffResult diff={resultDiff} />
         </div>
       )}
@@ -1223,11 +1235,11 @@ function ToolCallBlock({ block, result, duration }: { block: ToolCallContent; re
             margin: 0,
             padding: "8px 10px",
             color: "var(--text-muted)",
-            fontSize: 12,
-            lineHeight: 1.5,
+            fontSize: 11.5,
+            lineHeight: 1.55,
             overflow: "auto",
-            background: "var(--bg-subtle)",
-            borderTop: isError ? "1px solid color-mix(in srgb, var(--danger) 25%, transparent)" : "1px solid color-mix(in srgb, var(--success) 20%, transparent)",
+            background: "var(--tool-bg)",
+            borderTop: "1px solid var(--border)",
             whiteSpace: "pre-wrap",
             wordBreak: "break-all",
           }}
@@ -1471,16 +1483,21 @@ function TodoChecklistPreview({ phases }: { phases: TodoPreviewPhase[] }) {
   );
 
   return (
-    <div className="todo-checklist-preview" role="list" aria-label={`Todo ${totalTasks} tasks`}>
-      <div className="todo-checklist-header">
-        <svg className="todo-checklist-icon" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+    <div
+      className="todo-checklist-preview"
+      role="list"
+      aria-label={`Todo ${totalTasks} tasks`}
+      style={{ borderRadius: 0, background: "var(--bg-subtle)", padding: "0 12px 10px" }}
+    >
+      <div className="todo-checklist-header" style={{ background: "transparent", margin: "0 0 8px", padding: 0, fontFamily: "var(--font-mono)", fontSize: 10, letterSpacing: "0.6px", textTransform: "uppercase" }}>
+        <svg className="todo-checklist-icon" width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true" style={{ color: "var(--text-dim)" }}>
           <path d="M5.5 3.25h7M5.5 7h7M5.5 10.75h7" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
           <path d="m1.5 3.1 1 1 1.7-1.9M1.5 6.85l1 1 1.7-1.9M1.5 10.6l1 1 1.7-1.9" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
-        <span className="todo-checklist-title">Todo</span>
-        <span className="todo-checklist-count">{totalTasks} {totalTasks === 1 ? "task" : "tasks"}</span>
+        <span className="todo-checklist-title" style={{ color: "var(--text-muted)", fontWeight: 500, fontSize: 10, letterSpacing: "0.6px", textTransform: "uppercase" }}>Todo</span>
+        <span className="todo-checklist-count os-num" style={{ fontSize: 10, fontWeight: 400 }}>{totalTasks} {totalTasks === 1 ? "task" : "tasks"}</span>
         {completedTasks > 0 && completedTasks < totalTasks && (
-          <span className="todo-checklist-progress">{completedTasks}/{totalTasks}</span>
+          <span className="todo-checklist-progress os-num" style={{ fontSize: 10 }}>{completedTasks}/{totalTasks}</span>
         )}
       </div>
       <div className="todo-checklist-body">
@@ -1519,7 +1536,7 @@ function TodoChecklistRow({ task }: { task: TodoPreviewTask }) {
       aria-label={`${task.status}: ${task.content}`}
       className={`todo-checklist-row ${statusClass}`}
     >
-      <span aria-hidden="true" className="todo-checklist-marker">
+      <span aria-hidden="true" className="todo-checklist-marker" style={{ borderRadius: 0 }}>
         {marker}
       </span>
       <span className="todo-checklist-content">
@@ -1553,9 +1570,9 @@ function ConsoleOutputPreview({
   const statusLabel = pending ? t("chat.runningCommand") : isError ? "failed" : "";
 
   return (
-    <div className={`shell-output-preview${isError ? " is-error" : ""}`}>
+    <div className={`shell-output-preview${isError ? " is-error" : ""}`} style={{ borderRadius: 0, boxShadow: "none", background: "var(--tool-bg)" }}>
       <div className="shell-command-line">
-        <span className="shell-command-prompt" aria-hidden="true">$</span>
+        <span className="shell-command-prompt" aria-hidden="true" style={{ fontSize: 12 }}>$</span>
         <CodeHighlighter
           className="shell-command-code"
           language="bash"
@@ -1587,8 +1604,8 @@ function ConsoleOutputPreview({
 
       <div className="shell-output-panel">
         <div className="shell-output-divider">
-          <span className="shell-output-label">Output</span>
-          {statusLabel && <span className={`shell-output-status${isError ? " is-error" : pending ? " is-pending" : ""}`}>{statusLabel}</span>}
+          <span className="shell-output-label" style={{ fontFamily: "var(--font-mono)", fontSize: 9.5, fontWeight: 500, letterSpacing: "0.6px", textTransform: "uppercase" }}>Output</span>
+          {statusLabel && <span className={`shell-output-status${isError ? " is-error" : pending ? " is-pending" : ""}`} style={{ fontFamily: "var(--font-mono)", fontSize: 9.5, letterSpacing: "0.8px", textTransform: "uppercase" }}>{statusLabel}</span>}
         </div>
         <div className="shell-output-body" aria-live={pending ? "polite" : undefined}>
           {outputLines.length === 0 && !pending && (
@@ -1724,6 +1741,10 @@ function SplitDiffHeader({ title, side }: { title: string; side: "left" | "right
       style={{
         padding: "5px 10px",
         color: "var(--text-dim)",
+        fontFamily: "var(--font-mono)",
+        fontSize: 9.5,
+        letterSpacing: "0.6px",
+        textTransform: "uppercase",
         borderRight: side === "left" ? "1px solid var(--border)" : "none",
         overflow: "hidden",
         textOverflow: "ellipsis",
@@ -1819,7 +1840,7 @@ function PatchTextView({ text }: { text: string }) {
         const color =
           kind === "added" ? "var(--success)" :
           kind === "removed" ? "var(--danger)" :
-          kind === "hunk" ? "var(--accent)" :
+          kind === "hunk" ? "var(--text-dim)" :
           "var(--text)";
 
         return (
@@ -1833,7 +1854,7 @@ function PatchTextView({ text }: { text: string }) {
                 : kind === "removed"
                 ? "3px solid var(--danger)"
                 : kind === "hunk"
-                ? "3px solid var(--accent)"
+                ? "3px solid var(--border-strong)"
                 : "3px solid transparent",
             }}
           >
@@ -1887,7 +1908,7 @@ function PairedResult({ text, isEmpty, isError }: {
   return (
     <div
       style={{
-        borderTop: `1px solid ${isError ? "color-mix(in srgb, var(--danger) 30%, transparent)" : "color-mix(in srgb, var(--success) 15%, transparent)"}`,
+        borderTop: `1px solid ${isError ? "color-mix(in srgb, var(--danger) 30%, transparent)" : "var(--border)"}`,
         background: isError ? "color-mix(in srgb, var(--danger) 4%, transparent)" : "var(--bg-subtle)",
       }}
     >
@@ -1896,11 +1917,11 @@ function PairedResult({ text, isEmpty, isError }: {
           margin: 0,
           padding: "8px 10px",
           color: isError ? "var(--danger)" : (isEmpty ? "var(--text-dim)" : "var(--text-muted)"),
-          fontSize: 12,
-          lineHeight: 1.5,
+          fontSize: 11.5,
+          lineHeight: 1.55,
           overflow: "auto",
           maxHeight: 400,
-          background: "var(--bg)",
+          background: "var(--tool-bg)",
           whiteSpace: "pre-wrap",
           wordBreak: "break-all",
           fontStyle: isEmpty ? "italic" : "normal",
@@ -1920,13 +1941,13 @@ function CompactionMessageView({ message }: { message: CustomMessage }) {
   const time = formatTime(message.timestamp);
 
   return (
-    <div style={{ marginBottom: 16 }}>
+    <div style={{ marginBottom: 18 }}>
       <div
         style={{
           border: "1px solid var(--border)",
-          borderRadius: 8,
+          borderRadius: 0,
           overflow: "hidden",
-          background: "var(--bg)",
+          background: "var(--bg-panel)",
         }}
       >
         <div
@@ -1934,23 +1955,26 @@ function CompactionMessageView({ message }: { message: CustomMessage }) {
             display: "flex",
             alignItems: "center",
             gap: 8,
-            padding: "7px 10px",
+            padding: "5px 10px",
             borderBottom: "1px solid var(--border)",
-            background: "var(--bg-panel)",
+            background: "var(--bg-subtle)",
             color: "var(--text-muted)",
+            fontFamily: "var(--font-mono)",
+            fontSize: 9.5,
+            fontWeight: 500,
+            letterSpacing: "0.6px",
+            textTransform: "uppercase",
           }}
         >
-          <span style={{ fontFamily: "var(--font-mono)", fontSize: 11, fontWeight: 650 }}>
-            compaction
-          </span>
-          {time && <span style={{ marginLeft: "auto", color: "var(--text-dim)", fontSize: 10 }}>{time}</span>}
+          <span>compaction</span>
+          {time && <span className="os-num" style={{ marginLeft: "auto", color: "var(--text-dim)", fontSize: 10, letterSpacing: "0.4px" }}>{time}</span>}
         </div>
 
-        <div style={{ padding: "11px 13px 12px" }}>
-          <div style={{ color: "var(--text)", fontSize: 15, fontWeight: 700, lineHeight: 1.35 }}>
+        <div style={{ padding: "12px 14px" }}>
+          <div style={{ fontFamily: "var(--font-display)", color: "var(--text)", fontSize: 18, fontWeight: 300, lineHeight: 1.25, letterSpacing: "-0.2px" }}>
              {t("i18n.conversationCompacted")}
           </div>
-          <div style={{ marginTop: 3, marginBottom: 10, color: "var(--text)", fontSize: 14, lineHeight: 1.5 }}>
+          <div style={{ marginTop: 4, marginBottom: 10, color: "var(--text-muted)", fontSize: 12.5, lineHeight: 1.5 }}>
              {t("i18n.compactionDescription")}
           </div>
           {parsedSummary.body ? (
@@ -2011,7 +2035,7 @@ function MessageImages({ images, marginBottom }: { images: ImageContent[]; margi
             key={i}
             src={src}
             alt=""
-            style={{ maxWidth: 240, maxHeight: 240, borderRadius: 6, objectFit: "contain", display: "block", border: "1px solid var(--border)" }}
+            style={{ maxWidth: 240, maxHeight: 240, borderRadius: 0, objectFit: "contain", display: "block", border: "1px solid var(--border)" }}
           />
         );
       })}
@@ -2041,13 +2065,13 @@ function BackgroundResultView({ message, cwd, onOpenFile }: { message: CustomMes
   const artifactErrors = getArtifactErrors(message.details);
 
   return (
-    <div style={{ marginBottom: 16 }}>
+    <div style={{ marginBottom: 18 }}>
       <div
         style={{
           border: "1px solid var(--border)",
-          borderRadius: 8,
+          borderRadius: 0,
           overflow: "hidden",
-          background: "var(--bg)",
+          background: "var(--bg-panel)",
         }}
       >
         <div
@@ -2055,16 +2079,19 @@ function BackgroundResultView({ message, cwd, onOpenFile }: { message: CustomMes
             display: "flex",
             alignItems: "center",
             gap: 8,
-            padding: "7px 10px",
-            background: "var(--bg-panel)",
+            padding: "5px 10px",
+            background: "var(--bg-subtle)",
+            borderBottom: "1px solid var(--border)",
             color: "var(--text-muted)",
-            fontSize: 12,
+            fontFamily: "var(--font-mono)",
+            fontSize: 9.5,
+            fontWeight: 500,
+            letterSpacing: "0.6px",
+            textTransform: "uppercase",
           }}
         >
-          <span style={{ color: "var(--accent)", fontFamily: "var(--font-mono)", fontSize: 11, fontWeight: 650 }}>
-            Background result
-          </span>
-          {time && <span style={{ marginLeft: "auto", color: "var(--text-dim)", fontSize: 10 }}>{time}</span>}
+          <span>Background result</span>
+          {time && <span className="os-num" style={{ marginLeft: "auto", color: "var(--text-dim)", fontSize: 10, letterSpacing: "0.4px" }}>{time}</span>}
         </div>
         {(images.length > 0 || text.length > 0) && (
           <div style={{ borderTop: "1px solid var(--border)", padding: "6px 9px" }}>
@@ -2104,13 +2131,13 @@ function CustomMessageView({ message, cwd, onOpenFile }: { message: CustomMessag
   };
 
   return (
-    <div style={{ marginBottom: 16 }}>
+    <div style={{ marginBottom: 18 }}>
       <div
         style={{
           border: "1px solid var(--border)",
-          borderRadius: 8,
+          borderRadius: 0,
           overflow: "hidden",
-          background: isHiddenDisplay ? "var(--bg-subtle)" : "var(--bg)",
+          background: isHiddenDisplay ? "var(--bg-subtle)" : "var(--bg-panel)",
           opacity: isHiddenDisplay && !contentExpanded ? 0.82 : 1,
         }}
       >
@@ -2119,18 +2146,20 @@ function CustomMessageView({ message, cwd, onOpenFile }: { message: CustomMessag
             display: "flex",
             alignItems: "center",
             gap: 8,
-            padding: "7px 10px",
+            padding: "5px 10px",
             borderBottom: "1px solid var(--border)",
-            background: "var(--bg-panel)",
+            background: "var(--bg-subtle)",
             color: "var(--text-muted)",
-            fontSize: 12,
+            fontFamily: "var(--font-mono)",
+            fontSize: 9.5,
+            fontWeight: 500,
+            letterSpacing: "0.6px",
+            textTransform: "uppercase",
           }}
         >
-          <span style={{ color: "var(--text-muted)", fontFamily: "var(--font-mono)", fontSize: 11, fontWeight: 650 }}>
-            {title}
-          </span>
-           {isHiddenDisplay && <span style={{ color: "var(--text-dim)", fontSize: 11 }}>{t("i18n.hiddenExtensionMessage")}</span>}
-          {time && <span style={{ marginLeft: "auto", color: "var(--text-dim)", fontSize: 10 }}>{time}</span>}
+          <span>{title}</span>
+           {isHiddenDisplay && <span style={{ color: "var(--text-dim)", fontSize: 9.5 }}>{t("i18n.hiddenExtensionMessage")}</span>}
+          {time && <span className="os-num" style={{ marginLeft: "auto", color: "var(--text-dim)", fontSize: 10, letterSpacing: "0.4px" }}>{time}</span>}
         </div>
 
         {contentExpanded ? (
@@ -2176,7 +2205,10 @@ function CustomMessageView({ message, cwd, onOpenFile }: { message: CustomMessag
                 background: "none",
                 color: copied ? "var(--accent)" : "var(--text-dim)",
                 cursor: "pointer",
-                fontSize: 11,
+                fontFamily: "var(--font-mono)",
+                fontSize: 9.5,
+                letterSpacing: "0.6px",
+                textTransform: "uppercase",
               }}
             >
                {copied ? t("i18n.copied") : t("i18n.copy")}
@@ -2195,7 +2227,10 @@ function CustomMessageView({ message, cwd, onOpenFile }: { message: CustomMessag
                 background: "none",
                 color: "var(--text-dim)",
                 cursor: "pointer",
-                fontSize: 11,
+                fontFamily: "var(--font-mono)",
+                fontSize: 9.5,
+                letterSpacing: "0.6px",
+                textTransform: "uppercase",
               }}
             >
               {isHiddenDisplay
@@ -2283,7 +2318,7 @@ function UnavailableImage({ t }: { t: (key: string) => string }) {
     <span
       role="img"
       aria-label={t("chat.imageUnavailable")}
-      style={{ display: "inline-flex", alignItems: "center", padding: "3px 8px", border: "1px dashed var(--border)", borderRadius: 6, color: "var(--text-dim)", fontSize: 11 }}
+      style={{ display: "inline-flex", alignItems: "center", padding: "3px 8px", border: "1px dashed var(--border)", borderRadius: 0, color: "var(--text-dim)", fontFamily: "var(--font-mono)", fontSize: 10.5 }}
     >
       {t("chat.imageUnavailable")}
     </span>
@@ -2420,23 +2455,23 @@ function BashExecutionView({ message, sessionId }: { message: BashExecutionMessa
     <div style={{ margin: "6px 0" }}>
       <ToolCallBlock block={block} result={result} />
       {message.truncated && fullOutputUrl && (
-        <div style={{ padding: "4px 10px", fontSize: 11, marginTop: -1 }}>
+        <div style={{ padding: "4px 10px", fontSize: 11, marginTop: -1, display: "flex", alignItems: "center", gap: 10 }}>
           {showFullButton && (
             <button
               onClick={loadFullOutput}
               disabled={loadingFull}
-              style={{ background: "none", border: "none", color: "var(--accent)", cursor: loadingFull ? "default" : "pointer", fontSize: 11, padding: 0, textDecoration: "underline" }}
+              style={{ background: "none", border: "none", color: "var(--text-muted)", cursor: loadingFull ? "default" : "pointer", fontFamily: "var(--font-mono)", fontSize: 9.5, letterSpacing: "0.6px", textTransform: "uppercase", padding: 0, textDecoration: "underline", textUnderlineOffset: 3 }}
             >
               {loadingFull ? "loading…" : "view full output"}
             </button>
           )}
           <a
             href={`${fullOutputUrl}&download=1`}
-            style={{ marginLeft: showFullButton ? 10 : 0, color: "var(--accent)", fontSize: 11, textDecoration: "underline" }}
+            style={{ marginLeft: showFullButton ? 10 : 0, color: "var(--text-muted)", fontFamily: "var(--font-mono)", fontSize: 9.5, letterSpacing: "0.6px", textTransform: "uppercase", textDecoration: "underline", textUnderlineOffset: 3 }}
           >
             download full output
           </a>
-          {fullError && <span style={{ marginLeft: 6, color: "var(--text-dim)", fontSize: 11 }}>({fullError})</span>}
+          {fullError && <span style={{ marginLeft: 6, color: "var(--text-dim)", fontFamily: "var(--font-mono)", fontSize: 10 }}>({fullError})</span>}
         </div>
       )}
     </div>

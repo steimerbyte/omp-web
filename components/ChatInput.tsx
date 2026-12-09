@@ -399,10 +399,13 @@ function QueuedMessageRow({ kind, text }: { kind: "steer" | "follow-up"; text: s
       <span
         style={{
           flexShrink: 0,
-          fontSize: 10,
+          fontSize: 9.5,
+          fontWeight: 500,
+          letterSpacing: "0.6px",
+          textTransform: "uppercase",
           fontFamily: "var(--font-mono)",
-          padding: "1px 7px",
-          borderRadius: 999,
+          padding: "1px 6px",
+          borderRadius: 0,
           border: `1px solid ${kind === "steer" ? "color-mix(in srgb, var(--accent) 45%, transparent)" : "var(--border)"}`,
           color: kind === "steer" ? "var(--accent)" : "var(--text-dim)",
         }}
@@ -500,7 +503,7 @@ export function ModelSwitchErrorBanner({
           height: 22,
           padding: 0,
           border: "none",
-          borderRadius: 5,
+          borderRadius: 0,
           background: "transparent",
           color: "var(--text-muted)",
           cursor: "pointer",
@@ -1827,7 +1830,7 @@ export const ChatInput = forwardRef<ChatInputHandle, Props>(function ChatInput({
                     color: "var(--text)",
                     background: "transparent",
                     border: "1px solid var(--border)",
-                    borderRadius: 7,
+                    borderRadius: 0,
                     cursor: "pointer",
                     transition: "background var(--duration-hover), border-color var(--duration-hover)",
                     whiteSpace: "nowrap",
@@ -1944,7 +1947,7 @@ export const ChatInput = forwardRef<ChatInputHandle, Props>(function ChatInput({
                   onClick={() => removeImage(i)}
                   style={{
                     position: "absolute", top: -4, right: -4,
-                    width: 16, height: 16, borderRadius: "50%",
+                    width: 16, height: 16, borderRadius: 0,
                     background: "var(--bg-panel)", border: "1px solid var(--border)",
                     display: "flex", alignItems: "center", justifyContent: "center",
                     cursor: "pointer", padding: 0, color: "var(--text-muted)",
@@ -1967,10 +1970,10 @@ export const ChatInput = forwardRef<ChatInputHandle, Props>(function ChatInput({
                       maxWidth: 260, minWidth: 0,
                       padding: "3px 4px 3px 8px",
                       border: "1px solid var(--border)",
-                      borderRadius: 8,
-                      background: "var(--bg-panel)",
+                      borderRadius: 0,
+                      background: "var(--bg-subtle)",
                       color: "var(--text)",
-                      fontSize: 11,
+                      fontSize: 10.5,
                       fontFamily: "var(--font-mono)",
                     }}
                   >
@@ -1978,13 +1981,13 @@ export const ChatInput = forwardRef<ChatInputHandle, Props>(function ChatInput({
                     <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                       {file.name}
                     </span>
-                    <span style={{ color: "var(--text-muted)", flexShrink: 0 }}>{formatFileSize(file.size)}</span>
+                    <span className="os-num" style={{ color: "var(--text-dim)", flexShrink: 0, fontSize: 9.5, letterSpacing: "0.4px" }}>{formatFileSize(file.size)}</span>
                     <button
                       type="button"
                       aria-label={`${t("chat.removeFile")}: ${file.name}`}
                       onClick={() => removeUploadedFile(index)}
                       style={{
-                        width: 16, height: 16, borderRadius: "50%",
+                        width: 16, height: 16, borderRadius: 0,
                         background: "var(--bg-panel)", border: "1px solid var(--border)",
                         display: "flex", alignItems: "center", justifyContent: "center",
                         cursor: "pointer", padding: 0, color: "var(--text-muted)",
@@ -2032,20 +2035,26 @@ export const ChatInput = forwardRef<ChatInputHandle, Props>(function ChatInput({
                 onClick={() => insertTextAtCursor(phrase.text)}
                 style={{
                   flexShrink: 0,
-                  padding: "3px 9px",
+                  padding: "3px 8px",
                   border: "1px solid var(--border)",
-                  borderRadius: 999,
-                  background: "var(--bg-panel)",
+                  borderRadius: 0,
+                  background: "var(--bg-subtle)",
                   color: "var(--text-muted)",
                   cursor: "pointer",
-                  font: "10px var(--font-mono)",
+                  fontFamily: "var(--font-mono)",
+                  fontSize: 9.5,
+                  fontWeight: 500,
+                  letterSpacing: "0.6px",
+                  textTransform: "uppercase",
                 }}
                 onMouseEnter={(event) => {
                   event.currentTarget.style.background = "var(--bg-hover)";
+                  event.currentTarget.style.borderColor = "var(--border-strong)";
                   event.currentTarget.style.color = "var(--text)";
                 }}
                 onMouseLeave={(event) => {
-                  event.currentTarget.style.background = "var(--bg-panel)";
+                  event.currentTarget.style.background = "var(--bg-subtle)";
+                  event.currentTarget.style.borderColor = "var(--border)";
                   event.currentTarget.style.color = "var(--text-muted)";
                 }}
               >
@@ -2072,9 +2081,9 @@ export const ChatInput = forwardRef<ChatInputHandle, Props>(function ChatInput({
                 right: 0,
                 ...popupOffset(historyPlacement.side),
                 zIndex: 120,
-                background: "var(--bg)",
-                border: "1px solid var(--border)",
-                borderRadius: 8,
+                background: "var(--bg-panel)",
+                border: "1px solid var(--border-strong)",
+                borderRadius: 0,
                 overflow: "hidden",
                 maxHeight: historyPlacement.maxHeight,
               }}
@@ -2165,9 +2174,9 @@ export const ChatInput = forwardRef<ChatInputHandle, Props>(function ChatInput({
                 right: 0,
                 ...popupOffset(slashPlacement.side),
                 zIndex: 120,
-                background: "var(--bg)",
-                border: "1px solid var(--border)",
-                borderRadius: 8,
+                background: "var(--bg-panel)",
+                border: "1px solid var(--border-strong)",
+                borderRadius: 0,
                 overflow: "hidden",
                 maxHeight: slashPlacement.maxHeight,
               }}
@@ -2216,10 +2225,12 @@ export const ChatInput = forwardRef<ChatInputHandle, Props>(function ChatInput({
                           justifyContent: "space-between",
                           gap: 8,
                           padding: "4px 0 6px",
-                          background: "var(--bg)",
+                          background: "var(--bg-panel)",
                           color: "var(--text-dim)",
-                          fontSize: 10,
-                          fontWeight: 600,
+                          fontFamily: "var(--font-mono)",
+                          fontSize: 9.5,
+                          fontWeight: 500,
+                          letterSpacing: "0.6px",
                           textTransform: "uppercase",
                         }}
                       >
@@ -2261,13 +2272,14 @@ export const ChatInput = forwardRef<ChatInputHandle, Props>(function ChatInput({
                                 gap: 4,
                                 justifyContent: "center",
                                 padding: "9px 10px",
-                                border: `1px solid ${active ? "var(--accent)" : "var(--border)"}`,
-                                borderRadius: 7,
+                                border: "1px solid var(--border)",
+                                borderLeft: active ? "2px solid var(--accent)" : "1px solid var(--border)",
+                                borderRadius: 0,
                                 background: active ? "var(--bg-selected)" : "var(--bg-panel)",
                                 color: "var(--text)",
                                 cursor: "pointer",
                                 textAlign: "left",
-                                boxShadow: active ? "0 0 0 1px color-mix(in srgb, var(--accent) 28%, transparent)" : "none",
+                                boxShadow: "none",
                               }}
                             >
                               <span style={{
@@ -2283,7 +2295,7 @@ export const ChatInput = forwardRef<ChatInputHandle, Props>(function ChatInput({
                                     marginLeft: 6,
                                     padding: "0 4px",
                                     border: "1px solid var(--border)",
-                                    borderRadius: 3,
+                                    borderRadius: 0,
                                     fontSize: 9,
                                     color: "var(--text-dim)",
                                     whiteSpace: "nowrap",
@@ -2331,9 +2343,9 @@ export const ChatInput = forwardRef<ChatInputHandle, Props>(function ChatInput({
                   right: 0,
                   ...popupOffset(atPlacement.side),
                   zIndex: 120,
-                  background: "var(--bg)",
-                  border: "1px solid var(--border)",
-                  borderRadius: 8,
+                  background: "var(--bg-panel)",
+                  border: "1px solid var(--border-strong)",
+                  borderRadius: 0,
                   overflow: "hidden",
                   maxHeight: atPlacement.maxHeight,
                 }}
@@ -2424,19 +2436,19 @@ export const ChatInput = forwardRef<ChatInputHandle, Props>(function ChatInput({
             // die ganze Bar den Fokuszustand, nicht nur das Textfeld.
             onFocus={() => setComposerFocused(true)}
             onBlur={() => setComposerFocused(false)}
+            className="os-corner-ticks"
             style={{
               minWidth: 0,
               display: "flex",
               gap: 8,
               alignItems: "center",
-              background: "var(--bg-panel)",
-              border: `1px solid ${composerFocused
-                ? "var(--accent)"
-                : bashMode ? "var(--tool-bg)"
-                  : "color-mix(in srgb, var(--border) 70%, transparent)"}`,
-              borderRadius: 12,
-              padding: "10px 10px 10px 14px",
-              transition: "border-color var(--duration-hover), background var(--duration-hover), box-shadow var(--duration-hover)",
+              background: bashMode ? "var(--tool-bg)" : "var(--bg-hover)",
+              border: `1px solid ${composerFocused ? "var(--text)" : "var(--border-strong)"}`,
+              borderRadius: 0,
+              padding: "10px 10px 10px 12px",
+              outline: composerFocused ? "1px solid var(--text)" : "none",
+              outlineOffset: 2,
+              transition: "border-color var(--duration-hover), background var(--duration-hover), outline-color var(--duration-hover)",
             } as React.CSSProperties}
           >
           {/* The one working indicator. It is mounted while idle as well, so the
@@ -2508,13 +2520,13 @@ export const ChatInput = forwardRef<ChatInputHandle, Props>(function ChatInput({
                   title={attachedImages.length ? t("chat.queueBlockedImages") : t("chat.steerHint")}
                   style={{
                     display: "flex", alignItems: "center", gap: 5,
-                    padding: "7px 12px",
-                    background: canQueueStreamingMessage ? "color-mix(in srgb, var(--warning) 12%, transparent)" : "none",
-                    border: "1px solid color-mix(in srgb, var(--warning) 35%, transparent)",
-                    borderRadius: 8,
+                    padding: "6px 10px",
+                    background: canQueueStreamingMessage ? "color-mix(in srgb, var(--warning) 10%, transparent)" : "none",
+                    border: "1px solid color-mix(in srgb, var(--warning) 35%, var(--border))",
+                    borderRadius: 0,
                     color: canQueueStreamingMessage ? "var(--warning)" : "var(--text-dim)",
                     cursor: canQueueStreamingMessage ? "pointer" : "not-allowed",
-                    fontSize: 13, fontWeight: 600, letterSpacing: "-0.01em",
+                    fontFamily: "var(--font-mono)", fontSize: 9.5, fontWeight: 500, letterSpacing: "0.6px", textTransform: "uppercase",
                     transition: "background var(--duration-hover)",
                   }}
                 >
@@ -2531,13 +2543,13 @@ export const ChatInput = forwardRef<ChatInputHandle, Props>(function ChatInput({
                   title={attachedImages.length ? t("chat.queueBlockedImages") : t("chat.queueFollowUpHint")}
                   style={{
                     display: "flex", alignItems: "center", gap: 5,
-                    padding: "7px 12px",
-                    background: canQueueStreamingMessage ? "color-mix(in srgb, var(--violet) 12%, transparent)" : "none",
-                    border: "1px solid color-mix(in srgb, var(--violet) 35%, transparent)",
-                    borderRadius: 8,
-                    color: canQueueStreamingMessage ? "var(--violet)" : "var(--text-dim)",
+                    padding: "6px 10px",
+                    background: canQueueStreamingMessage ? "var(--bg-subtle)" : "none",
+                    border: "1px solid var(--border-strong)",
+                    borderRadius: 0,
+                    color: canQueueStreamingMessage ? "var(--text)" : "var(--text-dim)",
                     cursor: canQueueStreamingMessage ? "pointer" : "not-allowed",
-                    fontSize: 13, fontWeight: 600, letterSpacing: "-0.01em",
+                    fontFamily: "var(--font-mono)", fontSize: 9.5, fontWeight: 500, letterSpacing: "0.6px", textTransform: "uppercase",
                     transition: "background var(--duration-hover)",
                   }}
                 >
@@ -2553,23 +2565,17 @@ export const ChatInput = forwardRef<ChatInputHandle, Props>(function ChatInput({
             <button
               onClick={handleSend}
               disabled={!value.trim() && !attachedImages.length && !uploadedFiles.length}
+              className="os-btn-primary"
               style={{
                 flexShrink: 0,
                 alignSelf: "flex-end",
                 display: "flex", alignItems: "center", gap: 6,
-                padding: "7px 14px",
-                background: (value.trim() || attachedImages.length || uploadedFiles.length) ? "var(--accent)" : "var(--bg-panel)",
-                border: "none",
-                borderRadius: 8,
-                color: (value.trim() || attachedImages.length || uploadedFiles.length) ? "var(--accent-fg, var(--bg))" : "var(--text-dim)",
-                cursor: (value.trim() || attachedImages.length || uploadedFiles.length) ? "pointer" : "not-allowed",
-                fontSize: 13,
-                fontWeight: 600,
-                letterSpacing: "-0.01em",
-                transition: "background var(--duration-hover), box-shadow var(--duration-hover)",
+                height: 28,
+                padding: "0 12px",
+                fontSize: 12.5,
               }}
             >
-              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <line x1="2" y1="7" x2="11" y2="7" />
                 <polyline points="7.5 3 12 7 7.5 11" />
               </svg>
@@ -2581,7 +2587,7 @@ export const ChatInput = forwardRef<ChatInputHandle, Props>(function ChatInput({
 
         {/* Bash mode status label */}
         {bashMode && (
-          <div className="text-xs px-2 py-1" style={{ color: bashExcluded ? "var(--text-muted)" : "var(--accent)", ...(isMobile ? { order: 1, marginBottom: 4 } : { marginTop: 4 }) }}>
+          <div className="px-2 py-1" style={{ color: bashExcluded ? "var(--text-muted)" : "var(--accent)", fontFamily: "var(--font-mono)", fontSize: 9.5, fontWeight: 500, letterSpacing: "0.6px", textTransform: "uppercase", ...(isMobile ? { order: 1, marginBottom: 4 } : { marginTop: 4 }) }}>
              {t("chat.shell")} · {bashExcluded ? t("chat.outputLocal") : t("chat.outputModel")}
           </div>
         )}
@@ -2618,7 +2624,7 @@ export const ChatInput = forwardRef<ChatInputHandle, Props>(function ChatInput({
                 flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center",
                 width: 40, height: 40, padding: 0,
                 background: "none", border: "none",
-                borderRadius: 8,
+                borderRadius: 0,
                 color: attachedImages.length ? "var(--accent)" : "var(--text-muted)",
                 cursor: "pointer",
                 opacity: 1,
@@ -2658,7 +2664,7 @@ export const ChatInput = forwardRef<ChatInputHandle, Props>(function ChatInput({
                 flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center",
                 width: 40, height: 40, padding: 0,
                 background: "none", border: "none",
-                borderRadius: 8,
+                borderRadius: 0,
                 color: uploadedFiles.length ? "var(--accent)" : "var(--text-muted)",
                 cursor: cwd ? "pointer" : "not-allowed",
                 opacity: cwd ? 1 : 0.45,
@@ -2707,27 +2713,31 @@ export const ChatInput = forwardRef<ChatInputHandle, Props>(function ChatInput({
                     aria-haspopup="listbox"
                     aria-expanded={modelDropdownOpen}
                     style={{
-                      display: "flex", alignItems: "center", gap: 8,
+                      display: "flex", alignItems: "center", gap: 6,
                       justifyContent: isMobile ? "flex-start" : undefined,
-                      padding: isMobile ? "8px 10px" : "8px 14px",
-                      height: 40,
+                      padding: isMobile ? "6px 8px" : "6px 10px",
+                      height: 28,
                       width: isMobile ? "100%" : undefined,
-                      maxWidth: isMobile ? "100%" : 240,
+                      maxWidth: isMobile ? "100%" : 260,
                       overflow: "hidden",
-                      background: modelDropdownOpen ? "var(--bg-hover)" : "none",
-                      border: "none",
-                      borderRadius: 8,
+                      background: modelDropdownOpen ? "var(--bg-selected)" : "var(--bg-subtle)",
+                      border: "1px solid var(--border-strong)",
+                      borderRadius: 0,
                       color: "var(--text)",
                       cursor: "pointer",
-                      fontSize: 13,
+                      fontFamily: "var(--font-mono)",
+                      fontSize: 10,
+                      fontWeight: 500,
+                      letterSpacing: "0.6px",
+                      textTransform: "uppercase",
                       transition: "background var(--duration-hover), color var(--duration-hover)",
                     }}
                     onMouseEnter={(e) => {
-                      e.currentTarget.style.background = "var(--bg-hover)";
+                      e.currentTarget.style.background = "var(--bg-selected)";
                       e.currentTarget.style.color = "var(--text)";
                     }}
                     onMouseLeave={(e) => {
-                      e.currentTarget.style.background = modelDropdownOpen ? "var(--bg-hover)" : "none";
+                      e.currentTarget.style.background = modelDropdownOpen ? "var(--bg-selected)" : "var(--bg-subtle)";
                       e.currentTarget.style.color = "var(--text)";
                     }}
                     title={`${currentName ? `${currentName} — ` : ""}${modelSwitching ? t("chat.modelSwitching") : modelOptions.length > 0 ? t("chat.changeModel") : t("chat.noModels")}`}
@@ -2778,8 +2788,9 @@ export const ChatInput = forwardRef<ChatInputHandle, Props>(function ChatInput({
                       position: "fixed",
                       ...sidePos,
                       ...panelPos,
-                      zIndex: 500, background: "var(--bg)", border: "1px solid var(--border)",
-                      borderRadius: 8,
+                      zIndex: 500, background: "var(--bg-panel)", border: "1px solid var(--border-strong)",
+                      borderRadius: 0,
+                      boxShadow: "none",
                       overflow: "hidden", maxHeight: maxH, display: "flex", flexDirection: "column",
                       }}>
                       {showModelFilter && (
@@ -2805,7 +2816,7 @@ export const ChatInput = forwardRef<ChatInputHandle, Props>(function ChatInput({
                               fontFamily: "var(--font-mono)",
                               padding: "5px 8px",
                               border: "1px solid var(--border)",
-                              borderRadius: 5,
+                              borderRadius: 0,
                               outline: "none",
                               background: "var(--bg)",
                               color: "var(--text)",
@@ -2826,8 +2837,9 @@ export const ChatInput = forwardRef<ChatInputHandle, Props>(function ChatInput({
                           <div role="group" aria-label={t("chat.modelRoles")}>
                             <div role="presentation" style={{
                               padding: "6px 12px 4px",
-                              fontSize: 10, fontWeight: 600, color: "var(--text-dim)",
-                              textTransform: "uppercase", letterSpacing: "0.07em",
+                              fontFamily: "var(--font-mono)",
+                              fontSize: 9.5, fontWeight: 500, color: "var(--text-dim)",
+                              textTransform: "uppercase", letterSpacing: "0.6px",
                             }}>
                               {t("chat.modelRoles")}
                             </div>
@@ -2850,6 +2862,7 @@ export const ChatInput = forwardRef<ChatInputHandle, Props>(function ChatInput({
                                     width: "100%", padding: "7px 12px",
                                     background: isActive ? "var(--bg-selected)" : "none",
                                     border: "none",
+                                    borderLeft: isActive ? "2px solid var(--accent)" : "2px solid transparent",
                                     color: isActive ? "var(--text)" : "var(--text-muted)",
                                     cursor: "pointer", fontSize: 12, textAlign: "left",
                                     whiteSpace: "nowrap",
@@ -2864,14 +2877,14 @@ export const ChatInput = forwardRef<ChatInputHandle, Props>(function ChatInput({
                                     flexShrink: 0,
                                     minWidth: 58,
                                     padding: "1px 6px",
-                                    borderRadius: 4,
+                                    borderRadius: 0,
                                     border: "1px solid var(--border)",
                                     background: "var(--bg-subtle)",
                                     color: isActive ? "var(--accent)" : "var(--text-dim)",
                                     fontFamily: "var(--font-mono)",
                                     fontSize: 9.5,
-                                    fontWeight: 700,
-                                    letterSpacing: "0.06em",
+                                    fontWeight: 500,
+                                    letterSpacing: "0.6px",
                                     textAlign: "center",
                                   }}>
                                     {role.tag ?? role.role.toUpperCase()}
@@ -2893,8 +2906,9 @@ export const ChatInput = forwardRef<ChatInputHandle, Props>(function ChatInput({
                             })}
                             <div role="presentation" style={{
                               padding: "6px 12px 4px",
-                              fontSize: 10, fontWeight: 600, color: "var(--text-dim)",
-                              textTransform: "uppercase", letterSpacing: "0.07em",
+                              fontFamily: "var(--font-mono)",
+                              fontSize: 9.5, fontWeight: 500, color: "var(--text-dim)",
+                              textTransform: "uppercase", letterSpacing: "0.6px",
                               borderTop: "1px solid var(--border)",
                             }}>
                               {t("chat.allModels")}
@@ -2910,8 +2924,9 @@ export const ChatInput = forwardRef<ChatInputHandle, Props>(function ChatInput({
                             {(modelsByProvider.length > 1) && (
                               <div role="presentation" style={{
                                 padding: "6px 12px 4px",
-                                fontSize: 10, fontWeight: 600, color: "var(--text-dim)",
-                                textTransform: "uppercase", letterSpacing: "0.07em",
+                                fontFamily: "var(--font-mono)",
+                                fontSize: 9.5, fontWeight: 500, color: "var(--text-dim)",
+                                textTransform: "uppercase", letterSpacing: "0.6px",
                                 borderTop: gi > 0 ? "1px solid var(--border)" : "none",
                               }}>
                                 {group.provider}
@@ -2934,6 +2949,7 @@ export const ChatInput = forwardRef<ChatInputHandle, Props>(function ChatInput({
                                     width: "100%", padding: "7px 12px",
                                     background: isActive ? "var(--bg-selected)" : "none",
                                     border: "none",
+                                    borderLeft: isActive ? "2px solid var(--accent)" : "2px solid transparent",
                                     color: isActive ? "var(--text)" : "var(--text-muted)",
                                     cursor: "pointer", fontSize: 12, textAlign: "left",
                                     fontWeight: isActive ? 600 : 400,
@@ -2985,12 +3001,12 @@ export const ChatInput = forwardRef<ChatInputHandle, Props>(function ChatInput({
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  width: 40,
-                  height: 40,
+                  width: 32,
+                  height: 28,
                   padding: 0,
-                  background: "none",
-                  border: "none",
-                  borderRadius: 8,
+                  background: "var(--bg-subtle)",
+                  border: "1px solid var(--border)",
+                  borderRadius: 0,
                   color: "var(--text-muted)",
                   cursor: controlsMenuOpen ? "default" : "pointer",
                   visibility: controlsMenuOpen ? "hidden" : "visible",
@@ -3033,9 +3049,10 @@ export const ChatInput = forwardRef<ChatInputHandle, Props>(function ChatInput({
                 maxWidth: "calc(100vw - 32px)",
                 flexWrap: "nowrap",
                 justifyContent: "flex-end",
-                border: "1px solid color-mix(in srgb, var(--border) 72%, transparent)",
-                borderRadius: "var(--radius-panel)",
+                border: "1px solid var(--border-strong)",
+                borderRadius: 0,
                 background: "var(--bg-panel)",
+                boxShadow: "none",
               } : null),
             }}>
             {!isStreaming && onThinkingLevelChange && (
@@ -3047,15 +3064,19 @@ export const ChatInput = forwardRef<ChatInputHandle, Props>(function ChatInput({
                    aria-label={t("chat.changeReasoningLabel")}
                   style={{
                     display: "flex", alignItems: "center", justifyContent: "center", gap: 5,
-                    padding: isMobile ? "0 6px" : "8px 12px",
+                    padding: isMobile ? "0 6px" : "0 9px",
                     width: isMobile ? "auto" : undefined,
-                    height: 32,
-                    background: thinkingDropdownOpen ? "var(--bg-hover)" : "none",
-                    border: "none",
-                    borderRadius: 8,
+                    height: 28,
+                    background: thinkingDropdownOpen ? "var(--bg-hover)" : "var(--bg-subtle)",
+                    border: "1px solid var(--border)",
+                    borderRadius: 0,
                     color: "var(--text-muted)",
                     cursor: isStreaming ? "not-allowed" : "pointer",
-                    fontSize: 12,
+                    fontFamily: "var(--font-mono)",
+                    fontSize: 10,
+                    fontWeight: 500,
+                    letterSpacing: "0.6px",
+                    textTransform: "uppercase",
                     opacity: isStreaming ? 0.5 : 1,
                     transition: "background var(--duration-hover), color var(--duration-hover)",
                   }}
@@ -3065,7 +3086,7 @@ export const ChatInput = forwardRef<ChatInputHandle, Props>(function ChatInput({
                     e.currentTarget.style.color = "var(--text)";
                   }}
                   onMouseLeave={(e) => {
-                    e.currentTarget.style.background = thinkingDropdownOpen ? "var(--bg-hover)" : "none";
+                    e.currentTarget.style.background = thinkingDropdownOpen ? "var(--bg-hover)" : "var(--bg-subtle)";
                     e.currentTarget.style.color = "var(--text-muted)";
                   }}
                 >
@@ -3079,8 +3100,8 @@ export const ChatInput = forwardRef<ChatInputHandle, Props>(function ChatInput({
                 {thinkingDropdownOpen && (
                   <div style={{
                     position: "absolute", bottom: "calc(100% + 6px)", right: 0,
-                    zIndex: 100, background: "var(--bg)", border: "1px solid var(--border)",
-                    borderRadius: 8,
+                    zIndex: 100, background: "var(--bg-panel)", border: "1px solid var(--border-strong)",
+                    borderRadius: 0,
                     overflow: "hidden", minWidth: 180,
                   }}>
                     {THINKING_LEVELS.filter((lvl) => {
@@ -3134,15 +3155,19 @@ export const ChatInput = forwardRef<ChatInputHandle, Props>(function ChatInput({
                    aria-label={toolPresetLocked ? t("chat.vibeLabel") : t("chat.changeToolPreset")}
                   style={{
                     display: "flex", alignItems: "center", justifyContent: "center", gap: 5,
-                    padding: isMobile ? "0 6px" : "8px 12px",
+                    padding: isMobile ? "0 6px" : "0 9px",
                     width: isMobile ? "auto" : undefined,
-                    height: 32,
-                    background: toolDropdownOpen ? "var(--bg-hover)" : "none",
-                    border: "none",
-                    borderRadius: 8,
+                    height: 28,
+                    background: toolDropdownOpen ? "var(--bg-hover)" : "var(--bg-subtle)",
+                    border: "1px solid var(--border)",
+                    borderRadius: 0,
                     color: "var(--text-muted)",
                     cursor: isStreaming || toolPresetLocked ? "not-allowed" : "pointer",
-                    fontSize: 12,
+                    fontFamily: "var(--font-mono)",
+                    fontSize: 10,
+                    fontWeight: 500,
+                    letterSpacing: "0.6px",
+                    textTransform: "uppercase",
                     opacity: isStreaming || toolPresetLocked ? 0.5 : 1,
                     transition: "background var(--duration-hover), color var(--duration-hover)",
                   }}
@@ -3152,7 +3177,7 @@ export const ChatInput = forwardRef<ChatInputHandle, Props>(function ChatInput({
                     e.currentTarget.style.color = "var(--text)";
                   }}
                   onMouseLeave={(e) => {
-                    e.currentTarget.style.background = toolDropdownOpen ? "var(--bg-hover)" : "none";
+                    e.currentTarget.style.background = toolDropdownOpen ? "var(--bg-hover)" : "var(--bg-subtle)";
                     e.currentTarget.style.color = "var(--text-muted)";
                   }}
                 >
@@ -3164,8 +3189,8 @@ export const ChatInput = forwardRef<ChatInputHandle, Props>(function ChatInput({
                 {toolDropdownOpen && !toolPresetLocked && (
                   <div style={{
                     position: "absolute", bottom: "calc(100% + 6px)", right: 0,
-                    zIndex: 100, background: "var(--bg)", border: "1px solid var(--border)",
-                    borderRadius: 8,
+                    zIndex: 100, background: "var(--bg-panel)", border: "1px solid var(--border-strong)",
+                    borderRadius: 0,
                     overflow: "hidden", minWidth: 120,
                   }}>
                     {TOOL_PRESETS.map((lvl) => {
@@ -3215,15 +3240,17 @@ export const ChatInput = forwardRef<ChatInputHandle, Props>(function ChatInput({
                   disabled={isStreaming && !isCompacting}
                   style={{
                     display: "flex", alignItems: "center", justifyContent: "center", gap: 5,
-                    padding: isMobile ? "0 6px" : "8px 12px",
+                    padding: isMobile ? "0 6px" : "0 9px",
                     width: isMobile ? "auto" : undefined,
-                    height: 32,
-                    background: isCompacting ? "color-mix(in srgb, var(--danger) 8%, transparent)" : "none",
-                    border: "none",
-                    borderRadius: 8,
+                    height: 28,
+                    background: isCompacting ? "color-mix(in srgb, var(--danger) 8%, transparent)" : "var(--bg-subtle)",
+                    border: "1px solid var(--border)",
+                    borderRadius: 0,
                     color: isCompacting ? "var(--danger)" : "var(--text-muted)",
                     cursor: (isStreaming && !isCompacting) ? "not-allowed" : "pointer",
-                    fontSize: 12, opacity: (isStreaming && !isCompacting) ? 0.5 : 1,
+                    fontFamily: "var(--font-mono)",
+                    fontSize: 10, fontWeight: 500, letterSpacing: "0.6px", textTransform: "uppercase",
+                    opacity: (isStreaming && !isCompacting) ? 0.5 : 1,
                     transition: "background var(--duration-hover), color var(--duration-hover)",
                   }}
                   onMouseEnter={(e) => {
@@ -3232,7 +3259,7 @@ export const ChatInput = forwardRef<ChatInputHandle, Props>(function ChatInput({
                     e.currentTarget.style.color = isCompacting ? "var(--danger)" : "var(--text)";
                   }}
                   onMouseLeave={(e) => {
-                    e.currentTarget.style.background = isCompacting ? "color-mix(in srgb, var(--danger) 8%, transparent)" : "none";
+                    e.currentTarget.style.background = isCompacting ? "color-mix(in srgb, var(--danger) 8%, transparent)" : "var(--bg-selected)";
                     e.currentTarget.style.color = isCompacting ? "var(--danger)" : "var(--text-muted)";
                   }}
                    title={isCompacting ? t("chat.stopCompaction") : t("chat.compactContext")}
@@ -3256,15 +3283,15 @@ export const ChatInput = forwardRef<ChatInputHandle, Props>(function ChatInput({
                  title={t("chat.stopAgent")}
                 style={{
                   display: "flex", alignItems: "center", gap: 6,
-                  padding: "8px 14px",
-                  height: 32,
+                  padding: "0 12px",
+                  height: 28,
                   background: "color-mix(in srgb, var(--danger) 8%, transparent)",
                   border: "1px solid color-mix(in srgb, var(--danger) 30%, transparent)",
-                  borderRadius: 8,
+                  borderRadius: 0,
                   color: "var(--danger)",
                   cursor: "pointer",
-                  fontSize: 12, fontWeight: 600,
-                  whiteSpace: "nowrap", letterSpacing: "-0.01em",
+                  fontFamily: "var(--font-mono)", fontSize: 10, fontWeight: 500,
+                  whiteSpace: "nowrap", letterSpacing: "0.6px", textTransform: "uppercase",
                   transition: "background var(--duration-hover)",
                 }}
                 onMouseEnter={(e) => { e.currentTarget.style.background = "color-mix(in srgb, var(--danger) 16%, transparent)"; }}
@@ -3284,12 +3311,12 @@ export const ChatInput = forwardRef<ChatInputHandle, Props>(function ChatInput({
                  aria-label={soundEnabled ? t("chat.disableSound") : t("chat.enableSound")}
                 style={{
                   display: "flex", alignItems: "center", justifyContent: "center", gap: 5,
-                  width: isMobile ? 32 : 32,
-                  height: 32,
+                  width: isMobile ? 28 : 28,
+                  height: 28,
                   padding: 0,
-                  background: "none",
-                  border: "none",
-                  borderRadius: 8,
+                  background: "var(--bg-subtle)",
+                  border: "1px solid var(--border)",
+                  borderRadius: 0,
                   color: soundEnabled ? "var(--text-muted)" : "var(--text-dim)",
                   cursor: "pointer",
                   opacity: soundEnabled ? 1 : 0.55,
@@ -3336,14 +3363,13 @@ export const ChatInput = forwardRef<ChatInputHandle, Props>(function ChatInput({
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  width: 36,
-                  height: 32,
+                  width: 32,
+                  height: 28,
                   padding: 0,
                   marginLeft: 0,
-                  background: "var(--bg-hover)",
-                  border: "none",
-                  borderLeft: "1px solid color-mix(in srgb, var(--border) 72%, transparent)",
-                  borderRadius: "0 8px 8px 0",
+                  background: "var(--bg-subtle)",
+                  border: "1px solid var(--border)",
+                  borderRadius: 0,
                   color: "var(--text)",
                   cursor: "pointer",
                   transition: "background var(--duration-hover), color var(--duration-hover)",
@@ -3446,12 +3472,15 @@ function ContextUsageMeter({
         minWidth: 0,
         maxWidth: "100%",
         color,
-        fontSize: 11,
-        fontVariantNumeric: "tabular-nums",
+        fontFamily: "var(--font-mono)",
+        fontSize: 9.5,
+        fontWeight: 500,
+        letterSpacing: "0.4px",
+        textTransform: "uppercase",
         whiteSpace: "nowrap",
       }}
     >
-      <span style={{ color: "var(--text-dim)", letterSpacing: 0.2 }}>
+      <span style={{ color: "var(--text-dim)", letterSpacing: "0.4px" }}>
         {t("chat.contextUsageLabel")}
       </span>
       <span
@@ -3462,9 +3491,9 @@ function ContextUsageMeter({
           height: 4,
           flex: "0 1 58px",
           overflow: "hidden",
-          borderRadius: 999,
+          borderRadius: 0,
           background: "var(--bg-subtle)",
-          boxShadow: "inset 0 0 0 1px color-mix(in srgb, var(--border) 70%, transparent)",
+          boxShadow: "inset 0 0 0 1px var(--border)",
         }}
       >
         {/* Der Füllstand fährt `transform: scaleX`, nicht `width`: eine Breite

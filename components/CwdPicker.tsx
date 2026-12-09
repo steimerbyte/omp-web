@@ -32,16 +32,17 @@ import { useI18n } from "@/hooks/useI18n";
  */
 const CUSTOM = "\u0000custom";
 
+/** Well + Haarlinie, Radius 0; Pfade stehen in Mono. */
 const inputStyle = {
   width: "100%",
   minWidth: 0,
   padding: "6px 8px",
-  fontSize: 13,
-  fontFamily: "inherit",
+  fontSize: 12,
+  fontFamily: "var(--font-mono)",
   color: "var(--text)",
-  background: "var(--bg)",
+  background: "var(--tool-bg)",
   border: "1px solid var(--border)",
-  borderRadius: 7,
+  borderRadius: 0,
   boxSizing: "border-box" as const,
 };
 
@@ -106,7 +107,7 @@ export function CwdPicker({ id, value, home, folders, inheritLabel, onChange, di
           aria-label={t("scheduled.cwdCustomPath")}
           placeholder={t("scheduled.cwdPlaceholder")}
           onChange={(event) => onChange(event.target.value.trim() === "" ? null : event.target.value)}
-          style={{ ...inputStyle, marginTop: 6, fontFamily: "var(--font-mono, monospace)" }}
+          style={{ ...inputStyle, marginTop: 6 }}
         />
       ) : null}
     </>

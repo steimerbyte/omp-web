@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900">
+<rect width="1440" height="900" fill="#08090b"/>
+<rect x="0.5" y="0.5" width="1439" height="899" fill="none" stroke="#ffffff14" stroke-width="1"/>
+<rect width="1440" height="900" fill="#000000b3"/>
+<rect x="180" y="90" width="1080" height="720" fill="#121212" stroke="#ffffff29" stroke-width="1"/>
+<path d="M 180 95 L 180 90 L 185 90" fill="none" stroke="#ffffff" stroke-width="1"/><path d="M 1260 95 L 1260 90 L 1255 90" fill="none" stroke="#ffffff" stroke-width="1"/><path d="M 180 805 L 180 810 L 185 810" fill="none" stroke="#ffffff" stroke-width="1"/><path d="M 1260 805 L 1260 810 L 1255 810" fill="none" stroke="#ffffff" stroke-width="1"/>
+<rect x="180" y="90" width="1080" height="44" fill="#1a1a1a" stroke="#ffffff14" stroke-width="1"/>
+<line x1="180" y1="134" x2="1260" y2="134" stroke="#ffffff14" stroke-width="1"/>
+<text x="200" y="118" font-family="Geist Mono" font-size="11" font-weight="400" fill="#ffffff4d" text-anchor="start">/</text><text x="210.6" y="118" font-family="Geist Mono" font-size="11" font-weight="500" fill="#ffffffb3" text-anchor="start" letter-spacing="0.48">SETTINGS</text><text x="270.76" y="118" font-family="Geist Mono" font-size="11" font-weight="400" fill="#ffffff4d" text-anchor="start">/</text>
+<text x="1240" y="118" font-family="Inter" font-size="14" font-weight="400" fill="#ffffff80" text-anchor="end">✕</text>
+<rect x="180" y="134" width="220" height="676" fill="#08090b"/>
+<line x1="400" y1="134" x2="400" y2="810" stroke="#ffffff14" stroke-width="1"/>
+<rect x="188" y="142" width="204" height="32" fill="#ffffff0a" stroke="#ffffff14" stroke-width="1"/>
+<rect x="188" y="142" width="2" height="32" fill="#34e3a0" stroke="#ffffff14" stroke-width="1"/>
+<text x="204" y="162" font-family="Inter" font-size="13" font-weight="500" fill="#ededed" text-anchor="start">Models</text>
+<text x="204" y="202" font-family="Inter" font-size="13" font-weight="400" fill="#ffffffb3" text-anchor="start">Themes</text>
+<text x="204" y="242" font-family="Inter" font-size="13" font-weight="400" fill="#ffffffb3" text-anchor="start">Skills</text>
+<text x="204" y="282" font-family="Inter" font-size="13" font-weight="400" fill="#ffffffb3" text-anchor="start">Plugins</text>
+<text x="204" y="322" font-family="Inter" font-size="13" font-weight="400" fill="#ffffffb3" text-anchor="start">MCP</text>
+<text x="204" y="362" font-family="Inter" font-size="13" font-weight="400" fill="#ffffffb3" text-anchor="start">Access</text>
+<text x="204" y="402" font-family="Inter" font-size="13" font-weight="400" fill="#ffffffb3" text-anchor="start">Accounts</text>
+<text x="204" y="442" font-family="Inter" font-size="13" font-weight="400" fill="#ffffffb3" text-anchor="start">Quick phrases</text>
+<text x="204" y="482" font-family="Inter" font-size="13" font-weight="400" fill="#ffffffb3" text-anchor="start">Scheduled tasks</text>
+<text x="204" y="522" font-family="Inter" font-size="13" font-weight="400" fill="#ffffffb3" text-anchor="start">Chat</text>
+<text x="204" y="562" font-family="Inter" font-size="13" font-weight="400" fill="#ffffffb3" text-anchor="start">Animations</text>
+<text x="204" y="790" font-family="Geist Mono" font-size="10" font-weight="500" fill="#ffffff4d" text-anchor="start" letter-spacing="0.8">ADMIN · FULL ACCESS</text>
+<text x="432" y="182" font-family="Stack Sans Notch" font-size="22" font-weight="300" fill="#ededed" text-anchor="start">Models &amp; providers</text>
+<text x="432" y="206" font-family="Inter" font-size="13" font-weight="400" fill="#ffffff80" text-anchor="start">Providers, API keys and the model role assignment.</text>
+<rect x="432" y="238" width="796" height="56" fill="#1a1a1a" stroke="#ffffff14" stroke-width="1"/>
+<path d="M 432 241 L 432 238 L 435 238" fill="none" stroke="#ffffff" stroke-width="1"/><path d="M 1228 241 L 1228 238 L 1225 238" fill="none" stroke="#ffffff" stroke-width="1"/><path d="M 432 291 L 432 294 L 435 294" fill="none" stroke="#ffffff" stroke-width="1"/><path d="M 1228 291 L 1228 294 L 1225 294" fill="none" stroke="#ffffff" stroke-width="1"/>
+<text x="448" y="262" font-family="Inter" font-size="13.5" font-weight="500" fill="#ededed" text-anchor="start">anthropic</text>
+<text x="448" y="280" font-family="Geist Mono" font-size="11" font-weight="400" fill="#ffffff4d" text-anchor="start">claude-sonnet-4.5 · claude-opus-4.1</text>
+<text x="1212" y="262" font-family="Geist Mono" font-size="10" font-weight="500" fill="#34e3a0" text-anchor="end" letter-spacing="0.6">CONNECTED</text>
+<text x="1212" y="280" font-family="Geist Mono" font-size="10" font-weight="400" fill="#ffffff4d" text-anchor="end" letter-spacing="0.6">api key</text>
+<rect x="432" y="304" width="796" height="56" fill="#1a1a1a" stroke="#ffffff14" stroke-width="1"/>
+<path d="M 432 307 L 432 304 L 435 304" fill="none" stroke="#ffffff" stroke-width="1"/><path d="M 1228 307 L 1228 304 L 1225 304" fill="none" stroke="#ffffff" stroke-width="1"/><path d="M 432 357 L 432 360 L 435 360" fill="none" stroke="#ffffff" stroke-width="1"/><path d="M 1228 357 L 1228 360 L 1225 360" fill="none" stroke="#ffffff" stroke-width="1"/>
+<text x="448" y="328" font-family="Inter" font-size="13.5" font-weight="500" fill="#ededed" text-anchor="start">openai</text>
+<text x="448" y="346" font-family="Geist Mono" font-size="11" font-weight="400" fill="#ffffff4d" text-anchor="start">gpt-5.2 · o4-mini</text>
+<text x="1212" y="328" font-family="Geist Mono" font-size="10" font-weight="500" fill="#34e3a0" text-anchor="end" letter-spacing="0.6">CONNECTED</text>
+<text x="1212" y="346" font-family="Geist Mono" font-size="10" font-weight="400" fill="#ffffff4d" text-anchor="end" letter-spacing="0.6">api key</text>
+<rect x="432" y="370" width="796" height="56" fill="#1a1a1a" stroke="#ffffff14" stroke-width="1"/>
+<path d="M 432 373 L 432 370 L 435 370" fill="none" stroke="#ffffff" stroke-width="1"/><path d="M 1228 373 L 1228 370 L 1225 370" fill="none" stroke="#ffffff" stroke-width="1"/><path d="M 432 423 L 432 426 L 435 426" fill="none" stroke="#ffffff" stroke-width="1"/><path d="M 1228 423 L 1228 426 L 1225 426" fill="none" stroke="#ffffff" stroke-width="1"/>
+<text x="448" y="394" font-family="Inter" font-size="13.5" font-weight="500" fill="#ededed" text-anchor="start">openrouter</text>
+<text x="448" y="412" font-family="Geist Mono" font-size="11" font-weight="400" fill="#ffffff4d" text-anchor="start">—</text>
+<text x="1212" y="394" font-family="Geist Mono" font-size="10" font-weight="500" fill="#ffffff4d" text-anchor="end" letter-spacing="0.6">NOT SET</text>
+<text x="1212" y="412" font-family="Geist Mono" font-size="10" font-weight="400" fill="#ffffff4d" text-anchor="end" letter-spacing="0.6">api key</text>
+<rect x="432" y="436" width="796" height="56" fill="#1a1a1a" stroke="#ffffff14" stroke-width="1"/>
+<path d="M 432 439 L 432 436 L 435 436" fill="none" stroke="#ffffff" stroke-width="1"/><path d="M 1228 439 L 1228 436 L 1225 436" fill="none" stroke="#ffffff" stroke-width="1"/><path d="M 432 489 L 432 492 L 435 492" fill="none" stroke="#ffffff" stroke-width="1"/><path d="M 1228 489 L 1228 492 L 1225 492" fill="none" stroke="#ffffff" stroke-width="1"/>
+<text x="448" y="460" font-family="Inter" font-size="13.5" font-weight="500" fill="#ededed" text-anchor="start">local (ollama)</text>
+<text x="448" y="478" font-family="Geist Mono" font-size="11" font-weight="400" fill="#ffffff4d" text-anchor="start">http://127.0.0.1:11434</text>
+<text x="1212" y="460" font-family="Geist Mono" font-size="10" font-weight="500" fill="#ffffff4d" text-anchor="end" letter-spacing="0.6">DISCONNECTED</text>
+<text x="1212" y="478" font-family="Geist Mono" font-size="10" font-weight="400" fill="#ffffff4d" text-anchor="end" letter-spacing="0.6">base url</text>
+<text x="432" y="526" font-family="Geist Mono" font-size="11" font-weight="400" fill="#ffffff4d" text-anchor="start">/</text><text x="442.6" y="526" font-family="Geist Mono" font-size="11" font-weight="500" fill="#ffffffb3" text-anchor="start" letter-spacing="0.48">MODEL ROLES</text><text x="524.0" y="526" font-family="Geist Mono" font-size="11" font-weight="400" fill="#ffffff4d" text-anchor="start">/</text>
+<rect x="432" y="544" width="796" height="30" fill="#ffffff05" stroke="#ffffff14" stroke-width="1"/>
+<text x="448" y="564" font-family="Geist Mono" font-size="10" font-weight="500" fill="#ffffff80" text-anchor="start" letter-spacing="0.8">ROLE</text>
+<text x="652" y="564" font-family="Geist Mono" font-size="10" font-weight="500" fill="#ffffff80" text-anchor="start" letter-spacing="0.8">MODEL</text>
+<text x="1212" y="564" font-family="Geist Mono" font-size="10" font-weight="500" fill="#ffffff80" text-anchor="end" letter-spacing="0.8">TEST</text>
+<rect x="432" y="574" width="796" height="36" fill="#ffffff03" stroke="#ffffff14" stroke-width="1"/>
+<text x="448" y="597" font-family="Geist Mono" font-size="12.5" font-weight="400" fill="#ffffffb3" text-anchor="start">default</text>
+<text x="652" y="597" font-family="Inter" font-size="12.5" font-weight="400" fill="#ededed" text-anchor="start">claude-sonnet-4.5</text>
+<text x="1212" y="597" font-family="Geist Mono" font-size="10" font-weight="400" fill="#34e3a0" text-anchor="end" style="font-feature-settings:&quot;tnum&quot; 1">OK · 340 MS</text>
+<rect x="432" y="610" width="796" height="36" fill="#ffffff03" stroke="#ffffff14" stroke-width="1"/>
+<text x="448" y="633" font-family="Geist Mono" font-size="12.5" font-weight="400" fill="#ffffffb3" text-anchor="start">reasoning</text>
+<text x="652" y="633" font-family="Inter" font-size="12.5" font-weight="400" fill="#ededed" text-anchor="start">claude-opus-4.1</text>
+<text x="1212" y="633" font-family="Geist Mono" font-size="10" font-weight="400" fill="#34e3a0" text-anchor="end" style="font-feature-settings:&quot;tnum&quot; 1">OK · 340 MS</text>
+<rect x="432" y="646" width="796" height="36" fill="#ffffff03" stroke="#ffffff14" stroke-width="1"/>
+<text x="448" y="669" font-family="Geist Mono" font-size="12.5" font-weight="400" fill="#ffffffb3" text-anchor="start">fast</text>
+<text x="652" y="669" font-family="Inter" font-size="12.5" font-weight="400" fill="#ededed" text-anchor="start">gpt-5.2-mini</text>
+<text x="1212" y="669" font-family="Geist Mono" font-size="10" font-weight="400" fill="#34e3a0" text-anchor="end" style="font-feature-settings:&quot;tnum&quot; 1">OK · 340 MS</text>
+<rect x="432" y="682" width="796" height="36" fill="#ffffff03" stroke="#ffffff14" stroke-width="1"/>
+<text x="448" y="705" font-family="Geist Mono" font-size="12.5" font-weight="400" fill="#ffffffb3" text-anchor="start">title</text>
+<text x="652" y="705" font-family="Inter" font-size="12.5" font-weight="400" fill="#ededed" text-anchor="start">local/qwen3-8b</text>
+<text x="1212" y="705" font-family="Geist Mono" font-size="10" font-weight="400" fill="#34e3a0" text-anchor="end" style="font-feature-settings:&quot;tnum&quot; 1">OK · 340 MS</text>
+<rect x="1012" y="750" width="100" height="40" fill="#1a1a1a" stroke="#ffffff14" stroke-width="1"/><path d="M 1012 754 L 1012 750 L 1016 750" fill="none" stroke="#ffffff" stroke-width="1"/><path d="M 1112 754 L 1112 750 L 1108 750" fill="none" stroke="#ffffff" stroke-width="1"/><path d="M 1012 786 L 1012 790 L 1016 790" fill="none" stroke="#ffffff" stroke-width="1"/><path d="M 1112 786 L 1112 790 L 1108 790" fill="none" stroke="#ffffff" stroke-width="1"/><text x="1062.0" y="775.0" font-family="Inter" font-size="14" font-weight="500" fill="#ededed" text-anchor="middle" letter-spacing="-0.16">Cancel</text>
+<path d="M 1127 750 H 1225 V 753 H 1228 V 787 H 1225 V 790 H 1127 V 787 H 1124 V 753 Z" fill="#ededed"/><text x="1176.0" y="775.5" font-family="Inter" font-size="14" font-weight="500" fill="#08090b" text-anchor="middle" letter-spacing="-0.16">Save</text>
+<g transform="translate(240 130) rotate(14)" opacity="0.13">
+  <defs>
+    <linearGradient id="wSet" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0.00" stop-color="#2b4bd8"/><stop offset="0.20" stop-color="#3d9a92"/><stop offset="0.40" stop-color="#b9d48a"/><stop offset="0.60" stop-color="#e7c35a"/><stop offset="0.80" stop-color="#c7783f"/><stop offset="1.00" stop-color="#a33a3a"/>
+    </linearGradient>
+    <filter id="wSetb" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="70"/>
+    </filter>
+  </defs>
+  <ellipse rx="220" ry="110" fill="url(#wSet)" filter="url(#wSetb)"/>
+</g>
+</svg>

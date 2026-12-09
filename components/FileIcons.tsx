@@ -41,12 +41,27 @@ type CatppuccinIconName =
 
 const CATPPUCCIN_ICONS_ROOT = "/icons/catppuccin";
 
+/**
+ * Monochrome Dateityp-Glyphe statt der farbigen Catppuccin-Icons: die Pfade
+ * des MoCha-Satzes werden als Maske gezeichnet und mit `--text-dim` gefuellt,
+ * damit alle Icons eine Tinte tragen (OpenScale-Grammatik).
+ */
 function CatppuccinIcon({ name, size = 14 }: IconProps & { name: CatppuccinIconName }) {
+  const mask = `url(${CATPPUCCIN_ICONS_ROOT}/mocha/${name}.svg)`;
   const style = {
     width: size,
     height: size,
-    "--catppuccin-icon-light": `url(${CATPPUCCIN_ICONS_ROOT}/latte/${name}.svg)`,
-    "--catppuccin-icon-dark": `url(${CATPPUCCIN_ICONS_ROOT}/mocha/${name}.svg)`,
+    color: "var(--text-dim)",
+    backgroundColor: "currentColor",
+    backgroundImage: "none",
+    WebkitMaskImage: mask,
+    maskImage: mask,
+    WebkitMaskPosition: "center",
+    maskPosition: "center",
+    WebkitMaskRepeat: "no-repeat",
+    maskRepeat: "no-repeat",
+    WebkitMaskSize: "contain",
+    maskSize: "contain",
   } as CSSProperties;
 
   return (

@@ -343,8 +343,10 @@ function GitStatusBadge({ status, t }: { status: GitFileStatus; t: Translate }) 
         justifyContent: "center",
         color: GIT_STATUS_COLORS[status.status],
         fontFamily: "var(--font-mono)",
-        fontSize: 11,
-        fontWeight: 600,
+        fontSize: 10,
+        fontWeight: 500,
+        letterSpacing: 0.4,
+        fontVariantNumeric: "tabular-nums",
       }}
     >
       {status.code}
@@ -495,7 +497,7 @@ function DismissButton({ onClick, title }: { onClick: () => void; title: string 
       onClick={onClick}
       title={title}
       aria-label={title}
-      style={{ width: 24, height: 24, padding: 0, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, border: "none", borderRadius: 4, background: "none", color: "var(--text-dim)", cursor: "pointer" }}
+      style={{ width: 24, height: 24, padding: 0, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, border: "none", borderRadius: 0, background: "none", color: "var(--text-dim)", cursor: "pointer" }}
       onMouseEnter={(event) => { event.currentTarget.style.color = "var(--text-muted)"; event.currentTarget.style.background = "var(--bg-hover)"; }}
       onMouseLeave={(event) => { event.currentTarget.style.color = "var(--text-dim)"; event.currentTarget.style.background = "none"; }}
     >
@@ -578,6 +580,7 @@ function PropertiesDialog({ target, onClose, t }: { target: SelectionEntry; onCl
           // eigenes Portal nicht mehr in dessen Stapelkontext liegt.
           background: "rgba(0,0,0,0.4)",
         }}
+        className="os-corner-ticks"
         style={{
           width: 360,
           maxWidth: "calc(100vw - 32px)",
@@ -585,9 +588,10 @@ function PropertiesDialog({ target, onClose, t }: { target: SelectionEntry; onCl
           flexDirection: "column",
           gap: 8,
           padding: 14,
-          background: "var(--bg)",
+          background: "var(--bg-panel)",
           border: "1px solid var(--border)",
           borderRadius: "var(--radius-panel)",
+          boxShadow: "0 12px 32px -12px #000c",
           outline: "none",
         }}
       >
@@ -595,19 +599,19 @@ function PropertiesDialog({ target, onClose, t }: { target: SelectionEntry; onCl
           <span style={{ display: "flex", alignItems: "center", flexShrink: 0 }}>
             {target.isDir ? <FolderIcon size={18} /> : getFileIcon(target.name, 18)}
           </span>
-          <span id={titleId} style={{ minWidth: 0, fontSize: 13, fontWeight: 600, color: "var(--text)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+          <span id={titleId} style={{ minWidth: 0, fontSize: 12, fontWeight: 500, fontFamily: "var(--font-mono)", color: "var(--text)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
             {target.name}
           </span>
         </div>
 
         <dl style={{ display: "grid", gridTemplateColumns: "auto 1fr", gap: "5px 12px", margin: 0, fontSize: 11, minWidth: 0 }}>
-          <dt style={{ color: "var(--text-dim)" }}>{t("files.propertiesName")}</dt>
+          <dt style={{ color: "var(--text-dim)", fontFamily: "var(--font-mono)", fontSize: 9, letterSpacing: 0.6, textTransform: "uppercase", paddingTop: 1 }}>{t("files.propertiesName")}</dt>
           <dd style={{ margin: 0, color: "var(--text)", fontFamily: "var(--font-mono)", overflowWrap: "anywhere" }}>{target.name}</dd>
 
-          <dt style={{ color: "var(--text-dim)" }}>{t("files.propertiesPath")}</dt>
+          <dt style={{ color: "var(--text-dim)", fontFamily: "var(--font-mono)", fontSize: 9, letterSpacing: 0.6, textTransform: "uppercase", paddingTop: 1 }}>{t("files.propertiesPath")}</dt>
           <dd style={{ margin: 0, color: "var(--text)", fontFamily: "var(--font-mono)", overflowWrap: "anywhere" }}>{target.path}</dd>
 
-          <dt style={{ color: "var(--text-dim)" }}>{t("files.propertiesSize")}</dt>
+          <dt style={{ color: "var(--text-dim)", fontFamily: "var(--font-mono)", fontSize: 9, letterSpacing: 0.6, textTransform: "uppercase", paddingTop: 1 }}>{t("files.propertiesSize")}</dt>
           <dd style={{ margin: 0, color: "var(--text)", fontFamily: "var(--font-mono)" }}>
             {error
               ? "—"
@@ -618,7 +622,7 @@ function PropertiesDialog({ target, onClose, t }: { target: SelectionEntry; onCl
                   : "…"}
           </dd>
 
-          <dt style={{ color: "var(--text-dim)" }}>{t("files.propertiesType")}</dt>
+          <dt style={{ color: "var(--text-dim)", fontFamily: "var(--font-mono)", fontSize: 9, letterSpacing: 0.6, textTransform: "uppercase", paddingTop: 1 }}>{t("files.propertiesType")}</dt>
           <dd style={{ margin: 0, color: "var(--text)", fontFamily: "var(--font-mono)", overflowWrap: "anywhere" }}>
             {target.isDir
               ? t("files.propertiesFolder")
@@ -627,7 +631,7 @@ function PropertiesDialog({ target, onClose, t }: { target: SelectionEntry; onCl
 
           {!target.isDir && !error && meta?.language && (
             <>
-              <dt style={{ color: "var(--text-dim)" }}>{t("files.propertiesLanguage")}</dt>
+              <dt style={{ color: "var(--text-dim)", fontFamily: "var(--font-mono)", fontSize: 9, letterSpacing: 0.6, textTransform: "uppercase", paddingTop: 1 }}>{t("files.propertiesLanguage")}</dt>
               <dd style={{ margin: 0, color: "var(--text)", fontFamily: "var(--font-mono)" }}>{meta.language}</dd>
             </>
           )}
@@ -647,12 +651,12 @@ function PropertiesDialog({ target, onClose, t }: { target: SelectionEntry; onCl
               height: 24,
               padding: "0 10px",
               border: "1px solid var(--border)",
-              borderRadius: 4,
+              borderRadius: 0,
               background: "transparent",
               color: "var(--text-muted)",
               cursor: "pointer",
               fontSize: 11,
-              fontWeight: 600,
+              fontWeight: 500,
             }}
           >
             {t("files.cancel")}
@@ -712,7 +716,7 @@ function EmptyTabView({
         textAlign: "center",
       }}
     >
-      <div style={{ color: "var(--text-dim)", fontSize: 12, lineHeight: 1.5, maxWidth: 280 }}>
+      <div style={{ color: "var(--text-dim)", fontFamily: "var(--font-mono)", fontSize: 11, lineHeight: 1.5, maxWidth: 280 }}>
         {t("files.explorerWindowPickFile")}
       </div>
       <form
@@ -736,11 +740,11 @@ function EmptyTabView({
           style={{
             flex: 1,
             minWidth: 0,
-            height: 26,
+            height: 28,
             padding: "0 8px",
             border: "1px solid var(--border)",
-            borderRadius: 4,
-            background: "var(--bg)",
+            borderRadius: 0,
+            background: "var(--tool-bg)",
             color: "var(--text)",
             fontFamily: "var(--font-mono)",
             fontSize: 11,
@@ -749,18 +753,20 @@ function EmptyTabView({
         <Pressable
           type="submit"
           disabled={!path.trim()}
+          className="os-btn-primary"
           style={{
-            height: 26,
-            padding: "0 10px",
+            height: 28,
+            padding: "0 12px",
             flexShrink: 0,
-            border: "1px solid var(--border)",
-            borderRadius: 4,
-            background: "transparent",
-            color: "var(--text-muted)",
+            border: "none",
+            borderRadius: 0,
+            // Inline, damit der Utility-Hover die weisse Platte nicht umstellt.
+            background: "var(--text)",
+            color: "var(--bg)",
             cursor: path.trim() ? "pointer" : "not-allowed",
             opacity: path.trim() ? 1 : 0.45,
             fontSize: 11,
-            fontWeight: 600,
+            fontWeight: 500,
           }}
         >
           {t("files.explorerWindowOpenPath")}
@@ -1005,7 +1011,7 @@ function FileExplorerWindow({
         aria-labelledby={titleId}
         overlayClassName={windowStyles.backdrop}
         onEscapeKeyDown={onEscapeKeyDown}
-        className={windowStyles.panel}
+        className={`${windowStyles.panel} os-corner-ticks`}
       >
         <div className={windowStyles.header}>
           <span id={titleId} className={windowStyles.title} title={cwd}>
@@ -1158,7 +1164,7 @@ const TOOLBAR_BUTTON_STYLE: React.CSSProperties = {
   padding: 0,
   flexShrink: 0,
   border: "none",
-  borderRadius: 4,
+  borderRadius: 0,
   background: "transparent",
   color: "var(--text-muted)",
   cursor: "pointer",
@@ -1230,8 +1236,10 @@ function ExplorerToolbar({
         display: "flex",
         alignItems: "center",
         gap: 2,
-        padding: "0 4px 4px 8px",
+        height: 32,
+        padding: "0 6px 0 8px",
         borderBottom: "1px solid var(--border)",
+        background: "var(--bg-subtle)",
       }}
     >
       {!draftOpen ? (
@@ -1268,12 +1276,13 @@ function ExplorerToolbar({
             onBlur={() => setDraftOpen(false)}
             style={{
               width: 120,
-              height: 22,
-              padding: "0 5px",
+              height: 24,
+              padding: "0 6px",
               boxSizing: "border-box",
-              background: "var(--bg)",
-              border: "1px solid var(--accent)",
-              borderRadius: 4,
+              background: "var(--tool-bg)",
+              border: "1px solid var(--border)",
+              borderRadius: 0,
+              boxShadow: "0 0 0 1px var(--border-strong)",
               color: "var(--text)",
               fontFamily: "var(--font-mono)",
               fontSize: 11,
@@ -1353,7 +1362,7 @@ function ExplorerToolbar({
       {selection.length > 0 && (
         <>
           <span aria-hidden="true" style={{ width: 1, height: 14, margin: "0 3px", background: "var(--border)", flexShrink: 0 }} />
-          <span style={{ fontSize: 10, color: "var(--text-dim)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+          <span style={{ fontFamily: "var(--font-mono)", fontSize: 9, letterSpacing: 0.6, textTransform: "uppercase", color: "var(--text-dim)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
             {t("files.selectionCount", { count: selection.length })}
           </span>
 
@@ -1631,7 +1640,7 @@ function FileTreeLabel({
       </span>
       <span
         style={{
-          fontSize: 12,
+          fontSize: 13,
           color: "var(--text)",
           overflow: "hidden",
           textOverflow: "ellipsis",
@@ -1669,7 +1678,7 @@ function FileTreeLabel({
         </Spin>
       )}
       {isEmptyOpenFolder(node) && (
-        <div style={{ position: "absolute", left: 8 + node.level * TREE_INDENT, top: ctx.rowHeight, height: TREE_EMPTY_ROW_HEIGHT, display: "flex", alignItems: "center", fontSize: 11, color: "var(--text-dim)" }}>
+        <div style={{ position: "absolute", left: 8 + node.level * TREE_INDENT, top: ctx.rowHeight, height: TREE_EMPTY_ROW_HEIGHT, display: "flex", alignItems: "center", fontFamily: "var(--font-mono)", fontSize: 10, letterSpacing: 0.4, color: "var(--text-dim)" }}>
           {ctx.t("files.emptyNode")}
         </div>
       )}
@@ -1795,7 +1804,8 @@ function ExplorerRow({
         // traegt die Kante (transparent), damit beim Auswaehlen nichts springt.
         borderLeft: node.isSelected ? "2px solid var(--accent)" : "2px solid transparent",
         background: node.isSelected ? "var(--bg-selected)" : hovered ? "var(--bg-hover)" : "transparent",
-        borderRadius: 4,
+        boxShadow: "inset 0 -1px 0 var(--border)",
+        borderRadius: 0,
         userSelect: "none",
       }}
     >
@@ -2074,8 +2084,8 @@ function ExplorerTree({
   /** Die Linie, die beim Ziehen anzeigt, wohin der Eintrag fallen wuerde. */
   const renderCursor = useCallback(({ top, left, indent }: CursorProps) => (
     <div style={{ position: "absolute", pointerEvents: "none", top: top - 2, left, right: indent, display: "flex", alignItems: "center", zIndex: 1 }}>
-      <span style={{ width: 4, height: 4, borderRadius: "50%", background: "var(--accent)", boxShadow: "0 0 0 2px var(--accent)", flexShrink: 0 }} />
-      <span style={{ flex: 1, height: 2, borderRadius: 1, background: "var(--accent)" }} />
+      <span style={{ width: 3, height: 3, borderRadius: 0, background: "var(--accent)", flexShrink: 0 }} />
+      <span style={{ flex: 1, height: 1, borderRadius: 0, background: "var(--accent)" }} />
     </div>
   ), []);
 
@@ -2099,12 +2109,13 @@ function ExplorerTree({
           alignItems: "center",
           height: 20,
           padding: "0 8px",
-          borderRadius: 4,
+          borderRadius: 0,
           border: "1px solid var(--border)",
           background: "var(--bg-panel)",
           color: "var(--text)",
-          fontSize: 11,
-          fontWeight: 600,
+          fontFamily: "var(--font-mono)",
+          fontSize: 10,
+          fontWeight: 500,
           whiteSpace: "nowrap",
         }}>
           {label}
@@ -2314,7 +2325,7 @@ function Breadcrumb({
                     padding: "1px 5px",
                     background: "transparent",
                     border: "none",
-                    borderRadius: 4,
+                    borderRadius: 0,
                     color: isLast ? "var(--text)" : "var(--text-muted)",
                     fontWeight: isLast ? 500 : 400,
                     fontSize: 11,
@@ -2388,10 +2399,12 @@ function ChangeRow({
         gap: 6,
         paddingLeft: 10,
         paddingRight: 8,
-        height: 24,
+        height: 26,
         cursor: "pointer",
         background: hovered ? "var(--bg-hover)" : "transparent",
-        borderRadius: 4,
+        borderLeft: "2px solid transparent",
+        boxShadow: "inset 0 -1px 0 var(--border)",
+        borderRadius: 0,
         userSelect: "none",
       }}
     >
@@ -2401,7 +2414,8 @@ function ChangeRow({
       </span>
       <span
         style={{
-          fontSize: 12,
+          fontSize: 11,
+          fontFamily: "var(--font-mono)",
           color: "var(--text)",
           overflow: "hidden",
           textOverflow: "ellipsis",
@@ -3378,7 +3392,7 @@ export const FileExplorer = forwardRef<FileExplorerHandle, Props>(function FileE
               {uploadPhase === "uploading" && <span style={{ fontSize: 10 }}>{uploadProgress}%</span>}
             </div>
             {uploadPhase === "uploading" && (
-              <div style={{ height: 3, marginTop: 4, overflow: "hidden", borderRadius: 4, background: "var(--border)" }}>
+              <div style={{ height: 2, marginTop: 4, overflow: "hidden", borderRadius: 0, background: "var(--border)" }}>
                 {/* `scaleX` statt `width`: der Fortschritt ist ein Zustand, kein
                     Layout. Die Spur ist immer 100 % breit und schneidet den
                     Balken; die angezeigte Prozentzahl bleibt dieselbe. */}
@@ -3389,7 +3403,7 @@ export const FileExplorer = forwardRef<FileExplorerHandle, Props>(function FileE
         )}
 
         {pendingConflict && (
-          <div role="alert" style={{ padding: 7, border: "1px solid color-mix(in srgb, var(--warning) 55%, var(--border))", borderRadius: 4, background: "color-mix(in srgb, var(--warning) 9%, var(--bg-panel))" }}>
+          <div role="alert" style={{ padding: 7, border: "1px solid var(--border)", borderLeft: "2px solid var(--warning)", borderRadius: 0, background: "var(--bg-subtle)" }}>
             <div style={{ fontSize: 11, color: "var(--text)", lineHeight: 1.35, overflowWrap: "anywhere" }}>
               {t("files.conflictSummary", { count: pendingConflict.conflicts.length, countSuffix: pendingConflict.conflicts.length === 1 ? "" : "s", files: pendingConflict.conflicts.join(", ") })}
             </div>
@@ -3399,13 +3413,13 @@ export const FileExplorer = forwardRef<FileExplorerHandle, Props>(function FileE
               </div>
             )}
             <div style={{ display: "flex", gap: 5, marginTop: 7 }}>
-              <button type="button" onClick={() => void performUpload(pendingConflict.directory, pendingConflict.files, "overwrite")} style={{ height: 22, padding: "0 7px", border: "1px solid var(--danger)", borderRadius: 4, background: "transparent", color: "var(--danger)", cursor: "pointer", fontSize: 10 }}>
+              <button type="button" onClick={() => void performUpload(pendingConflict.directory, pendingConflict.files, "overwrite")} style={{ height: 22, padding: "0 7px", border: "1px solid var(--border)", borderColor: "var(--danger)", borderRadius: 0, background: "transparent", color: "var(--danger)", cursor: "pointer", fontSize: 10 }}>
                 {t("files.replace")}
               </button>
-              <button type="button" onClick={() => void performUpload(pendingConflict.directory, pendingConflict.files, "skip")} style={{ height: 22, padding: "0 7px", border: "1px solid var(--border)", borderRadius: 4, background: "var(--bg-panel)", color: "var(--text)", cursor: "pointer", fontSize: 10 }}>
+              <button type="button" onClick={() => void performUpload(pendingConflict.directory, pendingConflict.files, "skip")} style={{ height: 22, padding: "0 7px", border: "1px solid var(--border)", borderRadius: 0, background: "var(--bg-panel)", color: "var(--text)", cursor: "pointer", fontSize: 10 }}>
                 {t("files.skipExisting")}
               </button>
-              <button type="button" onClick={() => setPendingConflict(null)} style={{ height: 22, padding: "0 7px", border: "none", borderRadius: 4, background: "transparent", color: "var(--text-muted)", cursor: "pointer", fontSize: 10 }}>
+              <button type="button" onClick={() => setPendingConflict(null)} style={{ height: 22, padding: "0 7px", border: "none", borderRadius: 0, background: "transparent", color: "var(--text-muted)", cursor: "pointer", fontSize: 10 }}>
                 {t("files.cancel")}
               </button>
             </div>
@@ -3424,7 +3438,7 @@ export const FileExplorer = forwardRef<FileExplorerHandle, Props>(function FileE
             <div style={{ display: "flex", alignItems: "center", gap: 8, minHeight: 22, fontSize: 11 }}>
               <div style={{ minWidth: 0, flex: 1, display: "flex", alignItems: "center", gap: 8 }}>
                 {uploadSummary.uploaded.length > 0 && (
-                  <span title={`${uploadSummary.uploaded.length} uploaded`} aria-label={`${uploadSummary.uploaded.length} uploaded`} style={{ display: "flex", alignItems: "center", gap: 3, color: "var(--success)" }}>
+                  <span title={`${uploadSummary.uploaded.length} uploaded`} aria-label={`${uploadSummary.uploaded.length} uploaded`} className="os-num" style={{ display: "flex", alignItems: "center", gap: 3, color: "var(--success)" }}>
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                       <path d="m5 12 4 4L19 6" />
                     </svg>
@@ -3432,7 +3446,7 @@ export const FileExplorer = forwardRef<FileExplorerHandle, Props>(function FileE
                   </span>
                 )}
                 {uploadSummary.skipped.length > 0 && (
-                  <span title={`${uploadSummary.skipped.length} skipped`} aria-label={`${uploadSummary.skipped.length} skipped`} style={{ display: "flex", alignItems: "center", gap: 3, color: "var(--text-dim)" }}>
+                  <span title={`${uploadSummary.skipped.length} skipped`} aria-label={`${uploadSummary.skipped.length} skipped`} className="os-num" style={{ display: "flex", alignItems: "center", gap: 3, color: "var(--text-dim)" }}>
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
                       <circle cx="12" cy="12" r="9" />
                       <path d="M8 12h8" />
@@ -3441,7 +3455,7 @@ export const FileExplorer = forwardRef<FileExplorerHandle, Props>(function FileE
                   </span>
                 )}
                 {uploadSummary.errors.length > 0 && (
-                  <span title={`${uploadSummary.errors.length} failed`} aria-label={`${uploadSummary.errors.length} failed`} style={{ display: "flex", alignItems: "center", gap: 3, color: "var(--danger)" }}>
+                  <span title={`${uploadSummary.errors.length} failed`} aria-label={`${uploadSummary.errors.length} failed`} className="os-num" style={{ display: "flex", alignItems: "center", gap: 3, color: "var(--danger)" }}>
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                       <path d="M12 3 2.5 20h19L12 3Z" />
                       <path d="M12 9v4" />
@@ -3457,7 +3471,7 @@ export const FileExplorer = forwardRef<FileExplorerHandle, Props>(function FileE
                   onClick={addUploadedFilesToChat}
                   title={uploadSummary.uploaded.length === 1 ? t("files.addUploadedFile") : t("files.addAllUploadedFiles")}
                   aria-label={uploadSummary.uploaded.length === 1 ? t("files.addUploadedFile") : t("files.addAllUploadedFiles")}
-                  style={{ height: 22, padding: "0 7px", display: "flex", alignItems: "center", justifyContent: "center", gap: 4, flexShrink: 0, border: "1px solid var(--border)", borderRadius: 4, background: "var(--bg-panel)", color: "var(--accent)", cursor: "pointer", fontSize: 11, fontWeight: 600, whiteSpace: "nowrap" }}
+                  style={{ height: 22, padding: "0 7px", display: "flex", alignItems: "center", justifyContent: "center", gap: 4, flexShrink: 0, border: "1px solid var(--border)", borderRadius: 0, background: "var(--bg-panel)", color: "var(--text)", cursor: "pointer", fontSize: 11, fontWeight: 500, whiteSpace: "nowrap" }}
                 >
                   <MentionIcon />
                   {t("files.mention")}
@@ -3488,13 +3502,13 @@ export const FileExplorer = forwardRef<FileExplorerHandle, Props>(function FileE
               additions: gitLineStats.additions,
               deletions: gitLineStats.deletions,
             })}
-            style={{ display: "flex", alignItems: "center", gap: 6, height: 24, padding: "0 10px", fontSize: 12 }}
+            style={{ display: "flex", alignItems: "center", gap: 8, height: 26, padding: "0 10px", borderBottom: "1px solid var(--border)", fontFamily: "var(--font-mono)", fontSize: 9, letterSpacing: 0.6, textTransform: "uppercase" }}
           >
             <span style={{ color: "var(--text-dim)" }}>
               {t("files.changedCount", { count: gitFiles.length })}
             </span>
-            <span style={{ color: GIT_STATUS_COLORS.added, fontFamily: "var(--font-mono)" }}>+{gitLineStats.additions}</span>
-            <span style={{ color: GIT_STATUS_COLORS.deleted, fontFamily: "var(--font-mono)" }}>-{gitLineStats.deletions}</span>
+            <span className="os-num" style={{ color: GIT_STATUS_COLORS.added }}>+{gitLineStats.additions}</span>
+            <span className="os-num" style={{ color: GIT_STATUS_COLORS.deleted }}>-{gitLineStats.deletions}</span>
           </div>
           {gitFiles.map((status) => (
             <ChangeRow key={status.filePath} status={status} cwd={cwd} onOpenFile={onOpenFile} t={t} />

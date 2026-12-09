@@ -311,16 +311,16 @@ test("the composer bar shows its focus in the border colour", { timeout: 30_000 
   assert.equal(bar.firstElementChild, dots, "der Indikator steht nicht vor dem Textfeld");
   assert.equal(dots.style.width, "20px", "die Box hat im Ruhezustand eine andere Breite");
   assert.equal(dots.style.height, "20px", "die Box hat im Ruhezustand eine andere Hoehe");
-  assert.match(bar.getAttribute("style"), /color-mix\(in srgb, var\(--border\)/, "untätig trägt die Bar ihren eigenen Rand");
+  assert.match(bar.getAttribute("style"), /border:\s*1px solid var\(--border-strong\)/, "untätig trägt die Bar ihren eigenen Rand");
 
   // Fokus und Blur bubblen vom Textfeld an die Bar; der Handler wird direkt
   // gerufen, weil linkedom das `focusin` von React DOM nicht zustellt.
   await act(async () => { reactProps(bar).onFocus({}); });
-  assert.match(bar.getAttribute("style"), /border:\s*1px solid var\(--accent\)/, "Fokus färbt den Rand");
+  assert.match(bar.getAttribute("style"), /border:\s*1px solid var\(--text\)/, "Fokus färbt den Rand");
   assert.match(bar.getAttribute("style"), /border:\s*1px/, "die Randbreite bleibt 1 px");
 
   await act(async () => { reactProps(bar).onBlur({}); });
-  assert.match(bar.getAttribute("style"), /color-mix\(in srgb, var\(--border\)/, "Blur nimmt die Farbe zurück");
+  assert.match(bar.getAttribute("style"), /border:\s*1px solid var\(--border-strong\)/, "Blur nimmt die Farbe zurück");
 
   // Ein laufender Turn faerbt den Rand nicht ein: Steer/Follow-up ist ein Modus,
   // keine Warnung. Der alte Zweig lag in --warning (Amber) und war der letzte
@@ -328,7 +328,7 @@ test("the composer bar shows its focus in the border colour", { timeout: 30_000 
   // der Animation links.
   const streaming = await mount(ref, { isStreaming: true, onSteer: () => {}, onFollowUp: () => {} });
   const streamingBar = streaming.container.querySelector("textarea").parentElement;
-  assert.match(streamingBar.getAttribute("style"), /color-mix\(in srgb, var\(--border\)/, "streaming traegt den neutralen Rand");
+  assert.match(streamingBar.getAttribute("style"), /border:\s*1px solid var\(--border-strong\)/, "streaming traegt den neutralen Rand");
   assert.doesNotMatch(streamingBar.getAttribute("style"), /--warning/, "kein Warn-Ring waehrend eines Turns");
   await act(async () => { streaming.root.unmount(); });
   await act(async () => { root.unmount(); });

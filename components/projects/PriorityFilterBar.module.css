@@ -1,5 +1,5 @@
 /**
- * The chip strip's scrollbar.
+ * The chip strip's scroller.
  *
  * Two properties, both load-bearing:
  *
@@ -12,8 +12,12 @@
  * ~15px of layout height. A visible scrollbar appearing only once the chips
  * overflow would move the strip *down* — a jump of its own, exactly the class
  * of defect the strip exists to remove. So it is hidden, and the strip stays
- * scrollable by touch, wheel and keyboard for the same reason a chip row can
- * scroll anywhere else in an app.
+ * scrollable by touch, wheel and keyboard.
+ *
+ * OpenScale: rectangular chips on hairlines; the scroller itself paints
+ * nothing, so no radius, border or shadow belongs here. Any transition added
+ * here must use the shared --duration-* / --ease-* tokens (motion.test.mjs
+ * checks that).
  */
 .strip {
   flex: 1 1 auto;

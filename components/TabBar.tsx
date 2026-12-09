@@ -101,7 +101,7 @@ interface DragVisual {
  * transparente Kante steht auch am inaktiven Tab, damit die Hoehe `h-9`
  * bleibt und beim Wechsel nichts huepft. */
 const TAB_CLASS =
-  "flex shrink-0 items-stretch border-r border-border border-b-2 border-b-transparent bg-card text-xs font-normal text-muted-foreground " +
+  "flex shrink-0 items-stretch border-r border-border border-b-2 border-b-transparent bg-bg-panel font-mono text-[11px] tracking-[0.3px] font-normal text-muted-foreground " +
   "data-active:border-b-brand data-active:bg-bg-selected data-active:text-foreground data-active:font-medium " +
   "max-w-45 min-w-20 cursor-pointer scroll-m-1";
 
@@ -111,7 +111,7 @@ const TAB_CLASS =
  * `dark:hover:text-foreground` sind die einzigen radix-Regeln, die ohne
  * `data-active` wirklich treffen, also werden sie hier ueberschrieben. */
 const TRIGGER_CLASS =
-  "h-full min-w-0 flex-1 justify-start gap-1.5 rounded-none border-0 bg-transparent px-3 py-0 text-xs " +
+  "h-full min-w-0 flex-1 justify-start gap-1.5 rounded-none border-0 bg-transparent px-3 py-0 text-[11px] " +
   "font-normal text-current after:hidden hover:text-current dark:text-current dark:hover:text-current";
 
 export function TabBar({ tabs, activeTabId, onSelectTab, onCloseTab, onReorder }: Props) {
@@ -346,7 +346,7 @@ export function TabBar({ tabs, activeTabId, onSelectTab, onCloseTab, onReorder }
                 // weist ihn ohnehin zurueck, und ein Knopf, der dann nichts
                 // tut, waere schlechter als keiner.
                 className={
-                  "mr-1.5 my-auto flex size-6 max-sm:size-11 shrink-0 items-center justify-center rounded border-0 bg-transparent p-0 " +
+                  "mr-1.5 my-auto flex size-6 max-sm:size-11 shrink-0 items-center justify-center rounded-none border-0 bg-transparent p-0 " +
                   "text-text-dim transition-colors hover:bg-bg-hover hover:text-foreground " +
                   (tab.kind === "explorer" ? "hidden" : "")
                 }

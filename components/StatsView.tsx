@@ -73,19 +73,20 @@ function kpiValues(stats: AggregatedStats, locale: string) {
 }
 
 const headerCell: CSSProperties = {
-  padding: "7px 10px",
+  padding: "8px 12px",
   textAlign: "left",
-  fontSize: 10,
-  fontWeight: 600,
-  letterSpacing: "0.05em",
+  fontFamily: "var(--font-mono)",
+  fontSize: 9.5,
+  fontWeight: 500,
+  letterSpacing: "0.6px",
   textTransform: "uppercase",
-  color: "var(--text-dim)",
+  color: "var(--text-muted)",
   whiteSpace: "nowrap",
 };
 
 const bodyCell: CSSProperties = {
-  padding: "7px 10px",
-  fontSize: 12,
+  padding: "8px 12px",
+  fontSize: 12.5,
   color: "var(--text)",
   borderTop: "1px solid var(--border)",
   whiteSpace: "nowrap",
@@ -95,26 +96,29 @@ const numericCell: CSSProperties = {
   ...bodyCell,
   textAlign: "right",
   fontFamily: "var(--font-mono)",
+  fontFeatureSettings: '"lnum" 1, "tnum" 1',
+  fontVariantNumeric: "tabular-nums lining-nums",
 };
 
 function Kpi({ label, value }: { label: string; value: string }) {
   return (
     <div
       style={{
-        padding: "9px 12px",
+        padding: "12px 14px 14px",
         border: "1px solid var(--border)",
-        borderRadius: 9,
+        borderRadius: 0,
         background: "var(--bg-panel)",
         minWidth: 0,
       }}
     >
       <div
         style={{
-          fontSize: 10,
-          fontWeight: 600,
-          letterSpacing: "0.05em",
+          fontFamily: "var(--font-mono)",
+          fontSize: 9.5,
+          fontWeight: 500,
+          letterSpacing: "0.6px",
           textTransform: "uppercase",
-          color: "var(--text-dim)",
+          color: "var(--text-muted)",
           overflow: "hidden",
           textOverflow: "ellipsis",
           whiteSpace: "nowrap",
@@ -123,12 +127,14 @@ function Kpi({ label, value }: { label: string; value: string }) {
         {label}
       </div>
       <div
+        className="os-num"
         style={{
-          marginTop: 4,
-          fontSize: 18,
-          fontWeight: 600,
+          marginTop: 6,
+          fontFamily: "var(--font-display)",
+          fontSize: 28,
+          fontWeight: 300,
+          letterSpacing: "-0.4px",
           color: "var(--text)",
-          fontFamily: "var(--font-mono)",
           overflow: "hidden",
           textOverflow: "ellipsis",
           whiteSpace: "nowrap",
@@ -142,17 +148,17 @@ function Kpi({ label, value }: { label: string; value: string }) {
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section style={{ marginTop: 18, minWidth: 0 }}>
-      <h2 style={{ margin: "0 0 8px", fontSize: 13, fontWeight: 600, color: "var(--text)" }}>{title}</h2>
+    <section style={{ marginTop: 20, minWidth: 0 }}>
       <div
         style={{
           border: "1px solid var(--border)",
-          borderRadius: 9,
+          borderRadius: 0,
           background: "var(--bg-panel)",
           overflow: "auto",
-          maxHeight: 320,
+          maxHeight: 360,
         }}
       >
+        <h2 className="os-plate-strip" style={{ margin: 0, position: "sticky", top: 0, zIndex: 1 }}>{title}</h2>
         {children}
       </div>
     </section>
@@ -188,7 +194,7 @@ function TimeSeriesChart({
 }) {
   if (series.length === 0) {
     return (
-      <div style={{ padding: 16, fontSize: 12, color: "var(--text-muted)", fontStyle: "italic" }}>
+      <div style={{ padding: "16px 12px", fontFamily: "var(--font-mono)", fontSize: 10.5, color: "var(--text-dim)" }}>
         {t("stats.chartEmpty")}
       </div>
     );
@@ -223,6 +229,24 @@ function TimeSeriesChart({
           style={{ display: "block" }}
         >
           <title>{t("stats.chartTitle")}</title>
+          {/* Die Token-Reihe als Flaeche: Mint als Signal, die Balken darueber
+              tragen den exakten Wert. */}
+          <polygon
+            points={[
+              `${slot / 2},${baseline}`,
+              ...series.map((point, index) => `${index * slot + barWidth / 2},${baseline - (point.tokens / maxTokens) * plot}`),
+              `${(series.length - 1) * slot + slot / 2},${baseline}`,
+            ].join(" ")}
+            fill="var(--accent)"
+            opacity={0.1}
+          />
+          <polyline
+            points={series.map((point, index) => `${index * slot + barWidth / 2},${baseline - (point.tokens / maxTokens) * plot}`).join(" ")}
+            fill="none"
+            stroke="var(--accent)"
+            strokeWidth={1}
+            opacity={0.5}
+          />
           {series.map((point, index) => {
             const x = index * slot + 2;
             const tokenHeight = (point.tokens / maxTokens) * plot;
@@ -235,7 +259,7 @@ function TimeSeriesChart({
                   y={baseline - tokenHeight}
                   width={barWidth}
                   height={tokenHeight}
-                  rx={1}
+                  rx={0}
                   fill="var(--accent)"
                 >
                   <title>{`${bucket} · ${t("stats.chartTokens")}: ${point.tokens.toLocaleString(locale)}`}</title>
@@ -245,8 +269,8 @@ function TimeSeriesChart({
                   y={baseline - costHeight}
                   width={barWidth}
                   height={costHeight}
-                  rx={1}
-                  fill="var(--success)"
+                  rx={0}
+                  fill="var(--text-dim)"
                 >
                   <title>{`${bucket} · ${t("stats.chartCost")}: ${formatCost(point.cost)}`}</title>
                 </rect>
@@ -262,16 +286,19 @@ function TimeSeriesChart({
           gap: 14,
           flexWrap: "wrap",
           padding: "6px 12px 10px",
-          fontSize: 11,
+          fontFamily: "var(--font-mono)",
+          fontSize: 9.5,
+          letterSpacing: "0.4px",
+          textTransform: "uppercase",
           color: "var(--text-muted)",
         }}
       >
         <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
-          <span aria-hidden style={{ width: 8, height: 8, borderRadius: 2, background: "var(--accent)" }} />
+          <span aria-hidden style={{ width: 7, height: 7, borderRadius: 0, background: "var(--accent)" }} />
           {t("stats.chartTokens")}
         </span>
         <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
-          <span aria-hidden style={{ width: 8, height: 8, borderRadius: 2, background: "var(--success)" }} />
+          <span aria-hidden style={{ width: 7, height: 7, borderRadius: 0, background: "var(--text-dim)" }} />
           {t("stats.chartCost")}
         </span>
         <span style={{ marginLeft: "auto", fontFamily: "var(--font-mono)" }}>
@@ -308,7 +335,7 @@ function CenteredState({
         textAlign: "center",
       }}
     >
-      <div style={{ fontSize: 14, fontWeight: 600, color: "var(--text)" }}>{title}</div>
+      <div style={{ fontFamily: "var(--font-display)", fontSize: 19, fontWeight: 300, color: "var(--text)" }}>{title}</div>
       {body ? (
         <div style={{ maxWidth: 460, fontSize: 12, color: "var(--text-muted)", lineHeight: 1.5 }}>
           {body}
@@ -332,13 +359,14 @@ export function StatsView() {
       onClick={refresh}
       style={{
         marginTop: 4,
-        padding: "6px 12px",
+        height: 30,
+        padding: "0 14px",
         fontSize: 12,
         fontFamily: "inherit",
         color: "var(--text)",
         background: "var(--bg-panel)",
         border: "1px solid var(--border)",
-        borderRadius: 8,
+        borderRadius: 0,
         cursor: "pointer",
       }}
     >
@@ -353,7 +381,7 @@ export function StatsView() {
       style={{
         display: "inline-flex",
         border: "1px solid var(--border)",
-        borderRadius: 8,
+        borderRadius: 0,
         overflow: "hidden",
         flexShrink: 0,
       }}
@@ -368,10 +396,13 @@ export function StatsView() {
             aria-pressed={active}
             onClick={() => setRange(option)}
             style={{
-              padding: "5px 10px",
-              fontSize: 12,
-              fontFamily: "inherit",
+              padding: "5px 11px",
+              fontFamily: "var(--font-mono)",
+              fontSize: 10,
+              letterSpacing: "0.4px",
+              textTransform: "uppercase",
               border: "none",
+              borderLeft: option === STATS_RANGE_OPTIONS[0] ? "none" : "1px solid var(--border)",
               cursor: "pointer",
               background: active ? "var(--bg-selected)" : "transparent",
               color: active ? "var(--text)" : "var(--text-muted)",
@@ -437,7 +468,7 @@ export function StatsView() {
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))",
+            gridTemplateColumns: "repeat(auto-fit, minmax(158px, 1fr))",
             gap: 8,
           }}
         >
@@ -568,15 +599,17 @@ export function StatsView() {
           alignItems: "center",
           gap: 12,
           flexWrap: "wrap",
-          padding: "20px 24px 0",
+          padding: "18px 24px 14px",
+          background: "var(--bg-subtle)",
+          borderBottom: "1px solid var(--border)",
           flexShrink: 0,
         }}
       >
         <div style={{ minWidth: 0 }}>
-          <h1 style={{ margin: 0, fontSize: 19, fontWeight: 650, color: "var(--text)" }}>
+          <h1 style={{ margin: 0, fontFamily: "var(--font-display)", fontSize: 24, fontWeight: 300, letterSpacing: "-0.4px", color: "var(--text)" }}>
             {t("stats.title")}
           </h1>
-          <span style={{ fontSize: 12, color: "var(--text-muted)" }}>{t("stats.subtitle")}</span>
+          <span style={{ fontFamily: "var(--font-mono)", fontSize: 10, letterSpacing: "0.4px", textTransform: "uppercase", color: "var(--text-muted)" }}>{t("stats.subtitle")}</span>
         </div>
         <div style={{ flex: 1 }} />
         {syncing ? (
@@ -593,7 +626,7 @@ export function StatsView() {
           >
             <span
               aria-hidden
-              style={{ width: 7, height: 7, borderRadius: "50%", background: "var(--warning)" }}
+              style={{ width: 6, height: 6, borderRadius: 0, background: "var(--warning)" }}
             />
             {t("stats.syncing")}
           </span>
@@ -607,11 +640,12 @@ export function StatsView() {
           style={{
             margin: "12px 24px 0",
             padding: "8px 12px",
-            fontSize: 12,
+            fontFamily: "var(--font-mono)",
+            fontSize: 10.5,
             color: "var(--danger)",
-            border: "1px solid var(--danger)",
-            borderRadius: 8,
-            background: "var(--bg-panel)",
+            border: "1px solid color-mix(in srgb, var(--danger) 45%, transparent)",
+            borderRadius: 0,
+            background: "color-mix(in srgb, var(--danger) 8%, transparent)",
           }}
         >
           {t("stats.syncErrorTitle")}

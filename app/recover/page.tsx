@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useState } from "react";
+import { OmpWordmark } from "@/components/OmpWordmark";
 import { AnimationProvider } from "@/components/motion/AnimationProvider";
 import styles from "./recover.module.css";
 
@@ -80,84 +81,122 @@ export default function RecoverPage() {
   return (
     <AnimationProvider>
       <main className={`${styles.page} dot-field`}>
-      <div className={styles.card}>
-        <div className={styles.eyebrow}>omp-web</div>
-        <h1 className={styles.title}>Recover access</h1>
+        <div className={`os-wafer ${styles.wafer}`} aria-hidden="true" />
+        <div className={styles.rails} aria-hidden="true" />
 
-        {stage === "done" ? (
-          <>
-            <p className={styles.lead}>
-              The password was changed and password access is on. Open omp-web and sign in with the
-              username <code>omp</code> and your new password.
-            </p>
-            <Link className={styles.primary} href="/">Back to omp-web</Link>
-          </>
-        ) : (
-          <>
-            <p className={styles.lead}>
-              omp-web stores your password as a hash and cannot read it back. To set a new one, it prints a one-time
-              recovery code <strong>on its own console</strong> — the terminal running omp-web. Read the code there
-              and enter it below.
-            </p>
-            <p className={styles.aside}>
-              No terminal at hand? Run <code>omp-web --reset-password</code> on that machine instead.
-            </p>
+        <div className={styles.frame}>
+          <header className={styles.top}>
+            <OmpWordmark
+              markSize={18}
+              labelStyle={{ fontFamily: "var(--font-display)", fontSize: 15, fontWeight: 300, letterSpacing: "2px" }}
+            />
+            <span className={styles.topMeta}>Local · No telemetry</span>
+          </header>
 
-            <button type="button" className={styles.secondary} disabled={busy} onClick={() => void requestCode()}>
-              {busy && stage === "idle" ? "Requesting…" : stage === "code-sent" ? "Send another code" : "Print a recovery code"}
-            </button>
+          <div className={styles.hero}>
+            <p className="os-eyebrow">Account recovery</p>
+            <h1 className={styles.title}>Recover access</h1>
+          </div>
 
-            {stage === "code-sent" && (
-              <p className={styles.notice}>
-                A code was printed on the server console
-                {expiresAt ? ` and is valid until ${new Date(expiresAt).toLocaleTimeString()}` : ""}.
-              </p>
-            )}
+          <div className={`${styles.plateFrame} os-corner-ticks`}>
+            <div className={styles.card}>
+              <div className={`os-plate-strip ${styles.strip}`}>
+                <span className="os-eyebrow">Recovery</span>
+              </div>
 
-            <label className={styles.field}>
-              <span>Recovery code</span>
-              <input
-                className={styles.input}
-                value={code}
-                autoComplete="off"
-                spellCheck={false}
-                placeholder="XXXX-XXXX-XXXX"
-                disabled={busy}
-                onChange={(event) => setCode(event.target.value)}
-              />
-            </label>
-            <label className={styles.field}>
-              <span>New password</span>
-              <input
-                className={styles.input}
-                type="password"
-                autoComplete="new-password"
-                value={password}
-                disabled={busy}
-                onChange={(event) => setPassword(event.target.value)}
-              />
-            </label>
-            <label className={styles.field}>
-              <span>Confirm password</span>
-              <input
-                className={styles.input}
-                type="password"
-                autoComplete="new-password"
-                value={confirmation}
-                disabled={busy}
-                onChange={(event) => setConfirmation(event.target.value)}
-                onKeyDown={(event) => { if (event.key === "Enter" && canSubmit) void completeRecovery(); }}
-              />
-            </label>
+              <div className={styles.body}>
+                {stage === "done" ? (
+                  <>
+                    <p className={styles.lead}>
+                      The password was changed and password access is on. Open omp-web and sign in with the
+                      username <code>omp</code> and your new password.
+                    </p>
+                    <Link className={`os-btn-primary ${styles.primary}`} href="/">Back to omp-web</Link>
+                  </>
+                ) : (
+                  <>
+                    <p className={styles.lead}>
+                      omp-web stores your password as a hash and cannot read it back. To set a new one, it prints a one-time
+                      recovery code <strong>on its own console</strong> — the terminal running omp-web. Read the code there
+                      and enter it below.
+                    </p>
+                    <p className={styles.aside}>
+                      No terminal at hand? Run <code>omp-web --reset-password</code> on that machine instead.
+                    </p>
 
-            {error && <p className={styles.error}>{error}</p>}
+                    <button
+                      type="button"
+                      className={`${styles.secondary} os-corner-ticks`}
+                      disabled={busy}
+                      onClick={() => void requestCode()}
+                    >
+                      {busy && stage === "idle" ? "Requesting…" : stage === "code-sent" ? "Send another code" : "Print a recovery code"}
+                    </button>
 
-            <button type="button" className={styles.primary} disabled={!canSubmit} onClick={() => void completeRecovery()}>
-              {busy && stage === "code-sent" ? "Setting…" : "Set new password"}
-            </button>
-          </>
-        )}
-      </div>
+                    {stage === "code-sent" && (
+                      <p className={styles.notice}>
+                        A code was printed on the server console
+                        {expiresAt ? ` and is valid until ${new Date(expiresAt).toLocaleTimeString()}` : ""}.
+                      </p>
+                    )}
+
+                    <label className={styles.field}>
+                      <span>Recovery code</span>
+                      <input
+                        className={styles.input}
+                        value={code}
+                        autoComplete="off"
+                        spellCheck={false}
+                        placeholder="XXXX-XXXX-XXXX"
+                        disabled={busy}
+                        onChange={(event) => setCode(event.target.value)}
+                      />
+                    </label>
+                    <label className={styles.field}>
+                      <span>New password</span>
+                      <input
+                        className={styles.input}
+                        type="password"
+                        autoComplete="new-password"
+                        value={password}
+                        disabled={busy}
+                        onChange={(event) => setPassword(event.target.value)}
+                      />
+                    </label>
+                    <label className={styles.field}>
+                      <span>Confirm password</span>
+                      <input
+                        className={styles.input}
+                        type="password"
+                        autoComplete="new-password"
+                        value={confirmation}
+                        disabled={busy}
+                        onChange={(event) => setConfirmation(event.target.value)}
+                        onKeyDown={(event) => { if (event.key === "Enter" && canSubmit) void completeRecovery(); }}
+                      />
+                    </label>
+
+                    {error && <p className={styles.error}>{error}</p>}
+
+                    <button
+                      type="button"
+                      className={`os-btn-primary ${styles.primary}`}
+                      disabled={!canSubmit}
+                      onClick={() => void completeRecovery()}
+                    >
+                      {busy && stage === "code-sent" ? "Setting…" : "Set new password"}
+                    </button>
+                  </>
+                )}
+              </div>
+            </div>
+          </div>
+
+          <footer className={styles.foot}>
+            <span>Single operator instance</span>
+            <span>No telemetry · local sessions only</span>
+          </footer>
+        </div>
       </main>
     </AnimationProvider>
   );

@@ -45,97 +45,110 @@ export function ConfirmDialog({
         role="alertdialog"
         aria-modal="true"
         aria-label={t("projects.delete.title")}
-        // Der alte Hintergrund war flach; `backdrop-blur-none` haelt die
-        // Weichzeichnung des Primaerformulars draussen.
+        className="os-corner-ticks"
         overlayClassName="supports-backdrop-filter:backdrop-blur-none"
-        overlayStyle={{ background: "color-mix(in srgb, var(--bg-panel) 74%, transparent)" }}
+        overlayStyle={{ background: "color-mix(in srgb, var(--bg) 78%, transparent)" }}
         style={{
           width: "100%",
           maxWidth: 430,
-          borderRadius: 12,
+          borderRadius: 0,
           border: "1px solid var(--border)",
-          background: "var(--bg)",
-          padding: 20,
+          background: "var(--bg-panel)",
+          padding: 0,
           display: "flex",
           flexDirection: "column",
-          gap: 13,
+          boxShadow: "0 12px 32px -12px #000c",
         }}
       >
-        <h2 style={{ margin: 0, fontSize: 15, fontWeight: 620, color: "var(--text)" }}>
-          {t("projects.delete.title")}
-        </h2>
-
-        <div style={{ fontSize: 13, color: "var(--text-muted)", lineHeight: 1.5 }}>
-          {/* A protected folder gets the reason instead of the warning: the
-              warning would describe a deletion that cannot happen, and the
-              confirm button below is disabled to match. */}
-          {project.isProtected
-            ? t("projects.delete.protected")
-            : t("projects.delete.body", { n: project.chatCount })}
-        </div>
-
-        <div
-          // Der Pfad ist der einzige Unterschied zwischen zwei aehnlich
-          // benannten Projekten — gekuerzt bleibt er sonst nicht pruefbar.
-          title={project.root}
-          style={{
-            fontFamily: "var(--font-mono)",
-            fontSize: 11,
-            color: "var(--text-dim)",
-            background: "var(--bg-panel)",
-            border: "1px solid var(--border)",
-            borderRadius: 6,
-            padding: "7px 9px",
-            overflow: "hidden",
-            textOverflow: "ellipsis",
-            whiteSpace: "nowrap",
-          }}
-        >
-          {project.root}
-        </div>
-
-        <div style={{ display: "flex", gap: 9, justifyContent: "flex-end" }}>
-          <Pressable
-            onClick={onCancel}
-            disabled={busy}
+        <div className="os-plate-strip" style={{ height: 38, padding: "0 20px", flexShrink: 0 }}>
+          <h2
             style={{
-              padding: "7px 13px",
-              fontSize: 12,
-              borderRadius: 7,
-              cursor: busy ? "default" : "pointer",
+              margin: 0,
+              font: "inherit",
+              letterSpacing: "inherit",
+              textTransform: "inherit",
+              color: "inherit",
+            }}
+          >
+            {t("projects.delete.title")}
+          </h2>
+        </div>
+
+        <div style={{ display: "flex", flexDirection: "column", gap: 13, padding: "16px 20px 20px" }}>
+          <div style={{ fontSize: 13, color: "var(--text-muted)", lineHeight: 1.5 }}>
+            {/* A protected folder gets the reason instead of the warning: the
+                warning would describe a deletion that cannot happen, and the
+                confirm button below is disabled to match. */}
+            {project.isProtected
+              ? t("projects.delete.protected")
+              : t("projects.delete.body", { n: project.chatCount })}
+          </div>
+
+          <div
+            // Der Pfad ist der einzige Unterschied zwischen zwei aehnlich
+            // benannten Projekten — gekuerzt bleibt er sonst nicht pruefbar.
+            title={project.root}
+            style={{
+              fontFamily: "var(--font-mono)",
+              fontSize: 11,
+              color: "var(--text-dim)",
+              background: "var(--user-bg)",
               border: "1px solid var(--border)",
-              background: "var(--bg)",
-              color: "var(--text-muted)",
-              fontFamily: "inherit",
-              opacity: busy ? 0.6 : 1,
+              borderRadius: 0,
+              padding: "7px 9px",
+              overflow: "hidden",
+              textOverflow: "ellipsis",
+              whiteSpace: "nowrap",
             }}
           >
-            {t("common.cancel")}
-          </Pressable>
-          <Pressable
-            onClick={onConfirm}
-            // Disabled for a protected folder, not just for a request in
-            // flight. The route would refuse it anyway — this is about the
-            // button not promising something the server will not do, and about
-            // the explanation above matching the control next to it. It is a
-            // courtesy, not the protection: `ProjectsDashboard` still surfaces
-            // the `code: "protected"` refusal, which is the real one.
-            disabled={busy || project.isProtected === true}
-            style={{
-              padding: "7px 13px",
-              fontSize: 12,
-              fontWeight: 550,
-              borderRadius: 7,
-              cursor: busy || project.isProtected ? "default" : "pointer",
-              border: "1px solid var(--danger)",
-              background: "var(--danger)",
-              color: "var(--bg)",
-              fontFamily: "inherit",
-              opacity: busy || project.isProtected ? 0.6 : 1,
-            }}
-          >
-            {busy ? t("projects.delete.working") : t("projects.delete.confirm")}
-          </Pressable>
+            {project.root}
+          </div>
+
+          <div style={{ display: "flex", gap: 8, justifyContent: "flex-end" }}>
+            <Pressable
+              onClick={onCancel}
+              disabled={busy}
+              style={{
+                height: 32,
+                padding: "0 14px",
+                fontSize: 13,
+                borderRadius: 0,
+                cursor: busy ? "default" : "pointer",
+                border: "1px solid var(--border)",
+                background: "transparent",
+                color: "var(--text-muted)",
+                fontFamily: "var(--font-body)",
+                opacity: busy ? 0.6 : 1,
+              }}
+            >
+              {t("common.cancel")}
+            </Pressable>
+            <Pressable
+              onClick={onConfirm}
+              // Disabled for a protected folder, not just for a request in
+              // flight. The route would refuse it anyway — this is about the
+              // button not promising something the server will not do, and
+              // about the explanation above matching the control next to it.
+              // It is a courtesy, not the protection: `ProjectsDashboard`
+              // still surfaces the `code: "protected"` refusal.
+              disabled={busy || project.isProtected === true}
+              style={{
+                height: 32,
+                padding: "0 14px",
+                fontSize: 13,
+                fontWeight: 500,
+                borderRadius: 0,
+                cursor: busy || project.isProtected ? "default" : "pointer",
+                border: "1px solid var(--danger)",
+                background: "color-mix(in srgb, var(--danger) 12%, transparent)",
+                color: "var(--danger)",
+                fontFamily: "var(--font-body)",
+                opacity: busy || project.isProtected ? 0.5 : 1,
+              }}
+            >
+              {busy ? t("projects.delete.working") : t("projects.delete.confirm")}
+            </Pressable>
+          </div>
         </div>
       </DialogContent>
     </Dialog>

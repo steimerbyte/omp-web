@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844">
+<rect width="390" height="844" fill="#08090b"/>
+<rect x="0.5" y="0.5" width="389" height="843" fill="none" stroke="#ffffff14" stroke-width="1"/>
+<line x1="0" y1="56" x2="390" y2="56" stroke="#ffffff14" stroke-width="1"/>
+<text x="16" y="36" font-family="Stack Sans Notch" font-size="13" font-weight="300" fill="#ededed" text-anchor="start" letter-spacing="1.5">OMP·WEB</text>
+<text x="374" y="36" font-family="Geist Mono" font-size="9" font-weight="500" fill="#ffffff4d" text-anchor="end" letter-spacing="0.8">V0.31.0</text>
+<text x="107.48" y="120" font-family="Geist Mono" font-size="10" font-weight="400" fill="#ffffff4d" text-anchor="start">/</text><text x="117.48" y="120" font-family="Geist Mono" font-size="10" font-weight="500" fill="#ffffffb3" text-anchor="start" letter-spacing="0.48">SINGLE OPERATOR INSTANCE</text><text x="276.52" y="120" font-family="Geist Mono" font-size="10" font-weight="400" fill="#ffffff4d" text-anchor="start">/</text>
+<text x="195.0" y="168" font-family="Stack Sans Notch" font-size="28" font-weight="300" fill="#ededed" text-anchor="middle">Welcome back</text>
+<g transform="translate(195.0 330) rotate(-12)" opacity="0.2">
+  <defs>
+    <linearGradient id="wMobLogin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0.00" stop-color="#2b4bd8"/><stop offset="0.20" stop-color="#3d9a92"/><stop offset="0.40" stop-color="#b9d48a"/><stop offset="0.60" stop-color="#e7c35a"/><stop offset="0.80" stop-color="#c7783f"/><stop offset="1.00" stop-color="#a33a3a"/>
+    </linearGradient>
+    <filter id="wMobLoginb" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="56"/>
+    </filter>
+  </defs>
+  <ellipse rx="170" ry="110" fill="url(#wMobLogin)" filter="url(#wMobLoginb)"/>
+</g>
+<rect x="32.0" y="216" width="326" height="300" fill="#1a1a1a" stroke="#ffffff29" stroke-width="1"/>
+<path d="M 32.0 220 L 32.0 216 L 36.0 216" fill="none" stroke="#ffffff" stroke-width="1"/><path d="M 358.0 220 L 358.0 216 L 354.0 216" fill="none" stroke="#ffffff" stroke-width="1"/><path d="M 32.0 512 L 32.0 516 L 36.0 516" fill="none" stroke="#ffffff" stroke-width="1"/><path d="M 358.0 512 L 358.0 516 L 354.0 516" fill="none" stroke="#ffffff" stroke-width="1"/>
+<rect x="32.0" y="216" width="326" height="32" fill="#ffffff05" stroke="#ffffff14" stroke-width="1"/>
+<line x1="32.0" y1="248" x2="358.0" y2="248" stroke="#ffffff14" stroke-width="1"/>
+<text x="46.0" y="237" font-family="Geist Mono" font-size="9" font-weight="400" fill="#ffffff80" text-anchor="start" letter-spacing="0.6">// SECURE ACCESS //</text>
+<circle cx="342.0" cy="232" r="3" fill="#34e3a0"/>
+<text x="52.0" y="280" font-family="Geist Mono" font-size="9" font-weight="500" fill="#ffffff80" text-anchor="start" letter-spacing="0.8">USERNAME</text>
+<rect x="52.0" y="288" width="286" height="38" fill="#0c0c0c" stroke="#ffffff14" stroke-width="1"/>
+<text x="64.0" y="312" font-family="Geist Mono" font-size="13" font-weight="400" fill="#ededed" text-anchor="start">omp</text>
+<text x="52.0" y="346" font-family="Geist Mono" font-size="9" font-weight="500" fill="#ffffff80" text-anchor="start" letter-spacing="0.8">PASSWORD</text>
+<rect x="52.0" y="354" width="286" height="38" fill="#0c0c0c" stroke="#ffffff14" stroke-width="1"/>
+<text x="64.0" y="378" font-family="Geist Mono" font-size="13" font-weight="400" fill="#ffffff80" text-anchor="start">••••••••••</text>
+<text x="326.0" y="378" font-family="Geist Mono" font-size="9" font-weight="500" fill="#ffffff4d" text-anchor="end" letter-spacing="0.8">SHOW</text>
+<path d="M 55.0 410 H 335.0 V 413 H 338.0 V 449 H 335.0 V 452 H 55.0 V 449 H 52.0 V 413 Z" fill="#ededed"/><text x="195.0" y="436.5" font-family="Inter" font-size="14" font-weight="500" fill="#08090b" text-anchor="middle" letter-spacing="-0.16">Sign in</text>
+<text x="195.0" y="474" font-family="Inter" font-size="12" font-weight="400" fill="#ffffff80" text-anchor="middle">Forgot password?</text>
+<line x1="16" y1="800" x2="374" y2="800" stroke="#ffffff14" stroke-width="1"/>
+<text x="16" y="820" font-family="Geist Mono" font-size="9" font-weight="500" fill="#ffffff4d" text-anchor="start" letter-spacing="0.8">NO TELEMETRY</text>
+<text x="374" y="820" font-family="Geist Mono" font-size="9" font-weight="500" fill="#ffffff4d" text-anchor="end" letter-spacing="0.8">LOCAL SESSIONS ONLY</text>
+</svg>

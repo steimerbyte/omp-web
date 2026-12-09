@@ -40,7 +40,8 @@ test("the bar renders only while vibe mode is enabled", () => {
   assert.match(vibeBar, /\{vibe\.workers === 1 \? t\("chat\.vibeWorkerOne"\) : t\("chat\.vibeWorkers", \{ count: vibe\.workers \}\)\}/);
   assert.match(vibeBar, /t\("chat\.vibeReadOnly"\)/);
   // Kein eigenes CSS, keine Animation: die Leiste ist Chrome, nicht Bewegung.
-  assert.doesNotMatch(vibeBar, /className=/);
+  // (Die Mono-/os-num-Klassen sind OpenScale-Praesentation, keine Bewegung.)
+  assert.doesNotMatch(vibeBar, /className="(?!os-num)/);
   assert.doesNotMatch(vibeBar, /motion|animate/);
 });
 
@@ -63,7 +64,7 @@ test("one worker is not rendered as \"1 workers\"", () => {
 test("the width fight on a phone goes to the live worker count", () => {
   // The count is the live information: it keeps its width and still absorbs
   // the free space on desktop, so only the static hint can ellipsize.
-  assert.match(vibeBar, /<span style=\{\{ flexGrow: 1, flexShrink: 0, whiteSpace: "nowrap", color: "var\(--text\)" \}\}>/);
+  assert.match(vibeBar, /<span className="os-num" style=\{\{ flexGrow: 1, flexShrink: 0, whiteSpace: "nowrap", color: "var\(--text\)" \}\}>/);
   assert.match(vibeBar, /<span style=\{\{ minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", color: "var\(--text-dim\)" \}\}>/);
 });
 

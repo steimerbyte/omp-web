@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844">
+<rect width="390" height="844" fill="#08090b"/>
+<rect x="0.5" y="0.5" width="389" height="843" fill="none" stroke="#ffffff14" stroke-width="1"/>
+<rect x="0" y="0" width="390" height="44" fill="#1a1a1a"/>
+<line x1="0" y1="44" x2="390" y2="44" stroke="#ffffff14" stroke-width="1"/>
+<rect x="16" y="0" width="30" height="44" fill="#ffffff0a" stroke="#ffffff14" stroke-width="1"/>
+<rect x="16" y="42" width="30" height="2" fill="#34e3a0" stroke="#ffffff14" stroke-width="1"/>
+<rect x="18" y="17.0" width="12" height="9" fill="none" stroke="#34e3a0" stroke-width="1"/>
+<rect x="57" y="17.0" width="4" height="4" fill="none" stroke="#ffffffb3" stroke-width="1"/>
+<rect x="57" y="23.0" width="4" height="4" fill="none" stroke="#ffffffb3" stroke-width="1"/>
+<rect x="63" y="17.0" width="4" height="4" fill="none" stroke="#ffffffb3" stroke-width="1"/>
+<rect x="63" y="23.0" width="4" height="4" fill="none" stroke="#ffffffb3" stroke-width="1"/>
+<rect x="94" y="18.0" width="12" height="10" fill="none" stroke="#ffffffb3" stroke-width="1"/>
+<line x1="94" y1="21.0" x2="106" y2="21.0" stroke="#ffffffb3" stroke-width="1"/>
+<path d="M 138 16.0 L 139.5 20.5 L 144 22.0 L 139.5 23.5 L 138 28.0 L 136.5 23.5 L 132 22.0 L 136.5 20.5 Z" fill="none" stroke="#ffffffb3"/>
+<circle cx="176" cy="21.0" r="4.5" fill="none" stroke="#ffffffb3"/>
+<circle cx="214" cy="22.0" r="5.5" fill="none" stroke="#ffffffb3"/>
+<line x1="214" y1="22.0" x2="214" y2="18.5" stroke="#ffffffb3" stroke-width="1"/>
+<path d="M 247 16.0 h 6 l 4 4 v 8 h -10 Z" fill="none" stroke="#ffffffb3"/>
+<line x1="285.5" y1="22.0" x2="294.5" y2="22.0" stroke="#ffffffb3" stroke-width="1"/><line x1="290" y1="17.5" x2="290" y2="26.5" stroke="#ffffffb3" stroke-width="1"/>
+<rect x="0" y="44" width="390" height="44" fill="#121212"/>
+<line x1="0" y1="88" x2="390" y2="88" stroke="#ffffff14" stroke-width="1"/>
+<text x="16" y="64" font-family="Inter" font-size="13" font-weight="500" fill="#ededed" text-anchor="start">Redesign: transcript density</text>
+<text x="16" y="80" font-family="Geist Mono" font-size="10" font-weight="400" fill="#ffffff4d" text-anchor="start">omp-web · sonnet-4.5</text>
+<text x="374" y="72" font-family="Inter" font-size="16" font-weight="400" fill="#ffffff80" text-anchor="end">☰</text>
+<text x="16" y="116" font-family="Geist Mono" font-size="9" font-weight="400" fill="#ffffff4d" text-anchor="start">/</text><text x="25.4" y="116" font-family="Geist Mono" font-size="9" font-weight="500" fill="#ffffffb3" text-anchor="start" letter-spacing="0.48">USER</text><text x="52.44" y="116" font-family="Geist Mono" font-size="9" font-weight="400" fill="#ffffff4d" text-anchor="start">/</text>
+<text x="16" y="136" font-family="Inter" font-size="13" font-weight="400" fill="#ededed" text-anchor="start">Dichter machen. 12–14px Body,</text>
+<text x="16" y="154" font-family="Inter" font-size="13" font-weight="400" fill="#ededed" text-anchor="start">Mono für Werkzeugzeilen.</text>
+<text x="374" y="116" font-family="Geist Mono" font-size="9.5" font-weight="400" fill="#ffffff4d" text-anchor="end">14:32</text>
+<text x="16" y="182" font-family="Geist Mono" font-size="9" font-weight="400" fill="#ffffff4d" text-anchor="start">/</text><text x="25.4" y="182" font-family="Geist Mono" font-size="9" font-weight="500" fill="#ffffffb3" text-anchor="start" letter-spacing="0.48">AGENT</text><text x="58.32" y="182" font-family="Geist Mono" font-size="9" font-weight="400" fill="#ffffff4d" text-anchor="start">/</text>
+<text x="16" y="202" font-family="Inter" font-size="13" font-weight="400" fill="#ededed" text-anchor="start">Verstanden. Ich messe die</text>
+<text x="16" y="220" font-family="Inter" font-size="13" font-weight="400" fill="#ededed" text-anchor="start">aktuelle Dichte zuerst.</text>
+<rect x="16" y="230" width="358" height="38" fill="#0c0c0c" stroke="#ffffff14" stroke-width="1"/>
+<text x="26" y="244" font-family="Geist Mono" font-size="9" font-weight="400" fill="#ffffff80" text-anchor="start" letter-spacing="0.5">MessageView.tsx</text>
+<text x="26" y="260" font-family="Geist Mono" font-size="11.5" font-weight="400" fill="#9fd6c9" text-anchor="start">  const body = &#x27;13.5px/1.55&#x27;;</text>
+<text x="16" y="288" font-family="Inter" font-size="13" font-weight="400" fill="#ededed" text-anchor="start">Werkzeugzeile: 13px → 11px Mono.</text>
+<text x="16" y="306" font-family="Inter" font-size="13" font-weight="400" fill="#ededed" text-anchor="start">Drei Dateien betroffen.</text>
+<text x="374" y="182" font-family="Geist Mono" font-size="9.5" font-weight="400" fill="#ffffff4d" text-anchor="end">14:33</text>
+<text x="16" y="340" font-family="Geist Mono" font-size="9" font-weight="400" fill="#ffffff4d" text-anchor="start">/</text><text x="25.4" y="340" font-family="Geist Mono" font-size="9" font-weight="500" fill="#ffffffb3" text-anchor="start" letter-spacing="0.48">AGENT</text><text x="58.32" y="340" font-family="Geist Mono" font-size="9" font-weight="400" fill="#ffffff4d" text-anchor="start">/</text>
+<text x="16" y="360" font-family="Inter" font-size="13" font-weight="400" fill="#ededed" text-anchor="start">Committe jetzt — Verify läuft.</text>
+<rect x="234" y="349" width="7" height="15" fill="#34e3a0" stroke="#ffffff14" stroke-width="1"/>
+<text x="16" y="380" font-family="Geist Mono" font-size="9" font-weight="500" fill="#ffffff80" text-anchor="start" letter-spacing="0.6">STREAMING · 2.1 S</text>
+<rect x="16" y="694" width="358" height="26" fill="#ffffff05" stroke="#ffffff14" stroke-width="1"/>
+<text x="26" y="711" font-family="Geist Mono" font-size="9" font-weight="400" fill="#ffffff80" text-anchor="start" letter-spacing="0.6">RUNNING · BUN TEST</text>
+<circle cx="358" cy="707" r="3" fill="#34e3a0"/>
+<rect x="0" y="748" width="390" height="96" fill="#121212"/>
+<line x1="0" y1="748" x2="390" y2="748" stroke="#ffffff14" stroke-width="1"/>
+<rect x="16" y="758" width="358" height="48" fill="#1a1a1a" stroke="#ffffff29" stroke-width="1"/>
+<path d="M 16 762 L 16 758 L 20 758" fill="none" stroke="#ffffff" stroke-width="1"/><path d="M 374 762 L 374 758 L 370 758" fill="none" stroke="#ffffff" stroke-width="1"/><path d="M 16 802 L 16 806 L 20 806" fill="none" stroke="#ffffff" stroke-width="1"/><path d="M 374 802 L 374 806 L 370 806" fill="none" stroke="#ffffff" stroke-width="1"/>
+<text x="28" y="787" font-family="Inter" font-size="12.5" font-weight="400" fill="#ffffff4d" text-anchor="start">Message…  (/ · @ · ↑)</text>
+<path d="M 301 768 H 371 V 771 H 374 V 793 H 371 V 796 H 301 V 793 H 298 V 771 Z" fill="#ededed"/>
+<text x="328" y="787" font-family="Inter" font-size="12" font-weight="500" fill="#08090b" text-anchor="middle">Send</text>
+<g transform="translate(195.0 814) rotate(0)" opacity="0.14">
+  <defs>
+    <linearGradient id="wMob" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0.00" stop-color="#2b4bd8"/><stop offset="0.20" stop-color="#3d9a92"/><stop offset="0.40" stop-color="#b9d48a"/><stop offset="0.60" stop-color="#e7c35a"/><stop offset="0.80" stop-color="#c7783f"/><stop offset="1.00" stop-color="#a33a3a"/>
+    </linearGradient>
+    <filter id="wMobb" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="50"/>
+    </filter>
+  </defs>
+  <ellipse rx="200" ry="70" fill="url(#wMob)" filter="url(#wMobb)"/>
+</g>
+<line x1="-3" y1="88" x2="3" y2="88" stroke="#ffffff" stroke-width="1"/><line x1="0" y1="85" x2="0" y2="91" stroke="#ffffff" stroke-width="1"/>
+<line x1="387" y1="88" x2="393" y2="88" stroke="#ffffff" stroke-width="1"/><line x1="390" y1="85" x2="390" y2="91" stroke="#ffffff" stroke-width="1"/>
+</svg>

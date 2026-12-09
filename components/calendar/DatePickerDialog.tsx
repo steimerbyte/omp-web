@@ -145,10 +145,11 @@ export function DatePickerDialog({
         style={{
           background: "var(--bg-panel)",
           border: "1px solid var(--border)",
-          borderRadius: "var(--radius-panel)",
+          borderRadius: 0,
           color: "var(--text)",
           maxWidth: "calc(100vw - 16px)",
           overflow: "hidden",
+          boxShadow: "0 12px 32px -12px #000c",
         }}
       >
         <form
@@ -167,19 +168,40 @@ export function DatePickerDialog({
             data-picker-header="true"
             style={{
               padding: `${PICKER_WIDTH * 0.06}px ${PICKER_WIDTH * 0.07}px`,
-              background: "var(--bg-selected)",
+              background: "var(--bg-subtle)",
+              borderBottom: "1px solid var(--border)",
               display: "flex",
               flexDirection: "column",
               gap: 2,
             }}
           >
-            <DialogTitle style={{ fontSize: PICKER_WIDTH * PICKER_RATIO.year, fontWeight: 500, lineHeight: 1.2 }}>
+            <DialogTitle
+              className="os-num"
+              style={{
+                fontFamily: "var(--font-mono)",
+                fontSize: 10,
+                fontWeight: 500,
+                letterSpacing: "0.6px",
+                textTransform: "uppercase",
+                lineHeight: 1.4,
+                color: "var(--text-muted)",
+              }}
+            >
               {/* Das Jahr ist die Ueberschrift, die man sieht; der Name des
                   Dialogs fuer eine Vorlesehilfe ist trotzdem, was er tut. */}
               <span className="sr-only">{t("calendar.datePicker.title")} </span>
               {year}
             </DialogTitle>
-            <span style={{ fontSize: PICKER_WIDTH * PICKER_RATIO.bigDate, lineHeight: 1.1, fontWeight: 400 }}>
+            <span
+              style={{
+                fontFamily: "var(--font-display)",
+                fontSize: Math.min(40, PICKER_WIDTH * PICKER_RATIO.bigDate),
+                lineHeight: 1.1,
+                fontWeight: 300,
+                letterSpacing: "-0.01em",
+                color: "var(--text)",
+              }}
+            >
               {header.weekday}, {header.dayMonth}
             </span>
           </div>
@@ -199,7 +221,17 @@ export function DatePickerDialog({
                 </svg>
               </button>
               <span
-                style={{ flex: "1 1 auto", textAlign: "center", fontSize: PICKER_WIDTH * PICKER_RATIO.month, fontWeight: 500 }}
+                className="os-num"
+                style={{
+                  flex: "1 1 auto",
+                  textAlign: "center",
+                  fontFamily: "var(--font-mono)",
+                  fontSize: 11,
+                  fontWeight: 500,
+                  letterSpacing: "0.6px",
+                  textTransform: "uppercase",
+                  color: "var(--text)",
+                }}
                 aria-live="polite"
               >
                 {pickerMonthLabel(year, monthNumber)}
@@ -217,7 +249,17 @@ export function DatePickerDialog({
               </button>
             </div>
 
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(7, 1fr)", fontSize: PICKER_WIDTH * PICKER_RATIO.initials }}>
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "repeat(7, 1fr)",
+                fontSize: 10,
+                fontFamily: "var(--font-mono)",
+                letterSpacing: "0.4px",
+                textTransform: "uppercase",
+                color: "var(--text-muted)",
+              }}
+            >
               {PICKER_WEEKDAY_INITIALS.map((initial, column) => (
                 // Die Initialen wiederholen sich (M, D, S) — der Index ist
                 // der einzige eindeutige Schluessel.
@@ -239,7 +281,8 @@ export function DatePickerDialog({
                 // auf die Breite seiner Ziffern zusammen (gemessen: 17-px-
                 // Zellen statt 45).
                 gridTemplateColumns: "repeat(7, minmax(0, 1fr))",
-                fontSize: PICKER_WIDTH * PICKER_RATIO.day,
+                gap: 2,
+                fontSize: 13,
               }}
             >
               {grid.flat().map((date, index) => (
@@ -257,11 +300,14 @@ export function DatePickerDialog({
                       aria-label={formatGermanDate(date)}
                       aria-pressed={date === selected}
                       data-picker-day={date}
+                      className="os-num"
                       style={{
                         ...dayStyle,
                         width: "100%",
                         aspectRatio: "1",
-                        ...(date === selected ? { background: "var(--bg-selected)" } : null),
+                        ...(date === selected
+                          ? { background: "var(--bg-selected)", border: "1px solid var(--border-strong)" }
+                          : null),
                         // Der heutige Tag ist in der Vorlage blasser als die
                         // anderen und traegt keinen Ring: er ist ein Hinweis,
                         // keine Auswahl.
@@ -295,12 +341,13 @@ export function DatePickerDialog({
                       width: "100%",
                       boxSizing: "border-box",
                       padding: "8px 10px",
-                      fontSize: 14,
-                      fontFamily: "inherit",
+                      fontSize: 13,
+                      fontFamily: "var(--font-mono)",
+                      fontVariantNumeric: "tabular-nums",
                       color: "var(--text)",
                       background: "var(--bg)",
                       border: `1px solid ${draftInvalid ? "var(--danger)" : "var(--border)"}`,
-                      borderRadius: 8,
+                      borderRadius: 0,
                     }}
                   />
                   {draftInvalid
@@ -328,11 +375,15 @@ export function DatePickerDialog({
                 <path d="M3 6h18a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1Zm2 2v2h2V8H5Zm4 0v2h2V8H9Zm4 0v2h2V8h-2Zm4 0v2h2V8h-2ZM5 12v2h2v-2H5Zm4 0v2h2v-2H9Zm4 0v2h2v-2h-2Zm4 0v2h2v-2h-2Zm-8 4v1h8v-1H9Z" />
               </svg>
             </button>
-            <div style={{ marginLeft: "auto", display: "flex", gap: 4 }}>
-              <button type="button" onClick={onCancel} style={footerButtonStyle}>
+            <div style={{ marginLeft: "auto", display: "flex", gap: 6 }}>
+              <button type="button" onClick={onCancel} className="os-corner-ticks" style={footerButtonStyle}>
                 {t("common.cancel")}
               </button>
-              <button type="submit" style={{ ...footerButtonStyle, color: "var(--accent)" }}>
+              <button
+                type="submit"
+                className="os-btn-primary"
+                style={{ height: 32, padding: "0 14px", fontSize: 13 }}
+              >
                 {t("common.ok")}
               </button>
             </div>
@@ -343,7 +394,7 @@ export function DatePickerDialog({
   );
 }
 
-/** Ein Tag im Raster — quadratisch, damit der gewaehlte Kreis rund wird. */
+/** Ein Tag im Raster — quadratisch, damit die Auswahl eine Zelle bleibt. */
 const dayStyle: React.CSSProperties = {
   margin: 0,
   padding: 0,
@@ -353,8 +404,8 @@ const dayStyle: React.CSSProperties = {
   fontVariantNumeric: "tabular-nums",
   color: "var(--text)",
   background: "transparent",
-  border: "none",
-  borderRadius: "50%",
+  border: "1px solid transparent",
+  borderRadius: 0,
   cursor: "pointer",
 };
 
@@ -364,22 +415,25 @@ const chevronStyle: React.CSSProperties = {
   placeItems: "center",
   width: 32,
   height: 32,
-  color: "var(--text)",
+  color: "var(--text-muted)",
   background: "transparent",
-  border: "none",
-  borderRadius: 6,
+  border: "1px solid var(--border)",
+  borderRadius: 0,
   cursor: "pointer",
 };
 
-/** „Abbrechen" und „OK". */
+/** „Abbrechen" — die ruhige Platte neben dem weissen OK. */
 const footerButtonStyle: React.CSSProperties = {
-  padding: "8px 12px",
-  fontSize: 13,
-  fontFamily: "inherit",
+  padding: "0 12px",
+  height: 32,
+  fontSize: 10,
+  fontFamily: "var(--font-mono)",
   fontWeight: 500,
+  letterSpacing: "0.5px",
+  textTransform: "uppercase",
   color: "var(--text-muted)",
-  background: "transparent",
-  border: "none",
-  borderRadius: 6,
+  background: "var(--bg-subtle)",
+  border: "1px solid var(--border)",
+  borderRadius: 0,
   cursor: "pointer",
 };

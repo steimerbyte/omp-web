@@ -1199,7 +1199,7 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
           flexShrink: 0,
         }}
       >
-        <h2 style={{ margin: 0, flex: 1, minWidth: 0, color: "var(--text-muted)", fontFamily: "var(--font-mono)", fontSize: 11, fontWeight: 700, letterSpacing: "0.08em", lineHeight: 1.2, textTransform: "uppercase" }}>
+        <h2 className="os-eyebrow" style={{ margin: 0, flex: 1, minWidth: 0, lineHeight: 1.2 }}>
           {t("sidebar.projects")}
         </h2>
         {/* Der Aktualisieren-Knopf stand neben "Neu" in der Kopfzeile und hat
@@ -1312,11 +1312,11 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
             aria-label={t("sidebar.searchProjectsAndSessions")}
             style={{
               width: "100%",
-              height: 34,
+              height: 30,
               padding: "0 10px 0 32px",
               border: "1px solid var(--border)",
-              borderRadius: "var(--radius-control)",
-              background: "var(--bg-hover)",
+              borderRadius: 0,
+              background: "var(--user-bg)",
               color: "var(--text)",
               fontFamily: "var(--font-mono)",
               fontSize: 11,
@@ -1483,7 +1483,7 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
               const isSelectedProject = project === selectedProject;
               const isCollapsed = collapsedProjects.has(project) && !normalizedProjectFilter;
               return (
-                <section style={{ marginBottom: isCollapsed ? 3 : 9 }}>
+                <section style={{ marginBottom: isCollapsed ? 3 : 9, borderTop: "1px solid var(--border)" }}>
                   <div
                     ref={projectMenuOpen === project ? wtDropdownRef : undefined}
                     onMouseEnter={() => setHoveredProject(project)}
@@ -1493,8 +1493,9 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
                       alignItems: "center",
                       minHeight: 34,
                       position: "relative",
-                      borderRadius: "var(--radius-control)",
-                      background: isSelectedProject ? "var(--bg-hover)" : "transparent",
+                      borderRadius: 0,
+                      background: isSelectedProject ? "var(--bg-subtle)" : "transparent",
+                      borderLeft: isSelectedProject ? "2px solid var(--accent)" : "2px solid transparent",
                     }}
                   >
                 <Pressable
@@ -1550,16 +1551,28 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
                     color: isSelectedProject ? "var(--text)" : "var(--text-muted)",
                     cursor: "pointer",
                     textAlign: "left",
-                    fontSize: 12.5,
-                    fontWeight: isSelectedProject ? 600 : 500,
+                    fontSize: 13,
+                    fontWeight: 500,
                   }}
                 >
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flexShrink: 0, color: isSelectedProject ? "var(--accent)" : "var(--text-dim)" }}>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flexShrink: 0, color: isSelectedProject ? "var(--accent)" : "var(--text-dim)" }}>
                     <path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2h7.5A2.5 2.5 0 0 1 21 9.5v7A2.5 2.5 0 0 1 18.5 19h-13A2.5 2.5 0 0 1 3 16.5v-9Z" />
                   </svg>
                   <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{name}</span>
                   {showProjectActivity(projectActivity.get(project), t)}
                 </button>
+                <span
+                  className="os-num"
+                  style={{
+                    flexShrink: 0,
+                    fontFamily: "var(--font-mono)",
+                    fontSize: 10,
+                    color: "var(--text-dim)",
+                    padding: "0 4px",
+                  }}
+                >
+                  {sessionsByProject.get(project)?.length ?? 0}
+                </span>
 
                 <button
                   type="button"
@@ -2037,9 +2050,9 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
                 border: "none",
                 color: "var(--text-muted)",
                 cursor: "pointer",
-                fontSize: 11,
-                fontWeight: 600,
-                letterSpacing: "0.05em",
+                fontSize: 10,
+                fontWeight: 500,
+                letterSpacing: "0.6px",
                 textTransform: "uppercase",
                 textAlign: "left",
               }}
@@ -2088,6 +2101,37 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
               />
             </div>
           )}
+        </div>
+      )}
+      {runningSessionIds.size > 0 && (
+        <div
+          aria-label={t("sidebar.agentRunning")}
+          style={{
+            flexShrink: 0,
+            display: "flex",
+            alignItems: "center",
+            gap: 8,
+            height: 28,
+            padding: "0 12px",
+            borderTop: "1px solid var(--border)",
+            background: "var(--bg-subtle)",
+            color: "var(--accent)",
+            fontFamily: "var(--font-mono)",
+            fontSize: 10,
+            fontWeight: 500,
+            letterSpacing: "0.6px",
+            textTransform: "uppercase",
+            whiteSpace: "nowrap",
+            overflow: "hidden",
+          }}
+        >
+          <span aria-hidden="true" className="os-live-dot" style={{ flexShrink: 0 }} />
+          <span style={{ overflow: "hidden", textOverflow: "ellipsis" }}>
+            {t("sidebar.agentRunning")}
+          </span>
+          <span className="os-num" style={{ marginLeft: "auto", color: "var(--text)" }}>
+            {runningSessionIds.size}
+          </span>
         </div>
       )}
     </div>
@@ -2150,7 +2194,8 @@ function ArchivedSessionsSection({
           width: "100%", padding: "7px 12px",
           background: "transparent", border: "none",
           color: "var(--text-muted)", cursor: "pointer",
-          fontSize: 12, fontWeight: 600, textAlign: "left",
+          fontSize: 10, fontWeight: 500, letterSpacing: "0.6px",
+          textTransform: "uppercase", textAlign: "left",
         }}
       >
         <svg
@@ -2181,7 +2226,8 @@ function ArchivedSessionsSection({
                   paddingLeft: 20, paddingRight: 4, gap: 4,
                   cursor: "pointer", overflow: "hidden",
                   borderLeft: s.id === selectedSessionId ? "2px solid var(--accent)" : "2px solid transparent",
-                  background: s.id === selectedSessionId ? "var(--bg-selected)" : "transparent",
+                  background: s.id === selectedSessionId ? "var(--bg-subtle)" : "transparent",
+                  borderBottom: "1px solid var(--border)",
                 }}
               >
                 <div style={{ flex: 1, minWidth: 0, fontSize: 12, color: "var(--text)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
@@ -2330,7 +2376,7 @@ function SessionItem({
   collapsed?: boolean;
   onToggleCollapse?: () => void;
 }) {
-  const { t } = useI18n();
+  const { locale, t } = useI18n();
   const [hovered, setHovered] = useState(false);
   const [renaming, setRenaming] = useState(false);
   const [renameValue, setRenameValue] = useState("");
@@ -2352,6 +2398,16 @@ function SessionItem({
   // it as the auto-name fallback, mirroring MessageView's rendering.
   const displayFirstMessage = skillExpansionToCommand(session.firstMessage) ?? session.firstMessage;
   const title = session.name || displayFirstMessage.slice(0, 50) || session.id.slice(0, 12);
+  // Mono-Meta rechts wie im Mock: Uhrzeit fuer heute, Monat/Tag sonst.
+  const modifiedDate = new Date(session.modified);
+  const modifiedLabel = Number.isNaN(modifiedDate.getTime())
+    ? ""
+    : new Intl.DateTimeFormat(
+        locale,
+        modifiedDate.toDateString() === new Date().toDateString()
+          ? { hour: "2-digit", minute: "2-digit" }
+          : { month: "short", day: "numeric" },
+      ).format(modifiedDate);
 
   const startRename = useCallback(() => {
     // Transient sessions have no file yet, so renaming would fail.
@@ -2462,10 +2518,11 @@ function SessionItem({
         cursor: confirmDelete || renaming ? "default" : "pointer",
         background: confirmDelete
           ? "color-mix(in srgb, var(--danger) 6%, transparent)"
-          : isSelected ? "var(--bg-selected)" : hovered ? "var(--bg-hover)" : "transparent",
+          : isSelected ? "var(--bg-subtle)" : hovered ? "var(--bg-hover)" : "transparent",
         borderLeft: confirmDelete
           ? "2px solid var(--danger)"
           : isSelected ? "2px solid var(--accent)" : "2px solid transparent",
+        borderBottom: "1px solid var(--border)",
         transition: "background var(--duration-hover)",
         opacity: deleting ? 0.5 : 1,
         gap: 4,
@@ -2561,6 +2618,22 @@ function SessionItem({
             <span style={{ flex: 1, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
               {title}
             </span>
+            {modifiedLabel && (
+              <span
+                className="os-num"
+                title={modifiedDate.toLocaleString(locale)}
+                style={{
+                  flexShrink: 0,
+                  paddingLeft: 4,
+                  fontFamily: "var(--font-mono)",
+                  fontSize: 10,
+                  letterSpacing: "0.2px",
+                  color: "var(--text-dim)",
+                }}
+              >
+                {modifiedLabel}
+              </span>
+            )}
             {isRunning && <RunningSessionIndicator />}
             {!isRunning && isUnread && <UnreadSessionIndicator />}
             {session.worktreeBranch && (

@@ -50,7 +50,10 @@ type DialogState =
 
 const labelStyle = {
   display: "block",
-  fontSize: 11,
+  fontSize: 9.5,
+  fontFamily: "var(--font-mono)",
+  letterSpacing: "0.6px",
+  textTransform: "uppercase" as const,
   color: "var(--text-muted)",
   marginBottom: 4,
 } as const;
@@ -59,47 +62,59 @@ const inputStyle = {
   width: "100%",
   minWidth: 0,
   padding: "6px 8px",
-  fontSize: 13,
-  fontFamily: "inherit",
+  fontSize: 12,
+  fontFamily: "var(--font-mono)",
   color: "var(--text)",
   background: "var(--bg)",
   border: "1px solid var(--border)",
-  borderRadius: 7,
+  borderRadius: 0,
   boxSizing: "border-box",
 } as const;
 
 const secondaryButton = {
-  padding: "5px 10px",
+  height: 30,
+  padding: "0 12px",
   fontSize: 12,
-  fontFamily: "inherit",
+  fontFamily: "var(--font-body, inherit)",
   cursor: "pointer",
   border: "1px solid var(--border)",
   background: "none",
   color: "var(--text)",
-  borderRadius: 6,
+  borderRadius: 0,
 } as const;
 
-const primaryButton = {
-  padding: "6px 12px",
+/** Die eine Bestaetigung des Dialogs: weisse Platte, Tinte. */
+const primaryButtonStyle = {
+  height: 30,
+  padding: "0 14px",
   fontSize: 12,
-  fontWeight: 550,
-  fontFamily: "inherit",
+  fontWeight: 500,
+  fontFamily: "var(--font-body, inherit)",
   cursor: "pointer",
-  border: "1px solid var(--accent)",
-  background: "var(--accent)",
-  color: "var(--accent-fg, var(--bg))",
-  borderRadius: 7,
+  border: "none",
+  background: "var(--text)",
+  color: "var(--bg)",
+  borderRadius: 0,
+} as const;
+
+/** Zerstören ist eine Fehlerflaeche, keine solide rote Platte. */
+const dangerButton = {
+  ...secondaryButton,
+  color: "var(--danger)",
+  border: "1px solid color-mix(in srgb, var(--danger) 45%, transparent)",
+  background: "color-mix(in srgb, var(--danger) 12%, transparent)",
 } as const;
 
 const dialogPanel = {
-  background: "var(--bg-panel)",
-  border: "1px solid var(--border)",
+  background: "var(--bg)",
+  border: "1px solid var(--border-strong)",
   color: "var(--text)",
   width: "calc(100% - 32px)",
   maxHeight: "calc(100dvh - 32px)",
   display: "flex",
   flexDirection: "column",
   overflow: "hidden",
+  borderRadius: 0,
 } as const;
 
 function sessionLabel(session: SessionInfo): string {
@@ -145,33 +160,33 @@ export function BotsSection({ sessions, onSelectSession, onNewSession }: Props) 
         borderBottom: "1px solid var(--border)",
       }}
     >
-      <header style={{ display: "flex", alignItems: "center", gap: 6, flexShrink: 0, padding: "0 2px 4px 6px" }}>
-        <h2 style={{ margin: 0, color: "var(--text-muted)", fontFamily: "var(--font-mono)", fontSize: 11, fontWeight: 700, letterSpacing: "0.08em", lineHeight: 1.2, textTransform: "uppercase" }}>
+      <header style={{ display: "flex", alignItems: "center", gap: 6, flexShrink: 0, padding: "0 2px 6px 4px" }}>
+        <h2 style={{ margin: 0, color: "var(--text-muted)", fontFamily: "var(--font-mono)", fontSize: 9.5, fontWeight: 500, letterSpacing: "0.6px", lineHeight: 1.2, textTransform: "uppercase" }}>
           {t("bots.title")}
         </h2>
-        <span style={{ color: "var(--text-dim)", fontSize: 11 }}>{bots.length}</span>
+        <span className="os-num" style={{ color: "var(--text-dim)", fontFamily: "var(--font-mono)", fontSize: 9.5 }}>{bots.length}</span>
         <div style={{ flex: 1 }} />
         <button
           type="button"
           onClick={() => setDialog({ kind: "create" })}
           title={t("bots.new")}
           aria-label={t("bots.new")}
-          className="sidebar-icon-button"
+          className="sidebar-icon-button os-corner-ticks"
           style={{
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            width: 26,
-            height: 26,
+            width: 24,
+            height: 24,
             padding: 0,
-            border: "none",
-            borderRadius: "var(--radius-control)",
+            border: "1px solid var(--border)",
+            borderRadius: 0,
             background: "transparent",
             color: "var(--text-muted)",
             cursor: "pointer",
           }}
         >
-          <svg width="14" height="14" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" aria-hidden="true">
             <line x1="6" y1="1.5" x2="6" y2="10.5" />
             <line x1="1.5" y1="6" x2="10.5" y2="6" />
           </svg>
@@ -180,12 +195,12 @@ export function BotsSection({ sessions, onSelectSession, onNewSession }: Props) 
 
       <div style={{ minHeight: 0, overflowY: "auto", overflowX: "hidden" }}>
         {error !== null && (
-          <p role="status" style={{ margin: "4px 6px", fontSize: 11, color: "var(--text-muted)" }}>
+          <p role="status" style={{ margin: "4px 6px", fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--danger)" }}>
             {t("bots.loadFailed")} {error}
           </p>
         )}
         {!loaded && error === null && (
-          <p style={{ margin: "4px 6px", fontSize: 11, color: "var(--text-dim)" }}>{t("bots.loading")}</p>
+          <p style={{ margin: "4px 6px", fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--text-dim)" }}>{t("bots.loading")}</p>
         )}
         {loaded && bots.length === 0 && (
           <div style={{ padding: "4px 6px 6px" }}>
@@ -199,7 +214,7 @@ export function BotsSection({ sessions, onSelectSession, onNewSession }: Props) 
           const isOpen = expanded.has(bot.id);
           const lastActivity = chats[0]?.modified ?? bot.updatedAt;
           return (
-            <div key={bot.id}>
+            <div key={bot.id} style={{ borderTop: "1px solid var(--border)" }}>
               <div style={{ display: "flex", alignItems: "center", gap: 2 }}>
                 <button
                   type="button"
@@ -213,7 +228,7 @@ export function BotsSection({ sessions, onSelectSession, onNewSession }: Props) 
                     gap: 8,
                     flex: 1,
                     minWidth: 0,
-                    padding: "4px 2px",
+                    padding: "6px 2px",
                     border: "none",
                     background: "transparent",
                     color: "var(--text)",
@@ -226,30 +241,30 @@ export function BotsSection({ sessions, onSelectSession, onNewSession }: Props) 
                     style={{
                       display: "grid",
                       placeItems: "center",
-                      width: 24,
-                      height: 24,
+                      width: 22,
+                      height: 22,
                       flexShrink: 0,
-                      borderRadius: "50%",
+                      borderRadius: 0,
                       border: "1px solid var(--border)",
-                      background: "var(--bg-selected)",
-                      color: "var(--accent)",
-                      fontSize: 11,
-                      fontWeight: 650,
+                      background: "var(--bg-subtle)",
+                      color: "var(--text-muted)",
+                      fontFamily: "var(--font-mono)",
+                      fontSize: 10,
                     }}
                   >
                     {Array.from(bot.name.trim())[0]?.toUpperCase() ?? "?"}
                   </span>
                   <span style={{ display: "flex", flexDirection: "column", minWidth: 0, flex: 1 }}>
-                    <span style={{ fontSize: 12.5, fontWeight: 550, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                    <span style={{ fontFamily: "var(--font-mono)", fontSize: 11, letterSpacing: "0.02em", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                       {bot.name}
                     </span>
-                    <span style={{ fontSize: 10.5, color: "var(--text-muted)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                    <span style={{ fontSize: 11, color: "var(--text-muted)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                       {bot.purpose}
                     </span>
                   </span>
-                  <span style={{ flexShrink: 0, textAlign: "right", color: "var(--text-dim)", fontSize: 9.5, lineHeight: 1.35 }}>
+                  <span style={{ flexShrink: 0, textAlign: "right", color: "var(--text-dim)", fontFamily: "var(--font-mono)", fontSize: 9, lineHeight: 1.4 }}>
                     <span style={{ display: "block" }}>{formatRelativeTime(lastActivity, locale)}</span>
-                    <span style={{ display: "block" }}>{t("bots.chatCount", { count: chats.length })}</span>
+                    <span className="os-num" style={{ display: "block" }}>{t("bots.chatCount", { count: chats.length })}</span>
                   </span>
                 </button>
 
@@ -264,11 +279,11 @@ export function BotsSection({ sessions, onSelectSession, onNewSession }: Props) 
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "center",
-                        width: 26,
-                        height: 26,
+                        width: 24,
+                        height: 24,
                         padding: 0,
                         border: "none",
-                        borderRadius: "var(--radius-control)",
+                        borderRadius: 0,
                         background: "transparent",
                         color: "var(--text-dim)",
                         cursor: "pointer",
@@ -294,7 +309,7 @@ export function BotsSection({ sessions, onSelectSession, onNewSession }: Props) 
 
               {isOpen && (
                 chats.length > 0 ? (
-                  <ul style={{ listStyle: "none", margin: "0 0 4px", padding: "0 0 0 30px" }}>
+                  <ul style={{ listStyle: "none", margin: "0 0 6px", padding: "0 0 0 11px", borderLeft: "1px solid var(--border)", marginLeft: 11 }}>
                     {chats.map((chat) => (
                       <li key={chat.id}>
                         <button
@@ -323,7 +338,7 @@ export function BotsSection({ sessions, onSelectSession, onNewSession }: Props) 
                     ))}
                   </ul>
                 ) : (
-                  <p style={{ margin: "0 0 4px", padding: "2px 6px 2px 30px", fontSize: 11, color: "var(--text-dim)" }}>
+                  <p style={{ margin: "0 0 6px", padding: "2px 6px 2px 23px", fontSize: 11, color: "var(--text-dim)" }}>
                     {t("sidebar.noSessions")}
                   </p>
                 )
@@ -351,7 +366,7 @@ function Field({ label, htmlFor, hint, children }: { label: string; htmlFor: str
     <div>
       <label style={labelStyle} htmlFor={htmlFor}>{label}</label>
       {children}
-      {hint ? <p style={{ margin: "2px 0 0", fontSize: 10, color: "var(--text-dim)" }}>{hint}</p> : null}
+      {hint ? <p style={{ margin: "2px 0 0", fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--text-dim)" }}>{hint}</p> : null}
     </div>
   );
 }
@@ -400,7 +415,7 @@ function BotFormDialog({ bot, onClose }: { bot: BotView | null; onClose: () => v
       <DialogContent layer={300} showCloseButton={false} style={{ ...dialogPanel, maxWidth: 460 }}>
         <form onSubmit={handleSubmit} noValidate style={{ display: "flex", flexDirection: "column", minHeight: 0, flex: "1 1 auto" }}>
           <DialogHeader style={{ flexShrink: 0 }}>
-            <DialogTitle style={{ fontSize: 15, color: "var(--text)" }}>
+            <DialogTitle style={{ fontFamily: "var(--font-display)", fontSize: 18, fontWeight: 300, color: "var(--text)" }}>
               {bot ? t("bots.editTitle") : t("bots.new")}
             </DialogTitle>
             <DialogDescription style={{ fontSize: 12, color: "var(--text-muted)" }}>
@@ -473,7 +488,7 @@ function BotFormDialog({ bot, onClose }: { bot: BotView | null; onClose: () => v
               type="submit"
               disabled={!canSave}
               style={{
-                ...primaryButton,
+                ...primaryButtonStyle,
                 cursor: canSave ? "pointer" : "not-allowed",
                 opacity: canSave ? 1 : 0.6,
               }}
@@ -512,7 +527,7 @@ function BotDeleteDialog({ bot, onClose }: { bot: BotView; onClose: () => void }
     <Dialog open onOpenChange={(open) => { if (!open && !busy) onClose(); }}>
       <DialogContent layer={300} showCloseButton={false} style={{ ...dialogPanel, maxWidth: 420 }}>
         <DialogHeader>
-          <DialogTitle style={{ fontSize: 15, color: "var(--text)" }}>{t("bots.deleteTitle")}</DialogTitle>
+          <DialogTitle style={{ fontFamily: "var(--font-display)", fontSize: 18, fontWeight: 300, color: "var(--text)" }}>{t("bots.deleteTitle")}</DialogTitle>
           <DialogDescription style={{ fontSize: 12, color: "var(--text-muted)" }}>
             {t("bots.deleteConfirm", { name: bot.name })}
           </DialogDescription>
@@ -529,10 +544,7 @@ function BotDeleteDialog({ bot, onClose }: { bot: BotView; onClose: () => void }
             onClick={() => void handleDelete()}
             disabled={busy}
             style={{
-              ...primaryButton,
-              borderColor: "var(--danger)",
-              background: "var(--danger)",
-              color: "var(--bg-panel)",
+              ...dangerButton,
               cursor: busy ? "not-allowed" : "pointer",
               opacity: busy ? 0.6 : 1,
             }}

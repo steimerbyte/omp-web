@@ -245,8 +245,9 @@ export function SystemStatsBadge() {
           borderRight: "1px solid var(--border)",
           color: "var(--text-muted)",
           cursor: "pointer",
-          fontSize: 11,
+          fontSize: 10,
           fontFamily: "var(--font-mono)",
+          letterSpacing: "0.4px",
           flexShrink: 0,
           whiteSpace: "nowrap",
         }}
@@ -254,9 +255,9 @@ export function SystemStatsBadge() {
         onMouseLeave={(event) => { event.currentTarget.style.color = "var(--text-muted)"; }}
       >
         <span style={{ display: "flex", alignItems: "center", gap: 4 }} title={stats ? `CPU across ${stats.cpuCores} cores` : undefined}>
-          <span aria-hidden="true" style={{ width: 8, height: 8, borderRadius: "50%", background: colorFor(cpuPct), flexShrink: 0 }} />
+          <span aria-hidden="true" style={{ width: 6, height: 6, borderRadius: 0, background: colorFor(cpuPct), flexShrink: 0 }} />
           <span style={{ color: "var(--text-dim)" }}>CPU</span>
-          <span style={{ color: "var(--text)", fontWeight: 500 }}>
+          <span className="os-num" style={{ color: "var(--text)", fontWeight: 500 }}>
             {cpuPct === null ? "—" : `${cpuPct.toFixed(0)}%`}
           </span>
           {/* Die absolute Zahl ist der Wert, den man gegen `nproc` haelt, also
@@ -270,9 +271,9 @@ export function SystemStatsBadge() {
           )}
         </span>
         <span style={{ display: "flex", alignItems: "center", gap: 4 }} title={stats ? `Memory: ${formatBytes(stats.memory.usedBytes)} of ${formatBytes(stats.memory.totalBytes)}` : undefined}>
-          <span aria-hidden="true" style={{ width: 8, height: 8, borderRadius: "50%", background: colorFor(memPct), flexShrink: 0 }} />
+          <span aria-hidden="true" style={{ width: 6, height: 6, borderRadius: 0, background: colorFor(memPct), flexShrink: 0 }} />
           <span style={{ color: "var(--text-dim)" }}>RAM</span>
-          <span style={{ color: "var(--text)", fontWeight: 500 }}>
+          <span className="os-num" style={{ color: "var(--text)", fontWeight: 500 }}>
             {memPct === null ? "—" : `${memPct.toFixed(0)}%`}
           </span>
           {!isMobile && (
@@ -288,9 +289,9 @@ export function SystemStatsBadge() {
             stehen weiter im Popover. */}
         {!isMobile && (
           <span style={{ display: "flex", alignItems: "center", gap: 4 }} title={stats ? gpuLabel : undefined}>
-            <span aria-hidden="true" style={{ width: 8, height: 8, borderRadius: "50%", background: colorFor(gpuPct), flexShrink: 0 }} />
+            <span aria-hidden="true" style={{ width: 6, height: 6, borderRadius: 0, background: colorFor(gpuPct), flexShrink: 0 }} />
             <span style={{ color: "var(--text-dim)" }}>GPU</span>
-            <span style={{ color: "var(--text)", fontWeight: 500 }}>
+            <span className="os-num" style={{ color: "var(--text)", fontWeight: 500 }}>
               {gpuPct === null ? "—" : `${gpuPct.toFixed(0)}%`}
             </span>
             <span style={{ color: "var(--text-dim)" }}>
@@ -317,14 +318,15 @@ export function SystemStatsBadge() {
             marginTop: 0,
             background: "var(--bg-panel)",
             border: "1px solid var(--border)",
-            borderRadius: 8,
+            borderRadius: 0,
+            boxShadow: "0 12px 32px -12px #000c",
             zIndex: 220,
             padding: "10px 12px 12px",
             transformOrigin: "top right",
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}>
-            <span style={{ fontSize: 11, color: "var(--text-dim)", fontFamily: "var(--font-mono)", flex: 1 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8, paddingBottom: 6, borderBottom: "1px solid var(--border)" }}>
+            <span style={{ fontSize: 10, letterSpacing: "0.6px", textTransform: "uppercase", color: "var(--text-muted)", fontFamily: "var(--font-mono)", flex: 1 }}>
               last {MAX_HISTORY_SECONDS}s · {history.length} samples
             </span>
             <button
@@ -341,7 +343,7 @@ export function SystemStatsBadge() {
                 padding: 0,
                 background: "transparent",
                 border: "1px solid var(--border)",
-                borderRadius: 4,
+                borderRadius: 0,
                 color: "var(--text-muted)",
                 cursor: "pointer",
                 fontSize: 11,
@@ -353,17 +355,17 @@ export function SystemStatsBadge() {
           <div style={{ display: "grid", gridTemplateColumns: "32px 1fr auto", alignItems: "center", columnGap: 8, rowGap: 4 }}>
             <span style={{ fontSize: 11, color: "var(--text-dim)", fontFamily: "var(--font-mono)" }}>CPU</span>
             <Sparkline samples={history} accessor={(s) => s.cpu} color={colorFor(cpuPct)} />
-            <span style={{ fontSize: 12, color: "var(--text)", fontFamily: "var(--font-mono)", minWidth: 36, textAlign: "right" }}>
+            <span className="os-num" style={{ fontSize: 11, color: "var(--text)", fontFamily: "var(--font-mono)", minWidth: 36, textAlign: "right" }}>
               {last?.cpu === null || last?.cpu === undefined ? "—" : `${last.cpu.toFixed(0)}%`}
             </span>
             <span style={{ fontSize: 11, color: "var(--text-dim)", fontFamily: "var(--font-mono)" }}>RAM</span>
             <Sparkline samples={history} accessor={(s) => s.mem} color={colorFor(memPct)} />
-            <span style={{ fontSize: 12, color: "var(--text)", fontFamily: "var(--font-mono)", minWidth: 36, textAlign: "right" }}>
+            <span className="os-num" style={{ fontSize: 11, color: "var(--text)", fontFamily: "var(--font-mono)", minWidth: 36, textAlign: "right" }}>
               {last ? `${last.mem.toFixed(0)}%` : "—"}
             </span>
             <span style={{ fontSize: 11, color: "var(--text-dim)", fontFamily: "var(--font-mono)" }}>GPU</span>
             <Sparkline samples={history} accessor={(s) => s.gpu} color={colorFor(gpuPct)} />
-            <span style={{ fontSize: 12, color: "var(--text)", fontFamily: "var(--font-mono)", minWidth: 36, textAlign: "right" }}>
+            <span className="os-num" style={{ fontSize: 11, color: "var(--text)", fontFamily: "var(--font-mono)", minWidth: 36, textAlign: "right" }}>
               {last?.gpu === null || last?.gpu === undefined ? "—" : `${last.gpu.toFixed(0)}%`}
             </span>
           </div>
