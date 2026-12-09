@@ -169,6 +169,24 @@ test("die Zeilen kommen aus GET /api/bots, mit Zweck und Chat-Zahl", async () =>
   await act(async () => { root.unmount(); });
 });
 
+test("der globale Filter (Entscheidung D) zeigt nur Bots mit passendem Namen oder Zweck", async () => {
+  botsAnswer = { bots: [BOT, OTHER_BOT], exists: true };
+  const { container, root } = await mount({ filter: "research" });
+
+  assert.match(container.textContent, /Researcher/);
+  assert.equal(container.textContent.includes("Editor"), false, "der nicht passende Bot ist noch da");
+  await act(async () => { root.unmount(); });
+});
+
+test("der globale Filter trifft auch den Zweck, nicht nur den Namen", async () => {
+  botsAnswer = { bots: [BOT, OTHER_BOT], exists: true };
+  const { container, root } = await mount({ filter: "edits drafts" });
+
+  assert.equal(container.textContent.includes("Researcher"), false, "der Bot mit anderem Zweck ist noch da");
+  assert.match(container.textContent, /Editor/);
+  await act(async () => { root.unmount(); });
+});
+
 test("Aufklappen zeigt die Chats und ein Klick oeffnet die Sitzung", async () => {
   const opened = [];
   const { container, root } = await mount({ onSelectSession: (session) => opened.push(session.id) });

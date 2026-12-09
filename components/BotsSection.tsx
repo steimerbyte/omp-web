@@ -41,6 +41,17 @@ interface Props {
   sessions: SessionInfo[];
   onSelectSession: (session: SessionInfo) => void;
   onNewSession: (cwd: string) => void;
+  /**
+   * Entscheidung D: der Header klebt beim Scrollen der gesamten Seiten-
+   * leiste. Der Prop ist optional, damit die isolierten BotsSection-Tests
+   * unveraendert bleiben.
+   */
+  stickyHeader?: boolean;
+  /**
+   * Entscheidung D (globale Suche): filtert die Bots nach Name und Zweck.
+   * `undefined` oder leer bedeutet "alle".
+   */
+  filter?: string;
 }
 
 type DialogState =
@@ -121,7 +132,7 @@ function sessionLabel(session: SessionInfo): string {
   return session.name || session.firstMessage.slice(0, 50) || session.id.slice(0, 12);
 }
 
-export function BotsSection({ sessions, onSelectSession, onNewSession }: Props) {
+export function BotsSection({ sessions, onSelectSession, onNewSession, stickyHeader, filter }: Props) {
   const { t, locale } = useI18n();
   const { bots, loaded, error } = useBots();
   const [expanded, setExpanded] = useState<Set<string>>(() => new Set());
@@ -147,6 +158,14 @@ export function BotsSection({ sessions, onSelectSession, onNewSession }: Props) 
     });
   };
 
+  // Entscheidung D (globale Suche): filtert nach Name und Zweck.
+  const normalizedFilter = (filter ?? "").trim().toLowerCase();
+  const visibleBots = normalizedFilter
+    ? bots.filter((bot) =>
+        bot.name.toLowerCase().includes(normalizedFilter) ||
+        bot.purpose.toLowerCase().includes(normalizedFilter))
+    : bots;
+
   return (
     <section
       aria-label={t("bots.title")}
@@ -160,11 +179,18 @@ export function BotsSection({ sessions, onSelectSession, onNewSession }: Props) 
         borderBottom: "1px solid var(--border)",
       }}
     >
-      <header style={{ display: "flex", alignItems: "center", gap: 6, flexShrink: 0, padding: "0 2px 6px 4px" }}>
+      <header style={{
+        display: "flex",
+        alignItems: "center",
+        gap: 6,
+        flexShrink: 0,
+        padding: "0 2px 6px 4px",
+        ...(stickyHeader ? { position: "sticky", top: 0, zIndex: 2, background: "var(--bg)" } : {}),
+      }}>
         <h2 style={{ margin: 0, color: "var(--text-muted)", fontFamily: "var(--font-mono)", fontSize: 9.5, fontWeight: 500, letterSpacing: "0.6px", lineHeight: 1.2, textTransform: "uppercase" }}>
           {t("bots.title")}
         </h2>
-        <span className="os-num" style={{ color: "var(--text-dim)", fontFamily: "var(--font-mono)", fontSize: 9.5 }}>{bots.length}</span>
+        <span className="os-num" style={{ color: "var(--text-dim)", fontFamily: "var(--font-mono)", fontSize: 9.5 }}>{visibleBots.length}</span>
         <div style={{ flex: 1 }} />
         <button
           type="button"
@@ -202,14 +228,14 @@ export function BotsSection({ sessions, onSelectSession, onNewSession }: Props) 
         {!loaded && error === null && (
           <p style={{ margin: "4px 6px", fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--text-dim)" }}>{t("bots.loading")}</p>
         )}
-        {loaded && bots.length === 0 && (
+        {loaded && visibleBots.length === 0 && (
           <div style={{ padding: "4px 6px 6px" }}>
             <p style={{ margin: 0, fontSize: 12, color: "var(--text-muted)" }}>{t("bots.empty")}</p>
             <p style={{ margin: "2px 0 0", fontSize: 10.5, color: "var(--text-dim)", lineHeight: 1.4 }}>{t("bots.emptyHint")}</p>
           </div>
         )}
 
-        {bots.map((bot) => {
+        {visibleBots.map((bot) => {
           const chats = chatsByHome.get(bot.homePath) ?? [];
           const isOpen = expanded.has(bot.id);
           const lastActivity = chats[0]?.modified ?? bot.updatedAt;

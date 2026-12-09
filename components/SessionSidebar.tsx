@@ -1170,7 +1170,7 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
   };
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", height: "100%", minWidth: 0, overflow: "hidden" }}>
+    <div data-testid="sidebar-scroll" style={{ display: "flex", flexDirection: "column", height: "100%", minWidth: 0, overflowY: "auto", overflowX: "hidden" }}>
       {customPathOpen && (
         <DirectoryPicker
           busy={customPathValidating}
@@ -1188,6 +1188,8 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
         sessions={allSessionsForDisplay}
         onSelectSession={handleSelectSessionFromList}
         onNewSession={handleNewSession}
+        stickyHeader
+        filter={projectFilter}
       />
 
       <div
@@ -1197,6 +1199,13 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
           minHeight: 42,
           padding: "6px 8px 4px 14px",
           flexShrink: 0,
+          /* Entscheidung D: der Seiten-Header klebt beim Scrollen der
+             gesamten Leiste (ein durchgaengiger Scroll ueber alle
+             Sektionen). */
+          position: "sticky",
+          top: 0,
+          zIndex: 2,
+          background: "var(--bg)",
         }}
       >
         <h2 className="os-eyebrow" style={{ margin: 0, flex: 1, minWidth: 0, lineHeight: 1.2 }}>
@@ -1429,7 +1438,12 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
 
       <div
         style={{
-          flex: explorerOpen && (selectedCwdProp || selectedCwd) ? "1 1 0" : "1 1 auto",
+          /* Entscheidung D: ein durchgaengiger Seiten-Scroll. Die
+             Projektliste bleibt virtualisiert (Virtuoso), bekommt aber
+             eine begrenzte Hoehe, damit die Leiste als Ganzes scrollt
+             statt dass nur die Liste intern scrollt. */
+          flex: "0 0 auto",
+          maxHeight: "55vh",
           minHeight: 80,
           position: "relative",
           overflow: "hidden",
@@ -2032,7 +2046,14 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
             overflow: "hidden",
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", flexShrink: 0 }}>
+          <div style={{
+            display: "flex", alignItems: "center", flexShrink: 0,
+            /* Entscheidung D: klebt beim Scrollen der Leiste. */
+            position: "sticky",
+            top: 0,
+            zIndex: 2,
+            background: "var(--bg)",
+          }}>
             <Pressable
               tint
               onClick={() => setExplorerOpen((open) => {
@@ -2192,10 +2213,14 @@ function ArchivedSessionsSection({
         style={{
           display: "flex", alignItems: "center", gap: 6,
           width: "100%", padding: "7px 12px",
-          background: "transparent", border: "none",
+          background: "var(--bg)", border: "none",
           color: "var(--text-muted)", cursor: "pointer",
           fontSize: 10, fontWeight: 500, letterSpacing: "0.6px",
           textTransform: "uppercase", textAlign: "left",
+          /* Entscheidung D: klebt beim Scrollen der Leiste. */
+          position: "sticky",
+          top: 0,
+          zIndex: 2,
         }}
       >
         <svg
