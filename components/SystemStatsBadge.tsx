@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Reveal } from "./motion/Reveal";
 import { useIsMobile } from "@/hooks/useIsMobile";
 import { useFixedPopover } from "@/hooks/useFixedPopover";
+import type { SessionStatsInfo } from "@/lib/omp-types";
 
 interface Stats {
   cpuPercent: number | null;
@@ -136,7 +137,7 @@ function Sparkline({
   );
 }
 
-export function SystemStatsBadge() {
+export function SystemStatsBadge({ sessionStats }: { sessionStats?: SessionStatsInfo | null }) {
   const [stats, setStats] = useState<Stats | null>(null);
   const [history, setHistory] = useState<Sample[]>([]);
   const [open, setOpen] = useState(false);
@@ -401,6 +402,26 @@ export function SystemStatsBadge() {
               {stats.gpu.source !== null && (
                 <div style={{ marginTop: 4, opacity: 0.75 }}>gpu source: {stats.gpu.source}</div>
               )}
+            </div>
+          )}
+          {/* Entscheidung E: die Session-Werte (Tokens, Kosten, Kontext)
+              woehnlich im selben Popover wie SYSTEM — ein Chip, zwei Gruppen. */}
+          {sessionStats && (
+            <div style={{ marginTop: 10, paddingTop: 8, borderTop: "1px solid var(--border)", fontSize: 10, color: "var(--text-dim)", fontFamily: "var(--font-mono)", lineHeight: 1.5 }}>
+              <div style={{ fontSize: 10, letterSpacing: "0.6px", textTransform: "uppercase", color: "var(--text-muted)", marginBottom: 4 }}>Session</div>
+              <div>tokens: {sessionStats.tokens.total.toLocaleString()}</div>
+              {sessionStats.cost > 0 && (
+                <div>cost: ${sessionStats.cost >= 0.01 ? sessionStats.cost.toFixed(2) : "<0.01"}</div>
+              )}
+              {sessionStats.contextUsage?.contextWindow && (
+                <div>
+                  context: {sessionStats.contextUsage.percent !== null ? `${sessionStats.contextUsage.percent.toFixed(0)}%` : "—"}
+                  {sessionStats.contextUsage.tokens !== null
+                    ? ` · ${(sessionStats.contextUsage.tokens / 1000).toFixed(0)}k/${(sessionStats.contextUsage.contextWindow / 1000).toFixed(0)}k`
+                    : ""}
+                </div>
+              )}
+              <div>messages: {sessionStats.totalMessages.toLocaleString()}</div>
             </div>
           )}
         </Reveal>

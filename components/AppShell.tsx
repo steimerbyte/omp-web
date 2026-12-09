@@ -1784,7 +1784,7 @@ export function AppShell() {
             data-testid="topbar-system-badge"
             style={{ order: isMobile ? -1 : 0, display: "flex", height: "100%" }}
           >
-            <SystemStatsBadge />
+            <SystemStatsBadge sessionStats={sessionStats} />
           </div>
           {/* Session stats — right-aligned in top bar */}
           {showChat && (sessionStats || contextUsage) && (() => {
