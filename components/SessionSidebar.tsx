@@ -481,7 +481,7 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
   const [wtConfirmRemove, setWtConfirmRemove] = useState<string | null>(null);
   const wtDropdownRef = useRef<HTMLDivElement>(null);
   const wtNewInputRef = useRef<HTMLInputElement>(null);
-  const [explorerOpen, setExplorerOpen] = useState(true);
+  const [explorerOpen, setExplorerOpen] = useState(false);
   const [explorerKey, setExplorerKey] = useState(0);
   const [changesCount, setChangesCount] = useState(0);
   const [changesCollapsed, setChangesCollapsed] = useState(true);
@@ -1438,12 +1438,12 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
 
       <div
         style={{
-          /* Entscheidung D: ein durchgaengiger Seiten-Scroll. Die
-             Projektliste bleibt virtualisiert (Virtuoso), bekommt aber
-             eine begrenzte Hoehe, damit die Leiste als Ganzes scrollt
-             statt dass nur die Liste intern scrollt. */
-          flex: "0 0 auto",
-          maxHeight: "55vh",
+          /* Die Sitzungsliste bekommt den freien Rest der Leiste — nicht mehr
+             eine 55vh-Kappe und nicht mehr die 80px, die ein absolut
+             positionierter Virtuoso als einziger Inhalt hergab. Darueber und
+             darunter stehende Sektionen behalten ihre Eigenhoehe; reicht der
+             Rest nicht, scrollt die Leiste als Ganzes (Entscheidung D). */
+          flex: "1 1 auto",
           minHeight: 80,
           position: "relative",
           overflow: "hidden",
@@ -1558,8 +1558,8 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
                     gap: 8,
                     flex: 1,
                     minWidth: 0,
-                    height: 34,
-                    padding: "0 4px",
+                    minHeight: 34,
+                    padding: "4px 4px",
                     border: "none",
                     background: "transparent",
                     color: isSelectedProject ? "var(--text)" : "var(--text-muted)",
@@ -1572,7 +1572,18 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flexShrink: 0, color: isSelectedProject ? "var(--accent)" : "var(--text-dim)" }}>
                     <path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2h7.5A2.5 2.5 0 0 1 21 9.5v7A2.5 2.5 0 0 1 18.5 19h-13A2.5 2.5 0 0 1 3 16.5v-9Z" />
                   </svg>
-                  <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{name}</span>
+                  {/* Zwei Zeilen statt einer abgeschnittenen: auf dem Telefon
+                      teilen sich zwei 44px-Knoepfe die Zeile, und "work..."
+                      sagt nicht, welches Projekt gemeint ist. */}
+                  <span style={{
+                    display: "-webkit-box",
+                    WebkitBoxOrient: "vertical",
+                    WebkitLineClamp: 2,
+                    minWidth: 0,
+                    overflow: "hidden",
+                    overflowWrap: "anywhere",
+                    lineHeight: 1.25,
+                  }}>{name}</span>
                   {showProjectActivity(projectActivity.get(project), t)}
                 </button>
                 <span

@@ -14,12 +14,14 @@ function getBrowserStorage(): StorageLike | null {
   }
 }
 
+/** Default closed: the session list owns the side bar's height and the
+ *  explorer is one click away, so an unchanged preference does not shrink it. */
 export function loadExplorerOpen(storage: StorageLike | null = getBrowserStorage()): boolean {
-  if (!storage) return true;
+  if (!storage) return false;
   try {
-    return storage.getItem(EXPLORER_OPEN_STORAGE_KEY) !== "false";
+    return storage.getItem(EXPLORER_OPEN_STORAGE_KEY) === "true";
   } catch {
-    return true;
+    return false;
   }
 }
 

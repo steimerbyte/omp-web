@@ -165,6 +165,9 @@ export function BotsSection({ sessions, onSelectSession, onNewSession, stickyHea
         bot.name.toLowerCase().includes(normalizedFilter) ||
         bot.purpose.toLowerCase().includes(normalizedFilter))
     : bots;
+  /* Ein leerer Bots-Abschnitt bleibt eine Zeile: auf dem Telefon frisst eine
+     Karte sonst genau den Platz, den die Sitzungsliste braucht. */
+  const isEmpty = loaded && error === null && visibleBots.length === 0;
 
   return (
     <section
@@ -191,6 +194,17 @@ export function BotsSection({ sessions, onSelectSession, onNewSession, stickyHea
           {t("bots.title")}
         </h2>
         <span className="os-num" style={{ color: "var(--text-dim)", fontFamily: "var(--font-mono)", fontSize: 9.5 }}>{visibleBots.length}</span>
+        {isEmpty && (
+          <span
+            title={t("bots.emptyHint")}
+            style={{
+              minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap",
+              color: "var(--text-dim)", fontSize: 10.5,
+            }}
+          >
+            {t("bots.empty")}
+          </span>
+        )}
         <div style={{ flex: 1 }} />
         <button
           type="button"
@@ -227,12 +241,6 @@ export function BotsSection({ sessions, onSelectSession, onNewSession, stickyHea
         )}
         {!loaded && error === null && (
           <p style={{ margin: "4px 6px", fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--text-dim)" }}>{t("bots.loading")}</p>
-        )}
-        {loaded && visibleBots.length === 0 && (
-          <div style={{ padding: "4px 6px 6px" }}>
-            <p style={{ margin: 0, fontSize: 12, color: "var(--text-muted)" }}>{t("bots.empty")}</p>
-            <p style={{ margin: "2px 0 0", fontSize: 10.5, color: "var(--text-dim)", lineHeight: 1.4 }}>{t("bots.emptyHint")}</p>
-          </div>
         )}
 
         {visibleBots.map((bot) => {

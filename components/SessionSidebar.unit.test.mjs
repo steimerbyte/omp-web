@@ -611,6 +611,13 @@ test("Kontextmenue-Ereignis ruft refresh und der Explorer meldet Aenderungen", a
   window.addEventListener("pi-web:session-row-contextmenu", listener);
   const { container } = await mount();
   try {
+    // Der Explorer startet seit der Gewichtung zu und meldet Aenderungen erst,
+    // wenn er offen ist — also zuerst aufklappen.
+    const explorerToggle = [...container.querySelectorAll("button")]
+      .find((node) => node.textContent?.trim() === "Explorer");
+    assert.ok(explorerToggle, "der Explorer-Knopf fehlt");
+    await act(async () => { explorerToggle.click(); });
+    await settle();
     const row = [...container.querySelectorAll("div")].find((node) => node.getAttribute("title") === "hello there");
     await act(async () => {
       row.dispatchEvent(Object.assign(new window.Event("contextmenu", { bubbles: true, cancelable: true }), { clientX: 5, clientY: 5 }));
