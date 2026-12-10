@@ -169,6 +169,9 @@ function SafeMarkdownBody({ children, className, ...props }: React.ComponentProp
 // Cap the user "sent" bubble's height so an abnormally long message does not
 // push the conversation off screen; overflow scrolls inside the bubble.
 const USER_BUBBLE_MAX_HEIGHT = 300;
+// The user's message hangs at the column's right edge; the percentage keeps a
+// gutter on a phone, where the fixed cap would exceed the column itself.
+const USER_BUBBLE_MAX_WIDTH = "min(88%, 560px)";
 
 function loadThinkingContent(sessionId: string, entryId: string, blockIndex: number): Promise<string> {
   const key = `${sessionId}:${entryId}:${blockIndex}`;
@@ -345,7 +348,9 @@ function UserMessageView({ message, cwd, onOpenFile, entryId, onFork, forking, o
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
-      {/* Abschnittslabel statt Sprechblase: // USER // links, Zeit rechts. */}
+      {/* Abschnittslabel: // USER // links, Zeit rechts. Die Nachricht selbst
+          haengt rechts, damit Nutzer- und Assistentenbeitrag auf einen Blick
+          auseinanderliegen; das Label benennt den Sprecher. */}
       <div style={{ display: "flex", alignItems: "baseline", gap: 8, marginBottom: 6 }}>
         <span className="os-eyebrow">USER</span>
         <span style={{ flex: 1, alignSelf: "center", height: 1, background: "var(--border)" }} />
@@ -355,27 +360,39 @@ function UserMessageView({ message, cwd, onOpenFile, entryId, onFork, forking, o
           </span>
         )}
       </div>
-      <div style={{ minWidth: 0, maxHeight: USER_BUBBLE_MAX_HEIGHT, overflowY: "auto" }}>
-        {imageBlocks.length > 0 && (
-          <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: content ? 8 : 0 }}>
-            {imageBlocks.map((img, i) => {
-              const src = renderableImageSource(img);
-              // Ein fehlender Blob-Verweis oder ein zu grosser Datenblock ist
-              // ein Text, kein kaputtes Bild.
-              if (!src) return <UnavailableImage key={i} t={t} />;
-              return (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  key={i}
-                  src={src}
-                  alt=""
-                  style={{ maxWidth: 240, maxHeight: 240, borderRadius: 0, objectFit: "contain", display: "block", border: "1px solid var(--border)" }}
-                />
-              );
-            })}
+      <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end" }}>
+        {(imageBlocks.length > 0 || content) && (
+          <div style={{
+            minWidth: 0,
+            maxWidth: USER_BUBBLE_MAX_WIDTH,
+            maxHeight: USER_BUBBLE_MAX_HEIGHT,
+            overflowY: "auto",
+            padding: "8px 12px",
+            background: "var(--user-bg)",
+            border: "1px solid var(--border)",
+          }}>
+            {imageBlocks.length > 0 && (
+              <div style={{ display: "flex", gap: 6, flexWrap: "wrap", marginBottom: content ? 8 : 0 }}>
+                {imageBlocks.map((img, i) => {
+                  const src = renderableImageSource(img);
+                  // Ein fehlender Blob-Verweis oder ein zu grosser Datenblock ist
+                  // ein Text, kein kaputtes Bild.
+                  if (!src) return <UnavailableImage key={i} t={t} />;
+                  return (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      key={i}
+                      src={src}
+                      alt=""
+                      style={{ maxWidth: 240, maxHeight: 240, borderRadius: 0, objectFit: "contain", display: "block", border: "1px solid var(--border)" }}
+                    />
+                  );
+                })}
+              </div>
+            )}
+            {content && <SafeMarkdownBody className="markdown-user-message" cwd={cwd} onOpenFile={onOpenFile}>{content}</SafeMarkdownBody>}
           </div>
         )}
-        {content && <SafeMarkdownBody className="markdown-user-message" cwd={cwd} onOpenFile={onOpenFile}>{content}</SafeMarkdownBody>}
       </div>
 
       {/* Bottom row: action buttons */}
