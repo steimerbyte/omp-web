@@ -21,6 +21,7 @@ import { extractTurnWrittenFiles, type WrittenFile } from "@/lib/turn-written-fi
 import { MessageView } from "./MessageView";
 import { CollapsibleMessage } from "./CollapsibleMessage";
 import { isCollapsibleOutput, shouldCollapseOutput, shouldCollapseProcessGroup, summarizeCollapsedOutput, createOutputClock } from "@/lib/chat-collapse";
+import { messagePresentsFiles, planHistoryCollapse } from "@/lib/history-collapse";
 import { AnimatePresence, motion } from "motion/react";
 import {
   DURATION_ENTER,
@@ -327,6 +328,9 @@ export function ChatWindow({ session, newSessionCwd, onAgentEnd, onAttentionNeed
   // streaming re-renders and growing `visibleCount`; ChatWindow remounts per
   // session, so no reset.
   const [outputOverrides, setOutputOverrides] = useState<Record<string, boolean>>({});
+  // Der Anfang des Transkripts liegt hinter einem Kopf; der Klick gilt fuer
+  // diese Session, weil ChatWindow pro Session neu mountet.
+  const [historyOpen, setHistoryOpen] = useState(false);
   // Coarse clock for the age rule — one tick a minute, never per stream chunk.
   // It stands still while auto-follow is paused: a card that ages into
   // "collapsed" above the viewport would move the text the user is reading.
@@ -620,7 +624,7 @@ export function ChatWindow({ session, newSessionCwd, onAgentEnd, onAttentionNeed
         </div>
         <div ref={scrollContainerRef} className="chat-session-scroll min-w-0 flex-1 overflow-x-hidden overflow-y-auto pt-4 [scrollbar-width:none]">
           <div style={{ minWidth: 0, padding: `0 ${CHAT_COLUMN_PADDING}px` }}>
-            <div style={{ width: "100%", minWidth: 0, maxWidth: 760, margin: "0 auto" }}>
+            <div id="chat-history" style={{ width: "100%", minWidth: 0, maxWidth: 760, margin: "0 auto" }}>
               <ExtensionWidgets widgets={aboveEditorWidgets} />
 
             {(() => {
@@ -684,13 +688,26 @@ export function ChatWindow({ session, newSessionCwd, onAgentEnd, onAttentionNeed
                 node: ReactNode;
                 output?: { key: string; message: AgentMessage };
                 group?: { key: string; messageCount: number; toolCallCount: number; children: ReactNode };
+                /** Message window this row covers, for the history cut. */
+                firstMessageIdx: number;
+                lastMessageIdx: number;
+                /** The row shows a file the user was presented with. */
+                presentsFiles: boolean;
               }[] = [];
-              const pushMessage = (renderIdx: number, node: ReactNode, message: AgentMessage = messages[renderIdx]) => {
+              const pushMessage = (
+                renderIdx: number,
+                node: ReactNode,
+                message: AgentMessage = messages[renderIdx],
+                extras?: { presentsFiles?: boolean; firstMessageIdx?: number; lastMessageIdx?: number },
+              ) => {
                 rendered.push({
                   node,
                   output: isCollapsibleOutput(message)
                     ? { key: entryIds[renderIdx] ?? `message-${renderIdx}`, message }
                     : undefined,
+                  firstMessageIdx: extras?.firstMessageIdx ?? renderIdx,
+                  lastMessageIdx: extras?.lastMessageIdx ?? renderIdx,
+                  presentsFiles: extras?.presentsFiles ?? messagePresentsFiles(message, toolResultsMap),
                 });
               };
               for (let idx = 0; idx < messages.length;) {
@@ -724,8 +741,6 @@ export function ChatWindow({ session, newSessionCwd, onAgentEnd, onAttentionNeed
                   continue;
                 }
 
-                pushMessage(userIdx, renderMessage(userIdx));
-
                 const processIndices: number[] = [];
                 for (let processIdx = userIdx + 1; processIdx < finalAssistantIdx; processIdx++) {
                   processIndices.push(processIdx);
@@ -739,6 +754,25 @@ export function ChatWindow({ session, newSessionCwd, onAgentEnd, onAttentionNeed
                 const finalAnswerMessage = finalSplit.answerBlocks.length > 0 || getAssistantErrorMessage(finalAssistant)
                   ? withAssistantBlocks(finalAssistant, finalSplit.answerBlocks)
                   : null;
+
+                // Each tool call is stored as its own assistant entry, so the
+                // final answer alone carries no record of what the turn wrote.
+                // Decide once per turn whether it presents a file: the history
+                // exception then covers every row of the turn (the file card
+                // can sit in its process group, its answer, or both).
+                const turnContent: AssistantContentBlock[] = [];
+                for (let i = userIdx + 1; i <= finalAssistantIdx; i++) {
+                  const m = messages[i];
+                  if (m?.role === "assistant") {
+                    for (const b of (m as AssistantMessage).content ?? []) turnContent.push(b);
+                  }
+                }
+                const turnWrittenFiles = extractTurnWrittenFiles(turnContent, toolResultsMap, messageCwd);
+                let turnPresentsFiles = turnWrittenFiles.length > 0;
+                for (let i = userIdx; !turnPresentsFiles && i < endIdx; i++) {
+                  turnPresentsFiles = messagePresentsFiles(messages[i], toolResultsMap);
+                }
+                pushMessage(userIdx, renderMessage(userIdx), undefined, { presentsFiles: turnPresentsFiles });
 
                 const processCount = visibleProcessIndices.length + (finalProcessMessage ? 1 : 0);
                 if (processCount > 0) {
@@ -757,23 +791,17 @@ export function ChatWindow({ session, newSessionCwd, onAgentEnd, onAttentionNeed
                         </>
                       ),
                     },
+                    firstMessageIdx: userIdx + 1,
+                    lastMessageIdx: finalAssistantIdx,
+                    presentsFiles: turnPresentsFiles,
                   });
                 }
 
                 if (finalAnswerMessage) {
-                  // Each tool call is stored as its own assistant entry, so the
-                  // final answer alone carries no record of what the turn wrote.
-                  // Gather the turn's assistant blocks and derive the file list
-                  // from the write/edit calls among them.
-                  const turnContent: AssistantContentBlock[] = [];
-                  for (let i = userIdx + 1; i <= finalAssistantIdx; i++) {
-                    const m = messages[i];
-                    if (m?.role === "assistant") {
-                      for (const b of (m as AssistantMessage).content ?? []) turnContent.push(b);
-                    }
-                  }
-                  const writtenFiles = extractTurnWrittenFiles(turnContent, toolResultsMap, messageCwd);
-                  pushMessage(finalAssistantIdx, renderMessage(finalAssistantIdx, { messageOverride: finalAnswerMessage, writtenFiles }), finalAnswerMessage);
+                  pushMessage(finalAssistantIdx, renderMessage(finalAssistantIdx, { messageOverride: finalAnswerMessage, writtenFiles: turnWrittenFiles }), finalAnswerMessage, {
+                    presentsFiles: turnPresentsFiles,
+                    firstMessageIdx: finalAssistantIdx,
+                  });
                 }
                 for (let renderIdx = finalAssistantIdx + 1; renderIdx < endIdx; renderIdx++) {
                   pushMessage(renderIdx, renderMessage(renderIdx));
@@ -797,22 +825,61 @@ export function ChatWindow({ session, newSessionCwd, onAgentEnd, onAttentionNeed
                 if (rendered[i].output || rendered[i].group) seenFoldables += 1;
               }
               const { startIndex, hasMore } = getVisibleRenderWindow(rendered.length, visibleCount);
+              const windowRows = rendered.slice(startIndex);
+              const loadedFirstMessage = windowRows[0]?.firstMessageIdx ?? 0;
+              const historyPlan = planHistoryCollapse(windowRows, messages.slice(loadedFirstMessage), { offset: loadedFirstMessage });
               return (
                 <>
-                  {hasMore && (
+                  {hasMore && (historyOpen || !historyPlan.hasHead) && (
                      <div ref={sentinelRef} className="py-3 text-center text-xs text-text-muted">
                        {t("chat.loadEarlier", { count: startIndex })}
+                     </div>
+                  )}
+                  {historyPlan.hasHead && (
+                    <div style={{ display: "flex", marginBottom: 10 }}>
+                      <button
+                        type="button"
+                        aria-expanded={historyOpen}
+                        aria-controls="chat-history"
+                        onClick={() => setHistoryOpen((open) => !open)}
+                        style={{
+                          display: "flex", alignItems: "center", gap: 8, width: "100%",
+                          minHeight: isMobile ? 44 : 36, padding: "0 10px",
+                          background: "var(--bg-panel)", border: "1px solid var(--border)",
+                          borderRadius: 0, color: "var(--text-muted)",
+                          fontFamily: "var(--font-mono)", fontSize: 10.5, letterSpacing: "0.06em",
+                          cursor: "pointer", textAlign: "left",
+                        }}
+                      >
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flexShrink: 0, transform: historyOpen ? "rotate(180deg)" : undefined }}>
+                          <polyline points="6 9 12 15 18 9" />
+                        </svg>
+                        <span>{t(historyPlan.hiddenCount === 1 ? "chat.hiddenMessage" : "chat.hiddenMessages", { count: historyPlan.hiddenCount })}</span>
+                        <span style={{ marginLeft: "auto", fontSize: 9.5, color: "var(--text-dim)", textTransform: "uppercase" }}>
+                          {historyOpen ? t("chat.hideOlder") : t("chat.showOlder")}
+                        </span>
+                      </button>
                     </div>
                   )}
-                  {rendered.slice(startIndex).map((item, offset) => {
+                  {windowRows.map((item, offset) => {
+                    if (!historyOpen && historyPlan.hidden[offset]) return null;
                     const index = startIndex + offset;
+                    const firstOfFileRun = item.presentsFiles && (offset === 0 || !windowRows[offset - 1].presentsFiles);
+                    const fileNote = offset < historyPlan.cut && firstOfFileRun ? (
+                      <div style={{ display: "flex", justifyContent: "flex-end", marginBottom: 4 }}>
+                        <span style={{ fontFamily: "var(--font-mono)", fontSize: 9, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--success)", border: "1px solid color-mix(in srgb, var(--success) 35%, transparent)", padding: "1px 5px" }}>
+                          {t("chat.fileMessage")}
+                        </span>
+                      </div>
+                    ) : null;
+                    let body: ReactNode;
                     if (item.group) {
                       const group = item.group;
                       const override = outputOverrides[group.key];
                       const collapsed = override === undefined
                         ? shouldCollapseProcessGroup({ foldableAfter: foldableAfter[index] })
                         : override;
-                      return (
+                      body = (
                         <div key={group.key}>
                           <ProcessDetailsGroup
                             collapsed={collapsed}
@@ -825,34 +892,41 @@ export function ChatWindow({ session, newSessionCwd, onAgentEnd, onAttentionNeed
                           </ProcessDetailsGroup>
                         </div>
                       );
+                    } else {
+                      const output = item.output;
+                      if (!output) {
+                        body = item.node;
+                      } else {
+                        const collapsed = shouldCollapseOutput({
+                          outputsAfter: outputsAfter[index],
+                          ageMs: typeof output.message.timestamp === "number" ? nowMs - output.message.timestamp : null,
+                          hasUserOverride: outputOverrides[output.key] !== undefined,
+                          userOverride: outputOverrides[output.key] ?? false,
+                        });
+                        const summary = summarizeCollapsedOutput(output.message, { t });
+                        const meta: string[] = [];
+                        if (summary.toolNames.length > 0) {
+                          meta.push(`${summary.toolNames.slice(0, 3).join(", ")}${summary.toolNames.length > 3 ? "…" : ""}`);
+                        }
+                        body = (
+                          <CollapsibleMessage
+                            key={`output-${output.key}`}
+                            id={`output-${output.key.replace(/[^\w-]/g, "-")}`}
+                            open={!collapsed}
+                            onToggle={() => setOutputOverrides((prev) => ({ ...prev, [output.key]: !collapsed }))}
+                            label={summary.label}
+                            preview={summary.preview}
+                            meta={meta}
+                            timestamp={output.message.timestamp}
+                          >
+                            {item.node}
+                          </CollapsibleMessage>
+                        );
+                      }
                     }
-                    const output = item.output;
-                    if (!output) return item.node;
-                    const collapsed = shouldCollapseOutput({
-                      outputsAfter: outputsAfter[index],
-                      ageMs: typeof output.message.timestamp === "number" ? nowMs - output.message.timestamp : null,
-                      hasUserOverride: outputOverrides[output.key] !== undefined,
-                      userOverride: outputOverrides[output.key] ?? false,
-                    });
-                    const summary = summarizeCollapsedOutput(output.message, { t });
-                    const meta: string[] = [];
-                    if (summary.toolNames.length > 0) {
-                      meta.push(`${summary.toolNames.slice(0, 3).join(", ")}${summary.toolNames.length > 3 ? "…" : ""}`);
-                    }
-                    return (
-                      <CollapsibleMessage
-                        key={`output-${output.key}`}
-                        id={`output-${output.key.replace(/[^\w-]/g, "-")}`}
-                        open={!collapsed}
-                        onToggle={() => setOutputOverrides((prev) => ({ ...prev, [output.key]: !collapsed }))}
-                        label={summary.label}
-                        preview={summary.preview}
-                        meta={meta}
-                        timestamp={output.message.timestamp}
-                      >
-                        {item.node}
-                      </CollapsibleMessage>
-                    );
+                    return fileNote
+                      ? <Fragment key={`file-note-${index}`}>{fileNote}{body}</Fragment>
+                      : body;
                   })}
                 </>
               );

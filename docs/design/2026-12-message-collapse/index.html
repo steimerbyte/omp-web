@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>omp-web — Nachrichten-Collapse-Mocks 2026-12</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+  :root {
+    color-scheme: dark;
+    --page: #08090b;
+    --bg: #121212;
+    --fg: #ededed;
+    --muted: #ffffff80;
+    --faint: #ffffff4d;
+    --border: #ffffff14;
+    --mint: #34e3a0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--page);
+    color: var(--fg);
+    font-family: "Inter", sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  header {
+    border-bottom: 1px solid var(--border);
+    padding: 28px 32px 24px;
+    background: var(--bg);
+  }
+  header h1 {
+    font-family: "Stack Sans Notch", sans-serif;
+    font-weight: 300;
+    font-size: 30px;
+    letter-spacing: 0;
+  }
+  header p {
+    margin-top: 8px;
+    color: var(--muted);
+    max-width: 760px;
+  }
+  header a { color: var(--mint); text-decoration: none; }
+  header .mono {
+    font-family: "Geist Mono", monospace;
+    font-size: 11px;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: var(--faint);
+    margin-top: 12px;
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 16px 32px;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    background: #121212cc;
+    backdrop-filter: blur(16px);
+    z-index: 10;
+  }
+  nav a {
+    font-family: "Geist Mono", monospace;
+    font-size: 11px;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 0;
+    transition: color .3s cubic-bezier(.16,1,.3,1),
+                border-color .3s cubic-bezier(.16,1,.3,1);
+  }
+  nav a:hover { color: var(--fg); border-color: #ffffff29; }
+  main { padding: 32px; display: flex; flex-direction: column; gap: 48px; }
+  section { border: 1px solid var(--border); background: var(--bg); }
+  section > h2 {
+    font-family: "Geist Mono", monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: #ffffffb3;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    background: #ffffff05;
+  }
+  section .frame { padding: 16px; }
+  section img { display: block; width: 100%; height: auto; border: 1px solid var(--border); }
+  section .note { padding: 0 16px 18px; color: var(--muted); font-size: 13px; max-width: 900px; }
+  section .note strong { color: var(--fg); font-weight: 500; }
+  section .note code {
+    font-family: "Geist Mono", monospace;
+    font-size: 11.5px;
+    color: var(--fg);
+    background: #ffffff0a;
+    border: 1px solid var(--border);
+    padding: 0 4px;
+  }
+  .mobile-pair { display: flex; gap: 32px; align-items: flex-start; }
+  .mobile-pair > div { flex: 0 0 300px; }
+  .rule-list { padding: 16px 16px 20px; display: grid; gap: 10px; max-width: 900px; }
+  .rule-list div {
+    display: grid;
+    grid-template-columns: 190px 1fr;
+    gap: 16px;
+    padding: 8px 0;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+  }
+  .rule-list div:first-child { border-top: 0; padding-top: 0; }
+  .rule-list dt {
+    font-family: "Geist Mono", monospace;
+    font-size: 10px;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    color: var(--mint);
+    padding-top: 2px;
+  }
+  .rule-list dd { color: var(--muted); }
+  .rule-list dd strong { color: var(--fg); font-weight: 500; }
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 20px 32px 32px;
+    color: var(--faint);
+    font-family: "Geist Mono", monospace;
+    font-size: 11px;
+    letter-spacing: 0.6px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    nav a { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>omp-web — Nachrichten-Collapse-Mocks 2026-12</h1>
+  <p>Alte Chat-Nachrichten hinter einem Listenkopf verstecken — aber Nachrichten,
+     die dem Nutzer eine Datei zeigen (Anhang, Bild, Artefakt, Dateikarte), niemals
+     verstecken. Die Festlegung steht in
+     <a href="DESIGN.md">DESIGN.md</a>; Stil-Referenz ist die
+     <a href="../2026-12-nav/index.html">Navigation-Runde 2026-12</a>.</p>
+  <div class="mono">// 2026-12 · desktop 1440×900 · mobil 390×844 · png @2x unter png/ //</div>
+</header>
+
+<nav>
+  <a href="#desktop">Desktop: eingeklappt / aufgeklappt</a>
+  <a href="#handy">Handy: eingeklappt / aufgeklappt</a>
+  <a href="#regel">Die Datei-Ausnahme</a>
+  <a href="#entscheidung">Entscheidung</a>
+  <a href="DESIGN.md">Design</a>
+</nav>
+
+<main>
+
+<section id="desktop">
+  <h2>// Desktop (1440×900) — Listenkopf, 22 Nachrichten //</h2>
+  <div class="frame"><img src="desktop-collapsed.svg" alt="Desktop eingeklappt: 12 ältere Nachrichten hinter dem Kopf, zwei Datei-Nachrichten bleiben sichtbar"></div>
+  <p class="note"><strong>Eingeklappt.</strong> Der Kopf nennt die 12 Nachrichten,
+     die er verdeckt. Darunter stehen nur die zwei älteren Nachrichten, die eine
+     Datei zeigen (Bildkarte, zwei Dateikarten, Mono-Tag <code>MIT DATEI</code>),
+     und die letzten 8 Nachrichten. Die Reihenfolge bleibt chronologisch.</p>
+  <div class="frame"><img src="desktop-expanded.svg" alt="Desktop aufgeklappt: 12 ältere Nachrichten sichtbar, Kopf als Zuklapp-Kontrolle"></div>
+  <p class="note"><strong>Aufgeklappt.</strong> Derselbe Kopf, jetzt mit Chevron
+     nach oben und <code>AUSBLENDEN</code>: derselbe Verlauf beginnt mit Nachricht 1.
+     Die Datei-Nachrichten stehen an ihrer echten Position (7 und 10), nicht
+     gesondert. Der Screenshot zeigt den oberen Ausschnitt; der Verlauf scrollt weiter.</p>
+</section>
+
+<section id="handy">
+  <h2>// Handy (390×844) — gleicher Kopf, gleiche Ausnahme //</h2>
+  <div class="frame mobile-pair">
+    <div><img src="mobile-collapsed.svg" alt="Handy eingeklappt: Kopf mit 12 älteren Nachrichten, Bild- und Dateikarten-Nachricht bleiben sichtbar"></div>
+    <div><img src="mobile-expanded.svg" alt="Handy aufgeklappt: ältere Nachrichten sichtbar, Kopf als Zuklapp-Kontrolle"></div>
+  </div>
+  <p class="note">Eingeklappt (links) und aufgeklappt (rechts) zeigen denselben Kopf
+     in einer 358-px-Spalte: 44 px hoch, volle Breite, Chevron + Zähler + Aktion.
+     Die Datei-Nachrichten tragen hier dasselbe <code>MIT DATEI</code>-Tag; das
+     Bild hängt an der User-Bubble, die Dateikarten stehen unter der OMP-Antwort.</p>
+</section>
+
+<section id="regel">
+  <h2>// Die Datei-Ausnahme //</h2>
+  <dl class="rule-list">
+    <div><dt>sichtbar bleibt</dt><dd>Anhang des Nutzers (Bild oder Datei), Bild im Inhalt, <strong>Dateikarte aus <code>present_files</code></strong>, Artefakt-Karte mit Dateibezug.</dd></div>
+    <div><dt>versteckt werden darf</dt><dd>ein Pfad im Fließtext, ein <code>read</code>/<code>write</code>/<code>bash</code>-Call ohne Präsentation, ein Text-Resultat ohne Datei.</dd></div>
+    <div><dt>Markierung</dt><dd>Mono-Tag <code>MIT DATEI</code> (Mint, 16 px) an jeder Datei-Nachricht — in beiden Zuständen, weil der Tag den Dateibezug beschreibt.</dd></div>
+    <div><dt>Zählung</dt><dd>Der Button zählt die <strong>versteckten</strong> Nachrichten. Sichtbare Datei-Nachrichten zählen nicht mit: 22 gesamt = 8 letzte + 2 Datei + 12 versteckt.</dd></div>
+  </dl>
+</section>
+
+<section id="entscheidung">
+  <h2>// Entscheidung für die Implementierung //</h2>
+  <dl class="rule-list">
+    <div><dt>Schwelle N</dt><dd><strong>8 Nachrichten</strong> (user + assistant). Bei ≤ 8 gibt es keinen Kopf.</dd></div>
+    <div><dt>Form</dt><dd>Disclosure-Button, kein Menü: eine Aktion, keine Einträge. 36 px Desktop, 44 px Handy.</dd></div>
+    <div><dt>ARIA</dt><dd><code>button</code> mit <code>aria-expanded</code> und <code>aria-controls</code>; eingeklappt sind die älteren Nachrichten nicht gerendert.</dd></div>
+    <div><dt>Zustand</dt><dd>pro Session, initial eingeklappt; kein <code>localStorage</code>, kein Serverfeld.</dd></div>
+    <div><dt>Nicht-Ziele</dt><dd>Die bestehende Zeilen-Collapse (<code>CollapsibleMessage</code>, 3 Ausgaben) bleibt unverändert. Kein Höhen-Tween, kein Scroll-Sprung.</dd></div>
+  </dl>
+</section>
+
+</main>
+
+<footer>
+  Fonts: Stack Sans Notch · Inter · Geist Mono (OFL, lokal unter fonts/) — kein CDN.
+  Generator-Skripte unter gen/ (python3, svgkit.py). PNG @2x unter png/.
+</footer>
+
+</body>
+</html>
