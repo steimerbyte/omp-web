@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import fs from "node:fs";
 import test from "node:test";
 import React, { act } from "react";
 import { createRoot } from "react-dom/client";
@@ -185,9 +186,30 @@ test("Werkhalle S5: Plate-Strip-Kopf, kein Hoehen-Cap/Scroll und 44px-Zeilen", a
     const row = [...container.querySelectorAll("button")].find((node) => node.getAttribute("title") === "Researcher");
     assert.ok(row);
     assert.equal(row.style.minHeight, "44px");
+    const add = header.querySelector("button.sidebar-icon-button.os-corner-ticks");
+    assert.ok(add, "der Bot-Plus traegt Eckwinkel und Icon-Klasse");
   } finally {
     await act(async () => root.unmount());
   }
+});
+
+test("CSS: Bot-Plus behaelt die Eckwinkel und bekommt eine eigene 44-px-Trefferflaeche", () => {
+  const css = fs.readFileSync(new URL("../app/globals.css", import.meta.url), "utf8");
+  assert.doesNotMatch(
+    css,
+    /\.sidebar-plate-strip \.sidebar-icon-button::after/,
+    "die generische Regel darf den Corner-Tick-::after nicht ueberschreiben",
+  );
+  assert.match(
+    css,
+    /\.sidebar-plate-strip \.sidebar-icon-button:not\(\.os-corner-ticks\)::after,\s*\.sidebar-plate-strip \.sidebar-plate-action::after \{[^}]*inset:\s*-10px;/s,
+  );
+  assert.match(
+    css,
+    /\.sidebar-plate-strip \.sidebar-icon-button\.os-corner-ticks::before \{[^}]*inset:\s*-11px;[^}]*pointer-events:\s*auto;/s,
+    "22-px-Padding-Box + 2x11 px = 44-px-Trefferflaeche",
+  );
+  assert.match(css, /\.os-corner-ticks::after \{[^}]*inset:\s*0;/s, "die Eckwinkel bleiben am 24-px-Kaestchen");
 });
 
 test("ohne stickyHeader ist der Plate-Strip statisch", async () => {

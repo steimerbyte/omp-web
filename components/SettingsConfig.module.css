@@ -467,6 +467,7 @@
 .readOnlyNotice { margin: -5px 0 10px; color: var(--text-dim); font: 10px/1.5 var(--font-mono); }
 .jsonEditor:read-only, .textInput:read-only { background: var(--bg-subtle); color: var(--text-muted); cursor: default; box-shadow: none; }
 .editorActions { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; }
+.editorActions :global(.os-btn-primary) { height: 34px; }
 .linkButton {
   display: inline-flex; align-items: center; height: 34px; padding: 0 12px;
   border: 1px solid var(--border); border-radius: 0;
@@ -542,13 +543,13 @@
    ohne die Groesse. */
 @media (max-width: 760px) {
   .window { border-radius: var(--radius-panel); }
-  .withRail { grid-template-columns: 82px minmax(0, 1fr); }
+  .withRail { grid-template-columns: 96px minmax(0, 1fr); }
   .brand { padding: 12px 6px 9px; text-align: center; }
   .eyebrow, .context, .searchWrap, .navLabel, .closeButton span:first-child { display: none; }
   .title { font-size: 12px; }
   .nav { padding-inline: 6px; }
-  .navButton { height: 45px; flex-direction: column; justify-content: center; gap: 3px; padding: 0 3px; border-left-width: 2px; }
-  .navButton span { display: block; width: 100%; overflow: hidden; font-size: 8px; text-align: center; text-overflow: ellipsis; white-space: nowrap; }
+  .navButton { height: auto; min-height: 45px; flex-direction: column; justify-content: center; gap: 3px; padding: 4px 4px; border-left-width: 2px; }
+  .navButton span { display: block; width: 100%; font-size: 9px; line-height: 1.15; text-align: center; white-space: normal; overflow-wrap: anywhere; }
   .closeButton { display: grid; place-items: center; }
   .closeButton span:last-child { display: inline; }
   .scrollContent { padding: 24px 16px 40px; }
@@ -558,4 +559,74 @@
   .mcpLayout { grid-template-columns: 1fr; }
   .mcpList { min-height: 180px; border-right: 0; border-bottom: 1px solid var(--border); }
   .phraseFields { grid-template-columns: 1fr; }
+}
+
+/* Auf dem Telefon und auf Geraeten ohne Zeiger: Steuerelemente und Knoepfe
+ * tragen 44-px-Trefferflaechen. Die 32-px-Hoehen sind fuer Maus/Stift gedacht;
+ * mit dem Finger sind Selects, Eingaben und Aktionen sonst zu klein. Kleine
+ * Schalter behalten ihre Optik und bekommen eine unsichtbare Trefferflaeche. */
+@media (max-width: 768px), (hover: none) {
+  .select,
+  .textInput,
+  .numberInput,
+  .search {
+    height: 44px;
+  }
+
+  .editorActions :global(.os-btn-primary) {
+    height: 44px;
+  }
+
+  .switch {
+    position: relative;
+  }
+
+  .switch::before,
+  .serverToggle::after {
+    content: "";
+    position: absolute;
+    inset: -13px -6px;
+  }
+
+  .serverToggle {
+    position: relative;
+  }
+
+  .serverSelect {
+    min-height: 44px;
+    padding: 8px 5px;
+  }
+
+  .linkButton,
+  .dangerButton,
+  .scopeButton,
+  .addServer,
+  .addPhrase {
+    height: 44px;
+  }
+
+  .reloadNotice button {
+    height: 44px;
+  }
+
+  .closeButton {
+    height: 44px;
+  }
+
+  .editorHeader .textInput {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+  }
+
+  .phraseRow > .dangerButton {
+    flex: 0 0 auto;
+  }
+
+  .choice {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px 10px;
+  }
 }

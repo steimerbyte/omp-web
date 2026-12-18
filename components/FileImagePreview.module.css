@@ -15,8 +15,8 @@
   flex-direction: column;
   width: 960px;
   max-width: calc(100vw - 32px);
-  height: 88vh;
-  max-height: calc(100vh - 32px);
+  height: 88dvh;
+  max-height: calc(100dvh - 32px);
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: var(--radius-panel);
@@ -243,4 +243,35 @@
   font: 11px var(--font-mono);
   font-variant-numeric: tabular-nums lining-nums;
   text-align: center;
+}
+
+/* Auf dem Telefon und auf Geraeten ohne Zeiger: 44-px-Trefferflaechen und die
+ * dynamische Viewporthoehe, damit die Adressleiste die Fusszeile nicht
+ * abschneidet. */
+@media (max-width: 640px), (hover: none) {
+  .header {
+    height: auto;
+    min-height: 44px;
+    padding: 0 6px 0 12px;
+  }
+
+  .iconButton {
+    width: 44px;
+    height: 44px;
+  }
+
+  .retryButton {
+    min-height: 44px;
+  }
+
+  .footer {
+    flex-wrap: wrap;
+    gap: 2px;
+    padding: 6px 8px;
+  }
+
+  .toolButton {
+    min-width: 44px;
+    height: 44px;
+  }
 }

@@ -332,10 +332,11 @@ function Select({ value, onChange, options, required }: { value: string; onChang
 }
 
 function Check({ label, checked, onChange }: { label: string; checked: boolean; onChange: (v: boolean) => void }) {
+  const isMobile = useIsMobile();
   return (
-    <label style={{ display: "flex", alignItems: "center", gap: 6, cursor: "pointer", fontSize: 12, color: "var(--text-muted)" }}>
+    <label className="max-sm:min-h-[44px]" style={{ display: "flex", alignItems: "center", gap: 6, cursor: "pointer", fontSize: 12, color: "var(--text-muted)" }}>
       <input type="checkbox" checked={checked} onChange={(e) => onChange(e.target.checked)}
-        style={{ width: 13, height: 13, accentColor: "var(--accent)", cursor: "pointer" }} />
+        style={{ width: isMobile ? 20 : 13, height: isMobile ? 20 : 13, accentColor: "var(--accent)", cursor: "pointer" }} />
       {label}
     </label>
   );
@@ -353,6 +354,7 @@ function ProviderDetail({ name, provider, onChange, onRename, onDelete, onAddMod
   onAddModels: (models: DiscoveredModel[]) => void;
 }) {
   const { t } = useI18n();
+  const isMobile = useIsMobile();
   const [editingName, setEditingName] = useState(name);
   const [discoveryState, setDiscoveryState] = useState<ModelDiscoveryState>({ phase: "idle" });
   const [discoveryQuery, setDiscoveryQuery] = useState("");
@@ -520,6 +522,7 @@ function ProviderDetail({ name, provider, onChange, onRename, onDelete, onAddMod
 
             <div style={{ maxHeight: 220, overflowY: "auto", border: "1px solid var(--border)", borderRadius: 0, background: "var(--bg-panel)" }}>
               <label
+                className="max-sm:min-h-[44px]"
                 style={{
                   minHeight: 32, padding: "5px 9px", display: "flex", alignItems: "center", gap: 8,
                   position: "sticky", top: 0, zIndex: 1, borderBottom: "1px solid var(--border)",
@@ -533,7 +536,7 @@ function ProviderDetail({ name, provider, onChange, onRename, onDelete, onAddMod
                   checked={allShownSelected}
                   disabled={selectableShownIds.length === 0}
                   onChange={toggleShownModels}
-                  style={{ width: 13, height: 13, accentColor: "var(--accent)", flexShrink: 0 }}
+                  style={{ width: isMobile ? 20 : 13, height: isMobile ? 20 : 13, accentColor: "var(--accent)", flexShrink: 0 }}
                 />
                 {t("models.discoverySelectShown")}
               </label>
@@ -545,6 +548,7 @@ function ProviderDetail({ name, provider, onChange, onRename, onDelete, onAddMod
                 return (
                   <label
                     key={model.id}
+                    className="max-sm:min-h-[44px]"
                     style={{
                       minHeight: 36, padding: "6px 9px", display: "flex", alignItems: "center", gap: 8,
                       borderTop: index === 0 ? "none" : "1px solid var(--border)", cursor: alreadyAdded ? "default" : "pointer",
@@ -556,7 +560,7 @@ function ProviderDetail({ name, provider, onChange, onRename, onDelete, onAddMod
                       checked={checked || alreadyAdded}
                       disabled={alreadyAdded}
                       onChange={() => toggleDiscoveredModel(model.id)}
-                      style={{ width: 13, height: 13, accentColor: "var(--accent)", flexShrink: 0 }}
+                      style={{ width: isMobile ? 20 : 13, height: isMobile ? 20 : 13, accentColor: "var(--accent)", flexShrink: 0 }}
                     />
                     <span style={{ minWidth: 0, flex: 1 }}>
                       <span style={{ display: "block", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", color: "var(--text)", fontSize: 11 }}>{model.name ?? model.id}</span>
@@ -612,6 +616,7 @@ function ThinkingLevelMapEditor({
   value: Record<string, string | null> | undefined;
   onChange: (v: Record<string, string | null> | undefined) => void;
 }) {
+  const isMobile = useIsMobile();
   const map = value ?? {};
 
   const setLevel = (level: ThinkingLevel, entry: string | null | "omit") => {
@@ -635,6 +640,7 @@ function ThinkingLevelMapEditor({
 
         const btnBase: React.CSSProperties = {
           padding: "4px 10px",
+          minHeight: isMobile ? 44 : undefined,
           fontSize: 10,
           border: "none",
           cursor: "pointer",
@@ -661,7 +667,8 @@ function ThinkingLevelMapEditor({
             style={{
               display: "flex",
               alignItems: "center",
-              gap: 8,
+              flexWrap: "wrap",
+              gap: isMobile ? 6 : 8,
               padding: "5px 4px",
               borderRadius: 0,
               background: "transparent",
@@ -713,6 +720,7 @@ function ThinkingLevelMapEditor({
                 maxLength={10}
                 style={{
                   width: "12ch",
+                  minHeight: isMobile ? 44 : undefined,
                   background: state === "string" ? "var(--bg)" : "var(--bg-panel)",
                   border: "none",
                   outline: "none",
@@ -871,6 +879,7 @@ function ModelDetail({
 }) {
   const [testState, setTestState] = useState<ModelTestState>({ phase: "idle" });
   const { t } = useI18n();
+  const isMobile = useIsMobile();
   const [catalogState, setCatalogState] = useState<ModelCatalogState>({ phase: "idle" });
   const catalogRequestIdRef = useRef(0);
   const catalogUndoRef = useRef<ModelEntry | null>(null);
@@ -1011,15 +1020,15 @@ function ModelDetail({
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: 8 }}>
          <SectionTitle>{t("i18n.model")}</SectionTitle>
-        <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+        <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", justifyContent: "flex-end", gap: 8, minWidth: 0, maxWidth: "100%" }}>
           {testSummary && (
             <span
               title={testSummary}
               style={{
-                maxWidth: 260,
-                height: 24,
+                maxWidth: isMobile ? "100%" : 260,
+                minHeight: isMobile ? 32 : 24,
                 padding: "0 8px",
                 border: `1px solid ${testState.phase === "error" ? "color-mix(in srgb, var(--danger) 35%, transparent)" : testState.phase === "success" ? "color-mix(in srgb, var(--success) 35%, transparent)" : "var(--border)"}`,
                 borderRadius: 0,
@@ -1042,7 +1051,7 @@ function ModelDetail({
             disabled={!model.id.trim() || testState.phase === "testing"}
              title={t("i18n.testConnection")}
             style={{
-              height: 24,
+              height: isMobile ? 44 : 24,
               padding: "0 8px",
               background: testState.phase === "success" ? "var(--success)" : "none",
               border: `1px solid ${testState.phase === "success" ? "var(--success)" : "var(--border)"}`,
@@ -1065,13 +1074,13 @@ function ModelDetail({
              {testState.phase === "testing" ? t("i18n.checking") : testState.phase === "success" ? t("common.ok") : t("i18n.test")}
           </button>
           <button onClick={onDelete}
-            style={{ height: 24, padding: "0 8px", background: "none", border: "1px solid color-mix(in srgb, var(--danger) 30%, transparent)", borderRadius: 0, color: "var(--danger)", cursor: "pointer", fontSize: 11, boxSizing: "border-box" }}>
+            style={{ height: isMobile ? 44 : 24, padding: "0 8px", background: "none", border: "1px solid color-mix(in srgb, var(--danger) 30%, transparent)", borderRadius: 0, color: "var(--danger)", cursor: "pointer", fontSize: 11, boxSizing: "border-box" }}>
              {t("i18n.remove")}
           </button>
         </div>
       </div>
 
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
+      <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr", gap: 10 }}>
         <Field label="ID *"><TextInput value={model.id} onChange={(v) => set("id", v)} placeholder="model-id" mono /></Field>
         <Field label="Name"><TextInput value={model.name ?? ""} onChange={(v) => set("name", v || undefined)} placeholder="Display name" /></Field>
       </div>
@@ -1082,7 +1091,7 @@ function ModelDetail({
             onClick={() => void handleCatalogFill()}
             disabled={!model.id.trim() || catalogState.phase === "loading"}
             style={{
-              height: 28, padding: "0 10px", border: "1px solid var(--border)", borderRadius: 0,
+              height: isMobile ? 44 : 28, padding: "0 10px", border: "1px solid var(--border)", borderRadius: 0,
               background: "var(--bg-panel)",
               color: !model.id.trim() || catalogState.phase === "loading" ? "var(--text-dim)" : "var(--text-muted)",
               cursor: !model.id.trim() || catalogState.phase === "loading" ? "not-allowed" : "pointer",
@@ -1177,7 +1186,7 @@ function ModelDetail({
         </>
       )}
 
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
+      <div style={{ display: "grid", gridTemplateColumns: isMobile ? "1fr" : "1fr 1fr", gap: 10 }}>
         <Field label="Context window (tokens)">
           <NumInput value={model.contextWindow !== undefined ? String(model.contextWindow) : ""}
             onChange={(v) => set("contextWindow", v ? parseInt(v) : undefined)} placeholder="128000" />
@@ -1190,7 +1199,7 @@ function ModelDetail({
 
       <div>
         <SectionTitle>Cost (per million tokens)</SectionTitle>
-        <div style={{ marginTop: 8, display: "grid", gridTemplateColumns: "1fr 1fr 1fr 1fr", gap: 8 }}>
+        <div style={{ marginTop: 8, display: "grid", gridTemplateColumns: isMobile ? "repeat(2, minmax(0, 1fr))" : "1fr 1fr 1fr 1fr", gap: 8 }}>
           {(["input", "output", "cacheRead", "cacheWrite"] as const).map((k) => (
             <Field key={k} label={k}>
               <NumInput value={costVal(k)} onChange={(v) => setCost(k, v)} placeholder="0" />
@@ -1690,7 +1699,7 @@ function AddProviderPicker({
         initial={{ opacity: 0, scale: 0.96, y: 6 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: DURATION_ENTER_PANEL, ease: EASE_EMPHASIZED }}
-        style={{ width: 820, maxWidth: "calc(100vw - 32px)", maxHeight: "min(72vh, calc(100vh - 32px))", background: "var(--bg)", border: "1px solid var(--border)", borderRadius: "var(--radius-panel)", display: "flex", flexDirection: "column", overflow: "hidden" }}>
+        style={{ width: 820, maxWidth: "calc(100vw - 32px)", maxHeight: "min(72dvh, calc(100dvh - 32px))", background: "var(--bg)", border: "1px solid var(--border)", borderRadius: "var(--radius-panel)", display: "flex", flexDirection: "column", overflow: "hidden" }}>
         {/* Search */}
         <div style={{ padding: "10px 14px", borderBottom: "1px solid var(--border)", flexShrink: 0, display: "flex", alignItems: "center", gap: 8 }}>
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ color: "var(--text-dim)", flexShrink: 0 }}>
@@ -1995,12 +2004,12 @@ export function ModelsConfig({ cwd, onClose, embedded = false, onModelsChanged }
 
         {/* Header */}
         {/* Plate-strip head: mono label left, source path right. */}
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, height: 34, padding: "0 14px", background: "var(--bg-subtle)", borderBottom: "1px solid var(--border)", flexShrink: 0 }}>
+        <div className="max-[900px]:min-h-[44px]" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, height: isMobile ? 44 : 34, padding: "0 14px", background: "var(--bg-subtle)", borderBottom: "1px solid var(--border)", flexShrink: 0 }}>
           <div style={{ display: "flex", alignItems: "baseline", gap: 10, minWidth: 0 }}>
             <span style={{ fontFamily: "var(--font-mono)", fontSize: 10, fontWeight: 500, letterSpacing: "0.8px", textTransform: "uppercase", color: "var(--text-muted)" }}>{t("common.models")}</span>
             <code style={{ fontSize: 10, color: "var(--text-dim)", fontFamily: "var(--font-mono)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>~/.omp/agent/models.yml</code>
           </div>
-          <button onClick={onClose} style={{ background: "none", border: "none", color: "var(--text-muted)", cursor: "pointer", fontSize: 16, lineHeight: 1, padding: "2px 4px" }}>×</button>
+          <button onClick={onClose} aria-label={t("i18n.close")} className="max-[900px]:inline-flex max-[900px]:min-w-[44px] max-[900px]:min-h-[44px] max-[900px]:items-center max-[900px]:justify-center" style={{ background: "none", border: "none", color: "var(--text-muted)", cursor: "pointer", fontSize: 16, lineHeight: 1, padding: "2px 4px", width: isMobile ? 44 : undefined, height: isMobile ? 44 : undefined }}>×</button>
         </div>
 
         {/* Body */}
@@ -2018,7 +2027,7 @@ export function ModelsConfig({ cwd, onClose, embedded = false, onModelsChanged }
               {/* omp routes work by role; keep that the first thing in the panel. */}
               <div
                 onClick={() => setSelection({ type: "roles" })}
-                style={{ display: "flex", alignItems: "center", gap: 7, padding: "5px 8px", borderRadius: 0, cursor: "pointer", background: selection?.type === "roles" ? "var(--bg-selected)" : "none", boxShadow: selection?.type === "roles" ? "inset 2px 0 0 var(--accent)" : "none" }}
+                style={{ display: "flex", alignItems: "center", gap: 7, padding: "5px 8px", minHeight: isMobile ? 44 : undefined, borderRadius: 0, cursor: "pointer", background: selection?.type === "roles" ? "var(--bg-selected)" : "none", boxShadow: selection?.type === "roles" ? "inset 2px 0 0 var(--accent)" : "none" }}
                 onMouseEnter={(e) => { if (selection?.type !== "roles") e.currentTarget.style.background = "var(--bg-hover)"; }}
                 onMouseLeave={(e) => { if (selection?.type !== "roles") e.currentTarget.style.background = "none"; }}
               >
@@ -2037,7 +2046,7 @@ export function ModelsConfig({ cwd, onClose, embedded = false, onModelsChanged }
                   <div
                     key={p.id}
                     onClick={() => setSelection({ type: "oauth", providerId: p.id })}
-                    style={{ display: "flex", alignItems: "center", gap: 7, padding: "5px 8px", borderRadius: 0, cursor: "pointer", background: isSelected ? "var(--bg-selected)" : "none", boxShadow: isSelected ? "inset 2px 0 0 var(--accent)" : "none" }}
+                    style={{ display: "flex", alignItems: "center", gap: 7, padding: "5px 8px", minHeight: isMobile ? 44 : undefined, borderRadius: 0, cursor: "pointer", background: isSelected ? "var(--bg-selected)" : "none", boxShadow: isSelected ? "inset 2px 0 0 var(--accent)" : "none" }}
                     onMouseEnter={(e) => { if (!isSelected) e.currentTarget.style.background = "var(--bg-hover)"; }}
                     onMouseLeave={(e) => { if (!isSelected) e.currentTarget.style.background = "none"; }}
                   >
@@ -2054,7 +2063,7 @@ export function ModelsConfig({ cwd, onClose, embedded = false, onModelsChanged }
                   <div
                     key={p.id}
                     onClick={() => setSelection({ type: "apikey", providerId: p.id })}
-                    style={{ display: "flex", alignItems: "center", gap: 7, padding: "5px 8px", borderRadius: 0, cursor: "pointer", background: isSelected ? "var(--bg-selected)" : "none", boxShadow: isSelected ? "inset 2px 0 0 var(--accent)" : "none" }}
+                    style={{ display: "flex", alignItems: "center", gap: 7, padding: "5px 8px", minHeight: isMobile ? 44 : undefined, borderRadius: 0, cursor: "pointer", background: isSelected ? "var(--bg-selected)" : "none", boxShadow: isSelected ? "inset 2px 0 0 var(--accent)" : "none" }}
                     onMouseEnter={(e) => { if (!isSelected) e.currentTarget.style.background = "var(--bg-hover)"; }}
                     onMouseLeave={(e) => { if (!isSelected) e.currentTarget.style.background = "none"; }}
                   >
@@ -2080,7 +2089,7 @@ export function ModelsConfig({ cwd, onClose, embedded = false, onModelsChanged }
                     {/* Provider row */}
                     <div
                       onClick={() => setSelection({ type: "provider", name: pName })}
-                      style={{ display: "flex", alignItems: "center", gap: 6, padding: "7px 8px", borderRadius: 0, cursor: "pointer", background: isProviderSelected ? "var(--bg-selected)" : "none", boxShadow: isProviderSelected ? "inset 2px 0 0 var(--accent)" : "none" }}
+                      style={{ display: "flex", alignItems: "center", gap: 6, padding: "7px 8px", minHeight: isMobile ? 44 : undefined, borderRadius: 0, cursor: "pointer", background: isProviderSelected ? "var(--bg-selected)" : "none", boxShadow: isProviderSelected ? "inset 2px 0 0 var(--accent)" : "none" }}
                       onMouseEnter={(e) => { if (!isProviderSelected) e.currentTarget.style.background = "var(--bg-hover)"; }}
                       onMouseLeave={(e) => { if (!isProviderSelected) e.currentTarget.style.background = "none"; }}
                     >
@@ -2103,7 +2112,7 @@ export function ModelsConfig({ cwd, onClose, embedded = false, onModelsChanged }
                         <div
                           key={i}
                           onClick={() => setSelection({ type: "model", providerName: pName, index: i })}
-                          style={{ display: "flex", alignItems: "center", gap: 6, padding: "5px 8px 5px 26px", borderRadius: 0, cursor: "pointer", background: isModelSelected ? "var(--bg-selected)" : "none", boxShadow: isModelSelected ? "inset 2px 0 0 var(--accent)" : "none" }}
+                          style={{ display: "flex", alignItems: "center", gap: 6, padding: "5px 8px 5px 26px", minHeight: isMobile ? 44 : undefined, borderRadius: 0, cursor: "pointer", background: isModelSelected ? "var(--bg-selected)" : "none", boxShadow: isModelSelected ? "inset 2px 0 0 var(--accent)" : "none" }}
                           onMouseEnter={(e) => { if (!isModelSelected) e.currentTarget.style.background = "var(--bg-hover)"; }}
                           onMouseLeave={(e) => { if (!isModelSelected) e.currentTarget.style.background = "none"; }}
                         >
@@ -2120,7 +2129,7 @@ export function ModelsConfig({ cwd, onClose, embedded = false, onModelsChanged }
                     {/* Add model button */}
                     <div
                       onClick={(e) => { e.stopPropagation(); addModel(pName); }}
-                      style={{ display: "flex", alignItems: "center", gap: 4, padding: "4px 8px 4px 26px", borderRadius: 0, cursor: "pointer", color: "var(--text-dim)" }}
+                      style={{ display: "flex", alignItems: "center", gap: 4, padding: "4px 8px 4px 26px", minHeight: isMobile ? 44 : undefined, borderRadius: 0, cursor: "pointer", color: "var(--text-dim)" }}
                       onMouseEnter={(e) => { e.currentTarget.style.color = "var(--accent)"; e.currentTarget.style.background = "var(--bg-hover)"; }}
                       onMouseLeave={(e) => { e.currentTarget.style.color = "var(--text-dim)"; e.currentTarget.style.background = "none"; }}
                     >
@@ -2135,7 +2144,7 @@ export function ModelsConfig({ cwd, onClose, embedded = false, onModelsChanged }
             <div style={{ borderTop: "1px solid var(--border)", padding: "8px 6px" }}>
               <button onClick={() => setPickerOpen(true)} style={{
                 display: "flex", alignItems: "center", justifyContent: "center", gap: 5,
-                width: "100%", height: 30, background: "transparent", border: "1px solid var(--border)", borderRadius: 0,
+                width: "100%", height: isMobile ? 44 : 30, background: "transparent", border: "1px solid var(--border)", borderRadius: 0,
                 color: "var(--text-muted)", cursor: "pointer", fontFamily: "var(--font-mono)", fontSize: 10, fontWeight: 500,
                 letterSpacing: "0.5px", textTransform: "uppercase",
               }}
@@ -2148,7 +2157,7 @@ export function ModelsConfig({ cwd, onClose, embedded = false, onModelsChanged }
           </div>
 
           {/* Right: detail */}
-          <div style={{ flex: 1, overflowY: "auto", padding: 20 }}>
+          <div style={{ flex: 1, overflowY: "auto", padding: isMobile ? 14 : 20 }}>
             {loading ? (
               <div style={{ display: "flex", flexDirection: "column", gap: 12 }} aria-label={t("i18n.loading")}>
                 <Skeleton height={18} width="45%" />
@@ -2167,7 +2176,7 @@ export function ModelsConfig({ cwd, onClose, embedded = false, onModelsChanged }
         {/* Footer */}
         <div style={{ display: "flex", alignItems: "center", justifyContent: "flex-end", gap: 10, padding: "10px 18px", borderTop: "1px solid var(--border)", flexShrink: 0 }}>
           {saveError && <span style={{ fontSize: 12, color: "var(--danger)", flex: 1 }}>{saveError}</span>}
-          <button onClick={onClose} style={{ padding: "0 14px", height: 34, background: "transparent", border: "1px solid var(--border)", borderRadius: 0, color: "var(--text-muted)", cursor: "pointer", fontFamily: "var(--font-mono)", fontSize: 10, fontWeight: 500, letterSpacing: "0.5px", textTransform: "uppercase" }}>
+          <button onClick={onClose} className="max-[900px]:min-h-[44px]" style={{ padding: "0 14px", height: 34, background: "transparent", border: "1px solid var(--border)", borderRadius: 0, color: "var(--text-muted)", cursor: "pointer", fontFamily: "var(--font-mono)", fontSize: 10, fontWeight: 500, letterSpacing: "0.5px", textTransform: "uppercase" }}>
              {t("i18n.cancel")}
           </button>
           <motion.button
@@ -2182,7 +2191,7 @@ export function ModelsConfig({ cwd, onClose, embedded = false, onModelsChanged }
             // so `MotionConfig reducedMotion` leaves this tap scaling.
             whileTap={animationMode === "off" ? undefined : { scale: 0.96 }}
             transition={SPRING_PRESS}
-            className="os-btn-primary"
+            className="os-btn-primary max-[900px]:min-h-[44px]"
             style={{
             position: "relative",
             minWidth: 92,

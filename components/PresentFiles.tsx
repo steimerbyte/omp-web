@@ -153,7 +153,7 @@ function PresentItemCard({ item, t }: { item: PresentItem; t: Translate }) {
         </div>
       )}
 
-      <div style={{ padding: "6px 10px 8px", display: "flex", gap: 6 }}>
+      <div style={{ padding: "6px 10px 8px", display: "flex", gap: 6, flexWrap: "wrap" }}>
         {!INLINE_KINDS[item.kind] && (
           <a
             href={previewUrl(item)}

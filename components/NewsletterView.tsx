@@ -295,7 +295,7 @@ export function NewsletterView() {
             ))}
           </div>
         ) : null}
-        <div style={{ marginLeft: "auto", display: "flex", gap: 6, flexShrink: 0 }}>
+        <div style={{ marginLeft: "auto", display: "flex", gap: 6, flexWrap: "wrap", justifyContent: "flex-end", flexShrink: 1, minWidth: 0, maxWidth: "100%" }}>
           <button
             type="button"
             onClick={() => {
@@ -905,7 +905,7 @@ function NewsletterDialog({ newsletter, startConfirmingDelete, busy, error, home
                 <div style={{ flexBasis: "100%", marginBottom: 2, fontFamily: "var(--font-mono)", fontSize: 10, letterSpacing: "0.4px", color: "var(--danger)" }}>
                   {t("newsletters.deleteConfirm", { name: newsletter?.name?.trim() || t("newsletters.title") })}
                 </div>
-                <div style={{ display: "flex", gap: 8, marginLeft: "auto", flexShrink: 0 }}>
+                <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginLeft: "auto", flexShrink: 0 }}>
                   <button
                     type="button"
                     onClick={() => setConfirmingDelete(false)}
@@ -942,7 +942,7 @@ function NewsletterDialog({ newsletter, startConfirmingDelete, busy, error, home
                   </button>
                 ) : null}
 
-                <div style={{ display: "flex", gap: 8, marginLeft: "auto", flexShrink: 0 }}>
+                <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginLeft: "auto", flexShrink: 0 }}>
                   <button type="button" onClick={onCancel} style={{ ...secondaryButton, color: "var(--text-muted)" }}>
                     {t("common.cancel")}
                   </button>

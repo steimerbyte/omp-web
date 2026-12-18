@@ -102,7 +102,7 @@ export function SessionActionsMenu({
       className="session-actions-trigger"
       style={{
         display: "flex", alignItems: "center", justifyContent: "center",
-        width: 36, height: 36, padding: 0,
+        width: isMobile ? 44 : 36, height: isMobile ? 44 : 36, padding: 0,
         background: open ? "var(--bg-selected)" : "none",
         border: "none", borderTop: open ? "2px solid var(--accent)" : "2px solid transparent",
         color: open ? "var(--text)" : "var(--text-muted)",

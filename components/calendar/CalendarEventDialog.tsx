@@ -9,6 +9,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { useIsMobile } from "@/hooks/useIsMobile";
 import { useCalendarText } from "./useCalendarText";
 import { DatePickerDialog } from "./DatePickerDialog";
 import { TimePickerDialog } from "./TimePickerDialog";
@@ -225,6 +226,9 @@ export function CalendarEventDialog({
   onDelete: (id: string) => void | Promise<void>;
 }) {
   const t = useCalendarText();
+  // Schmal bekommen alle Bedienelemente mindestens die 44-px-Touchflaeche;
+  // auf dem Desktop bleibt das kompakte Formular unveraendert.
+  const isMobile = useIsMobile();
 
   const [title, setTitle] = useState(event?.title ?? "");
   const [description, setDescription] = useState(event?.description ?? "");
@@ -551,6 +555,7 @@ export function CalendarEventDialog({
     // schrumpft. Die Spalte waere dann breiter als der Dialog, und der
     // Inhalt laege ausserhalb des Fensters.
     minWidth: 0,
+    minHeight: isMobile ? 44 : undefined,
     padding: "6px 8px",
     fontSize: 12,
     fontFamily: "var(--font-mono)",
@@ -723,6 +728,8 @@ export function CalendarEventDialog({
                 display: "flex",
                 alignItems: "center",
                 gap: 7,
+                minHeight: isMobile ? 44 : undefined,
+                width: isMobile ? "100%" : undefined,
                 fontFamily: "var(--font-mono)",
                 fontSize: 10,
                 fontWeight: 500,
@@ -736,7 +743,13 @@ export function CalendarEventDialog({
                 type="checkbox"
                 checked={allDay}
                 onChange={(checkEvent) => setAllDay(checkEvent.target.checked)}
-                style={{ accentColor: "var(--accent)" }}
+                style={{
+                  accentColor: "var(--accent)",
+                  width: isMobile ? 20 : undefined,
+                  height: isMobile ? 20 : undefined,
+                  margin: isMobile ? 0 : undefined,
+                  flexShrink: isMobile ? 0 : undefined,
+                }}
               />
               {t("calendar.allDay")}
             </label>
@@ -834,8 +847,9 @@ export function CalendarEventDialog({
                       title={CALENDAR_COLOR_PRESET_LABELS[preset]}
                       onClick={() => selectPreset(preset)}
                       style={{
-                        width: 22,
-                        height: 22,
+                        width: isMobile ? 44 : 22,
+                        height: isMobile ? 44 : 22,
+                        boxSizing: isMobile ? "border-box" : undefined,
                         borderRadius: 0,
                         // `flexShrink: 0`: das Farbfeld darf nicht kleiner
                         // werden, sonst waere die Farbe nicht mehr erkennbar.
@@ -858,7 +872,9 @@ export function CalendarEventDialog({
                   aria-expanded={customOpen}
                   onClick={() => setCustomOpen((open) => !open)}
                   style={{
-                    padding: "4px 9px",
+                    minHeight: isMobile ? 44 : undefined,
+                    boxSizing: isMobile ? "border-box" : undefined,
+                    padding: isMobile ? "0 12px" : "4px 9px",
                     fontSize: 10,
                     fontFamily: "var(--font-mono)",
                     letterSpacing: "0.5px",
@@ -892,8 +908,9 @@ export function CalendarEventDialog({
                       aria-label={t("calendar.colorHex")}
                       onChange={(inputEvent) => handleNativeColor(inputEvent.target.value)}
                       style={{
-                        width: 36,
-                        height: 28,
+                        width: isMobile ? 44 : 36,
+                        height: isMobile ? 44 : 28,
+                        boxSizing: isMobile ? "border-box" : undefined,
                         flexShrink: 0,
                         padding: 2,
                         border: "1px solid var(--border)",
@@ -981,12 +998,15 @@ export function CalendarEventDialog({
               zu keinem Zeitpunkt zwei „Abbrechen"-Knoepfe. */}
           <DialogFooter
             style={{
-              marginTop: 16,
+              marginTop: isMobile ? 12 : 16,
               gap: 8,
               display: "flex",
-              flexDirection: "row",
+              // Schmal stehen die Aktionen untereinander: jede Zeile traegt
+              // 44-px-Knoepfe, statt dass Abbrechen/Speichern in einer
+              // gequetschten Zeile enden.
+              flexDirection: isMobile ? "column" : "row",
               flexWrap: "wrap",
-              alignItems: "center",
+              alignItems: isMobile ? "stretch" : "center",
               justifyContent: "flex-start",
               // Der Fuss wird nie kleiner als seine eigene Hoehe: er ist
               // der einzige Weg zu „Termin speichern".
@@ -1022,14 +1042,24 @@ export function CalendarEventDialog({
                   {t("calendar.deleteConfirm", { title: event?.title?.trim() || t("calendar.unnamed") })}
                 </div>
 
-                <div style={{ display: "flex", gap: 8, marginLeft: "auto", flexShrink: 0 }}>
+                <div
+                  style={{
+                    display: "flex",
+                    gap: 8,
+                    marginLeft: isMobile ? 0 : "auto",
+                    flexShrink: isMobile ? 1 : 0,
+                    width: isMobile ? "100%" : undefined,
+                  }}
+                >
                   <button
                     type="button"
                     onClick={handleDeleteCancel}
                     disabled={busy}
                     className="os-corner-ticks"
                     style={{
-                      height: 32,
+                      height: isMobile ? 44 : 32,
+                      flex: isMobile ? "1 1 0" : undefined,
+                      minWidth: isMobile ? 0 : undefined,
                       padding: "0 12px",
                       fontSize: 10,
                       letterSpacing: "0.5px",
@@ -1050,7 +1080,9 @@ export function CalendarEventDialog({
                     onClick={handleDeleteConfirm}
                     disabled={busy}
                     style={{
-                      height: 32,
+                      height: isMobile ? 44 : 32,
+                      flex: isMobile ? "1 1 0" : undefined,
+                      minWidth: isMobile ? 0 : undefined,
                       padding: "0 12px",
                       fontSize: 10,
                       fontWeight: 500,
@@ -1080,7 +1112,8 @@ export function CalendarEventDialog({
                     disabled={busy}
                     style={{
                       flexShrink: 0,
-                      height: 32,
+                      height: isMobile ? 44 : 32,
+                      width: isMobile ? "100%" : undefined,
                       padding: "0 12px",
                       fontSize: 10,
                       letterSpacing: "0.5px",
@@ -1099,13 +1132,24 @@ export function CalendarEventDialog({
 
                 {/* Die beiden Aktionsknöpfe bleiben zusammen: sie brechen nicht
                     zwischen Abbrechen und Speichern um. */}
-                <div style={{ display: "flex", gap: 8, marginLeft: "auto", flexShrink: 0 }}>
+                <div
+                  style={{
+                    display: "flex",
+                    gap: 8,
+                    marginLeft: isMobile ? 0 : "auto",
+                    flexShrink: isMobile ? 1 : 0,
+                    width: isMobile ? "100%" : undefined,
+                    flexWrap: isMobile ? "wrap" : undefined,
+                  }}
+                >
                   <button
                     type="button"
                     onClick={onCancel}
                     className="os-corner-ticks"
                     style={{
-                      height: 32,
+                      height: isMobile ? 44 : 32,
+                      flex: isMobile ? "1 1 0" : undefined,
+                      minWidth: isMobile ? 0 : undefined,
                       padding: "0 12px",
                       fontSize: 10,
                       letterSpacing: "0.5px",
@@ -1126,9 +1170,11 @@ export function CalendarEventDialog({
                     disabled={busy || !title.trim() || timeInvalid || dateInvalid || hexInvalid}
                     className="os-btn-primary"
                     style={{
-                      height: 34,
-                      padding: "0 16px",
-                      fontSize: 13,
+                      height: isMobile ? 44 : 34,
+                      flex: isMobile ? "1 1 0" : undefined,
+                      minWidth: isMobile ? 0 : undefined,
+                      padding: isMobile ? "0 10px" : "0 16px",
+                      fontSize: isMobile ? 12 : 13,
                       cursor: busy || !title.trim() ? "not-allowed" : "pointer",
                     }}
                   >

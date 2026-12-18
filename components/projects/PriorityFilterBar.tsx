@@ -140,6 +140,7 @@ function Chip({
   return (
     <Pressable
       onClick={onClick}
+      className="max-[900px]:min-h-[44px]"
       style={{
         display: "inline-flex",
         alignItems: "center",

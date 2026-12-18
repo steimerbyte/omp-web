@@ -23,8 +23,8 @@ test("tracks the visual viewport while the software keyboard is open", () => {
   assert.match(appShellSource, /paddingBottom: "env\(safe-area-inset-bottom\)"/);
   assert.match(appShellSource, /paddingLeft: "env\(safe-area-inset-left\)"/);
   assert.match(appShellSource, /paddingRight: "env\(safe-area-inset-right\)"/);
-  assert.match(appShellSource, /height: "calc\(36px \+ env\(safe-area-inset-top\)\)"/);
-  assert.match(appShellSource, /\/\* Right panel tab bar \*\/[\s\S]*?height: "calc\(36px \+ env\(safe-area-inset-top\)\)"/);
+  assert.match(appShellSource, /height: `calc\(\$\{topBarIconButtonSize\}px \+ env\(safe-area-inset-top\)\)`/);
+  assert.match(appShellSource, /\/\* Right panel tab bar \*\/[\s\S]*?height: `calc\(\$\{topBarIconButtonSize\}px \+ env\(safe-area-inset-top\)\)`/);
   assert.match(appShellSource, /height: "var\(--app-viewport-height, 100dvh\)"/);
   assert.match(appShellSource, /right: "env\(safe-area-inset-right\)"/);
   assert.match(viewportHookSource, /window\.visualViewport/);
@@ -47,14 +47,14 @@ test("mobile Topbar-Trigger sind 44x44 und die Topbar liegt ueber Backdrop und D
   assert.match(appShellSource, /data-mobile-sidebar-trigger="true"/);
   assert.match(appShellSource, /aria-controls="session-sidebar"[\s\S]{0,120}aria-expanded=\{mobileSidebarOpen\}/);
   assert.match(appShellSource, /data-app-topbar="true"/);
-  assert.match(appShellSource, /style=\{\{ width: 36, flexShrink: 0 \}\}/, "der 36-px-Freiraum bleibt");
+  assert.match(appShellSource, /style=\{\{ width: topBarIconButtonSize, flexShrink: 0 \}\}/, "der Freiraum folgt der Knopfgroesse (36 Desktop / 44 mobil)");
   assert.match(
     cssSource,
     /@media \(max-width: 640px\) \{[\s\S]*?\[data-app-topbar\] \{\s*z-index: 210;\s*\}/,
   );
   assert.match(
     cssSource,
-    /\.sidebar-container \{[\s\S]*?width: min\(340px, 88vw\) !important;[\s\S]*?height: calc\(100dvh - 44px - env\(safe-area-inset-top\)\);/,
+    /\.sidebar-container \{[\s\S]*?width: min\(340px, 88vw\) !important;[\s\S]*?height: calc\(var\(--app-viewport-height, 100dvh\) - 44px - env\(safe-area-inset-top\)\);/,
   );
   assert.match(
     cssSource,
@@ -85,19 +85,33 @@ test("der Menueknopf einer Baumzeile bleibt bei offenem Menue anklickbar", () =>
   );
 });
 
-test("C mobil: Splitter verschwindet, Tabs sind 36 px hoch mit 44-px-Trefferflaeche", () => {
+test("schmale Sidebar: Workspace-Kopf zweizeilig, Name und Branch-Chip lesbar", () => {
+  const marker = cssSource.indexOf("/* Schmale Sidebar (Telefon und Overlay):");
+  assert.ok(marker > 0, "der Schmal-Sidebar-Block fehlt in globals.css");
+  const narrowCss = cssSource.slice(marker);
+  assert.match(
+    narrowCss,
+    /\.sidebar-ws-head \{[^}]*display:\s*grid;[^}]*grid-template-areas:\s*"main plus close"\s*"branch branch branch";/s,
+  );
+  assert.match(narrowCss, /\.ws-actions \{\s*display:\s*contents;\s*\}/);
+  assert.match(narrowCss, /\.branch-chip \{[^}]*grid-area:\s*branch;[^}]*justify-self:\s*start;/s);
+  assert.match(narrowCss, /--sidebar-ws-head-h:\s*82px;/);
+  assert.match(cssSource, /\.sidebar-ws-head \{[^}]*flex:\s*0 0 56px;[^}]*height:\s*56px;/s, "Desktop-Kopf bleibt 56 px");
+});
+
+test("C mobil: Splitter verschwindet, Tabs sind echte 44 px hoch", () => {
   const marker = cssSource.indexOf("/* C mobil: Tabs statt Split-Pane");
   assert.ok(marker > 0, "der mobile C-Block fehlt in globals.css");
   const mobileCss = cssSource.slice(marker);
   assert.match(mobileCss, /@media \(max-width: 640px\)\s*\{/);
   assert.match(mobileCss, /\.h-splitter\s*\{\s*display:\s*none;\s*\}/, "mobile darf keine Split-Trennlinie zeigen");
   assert.match(mobileCss, /\.explorer-c \.explorer-head\s*\{[^}]*height:\s*44px;/s, "mobil ist der Explorer-Kopf 44 px hoch");
-  assert.match(mobileCss, /\.c-tabs\s*\{[^}]*display:\s*flex;[^}]*height:\s*36px;/s);
+  assert.match(mobileCss, /\.c-tabs\s*\{[^}]*display:\s*flex;[^}]*flex:\s*0 0 46px;[^}]*height:\s*44px;[^}]*box-sizing:\s*content-box;/s);
   assert.match(mobileCss, /\.c-tabs \[role="tab"\]\s*\{[^}]*height:\s*100%;/s);
-  assert.match(
+  assert.doesNotMatch(
     mobileCss,
-    /\.c-tabs \[role="tab"\]::after\s*\{[^}]*inset:\s*-4px 0;[^}]*\}/s,
-    "36 px + 2x4 px ergibt die 44-px-Trefferflaeche der Tabs",
+    /\.c-tabs \[role="tab"\]::after/,
+    "die Pseudo-Trefferflaeche entfaellt, die Buttons sind selbst 44 px hoch",
   );
   assert.doesNotMatch(sessionSidebarSource, /maxHeight:\s*"40%"/);
   assert.doesNotMatch(botsSource, /maxHeight:\s*"40%"/);

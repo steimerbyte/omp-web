@@ -2,6 +2,7 @@
 
 import { useState, type CSSProperties, type ReactNode } from "react";
 import { useI18n } from "@/hooks/useI18n";
+import { useIsMobile } from "@/hooks/useIsMobile";
 import { STATS_RANGE_OPTIONS, useStats, type StatsRange } from "@/hooks/useStats";
 import { formatTokenCount } from "@/lib/format-tokens";
 import { getFileName } from "@/lib/file-paths";
@@ -203,7 +204,9 @@ function TimeSeriesChart({
   const height = 132;
   const baseline = height - 8;
   const plot = height - 22;
-  const width = Math.max(320, series.length * 18);
+  // 240 px passt auch in einen 320-px-Viewport; laengere Reihen scrollen
+  // weiterhin waagerecht in ihrem Rahmen.
+  const width = Math.max(240, series.length * 18);
   const slot = width / series.length;
   const barWidth = Math.max(3, Math.min(9, slot * 0.28));
   const gap = 2;
@@ -348,6 +351,7 @@ function CenteredState({
 
 export function StatsView() {
   const { t, locale } = useI18n();
+  const isMobile = useIsMobile();
   const [range, setRange] = useState<StatsRange>("24h");
   const { payload, stats, tools, loading, forbidden, error, syncing, refresh } = useStats(range);
   const syncError = payload?.error ?? null;
@@ -395,7 +399,12 @@ export function StatsView() {
             data-range={option}
             aria-pressed={active}
             onClick={() => setRange(option)}
+            className="max-[900px]:min-h-[44px]"
             style={{
+              display: "inline-flex",
+              alignItems: "center",
+              justifyContent: "center",
+              minHeight: isMobile ? 44 : undefined,
               padding: "5px 11px",
               fontFamily: "var(--font-mono)",
               fontSize: 10,
@@ -599,7 +608,7 @@ export function StatsView() {
           alignItems: "center",
           gap: 12,
           flexWrap: "wrap",
-          padding: "18px 24px 14px",
+          padding: isMobile ? "14px 16px 12px" : "18px 24px 14px",
           background: "var(--bg-subtle)",
           borderBottom: "1px solid var(--border)",
           flexShrink: 0,
@@ -638,7 +647,7 @@ export function StatsView() {
         <div
           role="alert"
           style={{
-            margin: "12px 24px 0",
+            margin: isMobile ? "12px 16px 0" : "12px 24px 0",
             padding: "8px 12px",
             fontFamily: "var(--font-mono)",
             fontSize: 10.5,
@@ -653,7 +662,7 @@ export function StatsView() {
         </div>
       ) : null}
 
-      <div style={{ padding: "12px 24px 24px", display: "flex", flexDirection: "column", flex: 1, minHeight: 0 }}>
+      <div style={{ padding: isMobile ? "12px 16px 20px" : "12px 24px 24px", display: "flex", flexDirection: "column", flex: 1, minHeight: 0 }}>
         {content}
       </div>
     </div>

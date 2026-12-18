@@ -27,6 +27,7 @@ import { FrontmatterCard } from "./FrontmatterCard";
 import type { GitFileDiffResponse } from "@/lib/git-types";
 import { Skeleton } from "./motion/Skeleton";
 import { useI18n } from "@/hooks/useI18n";
+import { useIsMobile } from "@/hooks/useIsMobile";
 import dynamic from "next/dynamic";
 
 /**
@@ -637,6 +638,7 @@ export function FileViewer({ filePath, cwd, sourceSessionId, onOpenFile, onMenti
 function TextFileViewer({ filePath, cwd, sourceSessionId, onOpenFile, onMentionLines, onAtMention, gitRefreshKey, initialDisplayMode }: Props) {
   const { isDark } = useTheme();
   const { t } = useI18n();
+  const isMobile = useIsMobile();
   const [data, setData] = useState<FileData | null>(null);
   const [gitDiff, setGitDiff] = useState<GitFileDiffResponse | null>(null);
   const [gitDiffLoading, setGitDiffLoading] = useState(false);
@@ -1101,7 +1103,7 @@ function TextFileViewer({ filePath, cwd, sourceSessionId, onOpenFile, onMentionL
         ) : isMarkdown && effectiveDisplayMode === "preview" ? (
           <div
             className="markdown-body markdown-file-preview"
-            style={{ padding: "24px 32px" }}
+            style={{ padding: isMobile ? 16 : "24px 32px" }}
           >
             {frontmatter?.data && <FrontmatterCard data={frontmatter.data} />}
             <ReactMarkdown
@@ -1191,7 +1193,7 @@ function TextFileViewer({ filePath, cwd, sourceSessionId, onOpenFile, onMentionL
                       setEditConflict(null);
                       setEditError(null);
                     }}
-                    className="file-viewer-icon-button"
+                    className="file-viewer-icon-button max-sm:min-h-[44px]"
                     style={{ padding: "2px 10px", height: 22, fontSize: 11, borderRadius: 0, flex: "0 0 auto" }}
                   >
                     Reload from disk

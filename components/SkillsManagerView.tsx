@@ -361,8 +361,8 @@ export function SkillsManagerView({
             title={dirty ? t("skills.dirty") : t("skills.reload")}
             aria-label={t("skills.reload")}
             style={{
-              width: 28,
-              height: 28,
+              width: isMobile ? 44 : 28,
+              height: isMobile ? 44 : 28,
               fontFamily: "var(--font-mono)",
               borderRadius: 0,
               border: "1px solid var(--border)",
@@ -380,7 +380,7 @@ export function SkillsManagerView({
             disabled={!data || !canStartChat}
             title={canStartChat ? t("skills.new") : t("skills.needProject")}
             style={{
-              height: 30,
+              minHeight: isMobile ? 44 : 30,
               padding: "0 14px",
               borderRadius: 0,
               border: canStartChat ? "none" : "1px solid var(--border)",
@@ -518,7 +518,7 @@ export function SkillsManagerView({
             <div style={{ fontSize: 12, color: "var(--text-muted)" }}>{t("i18n.loading")}</div>
           ) : detail ? (
             <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-              <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 12 }}>
+              <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", flexWrap: "wrap", gap: 12 }}>
                 <div style={{ minWidth: 0 }}>
                   <h2
                     style={{
@@ -551,7 +551,7 @@ export function SkillsManagerView({
                     )}
                   </div>
                 </div>
-                <div style={{ display: "flex", gap: 8, flexShrink: 0 }}>
+                <div style={{ display: "flex", gap: 8, flexWrap: "wrap", justifyContent: "flex-end", flexShrink: 0 }}>
                   <button
                     type="button"
                     onClick={() => onEditWithAi(buildSkillEditPrompt(locale, detail.skill.filePath))}
@@ -559,6 +559,7 @@ export function SkillsManagerView({
                     title={canStartChat ? t("skills.editWithAi") : t("skills.needProject")}
                     style={{
                       ...smallButton,
+                      minHeight: isMobile ? 44 : undefined,
                       color: canStartChat ? "var(--text)" : "var(--text-dim)",
                       textDecoration: canStartChat ? "underline" : "none",
                       textUnderlineOffset: 3,
@@ -574,7 +575,7 @@ export function SkillsManagerView({
                       setDeleteError(null);
                       setDeleteOpen(true);
                     }}
-                    style={{ ...smallButton, color: "var(--danger)" }}
+                    style={{ ...smallButton, minHeight: isMobile ? 44 : undefined, color: "var(--danger)" }}
                   >
                     {t("skills.delete")}
                   </button>
@@ -649,6 +650,7 @@ export function SkillsManagerView({
                   disabled={!dirty || saving}
                   style={{
                     ...primaryButton,
+                    minHeight: isMobile ? 44 : undefined,
                     opacity: !dirty || saving ? 0.5 : 1,
                     cursor: !dirty || saving ? "not-allowed" : "pointer",
                   }}
@@ -665,6 +667,7 @@ export function SkillsManagerView({
                   disabled={!dirty || saving}
                   style={{
                     ...smallButton,
+                    minHeight: isMobile ? 44 : undefined,
                     opacity: !dirty || saving ? 0.5 : 1,
                     cursor: !dirty || saving ? "not-allowed" : "pointer",
                   }}
@@ -705,7 +708,7 @@ export function SkillsManagerView({
             overlayStyle={{ background: "rgba(0,0,0,0.45)" }}
             style={{
               width: 420,
-              maxWidth: "100%",
+              maxWidth: "calc(100vw - 32px)",
               background: "var(--bg)",
               border: "1px solid var(--border-strong)",
               borderRadius: 0,
@@ -732,7 +735,7 @@ export function SkillsManagerView({
                 autoFocus
                 onClick={() => setDeleteOpen(false)}
                 disabled={deleting}
-                style={smallButton}
+                style={{ ...smallButton, minHeight: isMobile ? 44 : undefined }}
               >
                 {t("common.cancel")}
               </button>
@@ -741,7 +744,7 @@ export function SkillsManagerView({
                 onClick={() => void confirmDelete()}
                 disabled={deleting}
                 style={{
-                  height: 30,
+                  minHeight: isMobile ? 44 : 30,
                   padding: "0 12px",
                   borderRadius: 0,
                   border: "1px solid color-mix(in srgb, var(--danger) 45%, transparent)",

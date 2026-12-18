@@ -259,7 +259,13 @@ export function BranchNavigator({ tree, activeLeafId, onLeafChange, inline, cont
     if (!anchor) return;
     const update = () => {
       const rect = anchor.getBoundingClientRect();
-      setDropdownPos({ top: rect.bottom, left: rect.left, width: rect.width });
+      // Das Panel ist mindestens 220 px breit (siehe minWidth unten); der
+      // linke Rand wird an den Viewport geklemmt, damit es rechts nicht
+      // herausragt, wenn der kompakte Ausloeser am Rand sitzt.
+      const minPanelWidth = 220;
+      const viewportWidth = window.innerWidth || 1024;
+      const left = Math.max(8, Math.min(rect.left, viewportWidth - minPanelWidth - 8));
+      setDropdownPos({ top: rect.bottom, left, width: rect.width });
     };
     update();
     const ro = new ResizeObserver(update);
@@ -336,6 +342,8 @@ export function BranchNavigator({ tree, activeLeafId, onLeafChange, inline, cont
             top: dropdownPos.top,
             left: dropdownPos.left,
             width: dropdownPos.width,
+            minWidth: 220,
+            maxWidth: "calc(100vw - 16px)",
             background: "var(--bg-panel)",
             border: "1px solid var(--border)",
             borderTop: "none",

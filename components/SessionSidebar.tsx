@@ -439,6 +439,18 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
   /* Das Projektmenue haengt am `body` (siehe unten), also braucht es seine
      Lage in Fensterkoordinaten statt einer Position im Zeilenfluss. */
   const [projectMenuPosition, setProjectMenuPosition] = useState({ top: 0, left: 0 });
+  /* Mobil wird das Menue (max. 360 px hoch) an der Unterkante geklemmt, damit
+     es auch bei einer Projektzeile am Drawer-Ende nicht aus dem Viewport
+     laeuft; `maxHeight` im Menue-Stil macht den Rest scrollbar. */
+  const placeProjectMenu = (rect: DOMRect) => {
+    const width = Math.min(260, window.innerWidth - 24);
+    const below = Math.round(rect.bottom) + 4;
+    const maxHeight = Math.min(360, window.innerHeight - 16);
+    setProjectMenuPosition({
+      top: isMobile ? Math.min(below, Math.max(8, window.innerHeight - maxHeight - 8)) : below,
+      left: Math.round(Math.max(8, Math.min(window.innerWidth - width - 8, rect.right - width))),
+    });
+  };
   const [removedProjects, setRemovedProjects] = useState<Set<string>>(() => new Set());
   const [wtFilter, setWtFilter] = useState("");
   const [customPathOpen, setCustomPathOpen] = useState(false);
@@ -1279,10 +1291,16 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
   }, []);
 
   const openWsMenu = () => {
-    const rect = sidebarRootRef.current?.getBoundingClientRect();
+    const root = sidebarRootRef.current;
+    const rect = root?.getBoundingClientRect();
+    const headRect = root?.querySelector<HTMLElement>(".sidebar-ws-head")?.getBoundingClientRect();
+    // Der Kopf ist Desktop 56 px hoch, in der schmalen Sidebar zweizeilig
+    // (71/82 px). Layoutlose Testumgebungen melden kleine Fake-Rechtecke;
+    // erst ab der realen Mindesthoehe gilt der gemessene Wert.
+    const headHeight = headRect && headRect.height >= 56 ? headRect.height : 56;
     setWsMenuPosition({
       left: rect ? Math.round(rect.left) + 8 : 8,
-      top: rect ? Math.round(rect.top) + 56 : 56,
+      top: rect ? Math.round(rect.top + headHeight) : 56,
       width: rect ? Math.max(0, Math.round(rect.width) - 16) : 0,
     });
     setWsMenuOpen(true);
@@ -1310,13 +1328,7 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
     const matchingRow = Array.from(rows ?? []).find((element) => element.dataset.project === selectedProject);
     const actionsButton = matchingRow?.querySelector<HTMLElement>("[data-project-action]") ?? null;
     const rect = actionsButton?.getBoundingClientRect();
-    const width = Math.min(260, window.innerWidth - 24);
-    if (rect) {
-      setProjectMenuPosition({
-        top: Math.round(rect.bottom) + 4,
-        left: Math.round(Math.max(8, Math.min(window.innerWidth - width - 8, rect.right - width))),
-      });
-    }
+    if (rect) placeProjectMenu(rect);
     setProjectMenuOpen(selectedProject);
     setWtDropdownOpen(true);
     setWtNewOpen(true);
@@ -1430,6 +1442,7 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
       return (
         <button
           type="button"
+          className="sidebar-show-more"
           onClick={() => toggleProjectExpanded(row.project)}
           style={{
             display: "block",
@@ -1904,6 +1917,10 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
           stickyHeader
         />
 
+        {/* Eigene Sektion, damit ihr Sticky-Strip beim Scrollen vom
+            Archiv-Abschnitt herausgeschoben wird statt sich mit ihm zu
+            überlagern (D4/D8). */}
+        <section className="sidebar-section">
         <div className="sidebar-plate-strip">
           <h2 className="os-eyebrow" style={{ margin: 0, flex: "0 0 auto", lineHeight: 1.2 }}>
             {t("sidebar.projects")}
@@ -2026,9 +2043,9 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
-                    width: 22,
+                    width: isMobile ? 44 : 22,
                     height: projectRowHeight,
-                    marginLeft: 2,
+                    marginLeft: isMobile ? 0 : 2,
                     padding: 0,
                     border: "none",
                     background: "transparent",
@@ -2148,12 +2165,7 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
                         /* `position: fixed` unter dem Portal: rechte Kante an der
                            Knopfkante, aber in den Viewport geklemmt — sonst
                            steht das 260-px-Panel links 10 px ausserhalb. */
-                        const rect = event.currentTarget.getBoundingClientRect();
-                        const width = Math.min(260, window.innerWidth - 24);
-                        setProjectMenuPosition({
-                          top: Math.round(rect.bottom) + 4,
-                          left: Math.round(Math.max(8, Math.min(window.innerWidth - width - 8, rect.right - width))),
-                        });
+                        placeProjectMenu(event.currentTarget.getBoundingClientRect());
                         setProjectMenuOpen(nextOpen);
                         setWtDropdownOpen(false);
                         setWtNewOpen(false);
@@ -2207,6 +2219,13 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
                         borderRadius: "var(--radius-panel)",
                         boxSizing: "border-box",
                         overflow: "hidden",
+                        ...(isMobile
+                          ? {
+                              maxHeight: "min(360px, calc(100dvh - 16px))",
+                              overflowY: "auto" as const,
+                              overscrollBehavior: "contain" as const,
+                            }
+                          : {}),
                       }}
                     >
                       {showWorktreeSwitcher && worktreeState && (
@@ -2538,6 +2557,7 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
           })
         )}
         </div>
+        </section>
 
         <ArchivedSessionsSection
           refreshKey={archiveRefreshKey}
@@ -3045,7 +3065,7 @@ function SessionItem({
               onClick={handleDeleteConfirm}
               style={{
                 display: "flex", alignItems: "center", justifyContent: "center", gap: 4,
-                height: 30, padding: "0 11px",
+                height: rowHeight >= 44 ? 44 : 30, padding: "0 11px",
                 background: "var(--danger)", border: "none",
                 borderRadius: "var(--radius-control)", color: "var(--bg)",
                 cursor: "pointer", fontSize: 12, fontWeight: 600,
@@ -3064,7 +3084,7 @@ function SessionItem({
               onClick={handleDeleteCancel}
               style={{
                 display: "flex", alignItems: "center", justifyContent: "center",
-                height: 30, padding: "0 11px",
+                height: rowHeight >= 44 ? 44 : 30, padding: "0 11px",
                 background: "var(--bg)", border: "1px solid var(--border)",
                 borderRadius: "var(--radius-control)", color: "var(--text-muted)",
                 cursor: "pointer", fontSize: 12, fontWeight: 500,
@@ -3155,7 +3175,7 @@ function SessionItem({
               title={collapsed ? t("sidebar.expandForks") : t("sidebar.collapseForks")}
               style={{
                 display: "flex", alignItems: "center", justifyContent: "center",
-                width: 20, height: 20, padding: 0, flexShrink: 0,
+                width: rowHeight >= 44 ? 44 : 20, height: rowHeight >= 44 ? 44 : 20, padding: 0, flexShrink: 0,
                 background: "none", border: "none",
                 color: "var(--text-muted)", cursor: "pointer",
                 transform: collapsed ? "rotate(-90deg)" : "none",

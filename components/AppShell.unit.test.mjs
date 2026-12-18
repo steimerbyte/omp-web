@@ -370,6 +370,8 @@ test("the mobile nav toggle stays the first item in the top bar and in the rail 
   await settle(150);
   const mobileBar = mobile.container.querySelector('[data-testid="topbar-scroll"]');
   assert.ok(mobileBar, "the top bar is missing");
+  assert.equal(mobileBar.style.borderBottom, "", "kein Rahmen, der die Inhaltshoehe auf 43 px drueckt");
+  assert.match(mobileBar.style.boxShadow, /inset 0 -1px 0/, "die untere Kante liegt als Inset-Schatten im Streifen");
   const mobileToggle = mobileBar.firstElementChild;
   // Decision A: the first top-bar item on mobile is the 3x3-grid toggle,
   // not the sidebar drawer. Nothing may sort itself in front of it: with

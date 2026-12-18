@@ -79,7 +79,7 @@ function createMatchMedia(initialWidth, initialHeight) {
 
   return {
     matchMedia: (query) => list(query),
-    setViewport(nextWidth, nextHeight) {
+    setViewport(nextWidth, nextHeight, { notify = true } = {}) {
       const changed = [];
       for (const [query, entry] of lists) {
         const after = evaluate(query, nextWidth, nextHeight);
@@ -88,6 +88,7 @@ function createMatchMedia(initialWidth, initialHeight) {
       width = nextWidth;
       height = nextHeight;
       for (const query of lists.keys()) matches.set(query, evaluate(query));
+      if (!notify) return;
       for (const entry of changed) {
         for (const callback of [...entry.listeners]) {
           callback({ matches: entry.matches, media: entry.media });
@@ -306,6 +307,86 @@ test("ein Wechsel auf mobil schliesst und zurueck auf Desktop liest wieder den S
   });
   assert.equal(view.state.mode, "fixed");
   assert.equal(view.state.sidebarOpen, true, "zurueck auf Desktop gilt der gespeicherte Zustand");
+  await view.unmount();
+});
+
+test("Drehung aus mobil (<=640) in den Overlay-Modus oeffnet die Sidebar nicht automatisch", async () => {
+  media = createMatchMedia(390, 844);
+  storage = createStorage();
+  const view = await mountHook();
+  assert.equal(view.state.mode, "mobile");
+  assert.equal(view.state.sidebarOpen, false);
+
+  await act(async () => {
+    media.setViewport(844, 390);
+  });
+  assert.equal(view.state.mode, "overlay");
+  assert.equal(view.state.sidebarOpen, false, "aus mobil darf Overlay nicht ungefragt aufgehen");
+  assert.deepEqual(storage.calls.writes, [], "die Drehung schreibt nicht in den Speicher");
+
+  await view.run((api) => api.toggleSidebar());
+  assert.equal(view.state.sidebarOpen, true, "der Rail-Toggle oeffnet das Overlay danach");
+  assert.equal(storage.values.get("omp-web:sidebar-open"), "true");
+
+  await act(async () => {
+    media.setViewport(390, 844);
+  });
+  assert.equal(view.state.mode, "mobile");
+  assert.equal(view.state.sidebarOpen, false);
+
+  await act(async () => {
+    media.setViewport(844, 390);
+  });
+  assert.equal(view.state.mode, "overlay");
+  assert.equal(view.state.sidebarOpen, false, "jede Rueckkehr aus mobil bleibt zugesperrt");
+  await view.unmount();
+});
+
+test("Rotation + sofortiger Toggle oeffnet die Sidebar, auch ohne vorherigen Snapshot", async () => {
+  media = createMatchMedia(390, 844);
+  storage = createStorage();
+  const view = await mountHook();
+  assert.equal(view.state.mode, "mobile");
+  assert.equal(view.state.sidebarOpen, false);
+
+  // Der Viewport ist bereits im Overlay, der Media-Change-Listener steht aber
+  // noch aus (Browser-Ereignis asynchron): Toggle muss trotzdem oeffnen.
+  media.setViewport(844, 390, { notify: false });
+  assert.deepEqual(storage.calls.writes, [], "der stille Wechsel schreibt nicht in den Speicher");
+  await view.run((api) => api.toggleSidebar());
+  assert.equal(view.state.mode, "overlay");
+  assert.equal(view.state.sidebarOpen, true, "Toggle direkt nach der Drehung oeffnet");
+  assert.deepEqual(storage.calls.writes.at(-1), ["omp-web:sidebar-open", "true"]);
+  assert.equal(storage.values.get("omp-web:sidebar-open"), "true");
+  await view.unmount();
+});
+
+test("Rotation + Toggle im selben Task oeffnet die Sidebar", async () => {
+  media = createMatchMedia(390, 844);
+  storage = createStorage();
+  const view = await mountHook();
+  await act(async () => {
+    media.setViewport(844, 390);
+    view.state.toggleSidebar();
+  });
+  assert.equal(view.state.mode, "overlay");
+  assert.equal(view.state.sidebarOpen, true);
+  assert.deepEqual(storage.calls.writes.at(-1), ["omp-web:sidebar-open", "true"]);
+  await view.unmount();
+});
+
+test("Drehung aus mobil auf Desktop-Fixmodus >=1081 liest den Speicher wie bisher", async () => {
+  media = createMatchMedia(390, 844);
+  storage = createStorage();
+  const view = await mountHook();
+  assert.equal(view.state.mode, "mobile");
+  assert.equal(view.state.sidebarOpen, false);
+
+  await act(async () => {
+    media.setViewport(1440, 900);
+  });
+  assert.equal(view.state.mode, "fixed");
+  assert.equal(view.state.sidebarOpen, true, "fixed bleibt beim gespeicherten Default offen");
   await view.unmount();
 });
 

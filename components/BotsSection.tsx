@@ -207,6 +207,7 @@ export function BotsSection({ sessions, onSelectSession, onNewSession, stickyHea
             justifyContent: "center",
             width: 24,
             height: 24,
+            boxSizing: "content-box",
             padding: 0,
             border: "1px solid var(--border)",
             borderRadius: 0,

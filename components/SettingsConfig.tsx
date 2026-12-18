@@ -617,7 +617,7 @@ function McpSettings({ cwd, sessionId, onReloaded }: { cwd?: string | null; sess
                       {error && <div className={styles.error}>{error}</div>}
                       <div className={styles.saveState}>{server.source?.path ?? currentScope?.path}</div>
                     </div>
-                    {server.editable !== false && <button type="button" className="os-btn-primary" style={{ height: 34 }} disabled={saving} onClick={() => void save()}>{saving ? "Saving…" : "Save MCP"}</button>}
+                    {server.editable !== false && <button type="button" className="os-btn-primary" disabled={saving} onClick={() => void save()}>{saving ? "Saving…" : "Save MCP"}</button>}
                   </div>
                 </>
               ) : <div className={styles.empty}>Add or select an MCP server.</div>}

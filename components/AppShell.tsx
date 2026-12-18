@@ -349,6 +349,9 @@ export function AppShell() {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [rightPanelOpen, setRightPanelOpen] = useState(false);
   const [mobileSidebarReady, setMobileSidebarReady] = useState(false);
+  // Topbar-Werkzeuge und der feste Datei-Panel-Knopf teilen sich die Groesse:
+  // Desktop 36, mobil 44 (Touch-Ziel, DESIGN D3/A11).
+  const topBarIconButtonSize = isMobile ? MOBILE_TOP_BAR_ICON_BUTTON_SIZE : TOP_BAR_ICON_BUTTON_SIZE;
   const isMobileMode = sidebarMode === "mobile";
   const dialogMode = sidebarMode !== "fixed";
   const sidebarVisible = isMobileMode ? mobileSidebarOpen : persistedSidebarOpen;
@@ -699,15 +702,15 @@ export function AppShell() {
     const max = bar.scrollWidth - bar.clientWidth;
     const left = bar.scrollLeft > 0;
     const right = max > 1 && bar.scrollLeft < max - 1;
-    // Der feste Panel-Knopf (36 px) liegt nur ueber der Leiste, wenn die Leiste
+    // Der feste Panel-Knopf liegt nur ueber der Leiste, wenn die Leiste
     // bis an den Fensterrand reicht; mit offenem Datei-Panel endet sie davor.
-    const insetRight = bar.getBoundingClientRect().right > window.innerWidth - 36 ? 36 : 0;
+    const insetRight = bar.getBoundingClientRect().right > window.innerWidth - topBarIconButtonSize ? topBarIconButtonSize : 0;
     setBarFade((current) => (
       current.left === left && current.right === right && current.insetRight === insetRight
         ? current
         : { left, right, insetRight }
     ));
-  }, []);
+  }, [topBarIconButtonSize]);
   // Bei jedem Render nachmessen: die Inhaltsbreite aendert sich mit der
   // Session (History/Auto-Name/Branches tauchen auf), nicht nur beim Rollen.
   // Im naechsten Frame, nicht waehrend des Commits: `scrollWidth`/`clientWidth`
@@ -801,6 +804,19 @@ export function AppShell() {
     if (isMobile) { setActiveTopPanel(null); setMobileNavOpen(false); }
     toggleSidebarVisible();
   }, [isMobile, toggleSidebarVisible]);
+
+  // Drawer und Navigations-Grid sind zwei Overlays auf derselben Flaeche:
+  // das Grid liegt im Topbar-Stapel (210) ueber dem Drawer (200) und wuerde
+  // ihn sonst verdecken. Sie schliessen sich deshalb gegenseitig.
+  useEffect(() => {
+    if (!mobileSidebarOpen) return;
+    setMobileNavOpen(false);
+    setActiveTopPanel(null);
+  }, [mobileSidebarOpen]);
+  useEffect(() => {
+    if (!mobileNavOpen) return;
+    setMobileSidebarOpen(false);
+  }, [mobileNavOpen]);
 
   useEffect(() => {
     if (!activeTopPanel || !topBarRef.current) return;
@@ -1702,13 +1718,16 @@ export function AppShell() {
             Inhalt bei 390px bzw. 508px Breite. Statt Werkzeuge zu verstecken
             oder Text abzuschneiden, rollt die Zeile waagerecht — jedes Ziel
             bleibt erreichbar, nichts wird abgeschnitten. `overflowY: hidden`
-            haelt den 36px hohen Streifen flach. */}
+            haelt den 44px (mobil) / 48px (Desktop) hohen Streifen flach; die
+            44-px-Touchziele vergroessern den Scroll bewusst, statt Werkzeuge
+            zu verstecken. Die untere Kante ist ein Inset-Schatten statt eines
+            Rahmens, damit die Inhaltshoehe echte 44/48 px bleibt. */}
         <div
           data-topbar-fade={barFade.left && barFade.right ? "both" : barFade.left ? "left" : barFade.right ? "right" : "none"}
           data-app-topbar="true"
           style={{ position: "relative", flexShrink: 0 }}
         >
-        <div data-testid="topbar-scroll" ref={topBarRef} style={{ display: "flex", alignItems: "center", flexShrink: 0, overflowX: "auto", overflowY: "hidden", scrollbarWidth: "none", borderBottom: "1px solid var(--border)", height: `calc(${isMobile ? 44 : 48}px + env(safe-area-inset-top))`, paddingTop: "env(safe-area-inset-top)", background: "var(--bg-panel)" }}>
+        <div data-testid="topbar-scroll" ref={topBarRef} style={{ display: "flex", alignItems: "center", flexShrink: 0, overflowX: "auto", overflowY: "hidden", scrollbarWidth: "none", boxShadow: "inset 0 -1px 0 var(--border)", height: `calc(${isMobile ? 44 : 48}px + env(safe-area-inset-top))`, paddingTop: "env(safe-area-inset-top)", background: "var(--bg-panel)" }}>
           {/* Auf dem Desktop lebt dieser Schalter in der Randleiste; hier
               bleibt er nur auf dem Telefon, wo die Leiste selbst im Schubfach
               liegt und sich sonst nicht schliessen liesse. */}
@@ -1835,7 +1854,7 @@ export function AppShell() {
             aria-label={translate(themeLabelKey)}
             style={{
               display: "flex", alignItems: "center", justifyContent: "center",
-              width: TOP_BAR_ICON_BUTTON_SIZE, height: TOP_BAR_ICON_BUTTON_SIZE, padding: 0,
+              width: topBarIconButtonSize, height: topBarIconButtonSize, padding: 0,
               background: "none", border: "none", borderRight: "1px solid var(--border)",
               color: "var(--text-muted)", cursor: "pointer", flexShrink: 0, transition: HOVER_TRANSITION,
             }}
@@ -1873,7 +1892,7 @@ export function AppShell() {
              aria-pressed={activeTopPanel === "language"}
              style={{
                display: "flex", alignItems: "center", justifyContent: "center",
-               width: TOP_BAR_ICON_BUTTON_SIZE, height: TOP_BAR_ICON_BUTTON_SIZE, padding: 0,
+               width: topBarIconButtonSize, height: topBarIconButtonSize, padding: 0,
                background: activeTopPanel === "language" ? "var(--bg-selected)" : "none",
                border: "none", borderRight: "1px solid var(--border)",
                color: activeTopPanel === "language" ? "var(--text)" : "var(--text-muted)",
@@ -2108,12 +2127,13 @@ export function AppShell() {
               </button>
             );
           })()}
-          {/* 36 px Freiraum am Ende: der feste Panel-Knopf (36×36, z-index 300)
-              liegt ueber dem rechten Rand der Leiste. Ohne diesen Platz bleibt
-              das letzte Werkzeug bei maxScroll halb unter ihm (gemessen: 1,1 px
-              tappbar). Ein echtes Element, keine Padding-Regel, damit die
-              Abdunklung und die Rollgeometrie dieselbe Breite sehen. */}
-          <div aria-hidden="true" data-testid="topbar-clearance" style={{ width: 36, flexShrink: 0 }} />
+          {/* Freiraum am Ende: der feste Panel-Knopf (`topBarIconButtonSize`,
+              z-index 300) liegt ueber dem rechten Rand der Leiste. Ohne diesen
+              Platz bleibt das letzte Werkzeug bei maxScroll halb unter ihm
+              (gemessen: 1,1 px tappbar). Ein echtes Element, keine
+              Padding-Regel, damit die Abdunklung und die Rollgeometrie
+              dieselbe Breite sehen. */}
+          <div aria-hidden="true" data-testid="topbar-clearance" style={{ width: topBarIconButtonSize, flexShrink: 0 }} />
           {/* Top panel dropdown — shared, only one active at a time */}
           {activeTopPanel && topPanelPos && (
             <div style={{
@@ -2151,7 +2171,7 @@ export function AppShell() {
                       aria-checked={locale === plugin.id}
                       style={{
                         display: "flex", alignItems: "center",
-                        width: "100%", height: 34, padding: "0 10px",
+                        width: "100%", height: isMobile ? 44 : 34, padding: "0 10px",
                         border: "none", borderRadius: 0,
                         background: locale === plugin.id ? "var(--bg-selected)" : "transparent",
                         color: "var(--text)", cursor: "pointer", textAlign: "left", fontSize: 12,
@@ -2288,9 +2308,9 @@ export function AppShell() {
                             display: "inline-flex",
                             alignItems: "center",
                             justifyContent: "center",
-                            width: 22,
-                            height: 22,
-                            marginTop: -2,
+                            width: isMobile ? 44 : 22,
+                            height: isMobile ? 44 : 22,
+                            marginTop: isMobile ? -8 : -2,
                             color: copied ? "var(--accent)" : "var(--text-dim)",
                             background: "transparent",
                             border: "1px solid var(--border)",
@@ -2401,8 +2421,8 @@ export function AppShell() {
               alignItems: "center",
               gap: 8,
               width: "100%",
-              height: 26,
-              padding: "0 20px",
+              height: isMobile ? 44 : 26,
+              padding: isMobile ? "0 14px" : "0 20px",
               background: "color-mix(in srgb, var(--warning) 5%, transparent)",
               border: "none",
               borderBottom: "1px solid color-mix(in srgb, var(--warning) 16%, transparent)",
@@ -2449,8 +2469,8 @@ export function AppShell() {
         <div
           aria-hidden="true"
           style={{
-            // 36 px Abstand: dort beginnt der feste Panel-Knopf, die Abdunklung
-            // endet an seiner Kante statt unter ihm.
+            // Abstand = Breite des festen Panel-Knopfs: dort beginnt er, die
+            // Abdunklung endet an seiner Kante statt unter ihm.
             position: "absolute", top: 0, bottom: 0, right: barFade.insetRight, width: 18,
             pointerEvents: "none", zIndex: 1,
             background: "linear-gradient(to left, var(--bg-panel), transparent)",
@@ -2603,15 +2623,15 @@ export function AppShell() {
           display: "flex",
           alignItems: "center",
           flexShrink: 0,
-          height: "calc(36px + env(safe-area-inset-top))",
+          height: `calc(${topBarIconButtonSize}px + env(safe-area-inset-top))`,
           paddingTop: "env(safe-area-inset-top)",
-          // Der feste Datei-Panel-Knopf (36×36, z-index 300) sitzt am
-          // Fensterrand, und das Panel endet dort ebenfalls: ohne diesen Rand
-          // rollt der letzte Tab samt Schliessen-Knopf unter den Knopf
-          // (gemessen: Leiste endet bei 390, Knopf beginnt bei 354). Der Rand
-          // liegt am Header, nicht im Scroller, damit kein Tab je darunter
-          // rollen kann.
-          paddingRight: 36,
+          // Der feste Datei-Panel-Knopf (`topBarIconButtonSize`, z-index 300)
+          // sitzt am Fensterrand, und das Panel endet dort ebenfalls: ohne
+          // diesen Rand rollt der letzte Tab samt Schliessen-Knopf unter den
+          // Knopf (gemessen: Leiste endet bei 390, Knopf beginnt bei 354).
+          // Der Rand liegt am Header, nicht im Scroller, damit kein Tab je
+          // darunter rollen kann. Mobil ist auch die Tab-Leiste 44 px hoch.
+          paddingRight: topBarIconButtonSize,
           background: "var(--bg-panel)",
           borderBottom: "1px solid var(--border)",
         }}>
@@ -2666,7 +2686,17 @@ export function AppShell() {
     </div>
     {/* File panel toggle — always visible at top-right */}
     <Pressable
-      onClick={() => setRightPanelOpen((v) => !v)}
+      onClick={() => {
+        setRightPanelOpen((v) => !v);
+        // Mobil ist das Datei-Panel ein Vollbild-Overlay (250) ueber dem
+        // Drawer (200) und dem Grid; sie duerfen nicht offen darunter
+        // zurueckbleiben.
+        if (isMobile) {
+          setMobileSidebarOpen(false);
+          setMobileNavOpen(false);
+          setActiveTopPanel(null);
+        }
+      }}
       tint
       className="os-corner-ticks"
        aria-controls="file-panel"
@@ -2676,7 +2706,7 @@ export function AppShell() {
       style={{
         position: "fixed", top: "env(safe-area-inset-top)", right: "env(safe-area-inset-right)", zIndex: 300,
         display: "flex", alignItems: "center", justifyContent: "center",
-        width: 36, height: 36, padding: 0,
+        width: topBarIconButtonSize, height: topBarIconButtonSize, padding: 0,
         background: "var(--bg-panel)", border: "none", borderLeft: "1px solid var(--border)", borderBottom: "1px solid var(--border)",
         color: rightPanelOpen ? "var(--text)" : "var(--text-muted)",
         cursor: "pointer", transition: HOVER_TRANSITION,

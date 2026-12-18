@@ -510,6 +510,7 @@ function DismissButton({ onClick, title }: { onClick: () => void; title: string 
       onClick={onClick}
       title={title}
       aria-label={title}
+      className="max-sm:min-w-[44px] max-sm:min-h-[44px]"
       style={{ width: 24, height: 24, padding: 0, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, border: "none", borderRadius: 0, background: "none", color: "var(--text-dim)", cursor: "pointer" }}
       onMouseEnter={(event) => { event.currentTarget.style.color = "var(--text-muted)"; event.currentTarget.style.background = "var(--bg-hover)"; }}
       onMouseLeave={(event) => { event.currentTarget.style.color = "var(--text-dim)"; event.currentTarget.style.background = "none"; }}
@@ -549,6 +550,7 @@ interface FileMeta {
  * eigener `document`-Listener entfaellt damit.
  */
 function PropertiesDialog({ target, onClose, t }: { target: SelectionEntry; onClose: () => void; t: Translate }) {
+  const isMobile = useIsMobile();
   const [meta, setMeta] = useState<FileMeta | null>(null);
   const [itemCount, setItemCount] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -661,7 +663,7 @@ function PropertiesDialog({ target, onClose, t }: { target: SelectionEntry; onCl
             type="button"
             onClick={onClose}
             style={{
-              height: 24,
+              height: isMobile ? 44 : 24,
               padding: "0 10px",
               border: "1px solid var(--border)",
               borderRadius: 0,
@@ -1195,9 +1197,10 @@ const TOOLBAR_BUTTON_STYLE: React.CSSProperties = {
  * und ein schrumpfender Knopf wird unantiklickbar. Der Pfad daneben gibt
  * Fläche ab (`flex: 1`, `minWidth: 0`), nicht die Knöpfe.
  */
-function navButtonStyle(enabled: boolean): React.CSSProperties {
+function navButtonStyle(enabled: boolean, touch = false): React.CSSProperties {
   return {
     ...TOOLBAR_BUTTON_STYLE,
+    ...(touch ? { width: 44, height: 44 } : null),
     color: enabled ? "var(--text-muted)" : "var(--text-dim)",
     cursor: enabled ? "pointer" : "default",
     opacity: enabled ? 1 : 0.45,
@@ -1235,6 +1238,8 @@ function ExplorerToolbar({
   // Feld raeumt `onBlur` den Entwurf, bevor der Submit-Handler ihn liest.
   const [draftOpen, setDraftOpen] = useState(false);
   const draftInputRef = useRef<HTMLInputElement>(null);
+  const isMobile = useIsMobile();
+  const toolBtn: React.CSSProperties = isMobile ? { ...TOOLBAR_BUTTON_STYLE, width: 44, height: 44 } : TOOLBAR_BUTTON_STYLE;
 
   useEffect(() => {
     if (draftOpen) draftInputRef.current?.focus();
@@ -1249,7 +1254,7 @@ function ExplorerToolbar({
         display: "flex",
         alignItems: "center",
         gap: 2,
-        height: 32,
+        height: isMobile ? 44 : 32,
         padding: "0 6px 0 8px",
         borderBottom: "1px solid var(--border)",
         background: "var(--bg-subtle)",
@@ -1260,7 +1265,7 @@ function ExplorerToolbar({
           type="button"
           title={t("files.toolbarNewFolder")}
           aria-label={t("files.toolbarNewFolder")}
-          style={TOOLBAR_BUTTON_STYLE}
+          style={toolBtn}
           onClick={() => setDraftOpen(true)}
           onMouseEnter={(event) => { event.currentTarget.style.background = "var(--bg-hover)"; }}
           onMouseLeave={(event) => { event.currentTarget.style.background = "transparent"; }}
@@ -1310,7 +1315,7 @@ function ExplorerToolbar({
         title={t("files.toolbarRefresh")}
         aria-label={t("files.toolbarRefresh")}
         style={{
-          ...TOOLBAR_BUTTON_STYLE,
+          ...toolBtn,
           color: refreshDone ? "var(--success)" : "var(--text-muted)",
           background: refreshDone ? "color-mix(in srgb, var(--success) 18%, transparent)" : "transparent",
         }}
@@ -1340,7 +1345,7 @@ function ExplorerToolbar({
         title={t("files.toolbarUpload")}
         aria-label={t("files.toolbarUpload")}
         disabled={uploadBusy}
-        style={{ ...TOOLBAR_BUTTON_STYLE, color: uploadBusy ? "var(--text-dim)" : "var(--text-muted)", cursor: uploadBusy ? "default" : "pointer" }}
+        style={{ ...toolBtn, color: uploadBusy ? "var(--text-dim)" : "var(--text-muted)", cursor: uploadBusy ? "default" : "pointer" }}
         onClick={onUpload}
         onMouseEnter={(event) => { if (!uploadBusy) event.currentTarget.style.background = "var(--bg-hover)"; }}
         onMouseLeave={(event) => { event.currentTarget.style.background = "transparent"; }}
@@ -1359,7 +1364,7 @@ function ExplorerToolbar({
           type="button"
           title={t("files.toolbarOpenWindow")}
           aria-label={t("files.toolbarOpenWindow")}
-          style={TOOLBAR_BUTTON_STYLE}
+          style={toolBtn}
           onClick={onOpenPopup}
           onMouseEnter={(event) => { event.currentTarget.style.background = "var(--bg-hover)"; }}
           onMouseLeave={(event) => { event.currentTarget.style.background = "transparent"; }}
@@ -1383,7 +1388,7 @@ function ExplorerToolbar({
             type="button"
             title={t("files.toolbarCopyTo")}
             aria-label={t("files.toolbarCopyTo")}
-            style={TOOLBAR_BUTTON_STYLE}
+            style={toolBtn}
             onClick={onCopyTo}
             onMouseEnter={(event) => { event.currentTarget.style.background = "var(--bg-hover)"; }}
             onMouseLeave={(event) => { event.currentTarget.style.background = "transparent"; }}
@@ -1398,7 +1403,7 @@ function ExplorerToolbar({
             type="button"
             title={t("files.toolbarMoveTo")}
             aria-label={t("files.toolbarMoveTo")}
-            style={TOOLBAR_BUTTON_STYLE}
+            style={toolBtn}
             onClick={onMoveTo}
             onMouseEnter={(event) => { event.currentTarget.style.background = "var(--bg-hover)"; }}
             onMouseLeave={(event) => { event.currentTarget.style.background = "transparent"; }}
@@ -1415,7 +1420,7 @@ function ExplorerToolbar({
               download
               title={t("files.toolbarDownload")}
               aria-label={t("files.toolbarDownload")}
-              style={TOOLBAR_BUTTON_STYLE}
+              style={toolBtn}
               onMouseEnter={(event) => { event.currentTarget.style.background = "var(--bg-hover)"; }}
               onMouseLeave={(event) => { event.currentTarget.style.background = "transparent"; }}
             >
@@ -1431,7 +1436,7 @@ function ExplorerToolbar({
             type="button"
             title={t("files.toolbarProperties")}
             aria-label={t("files.toolbarProperties")}
-            style={TOOLBAR_BUTTON_STYLE}
+            style={toolBtn}
             onClick={onProperties}
             onMouseEnter={(event) => { event.currentTarget.style.background = "var(--bg-hover)"; }}
             onMouseLeave={(event) => { event.currentTarget.style.background = "transparent"; }}
@@ -1447,7 +1452,7 @@ function ExplorerToolbar({
             type="button"
             title={t("files.clearSelection")}
             aria-label={t("files.clearSelection")}
-            style={TOOLBAR_BUTTON_STYLE}
+            style={toolBtn}
             onClick={onClearSelection}
             onMouseEnter={(event) => { event.currentTarget.style.background = "var(--bg-hover)"; }}
             onMouseLeave={(event) => { event.currentTarget.style.background = "transparent"; }}
@@ -1631,6 +1636,7 @@ function FileTreeLabel({
         <span
           role="button"
           tabIndex={-1}
+          className={windowStyles.treeToggle}
           aria-label={node.isOpen ? ctx.t("files.collapseFolder") : ctx.t("files.expandFolder")}
           onClick={(event) => { event.stopPropagation(); node.toggle(); }}
           // 24 px Trefferflaeche bei 14 px Optik: die Polster liegen im
@@ -2208,6 +2214,7 @@ function Breadcrumb({
   onNavigateForward: () => void;
   t: Translate;
 }) {
+  const isMobile = useIsMobile();
   // Der Aufwaerts-Knopf folgt dem Server: nur ein Elternpfad, den man
   // betreten darf, wird angeboten. Rechnet die Komponente den Pfad selbst
   // (`getFileDirectory`), zeigte sie fuer jeden Mandanten einen Knopf, dessen
@@ -2259,7 +2266,7 @@ function Breadcrumb({
         disabled={!canGoBack}
         title={t("files.navBack")}
         aria-label={t("files.navBack")}
-        style={navButtonStyle(canGoBack)}
+        style={navButtonStyle(canGoBack, isMobile)}
         onMouseEnter={(event) => { if (canGoBack) event.currentTarget.style.background = "var(--bg-hover)"; }}
         onMouseLeave={(event) => { event.currentTarget.style.background = "transparent"; }}
       >
@@ -2274,7 +2281,7 @@ function Breadcrumb({
         disabled={!canGoForward}
         title={t("files.navForward")}
         aria-label={t("files.navForward")}
-        style={navButtonStyle(canGoForward)}
+        style={navButtonStyle(canGoForward, isMobile)}
         onMouseEnter={(event) => { if (canGoForward) event.currentTarget.style.background = "var(--bg-hover)"; }}
         onMouseLeave={(event) => { event.currentTarget.style.background = "transparent"; }}
       >
@@ -2289,7 +2296,7 @@ function Breadcrumb({
         disabled={atHome}
         title={`${t("files.navHome")} (${homeDir})`}
         aria-label={`${t("files.navHome")} ${homeDir}`}
-        style={navButtonStyle(!atHome)}
+        style={navButtonStyle(!atHome, isMobile)}
         onMouseEnter={(event) => { if (!atHome) event.currentTarget.style.background = "var(--bg-hover)"; }}
         onMouseLeave={(event) => { event.currentTarget.style.background = "transparent"; }}
       >
@@ -2304,7 +2311,7 @@ function Breadcrumb({
         disabled={!canGoUp}
         title={t("files.navUp")}
         aria-label={t("files.navUp")}
-        style={navButtonStyle(canGoUp)}
+        style={navButtonStyle(canGoUp, isMobile)}
         onMouseEnter={(event) => { if (canGoUp) event.currentTarget.style.background = "var(--bg-hover)"; }}
         onMouseLeave={(event) => { event.currentTarget.style.background = "transparent"; }}
       >
@@ -2348,11 +2355,14 @@ function Breadcrumb({
                     overflow: "hidden",
                     textOverflow: "ellipsis",
                     whiteSpace: "nowrap",
+                    ...(isMobile ? { minHeight: 44, display: "inline-flex", alignItems: "center" } : null),
                   }}
                   onMouseEnter={(event) => { event.currentTarget.style.background = "var(--bg-hover)"; }}
                   onMouseLeave={(event) => { event.currentTarget.style.background = "transparent"; }}
                 >
-                  {segment.name}
+                  <span style={{ minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                    {segment.name}
+                  </span>
                 </Pressable>
               ) : (
                 <span
@@ -3450,14 +3460,14 @@ export const FileExplorer = forwardRef<FileExplorerHandle, Props>(function FileE
                 {t("files.cannotReplace", { files: pendingConflict.nonReplaceable.join(", ") })}
               </div>
             )}
-            <div style={{ display: "flex", gap: 5, marginTop: 7 }}>
-              <button type="button" onClick={() => void performUpload(pendingConflict.directory, pendingConflict.files, "overwrite")} style={{ height: 22, padding: "0 7px", border: "1px solid var(--border)", borderColor: "var(--danger)", borderRadius: 0, background: "transparent", color: "var(--danger)", cursor: "pointer", fontSize: 10 }}>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 5, marginTop: 7 }}>
+              <button type="button" className="max-sm:min-h-[44px]" onClick={() => void performUpload(pendingConflict.directory, pendingConflict.files, "overwrite")} style={{ height: 22, padding: "0 7px", border: "1px solid var(--border)", borderColor: "var(--danger)", borderRadius: 0, background: "transparent", color: "var(--danger)", cursor: "pointer", fontSize: 10 }}>
                 {t("files.replace")}
               </button>
-              <button type="button" onClick={() => void performUpload(pendingConflict.directory, pendingConflict.files, "skip")} style={{ height: 22, padding: "0 7px", border: "1px solid var(--border)", borderRadius: 0, background: "var(--bg-panel)", color: "var(--text)", cursor: "pointer", fontSize: 10 }}>
+              <button type="button" className="max-sm:min-h-[44px]" onClick={() => void performUpload(pendingConflict.directory, pendingConflict.files, "skip")} style={{ height: 22, padding: "0 7px", border: "1px solid var(--border)", borderRadius: 0, background: "var(--bg-panel)", color: "var(--text)", cursor: "pointer", fontSize: 10 }}>
                 {t("files.skipExisting")}
               </button>
-              <button type="button" onClick={() => setPendingConflict(null)} style={{ height: 22, padding: "0 7px", border: "none", borderRadius: 0, background: "transparent", color: "var(--text-muted)", cursor: "pointer", fontSize: 10 }}>
+              <button type="button" className="max-sm:min-h-[44px]" onClick={() => setPendingConflict(null)} style={{ height: 22, padding: "0 7px", border: "none", borderRadius: 0, background: "transparent", color: "var(--text-muted)", cursor: "pointer", fontSize: 10 }}>
                 {t("files.cancel")}
               </button>
             </div>
@@ -3509,6 +3519,7 @@ export const FileExplorer = forwardRef<FileExplorerHandle, Props>(function FileE
                   onClick={addUploadedFilesToChat}
                   title={uploadSummary.uploaded.length === 1 ? t("files.addUploadedFile") : t("files.addAllUploadedFiles")}
                   aria-label={uploadSummary.uploaded.length === 1 ? t("files.addUploadedFile") : t("files.addAllUploadedFiles")}
+                  className="max-sm:min-h-[44px]"
                   style={{ height: 22, padding: "0 7px", display: "flex", alignItems: "center", justifyContent: "center", gap: 4, flexShrink: 0, border: "1px solid var(--border)", borderRadius: 0, background: "var(--bg-panel)", color: "var(--text)", cursor: "pointer", fontSize: 11, fontWeight: 500, whiteSpace: "nowrap" }}
                 >
                   <MentionIcon />

@@ -650,6 +650,37 @@ test("mobile 390x844: Drawer, Fokus, Falle, Esc-Schichtung, Backdrop, Persistenz
   }
 });
 
+test("Drehung mobil 390x844 -> Overlay 844x390: Sidebar und Backdrop bleiben zu", async () => {
+  const view = await mountShell({ width: 390, height: 844, initialStorage: { [SIDEBAR_KEY]: "true" } });
+  try {
+    const trigger = view.container.querySelector('[data-mobile-sidebar-trigger="true"]');
+    assert.ok(trigger);
+    await act(async () => { trigger.click(); });
+    await settle(30);
+    assert.ok(view.container.querySelector(".sidebar-container.sidebar-open"));
+    assert.equal(view.container.querySelector(".sidebar-overlay-backdrop").classList.contains("is-open"), true);
+
+    await act(async () => { media.setViewport(844, 390); });
+    await settle(100);
+    assert.ok(view.container.querySelector(".sidebar-container.sidebar-closed"), "Overlay bleibt nach Drehung zu");
+    assert.equal(
+      view.container.querySelector(".sidebar-overlay-backdrop").classList.contains("is-open"),
+      false,
+      "der Backdrop darf den Kalender nicht verdecken",
+    );
+
+    const toggle = view.container.querySelector('[data-sidebar-toggle="true"]');
+    assert.ok(toggle, "der Rail-Toggle fehlt im Overlay");
+    await act(async () => { toggle.click(); });
+    await settle(40);
+    assert.ok(view.container.querySelector(".sidebar-container.sidebar-open"), "Rail-Toggle oeffnet das Overlay");
+    assert.equal(view.container.querySelector(".sidebar-overlay-backdrop").classList.contains("is-open"), true);
+    assert.deepEqual(sidebarStorageCalls().writes.at(-1), [SIDEBAR_KEY, "true"]);
+  } finally {
+    await view.unmount();
+  }
+});
+
 test("Wechsel mobil zu fixed: Drawer zu, Persistenz greift, Fokusfalle aus", async () => {
   const view = await mountShell({ width: 390, height: 844, initialStorage: { [SIDEBAR_KEY]: "false" } });
   try {
@@ -713,7 +744,7 @@ test("CSS-Vertrag: Overlay- und Drawer-Geometrie, Tokens, Topbar-z", () => {
   assert.match(overlayBlock, /\.sidebar-container \{[\s\S]*?position: fixed !important;[\s\S]*?left: 72px;[\s\S]*?width: 320px !important;[\s\S]*?height: var\(--app-viewport-height, 100dvh\);[\s\S]*?z-index: 200;[\s\S]*?border-right: 1px solid var\(--border-strong\) !important;/);
   assert.match(overlayBlock, /transform: translateX\(calc\(-100% - 72px\)\);/);
   assert.match(overlayBlock, /visibility: hidden;/);
-  assert.match(overlayBlock, /\.sidebar-container\.sidebar-open \{[\s\S]*?transform: translateX\(0\);[\s\S]*?visibility: visible;[\s\S]*?transition:[\s\S]*?var\(--duration-sidebar-enter\) var\(--ease-instrument\)/);
+  assert.match(overlayBlock, /\.sidebar-container\.sidebar-open \{[\s\S]*?transform: none;[\s\S]*?visibility: visible;[\s\S]*?transition:[\s\S]*?var\(--duration-sidebar-enter\) var\(--ease-instrument\)/);
   assert.match(overlayBlock, /\.sidebar-resize-handle \{\s*display: none !important;\s*\}/);
   assert.match(overlayBlock, /#session-sidebar\[data-panel\] \{\s*flex-grow: 0 !important;\s*flex-basis: 0 !important;\s*\}/);
   assert.doesNotMatch(overlayBlock, /width: 300px !important/);
@@ -723,9 +754,9 @@ test("CSS-Vertrag: Overlay- und Drawer-Geometrie, Tokens, Topbar-z", () => {
   assert.ok(mobileQuery > -1, "Mobile-Query fehlt");
   const mobileBlock = css.slice(mobileQuery, mobileQuery + 4500);
   assert.match(mobileBlock, /\.sidebar-overlay-backdrop \{[\s\S]*?top: calc\(44px \+ env\(safe-area-inset-top\)\);[\s\S]*?left: 0;[\s\S]*?z-index: 199;[\s\S]*?background: var\(--sidebar-scrim\);/);
-  assert.match(mobileBlock, /\.sidebar-container \{[\s\S]*?position: fixed !important;[\s\S]*?top: calc\(44px \+ env\(safe-area-inset-top\)\);[\s\S]*?left: env\(safe-area-inset-left\);[\s\S]*?width: min\(340px, 88vw\) !important;[\s\S]*?height: calc\(100dvh - 44px - env\(safe-area-inset-top\)\);[\s\S]*?z-index: 200;[\s\S]*?border-right: 1px solid var\(--border-strong\) !important;[\s\S]*?padding-bottom: env\(safe-area-inset-bottom\);/);
+  assert.match(mobileBlock, /\.sidebar-container \{[\s\S]*?position: fixed !important;[\s\S]*?top: calc\(44px \+ env\(safe-area-inset-top\)\);[\s\S]*?left: env\(safe-area-inset-left\);[\s\S]*?width: min\(340px, 88vw\) !important;[\s\S]*?height: calc\(var\(--app-viewport-height, 100dvh\) - 44px - env\(safe-area-inset-top\)\);[\s\S]*?z-index: 200;[\s\S]*?border-right: 1px solid var\(--border-strong\) !important;[\s\S]*?padding-bottom: env\(safe-area-inset-bottom\);/);
   assert.match(mobileBlock, /transform: translateX\(-100%\);/);
-  assert.match(mobileBlock, /\.sidebar-container\.sidebar-open \{[\s\S]*?transform: translateX\(0\);[\s\S]*?visibility: visible;/);
+  assert.match(mobileBlock, /\.sidebar-container\.sidebar-open \{[\s\S]*?transform: none;[\s\S]*?visibility: visible;/);
   assert.match(mobileBlock, /\.sidebar-overlay-backdrop\.sidebar-mobile-pending \{\s*opacity: 0 !important;\s*pointer-events: none !important;\s*\}/);
   assert.match(mobileBlock, /\.sidebar-container\.sidebar-mobile-pending \{\s*transition: none !important;\s*\}/);
   assert.match(mobileBlock, /\[data-app-topbar\] \{\s*z-index: 210;\s*\}/);

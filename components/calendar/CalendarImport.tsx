@@ -150,9 +150,12 @@ const IGNORED_LABELS: Record<string, string> = {
  */
 export function CalendarImportButton({
   onImported,
+  compact = false,
 }: {
   /** Wird nach einem erfolgreichen Import gerufen. */
   onImported?: () => void;
+  /** Schmaler Bildschirm: 44-px-Touchziel und darf in der Kopfzeile wachsen. */
+  compact?: boolean;
 }): JSX.Element {
   const t = useCalendarText();
 
@@ -637,7 +640,8 @@ export function CalendarImportButton({
           display: "inline-flex",
           alignItems: "center",
           gap: 6,
-          height: 32,
+          height: compact ? 44 : 32,
+          flex: compact ? "1 1 auto" : undefined,
           padding: "0 12px",
           fontSize: 10,
           fontWeight: 500,
@@ -650,7 +654,7 @@ export function CalendarImportButton({
           background: "var(--bg-subtle)",
           color: "var(--text-muted)",
           whiteSpace: "nowrap",
-          flexShrink: 0,
+          flexShrink: compact ? 1 : 0,
         }}
       >
         {t("calendar.import.button")}

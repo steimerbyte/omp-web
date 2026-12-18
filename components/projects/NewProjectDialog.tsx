@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { Pressable } from "@/components/motion/Pressable";
 import { useI18n } from "@/hooks/useI18n";
+import { useIsMobile } from "@/hooks/useIsMobile";
 import {
   PRIORITY_IDS,
   isValidProjectFolderName,
@@ -46,6 +47,7 @@ export function NewProjectDialog({
   onCancel: () => void;
 }) {
   const { t } = useI18n();
+  const isMobile = useIsMobile();
   const [name, setName] = useState("");
   const [priority, setPriority] = useState<PriorityId>("later");
   const [initGit, setInitGit] = useState(true);
@@ -126,10 +128,11 @@ export function NewProjectDialog({
               id="omp-project-name"
               value={name}
               autoFocus
+              className="max-[900px]:min-h-[44px]"
               onChange={(event) => setName(event.target.value)}
               placeholder={t("projects.create.namePlaceholder")}
               style={{
-                height: 32,
+                height: isMobile ? 44 : 32,
                 padding: "0 10px",
                 fontSize: 13,
                 fontFamily: "var(--font-mono)",
@@ -177,6 +180,7 @@ export function NewProjectDialog({
                   <Pressable
                     key={id}
                     onClick={() => setPriority(id)}
+                    className="max-[900px]:min-h-[44px]"
                     style={{
                       display: "inline-flex",
                       alignItems: "center",
@@ -203,6 +207,7 @@ export function NewProjectDialog({
           </div>
 
           <label
+            className="max-[900px]:min-h-[44px]"
             style={{
               display: "flex",
               alignItems: "center",
@@ -216,7 +221,7 @@ export function NewProjectDialog({
               type="checkbox"
               checked={initGit}
               onChange={(event) => setInitGit(event.target.checked)}
-              style={{ accentColor: "var(--accent)", width: 14, height: 14 }}
+              style={{ accentColor: "var(--accent)", width: isMobile ? 20 : 14, height: isMobile ? 20 : 14 }}
             />
             {t("projects.create.initGit")}
           </label>
@@ -239,6 +244,7 @@ export function NewProjectDialog({
             <Pressable
               onClick={onCancel}
               disabled={busy}
+              className="max-[900px]:min-h-[44px]"
               style={{
                 height: 32,
                 padding: "0 14px",
@@ -257,7 +263,7 @@ export function NewProjectDialog({
             <Pressable
               onClick={() => onSubmit({ name: trimmed, priority, initGit })}
               disabled={!canSubmit}
-              className="os-btn-primary"
+              className="os-btn-primary max-[900px]:min-h-[44px]"
               style={{
                 height: 32,
                 padding: "0 16px",

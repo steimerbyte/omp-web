@@ -205,7 +205,7 @@ test("auf dem Telefon bleibt der Badge bei Punkt und Prozent", async () => {
   try {
     const { root, container } = await mount();
     const button = container.querySelector("button");
-
+    assert.equal(button.parentElement.style.height, "44px", "der Badge ist mobil 44 px hoch");
     assert.match(button.textContent, /CPU42%/);
     assert.match(button.textContent, /RAM50%/);
     assert.doesNotMatch(button.textContent, /8c/, "die Kernzahl braucht Platz, den das Telefon nicht hat");

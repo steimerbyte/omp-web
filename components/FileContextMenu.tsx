@@ -9,6 +9,7 @@ import { isImagePath } from "@/lib/file-types";
 import { copyText } from "@/lib/clipboard";
 import { FileBrowserDialog } from "./FileBrowserDialog";
 import { useI18n } from "@/hooks/useI18n";
+import { useIsMobile } from "@/hooks/useIsMobile";
 import { Reveal } from "./motion/Reveal";
 import { Enter } from "./motion/Enter";
 import { Button } from "@/components/ui/button";
@@ -539,7 +540,7 @@ export function FileContextMenu({ target, onClose, onMutated, onNotify, onOpenIm
             <ContextMenuItem
               key={item.action}
               variant={item.danger ? "destructive" : "default"}
-              className="gap-2 text-xs"
+              className="gap-2 text-xs max-sm:min-h-[44px]"
               onSelect={(event) => {
                 // Radix schliesst das Menue nach einem `onSelect` von sich aus.
                 // Hier entscheidet der Pfad, wer das Menue schliesst:
@@ -600,16 +601,16 @@ export function FileContextMenu({ target, onClose, onMutated, onNotify, onOpenIm
                 onChange={(event) => setDraft(event.target.value)}
                 aria-label={panelLabel}
                 placeholder={phase === "new-folder" ? t("files.newFolderName") : undefined}
-                className="h-6 font-mono text-xs"
+                className="h-6 max-sm:h-[44px] font-mono text-xs"
                 // Kein `autoFocus`: im Portal-Mount greift es nicht
                 // (`inp.autofocus === false` gemessen), der Fokus laeuft ueber
                 // den `requestAnimationFrame` im Effekt weiter oben.
               />
               <div className="flex justify-end gap-1.5">
-                <Button ref={cancelRef} type="button" variant="outline" size="xs" onClick={() => setPhase("root")}>
+                <Button ref={cancelRef} type="button" variant="outline" size="xs" className="max-sm:min-h-[44px]" onClick={() => setPhase("root")}>
                   {t("files.cancel")}
                 </Button>
-                <Button type="submit" size="xs">
+                <Button type="submit" size="xs" className="max-sm:min-h-[44px]">
                   {phase === "rename" ? t("files.actionRename") : t("files.actionCreate")}
                 </Button>
               </div>
@@ -636,11 +637,12 @@ export function FileContextMenu({ target, onClose, onMutated, onNotify, onOpenIm
                   type="button"
                   variant="outline"
                   size="xs"
+                  className="max-sm:min-h-[44px]"
                   onClick={() => { if (startedInConfirm) { onClose(); return; } setPhase("root"); }}
                 >
                   {t("files.cancel")}
                 </Button>
-                <Button type="button" variant="destructive" size="xs" onClick={handleDelete}>
+                <Button type="button" variant="destructive" size="xs" className="max-sm:min-h-[44px]" onClick={handleDelete}>
                   {t("files.contextDelete")}
                 </Button>
               </div>
@@ -673,6 +675,7 @@ export function FileContextMenu({ target, onClose, onMutated, onNotify, onOpenIm
 /** Kurzhinweis unten rechts zu Erfolg oder Fehler einer Dateiaktion. */
 export function FileActionToast({ notice, onDismiss }: { notice: FileActionNotice; onDismiss: () => void }) {
   const { t } = useI18n();
+  const isMobile = useIsMobile();
   const isError = notice.kind === "error";
   return (
     <Enter
@@ -689,7 +692,7 @@ export function FileActionToast({ notice, onDismiss }: { notice: FileActionNotic
         display: "flex",
         alignItems: "flex-start",
         gap: 6,
-        maxWidth: 360,
+        maxWidth: "min(360px, calc(100vw - 32px))",
         padding: "7px 8px",
         background: "var(--bg-panel)",
         border: "1px solid var(--border)",
@@ -705,7 +708,7 @@ export function FileActionToast({ notice, onDismiss }: { notice: FileActionNotic
         onClick={onDismiss}
         title={t("files.dismissError")}
         aria-label={t("files.dismissError")}
-        style={{ width: 24, height: 24, padding: 0, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, border: "none", borderRadius: 0, background: "transparent", color: "var(--text-dim)", cursor: "pointer" }}
+        style={{ width: isMobile ? 44 : 24, height: isMobile ? 44 : 24, padding: 0, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, border: "none", borderRadius: 0, background: "transparent", color: "var(--text-dim)", cursor: "pointer" }}
       >
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
           <path d="m6 6 12 12" />

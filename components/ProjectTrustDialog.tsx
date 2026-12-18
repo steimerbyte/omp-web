@@ -10,6 +10,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { useI18n } from "@/hooks/useI18n";
+import { useIsMobile } from "@/hooks/useIsMobile";
 
 /**
  * Der Dialog lag vorher als `position: fixed`-Ebene bei 1100 im Baum von
@@ -68,6 +69,7 @@ export function ProjectTrustDialog({
   onConfirm: () => void;
 }) {
   const { t } = useI18n();
+  const isMobile = useIsMobile();
 
   // Wohin der Fokus zurueckgeht, wenn der Dialog schliesst. Radix gibt ihn im
   // `onCloseAutoFocus` an seinen `DialogTrigger` zurueck; einen gibt es hier
@@ -137,7 +139,7 @@ export function ProjectTrustDialog({
             zIndex: TRUST_Z_INDEX,
             flexDirection: "column",
             width: 440,
-            maxWidth: "100%",
+            maxWidth: "calc(100vw - 32px)",
             overflow: "hidden",
             border: "1px solid var(--border)",
             borderRadius: 0,
@@ -228,7 +230,7 @@ export function ProjectTrustDialog({
               onClick={onCancel}
               disabled={busy}
               style={{
-                height: 32,
+                minHeight: isMobile ? 44 : 32,
                 padding: "0 12px",
                 border: "1px solid var(--border)",
                 borderRadius: 0,
@@ -246,7 +248,7 @@ export function ProjectTrustDialog({
               disabled={busy}
               className="os-btn-primary"
               style={{
-                height: 32,
+                minHeight: isMobile ? 44 : 32,
                 padding: "0 16px",
                 border: "none",
                 borderRadius: 0,

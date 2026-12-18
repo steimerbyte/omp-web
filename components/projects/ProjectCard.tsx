@@ -156,23 +156,28 @@ export function ProjectCard({
           type="button"
           onClick={() => onOpen(project)}
           title={project.name}
+          className="max-[900px]:min-h-[44px]"
           style={{
             margin: 0,
             padding: 0,
             border: 0,
             background: "none",
             font: "inherit",
+            display: "flex",
+            alignItems: "center",
+            width: "100%",
+            minWidth: 0,
+            maxWidth: "100%",
             textAlign: "left",
             fontSize: 15,
             fontWeight: 500,
             color: "var(--text)",
-            overflow: "hidden",
-            textOverflow: "ellipsis",
-            whiteSpace: "nowrap",
             cursor: "pointer",
           }}
         >
-          {project.name}
+          <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", minWidth: 0 }}>
+            {project.name}
+          </span>
         </button>
 
         <div
@@ -247,6 +252,8 @@ export function ProjectCard({
             whiteSpace: "nowrap",
             direction: "rtl",
             textAlign: "left",
+            minWidth: 0,
+            maxWidth: "100%",
             minHeight: 12,
           }}
           title={project.root}
@@ -306,7 +313,10 @@ export function ProjectCard({
             onClick={() => onOpen(project)}
             title={t("projects.open")}
             aria-label={`${t("projects.open")}: ${project.name}`}
+            className="max-[900px]:min-h-[44px]"
             style={{
+              display: "inline-flex",
+              alignItems: "center",
               padding: 0,
               border: 0,
               background: "none",
@@ -371,6 +381,7 @@ function CardAction({ label, onClick }: { label: string; onClick: () => void }) 
       onClick={onClick}
       title={label}
       aria-label={label}
+      className="max-[900px]:min-w-[44px] max-[900px]:min-h-[44px]"
       style={{
         width: 22,
         height: 22,

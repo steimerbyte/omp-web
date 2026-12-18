@@ -9,6 +9,7 @@ import {
   type ModelRoleThinkingLevel,
 } from "@/lib/model-role-selection";
 import { useI18n } from "@/hooks/useI18n";
+import { useIsMobile } from "@/hooks/useIsMobile";
 import { SearchableSelect } from "./SearchableSelect";
 
 interface ModelEntry {
@@ -55,6 +56,7 @@ const monoLabel: React.CSSProperties = {
  */
 export function ModelRolesPanel({ cwd, onRolesChanged }: Props) {
   const { t } = useI18n();
+  const isMobile = useIsMobile();
   const [roles, setRoles] = useState<ModelRoleAssignment[]>([]);
   const [models, setModels] = useState<ModelEntry[]>([]);
   const [thinkingLevels, setThinkingLevels] = useState<Record<string, string[]>>({});
@@ -144,8 +146,12 @@ export function ModelRolesPanel({ cwd, onRolesChanged }: Props) {
             <button
               key={option}
               onClick={() => setScope(option)}
+              className="max-[900px]:min-h-[44px]"
               style={{
-                height: 26,
+                display: "inline-flex",
+                alignItems: "center",
+                justifyContent: "center",
+                height: isMobile ? 44 : 26,
                 padding: "0 10px",
                 border: "none",
                 borderRight: option === "global" ? "1px solid var(--border)" : "none",
@@ -277,7 +283,7 @@ export function ModelRolesPanel({ cwd, onRolesChanged }: Props) {
                 </div>
 
                 {role.resolved && (
-                  <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", paddingLeft: 86 }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", paddingLeft: isMobile ? 0 : 86 }}>
                     <span style={{ ...monoLabel, color: "var(--text-dim)", whiteSpace: "nowrap" }}>
                       {t("roles.thinking")}
                     </span>
@@ -305,8 +311,12 @@ export function ModelRolesPanel({ cwd, onRolesChanged }: Props) {
                               if (active) return;
                               void assign(role.role, formatModelRoleSelector(current, level));
                             }}
+                            className="max-[900px]:min-h-[44px]"
                             style={{
-                              padding: "3px 7px",
+                              display: "inline-flex",
+                              alignItems: "center",
+                              justifyContent: "center",
+                              padding: isMobile ? "8px 9px" : "3px 7px",
                               border: `1px solid ${active ? "var(--border-strong)" : "var(--border)"}`,
                               borderRadius: 0,
                               background: active ? "var(--bg-selected)" : "transparent",

@@ -592,7 +592,7 @@ export function ChatWindow({ session, newSessionCwd, onAgentEnd, onAttentionNeed
               <div style={{ display: "flex", alignItems: "center", gap: 8, height: 26, padding: "0 10px", borderBottom: "1px solid var(--border)", background: "var(--bg-subtle)" }}>
                 <span className="os-eyebrow">NEW SESSION</span>
                 <span style={{ flex: 1, height: 1, background: "var(--border)" }} />
-                <span className="os-num" style={{ fontFamily: "var(--font-mono)", fontSize: 9.5, letterSpacing: "0.4px", color: "var(--text-dim)", whiteSpace: "nowrap" }}>
+                <span className="os-num" style={{ minWidth: 0, flexShrink: 1, overflow: "hidden", textOverflow: "ellipsis", fontFamily: "var(--font-mono)", fontSize: 9.5, letterSpacing: "0.4px", color: "var(--text-dim)", whiteSpace: "nowrap" }}>
                   web v{process.env.NEXT_PUBLIC_APP_VERSION ?? "0.0.0"} · omp v{process.env.NEXT_PUBLIC_OMP_VERSION ?? "0.0.0"}
                 </span>
               </div>
@@ -1227,6 +1227,7 @@ function ExtensionDialog({
   onRespond: (request: ExtensionDialogRequest, response: { value: string } | { confirmed: boolean } | { cancelled: true }) => void;
 }) {
   const { t } = useI18n();
+  const isMobile = useIsMobile();
   const [value, setValue] = useState(request.method === "editor" ? request.prefill ?? "" : "");
   const [selectedOptions, setSelectedOptions] = useState<Record<string, number[]>>({});
   const [customAnswers, setCustomAnswers] = useState<Record<string, string>>({});
@@ -1488,14 +1489,14 @@ function ExtensionDialog({
             <button
               type="button"
               onClick={() => onRespond(request, { cancelled: true })}
-              style={{ height: 28, padding: "0 12px", border: "1px solid var(--border-strong)", borderRadius: 0, background: "transparent", color: "var(--text-muted)", cursor: "pointer", fontFamily: "var(--font-mono)", fontSize: 9.5, fontWeight: 500, letterSpacing: "0.6px", textTransform: "uppercase" }}
+              style={{ minHeight: isMobile ? 44 : 28, padding: "0 12px", border: "1px solid var(--border-strong)", borderRadius: 0, background: "transparent", color: "var(--text-muted)", cursor: "pointer", fontFamily: "var(--font-mono)", fontSize: 9.5, fontWeight: 500, letterSpacing: "0.6px", textTransform: "uppercase" }}
             >
               {t("chat.cancel")}
             </button>
             <button
               type="button"
               onClick={() => onRespond(request, { value: JSON.stringify({ kind: "chat" }) })}
-              style={{ height: 28, padding: "0 12px", border: "1px solid var(--border-strong)", borderRadius: 0, background: "transparent", color: "var(--text)", cursor: "pointer", fontFamily: "var(--font-mono)", fontSize: 9.5, fontWeight: 500, letterSpacing: "0.6px", textTransform: "uppercase" }}
+              style={{ minHeight: isMobile ? 44 : 28, padding: "0 12px", border: "1px solid var(--border-strong)", borderRadius: 0, background: "transparent", color: "var(--text)", cursor: "pointer", fontFamily: "var(--font-mono)", fontSize: 9.5, fontWeight: 500, letterSpacing: "0.6px", textTransform: "uppercase" }}
             >
               {t("chat.chatAboutThis")}
             </button>
@@ -1505,7 +1506,7 @@ function ExtensionDialog({
               onClick={submitAnswers}
               className="os-btn-primary"
               style={{
-                height: 28,
+                minHeight: isMobile ? 44 : 28,
                 padding: "0 12px",
                 fontSize: 12,
                 cursor: canSubmit ? "pointer" : "not-allowed",
@@ -1593,7 +1594,7 @@ function ExtensionDialog({
                 onClick={() => onRespond(request, {
                   value: JSON.stringify({ action: "refine", feedback: planFeedback.trim() }),
                 })}
-                style={{ height: 28, padding: "0 12px", border: "1px solid var(--border-strong)", borderRadius: 0, background: "transparent", color: "var(--text)", cursor: "pointer", fontFamily: "var(--font-mono)", fontSize: 9.5, fontWeight: 500, letterSpacing: "0.6px", textTransform: "uppercase" }}
+                style={{ minHeight: isMobile ? 44 : 28, padding: "0 12px", border: "1px solid var(--border-strong)", borderRadius: 0, background: "transparent", color: "var(--text)", cursor: "pointer", fontFamily: "var(--font-mono)", fontSize: 9.5, fontWeight: 500, letterSpacing: "0.6px", textTransform: "uppercase" }}
               >
                 {t("chat.refinePlan")}
               </button>
@@ -1601,7 +1602,7 @@ function ExtensionDialog({
                 type="button"
                 onClick={() => onRespond(request, { value: JSON.stringify({ action: "approve" }) })}
                 className="os-btn-primary"
-                style={{ height: 28, padding: "0 12px", fontSize: 12, cursor: "pointer" }}
+                style={{ minHeight: isMobile ? 44 : 28, padding: "0 12px", fontSize: 12, cursor: "pointer" }}
               >
                 {t("chat.approvePlan")}
               </button>
@@ -1722,7 +1723,7 @@ function ExtensionDialog({
           <button
             onClick={() => onRespond(request, { cancelled: true })}
             style={{
-              height: 28,
+              minHeight: isMobile ? 44 : 28,
               padding: "0 12px",
               borderRadius: 0,
               border: "1px solid var(--border-strong)",
@@ -1742,7 +1743,7 @@ function ExtensionDialog({
             <button
               onClick={submitValue}
               className="os-btn-primary"
-              style={{ height: 28, padding: "0 12px", fontSize: 12, cursor: "pointer" }}
+              style={{ minHeight: isMobile ? 44 : 28, padding: "0 12px", fontSize: 12, cursor: "pointer" }}
             >
                {t("chat.confirm")}
             </button>
@@ -1750,7 +1751,7 @@ function ExtensionDialog({
             <button
               onClick={submitValue}
               className="os-btn-primary"
-              style={{ height: 28, padding: "0 12px", fontSize: 12, cursor: "pointer" }}
+              style={{ minHeight: isMobile ? 44 : 28, padding: "0 12px", fontSize: 12, cursor: "pointer" }}
             >
                {t("chat.submit")}
             </button>

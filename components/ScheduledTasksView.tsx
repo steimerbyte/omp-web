@@ -498,7 +498,7 @@ function TaskRow({ task, nowMs, first, onToggle, onEdit, onRunNow, running, runE
             Verzeichnis laeuft das" ist die Frage, die man sich beim Ansehen
             einer Liste stellt, und die Antwort darf nicht zwei Klicks
             entfernt sein. */}
-        <span style={{ color: "var(--text-dim)" }}>{runCwd}</span>
+        <span style={{ color: "var(--text-dim)", minWidth: 0, overflowWrap: "anywhere" }}>{runCwd}</span>
       </div>
 
       <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
@@ -1033,11 +1033,12 @@ function TaskDialog({ task, busy, error, onCancel, onSave, onDelete, home, folde
               </p>
             </div>
 
-            <label style={{ display: "flex", alignItems: "center", gap: 7, fontSize: 12, color: "var(--text-muted)", cursor: "pointer" }}>
+            <label className="max-sm:min-h-[44px]" style={{ display: "flex", alignItems: "center", gap: 7, fontSize: 12, color: "var(--text-muted)", cursor: "pointer" }}>
               <input
                 type="checkbox"
                 checked={enabled}
                 onChange={(event) => setEnabled(event.target.checked)}
+                className="max-sm:h-5 max-sm:w-5"
                 style={{ accentColor: "var(--accent)" }}
               />
               {t("scheduled.enabled")}

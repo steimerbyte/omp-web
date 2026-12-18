@@ -364,12 +364,21 @@ test("CSS: Desktop versteckt c-tabs, mobil ersetzen Tabs den Splitter", () => {
 
   assert.match(desktopCss, /\.c-tabs\s*\{\s*display:\s*none;\s*\}/);
   assert.match(mobileCss, /@media \(max-width: 640px\)\s*\{/);
-  assert.match(mobileCss, /\.c-tabs\s*\{[^}]*display:\s*flex;[^}]*flex:\s*0 0 36px;[^}]*height:\s*36px;/s);
+  assert.match(mobileCss, /\.c-tabs\s*\{[^}]*display:\s*flex;[^}]*flex:\s*0 0 46px;[^}]*height:\s*44px;[^}]*box-sizing:\s*content-box;/s);
   assert.match(mobileCss, /\.c-tabs \[role="tab"\]\s*\{[^}]*flex:\s*1 1 0;[^}]*height:\s*100%;/s);
   assert.match(mobileCss, /\.c-tabs \[role="tab"\]\[aria-selected="true"\]\s*\{[^}]*border-bottom-color:\s*var\(--accent\);/s);
-  assert.match(mobileCss, /\.c-tabs \[role="tab"\]::after\s*\{[^}]*inset:\s*-4px 0;/s, "44-px-Trefferflaeche der Tabs");
+  assert.doesNotMatch(mobileCss, /\.c-tabs \[role="tab"\]::after/, "Tabs brauchen keine Pseudo-Trefferflaeche mehr");
   assert.match(mobileCss, /\.h-splitter\s*\{\s*display:\s*none;\s*\}/);
   assert.match(mobileCss, /\.c-panes\[data-tab="chats"\] \.explorer-c\s*\{\s*display:\s*none;\s*\}/);
   assert.match(mobileCss, /\.c-panes\[data-tab="files"\] \.c-pane-sessions\s*\{\s*display:\s*none;\s*\}/);
   assert.match(mobileCss, /\.c-panes\[data-tab="files"\] \.explorer-c\s*\{[^}]*display:\s*flex;/s);
+});
+
+test("Touch-Trefferflaechen: Palette-Esc, Mehr anzeigen, Chat-Ausgabe, Composer-Textarea", async () => {
+  const source = await readFile(new URL("../components/SessionSidebar.tsx", import.meta.url), "utf8");
+  assert.match(globalsCss, /\.palette-esc\s*\{[^}]*height:\s*44px;[^}]*min-width:\s*44px;[^}]*box-sizing:\s*border-box;/s);
+  assert.match(globalsCss, /\.sidebar-show-more\s*\{[^}]*min-height:\s*44px;[^}]*padding:\s*13px 8px !important;/s);
+  assert.match(source, /className="sidebar-show-more"/);
+  assert.match(globalsCss, /\.chat-session-scroll button\[aria-controls\^="output-"\]\s*\{[^}]*min-height:\s*44px !important;/s);
+  assert.match(globalsCss, /textarea\[role="combobox"\]\s*\{[^}]*min-height:\s*44px !important;/s);
 });

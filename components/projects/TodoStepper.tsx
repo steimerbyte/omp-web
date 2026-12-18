@@ -63,6 +63,7 @@ function StepButton({
       onClick={onClick}
       disabled={disabled}
       aria-label={ariaLabel}
+      className="max-[900px]:min-w-[44px] max-[900px]:min-h-[44px]"
       style={{
         width: 20,
         height: 20,

@@ -226,7 +226,7 @@ export function SystemStatsBadge({ sessionStats }: { sessionStats?: SessionStats
     : "Loading…";
 
   return (
-    <div ref={rootRef} style={{ position: "relative", display: "flex", height: "100%" }}>
+    <div ref={rootRef} style={{ position: "relative", display: "flex", height: isMobile ? 44 : "100%" }}>
       <button
         ref={triggerRef}
         type="button"
@@ -339,8 +339,8 @@ export function SystemStatsBadge({ sessionStats }: { sessionStats?: SessionStats
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                width: 18,
-                height: 18,
+                width: isMobile ? 44 : 18,
+                height: isMobile ? 44 : 18,
                 padding: 0,
                 background: "transparent",
                 border: "1px solid var(--border)",

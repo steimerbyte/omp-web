@@ -10,6 +10,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { useI18n } from "@/hooks/useI18n";
+import { useIsMobile } from "@/hooks/useIsMobile";
 
 interface DirectoryEntry {
   name: string;
@@ -100,6 +101,7 @@ interface Props {
 
 export function DirectoryPicker({ onCancel, onSelect, busy = false, error }: Props) {
   const { t } = useI18n();
+  const isMobile = useIsMobile();
   const pathInputRef = useRef<HTMLInputElement>(null);
   const [currentPath, setCurrentPath] = useState("");
   const [parentDirectory, setParentDirectory] = useState<string | null>(null);
@@ -248,7 +250,7 @@ export function DirectoryPicker({ onCancel, onSelect, busy = false, error }: Pro
               disabled={busy}
               title={t("i18n.close")}
               aria-label={t("i18n.close")}
-              style={{ padding: "2px 6px", border: 0, background: "none", color: "var(--text-muted)", fontSize: 20, lineHeight: 1, cursor: busy ? "default" : "pointer", opacity: busy ? 0.5 : 1 }}
+              style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", padding: isMobile ? 0 : "2px 6px", width: isMobile ? 44 : undefined, height: isMobile ? 44 : undefined, border: 0, background: "none", color: "var(--text-muted)", fontSize: 20, lineHeight: 1, cursor: busy ? "default" : "pointer", opacity: busy ? 0.5 : 1 }}
             >
               ×
             </button>

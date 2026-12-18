@@ -359,7 +359,34 @@
  * mehr an der Baumhoehe, die Baummessung bekommt einen stabilen Wert, alle
  * Zeilen sind erreichbar, und ueber dem Baum steht kein Strich, der nichts
  * trennt. */
+.treeToggle {
+  position: relative;
+}
+
+@media (max-width: 640px), (hover: none) {
+  .treeToggle::after {
+    content: "";
+    position: absolute;
+    inset: -10px;
+  }
+}
+
 @media (max-width: 640px) {
+  .header {
+    height: auto;
+    min-height: 44px;
+    padding: 0 4px 0 12px;
+  }
+
+  .iconButton {
+    width: 44px;
+    height: 44px;
+  }
+
+  .newTabButton {
+    width: 44px;
+  }
+
   .workspace {
     flex-direction: column;
   }

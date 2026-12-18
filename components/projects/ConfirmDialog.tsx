@@ -108,6 +108,7 @@ export function ConfirmDialog({
             <Pressable
               onClick={onCancel}
               disabled={busy}
+              className="max-[900px]:min-h-[44px]"
               style={{
                 height: 32,
                 padding: "0 14px",
@@ -132,6 +133,7 @@ export function ConfirmDialog({
               // It is a courtesy, not the protection: `ProjectsDashboard`
               // still surfaces the `code: "protected"` refusal.
               disabled={busy || project.isProtected === true}
+              className="max-[900px]:min-h-[44px]"
               style={{
                 height: 32,
                 padding: "0 14px",

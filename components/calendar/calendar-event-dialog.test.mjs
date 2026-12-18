@@ -129,6 +129,33 @@ async function mount(element) {
 }
 
 /**
+ * Stellt den Viewport auf schmal (max-width: 640px) — derselbe Weg, den
+ * `useIsMobile` ueber `matchMedia` liest. Der Dialog wird danach frisch
+ * montiert, damit der erste Snapshot bereits mobil ist.
+ */
+async function withMobile(run) {
+  const original = win.matchMedia;
+  const mobile = (query) => ({
+    matches: String(query).includes("640"),
+    media: String(query),
+    addEventListener() {},
+    removeEventListener() {},
+    addListener() {},
+    removeListener() {},
+    onchange: null,
+    dispatchEvent() { return false; },
+  });
+  win.matchMedia = mobile;
+  globalThis.matchMedia = mobile;
+  try {
+    await run();
+  } finally {
+    win.matchMedia = original;
+    globalThis.matchMedia = original;
+  }
+}
+
+/**
  * Tippt in ein React-Eingabefeld, wie ein Browser es tut.
  *
  * Der Wert wird ueber den nativen Setter geschrieben und danach ein
@@ -1005,4 +1032,153 @@ test("die Uhrzeitwahl des Endes laesst sich ohne Aenderung schliessen", async ()
   await click(wahlButton(deMessages["common.cancel"]));
   assert.equal(win.document.querySelector('[data-time-picker="true"]'), null, "die Wahl ist nicht zugegangen");
   assert.equal(endZeitFeld().textContent.trim(), "16:30", "der Abbruch hat das Feld veraendert");
+});
+
+// ------------------------------------- die schmale Touch-Flaeche des Dialogs --
+
+test("schmal: alle Bedienelemente des Termin-Dialogs haben mindestens 44 px und der Fuss stapelt", async () => {
+  await withMobile(async () => {
+    await mount(React.createElement(CalendarEventDialog, {
+      event: {
+        id: "e1", title: "Teammeeting", allDay: false,
+        start: "2026-03-14T15:00", end: "2026-03-14T16:30",
+        color: "#ff00aa",
+      },
+      preset: { date: "2026-03-14", time: null },
+      busy: false,
+      onCancel: () => {},
+      onSave: () => {},
+      onDelete: () => {},
+    }));
+
+    // Der Dialog bleibt im Viewport: Breite/Hoehe begrenzt, Inhalt scrollt.
+    const content = win.document.querySelector('[data-slot="dialog-content"]');
+    assert.ok(content, "der Dialoginhalt fehlt");
+    assert.equal(content.style.width, "calc(100% - 32px)");
+    assert.equal(content.style.maxHeight, "calc(100dvh - 32px)");
+    assert.equal(content.style.overflow, "hidden");
+
+    // Eingabefelder: Titel, Ort, Beschreibung, Hex-Feld (eigener Waehler ist
+    // wegen der Hex-Farbe des Termins bereits offen).
+    for (const id of ["calendar-title", "calendar-location", "calendar-description", "calendar-color-hex"]) {
+      const field = byId(id);
+      assert.ok(field, `${id} fehlt`);
+      assert.equal(field.style.minHeight, "44px", `${id} ist kein 44-px-Touchziel`);
+    }
+
+    const nativeColor = win.document.querySelector('input[type="color"]');
+    assert.ok(nativeColor, "der native Farbwaehler fehlt");
+    assert.equal(nativeColor.style.width, "44px");
+    assert.equal(nativeColor.style.height, "44px");
+
+    // Ganztags-Kaestchen: sichtbar 20×20, das umschliessende Label ist die
+    // 44-px-Treffflaeche ueber die volle Zeile.
+    const checkbox = win.document.querySelector('input[type="checkbox"]');
+    assert.ok(checkbox, "das Ganztags-Kaestchen fehlt");
+    assert.equal(checkbox.style.width, "20px");
+    assert.equal(checkbox.style.height, "20px");
+    const checkboxLabel = checkbox.closest("label");
+    assert.ok(checkboxLabel, "das Label des Ganztags-Kaestchens fehlt");
+    assert.equal(checkboxLabel.style.minHeight, "44px");
+    assert.equal(checkboxLabel.style.width, "100%");
+
+    // Die fuenf Preset-Swatches und „Benutzerdefiniert“.
+    for (const name of Object.values(CALENDAR_COLOR_PRESET_LABELS)) {
+      const swatch = buttons().find((button) => button.getAttribute("aria-label") === name);
+      assert.ok(swatch, `das Preset "${name}" fehlt`);
+      assert.equal(swatch.style.width, "44px", `"${name}" ist schmal zu schmal`);
+      assert.equal(swatch.style.height, "44px", `"${name}" ist schmal zu niedrig`);
+    }
+    const custom = buttonWith(deMessages["calendar.customColor"]);
+    assert.ok(custom, "der Knopf fuer eine eigene Farbe fehlt");
+    assert.equal(custom.style.minHeight, "44px");
+
+    // Datum/Uhrzeit-Trigger sind bereits 44 px hoch und behalten das.
+    const pickerFields = [...win.document.querySelectorAll("[data-picker-open]")];
+    assert.equal(pickerFields.length, 4, "die vier Datum/Uhrzeit-Trigger fehlen");
+    for (const field of pickerFields) {
+      assert.equal(field.style.minHeight, "44px", "ein Datum/Uhrzeit-Trigger ist schmal zu niedrig");
+    }
+
+    // Normale Fusszeile: Loeschen volle Breite, Abbrechen/Speichern je 44 px
+    // in einer eigenen Zeile.
+    const footer = content.querySelector('[data-slot="dialog-footer"]');
+    assert.ok(footer, "der Dialogfuss fehlt");
+    assert.equal(footer.style.flexDirection, "column");
+    assert.equal(footer.style.alignItems, "stretch");
+    const cancel = buttonWith(deMessages["calendar.cancel"]);
+    const save = buttonWith(deMessages["calendar.save"]);
+    const remove = buttonWith(deMessages["calendar.delete"]);
+    assert.ok(cancel && save && remove, "die Fussknoepfe fehlen");
+    assert.equal(remove.style.height, "44px");
+    assert.equal(remove.style.width, "100%");
+    assert.equal(cancel.style.height, "44px");
+    assert.equal(cancel.style.flex, "1 1 0");
+    assert.equal(save.style.height, "44px");
+    assert.equal(save.style.flex, "1 1 0");
+    const actions = cancel.parentElement;
+    assert.equal(actions, save.parentElement);
+    assert.equal(actions.style.width, "100%");
+    assert.equal(actions.style.marginLeft, "0");
+    assert.equal(actions.style.flexShrink, "1");
+
+    // Rueckfragezustand: auch die beiden Bestaetigungsknoepfe sind 44 px hoch.
+    await click(remove);
+    const confirmDelete = buttonWith(deMessages["calendar.deleteEvent"]);
+    const confirmCancel = buttonWith(deMessages["calendar.cancel"]);
+    assert.ok(confirmDelete && confirmCancel, "die Knoepfe der Loesch-Rueckfrage fehlen");
+    assert.equal(confirmDelete.style.height, "44px");
+    assert.equal(confirmDelete.style.flex, "1 1 0");
+    assert.equal(confirmCancel.style.height, "44px");
+    assert.equal(confirmCancel.style.flex, "1 1 0");
+    assert.equal(confirmCancel.parentElement.style.width, "100%");
+    assert.equal(confirmCancel.parentElement.style.marginLeft, "0");
+  });
+});
+
+test("breit: der Termin-Dialog behaelt seine kompakten Desktop-Masse", async () => {
+  await mount(React.createElement(CalendarEventDialog, {
+    event: {
+      id: "e1", title: "Teammeeting", allDay: false,
+      start: "2026-03-14T15:00", end: "2026-03-14T16:30",
+      color: "#ff00aa",
+    },
+    preset: { date: "2026-03-14", time: null },
+    busy: false,
+    onCancel: () => {},
+    onSave: () => {},
+    onDelete: () => {},
+  }));
+
+  assert.equal(byId("calendar-title").style.minHeight, "");
+  const checkbox = win.document.querySelector('input[type="checkbox"]');
+  assert.equal(checkbox.style.width, "");
+  assert.equal(checkbox.style.height, "");
+  assert.equal(checkbox.closest("label").style.minHeight, "");
+  for (const name of Object.values(CALENDAR_COLOR_PRESET_LABELS)) {
+    const swatch = buttons().find((button) => button.getAttribute("aria-label") === name);
+    assert.equal(swatch.style.width, "22px");
+    assert.equal(swatch.style.height, "22px");
+  }
+  const custom = buttonWith(deMessages["calendar.customColor"]);
+  assert.equal(custom.style.minHeight, "");
+  assert.equal(custom.style.padding, "4px 9px");
+  const nativeColor = win.document.querySelector('input[type="color"]');
+  assert.equal(nativeColor.style.width, "36px");
+  assert.equal(nativeColor.style.height, "28px");
+
+  const footer = win.document.querySelector('[data-slot="dialog-footer"]');
+  assert.equal(footer.style.flexDirection, "row");
+  assert.equal(footer.style.alignItems, "center");
+  const cancel = buttonWith(deMessages["calendar.cancel"]);
+  const save = buttonWith(deMessages["calendar.save"]);
+  const remove = buttonWith(deMessages["calendar.delete"]);
+  assert.equal(cancel.style.height, "32px");
+  assert.equal(cancel.style.flex, "");
+  assert.equal(save.style.height, "34px");
+  assert.equal(save.style.flex, "");
+  assert.equal(remove.style.height, "32px");
+  assert.equal(remove.style.width, "");
+  assert.equal(cancel.parentElement.style.marginLeft, "auto");
+  assert.equal(cancel.parentElement.style.width, "");
 });

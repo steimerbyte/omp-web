@@ -662,7 +662,138 @@ test("ein Klick auf einen leeren Tag oeffnet die Uebersicht, und ihr Knopf legt 
   await act(async () => { root.unmount(); });
 });
 
-test("auf 390 Pixeln passen alle sieben Tage in die Breite — Monat und Woche", async () => {
+test("schmal: die Kopfzeile bricht um und alle Aktionen bleiben als 44-px-Ziele erreichbar", async () => {
+  // Der Ueberlauf entstand, als die Aktionskapsel (ICS importieren,
+  // Erinnerungen erlauben, Neuer Termin) als eine nicht umbrechende Zeile
+  // ueber 440 px breit war und die Aktionsgruppe mit `min-content` nicht
+  // schrumpfen durfte. Damit alle drei Knoepfe wirklich gerendert werden,
+  // gibt es einen kunftigen Termin und eine noch nicht gefragte
+  // Benachrichtigungs-Erlaubnis.
+  const previousEvents = serverEvents;
+  const previousNotification = win.Notification;
+  const tomorrow = new Date(today.getFullYear(), today.getMonth(), today.getDate() + 1);
+  const tomorrowDay = `${tomorrow.getFullYear()}-${pad(tomorrow.getMonth() + 1)}-${pad(tomorrow.getDate())}`;
+  serverEvents = [
+    {
+      id: "future-header",
+      title: "Zukunft",
+      description: undefined,
+      location: undefined,
+      start: `${tomorrowDay}T12:00`,
+      end: `${tomorrowDay}T13:00`,
+      allDay: false,
+      createdAt: "2026-01-01T00:00:00Z",
+      updatedAt: "2026-01-01T00:00:00Z",
+    },
+  ];
+  win.Notification = { permission: "default", requestPermission: async () => "default" };
+  try {
+    await withMobile(async () => {
+      const { root } = await mount();
+      try {
+        const rootEl = win.document.querySelector("[data-cal-root]");
+        const header = rootEl.querySelector("header");
+        assert.ok(header, "die Kalender-Kopfzeile fehlt");
+        // Sticky-faehig: positioned, ueber dem Inhalt, nicht schrumpfend.
+        assert.equal(header.style.position, "relative");
+        assert.equal(header.style.zIndex, "2");
+        assert.equal(header.style.flexShrink, "0");
+        assert.equal(header.style.flexWrap, "wrap", "die Kopfzeile bricht auf schmalen Viewports nicht um");
+        const titleBlock = header.querySelector("h1").parentElement;
+        assert.equal(
+          titleBlock.style.flex,
+          "1 1 100%",
+          "die Ueberschrift bekommt schmal keine volle Zeile und wuerde abgeschnitten",
+        );
+
+        const labelOf = (key) => deMessages[key];
+        for (const key of ["calendar.previous", "calendar.today", "calendar.next"]) {
+          const button = header.querySelector(`button[aria-label="${labelOf(key)}"]`);
+          assert.ok(button, `der Navigationsknopf ${key} fehlt`);
+          assert.equal(button.style.height, "44px", `${key} ist kein 44-px-Touchziel`);
+          assert.equal(button.style.minWidth, "44px", `${key} ist kein 44-px-Touchziel`);
+        }
+
+        const tablist = header.querySelector('[role="tablist"]');
+        assert.ok(tablist, "die Ansichtsumschaltung fehlt");
+        assert.equal(tablist.style.width, "100%", "die Umschaltung fuellt die Kopfzeile nicht");
+        for (const tab of [...tablist.querySelectorAll('[role="tab"]')]) {
+          assert.equal(tab.style.height, "44px", "ein Ansichtsreiter ist kein 44-px-Touchziel");
+          assert.equal(tab.style.flex, "1 1 0");
+        }
+
+        const buttonWithText = (text) =>
+          [...header.querySelectorAll("button")].find((button) => button.textContent.trim() === text);
+        const importButton = buttonWithText(labelOf("calendar.import.button"));
+        const reminderButton = buttonWithText(labelOf("calendar.reminders.enable"));
+        const newButton = buttonWithText(labelOf("calendar.newEvent"));
+        assert.ok(importButton, "der Import-Knopf fehlt");
+        assert.ok(reminderButton, "der Erinnerungs-Knopf fehlt");
+        assert.ok(newButton, "der Neuer-Termin-Knopf fehlt");
+
+        const capsule = importButton.parentElement;
+        assert.equal(capsule, reminderButton.parentElement, "die Aktionsknoepfe stehen nicht in einer Kapsel");
+        assert.equal(capsule, newButton.parentElement, "die Aktionsknoepfe stehen nicht in einer Kapsel");
+        assert.equal(capsule.style.flexWrap, "wrap", "die Aktionskapsel bricht nicht um");
+        assert.equal(capsule.style.width, "100%");
+        assert.equal(capsule.style.flexShrink, "1", "die Aktionskapsel darf nicht auf ihrer Inhaltsbreite stehen bleiben");
+        assert.ok(["0", "0px"].includes(capsule.style.minWidth), `unerwartete minWidth: ${capsule.style.minWidth}`);
+        for (const button of [importButton, reminderButton, newButton]) {
+          assert.equal(button.style.height, "44px", "ein Aktionsknopf ist kein 44-px-Touchziel");
+          assert.equal(button.style.flex, "1 1 auto");
+        }
+
+        const group = capsule.parentElement;
+        assert.equal(group.style.flexDirection, "column", "die Aktionsgruppe steht schmal nicht in einer eigenen Spalte");
+        assert.equal(group.style.width, "100%");
+        assert.ok(
+          ["0", "0px"].includes(group.style.minWidth),
+          `die Aktionsgruppe darf nicht ueber ihre Inhaltsbreite hinauswachsen (minWidth: ${group.style.minWidth})`,
+        );
+        assert.equal(group.style.flex, "1 1 100%", "die Aktionsgruppe nimmt schmal keine eigene Zeile ein");
+      } finally {
+        await act(async () => { root.unmount(); });
+      }
+    });
+  } finally {
+    serverEvents = previousEvents;
+    if (previousNotification === undefined) delete win.Notification;
+    else win.Notification = previousNotification;
+  }
+});
+
+test("breit: die Kopfzeile behaelt ihr einzeiliges Desktop-Layout", async () => {
+  const { root } = await mount();
+  try {
+    const rootEl = win.document.querySelector("[data-cal-root]");
+    const header = rootEl.querySelector("header");
+    const previous = header.querySelector(`button[aria-label="${deMessages["calendar.previous"]}"]`);
+    assert.equal(previous.style.height, "28px");
+    assert.equal(previous.style.minWidth, "28px");
+    const tab = header.querySelector('[role="tab"]');
+    assert.equal(tab.style.height, "28px");
+    assert.equal(tab.style.flex, "");
+    const tablist = header.querySelector('[role="tablist"]');
+    assert.equal(tablist.style.width, "");
+    const importButton = [...header.querySelectorAll("button")]
+      .find((button) => button.textContent.trim() === deMessages["calendar.import.button"]);
+    assert.equal(importButton.style.height, "32px");
+    assert.equal(importButton.style.flex, "");
+    assert.equal(importButton.parentElement.style.flexWrap, "");
+    assert.equal(importButton.parentElement.parentElement.style.flexDirection, "row");
+    assert.equal(importButton.parentElement.parentElement.style.minWidth, "min-content");
+    const titleBlock = header.querySelector("h1").parentElement;
+    assert.equal(titleBlock.style.flex, "1 1 120px");
+    const chip = chipWith("Teammeeting");
+    assert.ok(chip, "der Termin-Chip fehlt auf dem Desktop");
+    assert.ok(chip.textContent.includes("15:00"), "desktop zeigt den Chip ohne Uhrzeit");
+    assert.equal(chip.style.padding, "1px 5px");
+  } finally {
+    await act(async () => { root.unmount(); });
+  }
+});
+
+test("schmal: Monatszellen passen in die Breite, Titel-Chips kuerzen sauber und die Woche scrollt lesbar waagerecht", async () => {
   await withMobile(async () => {
     const { root } = await mount();
 
@@ -684,8 +815,30 @@ test("auf 390 Pixeln passen alle sieben Tage in die Breite — Monat und Woche",
       `die Mindestbreite ${monthBox.style.minWidth} erzwingt seitliches Scrollen`,
     );
 
-    // Die Wochenansicht: Stundenskala 28 statt 56, Tagesspalten ohne die
-    // 120-Pixel-Untergrenze — 28 + 7 × 51 waeren sonst 896 Pixel.
+    // Monats-Chips: schmal ohne Uhrzeit, damit der Titel die Chipbreite
+    // bekommt; er wird ellipsiert und der Tooltip traegt den Volltext.
+    const monthChip = chipWith("Teammeeting");
+    assert.ok(monthChip, "der Monats-Chip fehlt");
+    assert.equal(monthChip.textContent.trim(), "Teammeeting", "der Monats-Chip verschwendet schmal Platz auf die Uhrzeit");
+    assert.ok(monthChip.getAttribute("title").includes("Teammeeting"), "der Tooltip fehlt");
+    assert.equal(monthChip.style.padding, "1px 3px");
+    assert.ok(["0", "0px"].includes(monthChip.style.minWidth), `minWidth: ${monthChip.style.minWidth}`);
+    assert.equal(monthChip.style.maxWidth, "100%");
+    const monthTitle = monthChip.lastElementChild;
+    assert.equal(monthTitle.textContent.trim(), "Teammeeting");
+    assert.equal(monthTitle.style.overflow, "hidden");
+    assert.equal(monthTitle.style.textOverflow, "ellipsis");
+    assert.equal(monthTitle.style.whiteSpace, "nowrap");
+    assert.equal(monthTitle.style.flex, "1 1 auto");
+    assert.ok(["0", "0px"].includes(monthTitle.style.minWidth), `minWidth: ${monthTitle.style.minWidth}`);
+
+    const allDayChip = chipWith("Urlaub");
+    assert.ok(allDayChip, "der Ganztags-Chip im Monat fehlt");
+    assert.equal(allDayChip.style.padding, "1px 3px");
+
+    // Die Wochenansicht: Stundenskala 28 statt 56, Tagesspalten mit 96-px-
+    // Mindestbreite. 28 + 7 × 96 = 700 px scrollen im Bereich, nicht im
+    // Kalender-Wurzelcontainer.
     await act(async () => { buttonWith("Woche").click(); });
     await act(async () => { await new Promise((r) => setTimeout(r, 60)); });
 
@@ -695,9 +848,25 @@ test("auf 390 Pixeln passen alle sieben Tage in die Breite — Monat und Woche",
     assert.ok(week, "das Wochenraster nutzt nicht die schmale Stundenskala");
     assert.equal(
       week.style.gridTemplateColumns,
-      "28px repeat(7, minmax(0, 1fr))",
-      "die Wochentage duerfen unter 120 Pixel schrumpfen — sonst scrollt die Ansicht",
+      "28px repeat(7, minmax(96px, 1fr))",
+      "die Wochentage sind schmal zu schmal fuer lesbare Termintitel",
     );
+    const weekScroller = week.parentElement.parentElement;
+    assert.equal(weekScroller.style.overflowX, "auto", "die schmale Woche scrollt nicht waagerecht");
+    assert.equal(week.parentElement.style.minWidth, "700px", "der Wocheninhalt hat nicht die Mindestbreite 700 px");
+    const dayheads = [...win.document.querySelectorAll("[data-cal-dayhead]")];
+    assert.equal(dayheads.length, 7, "die sieben Wochen-Dayheads fehlen");
+    for (const head of dayheads) {
+      assert.equal(head.style.minHeight, "44px", "ein Wochen-Dayhead ist schmal kein 44-px-Ziel");
+      assert.equal(head.style.boxSizing, "border-box", "der Dayhead rechnet seine Polsterung nicht in die 44 px ein");
+    }
+
+    const weekTitle = [...win.document.querySelectorAll("div")]
+      .find((d) => d.textContent.trim() === "Teammeeting" && d.style.fontWeight === "500");
+    assert.ok(weekTitle, "der Termintitel im Stundenraster fehlt");
+    assert.equal(weekTitle.style.overflow, "hidden");
+    assert.equal(weekTitle.style.textOverflow, "ellipsis");
+    assert.equal(weekTitle.style.whiteSpace, "nowrap");
 
     await act(async () => { root.unmount(); });
   });
@@ -713,22 +882,38 @@ test("schmal: Wochen- und Tagesansicht scrollen senkrecht bis 24:00", async () =
   await withMobile(async () => {
     const { root } = await mount();
 
-    for (const tab of ["Woche", "Tag"]) {
+    for (const [tab, overflowX, columns, minWidth] of [
+      ["Woche", "auto", "28px repeat(7, minmax(96px, 1fr))", "700px"],
+      ["Tag", "hidden", "28px repeat(1, minmax(0, 1fr))", null],
+    ]) {
       await act(async () => { buttonWith(tab).click(); });
       await act(async () => { await new Promise((r) => setTimeout(r, 60)); });
 
       const scroller = [...win.document.querySelectorAll("div")]
         .find((d) => d.style.overflowY === "auto");
       assert.ok(scroller, `${tab}: der Zeitraster-Bereich scrollt nicht senkrecht`);
-      assert.equal(scroller.style.overflowX, "hidden", `${tab}: der schmale Bildschirm scrollt seitlich`);
+      assert.equal(
+        scroller.style.overflowX,
+        overflowX,
+        `${tab}: der schmale Bildschirm scrollt waagerecht in der falschen Ansicht`,
+      );
 
       // 48 Pixel je Stunde, 24 Stunden: 1152 Pixel. Die Zahl steht auch im
       // Kommentar am Scrollbereich — der Test haelt sie fest.
       const hourGrid = [...win.document.querySelectorAll("div")]
         .find((d) => d.style.gridTemplateColumns?.startsWith("28px repeat(") && d.style.minHeight);
       assert.ok(hourGrid, `${tab}: das Stundenraster fehlt`);
+      assert.equal(hourGrid.style.gridTemplateColumns, columns, `${tab}: die Spaltenvorlage passt nicht`);
       assert.equal(hourGrid.style.minHeight, "1152px", `${tab}: das Raster ist nicht 24 Stunden hoch`);
       assert.equal(hourGrid.children[0].children.length, 24, `${tab}: die Stundenskala endet vor 24 Uhr`);
+      if (minWidth) {
+        assert.equal(hourGrid.parentElement.style.minWidth, minWidth, `${tab}: die Mindestbreite fehlt`);
+      } else {
+        assert.ok(
+          ["0", "0px", ""].includes(hourGrid.parentElement.style.minWidth),
+          `${tab}: die Tagesansicht erzwingt waagerechtes Scrollen (${hourGrid.parentElement.style.minWidth})`,
+        );
+      }
     }
 
     await act(async () => { root.unmount(); });
@@ -777,6 +962,8 @@ test("das Wochenende ist markiert — Monatskopf, Monatszellen und Wochenansicht
     2,
     "die Datumszeile markiert nicht genau Sa und So",
   );
+  assert.equal(weekHeaderDays[0].style.minHeight, "", "Desktop-Dayheads behalten ihre natuerliche Hoehe");
+  assert.equal(weekHeaderDays[0].style.boxSizing, "", "Desktop-Dayheads bleiben ohne erzwungene 44-px-Hoehe");
 
   const weekGrid = [...win.document.querySelectorAll("div")].find(
     (d) => d.style.gridTemplateColumns?.startsWith("56px repeat(") && d.style.minHeight,
@@ -912,17 +1099,25 @@ test("der Wafer sitzt hinter dem heutigen Tag, folgt Ansicht und Layout und blen
     try {
       const rootEl = win.document.querySelector("[data-cal-root]");
       assert.ok(rootEl, "der Kalender-Container fehlt");
-      const wafer = [...rootEl.children].find((child) => child.classList.contains("cal-wafer"));
+      const layer = rootEl.querySelector('[data-cal-wafer-layer="true"]');
+      assert.ok(layer, "die Clip-Ebene des Kalender-Wafers fehlt");
+      const wafer = layer.querySelector(".cal-wafer");
       assert.ok(wafer, "der Kalender-Wafer fehlt");
       const glow = wafer.querySelector(".os-wafer");
       assert.ok(glow, "der weiche Gradient (.os-wafer) fehlt im Wafer");
       assert.equal(wafer.getAttribute("aria-hidden"), "true", "der Wafer ist nicht aus dem Accessibility-Baum genommen");
       assert.equal(glow.getAttribute("aria-hidden"), "true");
-      // Grundform und Groesse bleiben die des bisherigen Wafers; der Wrapper
-      // sitzt direkt am Container und nicht in einer Zelle — kein Clipping.
+      // Grundform und Groesse bleiben die des bisherigen Wafers. Die
+      // Clip-Ebene ist genau so gross wie der Container und schneidet den
+      // gedrehten Wafer an derselben Kante wie dessen `overflow: hidden`,
+      // ohne den `scrollWidth` des Wurzelcontainers aufzublaehen.
       assert.equal(wafer.style.width, "420px", "die Breite des Wafers hat sich geaendert");
       assert.equal(wafer.style.height, "200px", "die Hoehe des Wafers hat sich geaendert");
-      assert.equal(wafer.parentElement, rootEl, "der Wafer haengt nicht direkt am Kalender-Container");
+      assert.equal(layer.parentElement, rootEl, "die Clip-Ebene haengt nicht direkt am Kalender-Container");
+      assert.equal(layer.style.position, "absolute");
+      assert.ok(["0", "0px"].includes(layer.style.inset), `unerwartetes inset: ${layer.style.inset}`);
+      assert.equal(layer.style.overflow, "hidden");
+      assert.equal(layer.style.pointerEvents, "none");
       assert.equal(wafer.closest("[data-cal-today]"), null, "der Wafer steckt in der Tageszelle");
       assert.equal(wafer.closest("[data-cal-cell]"), null, "der Wafer steckt in einer Monatszelle");
       assert.equal(wafer.closest("[data-cal-dayhead]"), null, "der Wafer steckt im Tageskopf");
@@ -994,6 +1189,79 @@ test("der Wafer sitzt hinter dem heutigen Tag, folgt Ansicht und Layout und blen
     } finally {
       await act(async () => { root.unmount(); });
     }
+  });
+});
+
+test("schmal: der Wafer sitzt in Monat, Woche und Tag exakt am heutigen Tag und folgt Rotation und Scroll", async () => {
+  const layout = {
+    container: { left: 0, top: 44, width: 390, height: 800 },
+    today: { left: 222.84, top: 426.66, width: 55.72, height: 104.34 },
+  };
+  const centerOf = (rect) => ({
+    x: rect.left + rect.width / 2 - layout.container.left,
+    y: rect.top + rect.height / 2 - layout.container.top,
+  });
+  await withMobile(async () => {
+    await withWaferLayout(layout, async () => {
+      const { root } = await mount();
+      try {
+        const rootEl = win.document.querySelector("[data-cal-root]");
+        const wafer = rootEl.querySelector(".cal-wafer");
+        const expectCenter = (rect, message) => {
+          const center = centerOf(rect);
+          assert.equal(wafer.style.getPropertyValue("--cal-wafer-x"), `${center.x}px`, message);
+          assert.equal(wafer.style.getPropertyValue("--cal-wafer-y"), `${center.y}px`, message);
+          assert.equal(wafer.getAttribute("data-cal-wafer"), "visible", message);
+        };
+        expectCenter(layout.today, "der Wafer sitzt schmal nicht exakt auf der Monatszelle");
+
+        // Wochenansicht: heutiger Tag in der Kopfzelle.
+        const weekRect = { left: 234.84, top: 193, width: 51.72, height: 43.5 };
+        layout.today = weekRect;
+        await act(async () => { buttonWith(deMessages["calendar.week"]).click(); });
+        await act(async () => { await new Promise((r) => setTimeout(r, 60)); });
+        expectCenter(weekRect, "der Wafer folgt schmal nicht in die Wochen-Kopfzelle");
+
+        // Tagesansicht: eine breite Kopfzelle, die Position bleibt exakt.
+        const dayRect = { left: 28, top: 193, width: 362, height: 43.5 };
+        layout.today = dayRect;
+        await act(async () => { buttonWith(deMessages["calendar.day"]).click(); });
+        await act(async () => { await new Promise((r) => setTimeout(r, 60)); });
+        expectCenter(dayRect, "der Wafer folgt schmal nicht in die Tages-Kopfzelle");
+
+        // Rotation/Resize aendert die Rechtecke; orientationchange misst neu.
+        const rotatedRect = { left: 60, top: 180, width: 300, height: 44 };
+        layout.today = rotatedRect;
+        await act(async () => {
+          win.dispatchEvent(new win.Event("orientationchange"));
+          await new Promise((r) => setTimeout(r, 40));
+        });
+        expectCenter(rotatedRect, "der Wafer folgt schmal der Rotation nicht");
+
+        // Scroll-Ereignis am Container misst neu (vertikaler Stunden-Scroll).
+        const scrolledRect = { left: 48, top: 176, width: 320, height: 44 };
+        layout.today = scrolledRect;
+        await act(async () => {
+          rootEl.dispatchEvent(new win.Event("scroll"));
+          await new Promise((r) => setTimeout(r, 40));
+        });
+        expectCenter(scrolledRect, "der Wafer folgt schmal dem Scroll-Ereignis nicht");
+
+        // Einen Tag weiter: heute ist nicht gerendert und der Wafer blendet aus.
+        const nextLabel = deMessages["calendar.next"];
+        await act(async () => { rootEl.querySelector(`button[aria-label="${nextLabel}"]`).click(); });
+        await act(async () => { await new Promise((r) => setTimeout(r, 60)); });
+        assert.equal(rootEl.querySelectorAll("[data-cal-today]").length, 0);
+        assert.equal(wafer.getAttribute("data-cal-wafer"), "hidden", "der Wafer bleibt schmal sichtbar, obwohl heute fehlt");
+
+        // "Heute" holt die Tages-Kopfzelle zurueck.
+        await act(async () => { buttonWith(deMessages["calendar.today"]).click(); });
+        await act(async () => { await new Promise((r) => setTimeout(r, 60)); });
+        expectCenter(scrolledRect, "der Wafer kommt schmal mit dem heutigen Tag nicht zurueck");
+      } finally {
+        await act(async () => { root.unmount(); });
+      }
+    });
   });
 });
 

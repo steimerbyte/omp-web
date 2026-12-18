@@ -528,3 +528,51 @@
 }
 
 
+
+/* Auf dem Telefon und auf Geraeten ohne Zeiger: 44-px-Trefferflaechen. Die
+ * Desktop-Hoehen (24-28 px) sind mit dem Finger nicht sicher zu treffen; die
+ * Kopfzeile waechst mit, die Liste behaelt ihre volle Flaeche. */
+@media (max-width: 640px), (hover: none) {
+  .panel {
+    max-height: calc(100dvh - 32px);
+  }
+
+  .header {
+    height: auto;
+    min-height: 44px;
+  }
+
+  .iconButton {
+    width: 44px;
+    height: 44px;
+  }
+
+  .crumb {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 6px;
+  }
+
+  .sortButton {
+    min-height: 44px;
+  }
+
+  .viewButton {
+    width: 44px;
+    height: 44px;
+  }
+
+  .entry {
+    min-height: 44px;
+  }
+
+  .errorRetry {
+    min-height: 44px;
+    padding: 0 12px;
+  }
+
+  .button {
+    min-height: 44px;
+  }
+}

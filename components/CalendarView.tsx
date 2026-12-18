@@ -97,12 +97,15 @@ const TIME_AXIS_WIDTH = 56;
 /**
  * Dieselben Masse fuer den schmalen Bildschirm.
  *
- * `TIME_AXIS_WIDTH_SMALL` traegt noch die zweistellige Stundenzahl; die
- * Spalte selbst schrumpft auf den Platz, den sieben Tage in 390 Pixeln
- * teilen. Gerechnet: 390 − 28 = 362, geteilt durch sieben sind 51 Pixel je
- * Tag — genug fuer den Tag, die Stunde und einen gekuerzten Titel.
+ * `TIME_AXIS_WIDTH_SMALL` traegt noch die zweistellige Stundenzahl. Die
+ * Tagesspalte darf schmal nicht auf 51 Pixel zusammengedrueckt werden: darin
+ * blieb einem Termintitel nach Rand und Polsterung nur ein Bruchteil seiner
+ * Breite. `TIME_COLUMN_MIN_WIDTH_SMALL` haelt eine lesbare Spalte; die
+ * Wochenansicht scrollt dafuer waagerecht (die Tagesansicht bleibt bei einer
+ * Spalte ohne Scrollen).
  */
 const TIME_AXIS_WIDTH_SMALL = 28;
+const TIME_COLUMN_MIN_WIDTH_SMALL = 96;
 
 /** Der Innenabstand einer Tageszelle, schmal und breit. */
 const CELL_PADDING = "4px 5px";
@@ -501,25 +504,30 @@ export function CalendarView() {
         display: "flex",
         flexWrap: "wrap",
         alignItems: "center",
-        gap: 12,
-        rowGap: 10,
-        padding: "14px 20px 12px",
+        // Schmal: etwas engerer Rand und Gap, damit die 44-px-Ziele in
+        // 360/390/430 px ohne Ueberlauf umbrechen koennen.
+        gap: isMobile ? 8 : 12,
+        rowGap: isMobile ? 8 : 10,
+        padding: isMobile ? "10px 12px" : "14px 20px 12px",
         borderBottom: "1px solid var(--border)",
         flexShrink: 0,
       }}
     >
-      <div style={{ display: "flex", alignItems: "center", gap: 6, flexShrink: 0 }}>
+      <div style={{ display: "flex", alignItems: "center", gap: isMobile ? 4 : 6, flexShrink: 0 }}>
         <IconButton
+          compact={isMobile}
           label={t("calendar.previous")}
           onClick={() => step(-1)}
           path={<polyline points="15 18 9 12 15 6" />}
         />
         <IconButton
+          compact={isMobile}
           label={t("calendar.today")}
           onClick={() => setAnchor(todayDateString())}
           text={t("calendar.today")}
         />
         <IconButton
+          compact={isMobile}
           label={t("calendar.next")}
           onClick={() => step(1)}
           path={<polyline points="9 18 15 12 9 6" />}
@@ -537,7 +545,11 @@ export function CalendarView() {
           // Auslassungspunkten kuerzen. Ohne `minWidth: 0` weigert sich das
           // Flex-Element aber, seine Beschriftung zu beschneiden, und
           // schiebt damit die Aktionsgruppe aus dem Panel heraus.
-          flex: "1 1 120px",
+          // Schmal bekommt die Ueberschrift eine eigene volle Zeile: neben
+          // den 44-px-Navigationsknoepfen blieben sonst unter 200 px, und
+          // die Wochenueberschrift („KW 51 · 14.12.2026 – 20.12.2026“)
+          // wuerde abgeschnitten.
+          flex: isMobile ? "1 1 100%" : "1 1 120px",
         }}
       >
         <h1
@@ -579,8 +591,9 @@ export function CalendarView() {
       <div
         style={{
           display: "flex",
-          alignItems: "center",
-          gap: 12,
+          flexDirection: isMobile ? "column" : "row",
+          alignItems: isMobile ? "stretch" : "center",
+          gap: isMobile ? 8 : 12,
           rowGap: 8,
           // Sie sitzt rechts, wenn die Zeile passt, und kommt als Block auf
           // die zweite Zeile, wenn sie nicht passt. Umbruch *innerhalb* der
@@ -588,16 +601,16 @@ export function CalendarView() {
           // Knopf „Neuer Termin" unter die Umschaltung.
           flexWrap: "wrap",
           justifyContent: "flex-end",
-          // Sie sitzt rechts, wenn die Zeile passt, und kommt als Block auf
-          // die zweite Zeile, wenn sie nicht passt. Umbruch *innerhalb* der
-          // Gruppe ist der letzte Ausweg: im schlimmsten Fall rutscht der
-          // Knopf „Neuer Termin" unter die Umschaltung.
-          marginLeft: "auto",
-          flex: "0 1 auto",
+          // Schmal: eigene volle Zeile unter Navigation und Titel; die
+          // Umschaltung und die Aktionsknuepfe teilen sich diese Zeile als
+          // Spalte. So kann die Gruppe nicht seitlich aus dem Panel laufen.
+          marginLeft: isMobile ? 0 : "auto",
+          flex: isMobile ? "1 1 100%" : "0 1 auto",
+          width: isMobile ? "100%" : undefined,
           // `min-content` statt `0`: die Gruppe schrumpft nur so weit, wie
           // ihre schmalste Zeile breit ist. Mit `0` wuerde die Umschaltung
           // aus der Gruppe herausquellen, weil sie nicht schrumpft.
-          minWidth: "min-content",
+          minWidth: isMobile ? 0 : "min-content",
         }}
       >
         {/* Die Umschaltung zwischen den drei Ansichten: ein rechteckiger
@@ -607,6 +620,7 @@ export function CalendarView() {
           aria-label={t("calendar.title")}
           style={{
             display: "inline-flex",
+            width: isMobile ? "100%" : undefined,
             border: "1px solid var(--border)",
             borderRadius: 0,
             overflow: "hidden",
@@ -622,8 +636,9 @@ export function CalendarView() {
               aria-selected={mode === entry}
               onClick={() => setMode(entry)}
               style={{
-                height: 28,
-                padding: "0 12px",
+                height: isMobile ? 44 : 28,
+                flex: isMobile ? "1 1 0" : undefined,
+                padding: isMobile ? "0 8px" : "0 12px",
                 fontSize: 11,
                 fontFamily: "var(--font-mono)",
                 letterSpacing: "0.4px",
@@ -657,7 +672,22 @@ export function CalendarView() {
           * Beschriftung ist damit nie abgeschnitten — eine halb
           * abgeschnittene Beschriftung ist schlimmer als eine zweite Zeile.
           */}
-        <div style={{ display: "flex", alignItems: "center", gap: 12, flexShrink: 0 }}>
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: isMobile ? 8 : 12,
+            // Schmal: die Aktionsknuepfe duerfen innerhalb der Kapsel
+            // umbrechen, statt eine Zeile zu erzwingen, die breiter als das
+            // Panel ist (ICS importieren + Erinnerungen erlauben + Neuer
+            // Termin sind zusammen ueber 430 px). Auf dem Desktop bleibt die
+            // Kapsel einzeilig wie bisher.
+            flexWrap: isMobile ? "wrap" : undefined,
+            flexShrink: isMobile ? 1 : 0,
+            width: isMobile ? "100%" : undefined,
+            minWidth: isMobile ? 0 : undefined,
+          }}
+        >
           {/*
             * Der Import ist eine Kopfzeilen-Aktion wie „Neuer Termin" — kein
             * eigenes Bedienfeld. Deshalb sitzt er in derselben Gruppe und
@@ -670,7 +700,7 @@ export function CalendarView() {
             * von Hand. Ohne den Aufruf waere eine importierte Datei erst
             * nach einem Neuladen sichtbar — ein halber Import.
             */}
-          <CalendarImportButton onImported={() => { void reload(); }} />
+          <CalendarImportButton compact={isMobile} onImported={() => { void reload(); }} />
 
           {/*
             * Der Erlaubnis-Knopf.
@@ -692,7 +722,8 @@ export function CalendarView() {
                 display: "inline-flex",
                 alignItems: "center",
                 gap: 6,
-                height: 32,
+                height: isMobile ? 44 : 32,
+                flex: isMobile ? "1 1 auto" : undefined,
                 padding: "0 12px",
                 fontSize: 10,
                 fontWeight: 500,
@@ -705,7 +736,7 @@ export function CalendarView() {
                 background: "var(--bg-subtle)",
                 color: "var(--text-muted)",
                 whiteSpace: "nowrap",
-                flexShrink: 0,
+                flexShrink: isMobile ? 1 : 0,
               }}
             >
               <Bell size={13} strokeWidth={2} />
@@ -719,11 +750,12 @@ export function CalendarView() {
             className="os-btn-primary"
             style={{
               gap: 6,
-              height: 34,
+              height: isMobile ? 44 : 34,
+              flex: isMobile ? "1 1 auto" : undefined,
               padding: "0 14px",
               fontSize: 13,
               whiteSpace: "nowrap",
-              flexShrink: 0,
+              flexShrink: isMobile ? 1 : 0,
             }}
           >
             <Plus size={13} strokeWidth={2.5} />
@@ -867,20 +899,39 @@ export function CalendarView() {
           Tag. Der Wrapper traegt Position, Rotation und Sichtbarkeit
           (`.cal-wafer`, `--cal-wafer-x`/`--cal-wafer-y`), das innere
           `.os-wafer` behaelt Verlauf, Groesse und das Atmen. `aria-hidden`
-          und `pointer-events: none` halten den Schein aus Baum und Zeigern. */}
-      <span
-        ref={waferRef}
+          und `pointer-events: none` halten den Schein aus Baum und Zeigern.
+
+          Die Clip-Ebene ist genau so gross wie der Kalender und schneidet den
+          420x200 grossen, gedrehten Wafer an derselben Kante wie das
+          `overflow: hidden` des Wurzelcontainers — anders als ein direktes
+          absolut positioniertes Kind wuerde, er sonst den `scrollWidth` des
+          Wurzelcontainers ueber die Panelbreite hinaus aufblaehen und beim
+          Fokussieren ein seitliches Scrollen des ganzen Kalenders ausloesen. */}
+      <div
         aria-hidden="true"
-        className="cal-wafer"
-        data-cal-wafer="hidden"
-        style={{ width: 420, height: 200 }}
+        data-cal-wafer-layer="true"
+        style={{
+          position: "absolute",
+          inset: 0,
+          zIndex: 0,
+          overflow: "hidden",
+          pointerEvents: "none",
+        }}
       >
         <span
+          ref={waferRef}
           aria-hidden="true"
-          className="os-wafer"
-          style={{ inset: 0, width: "100%", height: "100%" }}
-        />
-      </span>
+          className="cal-wafer"
+          data-cal-wafer="hidden"
+          style={{ width: 420, height: 200 }}
+        >
+          <span
+            aria-hidden="true"
+            className="os-wafer"
+            style={{ inset: 0, width: "100%", height: "100%" }}
+          />
+        </span>
+      </div>
     </div>
   );
 }
@@ -891,6 +942,7 @@ function IconButton({
   onClick,
   path,
   text,
+  compact = false,
 }: {
   label: string;
   onClick: () => void;
@@ -898,6 +950,8 @@ function IconButton({
   path?: React.ReactNode;
   /** Der Text des Knopfes — fuer "Heute". */
   text?: string;
+  /** Schmaler Bildschirm: 44-px-Touchziel statt der Desktophoehe. */
+  compact?: boolean;
 }) {
   return (
     <button
@@ -911,9 +965,9 @@ function IconButton({
         alignItems: "center",
         justifyContent: "center",
         gap: 5,
-        height: 28,
-        minWidth: 28,
-        padding: text ? "0 10px" : 0,
+        height: compact ? 44 : 28,
+        minWidth: compact ? 44 : 28,
+        padding: text ? (compact ? "0 12px" : "0 10px") : 0,
         borderRadius: 0,
         cursor: "pointer",
         border: "1px solid var(--border)",
@@ -1370,6 +1424,7 @@ function MonthGrid({
                 <EventChip
                   key={`${event.id}-${date}`}
                   event={event}
+                  compact={compact}
                   onDragStart={(dragEvent) => {
                     dragEvent.dataTransfer.setData("text/plain", event.id);
                     dragEvent.dataTransfer.effectAllowed = "move";
@@ -1391,12 +1446,16 @@ function MonthGrid({
                     zIndex: 1,
                     pointerEvents: "none",
                     marginTop: 2,
-                    padding: compact ? "2px 2px" : "0 5px",
+                    // Schmal ist die Zelle nur ~44 px breit: mit 8 px
+                    // Monoschrift und knappem Innenabstand passt „2 weitere“
+                    // auch bei 360 px vollstaendig, statt mitten im Wort
+                    // abzuschneiden.
+                    padding: compact ? "1px 1px" : "0 5px",
                     color: "var(--text-muted)",
                     fontFamily: "var(--font-mono)",
-                    fontSize: 9,
-                    letterSpacing: "0.4px",
-                    lineHeight: 1.4,
+                    fontSize: compact ? 8 : 9,
+                    letterSpacing: compact ? "0.2px" : "0.4px",
+                    lineHeight: compact ? 1.3 : 1.4,
                     whiteSpace: "nowrap",
                     overflow: "hidden",
                     textOverflow: "ellipsis",
@@ -1485,7 +1544,7 @@ function TimeGrid({
   days: string[];
   events: CalendarEvent[];
   holidays: Map<string, string>;
-  /** Schmaler Bildschirm: alle Spalten in der Panelbreite, ohne Scrollen. */
+  /** Schmaler Bildschirm: kompakte Achse, lesbare Spalten, Woche scrollt waagerecht. */
   compact: boolean;
   onCreate: (date: string, time: string | null) => void;
   onMove: (event: CalendarEvent, target: MoveTarget) => void;
@@ -1500,14 +1559,18 @@ function TimeGrid({
   /**
    * Die Vorlage der Tagesspalten.
    *
-   * `minmax(0, 1fr)` auf dem schmalen Bildschirm: die Spalte darf bis auf
-   * den geteilten Platz schrumpfen. Die harte Mindestbreite von 120 Pixeln
-   * wuerde sieben Tage auf 896 Pixel zwingen — auf einem 390 Pixel breiten
-   * Display waeren das 506 Pixel, die man seitlich schieben muss.
+   * Schmal und mehr als ein Tag: eine lesbare Mindestspalte und waagerechtes
+   * Scrollen im Bereich darunter. Die Tagesansicht hat nur eine Spalte und
+   * bleibt ohne Scrollen. Desktop behaelt seine 120-px-Mindestbreite.
    */
-  const columnTemplate = compact
+  const singleDay = days.length === 1;
+  const columnMin = compact ? TIME_COLUMN_MIN_WIDTH_SMALL : TIME_COLUMN_MIN_WIDTH;
+  const columnTemplate = compact && singleDay
     ? "minmax(0, 1fr)"
-    : `minmax(${TIME_COLUMN_MIN_WIDTH}px, 1fr)`;
+    : `minmax(${columnMin}px, 1fr)`;
+  const gridMinWidth = compact && singleDay
+    ? 0
+    : axisWidth + days.length * columnMin;
   /** Die Ganztagestermine eines Tages. */
   const allDayOf = (date: string) =>
     events.filter((event) => event.allDay && eventSpansDay(event, date));
@@ -1535,18 +1598,20 @@ function TimeGrid({
         * scrollt waagerecht. Nicht die Seite: eine Seite, die seitlich
         * scrollt, verschiebt beim Scrollen das ganze Fenster.
         *
-        * Auf dem schmalen Bildschirm entfaellt beides: dort teilen sich die
-        * sieben Tage die Panelbreite, und es gibt nichts zu schieben.
+        * Auf dem schmalen Bildschirm bleibt die Mindestbreite fuer die
+        * Wochenansicht erhalten (96 px je Tag, 28 px Achse = 700 px), damit
+        * Termintitel nicht auf wenige Pixel gequetscht werden; die
+        * Tagesansicht hat nur eine Spalte und braucht kein Scrollen.
         *
         * Senkrecht scrollt diese Area dagegen **immer**: der Tag ist 24
         * Stunden hoch (1152 Pixel), und die passt auf kein Display. Auf
         * dem Handy waere `hidden` das Ende des Rasters bei etwa 18 Uhr.
         * Nur die Seite scrollt nicht — die Kopfzeile bleibt stehen.
         */}
-      <div style={{ flex: 1, minHeight: 0, overflowY: "auto", overflowX: compact ? "hidden" : "auto" }}>
+      <div style={{ flex: 1, minHeight: 0, overflowY: "auto", overflowX: compact && singleDay ? "hidden" : "auto" }}>
         <div
           style={{
-            minWidth: compact ? 0 : TIME_AXIS_WIDTH + days.length * TIME_COLUMN_MIN_WIDTH,
+            minWidth: gridMinWidth,
             display: "flex",
             flexDirection: "column",
           }}
@@ -1591,6 +1656,12 @@ function TimeGrid({
                   style={{
                     position: "relative",
                     padding: compact ? "3px 2px" : "5px 6px",
+                    // Schmal ist der Tageskopf die einzige Flaeche, die den
+                    // Tag in der Woche oeffnet; 44 px sind die kleinste
+                    // sichere Touchhoehe. `border-box` haelt die Polsterung
+                    // innerhalb der 44 px, statt sie obendrauf zu legen.
+                    minHeight: compact ? 44 : undefined,
+                    boxSizing: compact ? "border-box" : undefined,
                     borderRight: "1px solid var(--border)",
                     background: weekend ? WEEKEND_BG : "none",
                     boxShadow: date === todayDate ? "inset 2px 0 0 var(--accent)" : "none",
@@ -1642,6 +1713,7 @@ function TimeGrid({
                     <EventChip
                       key={event.id}
                       event={event}
+                      compact={compact}
                       onDragStart={(dragEvent) => {
                         dragEvent.dataTransfer.setData("text/plain", event.id);
                       }}
@@ -1829,9 +1901,12 @@ function TimeGrid({
 function EventChip({
   event,
   onDragStart,
+  compact = false,
 }: {
   event: CalendarEvent;
   onDragStart: (event: React.DragEvent) => void;
+  /** Schmal: ohne Uhrzeit und mit knappem Innenabstand, damit der Titel Platz hat. */
+  compact?: boolean;
 }) {
   return (
     <div
@@ -1847,10 +1922,12 @@ function EventChip({
         zIndex: 1,
         display: "flex",
         alignItems: "baseline",
-        gap: 4,
+        gap: compact ? 0 : 4,
         marginTop: 2,
-        padding: "1px 5px",
+        padding: compact ? "1px 3px" : "1px 5px",
         minHeight: 17,
+        minWidth: compact ? 0 : undefined,
+        maxWidth: compact ? "100%" : undefined,
         // Radius 0, 1px-Haarlinie, Weiss-Alpha-Flaeche: der Chip ist eine
         // Zeile der Instrumententafel, kein Pill.
         border: "1px solid var(--border)",
@@ -1863,7 +1940,7 @@ function EventChip({
         cursor: "grab",
       }}
     >
-      {event.allDay ? null : (
+      {event.allDay || compact ? null : (
         <span
           className="os-num"
           style={{
@@ -1877,7 +1954,16 @@ function EventChip({
           {event.start.slice(11, 16)}
         </span>
       )}
-      <span style={{ overflow: "hidden", textOverflow: "ellipsis", color: "var(--text)" }}>
+      <span
+        style={{
+          minWidth: compact ? 0 : undefined,
+          flex: compact ? "1 1 auto" : undefined,
+          overflow: "hidden",
+          textOverflow: "ellipsis",
+          whiteSpace: "nowrap",
+          color: "var(--text)",
+        }}
+      >
         {event.title}
       </span>
     </div>

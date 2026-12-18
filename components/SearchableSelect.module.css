@@ -206,3 +206,22 @@
   font: 10px var(--font-mono);
   text-align: center;
 }
+
+/* Auf dem Telefon und auf Geraeten ohne Zeiger: Trigger, Suche und Optionen
+ * tragen 44-px-Zeilen, damit die Auswahl mit dem Finger bedienbar ist. Die
+ * komponentenseitige Hohenschaetzung bleibt unveraendert; die Optionen
+ * bekommen dadurch nur etwas weniger sichtbare Zeilen. */
+@media (max-width: 768px), (hover: none) {
+  .trigger {
+    height: 44px;
+  }
+
+  .search {
+    height: 44px;
+  }
+
+  .option {
+    min-height: 44px;
+    padding: 8px;
+  }
+}

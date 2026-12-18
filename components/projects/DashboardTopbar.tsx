@@ -125,6 +125,7 @@ export function DashboardTopbar({
           onChange={(event) => onQueryChange(event.target.value)}
           placeholder={t("projects.search")}
           aria-label={t("projects.search")}
+          className="max-[900px]:min-h-[44px]"
           style={{
             flex: "0 1 220px",
             minWidth: 150,
@@ -154,7 +155,7 @@ export function DashboardTopbar({
         {canCreate ? (
           <Pressable
             onClick={onNewProject}
-            className="os-btn-primary"
+            className="os-btn-primary max-[900px]:min-h-[44px]"
             style={{
               height: 32,
               padding: "0 16px",
