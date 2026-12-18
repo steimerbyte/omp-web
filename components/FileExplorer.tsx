@@ -133,6 +133,13 @@ interface FileNode {
   loaded?: boolean;
 }
 
+export interface ChangesSummary {
+  status: "loading" | "ready" | "error";
+  count: number;
+  modified: number;
+  added: number;
+}
+
 interface Props {
   cwd: string;
   onOpenFile: (filePath: string, fileName: string, options?: OpenFileOptions) => void;
@@ -148,6 +155,12 @@ interface Props {
   onRefresh?: () => void;
   changesCollapsed: boolean;
   onChangesCountChange?: (count: number) => void;
+  /**
+   * Melder den Git-Stand inklusive Lade-/Fehlerzustand und der Aufteilung in
+   * geaenderte und neue Dateien. Die Badge im Explorer-Kopf braucht beides;
+   * `onChangesCountChange` bleibt als reine Anzahl fuer bestehende Aufrufer.
+   */
+  onChangesSummaryChange?: (summary: ChangesSummary) => void;
   /**
    * Startzustand des Baums fuer eine Instanz, die nach dem Schliessen wieder
    * gemountet wird. Setzt die aufrufende Instanz den Wert, beginnt der Baum bei
@@ -1800,9 +1813,9 @@ function ExplorerRow({
         // Auswahl schlaegt Hover: eine markierte Zeile soll auch dann
         // markiert bleiben, wenn der Zeiger sie gerade nicht beruehrt.
         // Eine Definition von "ausgewaehlt" in der ganzen App: die Flaeche
-        // plus eine 2-px-Akzentkante links. Auch die nicht gewaehlte Zeile
+        // plus eine 3-px-Akzentkante links. Auch die nicht gewaehlte Zeile
         // traegt die Kante (transparent), damit beim Auswaehlen nichts springt.
-        borderLeft: node.isSelected ? "2px solid var(--accent)" : "2px solid transparent",
+        borderLeft: node.isSelected ? "3px solid var(--accent)" : "3px solid transparent",
         background: node.isSelected ? "var(--bg-selected)" : hovered ? "var(--bg-hover)" : "transparent",
         boxShadow: "inset 0 -1px 0 var(--border)",
         borderRadius: 0,
@@ -2438,6 +2451,7 @@ export const FileExplorer = forwardRef<FileExplorerHandle, Props>(function FileE
   onRefresh,
   changesCollapsed,
   onChangesCountChange,
+  onChangesSummaryChange,
   initialViewState,
   onViewStateChange,
   onPopupOpenChange,
@@ -2498,6 +2512,8 @@ export const FileExplorer = forwardRef<FileExplorerHandle, Props>(function FileE
   const [highlightedPaths, setHighlightedPaths] = useState<Set<string>>(new Set());
   const [homeDir, setHomeDir] = useState<string>("/");
   const [gitFiles, setGitFiles] = useState<GitFileStatus[]>([]);
+  const [gitStatusState, setGitStatusState] = useState<"loading" | "ready" | "error">("loading");
+  const gitStatusCwdRef = useRef<string | null>(null);
   const [gitLineStats, setGitLineStats] = useState({ additions: 0, deletions: 0 });
   const [uploadPhase, setUploadPhase] = useState<UploadPhase>("idle");
   const [uploadProgress, setUploadProgress] = useState(0);
@@ -3323,6 +3339,12 @@ export const FileExplorer = forwardRef<FileExplorerHandle, Props>(function FileE
   useEffect(() => {
     let cancelled = false;
     pollPendingRef.current += 1;
+    // Der Fuenf-Sekunden-Takt soll die Badge nicht bei jeder Abfrage auf
+    // "laedt" springen lassen; nur ein Projektwechsel beginnt neu.
+    if (gitStatusCwdRef.current !== cwd) {
+      gitStatusCwdRef.current = cwd;
+      setGitStatusState("loading");
+    }
     fetchGitStatus(cwd)
       .then((status) => {
         if (!cancelled) {
@@ -3330,12 +3352,14 @@ export const FileExplorer = forwardRef<FileExplorerHandle, Props>(function FileE
           setGitLineStats(status.isGitRepository
             ? { additions: status.additions, deletions: status.deletions }
             : { additions: 0, deletions: 0 });
+          setGitStatusState("ready");
         }
       })
       .catch(() => {
         if (!cancelled) {
           setGitFiles([]);
           setGitLineStats({ additions: 0, deletions: 0 });
+          setGitStatusState("error");
         }
       })
       .finally(() => { pollPendingRef.current -= 1; });
@@ -3345,6 +3369,20 @@ export const FileExplorer = forwardRef<FileExplorerHandle, Props>(function FileE
   useEffect(() => {
     onChangesCountChange?.(gitFiles.length);
   }, [gitFiles, onChangesCountChange]);
+
+  useEffect(() => {
+    const count = gitFiles.length;
+    const added = gitFiles.reduce(
+      (total, file) => total + (file.status === "added" || file.status === "untracked" ? 1 : 0),
+      0,
+    );
+    onChangesSummaryChange?.({
+      status: gitStatusState,
+      count,
+      modified: count - added,
+      added,
+    });
+  }, [gitFiles, gitStatusState, onChangesSummaryChange]);
 
   const showUploadFeedback = uploadBusy || pendingConflict !== null || uploadError !== null || uploadSummary !== null;
 

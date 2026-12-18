@@ -98,8 +98,30 @@ class FakeNotification {
   close() {}
 }
 
+function matchesMediaQuery(query, width, height) {
+  const clauses = String(query).split(/\s+and\s+/);
+  for (const rawClause of clauses) {
+    const clause = rawClause.trim();
+    const minWidth = /^\(min-width:\s*([\d.]+)px\)$/.exec(clause);
+    if (minWidth) { if (width < Number(minWidth[1])) return false; continue; }
+    const maxWidth = /^\(max-width:\s*([\d.]+)px\)$/.exec(clause);
+    if (maxWidth) { if (width > Number(maxWidth[1])) return false; continue; }
+    const minHeight = /^\(min-height:\s*([\d.]+)px\)$/.exec(clause);
+    if (minHeight) { if (height < Number(minHeight[1])) return false; continue; }
+    const maxHeight = /^\(max-height:\s*([\d.]+)px\)$/.exec(clause);
+    if (maxHeight) { if (height > Number(maxHeight[1])) return false; continue; }
+    if (clause === "(orientation: portrait)") { if (height < width) return false; continue; }
+    if (clause === "(orientation: landscape)") { if (width <= height) return false; continue; }
+    if (clause === "(prefers-reduced-motion: reduce)" || clause === "(hover: none)") return false;
+    return false;
+  }
+  return true;
+}
+
 let focused = 0;
-function installDom({ mobile = false } = {}) {
+function installDom({ mobile = false, width, height } = {}) {
+  const viewportWidth = width ?? (mobile ? 390 : 1440);
+  const viewportHeight = height ?? (mobile ? 844 : 900);
   const { window } = parseHTML('<!doctype html><html><head></head><body><div id="root"></div></body></html>');
   restorePrototypes = captureLinkedomPrototypes(window);
   const navigator = {
@@ -159,7 +181,7 @@ function installDom({ mobile = false } = {}) {
   globalThis.requestAnimationFrame = (cb) => setTimeout(() => cb(Date.now()), 0);
   globalThis.cancelAnimationFrame = (id) => clearTimeout(id);
   const matchMedia = (query) => ({
-    matches: mobile && String(query).includes("max-width"),
+    matches: matchesMediaQuery(query, viewportWidth, viewportHeight),
     media: String(query),
     addEventListener() {},
     removeEventListener() {},
@@ -314,7 +336,8 @@ test("auf dem Telefon steht der System-Badge vor den Werkzeugen", async () => {
 
   await act(async () => { button.click(); });
   await settle(50);
-  const dialog = container.querySelector('[role="dialog"]');
+  const dialog = [...container.querySelectorAll('[role="dialog"]')]
+    .find((node) => !node.classList.contains("sidebar-c-shell"));
   assert.ok(dialog, "das Popover bleibt auf dem Telefon erreichbar");
   assert.match(dialog.textContent, /mem: 8\.0 GB \/ 16\.0 GB/);
 
@@ -358,6 +381,9 @@ test("the mobile nav toggle stays the first item in the top bar and in the rail 
   );
   assert.equal(mobileToggle.getAttribute("aria-expanded"), "false", "the grid starts closed");
   assert.equal(mobileToggle.style.order, "-2", "the toggle must sort before the badge on mobile");
+  assert.equal(mobileToggle.style.width, "44px", "the grid trigger is 44px wide on mobile");
+  assert.equal(mobileToggle.style.height, "44px", "the grid trigger is 44px high on mobile");
+  assert.equal(mobile.container.querySelectorAll("nav.app-rail").length, 1, "the single rail stays mounted");
   assert.equal(
     mobile.container.querySelector('[data-testid="topbar-system-badge"]').style.order,
     "-1",
@@ -379,13 +405,19 @@ test("the mobile nav toggle stays the first item in the top bar and in the rail 
     null,
     "the desktop top bar still carries the sidebar toggle",
   );
-  const desktopRail = desktop.container.querySelector("nav.app-rail--desktop");
+  const desktopRail = desktop.container.querySelector("nav.app-rail");
   assert.ok(desktopRail, "the desktop rail is missing");
+  assert.equal(desktop.container.querySelectorAll("nav.app-rail").length, 1, "there is only one rail");
+  const systemGroup = [...desktopRail.querySelectorAll("nav.app-rail-group")].at(-1);
+  const desktopToggle = desktopRail.querySelector('[aria-controls="session-sidebar"]');
+  assert.ok(systemGroup, "the system rail group is missing");
   assert.equal(
-    desktopRail.querySelector('[aria-controls="session-sidebar"]'),
-    desktopRail.firstElementChild,
-    "the desktop toggle is not the rail's first item",
+    desktopToggle,
+    systemGroup.lastElementChild,
+    "the desktop toggle is not the rail's last item",
   );
+  assert.equal(desktopToggle.getAttribute("data-sidebar-toggle"), "true");
+  assert.notEqual(desktopToggle, desktopRail.firstElementChild, "the toggle must not be the brand");
   assert.equal(
     desktop.container.querySelector('[data-testid="topbar-system-badge"]').style.order,
     "0",
@@ -407,15 +439,28 @@ test("the sidebar drawer has its own top-bar button on mobile", async () => {
   const drawerButton = [...mobileBar.querySelectorAll("button")]
     .find((node) => (node.getAttribute("aria-label") ?? "") === "Show sidebar");
   assert.ok(drawerButton, "the sidebar drawer button is missing");
-  assert.equal(drawerButton.style.width, "36px", "the drawer button is 36px wide");
-  assert.equal(drawerButton.style.height, "36px", "the drawer button is 36px high");
+  assert.equal(drawerButton.style.width, "44px", "the drawer button is 44px wide");
+  assert.equal(drawerButton.style.height, "44px", "the drawer button is 44px high");
+  assert.equal(drawerButton.getAttribute("aria-controls"), "session-sidebar");
+  assert.equal(drawerButton.getAttribute("aria-expanded"), "false");
+  assert.equal(drawerButton.getAttribute("data-mobile-sidebar-trigger"), "true");
   await act(async () => { drawerButton.click(); });
   await settle(100);
-  // Die Seitenleiste ist auf dem Telefon ein Overlay; nach dem Klick ist
-  // sie sichtbar (der Resize-Handle erscheint nur, wenn sidebarOpen).
+  // Die Seitenleiste ist auf dem Telefon ein Overlay-Drawer; nach dem Klick
+  // ist sie sichtbar, der Backdrop offen und der Resize-Handle bleibt weg.
   assert.ok(
-    mobile.container.querySelector('[data-resize-handle="sidebar"]'),
+    mobile.container.querySelector(".sidebar-container.sidebar-open"),
     "the sidebar did not open after clicking the drawer button",
+  );
+  assert.ok(
+    mobile.container.querySelector(".sidebar-overlay-backdrop.is-open"),
+    "the backdrop did not open after clicking the drawer button",
+  );
+  assert.equal(drawerButton.getAttribute("aria-expanded"), "true");
+  assert.equal(
+    mobile.container.querySelector('[data-resize-handle="sidebar"]'),
+    null,
+    "the mobile drawer must not render a resize handle",
   );
   await act(async () => mobile.root.unmount());
 });

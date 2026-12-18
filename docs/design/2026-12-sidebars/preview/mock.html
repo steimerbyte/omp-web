@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="de" class="dark" data-booting="1" data-dir="a" data-state="default" data-panel="open" data-collapsed="false" data-tab="chats" data-explorer="closed" data-content="normal">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>omp-web · Sidebar-Redesign — Mockup</title>
+  <link rel="stylesheet" href="fonts/fonts.css">
+  <link rel="stylesheet" href="mock.css">
+</head>
+<body>
+<!-- Inline-Icon-Sprite (keine externen Assets) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17"/><path d="M3 10h18M8 2v4M16 2v4"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+    <symbol id="i-news" viewBox="0 0 24 24"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0V9"/><path d="M18 14h-8M15 18h-5M10 6h8v4h-8V6z"/></symbol>
+    <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.83 2.83-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 .6 1.7 1.7 0 0 0-.4 1.1V21h-4v-.09A1.7 1.7 0 0 0 8.5 19.4a1.7 1.7 0 0 0-1.88.34l-.06.06-2.83-2.83.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-.6-1 1.7 1.7 0 0 0-1.1-.4H3v-4h.09A1.7 1.7 0 0 0 4.6 8.5a1.7 1.7 0 0 0-.34-1.88l-.06-.06 2.83-2.83.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-.6 1.7 1.7 0 0 0 .4-1.1V3h4v.09A1.7 1.7 0 0 0 15.5 4.6a1.7 1.7 0 0 0 1.88-.34l.06-.06 2.83 2.83-.06-.06A1.7 1.7 0 0 0 19.4 9c.12.39.33.74.6 1 .3.28.69.42 1.1.4h.09v4h-.09A1.7 1.7 0 0 0 19.4 15Z"/></symbol>
+    <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16"/><path d="M9 4v16"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6h6l2 2h10v11H3V6z"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+    <symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="7" r="2"/><path d="M6 7v10M18 9c0 4-4 6-9 6"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 5v6h-6M4 19v-6h6"/><path d="M20 11a8 8 0 0 0-14-4.5M4 13a8 8 0 0 0 14 4.5"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/><circle cx="19" cy="12" r="1.5" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-fork" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="18" cy="5" r="2"/><circle cx="12" cy="19" r="2"/><path d="M6 7v3a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7M12 12v5"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></symbol>
+    <symbol id="i-file-plus" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M12 11v6M9 14h6"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4 6.5 6.5 0 0 0 20 14.5z"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 21 19H3z"/><path d="M12 9v5"/><circle cx="12" cy="16.5" r=".8" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-collapse" viewBox="0 0 24 24"><path d="m6 6 6 5 6-5M6 13l6 5 6-5"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+  </defs>
+</svg>
+
+<div class="app" id="app">
+
+  <!-- Backdrop für Overlay (641–1023 / Portrait 641–1080) und Mobil -->
+  <div class="backdrop" id="backdrop" aria-hidden="true"></div>
+
+  <!-- Instrument marks: 7×7 Crosshairs an den Rahmen-Junctions -->
+  <div class="os-crosshair mark mark-j1" aria-hidden="true"></div>
+  <div class="os-crosshair mark mark-j2" aria-hidden="true"></div>
+  <div class="os-crosshair mark mark-j3" aria-hidden="true"></div>
+
+  <!-- ============================================================
+       Richtung A — Rail 56 px
+       ============================================================ -->
+  <aside class="rail rail-a" id="railA" aria-label="Globale Navigation">
+    <div class="rail-brand" aria-hidden="true">π</div>
+    <div class="rail-group">
+      <div class="rail-item">
+        <button class="rail-btn rail-new stepped" id="newChatA" type="button" aria-label="Neuer Chat">
+          <svg class="ic"><use href="#i-plus"/></svg>
+        </button>
+        <span class="rail-tip" role="tooltip">Neuer Chat</span>
+      </div>
+    </div>
+    <div class="rail-sep" aria-hidden="true"></div>
+    <nav class="rail-group" aria-label="Arbeit">
+      <div class="rail-item">
+        <button class="rail-btn tick-corners is-active" type="button" aria-current="page" aria-label="Projekte">
+          <svg class="ic"><use href="#i-grid"/></svg>
+        </button>
+        <span class="rail-tip" role="tooltip">Projekte</span>
+      </div>
+      <div class="rail-item tip-force">
+        <button class="rail-btn tick-corners" type="button" aria-label="Kalender">
+          <svg class="ic"><use href="#i-calendar"/></svg>
+        </button>
+        <span class="rail-tip" role="tooltip">Kalender</span>
+      </div>
+      <div class="rail-item">
+        <button class="rail-btn tick-corners" type="button" aria-label="Geplant">
+          <svg class="ic"><use href="#i-clock"/></svg>
+        </button>
+        <span class="rail-tip" role="tooltip">Geplant</span>
+      </div>
+      <div class="rail-item">
+        <button class="rail-btn tick-corners" type="button" aria-label="Skills">
+          <svg class="ic"><use href="#i-book"/></svg>
+        </button>
+        <span class="rail-tip" role="tooltip">Skills</span>
+      </div>
+      <div class="rail-item">
+        <button class="rail-btn tick-corners" type="button" aria-label="Newsletter">
+          <svg class="ic"><use href="#i-news"/></svg>
+        </button>
+        <span class="rail-tip" role="tooltip">Newsletter</span>
+      </div>
+    </nav>
+    <div class="rail-spacer"></div>
+    <div class="rail-sep" aria-hidden="true"></div>
+    <nav class="rail-group" aria-label="System">
+      <div class="rail-item">
+        <button class="rail-btn tick-corners" type="button" aria-label="Statistik (Admin)">
+          <svg class="ic"><use href="#i-pulse"/></svg>
+        </button>
+        <span class="rail-tip" role="tooltip">Statistik</span>
+      </div>
+      <div class="rail-item">
+        <button class="rail-btn tick-corners" type="button" aria-label="Einstellungen">
+          <svg class="ic"><use href="#i-gear"/></svg>
+        </button>
+        <span class="rail-tip" role="tooltip">Einstellungen</span>
+      </div>
+      <div class="rail-item">
+        <button class="rail-btn tick-corners" id="toggleA" type="button" aria-label="Seitenleiste ausblenden" aria-expanded="true" aria-controls="sidebarA">
+          <svg class="ic"><use href="#i-panel"/></svg>
+        </button>
+        <span class="rail-tip" role="tooltip">Seitenleiste</span>
+      </div>
+    </nav>
+  </aside>
+
+  <!-- ============================================================
+       Richtung C — Label-Rail 72 px
+       ============================================================ -->
+  <aside class="rail rail-c" id="railC" aria-label="Globale Navigation">
+    <div class="rail-brand" aria-hidden="true">π</div>
+    <div class="rail-group">
+      <div class="rail-item">
+        <button class="c-rail-item c-rail-new stepped" id="newChatC" type="button" aria-label="Neuer Chat">
+          <svg class="ic"><use href="#i-plus"/></svg>
+          <span class="c-rail-label">Neu</span>
+        </button>
+      </div>
+    </div>
+    <div class="rail-sep" aria-hidden="true"></div>
+    <nav class="rail-group" aria-label="Arbeit">
+      <div class="rail-item">
+        <button class="c-rail-item tick-corners is-active" type="button" aria-current="page">
+          <svg class="ic"><use href="#i-grid"/></svg>
+          <span class="c-rail-label">Projekte</span>
+        </button>
+      </div>
+      <div class="rail-item">
+        <button class="c-rail-item tick-corners" type="button">
+          <svg class="ic"><use href="#i-calendar"/></svg>
+          <span class="c-rail-label">Kalender</span>
+        </button>
+      </div>
+      <div class="rail-item">
+        <button class="c-rail-item tick-corners" type="button">
+          <svg class="ic"><use href="#i-clock"/></svg>
+          <span class="c-rail-label">Geplant</span>
+        </button>
+      </div>
+      <div class="rail-item">
+        <button class="c-rail-item tick-corners" type="button">
+          <svg class="ic"><use href="#i-book"/></svg>
+          <span class="c-rail-label">Skills</span>
+        </button>
+      </div>
+      <div class="rail-item">
+        <button class="c-rail-item tick-corners" type="button">
+          <svg class="ic"><use href="#i-news"/></svg>
+          <span class="c-rail-label">Newsletter</span>
+        </button>
+      </div>
+    </nav>
+    <div class="rail-spacer"></div>
+    <div class="rail-sep" aria-hidden="true"></div>
+    <nav class="rail-group" aria-label="System">
+      <div class="rail-item">
+        <button class="c-rail-item tick-corners" type="button">
+          <svg class="ic"><use href="#i-pulse"/></svg>
+          <span class="c-rail-label">Statistik</span>
+        </button>
+      </div>
+      <div class="rail-item">
+        <button class="c-rail-item tick-corners" type="button">
+          <svg class="ic"><use href="#i-gear"/></svg>
+          <span class="c-rail-label">Einstellungen</span>
+        </button>
+      </div>
+      <div class="rail-item">
+        <button class="c-rail-item tick-corners" id="toggleC" type="button" aria-label="Seitenleiste ausblenden" aria-expanded="true" aria-controls="sidebarC">
+          <svg class="ic"><use href="#i-panel"/></svg>
+          <span class="c-rail-label">Seitenleiste</span>
+        </button>
+      </div>
+    </nav>
+  </aside>
+
+  <!-- ============================================================
+       Richtung B — „Ein Blatt“ (eine Spalte, 296 px)
+       ============================================================ -->
+  <aside class="col-b" id="colB" tabindex="-1" aria-label="Arbeitsbereich">
+    <div class="b-strip">
+      <span class="b-brand" aria-hidden="true">π</span>
+      <button class="b-views-btn tick-corners" id="viewsBtnB" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="viewsPopoverB">
+        <svg class="ic"><use href="#i-grid"/></svg>
+        <span>Ansichten</span>
+      </button>
+      <button class="stepped b-new-btn" id="newChatB" type="button" aria-label="Neuer Chat">
+        <svg class="ic"><use href="#i-plus"/></svg>
+        <span>Neuer Chat</span>
+      </button>
+      <span class="tb-spacer"></span>
+      <button class="icon-btn icon-btn-28 tick-corners" id="toggleB" type="button" aria-label="Seitenleiste einklappen" aria-expanded="true" aria-controls="colB">
+        <svg class="ic"><use href="#i-panel"/></svg>
+      </button>
+    </div>
+
+    <div class="popover views-popover" id="viewsPopoverB" role="menu" aria-label="Ansichten" hidden>
+      <div class="popover-head"><span class="eyebrow">// ANSICHTEN //</span></div>
+      <button class="menu-row tick-corners" type="button" role="menuitem">
+        <svg class="ic"><use href="#i-plus"/></svg><span class="menu-row-label">Neu</span><kbd>N</kbd>
+      </button>
+      <button class="menu-row tick-corners is-active" type="button" role="menuitem" aria-current="page">
+        <svg class="ic"><use href="#i-grid"/></svg><span class="menu-row-label">Projekte</span>
+      </button>
+      <button class="menu-row tick-corners" type="button" role="menuitem">
+        <svg class="ic"><use href="#i-calendar"/></svg><span class="menu-row-label">Kalender</span><kbd>K</kbd>
+      </button>
+      <button class="menu-row tick-corners" type="button" role="menuitem">
+        <svg class="ic"><use href="#i-clock"/></svg><span class="menu-row-label">Geplant</span><kbd>G</kbd>
+      </button>
+      <button class="menu-row tick-corners" type="button" role="menuitem">
+        <svg class="ic"><use href="#i-book"/></svg><span class="menu-row-label">Skills</span><kbd>S</kbd>
+      </button>
+      <button class="menu-row tick-corners" type="button" role="menuitem">
+        <svg class="ic"><use href="#i-news"/></svg><span class="menu-row-label">Newsletter</span><kbd>W</kbd>
+      </button>
+      <div class="menu-sep" role="separator"></div>
+      <button class="menu-row tick-corners" type="button" role="menuitem">
+        <svg class="ic"><use href="#i-pulse"/></svg><span class="menu-row-label">Statistik</span><span class="menu-badge">Admin</span>
+      </button>
+      <button class="menu-row tick-corners" type="button" role="menuitem">
+        <svg class="ic"><use href="#i-gear"/></svg><span class="menu-row-label">Einstellungen</span><kbd>E</kbd>
+      </button>
+    </div>
+
+    <div class="tabs b-tabs" role="tablist" aria-label="Bereiche">
+      <button class="tab is-active" type="button" role="tab" data-tab-btn="chats" aria-selected="true" aria-controls="bPanelChats">Chats</button>
+      <button class="tab" type="button" role="tab" data-tab-btn="files" aria-selected="false" aria-controls="bPanelFiles">Dateien</button>
+    </div>
+
+    <div class="b-panel b-panel-chats" id="bPanelChats" data-tab-panel="chats">
+      <div class="ws-head ws-head-compact">
+        <div class="ws-main">
+          <button class="ws-name-btn" type="button" aria-label="Projekt wechseln">
+            <svg class="ic"><use href="#i-folder"/></svg>
+            <span class="ws-name">omp-web</span>
+            <svg class="ic ws-chev"><use href="#i-chevron-down"/></svg>
+          </button>
+          <div class="ws-path os-num">~/workspace/omp-web</div>
+        </div>
+        <div class="ws-actions">
+          <span class="branch-chip"><svg class="ic"><use href="#i-branch"/></svg>main</span>
+          <button class="icon-btn icon-btn-28 tick-corners" type="button" aria-label="Neue Sitzung"><svg class="ic"><use href="#i-plus"/></svg></button>
+        </div>
+      </div>
+      <div class="search-wrap">
+        <label class="search-field tick-corners">
+          <svg class="ic"><use href="#i-search"/></svg>
+          <input type="text" id="searchInputB" placeholder="Sitzungen, Projekte, Bots …" aria-label="Sitzungen, Projekte, Bots und Inhalte suchen" autocomplete="off" spellcheck="false">
+          <kbd>⌘K</kbd>
+        </label>
+      </div>
+      <div class="side-scroll scroll" id="scrollB">
+        <div class="lists" id="listsB"></div>
+        <div class="content-hits" id="hitsB"></div>
+      </div>
+    </div>
+
+    <div class="b-panel b-panel-files" id="bPanelFiles" data-tab-panel="files" hidden>
+      <div class="ws-head ws-head-compact">
+        <div class="ws-main">
+          <button class="ws-name-btn" type="button" aria-label="Projekt wechseln">
+            <svg class="ic"><use href="#i-folder"/></svg>
+            <span class="ws-name">omp-web</span>
+            <svg class="ic ws-chev"><use href="#i-chevron-down"/></svg>
+          </button>
+          <div class="ws-path os-num">~/workspace/omp-web</div>
+        </div>
+        <div class="ws-actions">
+          <span class="branch-chip"><svg class="ic"><use href="#i-branch"/></svg>main</span>
+          <button class="icon-btn icon-btn-28 tick-corners" type="button" aria-label="Neue Sitzung"><svg class="ic"><use href="#i-plus"/></svg></button>
+        </div>
+      </div>
+      <div class="files-summary">
+        <div class="files-summary-text">
+          <span class="eyebrow">// GEÄNDERT //</span>
+          <span class="files-summary-meta os-num">5 Dateien · M 4 · A 1</span>
+        </div>
+        <button class="icon-btn icon-btn-28 tick-corners" id="filesRefreshB" type="button" aria-label="Dateibaum aktualisieren">
+          <svg class="ic"><use href="#i-refresh"/></svg>
+        </button>
+      </div>
+      <div class="tree scroll" id="treeB"></div>
+    </div>
+
+    <div class="resize-handle" id="handleB" role="separator" aria-orientation="vertical" aria-label="Seitenleiste skalieren" aria-valuemin="248" aria-valuemax="440" aria-valuenow="296" tabindex="0">
+      <span class="resize-tip">Ziehen · Doppelklick = 296 px</span>
+    </div>
+  </aside>
+
+  <!-- Richtung B, eingeklappt (nur feste Spalte ≥ 1024 Landscape) -->
+  <aside class="col-b-strip" id="colBStrip" aria-label="Seitenleiste eingeklappt">
+    <span class="b-brand" aria-hidden="true">π</span>
+    <button class="strip-btn tick-corners" id="toggleBExpand" type="button" aria-label="Seitenleiste ausblenden" aria-expanded="false" aria-controls="colB">
+      <svg class="ic"><use href="#i-panel"/></svg>
+    </button>
+    <button class="stepped strip-new" id="newChatBStrip" type="button" aria-label="Neuer Chat">
+      <svg class="ic"><use href="#i-plus"/></svg>
+    </button>
+    <button class="strip-btn tick-corners" id="viewsBtnBStrip" type="button" aria-label="Ansichten">
+      <svg class="ic"><use href="#i-grid"/></svg>
+    </button>
+  </aside>
+
+  <!-- ============================================================
+       Sidebar A — 288 px, ein Scroll + Explorer-Pane unten
+       ============================================================ -->
+  <aside class="sidebar sidebar-a" id="sidebarA" tabindex="-1" aria-label="Arbeitsbereich">
+    <div class="ws-head">
+      <div class="ws-main">
+        <button class="ws-name-btn" type="button" aria-label="Projekt wechseln">
+          <svg class="ic"><use href="#i-folder"/></svg>
+          <span class="ws-name">omp-web</span>
+          <svg class="ic ws-chev"><use href="#i-chevron-down"/></svg>
+        </button>
+        <div class="ws-path os-num">~/workspace/omp-web</div>
+      </div>
+      <div class="ws-actions">
+        <span class="branch-chip"><svg class="ic"><use href="#i-branch"/></svg>main</span>
+        <button class="icon-btn icon-btn-28 tick-corners" type="button" aria-label="Neue Sitzung"><svg class="ic"><use href="#i-plus"/></svg></button>
+        <button class="icon-btn icon-btn-28 tick-corners ws-close" id="closeA" type="button" aria-label="Seitenleiste schließen" aria-controls="sidebarA"><svg class="ic"><use href="#i-x"/></svg></button>
+      </div>
+    </div>
+    <div class="search-wrap">
+      <label class="search-field tick-corners">
+        <svg class="ic"><use href="#i-search"/></svg>
+        <input type="text" id="searchInputA" placeholder="Sitzungen, Projekte, Bots …" aria-label="Sitzungen, Projekte, Bots und Inhalte suchen" autocomplete="off" spellcheck="false">
+        <kbd>⌘K</kbd>
+      </label>
+    </div>
+    <div class="side-scroll scroll" id="scrollA">
+      <div class="lists" id="listsA"></div>
+      <div class="content-hits" id="hitsA"></div>
+    </div>
+    <section class="explorer explorer-a" id="explorerA">
+      <div class="explorer-head">
+        <button class="explorer-head-main" id="explorerHeadA" type="button" aria-expanded="false" aria-controls="treeA">
+          <svg class="ic chev chev-closed"><use href="#i-chevron-right"/></svg>
+          <svg class="ic chev chev-open"><use href="#i-chevron-down"/></svg>
+          <span class="eyebrow">// EXPLORER //</span>
+          <span class="changed-badge os-num" data-changed-badge title="5 geänderte Dateien · M 4 · A 1">5</span>
+        </button>
+        <button class="icon-btn icon-btn-24 explorer-collapse tick-corners" id="explorerCollapseA" type="button" aria-label="Explorer einklappen">
+          <svg class="ic"><use href="#i-collapse"/></svg>
+        </button>
+      </div>
+      <div class="tree scroll" id="treeA"></div>
+    </section>
+    <div class="agent-foot"><span class="os-live-dot" aria-hidden="true"></span><span>Agent läuft · 1</span></div>
+    <div class="resize-handle" id="handleA" role="separator" aria-orientation="vertical" aria-label="Seitenleiste skalieren" aria-valuemin="240" aria-valuemax="420" aria-valuenow="288" tabindex="0">
+      <span class="resize-tip">Ziehen · Doppelklick = 288 px</span>
+    </div>
+  </aside>
+
+  <!-- ============================================================
+       Sidebar C — 320 px, Split-Pane (Sessions / Explorer) + Palette
+       ============================================================ -->
+  <aside class="sidebar sidebar-c" id="sidebarC" tabindex="-1" aria-label="Arbeitsbereich">
+    <div class="ws-head">
+      <div class="ws-main">
+        <button class="ws-name-btn" id="wsBtnC" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="wsMenuC">
+          <svg class="ic"><use href="#i-folder"/></svg>
+          <span class="ws-name">omp-web</span>
+          <svg class="ic ws-chev"><use href="#i-chevron-down"/></svg>
+        </button>
+        <div class="ws-path os-num">~/workspace/omp-web</div>
+      </div>
+      <div class="ws-actions">
+        <span class="branch-chip"><svg class="ic"><use href="#i-branch"/></svg>main</span>
+        <button class="icon-btn icon-btn-28 tick-corners" type="button" aria-label="Neue Sitzung"><svg class="ic"><use href="#i-plus"/></svg></button>
+        <button class="icon-btn icon-btn-28 tick-corners ws-close" id="closeC" type="button" aria-label="Seitenleiste schließen" aria-controls="sidebarC"><svg class="ic"><use href="#i-x"/></svg></button>
+      </div>
+    </div>
+
+    <div class="popover ws-menu" id="wsMenuC" role="menu" aria-label="Projektmenü" hidden>
+      <div class="popover-head"><span class="eyebrow">// PROJEKT //</span><span class="mono-dim os-num">omp-web</span></div>
+      <button class="menu-row tick-corners" type="button" role="menuitem">
+        <svg class="ic"><use href="#i-folder"/></svg><span class="menu-row-label">Projekt wechseln …</span><kbd>⌘P</kbd>
+      </button>
+      <button class="menu-row tick-corners" type="button" role="menuitem">
+        <svg class="ic"><use href="#i-branch"/></svg><span class="menu-row-label">Worktree anlegen …</span>
+      </button>
+      <button class="menu-row tick-corners" type="button" role="menuitem">
+        <svg class="ic"><use href="#i-refresh"/></svg><span class="menu-row-label">Worktrees aktualisieren</span>
+      </button>
+      <div class="menu-sep" role="separator"></div>
+      <button class="menu-row tick-corners menu-row-danger" type="button" role="menuitem">
+        <svg class="ic"><use href="#i-x"/></svg><span class="menu-row-label">Aus der Seitenleiste entfernen</span>
+      </button>
+    </div>
+
+    <div class="search-wrap">
+      <button class="search-btn tick-corners" id="searchBtnC" type="button">
+        <svg class="ic"><use href="#i-search"/></svg>
+        <span>Suchen</span>
+        <span class="spacer"></span>
+        <kbd>⌘K</kbd>
+      </button>
+    </div>
+
+    <div class="tabs c-tabs" role="tablist" aria-label="Bereiche">
+      <button class="tab is-active" type="button" role="tab" data-tab-btn="chats" aria-selected="true">Chats</button>
+      <button class="tab" type="button" role="tab" data-tab-btn="files" aria-selected="false">Dateien</button>
+    </div>
+
+    <div class="c-panes" id="cPanes">
+      <div class="c-pane c-pane-sessions scroll" data-c-pane="chats">
+        <div class="lists" id="listsC"></div>
+        <div class="content-hits" id="hitsC"></div>
+      </div>
+      <div class="h-splitter" id="splitterC" role="separator" aria-orientation="horizontal" aria-valuemin="160" aria-valuemax="600" aria-valuenow="64" tabindex="0" aria-label="Sitzungen und Explorer teilen">
+        <span class="splitter-tip">Ziehen · Doppelklick = 64 %</span>
+      </div>
+      <section class="explorer explorer-c" id="explorerC">
+        <div class="explorer-head">
+          <button class="explorer-head-main" id="explorerHeadC" type="button" aria-expanded="true" aria-controls="treeC">
+            <svg class="ic chev chev-closed"><use href="#i-chevron-right"/></svg>
+            <svg class="ic chev chev-open"><use href="#i-chevron-down"/></svg>
+            <span class="eyebrow">// EXPLORER //</span>
+            <span class="changed-badge os-num" data-changed-badge title="5 geänderte Dateien · M 4 · A 1">5</span>
+          </button>
+          <button class="icon-btn icon-btn-24 explorer-collapse tick-corners" id="explorerCollapseC" type="button" aria-label="Explorer einklappen">
+            <svg class="ic"><use href="#i-collapse"/></svg>
+          </button>
+        </div>
+        <div class="tree scroll" id="treeC"></div>
+      </section>
+    </div>
+
+    <div class="agent-foot"><span class="os-live-dot" aria-hidden="true"></span><span>Agent läuft · 1</span></div>
+
+    <div class="palette" id="paletteC" hidden>
+      <div class="palette-input-row">
+        <svg class="ic"><use href="#i-search"/></svg>
+        <input type="text" id="paletteInputC" placeholder="Projekte, Sitzungen, Bots, Dateiinhalte …" aria-label="Suche" autocomplete="off" spellcheck="false">
+        <button class="palette-esc" id="paletteEscC" type="button" aria-label="Suche schließen"><kbd>Esc</kbd></button>
+      </div>
+      <div class="palette-results scroll" id="paletteResultsC"></div>
+    </div>
+
+    <div class="resize-handle" id="handleC" role="separator" aria-orientation="vertical" aria-label="Seitenleiste skalieren" aria-valuemin="260" aria-valuemax="460" aria-valuenow="320" tabindex="0">
+      <span class="resize-tip">Ziehen · Doppelklick = 320 px</span>
+    </div>
+  </aside>
+
+  <!-- ============================================================
+       Hauptbereich: Topbar + Chat (für alle Richtungen)
+       ============================================================ -->
+  <div class="main" id="main">
+    <header class="topbar" role="banner">
+      <button class="icon-btn tb-grid tick-corners" id="gridBtn" type="button" aria-label="Navigation öffnen" aria-expanded="false" aria-controls="mobileNavGrid">
+        <svg class="ic"><use href="#i-grid"/></svg>
+      </button>
+      <button class="icon-btn tb-panel tick-corners" id="panelTrigger" type="button" aria-label="Seitenleiste ausblenden" aria-expanded="true" aria-controls="sidebarA">
+        <svg class="ic"><use href="#i-panel"/></svg>
+      </button>
+      <div class="tb-title">
+        <div class="tb-name">Sidebar-Redesign: Leitstand</div>
+        <div class="tb-sub os-num">~/workspace/omp-web · main</div>
+      </div>
+      <span class="tb-spacer"></span>
+      <button class="icon-btn tb-theme tick-corners" id="themeBtn" type="button" aria-label="Theme wechseln">
+        <svg class="ic ic-sun"><use href="#i-sun"/></svg>
+        <svg class="ic ic-moon"><use href="#i-moon"/></svg>
+      </button>
+      <button class="tb-lang tick-corners" type="button" aria-label="Sprache: Deutsch">DE</button>
+      <button class="icon-btn tb-more tick-corners" id="moreBtn" type="button" aria-label="Weitere Aktionen" aria-haspopup="menu" aria-expanded="false" aria-controls="tbMenu">
+        <svg class="ic"><use href="#i-more"/></svg>
+      </button>
+      <span class="status-chip os-num">42 % · 18k</span>
+      <div class="popover tb-menu" id="tbMenu" role="menu" hidden>
+        <button class="menu-row" type="button" role="menuitem"><span class="menu-row-label">Sitzung umbenennen</span></button>
+        <button class="menu-row" type="button" role="menuitem"><span class="menu-row-label">Verlauf anzeigen</span></button>
+        <button class="menu-row" type="button" role="menuitem"><span class="menu-row-label">Als Markdown exportieren</span></button>
+        <div class="menu-sep" role="separator"></div>
+        <button class="menu-row menu-row-danger" type="button" role="menuitem"><span class="menu-row-label">Sitzung löschen</span></button>
+      </div>
+    </header>
+
+    <!-- Mobile-Navigation (3×3-Grid, bleibt auf ≤ 640 px; globale Ziele hier, nicht im Drawer) -->
+    <nav class="mobile-nav-grid" id="mobileNavGrid" aria-label="Globale Navigation" hidden>
+      <button class="mobile-nav-cell is-active" type="button" style="--i:0">
+        <span class="mobile-nav-cell-icon"><svg class="ic"><use href="#i-grid"/></svg></span>
+        <span class="mobile-nav-cell-label">Projekte</span>
+      </button>
+      <button class="mobile-nav-cell" type="button" style="--i:1">
+        <span class="mobile-nav-cell-icon"><svg class="ic"><use href="#i-calendar"/></svg></span>
+        <span class="mobile-nav-cell-label">Kalender</span>
+      </button>
+      <button class="mobile-nav-cell" type="button" style="--i:2">
+        <span class="mobile-nav-cell-icon"><svg class="ic"><use href="#i-clock"/></svg></span>
+        <span class="mobile-nav-cell-label">Geplant</span>
+      </button>
+      <button class="mobile-nav-cell" type="button" style="--i:3">
+        <span class="mobile-nav-cell-icon"><svg class="ic"><use href="#i-book"/></svg></span>
+        <span class="mobile-nav-cell-label">Skills</span>
+      </button>
+      <button class="mobile-nav-cell" type="button" style="--i:4">
+        <span class="mobile-nav-cell-icon"><svg class="ic"><use href="#i-news"/></svg></span>
+        <span class="mobile-nav-cell-label">Newsletter</span>
+      </button>
+      <button class="mobile-nav-cell" type="button" style="--i:5">
+        <span class="mobile-nav-cell-icon"><svg class="ic"><use href="#i-pulse"/></svg></span>
+        <span class="mobile-nav-cell-label">Statistik</span>
+      </button>
+      <button class="mobile-nav-cell" type="button" style="--i:6">
+        <span class="mobile-nav-cell-icon"><svg class="ic"><use href="#i-gear"/></svg></span>
+        <span class="mobile-nav-cell-label">Einstellungen</span>
+      </button>
+      <button class="mobile-nav-cell" type="button" style="--i:7">
+        <span class="mobile-nav-cell-icon"><svg class="ic"><use href="#i-search"/></svg></span>
+        <span class="mobile-nav-cell-label">Suchen</span>
+      </button>
+      <button class="mobile-nav-cell mobile-nav-cell-new" type="button" style="--i:8">
+        <span class="mobile-nav-cell-icon"><svg class="ic"><use href="#i-plus"/></svg></span>
+        <span class="mobile-nav-cell-label">Neu</span>
+      </button>
+    </nav>
+
+    <div class="chat" id="chat">
+      <div class="os-wafer chat-wafer" aria-hidden="true"></div>
+      <div class="chat-scroll scroll" id="chatScroll">
+        <div class="transcript">
+          <div class="msg msg-user">
+            <div class="msg-label">
+              <span class="eyebrow">// User //</span>
+              <span class="msg-time os-num">14:31</span>
+            </div>
+            <div class="bubble-user">Bitte die beiden linken Seitenleisten neu ordnen: Rail, Sidebar und Explorer sollen klarer getrennt sein und auf 1024 px mehr Fläche für den Chat lassen.</div>
+          </div>
+          <div class="msg msg-assistant">
+            <div class="msg-label">
+              <span class="eyebrow">// Agent //</span>
+              <span class="msg-time os-num">14:32</span>
+            </div>
+            <p>Ich habe die bestehende Navigation gelesen: Die Rail trägt die globalen Ziele, die Sidebar bündelt Bots, Projekte und Sitzungen, der Explorer sitzt unten. Auf 1024 px bleibt für den Chat zu wenig übrig, und die Tooltips der Rail sind nicht einheitlich.</p>
+            <div class="tool-row">
+              <span class="tool-name">read</span>
+              <span class="tool-arg os-num">components/AppRail.tsx</span>
+              <span class="tool-spacer"></span>
+              <span class="tool-meta os-num">214 Zeilen</span>
+              <span class="tool-status">OK</span>
+            </div>
+            <p>Für den Leitstand schlage ich 56 px Rail, eine 288-px-Sidebar mit einem einzigen Scrollbereich und einen einklappbaren Explorer vor. Der Resize-Griff bleibt 4 px breit, die Zeilen bleiben bei 32 px, und auf Portrait-Tablets wird die Sidebar zum Overlay.</p>
+            <p>Die drei Richtungen teilen sich Tokens, Typografie und Daten. Sie unterscheiden sich nur in der Mechanik: Rail plus Sidebar, ein einzelnes Blatt mit Tabs oder die Werkhalle mit Label-Rail, Split-Pane und Suchpalette.</p>
+          </div>
+        </div>
+      </div>
+      <div class="composer-wrap">
+        <div class="composer">
+          <div class="composer-top">
+            <span class="model-chip"><svg class="ic"><use href="#i-spark"/></svg>DeepSeek V4 · high</span>
+            <span class="composer-top-meta os-num">main · omp-web</span>
+          </div>
+          <div class="composer-input-row">
+            <textarea class="composer-textarea" rows="1" placeholder="Nachricht schreiben … (/ für Befehle, @ für Dateien)" aria-label="Nachricht"></textarea>
+            <button class="send-btn" type="button">
+              <span>Senden</span>
+              <svg class="ic"><use href="#i-arrow-up"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="composer-foot">
+          <span class="os-num">Kontext 42 % · 18k</span>
+          <span class="mono-dim">·</span>
+          <span class="os-num">main</span>
+          <span class="tb-spacer"></span>
+          <span class="mono-dim composer-foot-hint">Enter senden · Shift+Enter für Zeile</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="mock.js"></script>
+</body>
+</html>

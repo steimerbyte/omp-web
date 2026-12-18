@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { restoreLinkedomPrototypesOnExit } from "../lib/test-linkedom.mjs";
 import * as linkedom from "linkedom";
@@ -116,6 +117,20 @@ const LIST_RESPONSE = {
   path: "/home/steimerbyte/workspace",
 };
 
+const SESSION_LIST = [{
+  id: "s1",
+  path: "/tmp/s1.jsonl",
+  cwd: "/home/steimerbyte/workspace",
+  projectRoot: "/home/steimerbyte/workspace",
+  created: "2026-01-01T00:00:00Z",
+  modified: "2026-10-01T00:00:00Z",
+  messageCount: 2,
+  firstMessage: "hello there",
+  parentSession: null,
+  name: null,
+  transient: false,
+}];
+
 globalThis.fetch = async (url) => {
   const href = String(url);
   if (href.includes("type=list")) {
@@ -127,12 +142,20 @@ globalThis.fetch = async (url) => {
   if (href.includes("/api/home")) {
     return { ok: true, status: 200, json: async () => ({ home: "/home/steimerbyte" }) };
   }
+  if (href.startsWith("/api/bots")) return { ok: true, status: 200, json: async () => ({ bots: [], exists: false }) };
+  if (href.startsWith("/api/sessions?archived=1")) return { ok: true, status: 200, json: async () => ({ sessions: [] }) };
+  if (href.startsWith("/api/sessions")) return { ok: true, status: 200, json: async () => ({ sessions: SESSION_LIST }) };
+  if (href.startsWith("/api/agent/running")) return { ok: true, status: 200, json: async () => ({ runningSessionIds: [] }) };
+  if (href.startsWith("/api/worktrees")) return { ok: true, status: 200, json: async () => ({ error: "not a git repository" }) };
+  if (href.startsWith("/api/updates")) return { ok: true, status: 200, json: async () => ({ updateAvailable: false }) };
   return { ok: true, status: 200, json: async () => ({}) };
 };
 
+const globalsCss = await readFile(new URL("../app/globals.css", import.meta.url), "utf8");
 const jiti = createJiti(import.meta.url, { jsx: { runtime: "automatic" }, tsconfigPaths: true });
 const { I18nProvider } = await jiti.import("../hooks/useI18n.tsx");
 const { FileExplorer } = await jiti.import("./FileExplorer.tsx");
+const { SessionSidebar } = await jiti.import("./SessionSidebar.tsx");
 const React = (await import("react")).default;
 const ReactDOM = await import("react-dom/client");
 const { act } = await import("react");
@@ -219,4 +242,45 @@ test("Ein Drop ganz links laesst den Explorer-Tab an erster Stelle", async () =>
   assert.equal(label(tiles[0]), "Explorer", "der Explorer-Tab steht nicht mehr an erster Stelle");
   assert.equal(tiles[1], dragged, "der gezogene Tab steht nicht direkt hinter dem Explorer");
   assert.equal(tiles[2], untouched, "der unberuehrte Tab steht nicht mehr ganz rechts");
+});
+
+test("C mobil: Tab-Leiste Chats vor Files mit ARIA-Zielen; Desktop versteckt sie", async () => {
+  const container = win.document.createElement("div");
+  win.document.body.appendChild(container);
+  const root = ReactDOM.createRoot(container);
+  mountedRoots.push(root);
+  await act(async () => {
+    root.render(
+      React.createElement(I18nProvider, null,
+        React.createElement(SessionSidebar, {
+          selectedSessionId: null,
+          onSelectSession: () => {},
+          selectedCwd: CWD,
+        })),
+    );
+  });
+  await act(async () => { await new Promise((resolve) => setTimeout(resolve, 80)); });
+
+  const tablist = container.querySelector(".c-tabs");
+  assert.ok(tablist, "die mobile C-Tab-Leiste fehlt");
+  assert.equal(tablist.getAttribute("role"), "tablist");
+  const tabs = [...tablist.querySelectorAll('[role="tab"]')];
+  assert.deepEqual(tabs.map((tab) => tab.dataset.tab), ["chats", "files"], "Reihenfolge der C-Tabs");
+  assert.deepEqual(tabs.map((tab) => tab.id), ["sidebar-tab-chats", "sidebar-tab-files"]);
+  assert.deepEqual(tabs.map((tab) => tab.getAttribute("aria-controls")), ["c-pane-sessions", "explorer-pane"]);
+  assert.ok(container.querySelector("#c-pane-sessions"), "aria-controls chats zeigt ins Leere");
+  assert.ok(container.querySelector("#explorer-pane"), "aria-controls files zeigt ins Leere");
+  assert.equal(tabs[0].getAttribute("aria-selected"), "true");
+  assert.equal(tabs[1].getAttribute("aria-selected"), "false");
+
+  // Mobil vs. Desktop haengt an CSS: Desktop blendet die Leiste aus, mobil
+  // ersetzt sie den Splitter und schaltet die Panes ueber data-tab.
+  const marker = globalsCss.indexOf("/* C mobil: Tabs statt Split-Pane");
+  assert.ok(marker > 0, "der mobile C-Block fehlt in globals.css");
+  const desktopCss = globalsCss.slice(0, marker);
+  const mobileCss = globalsCss.slice(marker);
+  assert.match(desktopCss, /\.c-tabs\s*\{\s*display:\s*none;\s*\}/, "Desktop muss die Tab-Leiste verstecken");
+  assert.match(mobileCss, /@media \(max-width: 640px\)[\s\S]*?\.c-tabs\s*\{[^}]*display:\s*flex;/);
+  assert.match(mobileCss, /\.c-panes\[data-tab="chats"\] \.explorer-c\s*\{\s*display:\s*none;\s*\}/);
+  assert.match(mobileCss, /\.c-panes\[data-tab="files"\] \.explorer-c\s*\{[^}]*display:\s*flex;/s);
 });

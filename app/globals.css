@@ -166,6 +166,13 @@
      Dark uses pure white ink (the one place that is not --text); light uses
      the label grey so the marks stay visible on stone. */
   --mark-ink: #6f6862;
+  --mark-cross: var(--mark-ink);
+  --mark-tick: var(--mark-ink);
+  /* Die „Neu“-Platte der Rail: Light nimmt die dunkle Textfarbe mit dem
+     Seitengrund als Beschriftung; Dark setzt Weiß auf Tiefschwarz (D14). */
+  --plate: var(--text);
+  --plate-ink: var(--bg);
+  --plate-hover: color-mix(in srgb, var(--text) 88%, var(--bg));
   /* Geometry, not colour, but declared in both blocks for the same reason as
      `--violet`: a value that exists in one theme only would be invisible in
      the other. The scale is Noctalia's — radii 3/6/9/12, of which the two
@@ -180,6 +187,12 @@
   --radius-control: 0px;
   --radius-panel: 0px;
   --duration-hover: 100ms;
+  /* Richtung C „Werkhalle“: Rail-Breite, Plate-Höhe, Scrim und Schatten der
+     Sidebar-Flächen. Nur hier — der dunkle Block erbt sie. */
+  --rail-w: 72px;
+  --sidebar-plate-h: 32px;
+  --sidebar-scrim: color-mix(in srgb, #000 40%, transparent);
+  --sidebar-popover-shadow: 0 12px 32px -12px #000c;
 
   /* Die Taktung der Bewegung, gespiegelt aus `components/motion/animations.ts`.
      Sie steht nur hier und nicht auch im dunklen Block: Bewegung hängt nicht
@@ -195,16 +208,27 @@
        --duration-enter-panel  Panel, Dialog, Karte (400 ms, slow)
        --duration-exit         alles, was verschwindet (100 ms, fast)
        --duration-alert        die Login-Rückweisung (360 ms, omp-web-eigen)
+       --duration-sidebar-hover  Hover in Rail, Sidebar, Palette (200 ms)
+       --duration-sidebar-enter  Sidebar-Overlay/Drawer/Palette ein (300 ms)
+       --duration-sidebar-exit   Sidebar-Overlay/Drawer/Palette aus (150 ms)
        --ease-standard         EaseOutQuad, Noctalias Default
        --ease-emphasized       EaseOutCubic, Noctalias Kurve für weite Wege
-       --ease-exit             Abgänge; Noctalia hat keine eigene Abgangskurve */
+       --ease-exit             Abgänge; Noctalia hat keine eigene Abgangskurve
+       --ease-instrument       Instrumentenkurve der Werkhalle */
   --duration-enter: 200ms;
   --duration-enter-panel: 400ms;
   --duration-exit: 100ms;
   --duration-alert: 360ms;
+  --duration-sidebar-hover: 200ms;
+  --duration-sidebar-enter: 300ms;
+  --duration-sidebar-exit: 150ms;
+  /* 0 s fuer die diskrete `visibility`-Uebergangszeit; als Token, damit der
+     Motion-Scan keine rohe Zeit in `transition:` findet. */
+  --duration-sidebar-instant: 0s;
   --ease-standard: cubic-bezier(0.33, 0.66, 0.66, 1);
   --ease-emphasized: cubic-bezier(0.33, 1, 0.68, 1);
   --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --ease-instrument: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 html.dark {
@@ -238,6 +262,11 @@ html.dark {
   --git-renamed: #8a8a8a;
   --violet: #b3b8ed;
   --mark-ink: #ffffff;
+  --mark-cross: color-mix(in srgb, #fff 65%, transparent);
+  --mark-tick: color-mix(in srgb, #fff 50%, transparent);
+  --plate: #ffffff;
+  --plate-ink: #08090b;
+  --plate-hover: #e6e8ec;
   /* Same geometry as the light theme; see the long note in `:root`. */
   --radius-control: 0px;
   --radius-panel: 0px;
@@ -1629,122 +1658,217 @@ html.dark .chat-session-column::before {
   transition: none !important;
 }
 
-/* Desktop sidebar: a real column, and nothing more. */
-@media (min-width: 641px) {
-  .sidebar-overlay-backdrop {
-    display: none !important;
-  }
-  .sidebar-container {
-    position: relative;
-    overflow: hidden;
-  }
+/* Sidebar default / fixed mode: a real column, and nothing more. Overlay and
+ * mobile rules below override position, backdrop and the closed border. */
+.sidebar-overlay-backdrop {
+  display: none;
+}
+.sidebar-container {
+  position: relative;
+  overflow: hidden;
+}
+.sidebar-container > *,
+.sidebar-container > .sidebar-c-shell {
+  width: 100%;
+  min-width: 0;
+}
+/* Der Innen-Wrapper der Richtung C: SessionSidebar fuellt den Rest ueber dem
+ * Update-Streifen. `width: 100%` steht oben; die Flex-Spalte haelt den Inhalt
+ * genau so breit wie das Panel, und `min-height: 0` erlaubt den inneren
+ * Scrollbereich. */
+.sidebar-c-shell {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  min-width: 0;
+}
+/* Nur im festen Desktop-Modus gibt die geschlossene Leiste ihren Rahmen ab;
+ * im Overlay/Drawer bleibt der starke Rahmen auch geschlossen stehen. */
+@media (min-width: 1024px) and (orientation: landscape), (min-width: 1081px) {
   .sidebar-container.sidebar-closed {
     border-right: none !important;
   }
-  /* Die Innenseite der Leiste ist genau so breit wie die Leiste.
-   *
-   * Vorher stand hier `width: var(--sidebar-width, 260px)` — die gemessene
-   * Breite des Panels. Das war ein zweiter Wert fuer dieselbe Sache, und die
-   * beiden konnten auseinanderlaufen (waehrend einer Animation, nach einem
-   * Wechsel zwischen Desktop und Telefon). Blieb der Wert zu gross, ragte
-   * der Inhalt aus dem Panel und die Leiste bekam einen waagerechten
-   * Rollbalken; blieb er zu klein, endete der Inhalt vor dem Rand. `100%`
-   * kann nicht danebenliegen. Dass der Inhalt waehrend der 200ms dauernden
-   * Breitenaenderung umbricht, ist der Preis dafuer und der harmlosere
-   * Fehler. */
-  .sidebar-container > * {
-    width: 100%;
-    min-width: 0;
-  }
 }
 
-/* Entscheidung F: Portrait-Tablets (641–1080 px hoch) bekommen die Seiten-
- * leiste als Overlay statt als feste Spalte. Bei 1080 px Breite wuerde eine
- * feste 300-px-Spalte den Chat unter 60 % druecken; als Overlay bleibt der
- * Chat bei voller Breite und die Leiste liegt ueber ihm mit Toggle. */
-@media (min-width: 641px) and (max-width: 1080px) and (orientation: portrait) {
+/* Overlay: 641–1023 quer oder 641–1080 hochkant. Die Rail bleibt links
+ * sichtbar (72 px), die Sidebar faehrt direkt daneben als Overlay ein. */
+@media (min-width: 641px) and (max-width: 1023px),
+       (min-width: 641px) and (max-width: 1080px) and (orientation: portrait) {
   .sidebar-overlay-backdrop {
-    display: block !important;
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 72px;
+    z-index: 199;
+    display: block;
+    background: var(--sidebar-scrim);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--duration-sidebar-exit) var(--ease-exit);
+  }
+  .sidebar-overlay-backdrop.is-open {
+    opacity: 1;
+    pointer-events: auto;
+    transition: opacity var(--duration-sidebar-enter) var(--ease-instrument);
   }
   .sidebar-container {
     position: fixed !important;
     top: 0;
-    left: env(safe-area-inset-left);
     bottom: 0;
-    width: 300px !important;
-    max-width: 85vw;
+    left: 72px;
+    width: 320px !important;
+    max-width: 560px;
     height: var(--app-viewport-height, 100dvh);
     z-index: 200;
-    transition: transform var(--duration-exit) var(--ease-exit);
+    border-right: 1px solid var(--border-strong) !important;
+    transform: translateX(calc(-100% - 72px));
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      transform var(--duration-sidebar-exit) var(--ease-exit),
+      visibility var(--duration-sidebar-instant) linear var(--duration-sidebar-exit);
   }
   .sidebar-container.sidebar-open {
     transform: translateX(0);
-    transition: transform var(--duration-enter) var(--ease-emphasized);
+    visibility: visible;
+    pointer-events: auto;
+    transition:
+      transform var(--duration-sidebar-enter) var(--ease-instrument),
+      visibility var(--duration-sidebar-instant) linear var(--duration-sidebar-instant);
   }
   .sidebar-container.sidebar-closed {
-    transform: translateX(calc(-100% - env(safe-area-inset-left)));
+    border-right: 1px solid var(--border-strong) !important;
+  }
+  .sidebar-resize-handle {
+    display: none !important;
   }
   #session-sidebar[data-panel] {
     flex-grow: 0 !important;
     flex-basis: 0 !important;
   }
+  .sidebar-container > .sidebar-c-shell {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+/* Portrait file panel stays out of the split (existing behavior). */
+@media (min-width: 641px) and (max-width: 1080px) and (orientation: portrait) {
   #file-panel[data-panel] {
     flex-grow: 0 !important;
     flex-basis: 0 !important;
   }
 }
 
-/* Die Leiste ganz links.
+/* Die Leiste ganz links (Richtung C „Werkhalle“).
  *
- * 48px und nicht skalierbar: sie liegt ausserhalb der resizable `Group`
- * (siehe `AppShell.tsx`) und traegt die globalen Ziele, die vorher im Panel
- * standen. Bewusst KEIN `z-index`: `position: relative` plus `z-index` wuerde
- * einen Stapelkontext erzeugen, in dem das grosse Explorer-Fenster (1300)
- * gefangen bliebe.
+ * 72px und nicht skalierbar: sie liegt ausserhalb der resizable `Group`
+ * (siehe `AppShell.tsx`) und traegt Brand, Neu-Platte sowie die globalen
+ * Ziele in zwei Gruppen. Bewusst KEIN `z-index`: `position: relative` plus
+ * `z-index` wuerde einen Stapelkontext erzeugen, in dem das grosse
+ * Explorer-Fenster (1300) gefangen bliebe.
  *
- * `aria-pressed` ist der Zustand der gewaehlten Ansicht — eine eigene
- * Zustandsklasse waere ein zweiter Weg fuer dieselbe Sache, und Screenreader
- * lesen den Zustand ohnehin dort.
+ * Der Zustand der gewaehlten Ansicht steht in `aria-pressed` und
+ * `aria-current="page"`; die Klasse `is-active` faerbt dieselbe Sache.
  */
 .app-rail {
   position: relative;
-  flex: 0 0 48px;
-  width: 48px;
+  flex: 0 0 var(--rail-w);
+  width: var(--rail-w);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 2px;
-  padding: 6px;
+  gap: 6px;
+  padding: 0 0 6px;
   min-height: 0;
+  overflow: visible;
   background: var(--bg-panel);
   border-right: 1px solid var(--border);
 }
-.app-rail-button {
+.app-rail-brand {
+  flex: 0 0 44px;
+  width: 100%;
+  height: 44px;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 300;
+  line-height: 1;
+  color: var(--text);
+  user-select: none;
+}
+.app-rail-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
   flex: 0 0 auto;
-  padding: 0;
-  border: 1px solid transparent;
+  width: 100%;
+}
+.app-rail-sep {
+  flex: 0 0 1px;
+  width: 24px;
+  height: 1px;
+  background: var(--border);
+}
+.app-rail-spacer {
+  flex: 1 1 auto;
+  min-height: 8px;
+}
+.app-rail-button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: var(--rail-w);
+  min-height: 64px;
+  flex: 0 0 auto;
+  padding: 6px 0 4px;
+  border: 0;
   border-radius: var(--radius-control);
-  background: none;
+  background: transparent;
   color: var(--text-muted);
   cursor: pointer;
   transition:
-    background var(--duration-hover) var(--ease-standard),
-    color var(--duration-hover) var(--ease-standard),
-    border-color var(--duration-hover) var(--ease-standard);
+    background-color var(--duration-sidebar-hover) var(--ease-instrument),
+    color var(--duration-sidebar-hover) var(--ease-instrument);
+}
+.app-rail-icon {
+  display: flex;
+}
+.app-rail-button svg {
+  width: 20px;
+  height: 20px;
+}
+.app-rail-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: 0;
+  white-space: nowrap;
+  text-transform: none;
 }
 .app-rail-button:hover {
-  background: var(--bg-hover);
+  background-color: var(--bg-hover);
   color: var(--text);
 }
-.app-rail-button[aria-pressed="true"] {
-  background: var(--bg-subtle);
-  box-shadow: inset 3px 0 0 var(--accent);
+.app-rail-button.is-active,
+.app-rail-button.is-active:hover {
+  background-color: color-mix(in srgb, var(--accent) 10%, transparent);
   color: var(--accent);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+/* A27: auf hellem Grund traegt das 9-px-Label der aktiven Flaeche --text;
+   Dunkel bleibt --accent (9,4:1). Icon und 3-px-Kante bleiben --accent. */
+html:not(.dark) .app-rail-button.is-active .app-rail-label {
+  color: var(--text);
 }
 .app-rail-button:disabled {
   color: var(--text-dim);
@@ -1752,43 +1876,55 @@ html.dark .chat-session-column::before {
 }
 .app-rail-button:focus-visible {
   outline: 2px solid var(--accent);
-  outline-offset: 2px;
+  outline-offset: -2px;
 }
-.app-rail-spacer {
-  flex: 1 1 auto;
-  min-height: 8px;
+/* Die „Neu“-Platte: 64×64, 3-px-Staircase wie `.os-btn-primary`, Flaeche
+ * --plate, Schrift/Icon --plate-ink. */
+.app-rail-button.app-rail-new {
+  width: 64px;
+  height: 64px;
+  min-height: 64px;
+  margin-top: 2px;
+  background-color: var(--plate);
+  color: var(--plate-ink);
+  clip-path: polygon(
+    3px 0, calc(100% - 3px) 0,
+    calc(100% - 3px) 1px, calc(100% - 2px) 1px,
+    calc(100% - 2px) 2px, calc(100% - 1px) 2px,
+    calc(100% - 1px) 3px, 100% 3px,
+    100% calc(100% - 3px), calc(100% - 1px) calc(100% - 3px),
+    calc(100% - 1px) calc(100% - 2px), calc(100% - 2px) calc(100% - 2px),
+    calc(100% - 2px) calc(100% - 1px), calc(100% - 3px) calc(100% - 1px),
+    calc(100% - 3px) 100%, 3px 100%,
+    3px calc(100% - 1px), 2px calc(100% - 1px),
+    2px calc(100% - 2px), 1px calc(100% - 2px),
+    1px calc(100% - 3px), 0 calc(100% - 3px), 0 3px,
+    1px 3px, 1px 2px, 2px 2px, 2px 1px, 3px 1px
+  );
 }
-
-/* Auf dem Telefon liegt die Leiste im Schubfach: eine waagerechte Zeile ueber
- * dem Panel-Inhalt, mit 44px Trefferflaechen und ohne Schubfach-Schalter
- * (der bleibt in der Kopfzeile, weil die Leiste selbst im Schubfach liegt). */
-.app-rail--drawer {
-  display: none;
+.app-rail-button.app-rail-new svg {
+  width: 18px;
+  height: 18px;
+}
+.app-rail-button.app-rail-new:hover {
+  background-color: var(--plate-hover);
+  color: var(--plate-ink);
+}
+.app-rail-button.app-rail-new:disabled,
+.app-rail-button.app-rail-new:disabled:hover {
+  background-color: var(--plate);
+  color: var(--plate-ink);
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 @media (max-width: 640px) {
-  .app-rail--desktop {
+  .app-rail {
     display: none;
   }
-  .app-rail--drawer {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    flex: 0 0 auto;
-    width: 100%;
-    min-width: 0;
-    gap: 2px;
-    padding: 6px;
-    border-right: none;
-    border-bottom: 1px solid var(--border);
-    overflow-x: auto;
-    overflow-y: hidden;
-  }
-  .app-rail--drawer .app-rail-button {
-    width: 44px;
-    height: 44px;
-  }
-  .app-rail--drawer .app-rail-spacer {
-    display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-rail-button {
+    transition: none;
   }
 }
 
@@ -1971,16 +2107,37 @@ html.dark .chat-session-column::before {
   .chat-stats-center {
     display: none !important;
   }
+  .sidebar-overlay-backdrop {
+    position: fixed;
+    top: calc(44px + env(safe-area-inset-top));
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 199;
+    display: block;
+    background: var(--sidebar-scrim);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--duration-sidebar-exit) var(--ease-exit);
+  }
+  .sidebar-overlay-backdrop.is-open {
+    opacity: 1;
+    pointer-events: auto;
+    transition: opacity var(--duration-sidebar-enter) var(--ease-instrument);
+  }
+  .sidebar-overlay-backdrop.sidebar-mobile-pending {
+    opacity: 0 !important;
+    pointer-events: none !important;
+  }
   .sidebar-container {
     position: fixed !important;
-    top: 0;
+    top: calc(44px + env(safe-area-inset-top));
     left: env(safe-area-inset-left);
-    bottom: 0;
+    bottom: auto;
     /* `!important` beats the `width: auto` that react-resizable-panels sets
        inline on every panel. */
-    width: 280px !important;
-    max-width: 85vw;
-    height: var(--app-viewport-height, 100dvh);
+    width: min(340px, 88vw) !important;
+    height: calc(100dvh - 44px - env(safe-area-inset-top));
     /* Nur hier, nur auf dem Telefon. Die Seitenleiste liegt dann ueber ihrem
      * eigenen Backdrop (`sidebar-overlay-backdrop`, 199) und muss ihn
      * ueberdecken. Auf dem Desktop traegt sie bewusst KEIN z-index: dort
@@ -1989,14 +2146,35 @@ html.dark .chat-session-column::before {
      * grosse Explorer-Fenster (1300) — einschliessen. Siehe die Erklaerung am
      * Aufruf in `AppShell.tsx`. */
     z-index: 200;
-    transition: transform var(--duration-exit) var(--ease-exit);
+    border-right: 1px solid var(--border-strong) !important;
+    padding-bottom: env(safe-area-inset-bottom);
+    transform: translateX(-100%);
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      transform var(--duration-sidebar-exit) var(--ease-exit),
+      visibility var(--duration-sidebar-instant) linear var(--duration-sidebar-exit);
   }
   .sidebar-container.sidebar-open {
     transform: translateX(0);
-    transition: transform var(--duration-enter) var(--ease-emphasized);
+    visibility: visible;
+    pointer-events: auto;
+    transition:
+      transform var(--duration-sidebar-enter) var(--ease-instrument),
+      visibility var(--duration-sidebar-instant) linear var(--duration-sidebar-instant);
   }
   .sidebar-container.sidebar-closed {
-    transform: translateX(calc(-100% - env(safe-area-inset-left)));
+    border-right: 1px solid var(--border-strong) !important;
+  }
+  .sidebar-container.sidebar-mobile-pending {
+    transition: none !important;
+  }
+  .sidebar-resize-handle {
+    display: none !important;
+  }
+  /* Die mobile Topbar bleibt ueber Backdrop (199) und Drawer (200). */
+  [data-app-topbar] {
+    z-index: 210;
   }
   /* Both side panels are overlays here, so neither wrapper may reserve a share
      of the row. */
@@ -2464,6 +2642,8 @@ html[data-omp-animations="off"] .omp-thinking-dot.is-live {
 @media (prefers-reduced-motion: reduce) {
   .sidebar-container,
   .sidebar-container.sidebar-open,
+  .sidebar-overlay-backdrop,
+  .sidebar-overlay-backdrop.is-open,
   .right-panel-container,
   .right-panel-container.right-panel-open,
   .right-panel-overlay-backdrop,
@@ -2795,5 +2975,962 @@ html[data-omp-animations="off"] .omp-thinking-dot.is-live {
 @media (prefers-reduced-motion: reduce) {
   .session-actions-sheet {
     animation: none;
+  }
+}
+
+/* ==========================================================================
+   Richtung C — Werkhalle: Sidebar-Kopf, Suche/Palette, Plate-Strips, Menue (S5/S7)
+   ========================================================================== */
+
+.sidebar-ws-head {
+  flex: 0 0 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 8px 0 12px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+  position: relative;
+  box-sizing: border-box;
+}
+
+.ws-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow: hidden;
+}
+
+.ws-name-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 22px;
+  max-width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  text-align: left;
+  transition: color var(--duration-sidebar-hover) var(--ease-instrument);
+}
+
+.ws-name-btn > svg {
+  flex-shrink: 0;
+  color: var(--text-muted);
+}
+
+.ws-name-btn:hover .ws-name {
+  color: var(--accent);
+}
+
+.ws-name-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.ws-name {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 300;
+  line-height: 1.15;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.ws-chev {
+  flex-shrink: 0;
+  color: var(--text-muted);
+}
+
+.ws-path {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1.3;
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ws-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+
+.branch-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 22px;
+  max-width: 110px;
+  padding: 0 6px;
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  white-space: nowrap;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.branch-chip > svg {
+  flex-shrink: 0;
+}
+
+.branch-chip > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.sidebar-ws-head .ws-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 0;
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    background-color var(--duration-sidebar-hover) var(--ease-instrument),
+    color var(--duration-sidebar-hover) var(--ease-instrument),
+    border-color var(--duration-sidebar-hover) var(--ease-instrument);
+}
+
+.sidebar-ws-head .ws-icon-btn:hover:not(:disabled) {
+  background: var(--bg-hover);
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.sidebar-ws-head .ws-icon-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.sidebar-ws-head .ws-icon-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.sidebar-ws-head .ws-close {
+  display: inline-flex;
+}
+
+.search-wrap {
+  flex: 0 0 auto;
+  padding: 8px 12px;
+  background: var(--bg);
+}
+
+.sidebar-search-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 36px;
+  padding: 0 8px 0 10px;
+  background: var(--user-bg);
+  border: 1px solid var(--border);
+  border-radius: 0;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-align: left;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition:
+    background-color var(--duration-sidebar-hover) var(--ease-instrument),
+    color var(--duration-sidebar-hover) var(--ease-instrument),
+    border-color var(--duration-sidebar-hover) var(--ease-instrument);
+}
+
+.sidebar-search-btn:hover {
+  background: var(--bg-hover);
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+.sidebar-search-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.sidebar-search-btn kbd,
+.palette-esc kbd,
+.p-hint-row kbd {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+  background: transparent;
+  border: 1px solid var(--border);
+  padding: 1px 4px;
+  border-radius: 0;
+}
+
+.c-tabs {
+  display: none;
+}
+
+.c-panes {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.c-pane-sessions {
+  flex: 0 0 var(--split, 64%);
+  min-height: 160px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 4px 0 8px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+  box-sizing: border-box;
+}
+
+.c-pane-sessions::-webkit-scrollbar {
+  width: 6px;
+}
+
+.c-pane-sessions::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.c-pane-sessions::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+}
+
+.c-pane-sessions > .c-rows {
+  min-width: 0;
+}
+
+.h-splitter {
+  position: relative;
+  flex: 0 0 5px;
+  height: 5px;
+  cursor: row-resize;
+  background: transparent;
+  z-index: 7;
+  touch-action: none;
+}
+
+.h-splitter::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 2px;
+  height: 1px;
+  background: var(--border);
+  pointer-events: none;
+}
+
+.h-splitter::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 1px;
+  height: 2px;
+  background: var(--accent);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-hover) var(--ease-emphasized);
+}
+
+.h-splitter:hover::after,
+.h-splitter:focus-visible::after,
+.h-splitter.is-dragging::after {
+  opacity: 1;
+}
+
+.h-splitter:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+}
+
+.h-splitter:focus-visible::before {
+  opacity: 0;
+}
+
+.splitter-tip {
+  position: absolute;
+  left: 12px;
+  top: 10px;
+  z-index: 8;
+  padding: 6px 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-panel);
+  box-shadow: var(--sidebar-popover-shadow);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(-4px);
+  transition:
+    opacity var(--duration-hover) var(--ease-emphasized),
+    transform var(--duration-hover) var(--ease-emphasized);
+}
+
+.h-splitter:hover .splitter-tip,
+.h-splitter:focus-visible .splitter-tip,
+.h-splitter.is-dragging .splitter-tip {
+  opacity: 1;
+  transform: none;
+}
+
+.explorer-c {
+  flex: 1 1 0;
+  min-height: 160px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.explorer-c .explorer-head {
+  flex: 0 0 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+  box-sizing: border-box;
+}
+
+.explorer-head-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 100%;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: default;
+  text-align: left;
+}
+
+.explorer-head-main .eyebrow {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.explorer-head-main > svg {
+  color: var(--text-dim);
+  flex-shrink: 0;
+}
+
+.explorer-head-main:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.changed-badge {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border: 1px solid var(--border);
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1;
+  flex: 0 0 auto;
+  box-sizing: border-box;
+}
+
+.explorer-c > #explorer-tree-pane {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.sidebar-plate-strip {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  flex: 0 0 var(--sidebar-plate-h);
+  height: var(--sidebar-plate-h);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 6px 0 12px;
+  background: linear-gradient(var(--bg-subtle), var(--bg-subtle)), var(--bg);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  box-sizing: border-box;
+}
+
+.sidebar-plate-strip-static {
+  position: static;
+}
+
+.sidebar-plate-action {
+  width: 24px;
+  height: 24px;
+}
+
+.sidebar-plate-action:hover {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+
+.c-project-head {
+  background: transparent;
+  border-left: 3px solid transparent;
+  transition: background-color var(--duration-sidebar-hover) var(--ease-instrument);
+}
+
+.c-project-head:hover {
+  background: var(--bg-hover);
+}
+
+.c-project-head.is-selected {
+  background: var(--bg-selected);
+  border-left-color: var(--accent);
+}
+
+.c-project-head [data-project-row]:focus-visible,
+.c-project-head .sidebar-row-action:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.c-rows [data-session-id] > [role="button"]:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+/* Suchpalette */
+.palette {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  top: 100px;
+  bottom: 8px;
+  z-index: 75;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--sidebar-popover-shadow);
+  border-radius: 0;
+}
+
+.palette-input-row {
+  flex: 0 0 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px 0 12px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-muted);
+  box-sizing: border-box;
+}
+
+.palette-input-row:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.palette-input-row input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-body, inherit);
+  font-size: 12px;
+}
+
+.palette-input-row input::placeholder {
+  color: var(--text-muted);
+}
+
+.palette-esc {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 24px;
+  padding: 0 6px;
+  border: 1px solid var(--border);
+  border-radius: 0;
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.palette-esc:hover {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+
+.palette-esc:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.palette-results {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 4px 0 8px;
+}
+
+.p-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.p-group-label {
+  height: 26px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.p-row,
+.p-content-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 36px;
+  padding: 6px 12px;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  border-radius: 0;
+  background: transparent;
+  color: var(--text);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition: background-color var(--duration-sidebar-hover) var(--ease-instrument);
+}
+
+.p-row:hover,
+.p-content-row:hover {
+  background: var(--bg-hover);
+}
+
+.p-row[aria-selected="true"],
+.p-content-row[aria-selected="true"] {
+  background: var(--bg-selected);
+  border-left: 3px solid var(--accent);
+}
+
+.p-row:focus-visible,
+.p-content-row:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.p-row-icon {
+  flex-shrink: 0;
+  color: var(--text-muted);
+}
+
+.p-row-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.p-row-title {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.p-row-sub {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1.35;
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.p-content-row {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 2px;
+  min-height: 36px;
+  padding: 6px 12px;
+}
+
+.p-content-path {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.p-content-path > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.p-content-snippet {
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--text);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.p-content-session {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.p-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 22px 14px;
+}
+
+.p-empty-title {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 300;
+  line-height: 1.15;
+  color: var(--text);
+}
+
+.p-empty-hint {
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.p-hint-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 12px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+.p-hint-error {
+  color: var(--danger);
+}
+
+/* Workspace-Projektmenue (Body-Portal, Ebene 300) */
+.ws-menu-c {
+  display: flex;
+  flex-direction: column;
+  padding: 4px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border-strong);
+  border-radius: 0;
+  box-shadow: var(--sidebar-popover-shadow);
+  box-sizing: border-box;
+}
+
+.ws-menu-c .menu-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 36px;
+  padding: 0 8px;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 12.5px;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-sidebar-hover) var(--ease-instrument),
+    color var(--duration-sidebar-hover) var(--ease-instrument);
+}
+
+.ws-menu-c .menu-row:hover:not(:disabled) {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+
+.ws-menu-c .menu-row:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.ws-menu-c .menu-row:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ws-menu-c .menu-row > svg {
+  flex-shrink: 0;
+}
+
+.menu-row-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.menu-sep {
+  height: 1px;
+  margin: 4px 0;
+  background: var(--border);
+}
+
+.ws-menu-c .menu-row-danger {
+  color: var(--text);
+}
+
+.ws-menu-c .menu-row-danger > svg {
+  color: var(--danger);
+}
+
+.ws-menu-c .menu-row-danger:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--danger) 10%, transparent);
+  color: var(--text);
+}
+
+html.dark .ws-menu-c .menu-row-danger {
+  color: var(--danger);
+}
+
+.archive-row {
+  height: 40px;
+  min-height: 40px;
+}
+
+.sidebar-footer-stack {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+@media (max-width: 640px), (hover: none) {
+  .sidebar-search-btn {
+    height: 44px;
+    font-size: 12px;
+  }
+
+  .sidebar-ws-head .ws-icon-btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  .branch-chip {
+    height: 26px;
+  }
+
+  .palette {
+    top: 152px;
+    left: 6px;
+    right: 6px;
+    bottom: 6px;
+  }
+
+  .palette-input-row {
+    flex-basis: 48px;
+    height: 48px;
+  }
+
+  .palette-esc {
+    height: 36px;
+  }
+
+  .p-row,
+  .p-content-row {
+    min-height: 44px;
+  }
+
+  .ws-menu-c .menu-row {
+    height: 44px;
+  }
+
+  .archive-row {
+    height: 44px;
+    min-height: 44px;
+  }
+
+  .archive-restore {
+    min-height: 36px;
+  }
+}
+
+/* C mobil: Tabs statt Split-Pane; die Trennlinie verschwindet. */
+@media (max-width: 640px) {
+  .c-tabs {
+    display: flex;
+    flex: 0 0 36px;
+    height: 36px;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    background: var(--bg);
+    box-sizing: border-box;
+  }
+
+  .c-tabs [role="tab"] {
+    position: relative;
+    flex: 1 1 0;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: none;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition:
+      color var(--duration-hover) var(--ease-emphasized),
+      background-color var(--duration-hover) var(--ease-emphasized);
+  }
+
+  .c-tabs [role="tab"]:hover {
+    background: var(--bg-hover);
+    color: var(--text);
+  }
+
+  .c-tabs [role="tab"][aria-selected="true"] {
+    color: var(--text);
+    border-bottom-color: var(--accent);
+  }
+
+  .c-tabs [role="tab"]:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+  }
+
+  .c-tabs [role="tab"]::after {
+    content: "";
+    position: absolute;
+    inset: -4px 0;
+  }
+
+  .explorer-c .explorer-head {
+    flex: 0 0 44px;
+    height: 44px;
+    padding: 0 2px 0 8px;
+  }
+
+  .explorer-c .explorer-head-main {
+    gap: 6px;
+  }
+
+  .h-splitter {
+    display: none;
+  }
+
+  .splitter-tip {
+    display: none;
+  }
+
+  .c-panes {
+    position: relative;
+  }
+
+  .c-panes[data-tab="chats"] .c-pane-sessions {
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+
+  .c-panes[data-tab="chats"] .explorer-c {
+    display: none;
+  }
+
+  .c-panes[data-tab="files"] .c-pane-sessions {
+    display: none;
+  }
+
+  .c-panes[data-tab="files"] .explorer-c {
+    display: flex;
+    flex: 1 1 auto;
+    min-height: 0;
   }
 }

@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import test from "node:test";
 import { restoreLinkedomPrototypesOnExit } from "../lib/test-linkedom.mjs";
 import * as linkedom from "linkedom";
@@ -113,12 +114,13 @@ const GIT_FILES = [
   { filePath: "/work/photo.png", status: "untracked", code: "A", indexStatus: "?", worktreeStatus: "?" },
 ];
 
-function installFetch({ uploadCheck = "ok", files = GIT_FILES } = {}) {
+function installFetch({ uploadCheck = "ok", files = GIT_FILES, gitStatusError = false } = {}) {
   globalThis.fetch = async (url) => {
     const href = String(url);
     if (href.includes("/api/files/work/src?type=list")) return { ok: true, status: 200, json: async () => SRC_PAGE };
     if (href.includes("type=list")) return { ok: true, status: 200, json: async () => ROOT_PAGE };
     if (href.includes("/api/git/status")) {
+      if (gitStatusError) return { ok: false, status: 500, json: async () => ({ error: "git unavailable" }) };
       return { ok: true, status: 200, json: async () => ({ isGitRepository: files.length > 0, repositoryRoot: "/work", files, additions: 3, deletions: 1 }) };
     }
     if (href.includes("/api/home")) return { ok: true, status: 200, json: async () => ({ home: "/home/user" }) };
@@ -187,6 +189,8 @@ win.MouseEvent = SimpleMouseEvent;
 const jiti = createJiti(import.meta.url, { jsx: { runtime: "automatic" }, tsconfigPaths: true });
 const { I18nProvider } = await jiti.import("../hooks/useI18n.tsx");
 const { FileExplorer } = await jiti.import("./FileExplorer.tsx");
+const explorerSource = await readFile(new URL("./FileExplorer.tsx", import.meta.url), "utf8");
+const globalsCss = await readFile(new URL("../app/globals.css", import.meta.url), "utf8");
 const ReactDOM = await import("react-dom/client");
 const { act } = await import("react");
 
@@ -598,8 +602,11 @@ test("grosses Fenster: Portal, Blick-Meldung, Navigation und Escape", async () =
   await settle(40);
   const popup = win.document.querySelector('[role="dialog"]');
   assert.ok(popup, "das grosse Fenster wurde nicht geoeffnet");
+  assert.equal(popup.style.zIndex, "1300", "das grosse Fenster muss auf Ebene 1300 liegen");
   assert.ok(popup.querySelectorAll('[role="treeitem"]').length > 0, "das Fenster zeigt keinen Baum");
   assert.equal(popupChanges.at(-1), true, "das Oeffnen wurde nicht gemeldet");
+  assert.match(explorerSource, /layer=\{1400\}/, "die inneren Dialoge liegen auf Ebene 1400");
+  assert.match(explorerSource, /const menuLayer = imageTarget === "openFile" \? 1310 : 300;/, "das Zeilenmenue des Fensters liegt auf 1310");
 
   // Ein Pfadwechsel bei unveraendertem Aufklapp-Zustand laeuft durch
   // sameViewState; der Home-Knopf ist im Fenster aktiv.
@@ -618,4 +625,62 @@ test("grosses Fenster: Portal, Blick-Meldung, Navigation und Escape", async () =
   await settle(20);
   assert.equal(win.document.querySelector('[role="dialog"]')?.textContent.includes("Explorer:") ?? false, false);
   assert.equal(popupChanges.at(-1), false, "das Schliessen wurde nicht gemeldet");
+});
+
+test("onChangesSummaryChange: Ladezustand, modified/added aus Status-Kinds, Fehler", async () => {
+  const allKinds = [
+    { filePath: "/work/mod.txt", status: "modified", code: "M", indexStatus: "M", worktreeStatus: " " },
+    { filePath: "/work/add.txt", status: "added", code: "A", indexStatus: "A", worktreeStatus: " " },
+    { filePath: "/work/del.txt", status: "deleted", code: "D", indexStatus: "D", worktreeStatus: " " },
+    { filePath: "/work/ren.txt", status: "renamed", code: "R", indexStatus: "R", worktreeStatus: " " },
+    { filePath: "/work/new.txt", status: "untracked", code: "A", indexStatus: "?", worktreeStatus: "?" },
+    { filePath: "/work/conf.txt", status: "conflict", code: "U", indexStatus: "U", worktreeStatus: "U" },
+  ];
+  const summaries = [];
+  await mount({
+    props: { onChangesSummaryChange: (summary) => summaries.push(summary) },
+    fetchOptions: { files: allKinds },
+  });
+  assert.deepEqual(summaries[0], { status: "loading", count: 0, modified: 0, added: 0 });
+  assert.deepEqual(
+    summaries.at(-1),
+    { status: "ready", count: 6, modified: 4, added: 2 },
+    "added zaehlt added+untracked; deleted, renamed und conflict zaehlen als geaendert",
+  );
+
+  // onChangesCountChange bleibt der reine Zaehler fuer bestehende Aufrufer.
+  const counts = [];
+  await mount({
+    props: { onChangesCountChange: (count) => counts.push(count) },
+    fetchOptions: { files: allKinds },
+  });
+  assert.equal(counts[0], 0);
+  assert.equal(counts.at(-1), 6);
+
+  // Fehler der Git-Route: Badge darf nicht "ready" mit 0 gemeldet bekommen.
+  const errors = [];
+  await mount({
+    props: { onChangesSummaryChange: (summary) => errors.push(summary) },
+    fetchOptions: { gitStatusError: true },
+  });
+  assert.equal(errors[0].status, "loading");
+  assert.deepEqual(errors.at(-1), { status: "error", count: 0, modified: 0, added: 0 });
+});
+
+test("Zeilenmetriken: 24/36 visuell, 44er-Trefferflaeche und 3-px-Auswahlkante", async () => {
+  const container = await mount();
+  const notes = rowByName("notes.txt");
+  assert.ok(notes, "die Zeile notes.txt fehlt");
+  assert.equal(notes.firstElementChild.style.height, "24px", "Desktop-Zeile ist 24 px hoch");
+  assert.match(
+    globalsCss,
+    /\.tree-row-action::after\s*\{[^}]*inset:\s*-10px;/s,
+    "24-px-Menueknopf + 2x10 px ergibt die 44-px-Touch-Trefferflaeche",
+  );
+
+  await act(async () => { invokeTreeSelect(["/work/notes.txt"]); });
+  const selected = container.querySelector('[role="treeitem"][data-selected="true"]');
+  assert.ok(selected, "die markierte Zeile fehlt");
+  assert.equal(selected.style.borderLeft, "3px solid var(--accent)", "die Auswahlkante ist 3 px --accent");
+  assert.equal(selected.style.background, "var(--bg-selected)");
 });

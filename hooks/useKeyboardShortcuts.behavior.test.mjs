@@ -25,6 +25,10 @@ const keyEvent = (target, props) => {
   const event = new win.Event("keydown", { bubbles: true, cancelable: true });
   Object.assign(event, props);
   let defaultPrevented = false;
+  Object.defineProperty(event, "defaultPrevented", {
+    get: () => defaultPrevented,
+    configurable: true,
+  });
   event.preventDefault = () => { defaultPrevented = true; };
   target.dispatchEvent(event);
   return { get defaultPrevented() { return defaultPrevented; } };
@@ -72,6 +76,35 @@ test("Esc stoppt den Agenten nur ausserhalb von Textfeldern, Ctrl+Alt+N oeffnet 
   assert.equal(keyEvent(win, { key: "n" }).defaultPrevented, false);
   assert.deepEqual(newSessions, ["/projekt"]);
 
+  registerAbortHandler(null);
+  await act(async () => { root.unmount(); });
+});
+
+test("Esc mit defaultPrevented stoppt den Agenten nicht", async () => {
+  let aborts = 0;
+  registerAbortHandler(() => { aborts += 1; });
+
+  // Die obere Schicht konsumiert Esc vor dem globalen Handler (Capture bzw.
+  // zuerst registriert): preventDefault muss den Agent-Abbruch verhindern.
+  const blocker = (event) => {
+    if (event.key === "Escape") event.preventDefault();
+  };
+  win.addEventListener("keydown", blocker, true);
+
+  const container = win.document.createElement("div");
+  const root = createRoot(container);
+  await act(async () => {
+    root.render(React.createElement(function Probe() {
+      useGlobalKeyboardShortcuts({ activeCwd: "/projekt" });
+      return null;
+    }));
+  });
+
+  const consumed = keyEvent(win, { key: "Escape" });
+  assert.equal(consumed.defaultPrevented, true);
+  assert.equal(aborts, 0, "ein konsumiertes Esc darf den Agenten nicht stoppen");
+
+  win.removeEventListener("keydown", blocker, true);
   registerAbortHandler(null);
   await act(async () => { root.unmount(); });
 });

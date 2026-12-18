@@ -169,6 +169,38 @@ test("die Zeilen kommen aus GET /api/bots, mit Zweck und Chat-Zahl", async () =>
   await act(async () => { root.unmount(); });
 });
 
+test("Werkhalle S5: Plate-Strip-Kopf, kein Hoehen-Cap/Scroll und 44px-Zeilen", async () => {
+  botsAnswer = { bots: [BOT, OTHER_BOT], exists: true };
+  const { container, root } = await mount();
+  try {
+    const section = container.firstElementChild;
+    assert.equal(section.style.maxHeight, "", "die Sektion hat noch ein maxHeight");
+    assert.equal(section.style.overflowY, "", "die Sektion scrollt selbst");
+    const header = container.querySelector("header");
+    assert.ok(header.classList.contains("sidebar-plate-strip"));
+    const list = header.nextElementSibling;
+    assert.ok(list, "die Bot-Liste fehlt");
+    assert.equal(list.style.overflowY, "", "die Liste hat einen eigenen Scroll");
+    assert.equal(list.style.padding, "4px 8px 6px");
+    const row = [...container.querySelectorAll("button")].find((node) => node.getAttribute("title") === "Researcher");
+    assert.ok(row);
+    assert.equal(row.style.minHeight, "44px");
+  } finally {
+    await act(async () => root.unmount());
+  }
+});
+
+test("ohne stickyHeader ist der Plate-Strip statisch", async () => {
+  botsAnswer = { bots: [BOT], exists: true };
+  const { container, root } = await mount({ stickyHeader: false });
+  try {
+    const header = container.querySelector("header");
+    assert.ok(header.classList.contains("sidebar-plate-strip-static"));
+  } finally {
+    await act(async () => root.unmount());
+  }
+});
+
 test("der globale Filter (Entscheidung D) zeigt nur Bots mit passendem Namen oder Zweck", async () => {
   botsAnswer = { bots: [BOT, OTHER_BOT], exists: true };
   const { container, root } = await mount({ filter: "research" });

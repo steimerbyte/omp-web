@@ -1,18 +1,24 @@
 "use client";
 
-import { forwardRef, useEffect, useLayoutEffect, useState, useCallback, useMemo, useRef, type CSSProperties, type ReactNode } from "react";
+import { Fragment, useEffect, useLayoutEffect, useState, useCallback, useMemo, useRef, type CSSProperties, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
-import { GitBranch, MoreVertical } from "lucide-react";
-import { Virtuoso, type ListProps, type ListRange, type VirtuosoHandle } from "react-virtuoso";
+import { ChevronDown, FileText, Folder, GitBranch, MoreVertical, Plus, RefreshCw, Search, Sparkles, Trash2, X } from "lucide-react";
 import type { SessionInfo } from "@/lib/types";
-import { loadExplorerOpen, saveExplorerOpen } from "@/lib/file-explorer-state";
+import type { BotView } from "@/lib/bots";
 import { dispatchSessionRowContextMenu } from "@/lib/session-row-context-menu";
 import { skillExpansionToCommand } from "@/lib/slash-display";
+import { formatRelativeTime } from "@/lib/i18n/format";
 import { useI18n } from "@/hooks/useI18n";
 import { useIsMobile } from "@/hooks/useIsMobile";
-import { CONTENT_SEARCH_MIN_LENGTH, useSessionContentSearch } from "@/hooks/useSessionContentSearch";
+import {
+  CONTENT_SEARCH_MAX_LENGTH,
+  CONTENT_SEARCH_MIN_LENGTH,
+  useSessionContentSearch,
+  type SessionContentMatch,
+} from "@/hooks/useSessionContentSearch";
 import { useBots } from "@/hooks/useBots";
 import { BotsSection } from "./BotsSection";
+import { OmpUpdateIndicator } from "./OmpUpdateIndicator";
 import { Pressable } from "./motion/Pressable";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "./ui/dropdown-menu";
 import { Skeleton } from "./motion/Skeleton";
@@ -20,7 +26,8 @@ import { ThinkingDots } from "./motion/ThinkingDots";
 import { useAnimationPreference } from "./motion/AnimationProvider";
 import { DURATION_EXIT } from "./motion/animations";
 import { DirectoryPicker } from "./DirectoryPicker";
-import { FileExplorer, type FileExplorerHandle } from "./FileExplorer";
+import { FileExplorer, type ChangesSummary, type FileExplorerHandle } from "./FileExplorer";
+import { SidebarSplitter } from "./SidebarSplitter";
 
 declare global {
   interface Window {
@@ -28,56 +35,6 @@ declare global {
       selectDirectory: () => Promise<string | null>;
     };
   }
-}
-
-function ToolbarIconButton({
-  onClick,
-  title,
-  color,
-  background = "none",
-  ariaPressed,
-  children,
-}: {
-  onClick: () => void;
-  title: string;
-  color: string;
-  background?: string;
-  ariaPressed?: boolean;
-  children: ReactNode;
-}) {
-  const enter = (e: React.MouseEvent<HTMLButtonElement>) => {
-    e.currentTarget.style.color = "var(--text-muted)";
-    e.currentTarget.style.background = "var(--bg-hover)";
-  };
-  const leave = (e: React.MouseEvent<HTMLButtonElement>) => {
-    e.currentTarget.style.color = color;
-    e.currentTarget.style.background = background;
-  };
-  return (
-    <Pressable
-      tint
-      onClick={onClick}
-      title={title}
-      aria-label={title}
-      aria-pressed={ariaPressed}
-      style={{
-        position: "relative",
-        display: "flex", alignItems: "center", justifyContent: "center",
-        width: 26, height: 26, padding: 0,
-        background,
-        border: "none",
-        color,
-        cursor: "pointer",
-        borderRadius: "var(--radius-control)",
-        flexShrink: 0,
-        transition: "color var(--duration-hover), background var(--duration-hover)",
-      }}
-      onMouseEnter={enter}
-      onMouseLeave={leave}
-    >
-      {children}
-    </Pressable>
-  );
 }
 
 interface Props {
@@ -106,6 +63,12 @@ interface Props {
   /** Fired when a session that is not currently selected finishes running.
    *  Lets the app play a cross-workspace completion tone. */
   onBackgroundTaskDone?: () => void;
+  /** Overlay/Drawer: der Kopf zeigt den Schliessen-Knopf. */
+  sidebarDialog?: boolean;
+  /** False, wenn die Sidebar gerade zugeklappt/geschlossen ist. */
+  sidebarVisible?: boolean;
+  /** Schliesst Overlay/Drawer ueber den ×-Knopf im Workspace-Kopf. */
+  onCloseSidebar?: () => void;
 }
 
 interface WorktreeEntry {
@@ -233,6 +196,16 @@ function getRecentProjects(sessions: SessionInfo[]): string[] {
 /** Substitute the home dir prefix with ~ (no path truncation — see PathLabel) */
 function displayCwd(cwd: string, homeDir?: string): string {
   return (homeDir && cwd.startsWith(homeDir)) ? "~" + cwd.slice(homeDir.length) : cwd;
+}
+
+function projectBaseName(path: string): string {
+  const segments = path.replace(/[\\/]+$/, "").split(/[\\/]/);
+  return segments.at(-1) || path;
+}
+
+function paletteSessionTitle(session: SessionInfo): string {
+  const first = skillExpansionToCommand(session.firstMessage) ?? session.firstMessage;
+  return session.name || first.slice(0, 50) || session.id.slice(0, 12);
 }
 
 
@@ -376,38 +349,32 @@ function buildSessionTree(sessions: SessionInfo[]): SessionTreeNode[] {
   return roots;
 }
 
-/** One rendered row of the virtualized session list. The project header, its
- *  sessions (flattened out of the parent/child tree) and the "show more"
- *  toggle live in a single array so Virtuoso measures and recycles them one
- *  by one instead of mounting every project at once. */
+/** One rendered row of the session list. Projects, their flattened session
+ *  trees and the "show more" toggle share the one pane scroll. */
 type SidebarRow =
   | { kind: "project"; key: string; project: string; name: string }
   | { kind: "empty"; key: string }
   | { kind: "session"; key: string; session: SessionInfo; depth: number; hasChildren: boolean; collapsed: boolean }
   | { kind: "more"; key: string; project: string };
 
-/** Session rows are the majority of the list and have a fixed height, so this
- *  is both the item height and Virtuoso's pre-measurement estimate. It is the
- *  desktop density; mobile rows grow to 44px so the 44px row buttons fit. */
-const SESSION_ROW_HEIGHT = 40;
+type PaletteOption =
+  | { id: string; kind: "bot"; bot: BotView; chatCount: number }
+  | { id: string; kind: "project"; project: string; name: string; count: number }
+  | { id: string; kind: "session"; session: SessionInfo }
+  | { id: string; kind: "content"; match: SessionContentMatch; session: SessionInfo };
 
-/** Virtuoso drives paddingTop/paddingBottom on the list element itself, so only
- *  the horizontal inset of the old scroll container is layered on here. */
-const SidebarVirtuosoList = forwardRef<HTMLDivElement, ListProps>(function SidebarVirtuosoList({ style, ...props }, ref) {
-  return <div {...props} ref={ref} style={{ ...style, paddingLeft: 6, paddingRight: 6 }} />;
-});
+/** Desktop density; mobile rows grow to 44px so the 44px row buttons fit. */
+const SESSION_ROW_HEIGHT = 32;
+const PROJECT_ROW_HEIGHT = 36;
 
-/** Replaces the 10px bottom padding the hand-built scroll container had. */
-function SidebarVirtuosoFooter() {
-  return <div style={{ height: 10 }} />;
-}
-
-export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectSession, onNewSession, initialSessionId, skipInitialProjectSelection, onInitialRestoreDone, refreshKey, onSessionDeleted, selectedCwd: selectedCwdProp, onCwdChange, onOpenFile, explorerRefreshKey, onExplorerRefresh, onExplorerPopupOpenChange, onAtMention, onAtMentions, onBackgroundTaskDone }: Props) {
-  const { t } = useI18n();
+export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectSession, onNewSession, initialSessionId, skipInitialProjectSelection, onInitialRestoreDone, refreshKey, onSessionDeleted, selectedCwd: selectedCwdProp, onCwdChange, onOpenFile, explorerRefreshKey, onExplorerRefresh, onExplorerPopupOpenChange, onAtMention, onAtMentions, onBackgroundTaskDone, sidebarDialog = false, sidebarVisible = true, onCloseSidebar }: Props) {
+  const { t, locale } = useI18n();
   // `.sidebar-row-action` is 44px on touch (globals.css), so the desktop row
-  // height would clip it there. One derived value feeds the row CSS,
-  // Virtuoso's estimate and the loading skeletons.
-  const rowHeight = useIsMobile() ? 44 : SESSION_ROW_HEIGHT;
+  // height would clip it there. One derived value feeds the row CSS and the
+  // loading skeletons.
+  const isMobile = useIsMobile();
+  const rowHeight = isMobile ? 44 : SESSION_ROW_HEIGHT;
+  const projectRowHeight = isMobile ? 44 : PROJECT_ROW_HEIGHT;
   const [allSessions, setAllSessions] = useState<SessionInfo[]>([]);
   // Chats eines Bots sind gewoehnliche Sitzungen mit dem Bot-Home als `cwd`.
   // Sie stehen im Bots-Abschnitt; in der Projektliste waeren sie ein zweites
@@ -427,8 +394,7 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
     [botHomes],
   );
   // Memoized so the derived lists below keep a stable identity across the many
-  // renders a running-session poll causes — Virtuoso compares `data` by
-  // reference and reuses its measurements when it does not change.
+  // renders a running-session poll causes.
   const sessionsForDisplay = useMemo(
     () => allSessionsForDisplay.filter((session) => !botHomes.has(session.cwd)),
     [allSessionsForDisplay, botHomes],
@@ -437,13 +403,21 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
   const [error, setError] = useState<string | null>(null);
   const [selectedCwd, setSelectedCwd] = useState<string | null>(null);
   const [homeDir, setHomeDir] = useState<string>("");
-  const [projectFilter, setProjectFilter] = useState("");
+  const [paletteOpen, setPaletteOpen] = useState(false);
+  const [paletteQuery, setPaletteQuery] = useState("");
+  const [paletteActiveIndex, setPaletteActiveIndex] = useState(0);
+  const [isMac, setIsMac] = useState(false);
+  const [wsMenuOpen, setWsMenuOpen] = useState(false);
+  const [wsMenuPosition, setWsMenuPosition] = useState({ left: 8, top: 56, width: 0 });
   /**
-   * Die Inhaltssuche neben der Titelsuche: der Filter oben durchsucht die
-   * geladenen Titel, die Route die Transkripte. Sie hat einen eigenen Block
-   * ueber der Liste, damit die virtualisierten Zeilen unberuehrt bleiben.
+   * Die Inhaltssuche laeuft nur, solange die Palette offen ist. Die lokalen
+   * Gruppen filtern synchron; die Route sucht die Transkripte.
    */
-  const contentSearch = useSessionContentSearch(projectFilter);
+  const contentSearch = useSessionContentSearch(paletteOpen ? paletteQuery : "");
+  const paletteTrimmed = paletteQuery.trim();
+  const contentQueryActive = paletteOpen
+    && paletteTrimmed.length >= CONTENT_SEARCH_MIN_LENGTH
+    && paletteTrimmed.length <= CONTENT_SEARCH_MAX_LENGTH;
   /**
    * Nur Treffer, zu denen es eine geladene Zeile gibt: ein Klick springt auf
    * die Session, und eine, die die Liste nicht kennt, haette kein Ziel.
@@ -457,11 +431,10 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
   }, [contentSearch.matches, sessionsForDisplay]);
   const [expandedProjects, setExpandedProjects] = useState<Set<string>>(() => new Set());
   // Fork collapse lives here instead of inside a per-node component: the rows
-  // handed to Virtuoso are flattened, so the list itself has to decide which
-  // children of a node are emitted.
+  // are flattened, so the list itself has to decide which children of a node
+  // are emitted.
   const [collapsedForks, setCollapsedForks] = useState<Set<string>>(() => new Set());
   const [collapsedProjects, setCollapsedProjects] = useState<Set<string>>(() => new Set());
-  const [hoveredProject, setHoveredProject] = useState<string | null>(null);
   const [projectMenuOpen, setProjectMenuOpen] = useState<string | null>(null);
   /* Das Projektmenue haengt am `body` (siehe unten), also braucht es seine
      Lage in Fensterkoordinaten statt einer Position im Zeilenfluss. */
@@ -481,15 +454,23 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
   const [wtConfirmRemove, setWtConfirmRemove] = useState<string | null>(null);
   const wtDropdownRef = useRef<HTMLDivElement>(null);
   const wtNewInputRef = useRef<HTMLInputElement>(null);
-  const [explorerOpen, setExplorerOpen] = useState(false);
+  const sidebarRootRef = useRef<HTMLElement>(null);
+  const wsMenuTriggerRef = useRef<HTMLButtonElement>(null);
+  const wsMenuRef = useRef<HTMLDivElement>(null);
+  const searchButtonRef = useRef<HTMLButtonElement>(null);
+  const paletteRef = useRef<HTMLDivElement>(null);
+  const paletteInputRef = useRef<HTMLInputElement>(null);
   const [explorerKey, setExplorerKey] = useState(0);
-  const [changesCount, setChangesCount] = useState(0);
-  const [changesCollapsed, setChangesCollapsed] = useState(true);
+  const [splitPct, setSplitPct] = useState(64);
+  const [mobileTab, setMobileTab] = useState<"chats" | "files">("chats");
+  const panesRef = useRef<HTMLDivElement>(null);
+  const [changesSummary, setChangesSummary] = useState<ChangesSummary>(() => ({
+    status: selectedCwdProp || selectedCwd ? "loading" : "error",
+    count: 0,
+    modified: 0,
+    added: 0,
+  }));
   const [sessionRefreshDone, setSessionRefreshDone] = useState(false);
-  // True once the virtualized list has measured itself at least once. The list
-  // is not mounted while the first load or an error is showing, so the
-  // selection effect has to wait for it before it can scroll anything.
-  const [sessionListReady, setSessionListReady] = useState(false);
   const [runningSessionIds, setRunningSessionIds] = useState<Set<string>>(() => new Set());
   const [unreadSessionIds, setUnreadSessionIds] = useState<Set<string>>(() => loadUnreadSessionIds());
   const previousRunningSessionIdsRef = useRef<Set<string>>(new Set());
@@ -498,12 +479,6 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
   const runningPollAuthoritativeRef = useRef(false);
   const sessionRefreshTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const fileExplorerRef = useRef<FileExplorerHandle>(null);
-  // Imperative handle of the virtualized session list + the row range it
-  // currently has mounted, so a selection that lands outside the window can be
-  // scrolled into view instead of silently staying off-screen.
-  const sessionListRef = useRef<VirtuosoHandle>(null);
-  const visibleRowRangeRef = useRef<ListRange | null>(null);
-  const sidebarRowsRef = useRef<SidebarRow[]>([]);
   useEffect(() => {
     setCollapsedProjects(loadCollapsedProjects());
     setRemovedProjects(loadRemovedProjects());
@@ -559,17 +534,17 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
     loadSessions(isFirst, !isFirst);
   }, [loadSessions, refreshKey]);
 
-  // Browser storage is unavailable during server rendering. Restore the panel
-  // preference after hydration so a collapsed explorer stays collapsed on reload.
-  useEffect(() => {
-    setExplorerOpen(loadExplorerOpen());
-  }, []);
-
   // Persist unread markers so they survive a browser refresh before the user
   // has actually opened the completed session.
   useEffect(() => {
     saveUnreadSessionIds(unreadSessionIds);
   }, [unreadSessionIds]);
+
+  // Ein Projektwechsel setzt die Explorer-Badge zurueck in den Ladezustand,
+  // statt bis zur ersten neuen Git-Antwort die Zahl des alten Projekts zu zeigen.
+  useEffect(() => {
+    setChangesSummary({ status: "loading", count: 0, modified: 0, added: 0 });
+  }, [selectedCwdProp, selectedCwd]);
 
   useEffect(() => {
     let stopped = false;
@@ -839,7 +814,7 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
     } finally {
       setWtBusy(false);
     }
-  }, [wtNewBranch, wtBusy, worktreeState]);
+  }, [wtNewBranch, wtBusy, worktreeState, setWtError, setWtNewOpen, setWtNewBranch, setWtDropdownOpen]);
 
   const handleRemoveWorktree = useCallback(async (path: string, force: boolean) => {
     if (!worktreeState || wtBusy) return;
@@ -869,7 +844,7 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
     } finally {
       setWtBusy(false);
     }
-  }, [worktreeState, wtBusy, selectedCwd]);
+  }, [worktreeState, wtBusy, selectedCwd, setWtError, setWtConfirmRemove]);
 
   // Close the project actions menu on outside click.
   useEffect(() => {
@@ -877,7 +852,11 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
       const target = e.target as Element | null;
       // Das Panel haengt in einem Portal am `body`; `contains` auf der Zeile
       // sieht es nicht mehr. Das Merkmal `data-project-menu` schon.
-      if (wtDropdownRef.current?.contains(target as Node) || target?.closest?.("[data-project-menu]")) return;
+      if (
+        wtDropdownRef.current?.contains(target as Node)
+        || target?.closest?.("[data-project-menu]")
+        || target?.closest?.("[data-ws-menu]")
+      ) return;
       setProjectMenuOpen(null);
       setWtDropdownOpen(false);
       setWtNewOpen(false);
@@ -885,7 +864,6 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
       setWtError(null);
       setWtConfirmRemove(null);
       setWtFilter("");
-      setHoveredProject(null);
     };
     document.addEventListener("mousedown", handler);
     return () => document.removeEventListener("mousedown", handler);
@@ -1007,25 +985,15 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
     return counts;
   }, [sessionsForDisplay, runningSessionIds, unreadSessionIds]);
 
-  const normalizedProjectFilter = projectFilter.trim().toLowerCase();
-  const projectGroups = useMemo(() => projectPaths.flatMap((project) => {
-    const segments = project.replace(/[\\/]+$/, "").split(/[\\/]/);
-    const name = segments.at(-1) || project;
-    const sessions = sessionsByProject.get(project) ?? [];
-    if (!normalizedProjectFilter) return [{ project, name, sessions }];
+  const projectGroups = useMemo(() => projectPaths.map((project) => ({
+    project,
+    name: projectBaseName(project),
+    sessions: sessionsByProject.get(project) ?? [],
+  })), [projectPaths, sessionsByProject]);
 
-    const projectMatches = name.toLowerCase().includes(normalizedProjectFilter);
-    const matchingSessions = sessions.filter((session) => {
-      const title = session.name || session.firstMessage.slice(0, 50) || session.id.slice(0, 12);
-      return title.toLowerCase().includes(normalizedProjectFilter);
-    });
-    if (!projectMatches && matchingSessions.length === 0) return [];
-    return [{ project, name, sessions: projectMatches ? sessions : matchingSessions }];
-  }), [projectPaths, sessionsByProject, normalizedProjectFilter]);
-
-  /** Flatten projects, their session trees and their "show more" toggle into the
-   *  row array Virtuoso virtualizes. Order matches the previous markup:
-   *  project header, optional "no sessions" note, the sessions, the toggle. */
+  /** Flatten projects, their session trees and their "show more" toggle into
+   *  one ordered row array for the pane scroll: project header, optional
+   *  "no sessions" note, the sessions, the toggle. */
   const sidebarRows = useMemo(() => {
     const rows: SidebarRow[] = [];
     const appendTree = (nodes: SessionTreeNode[], depth: number) => {
@@ -1045,7 +1013,7 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
 
     for (const { project, name, sessions } of projectGroups) {
       rows.push({ kind: "project", key: `project:${project}`, project, name });
-      if (collapsedProjects.has(project) && !normalizedProjectFilter) continue;
+      if (collapsedProjects.has(project)) continue;
       if (sessions.length === 0 && project === selectedProject) {
         rows.push({ kind: "empty", key: `empty:${project}` });
       }
@@ -1058,26 +1026,20 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
       }
     }
     return rows;
-  }, [projectGroups, collapsedProjects, normalizedProjectFilter, expandedProjects, collapsedForks, selectedProject]);
+  }, [projectGroups, collapsedProjects, expandedProjects, collapsedForks, selectedProject]);
 
-  // The scroll-into-view effect below must see the rows of the render that
-  // changed the selection, so the ref is refreshed before it runs.
+  // A session selected from outside the list (URL restore, archived section,
+  // palette) scrolls its row into view when the pane has rendered it.
   useEffect(() => {
-    sidebarRowsRef.current = sidebarRows;
-  }, [sidebarRows]);
-
-  // Virtualized rows unmount when they leave the window, so a session selected
-  // from outside the list (URL restore, archived section) would otherwise stay
-  // off-screen. Rows already inside the mounted range are left untouched so
-  // clicking a visible session does not jerk the list.
-  useEffect(() => {
-    if (!selectedSessionId || !sessionListReady) return;
-    const index = sidebarRowsRef.current.findIndex((row) => row.key === `session:${selectedSessionId}`);
-    if (index < 0) return;
-    const range = visibleRowRangeRef.current;
-    if (range && index >= range.startIndex && index <= range.endIndex) return;
-    sessionListRef.current?.scrollIntoView({ index, align: "center", behavior: "smooth" });
-  }, [selectedSessionId, sessionListReady]);
+    if (!selectedSessionId) return;
+    const rows = sidebarRootRef.current?.querySelectorAll<HTMLElement>("[data-session-id]");
+    if (!rows) return;
+    for (const row of Array.from(rows)) {
+      if (row.dataset.sessionId !== selectedSessionId) continue;
+      if (typeof row.scrollIntoView === "function") row.scrollIntoView({ block: "nearest" });
+      break;
+    }
+  }, [selectedSessionId, sidebarRows, loading]);
 
   const showWorktreeSwitcher = Boolean(
     worktreeState?.isGit
@@ -1093,17 +1055,337 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
         (worktree.branch ?? displayCwd(worktree.path, homeDir)).toLowerCase().includes(wtFilter.trim().toLowerCase()))
     : (worktreeState?.worktrees ?? []);
 
-  const handleVisibleRangeChange = useCallback((range: ListRange) => {
-    visibleRowRangeRef.current = range;
-    setSessionListReady(true);
+  // --- Workspace-Kopf und Suchpalette ---------------------------------------
+  const focusPaletteInput = useCallback(() => {
+    const input = paletteInputRef.current;
+    if (!input) return;
+    try {
+      input.focus({ preventScroll: true });
+    } catch {
+      input.focus();
+    }
+    if (typeof input.select === "function") input.select();
   }, []);
+
+  const closePalette = useCallback((restoreFocus = true) => {
+    setPaletteOpen(false);
+    setPaletteQuery("");
+    setPaletteActiveIndex(0);
+    if (restoreFocus) searchButtonRef.current?.focus();
+  }, []);
+
+  const openPalette = useCallback(() => {
+    if (sidebarVisible === false) return;
+    setPaletteQuery("");
+    setPaletteActiveIndex(0);
+    setPaletteOpen(true);
+  }, [sidebarVisible]);
+
+  const normalizedPaletteQuery = paletteTrimmed.toLowerCase();
+  const paletteBotOptions = useMemo(() => {
+    if (!normalizedPaletteQuery) return [];
+    return bots.flatMap((bot) => {
+      const purpose = bot.purpose ?? "";
+      if (!bot.name.toLowerCase().includes(normalizedPaletteQuery) && !purpose.toLowerCase().includes(normalizedPaletteQuery)) {
+        return [];
+      }
+      const homeKey = normalizeProjectKey(bot.homePath);
+      const chatCount = allSessionsForDisplay.filter((session) => normalizeProjectKey(session.cwd) === homeKey).length;
+      return [{ id: `bot:${bot.id}`, kind: "bot" as const, bot, chatCount }];
+    }).slice(0, 8);
+  }, [bots, normalizedPaletteQuery, allSessionsForDisplay]);
+
+  const paletteProjectOptions = useMemo(() => {
+    if (!normalizedPaletteQuery) return [];
+    return projectPaths.flatMap((project) => {
+      const name = projectBaseName(project);
+      if (!name.toLowerCase().includes(normalizedPaletteQuery) && !project.toLowerCase().includes(normalizedPaletteQuery)) {
+        return [];
+      }
+      return [{
+        id: `project:${project}`,
+        kind: "project" as const,
+        project,
+        name,
+        count: sessionsByProject.get(project)?.length ?? 0,
+      }];
+    }).slice(0, 8);
+  }, [projectPaths, sessionsByProject, normalizedPaletteQuery]);
+
+  const paletteSessionOptions = useMemo(() => {
+    if (!normalizedPaletteQuery) return [];
+    return sessionsForDisplay.flatMap((session) => {
+      const title = paletteSessionTitle(session);
+      if (!title.toLowerCase().includes(normalizedPaletteQuery) && !session.id.toLowerCase().includes(normalizedPaletteQuery)) {
+        return [];
+      }
+      return [{ id: `session:${session.id}`, kind: "session" as const, session }];
+    }).slice(0, 8);
+  }, [sessionsForDisplay, normalizedPaletteQuery]);
+
+  const paletteContentOptions = useMemo<PaletteOption[]>(() => {
+    if (!contentQueryActive) return [];
+    return contentMatches.slice(0, 100).map(({ match, session }) => ({
+      id: `content:${match.sessionId}`,
+      kind: "content",
+      match,
+      session,
+    }));
+  }, [contentQueryActive, contentMatches]);
+
+  const paletteOptions = useMemo<PaletteOption[]>(
+    () => [...paletteBotOptions, ...paletteProjectOptions, ...paletteSessionOptions, ...paletteContentOptions],
+    [paletteBotOptions, paletteProjectOptions, paletteSessionOptions, paletteContentOptions],
+  );
+  const paletteActiveOptionIndex = paletteOptions.length === 0
+    ? -1
+    : Math.min(Math.max(paletteActiveIndex, 0), paletteOptions.length - 1);
+  const showContentGroup = contentQueryActive && (
+    paletteContentOptions.length > 0
+    || contentSearch.searching
+    || contentSearch.error !== null
+    || contentSearch.truncated
+  );
+  const paletteIsSearching = contentQueryActive && contentSearch.searching;
+  const paletteNoResults = paletteTrimmed.length > 0
+    && paletteOptions.length === 0
+    && !paletteIsSearching
+    && contentSearch.error === null
+    && !(contentQueryActive && contentSearch.truncated);
+
+  const activatePaletteOption = useCallback((option: PaletteOption) => {
+    closePalette(false);
+    if (option.kind === "bot") {
+      const homeKey = normalizeProjectKey(option.bot.homePath);
+      const chats = allSessionsForDisplay
+        .filter((session) => normalizeProjectKey(session.cwd) === homeKey)
+        .sort((a, b) => b.modified.localeCompare(a.modified));
+      if (chats[0]) handleSelectSessionFromList(chats[0]);
+      else handleNewSession(option.bot.homePath);
+      return;
+    }
+    if (option.kind === "project") {
+      setSelectedCwd(option.project);
+      return;
+    }
+    handleSelectSessionFromList(option.session);
+  }, [closePalette, allSessionsForDisplay, handleSelectSessionFromList, handleNewSession]);
+
+  const handlePaletteInputKeyDown = (event: ReactKeyboardEvent<HTMLInputElement>) => {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      event.stopPropagation();
+      closePalette(true);
+      return;
+    }
+    if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+      event.preventDefault();
+      if (paletteOptions.length === 0) return;
+      const current = paletteActiveOptionIndex < 0 ? 0 : paletteActiveOptionIndex;
+      const next = event.key === "ArrowDown"
+        ? (current + 1) % paletteOptions.length
+        : (current - 1 + paletteOptions.length) % paletteOptions.length;
+      setPaletteActiveIndex(next);
+      return;
+    }
+    if (event.key === "Enter") {
+      event.preventDefault();
+      const option = paletteOptions[paletteActiveOptionIndex];
+      if (option) activatePaletteOption(option);
+    }
+  };
+
+  // Fokus ins Eingabefeld, sobald die Palette oeffnet; Cmd/Ctrl+K bei
+  // bereits offener Palette fokussiert und selektiert direkt im Handler.
+  useEffect(() => {
+    if (paletteOpen) focusPaletteInput();
+  }, [paletteOpen, focusPaletteInput]);
+
+  useEffect(() => {
+    if (!paletteOpen) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      event.preventDefault();
+      event.stopPropagation();
+      event.stopImmediatePropagation?.();
+      closePalette(true);
+    };
+    window.addEventListener("keydown", handleKeyDown, true);
+    return () => window.removeEventListener("keydown", handleKeyDown, true);
+  }, [paletteOpen, closePalette]);
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key?.toLowerCase() !== "k" || !(event.metaKey || event.ctrlKey) || event.altKey) return;
+      if (sidebarVisible === false) return;
+      if (wsMenuOpen && !paletteOpen) return;
+      const target = event.target as HTMLElement | null;
+      const editable = Boolean(target && (
+        target.tagName === "INPUT"
+        || target.tagName === "TEXTAREA"
+        || target.tagName === "SELECT"
+        || target.isContentEditable
+      ));
+      if (editable && !paletteOpen) return;
+      if (!paletteOpen) {
+        const openLayer = document.querySelector(
+          '[role="dialog"][data-state="open"], [role="menu"][data-state="open"]',
+        );
+        if (openLayer) return;
+      }
+      event.preventDefault();
+      if (paletteOpen) {
+        focusPaletteInput();
+        return;
+      }
+      openPalette();
+    };
+    window.addEventListener("keydown", handleKeyDown, true);
+    return () => window.removeEventListener("keydown", handleKeyDown, true);
+  }, [paletteOpen, sidebarVisible, wsMenuOpen, focusPaletteInput, openPalette]);
+
+  useEffect(() => {
+    if (!paletteOpen) return;
+    const handleOutside = (event: Event) => {
+      const target = event.target as Node | null;
+      if (paletteRef.current?.contains(target)) return;
+      if (searchButtonRef.current?.contains(target)) return;
+      closePalette(true);
+    };
+    document.addEventListener("pointerdown", handleOutside, true);
+    document.addEventListener("mousedown", handleOutside, true);
+    return () => {
+      document.removeEventListener("pointerdown", handleOutside, true);
+      document.removeEventListener("mousedown", handleOutside, true);
+    };
+  }, [paletteOpen, closePalette]);
+
+  useEffect(() => {
+    if (!sidebarVisible && paletteOpen) {
+      setPaletteOpen(false);
+      setPaletteQuery("");
+      setPaletteActiveIndex(0);
+    }
+  }, [sidebarVisible, paletteOpen]);
+
+  useEffect(() => {
+    setIsMac(/Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent || ""));
+  }, []);
+
+  // --- Workspace-Menue -------------------------------------------------------
+  const closeWsMenu = useCallback((restoreFocus: boolean) => {
+    setWsMenuOpen(false);
+    if (restoreFocus) wsMenuTriggerRef.current?.focus();
+  }, []);
+
+  const openWsMenu = () => {
+    const rect = sidebarRootRef.current?.getBoundingClientRect();
+    setWsMenuPosition({
+      left: rect ? Math.round(rect.left) + 8 : 8,
+      top: rect ? Math.round(rect.top) + 56 : 56,
+      width: rect ? Math.max(0, Math.round(rect.width) - 16) : 0,
+    });
+    setWsMenuOpen(true);
+  };
+
+  const handleWsMenuSwitchProject = () => {
+    const target = selectedProject ?? projectPaths[0] ?? null;
+    if (target && target !== selectedCwd) setSelectedCwd(target);
+    closeWsMenu(false);
+    const rows = sidebarRootRef.current?.querySelectorAll<HTMLElement>("[data-project-row]");
+    const row = target
+      ? Array.from(rows ?? []).find((element) => element.getAttribute("data-project-row") === target)
+      : null;
+    if (row) {
+      if (typeof row.scrollIntoView === "function") row.scrollIntoView({ block: "nearest" });
+      row.focus();
+    } else {
+      searchButtonRef.current?.focus();
+    }
+  };
+
+  const handleWsMenuCreateWorktree = () => {
+    if (!selectedProject || !showWorktreeSwitcher) return;
+    const rows = sidebarRootRef.current?.querySelectorAll<HTMLElement>("[data-project]");
+    const matchingRow = Array.from(rows ?? []).find((element) => element.dataset.project === selectedProject);
+    const actionsButton = matchingRow?.querySelector<HTMLElement>("[data-project-action]") ?? null;
+    const rect = actionsButton?.getBoundingClientRect();
+    const width = Math.min(260, window.innerWidth - 24);
+    if (rect) {
+      setProjectMenuPosition({
+        top: Math.round(rect.bottom) + 4,
+        left: Math.round(Math.max(8, Math.min(window.innerWidth - width - 8, rect.right - width))),
+      });
+    }
+    setProjectMenuOpen(selectedProject);
+    setWtDropdownOpen(true);
+    setWtNewOpen(true);
+    setWtError(null);
+    setWtFilter("");
+    closeWsMenu(false);
+    setTimeout(() => wtNewInputRef.current?.focus(), 0);
+  };
+
+  const handleWsMenuRefreshWorktrees = () => {
+    setWtRefreshKey((k) => k + 1);
+    closeWsMenu(true);
+  };
+
+  const handleWsMenuRemoveProject = () => {
+    const target = selectedProject;
+    closeWsMenu(true);
+    if (target) handleRemoveProject(target);
+  };
+
+  useEffect(() => {
+    if (!wsMenuOpen) return;
+    const first = wsMenuRef.current?.querySelector<HTMLElement>('[role="menuitem"]');
+    if (first) first.focus();
+  }, [wsMenuOpen]);
+
+  useEffect(() => {
+    if (!wsMenuOpen) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        event.stopPropagation();
+        event.stopImmediatePropagation?.();
+        closeWsMenu(true);
+        return;
+      }
+      if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+      const items = Array.from(wsMenuRef.current?.querySelectorAll<HTMLElement>('[role="menuitem"]') ?? []);
+      if (items.length === 0) return;
+      event.preventDefault();
+      const currentIndex = items.indexOf(document.activeElement as HTMLElement);
+      const delta = event.key === "ArrowDown" ? 1 : -1;
+      const nextIndex = currentIndex < 0
+        ? 0
+        : (currentIndex + delta + items.length) % items.length;
+      items[nextIndex].focus();
+    };
+    window.addEventListener("keydown", handleKeyDown, true);
+    return () => window.removeEventListener("keydown", handleKeyDown, true);
+  }, [wsMenuOpen, closeWsMenu]);
+
+  useEffect(() => {
+    if (!wsMenuOpen) return;
+    const handleOutside = (event: MouseEvent) => {
+      const target = event.target as Node | null;
+      if (wsMenuRef.current?.contains(target)) return;
+      if (wsMenuTriggerRef.current?.contains(target)) return;
+      closeWsMenu(true);
+    };
+    document.addEventListener("mousedown", handleOutside);
+    return () => document.removeEventListener("mousedown", handleOutside);
+  }, [wsMenuOpen, closeWsMenu]);
 
   /** Renders every row except the project header, which stays inline in
    *  `itemContent` because it needs a dozen pieces of worktree menu state. */
   const renderSidebarRow = (row: SidebarRow) => {
     if (row.kind === "session") {
       return (
-        <div style={{ position: "relative", paddingLeft: 12 }}>
+        <div data-session-id={row.session.id} style={{ position: "relative", paddingLeft: 12 }}>
           {row.depth > 0 && (
             <div style={{
               position: "absolute",
@@ -1138,7 +1420,7 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
 
     if (row.kind === "empty") {
       return (
-        <div style={{ padding: "6px 12px 7px 32px", color: "var(--text-dim)", fontSize: 11 }}>
+        <div style={{ padding: "6px 12px 7px 32px", color: "var(--text-muted)", fontSize: 11 }}>
           {t("sidebar.noSessions")}
         </div>
       );
@@ -1169,8 +1451,45 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
     return null;
   };
 
+  const workspacePath = selectedProject ?? selectedCwd ?? "";
+  const workspaceName = workspacePath ? projectBaseName(workspacePath) : t("sidebar.selectProject");
+  const paletteEntries = paletteOptions.map((option, index) => ({ option, index }));
+  const botPaletteEntries = paletteEntries.filter(({ option }) => option.kind === "bot");
+  const projectPaletteEntries = paletteEntries.filter(({ option }) => option.kind === "project");
+  const sessionPaletteEntries = paletteEntries.filter(({ option }) => option.kind === "session");
+  const contentPaletteEntries = paletteEntries.filter(({ option }) => option.kind === "content");
+  const explorerCwd = selectedCwdProp || selectedCwd || null;
+  const effectiveChangesSummary: ChangesSummary = explorerCwd
+    ? changesSummary
+    : { status: "error", count: 0, modified: 0, added: 0 };
+  const changesBadgeText = effectiveChangesSummary.status === "loading"
+    ? "…"
+    : effectiveChangesSummary.status === "error"
+      ? "—"
+      : String(effectiveChangesSummary.count);
+  const changesBadgeTitle = effectiveChangesSummary.status === "ready"
+    ? t("files.changedBreakdown", {
+        count: effectiveChangesSummary.count,
+        modified: effectiveChangesSummary.modified,
+        added: effectiveChangesSummary.added,
+      })
+    : t("sidebar.changedFiles", { count: effectiveChangesSummary.count });
+
   return (
-    <div data-testid="sidebar-scroll" style={{ display: "flex", flexDirection: "column", height: "100%", minWidth: 0, overflowY: "auto", overflowX: "hidden" }}>
+    <aside
+      ref={sidebarRootRef}
+      className="sidebar-c"
+      data-testid="sidebar-root"
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        height: "100%",
+        minWidth: 0,
+        position: "relative",
+        overflow: "hidden",
+        background: "var(--bg)",
+      }}
+    >
       {customPathOpen && (
         <DirectoryPicker
           busy={customPathValidating}
@@ -1183,272 +1502,464 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
         />
       )}
 
+      <header className="sidebar-ws-head">
+        <div className="ws-main">
+          <button
+            ref={wsMenuTriggerRef}
+            type="button"
+            className="ws-name-btn"
+            onClick={() => (wsMenuOpen ? closeWsMenu(true) : openWsMenu())}
+            aria-haspopup="menu"
+            aria-expanded={wsMenuOpen}
+            aria-controls="ws-menu-c"
+            aria-label={t("sidebar.workspaceSwitch")}
+          >
+            <Folder size={14} aria-hidden="true" />
+            <span className="ws-name">{workspaceName}</span>
+            <ChevronDown size={11} aria-hidden="true" className="ws-chev" />
+          </button>
+          <div className="ws-path os-num" title={workspacePath || undefined}>
+            {workspacePath ? displayCwd(workspacePath, homeDir) : t("sidebar.selectProject")}
+          </div>
+        </div>
+        <div className="ws-actions">
+          {showWorktreeSwitcher && currentWt && (
+            <span className="branch-chip" title={currentWt.path}>
+              <GitBranch size={11} aria-hidden="true" />
+              <span>{currentWt.branch ?? displayCwd(currentWt.path, homeDir)}</span>
+            </span>
+          )}
+          <button
+            type="button"
+            className="ws-icon-btn"
+            onClick={() => handleNewSession()}
+            disabled={!selectedCwd}
+            title={selectedCwd ? t("sidebar.newSessionTitle", { path: selectedCwd }) : t("sidebar.selectProject")}
+            aria-label={selectedCwd ? t("sidebar.newSessionTitle", { path: selectedCwd }) : t("sidebar.selectProject")}
+          >
+            <Plus size={14} aria-hidden="true" />
+          </button>
+          {sidebarDialog && onCloseSidebar && (
+            <button
+              type="button"
+              className="ws-icon-btn ws-close"
+              data-sidebar-close="true"
+              onClick={onCloseSidebar}
+              aria-label={t("sidebar.close")}
+              aria-controls="session-sidebar"
+            >
+              <X size={14} aria-hidden="true" />
+            </button>
+          )}
+        </div>
+      </header>
 
-      <BotsSection
-        sessions={allSessionsForDisplay}
-        onSelectSession={handleSelectSessionFromList}
-        onNewSession={handleNewSession}
-        stickyHeader
-        filter={projectFilter}
-      />
+      {wsMenuOpen && typeof document !== "undefined" && createPortal(
+        <div
+          id="ws-menu-c"
+          ref={wsMenuRef}
+          className="ws-menu-c"
+          data-ws-menu=""
+          data-state="open"
+          role="menu"
+          aria-label={t("sidebar.workspaceSwitch")}
+          style={{
+            position: "fixed",
+            left: wsMenuPosition.left,
+            top: wsMenuPosition.top,
+            width: wsMenuPosition.width > 0 ? wsMenuPosition.width : "calc(100vw - 16px)",
+            zIndex: 300,
+          }}
+        >
+          <button
+            type="button"
+            role="menuitem"
+            className="menu-row"
+            onClick={handleWsMenuSwitchProject}
+          >
+            <Folder size={14} aria-hidden="true" />
+            <span className="menu-row-label">{t("sidebar.workspaceSwitch")}</span>
+          </button>
+          <button
+            type="button"
+            role="menuitem"
+            className="menu-row"
+            onClick={handleWsMenuCreateWorktree}
+            disabled={!selectedProject || !showWorktreeSwitcher}
+          >
+            <GitBranch size={14} aria-hidden="true" />
+            <span className="menu-row-label">{t("sidebar.worktreeCreate")}</span>
+          </button>
+          <button
+            type="button"
+            role="menuitem"
+            className="menu-row"
+            onClick={handleWsMenuRefreshWorktrees}
+          >
+            <RefreshCw size={14} aria-hidden="true" />
+            <span className="menu-row-label">{t("sidebar.worktreeRefresh")}</span>
+          </button>
+          <div className="menu-sep" role="separator" />
+          <button
+            type="button"
+            role="menuitem"
+            className="menu-row menu-row-danger"
+            onClick={handleWsMenuRemoveProject}
+            disabled={!selectedProject}
+          >
+            <Trash2 size={14} aria-hidden="true" />
+            <span className="menu-row-label">{t("sidebar.removeProject")}</span>
+          </button>
+        </div>,
+        document.body,
+      )}
+
+      <div className="search-wrap">
+        <button
+          ref={searchButtonRef}
+          type="button"
+          className="sidebar-search-btn"
+          aria-haspopup="dialog"
+          aria-expanded={paletteOpen}
+          aria-controls="sidebar-search-palette"
+          aria-label={t("sidebar.searchButton")}
+          onClick={() => (paletteOpen ? closePalette(true) : openPalette())}
+        >
+          <Search size={14} aria-hidden="true" />
+          <span>{t("sidebar.searchButton")}</span>
+          <span style={{ flex: 1 }} />
+          <kbd aria-hidden="true">{isMac ? "⌘K" : "Ctrl+K"}</kbd>
+        </button>
+      </div>
 
       <div
-        style={{
-          display: "flex",
-          alignItems: "center",
-          minHeight: 42,
-          padding: "6px 8px 4px 14px",
-          flexShrink: 0,
-          /* Entscheidung D: der Seiten-Header klebt beim Scrollen der
-             gesamten Leiste (ein durchgaengiger Scroll ueber alle
-             Sektionen). */
-          position: "sticky",
-          top: 0,
-          zIndex: 2,
-          background: "var(--bg)",
+        className="c-tabs"
+        role="tablist"
+        aria-label={t("sidebar.tabsLabel")}
+        onKeyDown={(event) => {
+          const tabs = ["chats", "files"] as const;
+          const current = tabs.indexOf(mobileTab);
+          let next: "chats" | "files";
+          if (event.key === "ArrowRight") next = tabs[(current + 1) % tabs.length];
+          else if (event.key === "ArrowLeft") next = tabs[(current - 1 + tabs.length) % tabs.length];
+          else if (event.key === "Home") next = "chats";
+          else if (event.key === "End") next = "files";
+          else return;
+          event.preventDefault();
+          setMobileTab(next);
+          event.currentTarget.querySelector<HTMLElement>(`[data-tab="${next}"]`)?.focus();
         }}
       >
-        <h2 className="os-eyebrow" style={{ margin: 0, flex: 1, minWidth: 0, lineHeight: 1.2 }}>
-          {t("sidebar.projects")}
-        </h2>
-        {/* Der Aktualisieren-Knopf stand neben "Neu" in der Kopfzeile und hat
-            dort um Platz konkurriert. Er laedt die Projektliste — er gehoert
-            neben deren Ueberschrift. Gleiche Handlung, gleiche Rueckmeldung
-            (Haken bei Erfolg), nur der Ort ist der passende. */}
         <button
-          onClick={() => loadSessions(false, true)}
-          className="sidebar-icon-button"
-          aria-label={t("sidebar.refresh")}
-          style={{
-            display: "flex", alignItems: "center", justifyContent: "center",
-            background: sessionRefreshDone ? "color-mix(in srgb, var(--success) 18%, transparent)" : "none",
-            border: "none",
-            borderRadius: "var(--radius-control)",
-            color: sessionRefreshDone ? "var(--success)" : "var(--text-muted)",
-            cursor: "pointer",
-            width: 28,
-            height: 28,
-            padding: 0,
-            flexShrink: 0,
-            transition: "background var(--duration-hover), color var(--duration-hover)",
-          }}
-          onMouseEnter={(event) => {
-            if (sessionRefreshDone) return;
-            event.currentTarget.style.background = "var(--bg-hover)";
-            event.currentTarget.style.color = "var(--text)";
-          }}
-          onMouseLeave={(event) => {
-            if (sessionRefreshDone) return;
-            event.currentTarget.style.background = "none";
-            event.currentTarget.style.color = "var(--text-muted)";
-          }}
-          title={t("sidebar.refresh")}
+          type="button"
+          role="tab"
+          id="sidebar-tab-chats"
+          data-tab="chats"
+          aria-controls="c-pane-sessions"
+          aria-selected={mobileTab === "chats"}
+          tabIndex={mobileTab === "chats" ? 0 : -1}
+          onClick={() => setMobileTab("chats")}
         >
-          {sessionRefreshDone ? (
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--success)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <polyline points="20 6 9 17 4 12" />
-            </svg>
-          ) : (
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
-              <path d="M3 3v5h5" />
-            </svg>
-          )}
+          {t("sidebar.tabChats")}
         </button>
         <button
           type="button"
-          onClick={handleCustomPathClick}
-          className="sidebar-icon-button"
-          title={t("sidebar.addProject")}
-          aria-label={t("sidebar.addProject")}
-          style={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            width: 28,
-            height: 28,
-            padding: 0,
-            border: "none",
-            borderRadius: "var(--radius-control)",
-            background: "var(--bg-hover)",
-            color: "var(--text-muted)",
-            cursor: "pointer",
-            transition: "background var(--duration-hover), color var(--duration-hover)",
-          }}
-          onMouseEnter={(event) => {
-            event.currentTarget.style.background = "var(--bg-hover)";
-            event.currentTarget.style.color = "var(--text)";
-          }}
-          onMouseLeave={(event) => {
-            event.currentTarget.style.background = "var(--bg-hover)";
-            event.currentTarget.style.color = "var(--text-muted)";
-          }}
+          role="tab"
+          id="sidebar-tab-files"
+          data-tab="files"
+          aria-controls="explorer-pane"
+          aria-selected={mobileTab === "files"}
+          tabIndex={mobileTab === "files" ? 0 : -1}
+          onClick={() => setMobileTab("files")}
         >
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2h7.5A2.5 2.5 0 0 1 21 9.5v7A2.5 2.5 0 0 1 18.5 19h-13A2.5 2.5 0 0 1 3 16.5v-9Z" />
-            <path d="M15.5 10.5v5M13 13h5" />
-          </svg>
+          {t("sidebar.tabFiles")}
         </button>
       </div>
-        <label style={{ position: "relative", display: "block", margin: "0 8px 8px" }}>
-          <svg
-            width="14"
-            height="14"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            aria-hidden="true"
-            style={{ position: "absolute", left: 10, top: "50%", transform: "translateY(-50%)", color: "var(--text-dim)", pointerEvents: "none" }}
-          >
-            <circle cx="11" cy="11" r="7" />
-            <path d="m20 20-3.5-3.5" />
-          </svg>
-          <input
-            type="search"
-            className="sidebar-search"
-            value={projectFilter}
-            onChange={(event) => setProjectFilter(event.target.value)}
-            onKeyDown={(event) => {
-              if (event.key === "Escape") {
-                event.preventDefault();
-                setProjectFilter("");
-                event.currentTarget.blur();
-              }
-            }}
-            placeholder={t("sidebar.searchProjectsAndSessions")}
-            aria-label={t("sidebar.searchProjectsAndSessions")}
-            style={{
-              width: "100%",
-              height: 30,
-              padding: "0 10px 0 32px",
-              border: "1px solid var(--border)",
-              borderRadius: 0,
-              background: "var(--user-bg)",
-              color: "var(--text)",
-              fontFamily: "var(--font-mono)",
-              fontSize: 11,
-            }}
-          />
-        </label>
 
-      {normalizedProjectFilter.length >= CONTENT_SEARCH_MIN_LENGTH
-      && (contentMatches.length > 0 || contentSearch.error !== null) ? (
-        <section
-          aria-label={t("sidebar.contentMatches", { count: contentMatches.length })}
-          style={{
-            margin: "0 8px 8px",
-            flexShrink: 0,
-            maxHeight: "40%",
-            minHeight: 0,
-            display: "flex",
-            flexDirection: "column",
-          }}
+      {paletteOpen && sidebarVisible !== false && (
+        <div
+          id="sidebar-search-palette"
+          ref={paletteRef}
+          className="palette"
+          data-sidebar-palette="open"
+          role="search"
+          aria-label={t("sidebar.paletteLabel")}
         >
-          {contentMatches.length > 0 ? (
-            <div
-              style={{
-                display: "flex",
-                alignItems: "baseline",
-                gap: 6,
-                flexWrap: "wrap",
-                padding: "0 2px 4px",
-                fontSize: 10,
-                fontWeight: 600,
-                letterSpacing: "0.04em",
-                textTransform: "uppercase",
-                color: "var(--text-dim)",
-                flexShrink: 0,
+          <div className="palette-input-row">
+            <Search size={15} aria-hidden="true" />
+            <input
+              ref={paletteInputRef}
+              type="text"
+              role="combobox"
+              autoComplete="off"
+              spellCheck={false}
+              value={paletteQuery}
+              onChange={(event) => {
+                setPaletteQuery(event.target.value);
+                setPaletteActiveIndex(0);
               }}
+              onKeyDown={handlePaletteInputKeyDown}
+              placeholder={t("sidebar.searchPlaceholder")}
+              aria-label={t("sidebar.paletteLabel")}
+              aria-controls="sidebar-palette-results"
+              aria-expanded={paletteOpen}
+              aria-autocomplete="list"
+              aria-activedescendant={paletteActiveOptionIndex >= 0 ? `sidebar-palette-opt-${paletteActiveOptionIndex}` : undefined}
+            />
+            <button
+              type="button"
+              className="palette-esc"
+              aria-label={t("sidebar.paletteEsc")}
+              onClick={() => closePalette(true)}
             >
-              <span>{t("sidebar.contentMatches", { count: contentMatches.length })}</span>
-              {contentSearch.truncated ? (
-                <span style={{ fontWeight: 400, letterSpacing: 0, textTransform: "none" }}>
-                  {t("sidebar.contentMatchesTruncated")}
-                </span>
-              ) : null}
-            </div>
-          ) : null}
-          {contentSearch.error !== null ? (
-            <p style={{ margin: 0, padding: "2px", fontSize: 11, color: "var(--text-muted)" }} role="status">
-              {t("sidebar.contentSearchFailed")} {contentSearch.error}
-            </p>
-          ) : (
-            <ul style={{ listStyle: "none", margin: 0, padding: 0, minHeight: 0, overflowY: "auto" }}>
-              {contentMatches.map(({ match, session }) => (
-                <li key={match.sessionId} style={{ borderBottom: "1px solid var(--border)" }}>
-                  <button
-                    type="button"
-                    onClick={() => handleSelectSessionFromList(session)}
-                    title={displayCwd(match.cwd, homeDir)}
-                    style={{
-                      display: "block",
-                      width: "100%",
-                      padding: "5px 6px",
-                      border: "none",
-                      background: "none",
-                      color: "var(--text)",
-                      fontFamily: "inherit",
-                      textAlign: "left",
-                      cursor: "pointer",
-                    }}
-                  >
-                    <span style={{ display: "flex", justifyContent: "space-between", gap: 6, fontSize: 11, fontWeight: 550 }}>
-                      <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-                        {session.name || session.firstMessage.slice(0, 50) || session.id.slice(0, 12)}
-                      </span>
-                      <span
-                        style={{
-                          maxWidth: "50%",
-                          overflow: "hidden",
-                          textOverflow: "ellipsis",
-                          whiteSpace: "nowrap",
-                          fontSize: 10,
-                          fontWeight: 400,
-                          color: "var(--text-dim)",
-                        }}
-                      >
-                        {displayCwd(match.cwd, homeDir)}
-                      </span>
-                    </span>
-                    {/* Der Ausschnitt kommt als Text aus dem Transkript: React
-                        maskiert ihn, und ein `<mark>` waere hier nur Zierrat. */}
-                    <span
-                      style={{
-                        display: "block",
-                        marginTop: 1,
-                        overflow: "hidden",
-                        textOverflow: "ellipsis",
-                        whiteSpace: "nowrap",
-                        fontSize: 10,
-                        color: "var(--text-muted)",
-                        lineHeight: 1.35,
-                      }}
+              <kbd>Esc</kbd>
+            </button>
+          </div>
+          <div
+            id="sidebar-palette-results"
+            role="listbox"
+            className="palette-results"
+            aria-busy={paletteIsSearching ? "true" : undefined}
+          >
+            {paletteTrimmed.length === 0 && (
+              <div className="p-empty">
+                <div className="p-empty-title">{t("sidebar.paletteLabel")}</div>
+                <div className="p-empty-hint">{t("sidebar.searchPlaceholder")}</div>
+                <div className="p-hint-row">
+                  <kbd>↑</kbd> <kbd>↓</kbd> <kbd>Enter</kbd> <kbd>Esc</kbd>
+                </div>
+              </div>
+            )}
+
+            {botPaletteEntries.length > 0 && (
+              <div className="p-group">
+                <div className="p-group-label">
+                  <span>{`// ${t("bots.title")} //`}</span>
+                  <span style={{ flex: 1 }} />
+                  <span className="os-num">{botPaletteEntries.length}</span>
+                </div>
+                {botPaletteEntries.map(({ option, index }) => (
+                  option.kind === "bot" ? (
+                    <button
+                      key={option.id}
+                      type="button"
+                      role="option"
+                      id={`sidebar-palette-opt-${index}`}
+                      tabIndex={-1}
+                      aria-selected={index === paletteActiveOptionIndex}
+                      className="p-row"
+                      onClick={() => activatePaletteOption(option)}
                     >
-                      {match.snippet}
-                    </span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
-      ) : null}
+                      <Sparkles size={14} aria-hidden="true" className="p-row-icon" />
+                      <span className="p-row-main">
+                        <span className="p-row-title">{option.bot.name}</span>
+                        <span className="p-row-sub">
+                          {[option.bot.purpose, t("bots.chatCount", { count: option.chatCount })]
+                            .filter(Boolean)
+                            .join(" · ")}
+                        </span>
+                      </span>
+                    </button>
+                  ) : null
+                ))}
+              </div>
+            )}
+
+            {projectPaletteEntries.length > 0 && (
+              <div className="p-group">
+                <div className="p-group-label">
+                  <span>{`// ${t("sidebar.projects")} //`}</span>
+                  <span style={{ flex: 1 }} />
+                  <span className="os-num">{projectPaletteEntries.length}</span>
+                </div>
+                {projectPaletteEntries.map(({ option, index }) => (
+                  option.kind === "project" ? (
+                    <button
+                      key={option.id}
+                      type="button"
+                      role="option"
+                      id={`sidebar-palette-opt-${index}`}
+                      tabIndex={-1}
+                      aria-selected={index === paletteActiveOptionIndex}
+                      className="p-row"
+                      onClick={() => activatePaletteOption(option)}
+                    >
+                      <Folder size={14} aria-hidden="true" className="p-row-icon" />
+                      <span className="p-row-main">
+                        <span className="p-row-title">{option.name}</span>
+                        <span className="p-row-sub">
+                          {`${displayCwd(option.project, homeDir)} · ${option.count} ${t("sidebar.sessions")}`}
+                        </span>
+                      </span>
+                    </button>
+                  ) : null
+                ))}
+              </div>
+            )}
+
+            {sessionPaletteEntries.length > 0 && (
+              <div className="p-group">
+                <div className="p-group-label">
+                  <span>{`// ${t("sidebar.sessions")} //`}</span>
+                  <span style={{ flex: 1 }} />
+                  <span className="os-num">{sessionPaletteEntries.length}</span>
+                </div>
+                {sessionPaletteEntries.map(({ option, index }) => (
+                  option.kind === "session" ? (
+                    <button
+                      key={option.id}
+                      type="button"
+                      role="option"
+                      id={`sidebar-palette-opt-${index}`}
+                      tabIndex={-1}
+                      aria-selected={index === paletteActiveOptionIndex}
+                      className="p-row"
+                      onClick={() => activatePaletteOption(option)}
+                    >
+                      <GitBranch size={14} aria-hidden="true" className="p-row-icon" />
+                      <span className="p-row-main">
+                        <span className="p-row-title">{paletteSessionTitle(option.session)}</span>
+                        <span className="p-row-sub">
+                          {`${projectBaseName(option.session.projectRoot ?? option.session.cwd)} · ${formatRelativeTime(new Date(option.session.modified), locale)}`}
+                        </span>
+                      </span>
+                    </button>
+                  ) : null
+                ))}
+              </div>
+            )}
+
+            {showContentGroup && (
+              <div className="p-group">
+                <div className="p-group-label">
+                  <span>{`// ${t("sidebar.contentMatches", { count: paletteContentOptions.length })} //`}</span>
+                  <span style={{ flex: 1 }} />
+                  <span className="os-num">{paletteContentOptions.length}</span>
+                </div>
+                {contentSearch.searching && (
+                  <div className="p-hint-row" role="status">{t("sidebar.contentSearching")}</div>
+                )}
+                {contentSearch.error !== null && (
+                  <div className="p-hint-row p-hint-error" role="alert">
+                    {t("sidebar.contentSearchFailed")} {contentSearch.error}
+                  </div>
+                )}
+                {contentPaletteEntries.map(({ option, index }) => (
+                  option.kind === "content" ? (
+                    <button
+                      key={option.id}
+                      type="button"
+                      role="option"
+                      id={`sidebar-palette-opt-${index}`}
+                      tabIndex={-1}
+                      aria-selected={index === paletteActiveOptionIndex}
+                      className="p-row p-content-row"
+                      title={displayCwd(option.match.cwd, homeDir)}
+                      onClick={() => activatePaletteOption(option)}
+                    >
+                      <span className="p-content-path">
+                        <FileText size={13} aria-hidden="true" />
+                        <span>{displayCwd(option.match.cwd, homeDir)}</span>
+                      </span>
+                      <span className="p-content-snippet">{option.match.snippet}</span>
+                      <span className="p-content-session">{paletteSessionTitle(option.session)}</span>
+                    </button>
+                  ) : null
+                ))}
+                {contentSearch.truncated && (
+                  <div className="p-hint-row">{t("sidebar.contentMatchesTruncated")}</div>
+                )}
+              </div>
+            )}
+
+            {paletteTrimmed.length > 0 && paletteIsSearching && paletteOptions.length === 0 && (
+              <div className="p-empty">
+                <div className="p-empty-title">{t("sidebar.paletteSearching")}</div>
+              </div>
+            )}
+
+            {paletteNoResults && (
+              <div className="p-empty">
+                <div className="p-empty-title">{t("sidebar.paletteEmpty")}</div>
+                {contentQueryActive && (
+                  <div className="p-empty-hint">{t("sidebar.contentSearchEmpty")}</div>
+                )}
+              </div>
+            )}
+          </div>
+        </div>
+      )}
 
       <div
-        style={{
-          /* Die Sitzungsliste bekommt den freien Rest der Leiste — nicht mehr
-             eine 55vh-Kappe und nicht mehr die 80px, die ein absolut
-             positionierter Virtuoso als einziger Inhalt hergab. Darueber und
-             darunter stehende Sektionen behalten ihre Eigenhoehe; reicht der
-             Rest nicht, scrollt die Leiste als Ganzes (Entscheidung D). */
-          flex: "1 1 auto",
-          minHeight: 80,
-          position: "relative",
-          overflow: "hidden",
-        }}
+        className="c-panes"
+        ref={panesRef}
+        data-tab={mobileTab}
+        style={{ "--split": `${splitPct}%` } as CSSProperties}
       >
+        <div className="c-pane-sessions" id="c-pane-sessions" data-testid="sidebar-scroll">
+        <BotsSection
+          sessions={allSessionsForDisplay}
+          onSelectSession={handleSelectSessionFromList}
+          onNewSession={handleNewSession}
+          stickyHeader
+        />
+
+        <div className="sidebar-plate-strip">
+          <h2 className="os-eyebrow" style={{ margin: 0, flex: "0 0 auto", lineHeight: 1.2 }}>
+            {t("sidebar.projects")}
+          </h2>
+          <span className="os-num" style={{ color: "var(--text-muted)", fontSize: 10 }}>
+            {projectPaths.length}
+          </span>
+          <span style={{ flex: 1 }} />
+          <button
+            onClick={() => loadSessions(false, true)}
+            className="sidebar-icon-button sidebar-plate-action"
+            aria-label={t("sidebar.refresh")}
+            title={t("sidebar.refresh")}
+            style={{
+              display: "flex", alignItems: "center", justifyContent: "center",
+              background: sessionRefreshDone ? "color-mix(in srgb, var(--success) 18%, transparent)" : "none",
+              border: "none",
+              color: sessionRefreshDone ? "var(--success)" : "var(--text-muted)",
+              cursor: "pointer",
+              padding: 0,
+              flexShrink: 0,
+              transition: "background var(--duration-hover), color var(--duration-hover)",
+            }}
+          >
+            {sessionRefreshDone ? (
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--success)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+            ) : (
+              <RefreshCw size={14} aria-hidden="true" />
+            )}
+          </button>
+          <button
+            type="button"
+            onClick={handleCustomPathClick}
+            className="sidebar-icon-button sidebar-plate-action"
+            title={t("sidebar.addProject")}
+            aria-label={t("sidebar.addProject")}
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              padding: 0,
+              border: "none",
+              background: "none",
+              color: "var(--text-muted)",
+              cursor: "pointer",
+              flexShrink: 0,
+              transition: "background var(--duration-hover), color var(--duration-hover)",
+            }}
+          >
+            <Plus size={15} aria-hidden="true" />
+          </button>
+        </div>
+
+        <div className="c-rows" style={{ padding: "0 6px" }}>
         {loading || error || projectGroups.length === 0 ? (
           <div style={{ padding: "0 6px 10px" }}>
             {loading && (
@@ -1475,43 +1986,36 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
             )}
             {!loading && !error && projectGroups.length === 0 && (
               <div style={{ padding: "12px 8px", color: "var(--text-muted)", fontSize: 12 }}>
-                {normalizedProjectFilter ? t("sidebar.noMatchingProjects") : t("sidebar.noSessions")}
+                {t("sidebar.noSessions")}
               </div>
             )}
           </div>
         ) : (
-          /* Virtuoso owns the scroll container. It is absolutely positioned so
-             the flex item above keeps deciding the available height regardless
-             of how much content the list currently has. */
-          <Virtuoso
-            ref={sessionListRef}
-            data={sidebarRows}
-            computeItemKey={(_index, row) => row.key}
-            defaultItemHeight={rowHeight}
-            rangeChanged={handleVisibleRangeChange}
-            components={{ List: SidebarVirtuosoList, Footer: SidebarVirtuosoFooter }}
-            style={{ position: "absolute", top: 0, left: 0, right: 0, bottom: 0, height: "auto" }}
-            itemContent={(_index, row) => {
-              if (row.kind !== "project") return renderSidebarRow(row);
-              const { project, name } = row;
-              const isSelectedProject = project === selectedProject;
-              const isCollapsed = collapsedProjects.has(project) && !normalizedProjectFilter;
-              return (
-                <section style={{ marginBottom: isCollapsed ? 3 : 9, borderTop: "1px solid var(--border)" }}>
-                  <div
-                    ref={projectMenuOpen === project ? wtDropdownRef : undefined}
-                    onMouseEnter={() => setHoveredProject(project)}
-                    onMouseLeave={() => setHoveredProject((current) => current === project && projectMenuOpen !== project ? null : current)}
-                    style={{
-                      display: "flex",
-                      alignItems: "center",
-                      minHeight: 34,
-                      position: "relative",
-                      borderRadius: 0,
-                      background: isSelectedProject ? "var(--bg-subtle)" : "transparent",
-                      borderLeft: isSelectedProject ? "2px solid var(--accent)" : "2px solid transparent",
-                    }}
-                  >
+          sidebarRows.map((row) => {
+            if (row.kind !== "project") {
+              return <Fragment key={row.key}>{renderSidebarRow(row)}</Fragment>;
+            }
+            const { project, name } = row;
+            const isSelectedProject = project === selectedProject;
+            const isCollapsed = collapsedProjects.has(project);
+            return (
+              <section
+                key={row.key}
+                data-project={project}
+                className="c-project-row"
+                style={{ marginBottom: isCollapsed ? 3 : 9, borderTop: "1px solid var(--border)" }}
+              >
+                <div
+                  ref={projectMenuOpen === project ? wtDropdownRef : undefined}
+                  className={`c-project-head${isSelectedProject ? " is-selected" : ""}`}
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    minHeight: projectRowHeight,
+                    position: "relative",
+                    borderRadius: 0,
+                  }}
+                >
                 <Pressable
                   type="button"
                   onClick={() => toggleProjectCollapsed(project)}
@@ -1522,13 +2026,13 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
-                    width: 24,
-                    height: 28,
+                    width: 22,
+                    height: projectRowHeight,
                     marginLeft: 2,
                     padding: 0,
                     border: "none",
                     background: "transparent",
-                    color: "var(--text-dim)",
+                    color: "var(--text-muted)",
                     cursor: "pointer",
                     flexShrink: 0,
                   }}
@@ -1550,26 +2054,27 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
                 </Pressable>
                 <button
                   type="button"
+                  data-project-row={project}
                   onClick={() => setSelectedCwd(project)}
                   title={project}
                   style={{
                     display: "flex",
                     alignItems: "center",
-                    gap: 8,
+                    gap: 6,
                     flex: 1,
                     minWidth: 0,
-                    minHeight: 34,
+                    minHeight: projectRowHeight,
                     padding: "4px 4px",
                     border: "none",
                     background: "transparent",
                     color: isSelectedProject ? "var(--text)" : "var(--text-muted)",
                     cursor: "pointer",
                     textAlign: "left",
-                    fontSize: 13,
+                    fontSize: 12,
                     fontWeight: 500,
                   }}
                 >
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flexShrink: 0, color: isSelectedProject ? "var(--accent)" : "var(--text-dim)" }}>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flexShrink: 0, color: isSelectedProject ? "var(--accent)" : "var(--text-muted)" }}>
                     <path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2h7.5A2.5 2.5 0 0 1 21 9.5v7A2.5 2.5 0 0 1 18.5 19h-13A2.5 2.5 0 0 1 3 16.5v-9Z" />
                   </svg>
                   {/* Zwei Zeilen statt einer abgeschnittenen: auf dem Telefon
@@ -1592,7 +2097,7 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
                     flexShrink: 0,
                     fontFamily: "var(--font-mono)",
                     fontSize: 10,
-                    color: "var(--text-dim)",
+                    color: "var(--text-muted)",
                     padding: "0 4px",
                   }}
                 >
@@ -1609,27 +2114,24 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
-                    width: 28,
-                    height: 28,
+                    width: 24,
+                    height: 24,
                     padding: 0,
                     border: "none",
                     borderRadius: "var(--radius-control)",
                     background: "transparent",
-                    color: "var(--text-dim)",
+                    color: "var(--text-muted)",
                     cursor: "pointer",
-                    opacity: hoveredProject === project ? 1 : 0,
-                    pointerEvents: hoveredProject === project ? "auto" : "none",
-                    transition: "opacity var(--duration-hover), background var(--duration-hover), color var(--duration-hover)",
+                    transition: "background var(--duration-hover), color var(--duration-hover)",
                     flexShrink: 0,
                   }}
-                  onFocus={() => setHoveredProject(project)}
                   onMouseEnter={(event) => {
                     event.currentTarget.style.background = "var(--bg-selected)";
                     event.currentTarget.style.color = "var(--accent)";
                   }}
                   onMouseLeave={(event) => {
                     event.currentTarget.style.background = "transparent";
-                    event.currentTarget.style.color = "var(--text-dim)";
+                    event.currentTarget.style.color = "var(--text-muted)";
                   }}
                 >
                   <svg width="13" height="13" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
@@ -1658,6 +2160,7 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
                         setWtError(null);
                         if (!isSelectedProject) setSelectedCwd(project);
                       }}
+                      data-project-action=""
                       title={t("sidebar.projectActions")}
                       aria-label={t("sidebar.projectActions")}
                       aria-expanded={projectMenuOpen === project}
@@ -1666,14 +2169,14 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "center",
-                        width: 28,
-                        height: 28,
-                        marginRight: 3,
+                        width: 24,
+                        height: 24,
+                        marginRight: 2,
                         padding: 0,
                         border: "none",
                         borderRadius: "var(--radius-control)",
                         background: projectMenuOpen === project ? "var(--bg-selected)" : "transparent",
-                        color: isSelectedProject && currentWt && !currentWt.isMain ? "var(--accent)" : "var(--text-dim)",
+                        color: isSelectedProject && currentWt && !currentWt.isMain ? "var(--accent)" : "var(--text-muted)",
                         cursor: "pointer",
                         /* Immer sichtbar und tippbar: der Hover-Halt war auf
                            dem Telefon der Fehler, dort gibt es kein Hover —
@@ -1681,7 +2184,6 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
                            Sitzungszeile. */
                         transition: "background var(--duration-hover), color var(--duration-hover)",
                       }}
-                      onFocus={() => setHoveredProject(project)}
                     >
                       <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true">
                         <circle cx="3" cy="7" r="1.1" />
@@ -1843,7 +2345,7 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
                               <span style={{ width: 10, flexShrink: 0 }} />
                             )}
                             <PathLabel text={wt.branch ?? displayCwd(wt.path, homeDir)} style={{ flex: 1 }} />
-                            {wt.isMain && <span style={{ flexShrink: 0, color: "var(--text-dim)", fontSize: 10 }}>{t("sidebar.main")}</span>}
+                            {wt.isMain && <span style={{ flexShrink: 0, color: "var(--text-muted)", fontSize: 10 }}>{t("sidebar.main")}</span>}
                           </button>
                           {!wt.isMain && (
                             <button
@@ -1854,12 +2356,12 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
                                 display: "flex", alignItems: "center", justifyContent: "center",
                                 width: 34, height: 28, padding: 0, marginRight: 4,
                                 background: "none", border: "none",
-                                color: "var(--text-dim)", cursor: "pointer",
+                                color: "var(--text-muted)", cursor: "pointer",
                                 borderRadius: "var(--radius-control)", flexShrink: 0,
                                 transition: "color var(--duration-hover), background var(--duration-hover)",
                               }}
                               onMouseEnter={(e) => { e.currentTarget.style.color = "var(--danger)"; e.currentTarget.style.background = "color-mix(in srgb, var(--danger) 8%, transparent)"; }}
-                              onMouseLeave={(e) => { e.currentTarget.style.color = "var(--text-dim)"; e.currentTarget.style.background = "none"; }}
+                              onMouseLeave={(e) => { e.currentTarget.style.color = "var(--text-muted)"; e.currentTarget.style.background = "none"; }}
                             >
                               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                                 <polyline points="3 6 5 6 21 6" />
@@ -1873,7 +2375,7 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
                       );
                     })}
                     {showWtFilter && visibleWorktrees.length === 0 && wtFilter.trim() && (
-                      <div style={{ padding: "8px 10px", fontSize: 11, color: "var(--text-dim)" }}>{t("sidebar.noMatchingWorktrees")}</div>
+                      <div style={{ padding: "8px 10px", fontSize: 11, color: "var(--text-muted)" }}>{t("sidebar.noMatchingWorktrees")}</div>
                     )}
                   </div>
 
@@ -2031,94 +2533,55 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
                   </div>
                 )}
               </div>
-                  </section>
-              );
-            }}
-          />
+              </section>
+            );
+          })
         )}
-      </div>
+        </div>
 
-      <ArchivedSessionsSection
-        refreshKey={archiveRefreshKey}
-        selectedSessionId={selectedSessionId}
-        onSelectSession={handleSelectSessionFromList}
-        onRestored={handleSessionArchived}
-      />
+        <ArchivedSessionsSection
+          refreshKey={archiveRefreshKey}
+          selectedSessionId={selectedSessionId}
+          onSelectSession={handleSelectSessionFromList}
+          onRestored={handleSessionArchived}
+        />
+        </div>
 
-      {/* File Explorer section */}
-      {(selectedCwdProp || selectedCwd) && (
-        <div
-          style={{
-            borderTop: "1px solid var(--border)",
-            display: "flex",
-            flexDirection: "column",
-            flex: explorerOpen ? "1 1 0" : "0 0 auto",
-            minHeight: 0,
-            overflow: "hidden",
-          }}
-        >
-          <div style={{
-            display: "flex", alignItems: "center", flexShrink: 0,
-            /* Entscheidung D: klebt beim Scrollen der Leiste. */
-            position: "sticky",
-            top: 0,
-            zIndex: 2,
-            background: "var(--bg)",
-          }}>
-            <Pressable
-              tint
-              onClick={() => setExplorerOpen((open) => {
-                const next = !open;
-                saveExplorerOpen(next);
-                return next;
-              })}
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: 6,
-                flex: 1,
-                padding: "6px 10px",
-                background: "none",
-                border: "none",
-                color: "var(--text-muted)",
-                cursor: "pointer",
-                fontSize: 10,
-                fontWeight: 500,
-                letterSpacing: "0.6px",
-                textTransform: "uppercase",
-                textAlign: "left",
-              }}
+        <SidebarSplitter value={splitPct} onChange={setSplitPct} containerRef={panesRef} />
+
+        <section className="explorer-c" id="explorer-pane" aria-label={t("files.explorer")}>
+          <div className="explorer-head">
+            <button
+              type="button"
+              className="explorer-head-main"
+              aria-expanded="true"
+              aria-controls="explorer-tree-pane"
             >
               <svg
-                width="9" height="9" viewBox="0 0 10 10" fill="none"
+                width="10" height="10" viewBox="0 0 10 10" fill="none"
                 stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"
-                style={{ transform: explorerOpen ? "rotate(90deg)" : "none", transition: "transform var(--duration-hover)", flexShrink: 0 }}
+                aria-hidden="true"
+                style={{ transform: "rotate(90deg)", flexShrink: 0 }}
               >
                 <polyline points="3 2 7 5 3 8" />
               </svg>
-              {t("files.explorer")}
-            </Pressable>
-            {explorerOpen && changesCount > 0 && (
-              <ToolbarIconButton
-                onClick={() => setChangesCollapsed((v) => !v)}
-                title={t("sidebar.changedFiles", { count: changesCount })}
-                ariaPressed={!changesCollapsed}
-                color={changesCollapsed ? "var(--text-dim)" : "var(--accent)"}
-                background={changesCollapsed ? "none" : "var(--bg-selected)"}
+              <span className="eyebrow">{t("files.explorer")}</span>
+              <span
+                className="changed-badge os-num"
+                data-status={effectiveChangesSummary.status}
+                title={changesBadgeTitle}
               >
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <circle cx="12" cy="12" r="3" />
-                  <path d="M3 12h6" />
-                  <path d="M15 12h6" />
-                </svg>
-              </ToolbarIconButton>
-            )}
+                {changesBadgeText}
+              </span>
+            </button>
           </div>
-          {explorerOpen && (
-            <div style={{ flex: 1, overflowY: "auto", overflowX: "hidden" }}>
+          <div id="explorer-tree-pane">
+            {explorerCwd && (
+              /* changesCollapsed=true haelt die Aenderungsliste zugeklappt;
+                 der Baum bleibt im Pane sichtbar. */
               <FileExplorer
                 ref={fileExplorerRef}
-                cwd={selectedCwd ?? selectedCwdProp!}
+                cwd={explorerCwd}
                 onOpenFile={onOpenFile ?? (() => {})}
                 refreshKey={explorerKey}
                 onAtMention={onAtMention}
@@ -2127,15 +2590,18 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
                   if (onExplorerRefresh) onExplorerRefresh();
                   else setExplorerKey((k) => k + 1);
                 }}
-                changesCollapsed={changesCollapsed}
-                onChangesCountChange={setChangesCount}
+                changesCollapsed
+                onChangesSummaryChange={setChangesSummary}
                 onPopupOpenChange={onExplorerPopupOpenChange}
               />
-            </div>
-          )}
-        </div>
-      )}
-      {runningSessionIds.size > 0 && (
+            )}
+          </div>
+        </section>
+      </div>
+
+      <div className="sidebar-footer-stack" style={{ flexShrink: 0 }}>
+        <OmpUpdateIndicator />
+        {runningSessionIds.size > 0 && (
         <div
           aria-label={t("sidebar.agentRunning")}
           style={{
@@ -2165,8 +2631,9 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
             {runningSessionIds.size}
           </span>
         </div>
-      )}
-    </div>
+        )}
+      </div>
+    </aside>
   );
 }
 
@@ -2217,36 +2684,36 @@ function ArchivedSessionsSection({
   if (sessions.length === 0 && !open) return null;
 
   return (
-    <section style={{ borderTop: "1px solid var(--border)", marginTop: 4 }}>
-      <button
-        type="button"
-        onClick={() => setOpen((v) => !v)}
-        style={{
-          display: "flex", alignItems: "center", gap: 6,
-          width: "100%", padding: "7px 12px",
-          background: "var(--bg)", border: "none",
-          color: "var(--text-muted)", cursor: "pointer",
-          fontSize: 10, fontWeight: 500, letterSpacing: "0.6px",
-          textTransform: "uppercase", textAlign: "left",
-          /* Entscheidung D: klebt beim Scrollen der Leiste. */
-          position: "sticky",
-          top: 0,
-          zIndex: 2,
-        }}
-      >
-        <svg
-          width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor"
-          strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"
-          style={{ transform: open ? "rotate(0deg)" : "rotate(-90deg)", transition: "transform var(--duration-hover)" }}
+    <section className="c-archive-row" style={{ marginTop: 4 }}>
+      <div className="sidebar-plate-strip">
+        <button
+          type="button"
+          onClick={() => setOpen((v) => !v)}
+          aria-expanded={open}
+          style={{
+            display: "flex", alignItems: "center", gap: 6,
+            width: "100%", height: "100%", padding: 0,
+            background: "transparent", border: "none",
+            color: "var(--text-muted)", cursor: "pointer",
+            fontSize: 10, fontWeight: 500, letterSpacing: "0.6px",
+            textTransform: "uppercase", textAlign: "left",
+            fontFamily: "var(--font-mono)",
+          }}
         >
-          <polyline points="2 3.5 5 6.5 8 3.5" />
-        </svg>
-        {t("sidebar.archived")} ({sessions.length})
-      </button>
+          <svg
+            width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor"
+            strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"
+            style={{ transform: open ? "rotate(0deg)" : "rotate(-90deg)", transition: "transform var(--duration-hover)" }}
+          >
+            <polyline points="2 3.5 5 6.5 8 3.5" />
+          </svg>
+          {t("sidebar.archived")} ({sessions.length})
+        </button>
+      </div>
       {open && (
-        <div style={{ paddingLeft: 12 }}>
+        <div style={{ padding: "0 6px" }}>
           {sessions.length === 0 && (
-            <div style={{ padding: "4px 12px 8px 20px", color: "var(--text-dim)", fontSize: 11 }}>
+            <div style={{ padding: "4px 12px 8px 14px", color: "var(--text-muted)", fontSize: 11 }}>
               {t("sidebar.noArchivedSessions")}
             </div>
           )}
@@ -2256,13 +2723,14 @@ function ArchivedSessionsSection({
             return (
               <div
                 key={s.id}
+                className="archive-row"
                 onClick={() => onSelectSession(s)}
                 style={{
-                  height: 40, display: "flex", alignItems: "center",
-                  paddingLeft: 20, paddingRight: 4, gap: 4,
+                  display: "flex", alignItems: "center",
+                  paddingLeft: 14, paddingRight: 4, gap: 4,
                   cursor: "pointer", overflow: "hidden",
-                  borderLeft: s.id === selectedSessionId ? "2px solid var(--accent)" : "2px solid transparent",
-                  background: s.id === selectedSessionId ? "var(--bg-subtle)" : "transparent",
+                  borderLeft: s.id === selectedSessionId ? "3px solid var(--accent)" : "3px solid transparent",
+                  background: s.id === selectedSessionId ? "var(--bg-selected)" : "transparent",
                   borderBottom: "1px solid var(--border)",
                 }}
               >
@@ -2270,6 +2738,7 @@ function ArchivedSessionsSection({
                   {title}
                 </div>
                 <button
+                  className="archive-restore"
                   onClick={(e) => restore(e, s.id)}
                   title={t("sidebar.restore")}
                   style={{
@@ -2527,7 +2996,7 @@ function SessionItem({
     // Only the row itself: Enter on a nested button must not select as well.
     if (e.target !== e.currentTarget) return;
     if (e.key === "Enter" || e.key === " ") {
-      // Space would otherwise scroll the virtualized list.
+      // Space would otherwise scroll the sessions pane.
       e.preventDefault();
       onClick();
     }
@@ -2554,10 +3023,10 @@ function SessionItem({
         cursor: confirmDelete || renaming ? "default" : "pointer",
         background: confirmDelete
           ? "color-mix(in srgb, var(--danger) 6%, transparent)"
-          : isSelected ? "var(--bg-subtle)" : hovered ? "var(--bg-hover)" : "transparent",
+          : isSelected ? "var(--bg-selected)" : hovered ? "var(--bg-hover)" : "transparent",
         borderLeft: confirmDelete
-          ? "2px solid var(--danger)"
-          : isSelected ? "2px solid var(--accent)" : "2px solid transparent",
+          ? "3px solid var(--danger)"
+          : isSelected ? "3px solid var(--accent)" : "3px solid transparent",
         borderBottom: "1px solid var(--border)",
         transition: "background var(--duration-hover)",
         opacity: deleting ? 0.5 : 1,
@@ -2635,7 +3104,7 @@ function SessionItem({
         <>
           {/* Fork indicator for child sessions */}
           {depth > 0 && (
-            <GitBranch size={10} strokeWidth={2} color="var(--text-dim)" style={{ flexShrink: 0 }} />
+            <GitBranch size={10} strokeWidth={2} color="var(--text-muted)" style={{ flexShrink: 0 }} />
           )}
           <div
             title={title}
@@ -2664,7 +3133,7 @@ function SessionItem({
                   fontFamily: "var(--font-mono)",
                   fontSize: 10,
                   letterSpacing: "0.2px",
-                  color: "var(--text-dim)",
+                  color: "var(--text-muted)",
                 }}
               >
                 {modifiedLabel}
@@ -2688,7 +3157,7 @@ function SessionItem({
                 display: "flex", alignItems: "center", justifyContent: "center",
                 width: 20, height: 20, padding: 0, flexShrink: 0,
                 background: "none", border: "none",
-                color: "var(--text-dim)", cursor: "pointer",
+                color: "var(--text-muted)", cursor: "pointer",
                 transform: collapsed ? "rotate(-90deg)" : "none",
                 transition: "transform var(--duration-hover)",
               }}
@@ -2715,7 +3184,7 @@ function SessionItem({
                   onClick={(event) => event.stopPropagation()}
                   style={{
                     display: "flex", alignItems: "center", justifyContent: "center",
-                    width: 26, height: 26, padding: 0, flexShrink: 0,
+                    width: 24, height: 24, padding: 0, flexShrink: 0,
                     background: "transparent", border: "none",
                     borderRadius: "var(--radius-control)", color: "var(--text-muted)",
                     cursor: "pointer",

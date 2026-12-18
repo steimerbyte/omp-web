@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sidebar-Redesign — Galerie (Mockup)</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  :root {
+    color-scheme: dark;
+    --g-bg: #08090b;
+    --g-panel: #121212;
+    --g-hover: #1a1a1a;
+    --g-selected: #222222;
+    --g-border: #252525;
+    --g-border-strong: #383838;
+    --g-text: #ededed;
+    --g-muted: #8a8a8a;
+    --g-dim: #7a7a7a;
+    --g-accent: #34e3a0;
+    --g-accent-fg: #04140d;
+    --g-mark: #ffffff;
+    --font-body: "Inter", system-ui, sans-serif;
+    --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --font-display: "Stack Sans Notch", "Inter", system-ui, sans-serif;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --dur: 200ms;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { height: 100%; margin: 0; }
+  body {
+    background: var(--g-bg);
+    color: var(--g-text);
+    font-family: var(--font-body);
+    font-size: 13px;
+    line-height: 1.45;
+    height: 100dvh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    -webkit-font-smoothing: antialiased;
+  }
+  button, select { font: inherit; color: inherit; border-radius: 0; }
+  button { cursor: pointer; }
+  .ic { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; flex: 0 0 auto; display: block; }
+  .os-num { font-variant-numeric: tabular-nums lining-nums; font-feature-settings: "lnum" 1, "tnum" 1; }
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.48px;
+    text-transform: uppercase;
+    color: var(--g-muted);
+    white-space: nowrap;
+  }
+  :focus-visible { outline: 2px solid var(--g-accent); outline-offset: 2px; }
+
+  /* Kopf */
+  .g-head {
+    flex: 0 0 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 0 20px;
+    background: var(--g-panel);
+    border-bottom: 1px solid var(--g-border);
+    position: relative;
+  }
+  .g-brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .g-mark {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: 28px;
+    line-height: 1;
+    color: var(--g-text);
+  }
+  .g-title {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: 19px;
+    line-height: 1.1;
+    letter-spacing: 0.1px;
+    white-space: nowrap;
+  }
+  .g-sub { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.4px; color: var(--g-muted); text-transform: uppercase; margin-top: 2px; white-space: nowrap; }
+  .g-head-right { display: flex; align-items: center; gap: 10px; flex: 0 0 auto; }
+  .g-chip {
+    display: inline-flex;
+    align-items: center;
+    height: 24px;
+    padding: 0 8px;
+    border: 1px solid var(--g-border);
+    background: rgba(237,237,237,0.04);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--g-muted);
+    white-space: nowrap;
+  }
+  .g-link {
+    display: inline-flex;
+    align-items: center;
+    height: 28px;
+    padding: 0 10px;
+    border: 1px solid var(--g-border-strong);
+    background: var(--g-panel);
+    color: var(--g-text);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: -0.16px;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 200ms var(--ease), border-color 200ms var(--ease);
+  }
+  .g-link:hover { background: var(--g-hover); border-color: #4a4a4a; }
+
+  /* Controls */
+  .g-controls {
+    flex: 0 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 10px 18px;
+    padding: 10px 20px 12px;
+    background: var(--g-bg);
+    border-bottom: 1px solid var(--g-border);
+  }
+  .g-group { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .g-group > .eyebrow { color: var(--g-dim); }
+  .g-seg { display: flex; align-items: stretch; }
+  .g-seg button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 30px;
+    padding: 0 10px;
+    border: 1px solid var(--g-border);
+    margin-left: -1px;
+    background: var(--g-panel);
+    color: var(--g-muted);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: -0.16px;
+    white-space: nowrap;
+    transition: background 200ms var(--ease), color 200ms var(--ease), border-color 200ms var(--ease);
+  }
+  .g-seg button:first-child { margin-left: 0; }
+  .g-seg button:hover { background: var(--g-hover); color: var(--g-text); }
+  .g-seg button[aria-pressed="true"] {
+    background: rgba(52, 227, 160, 0.10);
+    border-color: rgba(52, 227, 160, 0.45);
+    color: var(--g-accent);
+    z-index: 1;
+  }
+  .g-seg button .g-key {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    letter-spacing: 0.4px;
+    color: var(--g-dim);
+    text-transform: uppercase;
+  }
+  .g-seg button[aria-pressed="true"] .g-key { color: var(--g-accent); }
+  .g-seg button .g-vp-meta { font-family: var(--font-mono); font-size: 9px; color: var(--g-dim); }
+  .g-seg button[aria-pressed="true"] .g-vp-meta { color: var(--g-accent); }
+
+  .g-select-wrap { position: relative; display: inline-flex; align-items: center; }
+  .g-select {
+    appearance: none;
+    -webkit-appearance: none;
+    height: 30px;
+    padding: 0 28px 0 10px;
+    border: 1px solid var(--g-border);
+    background: var(--g-panel);
+    color: var(--g-text);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: -0.16px;
+    min-width: 230px;
+    cursor: pointer;
+  }
+  .g-select:hover { background: var(--g-hover); border-color: var(--g-border-strong); }
+  .g-select-chev { position: absolute; right: 8px; pointer-events: none; color: var(--g-muted); width: 12px; height: 12px; }
+
+  .g-overlay-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 30px;
+    padding: 0 10px;
+    border: 1px solid var(--g-border);
+    background: var(--g-panel);
+    color: var(--g-muted);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition: background 200ms var(--ease), color 200ms var(--ease), border-color 200ms var(--ease);
+  }
+  .g-overlay-btn:hover:not(:disabled) { background: var(--g-hover); color: var(--g-text); }
+  .g-overlay-btn.is-closed { color: var(--g-accent); border-color: rgba(52, 227, 160, 0.45); background: rgba(52, 227, 160, 0.08); }
+  .g-overlay-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+  .g-toggle-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+  .g-spacer { flex: 1 1 auto; }
+  .g-query {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--g-dim);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+    padding-bottom: 6px;
+  }
+  .g-query b { color: var(--g-muted); font-weight: 500; }
+
+  /* Bühne */
+  .g-stage {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    overflow: hidden;
+    background:
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px) 0 0 / 40px 40px,
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px) 0 0 / 40px 40px,
+      var(--g-bg);
+  }
+  .g-crosshair {
+    position: absolute;
+    width: 7px; height: 7px;
+    pointer-events: none;
+    opacity: 0.5;
+    background:
+      linear-gradient(#fff, #fff) 50% 50% / 7px 1px no-repeat,
+      linear-gradient(#fff, #fff) 50% 50% / 1px 7px no-repeat;
+  }
+  .g-crosshair.tl { left: 12px; top: 12px; }
+  .g-crosshair.tr { right: 12px; top: 12px; }
+  .g-crosshair.bl { left: 12px; bottom: 12px; }
+  .g-crosshair.br { right: 12px; bottom: 12px; }
+
+  .g-frame {
+    position: relative;
+    flex: 0 0 auto;
+    background: var(--g-bg);
+    border: 1px solid var(--g-border-strong);
+    box-shadow: 0 24px 64px -24px #000;
+  }
+  .g-frame-label {
+    position: absolute;
+    left: 0;
+    top: -22px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    color: var(--g-dim);
+    white-space: nowrap;
+  }
+  .g-frame-label b { color: var(--g-muted); font-weight: 500; }
+  #mockFrame {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border: 0;
+    background: var(--g-bg);
+    transform-origin: top left;
+    display: block;
+  }
+
+  /* Fuß */
+  .g-foot {
+    flex: 0 0 30px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 0 20px;
+    background: var(--g-panel);
+    border-top: 1px solid var(--g-border);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.3px;
+    color: var(--g-dim);
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .g-foot .g-foot-sep { color: var(--g-border-strong); }
+
+  @media (max-width: 900px) {
+    .g-head { flex-basis: 52px; padding: 0 12px; }
+    .g-sub { display: none; }
+    .g-controls { padding: 8px 12px 10px; gap: 8px 12px; }
+    .g-query { display: none; }
+    .g-stage { padding: 14px; }
+    .g-select { min-width: 190px; }
+    .g-link { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+  <header class="g-head">
+    <div class="g-brand">
+      <span class="g-mark" aria-hidden="true">π</span>
+      <div>
+        <div class="g-title">Sidebar-Redesign — Galerie</div>
+        <div class="g-sub">// omp-web · Stand 2026-12-18 · A Leitstand · B Ein Blatt · C Werkhalle //</div>
+      </div>
+    </div>
+    <div class="g-head-right">
+      <span class="g-chip os-num" id="scaleChip">100 %</span>
+      <a class="g-link" id="openRaw" href="mock.html?dir=a&amp;theme=dark&amp;state=default&amp;embed=1" target="_blank" rel="noopener">Mock in neuem Tab öffnen ↗</a>
+    </div>
+  </header>
+
+  <div class="g-controls" role="group" aria-label="Mockup-Steuerung">
+    <div class="g-group">
+      <span class="eyebrow">// Richtung //</span>
+      <div class="g-seg" id="dirSeg" role="group" aria-label="Richtung">
+        <button type="button" data-dir="a" aria-pressed="true"><span class="g-key">A</span>Leitstand</button>
+        <button type="button" data-dir="b" aria-pressed="false"><span class="g-key">B</span>Ein Blatt</button>
+        <button type="button" data-dir="c" aria-pressed="false"><span class="g-key">C</span>Werkhalle</button>
+      </div>
+    </div>
+
+    <div class="g-group">
+      <span class="eyebrow">// Theme //</span>
+      <div class="g-seg" id="themeSeg" role="group" aria-label="Theme">
+        <button type="button" data-theme="dark" aria-pressed="true">Dark</button>
+        <button type="button" data-theme="light" aria-pressed="false">Light</button>
+      </div>
+    </div>
+
+    <div class="g-group">
+      <span class="eyebrow">// Viewport //</span>
+      <div class="g-seg" id="vpSeg" role="group" aria-label="Viewport">
+        <button type="button" data-vp="1440x900" aria-pressed="true">1440×900 <span class="g-vp-meta">Desktop</span></button>
+        <button type="button" data-vp="1024x768" aria-pressed="false">1024×768 <span class="g-vp-meta">Tablet quer</span></button>
+        <button type="button" data-vp="1080x1920" aria-pressed="false">1080×1920 <span class="g-vp-meta">Portrait</span></button>
+        <button type="button" data-vp="390x844" aria-pressed="false">390×844 <span class="g-vp-meta">Mobil</span></button>
+      </div>
+    </div>
+
+    <div class="g-group">
+      <span class="eyebrow">// Zustand //</span>
+      <div class="g-select-wrap">
+        <select class="g-select" id="stateSelect" aria-label="Zustand">
+          <option value="default">default — Standard (Spalte / Drawer offen)</option>
+          <option value="overlay-closed">overlay-closed — Overlay / Drawer zu</option>
+          <option value="collapsed">collapsed — eingeklappt</option>
+          <option value="row-states">row-states — Zeilen-, Fokus- &amp; Hover-Zustände</option>
+          <option value="search-hits">search-hits — Suche: Treffer + Inhaltssnippets</option>
+          <option value="search-empty">search-empty — Suche: keine Treffer</option>
+          <option value="empty">empty — leer</option>
+          <option value="loading">loading — lädt (Skelette)</option>
+          <option value="error">error — Fehler + Erneut versuchen</option>
+          <option value="explorer-open">explorer-open — Explorer offen / Dateien</option>
+          <option value="files-tab">files-tab — Dateien-Tab</option>
+          <option value="long-list">long-list — 12 Projekte, tiefe Forks</option>
+          <option value="tooltip">tooltip — Tooltip / Ansichten / Projektmenü</option>
+          <option value="resize-handle">resize-handle — Griff / Splitter aktiv</option>
+        </select>
+        <svg class="ic g-select-chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </div>
+    </div>
+
+    <div class="g-group">
+      <span class="eyebrow">// Overlay //</span>
+      <button type="button" class="g-overlay-btn" id="overlayBtn" aria-pressed="false" disabled>
+        <span class="g-toggle-dot" aria-hidden="true"></span>
+        <span id="overlayBtnLabel">Overlay: offen</span>
+      </button>
+    </div>
+
+    <div class="g-spacer"></div>
+    <div class="g-query" id="queryLine">mock.html?dir=a&amp;theme=dark&amp;state=default&amp;embed=1</div>
+  </div>
+
+  <main class="g-stage" id="stage">
+    <span class="g-crosshair tl" aria-hidden="true"></span>
+    <span class="g-crosshair tr" aria-hidden="true"></span>
+    <span class="g-crosshair bl" aria-hidden="true"></span>
+    <span class="g-crosshair br" aria-hidden="true"></span>
+    <div class="g-frame" id="frame">
+      <div class="g-frame-label" id="frameLabel"></div>
+      <iframe id="mockFrame" title="Sidebar-Redesign Mockup" src="mock.html?dir=a&amp;theme=dark&amp;state=default&amp;embed=1"></iframe>
+    </div>
+  </main>
+
+  <footer class="g-foot">
+    <span>// Lokal · offline · keine Netzabhängigkeiten //</span>
+    <span class="g-foot-sep">|</span>
+    <span>A: Rail 56 · Sidebar 288 — B: ein Blatt 296 mit Tabs — C: Label-Rail 72 · Sidebar 320 · Split-Pane · Palette</span>
+    <span class="g-foot-sep">|</span>
+    <span>Breakpoints: ≥1024 quer fest · 641–1023 &amp; Portrait 641–1080 Overlay · ≤640 Mobil</span>
+  </footer>
+
+<script>
+(function () {
+  'use strict';
+  var VIEWPORTS = {
+    '1440x900': { w: 1440, h: 900, label: 'Desktop · feste Spalte', narrow: false },
+    '1024x768': { w: 1024, h: 768, label: 'Tablet quer · feste Spalte (≥1024)', narrow: false },
+    '1080x1920': { w: 1080, h: 1920, label: 'Portrait-Tablet · Overlay', narrow: true },
+    '390x844': { w: 390, h: 844, label: 'Mobil · Drawer', narrow: true }
+  };
+  var state = {
+    dir: 'a',
+    theme: 'dark',
+    vp: '1440x900',
+    stateName: 'default'
+  };
+  var stage = document.getElementById('stage');
+  var frame = document.getElementById('frame');
+  var frameLabel = document.getElementById('frameLabel');
+  var iframe = document.getElementById('mockFrame');
+  var scaleChip = document.getElementById('scaleChip');
+  var queryLine = document.getElementById('queryLine');
+  var openRaw = document.getElementById('openRaw');
+  var stateSelect = document.getElementById('stateSelect');
+  var overlayBtn = document.getElementById('overlayBtn');
+  var overlayBtnLabel = document.getElementById('overlayBtnLabel');
+  var dirSeg = document.getElementById('dirSeg');
+  var themeSeg = document.getElementById('themeSeg');
+  var vpSeg = document.getElementById('vpSeg');
+  var scale = 1;
+
+  function queryString() {
+    return 'mock.html?dir=' + state.dir + '&theme=' + state.theme + '&state=' + state.stateName + '&embed=1';
+  }
+
+  function layoutFrame() {
+    var vp = VIEWPORTS[state.vp];
+    iframe.style.width = vp.w + 'px';
+    iframe.style.height = vp.h + 'px';
+    var pad = 32;
+    var availW = Math.max(120, stage.clientWidth - pad * 2);
+    var availH = Math.max(120, stage.clientHeight - pad * 2 - 22);
+    scale = Math.min(availW / vp.w, availH / vp.h, 1);
+    frame.style.width = Math.round(vp.w * scale) + 'px';
+    frame.style.height = Math.round(vp.h * scale) + 'px';
+    iframe.style.transform = 'scale(' + scale + ')';
+    scaleChip.textContent = Math.round(scale * 100) + ' %';
+    frameLabel.innerHTML = '<b>' + vp.w + ' × ' + vp.h + '</b><span>·</span><span>' + vp.label + '</span><span>·</span><span>Skalierung ' + Math.round(scale * 100) + ' %</span>';
+  }
+
+  function syncControls() {
+    dirSeg.querySelectorAll('button').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.dir === state.dir));
+    });
+    themeSeg.querySelectorAll('button').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.theme === state.theme));
+    });
+    vpSeg.querySelectorAll('button').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.vp === state.vp));
+    });
+    stateSelect.value = state.stateName;
+    var narrow = VIEWPORTS[state.vp].narrow;
+    overlayBtn.disabled = !narrow;
+    var closed = state.stateName === 'overlay-closed' || state.stateName === 'collapsed';
+    overlayBtn.classList.toggle('is-closed', narrow && closed);
+    overlayBtn.setAttribute('aria-pressed', String(narrow && closed));
+    overlayBtnLabel.textContent = narrow ? ('Overlay: ' + (closed ? 'zu' : 'offen')) : 'Overlay: nur schmal';
+    overlayBtn.title = narrow ? 'Zwischen default und overlay-closed wechseln' : 'Overlay/Drawer gibt es nur bei 1080×1920 und 390×844';
+    var q = queryString();
+    queryLine.textContent = q;
+    openRaw.href = q;
+  }
+
+  function apply(updateSrc) {
+    syncControls();
+    layoutFrame();
+    if (updateSrc) {
+      iframe.src = queryString();
+    }
+  }
+
+  dirSeg.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-dir]');
+    if (!b) return;
+    state.dir = b.dataset.dir;
+    apply(true);
+  });
+  themeSeg.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-theme]');
+    if (!b) return;
+    state.theme = b.dataset.theme;
+    apply(true);
+  });
+  vpSeg.addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-vp]');
+    if (!b) return;
+    state.vp = b.dataset.vp;
+    apply(true);
+  });
+  stateSelect.addEventListener('change', function () {
+    state.stateName = stateSelect.value;
+    apply(true);
+  });
+  overlayBtn.addEventListener('click', function () {
+    if (overlayBtn.disabled) return;
+    state.stateName = state.stateName === 'overlay-closed' ? 'default' : 'overlay-closed';
+    apply(true);
+  });
+
+  if (window.ResizeObserver) {
+    new ResizeObserver(function () { layoutFrame(); }).observe(stage);
+  } else {
+    window.addEventListener('resize', layoutFrame);
+  }
+  window.addEventListener('resize', layoutFrame);
+  layoutFrame();
+  syncControls();
+})();
+</script>
+</body>
+</html>

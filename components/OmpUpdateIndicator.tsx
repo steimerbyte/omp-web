@@ -150,7 +150,7 @@ export function OmpUpdateIndicator() {
   const changelog = release.body.trim() || release.name;
 
   return (
-    <div ref={rootRef} style={{ position: "relative", width: "100%" }}>
+    <div ref={rootRef} style={{ position: "relative", width: "100%", flexShrink: 0 }}>
       <button
         type="button"
         aria-expanded={open}
@@ -159,30 +159,34 @@ export function OmpUpdateIndicator() {
         title={t("updates.availableTitle", { version: displayVersion(release.version) })}
         style={{
           width: "100%",
-          minHeight: 34,
+          minHeight: 32,
+          height: 32,
           display: "flex",
           alignItems: "center",
-          justifyContent: "center",
+          justifyContent: "flex-start",
           gap: 8,
-          padding: "7px 10px",
-          border: "1px solid color-mix(in srgb, var(--warning) 40%, var(--border))",
+          padding: "6px 10px",
+          border: "none",
+          borderTop: "1px solid var(--border)",
           borderRadius: 0,
-          background: "color-mix(in srgb, var(--warning) 6%, transparent)",
-          color: "var(--warning)",
+          background: "var(--bg-subtle)",
+          color: "var(--text-muted)",
           cursor: "pointer",
           fontSize: 10,
           letterSpacing: "0.6px",
           textTransform: "uppercase",
           fontFamily: "var(--font-mono)",
-          transition: "background-color var(--duration-hover) var(--ease-standard), border-color var(--duration-hover) var(--ease-standard), color var(--duration-hover) var(--ease-standard)",
+          whiteSpace: "nowrap",
+          overflow: "hidden",
+          transition: "background-color var(--duration-hover) var(--ease-standard), color var(--duration-hover) var(--ease-standard)",
         }}
         onMouseEnter={(event) => {
-          event.currentTarget.style.background = "color-mix(in srgb, var(--warning) 14%, var(--bg-hover))";
-          event.currentTarget.style.borderColor = "var(--warning)";
+          event.currentTarget.style.background = "var(--bg-hover)";
+          event.currentTarget.style.color = "var(--text)";
         }}
         onMouseLeave={(event) => {
-          event.currentTarget.style.background = "color-mix(in srgb, var(--warning) 8%, transparent)";
-          event.currentTarget.style.borderColor = "color-mix(in srgb, var(--warning) 54%, var(--border))";
+          event.currentTarget.style.background = "var(--bg-subtle)";
+          event.currentTarget.style.color = "var(--text-muted)";
         }}
       >
         <span aria-hidden="true" style={{ width: 6, height: 6, borderRadius: "50%", background: "var(--warning)" }} />

@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seitenleisten-Redesign — Galerie</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #08090b;
+    --panel: #121212;
+    --hover: #1a1a1a;
+    --selected: #222222;
+    --border: #252525;
+    --border-strong: #383838;
+    --text: #ededed;
+    --muted: #8a8a8a;
+    --dim: #7a7a7a;
+    --accent: #34e3a0;
+    --accent-soft: rgba(52, 227, 160, 0.08);
+    --accent-border: rgba(52, 227, 160, 0.34);
+    --accent-fg: #04140d;
+    --font-body: "Inter", system-ui, sans-serif;
+    --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --font-display: "Stack Sans Notch", "Inter", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 14px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: 1360px; margin: 0 auto; padding: 36px 32px 72px; }
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--dim);
+  }
+  .eyebrow::before { content: "// "; color: var(--muted); }
+  header { border-bottom: 1px solid var(--border); padding-bottom: 24px; margin-bottom: 28px; }
+  .header-row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+  h1 {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: clamp(30px, 4vw, 44px);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    margin: 14px 0 10px;
+  }
+  .lede { max-width: 760px; color: var(--muted); margin: 0; font-size: 14.5px; }
+  nav.top { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 20px; }
+  nav.top a {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 6px 11px;
+    background: var(--panel);
+  }
+  nav.top a:hover { color: var(--text); border-color: var(--border-strong); text-decoration: none; }
+  nav.top a.active { color: var(--accent); border-color: var(--accent-border); background: var(--accent-soft); }
+  section { margin-top: 44px; }
+  .sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 14px; }
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 300;
+    font-size: 26px;
+    letter-spacing: -0.005em;
+    margin: 4px 0 0;
+  }
+  .sec-meta { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.06em; color: var(--dim); text-transform: uppercase; }
+  .sec-note { color: var(--muted); max-width: 780px; margin: 0 0 18px; font-size: 13.5px; }
+  .board { border: 1px solid var(--border); background: var(--panel); padding: 10px; }
+  .board img { width: 100%; height: auto; display: block; }
+  .board-cap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 8px; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.05em; color: var(--dim); text-transform: uppercase; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+  figure.shot { margin: 0; border: 1px solid var(--border); background: var(--panel); display: flex; flex-direction: column; }
+  .media { aspect-ratio: 16 / 10; background: #060708; display: flex; align-items: center; justify-content: center; overflow: hidden; border-bottom: 1px solid var(--border); padding: 8px; }
+  .media.light { background: #d6d8e6; }
+  .media img { max-width: 100%; max-height: 100%; width: auto; height: auto; display: block; box-shadow: 0 0 0 1px rgba(0,0,0,0.35); }
+  .media.light img { box-shadow: 0 0 0 1px rgba(41,43,69,0.25); }
+  figcaption { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 3px; }
+  .cap-title { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .cap-title strong { font-weight: 500; font-size: 13px; color: var(--text); }
+  .cap-title span { font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.05em; color: var(--dim); white-space: nowrap; }
+  .cap-links { display: flex; gap: 12px; flex-wrap: wrap; font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.05em; text-transform: uppercase; }
+  .cap-links a.view { color: var(--muted); }
+  .cap-links a.view:hover { color: var(--text); }
+  .tag { display: inline-block; font-family: var(--font-mono); font-size: 9px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 7px; border: 1px solid var(--border); color: var(--muted); }
+  .tag.rec { color: var(--accent); border-color: var(--accent-border); background: var(--accent-soft); }
+  .tokens { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; margin-top: 14px; }
+  .token { border: 1px solid var(--border); padding: 10px 12px; background: var(--panel); display: flex; align-items: center; gap: 10px; }
+  .swatch { width: 22px; height: 22px; border: 1px solid var(--border-strong); flex: none; }
+  .token code { font-family: var(--font-mono); font-size: 10px; color: var(--text); display: block; }
+  .token small { font-family: var(--font-mono); font-size: 9px; color: var(--dim); letter-spacing: 0.04em; }
+  footer { margin-top: 52px; border-top: 1px solid var(--border); padding-top: 18px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.05em; color: var(--dim); text-transform: uppercase; }
+  footer .links { display: flex; gap: 14px; flex-wrap: wrap; }
+  footer a { color: var(--muted); }
+  code.cmd { font-family: var(--font-mono); font-size: 11px; background: var(--panel); border: 1px solid var(--border); padding: 2px 6px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="header-row">
+    <div>
+      <div class="eyebrow">omp-web · Seitenleisten-Redesign · 2026-12</div>
+      <h1>Drei Richtungen für die linken Leisten</h1>
+    </div>
+    <span class="tag rec">Empfohlen: A — Leitstand</span>
+  </div>
+  <p class="lede">Handgebaute SVG-Mockups für Rail, SessionSidebar und Explorer: drei Richtungen (A Leitstand, B Ein Blatt, C Werkhalle), Dark &amp; Light, vier Viewports (1440×900, 1024×768, 1080×1920, 390×844). Jedes Bild ist 1:1 im Viewport-Raster gebaut und als 2×-PNG exportiert.</p>
+  <nav class="top" aria-label="Bereiche">
+    <a class="active" href="index.html">Galerie</a>
+    <a href="preview/index.html">Interaktive Vorschau</a>
+    <a href="DESIGN.md">Design</a>
+    <a href="DECISIONS.md">Entscheidungen</a>
+    <a href="AUDIT.md">Audit</a>
+    <a href="ROADMAP.md">Roadmap</a>
+    <a href="EVIDENCE.md">Evidenz</a>
+  </nav>
+</header>
+
+<section id="vergleich">
+  <div class="sec-head">
+    <div>
+      <div class="eyebrow">Variantenvergleich</div>
+      <h2>A, B, C auf einen Blick</h2>
+    </div>
+    <span class="sec-meta">1440 × 900 · Dark · 1:1</span>
+  </div>
+  <p class="sec-note">Die Vergleichstafel zeigt alle drei Richtungen mit Kennzahlen, Chatanteil bei 1440 und 1024 sowie den jeweiligen Tradeoffs.</p>
+  <div class="board">
+    <a href="svg/variant-board.svg"><img src="svg/variant-board.svg" alt="Variantenvergleich A, B und C bei 1440×900"></a>
+  </div>
+  <div class="board-cap">
+    <span>svg/variant-board.svg</span>
+    <span><a href="svg/variant-board.svg">SVG öffnen</a> · <a href="png/variant-board@2x.png">PNG @2x (2880×1800)</a></span>
+  </div>
+</section>
+
+<section id="a">
+  <div class="sec-head">
+    <div>
+      <div class="eyebrow">Richtung A</div>
+      <h2>Leitstand</h2>
+    </div>
+    <span class="sec-meta">Rail 56 · Sidebar 288 · Explorer-Pane (Default zu) · empfohlen</span>
+  </div>
+  <p class="sec-note">Drei getrennte Zonen: eine schmale Rail für globale Ziele, eine 288-px-Sidebar für Bots, Projekte und Sitzungen sowie eine Explorer-Pane am unteren Rand der Sidebar. Standardmäßig ist der Explorer auf die 32-px-Kopfleiste eingeklappt (mit Status-Footer „Agent läuft“); der eigene Screen zeigt den offenen Baum mit ca. 38 % Höhe, eigenem Scroll und Changed-Badge.</p>
+  <div class="grid">
+    <figure class="shot"><div class="media"><a href="svg/a-1440x900.svg"><img src="svg/a-1440x900.svg" alt="A Leitstand, Dark, 1440×900" loading="lazy"></a></div>
+      <figcaption><div class="cap-title"><strong>A · Dark</strong><span>1440 × 900</span></div><div class="cap-links"><a class="view" href="svg/a-1440x900.svg">SVG</a><a href="png/a-1440x900@2x.png">PNG @2x</a></div></figcaption></figure>
+    <figure class="shot"><div class="media"><a href="svg/a-1024x768.svg"><img src="svg/a-1024x768.svg" alt="A Leitstand, Dark, 1024×768" loading="lazy"></a></div>
+      <figcaption><div class="cap-title"><strong>A · Dark</strong><span>1024 × 768</span></div><div class="cap-links"><a class="view" href="svg/a-1024x768.svg">SVG</a><a href="png/a-1024x768@2x.png">PNG @2x</a></div></figcaption></figure>
+    <figure class="shot"><div class="media"><a href="svg/a-1080x1920.svg"><img src="svg/a-1080x1920.svg" alt="A Leitstand, Dark, 1080×1920 Overlay" loading="lazy"></a></div>
+      <figcaption><div class="cap-title"><strong>A · Dark · Overlay</strong><span>1080 × 1920</span></div><div class="cap-links"><a class="view" href="svg/a-1080x1920.svg">SVG</a><a href="png/a-1080x1920@2x.png">PNG @2x</a></div></figcaption></figure>
+    <figure class="shot"><div class="media"><a href="svg/a-390x844.svg"><img src="svg/a-390x844.svg" alt="A Leitstand, Dark, 390×844 Mobile-Drawer" loading="lazy"></a></div>
+      <figcaption><div class="cap-title"><strong>A · Dark · Drawer</strong><span>390 × 844</span></div><div class="cap-links"><a class="view" href="svg/a-390x844.svg">SVG</a><a href="png/a-390x844@2x.png">PNG @2x</a></div></figcaption></figure>
+    <figure class="shot"><div class="media light"><a href="svg/a-light-1440x900.svg"><img src="svg/a-light-1440x900.svg" alt="A Leitstand, Light, 1440×900" loading="lazy"></a></div>
+      <figcaption><div class="cap-title"><strong>A · Light</strong><span>1440 × 900</span></div><div class="cap-links"><a class="view" href="svg/a-light-1440x900.svg">SVG</a><a href="png/a-light-1440x900@2x.png">PNG @2x</a></div></figcaption></figure>
+    <figure class="shot"><div class="media light"><a href="svg/a-light-1024x768.svg"><img src="svg/a-light-1024x768.svg" alt="A Leitstand, Light, 1024×768" loading="lazy"></a></div>
+      <figcaption><div class="cap-title"><strong>A · Light</strong><span>1024 × 768</span></div><div class="cap-links"><a class="view" href="svg/a-light-1024x768.svg">SVG</a><a href="png/a-light-1024x768@2x.png">PNG @2x</a></div></figcaption></figure>
+    <figure class="shot"><div class="media light"><a href="svg/a-light-1080x1920.svg"><img src="svg/a-light-1080x1920.svg" alt="A Leitstand, Light, 1080×1920 Overlay" loading="lazy"></a></div>
+      <figcaption><div class="cap-title"><strong>A · Light · Overlay</strong><span>1080 × 1920</span></div><div class="cap-links"><a class="view" href="svg/a-light-1080x1920.svg">SVG</a><a href="png/a-light-1080x1920@2x.png">PNG @2x</a></div></figcaption></figure>
+    <figure class="shot"><div class="media light"><a href="svg/a-light-390x844.svg"><img src="svg/a-light-390x844.svg" alt="A Leitstand, Light, 390×844 Mobile-Drawer" loading="lazy"></a></div>
+      <figcaption><div class="cap-title"><strong>A · Light · Drawer</strong><span>390 × 844</span></div><div class="cap-links"><a class="view" href="svg/a-light-390x844.svg">SVG</a><a href="png/a-light-390x844@2x.png">PNG @2x</a></div></figcaption></figure>
+    <figure class="shot"><div class="media"><a href="svg/a-collapsed-1440x900.svg"><img src="svg/a-collapsed-1440x900.svg" alt="A Leitstand, Sidebar eingeklappt, 1440×900" loading="lazy"></a></div>
+      <figcaption><div class="cap-title"><strong>A · Sidebar eingeklappt</strong><span>1440 × 900</span></div><div class="cap-links"><a class="view" href="svg/a-collapsed-1440x900.svg">SVG</a><a href="png/a-collapsed-1440x900@2x.png">PNG @2x</a></div></figcaption></figure>
+    <figure class="shot"><div class="media"><a href="svg/a-explorer-open-1440x900.svg"><img src="svg/a-explorer-open-1440x900.svg" alt="A Leitstand, Explorer geöffnet, 1440×900" loading="lazy"></a></div>
+      <figcaption><div class="cap-title"><strong>A · Explorer geöffnet</strong><span>1440 × 900</span></div><div class="cap-links"><a class="view" href="svg/a-explorer-open-1440x900.svg">SVG</a><a href="png/a-explorer-open-1440x900@2x.png">PNG @2x</a></div></figcaption></figure>
+  </div>
+</section>
+
+<section id="b">
+  <div class="sec-head">
+    <div>
+      <div class="eyebrow">Richtung B</div>
+      <h2>Ein Blatt</h2>
+    </div>
+    <span class="sec-meta">Keine Rail · eine 296-px-Spalte · Tabs „Chats | Dateien“</span>
+  </div>
+  <p class="sec-note">Eine einzige Spalte statt zweier Leisten: maximale Chatfläche, der Explorer wird per Tab „Dateien“ erreicht. Eingeklappt bleibt eine 48-px-Kopfleiste als Griff stehen.</p>
+  <div class="grid">
+    <figure class="shot"><div class="media"><a href="svg/b-1440x900.svg"><img src="svg/b-1440x900.svg" alt="B Ein Blatt, Dark, 1440×900" loading="lazy"></a></div>
+      <figcaption><div class="cap-title"><strong>B · Dark</strong><span>1440 × 900</span></div><div class="cap-links"><a class="view" href="svg/b-1440x900.svg">SVG</a><a href="png/b-1440x900@2x.png">PNG @2x</a></div></figcaption></figure>
+    <figure class="shot"><div class="media"><a href="svg/b-1024x768.svg"><img src="svg/b-1024x768.svg" alt="B Ein Blatt, Dark, 1024×768" loading="lazy"></a></div>
+      <figcaption><div class="cap-title"><strong>B · Dark</strong><span>1024 × 768</span></div><div class="cap-links"><a class="view" href="svg/b-1024x768.svg">SVG</a><a href="png/b-1024x768@2x.png">PNG @2x</a></div></figcaption></figure>
+    <figure class="shot"><div class="media"><a href="svg/b-1080x1920.svg"><img src="svg/b-1080x1920.svg" alt="B Ein Blatt, Dark, 1080×1920 Overlay" loading="lazy"></a></div>
+      <figcaption><div class="cap-title"><strong>B · Dark · Overlay</strong><span>1080 × 1920</span></div><div class="cap-links"><a class="view" href="svg/b-1080x1920.svg">SVG</a><a href="png/b-1080x1920@2x.png">PNG @2x</a></div></figcaption></figure>
+    <figure class="shot"><div class="media"><a href="svg/b-390x844.svg"><img src="svg/b-390x844.svg" alt="B Ein Blatt, Dark, 390×844 Mobile-Drawer" loading="lazy"></a></div>
+      <figcaption><div class="cap-title"><strong>B · Dark · Drawer</strong><span>390 × 844</span></div><div class="cap-links"><a class="view" href="svg/b-390x844.svg">SVG</a><a href="png/b-390x844@2x.png">PNG @2x</a></div></figcaption></figure>
+    <figure class="shot"><div class="media light"><a href="svg/b-light-1440x900.svg"><img src="svg/b-light-1440x900.svg" alt="B Ein Blatt, Light, 1440×900" loading="lazy"></a></div>
+      <figcaption><div class="cap-title"><strong>B · Light</strong><span>1440 × 900</span></div><div class="cap-links"><a class="view" href="svg/b-light-1440x900.svg">SVG</a><a href="png/b-light-1440x900@2x.png">PNG @2x</a></div></figcaption></figure>
+  </div>
+</section>
+
+<section id="c">
+  <div class="sec-head">
+    <div>
+      <div class="eyebrow">Richtung C</div>
+      <h2>Werkhalle</h2>
+    </div>
+    <span class="sec-meta">Label-Rail 72 · Sidebar 320 · Split-Pane (Explorer ≈ 36 %)</span>
+  </div>
+  <p class="sec-note">Selbsterklärend: alle Rail-Ziele tragen sichtbare Labels, die Sidebar zeigt Sitzungen und Explorer gleichzeitig in einem Split-Pane mit 4-px-Splitter. Kostet 48 px mehr Breite als A.</p>
+  <div class="grid">
+    <figure class="shot"><div class="media"><a href="svg/c-1440x900.svg"><img src="svg/c-1440x900.svg" alt="C Werkhalle, Dark, 1440×900" loading="lazy"></a></div>
+      <figcaption><div class="cap-title"><strong>C · Dark</strong><span>1440 × 900</span></div><div class="cap-links"><a class="view" href="svg/c-1440x900.svg">SVG</a><a href="png/c-1440x900@2x.png">PNG @2x</a></div></figcaption></figure>
+    <figure class="shot"><div class="media"><a href="svg/c-1024x768.svg"><img src="svg/c-1024x768.svg" alt="C Werkhalle, Dark, 1024×768" loading="lazy"></a></div>
+      <figcaption><div class="cap-title"><strong>C · Dark</strong><span>1024 × 768</span></div><div class="cap-links"><a class="view" href="svg/c-1024x768.svg">SVG</a><a href="png/c-1024x768@2x.png">PNG @2x</a></div></figcaption></figure>
+    <figure class="shot"><div class="media"><a href="svg/c-1080x1920.svg"><img src="svg/c-1080x1920.svg" alt="C Werkhalle, Dark, 1080×1920 Overlay" loading="lazy"></a></div>
+      <figcaption><div class="cap-title"><strong>C · Dark · Overlay</strong><span>1080 × 1920</span></div><div class="cap-links"><a class="view" href="svg/c-1080x1920.svg">SVG</a><a href="png/c-1080x1920@2x.png">PNG @2x</a></div></figcaption></figure>
+    <figure class="shot"><div class="media"><a href="svg/c-390x844.svg"><img src="svg/c-390x844.svg" alt="C Werkhalle, Dark, 390×844 Mobile-Drawer" loading="lazy"></a></div>
+      <figcaption><div class="cap-title"><strong>C · Dark · Drawer</strong><span>390 × 844</span></div><div class="cap-links"><a class="view" href="svg/c-390x844.svg">SVG</a><a href="png/c-390x844@2x.png">PNG @2x</a></div></figcaption></figure>
+    <figure class="shot"><div class="media light"><a href="svg/c-light-1440x900.svg"><img src="svg/c-light-1440x900.svg" alt="C Werkhalle, Light, 1440×900" loading="lazy"></a></div>
+      <figcaption><div class="cap-title"><strong>C · Light</strong><span>1440 × 900</span></div><div class="cap-links"><a class="view" href="svg/c-light-1440x900.svg">SVG</a><a href="png/c-light-1440x900@2x.png">PNG @2x</a></div></figcaption></figure>
+  </div>
+</section>
+
+<section id="tokens">
+  <div class="sec-head">
+    <div>
+      <div class="eyebrow">Gemeinsame Basis</div>
+      <h2>Tokens &amp; Bausteine</h2>
+    </div>
+    <span class="sec-meta">aus app/globals.css · Dark</span>
+  </div>
+  <div class="tokens">
+    <div class="token"><span class="swatch" style="background:#08090b"></span><div><code>--bg</code><small>#08090b</small></div></div>
+    <div class="token"><span class="swatch" style="background:#121212"></span><div><code>--bg-panel</code><small>#121212</small></div></div>
+    <div class="token"><span class="swatch" style="background:#252525"></span><div><code>--border</code><small>#252525</small></div></div>
+    <div class="token"><span class="swatch" style="background:#ededed"></span><div><code>--text</code><small>#ededed</small></div></div>
+    <div class="token"><span class="swatch" style="background:#8a8a8a"></span><div><code>--text-muted</code><small>#8a8a8a</small></div></div>
+    <div class="token"><span class="swatch" style="background:#34e3a0"></span><div><code>--accent</code><small>#34e3a0</small></div></div>
+    <div class="token"><span class="swatch" style="background:#f5b14b"></span><div><code>--warning</code><small>#f5b14b</small></div></div>
+    <div class="token"><span class="swatch" style="background:#ff6b6b"></span><div><code>--danger</code><small>#ff6b6b</small></div></div>
+  </div>
+  <p class="sec-note" style="margin-top:14px">Radius 0, 1-px-Hairlines, 7×7-Crosshairs an Kantenkreuzungen, 4-px-Corner-Ticks auf Bedienelementen, gestufte Plates für Primäraktionen, Mono-Eyebrows und Plate-Strips, tabellarische Zahlen, „Stack Sans Notch“ nur für Wortmarke und Projektname, ein einzelner Wafer ausschließlich im Chatbereich.</p>
+</section>
+
+<footer>
+  <div class="links">
+    <a href="index.html">Galerie</a>
+    <a href="preview/index.html">Vorschau</a>
+    <a href="DESIGN.md">DESIGN.md</a>
+    <a href="DECISIONS.md">DECISIONS.md</a>
+    <a href="AUDIT.md">AUDIT.md</a>
+    <a href="ROADMAP.md">ROADMAP.md</a>
+    <a href="EVIDENCE.md">EVIDENCE.md</a>
+  </div>
+  <div>Generator: <code class="cmd">cd gen &amp;&amp; python3 direction_a.py &amp;&amp; python3 direction_b.py &amp;&amp; python3 direction_c.py &amp;&amp; python3 variant_board.py</code> · PNG: <code class="cmd">bash gen/render-png.sh</code></div>
+</footer>
+
+</div>
+</body>
+</html>

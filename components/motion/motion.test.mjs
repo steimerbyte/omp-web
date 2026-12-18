@@ -18,8 +18,12 @@ import {
   DURATION_ENTER_PANEL,
   DURATION_EXIT,
   DURATION_HOVER,
+  DURATION_SIDEBAR_ENTER,
+  DURATION_SIDEBAR_EXIT,
+  DURATION_SIDEBAR_HOVER,
   EASE_EMPHASIZED,
   EASE_EXIT,
+  EASE_INSTRUMENT,
   EASE_STANDARD,
 } from "./animations.ts";
 
@@ -882,6 +886,9 @@ const MOTION_TOKENS = [
   ["--duration-enter-panel", DURATION_ENTER_PANEL],
   ["--duration-exit", DURATION_EXIT],
   ["--duration-alert", DURATION_ALERT],
+  ["--duration-sidebar-hover", DURATION_SIDEBAR_HOVER],
+  ["--duration-sidebar-enter", DURATION_SIDEBAR_ENTER],
+  ["--duration-sidebar-exit", DURATION_SIDEBAR_EXIT],
 ];
 
 const ALL_DURATIONS = [["--duration-hover", DURATION_HOVER], ...MOTION_TOKENS];
@@ -890,6 +897,7 @@ const EASING_TOKENS = [
   ["--ease-standard", EASE_STANDARD],
   ["--ease-emphasized", EASE_EMPHASIZED],
   ["--ease-exit", EASE_EXIT],
+  ["--ease-instrument", EASE_INSTRUMENT],
 ];
 
 const sharedCss = stripComments(readFileSync(new URL("../../app/globals.css", import.meta.url), "utf8"));

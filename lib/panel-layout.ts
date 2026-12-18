@@ -19,12 +19,12 @@ export const FILE_PANEL_ID = "file-panel";
 
 export const PANEL_LAYOUT_STORAGE_KEY = "omp-app-shell-panel-layout";
 
-export const SIDEBAR_DEFAULT_WIDTH = 260;
-export const SIDEBAR_MIN_WIDTH = 180;
-export const SIDEBAR_MAX_WIDTH = 480;
+export const SIDEBAR_DEFAULT_WIDTH = 320;
+export const SIDEBAR_MIN_WIDTH = 260;
+export const SIDEBAR_MAX_WIDTH = 460;
 
 // The file panel opens proportionally rather than at a fixed pixel width: 42%
-// of the shell is what fits next to a 260px sidebar and a chat that still has
+// of the shell is what fits next to a 320px sidebar and a chat that still has
 // room to work in. Its floors and ceilings stay in pixels, because those are
 // about how much text a file view can usefully show.
 export const RIGHT_PANEL_DEFAULT_PERCENT = 42;
@@ -57,8 +57,8 @@ const NOMINAL_LAYOUT_WIDTH = 1440;
  * Percentages, not pixels — and that is the library's rule, not a preference.
  * Its initial-layout builder (`dist/react-resizable-panels.js`, `co`) sums
  * the `defaultSize` values and hands the rest to the panels that declared
- * none, so `minSize={260}` as a default would mean "26 percent" and be
- * normalized against 260 + 420 rather than against the shell. `minSize` and
+ * none, so `minSize={320}` as a default would mean "32 percent" and be
+ * normalized against 320 + 420 rather than against the shell. `minSize` and
  * `maxSize` are different: those *are* measured against the shell, in pixels.
  *
  * The chat therefore gets the remainder rather than a width of its own, so
@@ -131,7 +131,7 @@ export function normalizePanelLayout(
 /**
  * Read a persisted layout. Anything that is not a map of finite percentages
  * covering all three panels is rejected rather than repaired: a half-valid
- * layout is how a stored pixel width would come back as "26000 percent".
+ * layout is how a stored pixel width would come back as "32000 percent".
  */
 export function parsePanelLayout(raw: string | null): PanelLayout | null {
   if (!raw) return null;

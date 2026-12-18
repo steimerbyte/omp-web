@@ -45,6 +45,14 @@ export const EASE_EMPHASIZED = [0.33, 1, 0.68, 1] as const;
  */
 export const EASE_EXIT = [0.4, 0, 1, 1] as const;
 
+/**
+ * Die Instrumentenkurve der Sidebar (`cubic-bezier(0.16, 1, 0.3, 1)`):
+ * dieselbe schnelle Anfahrt und lange Bremse wie die betonte Kurve, nur
+ * knackiger. Sie trägt alle Bewegungen der Werkhalle — Hover, Ein- und
+ * Ausblenden von Overlay, Drawer und Palette.
+ */
+export const EASE_INSTRUMENT = [0.16, 1, 0.3, 1] as const;
+
 /* --------------------------------------------------------------------------
    Dauern
    -------------------------------------------------------------------------- */
@@ -79,6 +87,26 @@ export const DURATION_EXIT = 0.1;
  * nächste Versuch dahinter warten muss.
  */
 export const DURATION_ALERT = 0.36;
+
+/**
+ * Hover und Zustandswechsel in Rail, Sidebar und Palette: 200 ms, wie
+ * `--duration-sidebar-hover`. Ruhiger als die 100 ms der übrigen App, weil
+ * die Werkhalle eine dichte Fläche ist und ein zu schneller Wechsel flackert.
+ */
+export const DURATION_SIDEBAR_HOVER = 0.2;
+
+/**
+ * Overlay, Drawer und Palette treten ein: 300 ms, wie
+ * `--duration-sidebar-enter`. Die Fläche fährt weit genug, dass 300 ms als
+ * Ankunft und nicht als Hänger gelesen werden.
+ */
+export const DURATION_SIDEBAR_ENTER = 0.3;
+
+/**
+ * Overlay, Drawer und Palette gehen: 150 ms, wie `--duration-sidebar-exit`.
+ * Der Abgang bleibt deutlich unter dem Auftritt, er soll nur nicht schneiden.
+ */
+export const DURATION_SIDEBAR_EXIT = 0.15;
 
 /* --------------------------------------------------------------------------
    Federn

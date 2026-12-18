@@ -2,37 +2,15 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import React, { act } from "react";
 import { createRoot } from "react-dom/client";
-import { mock } from "bun:test";
 import * as linkedom from "linkedom";
 import { createJiti } from "jiti";
 import { captureLinkedomPrototypes } from "../lib/test-linkedom.mjs";
 
 /**
- * Die Seitenleiste virtualisiert ihre Zeilen mit react-virtuoso. In linkedom
- * gibt es keine Layoutmessung, deshalb liefert der Modul-Mock alle Zeilen
- * direkt aus `data`; die uebrigen Bausteine der Komponente (Projektzeilen,
- * SessionItem, Polling, Menues) laufen unveraendert.
+ * Die Seitenleiste rendert ihre Zeilen in einem einzigen Scroll
+ * (`.c-pane-sessions`); Projektzeilen, SessionItem, Polling, Menues und die
+ * Suchpalette laufen unveraendert gegen linkedom.
  */
-const { forwardRef, useImperativeHandle } = React;
-// Letzter Props-Satz der Liste, damit `defaultItemHeight` pruefbar ist.
-const virtuosoProps = [];
-mock.module("react-virtuoso", () => {
-  const Virtuoso = forwardRef(function VirtuosoMock(props, ref) {
-    virtuosoProps.push(props);
-    useImperativeHandle(ref, () => ({
-      scrollToIndex() {},
-      scrollTo() {},
-      scrollIntoView() {},
-      getState() { return { ranges: [] }; },
-    }));
-    const List = props.components?.List ?? "div";
-    const Footer = props.components?.Footer;
-    const rows = (props.data ?? []).map((row, index) =>
-      React.createElement(React.Fragment, { key: index }, props.itemContent(index, row)));
-    return React.createElement(List, { style: {} }, rows, Footer ? React.createElement(Footer) : null);
-  });
-  return { Virtuoso };
-});
 
 const { window } = linkedom.parseHTML('<!doctype html><html><body><div id="root"></div></body></html>');
 const restorePrototypes = captureLinkedomPrototypes(window);
@@ -49,6 +27,8 @@ const ORIGINALS = {
 
 let visibility = "visible";
 const storage = new Map();
+/** Jeder Schluessel, den die Leiste aus dem Speicher liest oder schreibt. */
+const storageAccess = [];
 const navigator = { languages: ["en-US"], language: "en-US", userAgent: "harness" };
 const windowProxy = new Proxy(window, {
   get(target, property) {
@@ -64,9 +44,9 @@ globalThis.navigator = navigator;
 globalThis.window = windowProxy;
 globalThis.document = window.document;
 globalThis.localStorage = {
-  getItem: (key) => storage.get(key) ?? null,
-  setItem: (key, value) => void storage.set(key, String(value)),
-  removeItem: (key) => void storage.delete(key),
+  getItem: (key) => { storageAccess.push(key); return storage.get(key) ?? null; },
+  setItem: (key, value) => { storageAccess.push(key); storage.set(key, String(value)); },
+  removeItem: (key) => { storageAccess.push(key); storage.delete(key); },
 };
 Object.defineProperty(window.document, "visibilityState", {
   configurable: true,
@@ -118,6 +98,8 @@ installGlobal("IntersectionObserver", class { observe() {} unobserve() {} discon
 // `useIsMobile` liest die Media-Query am window-Objekt, und linkedoms window
 // teilt `matchMedia` mit dem Global — deshalb erst nach den installGlobal-
 // Aufrufen setzen, sonst ueberschreibt der Globale-Stub aus der Testdatei ihn.
+window.innerWidth = 1024;
+window.innerHeight = 768;
 let mobileViewport = false;
 window.matchMedia = (query) => ({
   matches: mobileViewport && query === "(max-width: 640px)",
@@ -168,8 +150,12 @@ const requests = [];
 let searchAnswer = null;
 /** Die Bots des Kontos; die Projektliste filtert ihre Homes heraus. */
 let botViews = [];
+/** Die Antwort der Update-Route; leer heisst "kein Update". */
+let updateAnswer = { updateAvailable: false };
 /** Die Sitzungsliste; einzelne Tests haengen Bot-Chats an. */
 let sessionList = [SESSION];
+/** Ueberschreibt die Git-Antwort der Explorer-Badge ("pending"/"error"/Objekt). */
+let gitStatusAnswer = null;
 function json(body, status = 200) {
   return { ok: status < 400, status, json: async () => body };
 }
@@ -191,6 +177,11 @@ function installFetch() {
     // Ein Bot-Home ist kein Git-Projekt; der echte Endpunkt liefert dort keinen
     // projectRoot. Sonst wuerde der Test das Home ueber den Worktree-Zweig
     // wieder zum Projekt machen.
+    if (url === "/api/worktrees" && init.method === "POST") {
+      const body = JSON.parse(init.body);
+      return json({ path: `${CWD}-${body.branch}`, branch: body.branch });
+    }
+    if (url.startsWith("/api/updates")) return json(updateAnswer);
     if (url === `/api/worktrees?cwd=${BOT_HOME}`) return json({ error: "not a git repository" });
     if (url.startsWith("/api/worktrees?cwd=")) {
       return json({
@@ -206,7 +197,15 @@ function installFetch() {
     if (url.startsWith("/api/worktrees")) return json({});
     if (url.startsWith("/api/home")) return json({ home: "/home/alice" });
     if (url.includes("/api/git/status")) {
-      return json({ isGitRepository: true, repositoryRoot: CWD, files: GIT_FILES, additions: 1, deletions: 0 });
+      if (gitStatusAnswer === "pending") return new Promise(() => {});
+      if (gitStatusAnswer === "error") return json({ error: "git unavailable" }, 500);
+      return json(gitStatusAnswer ?? {
+        isGitRepository: true,
+        repositoryRoot: CWD,
+        files: GIT_FILES,
+        additions: 1,
+        deletions: 0,
+      });
     }
     if (url.includes("type=list")) return json(PAGE);
     return json({});
@@ -241,10 +240,15 @@ function reactProps(element) {
   return key ? element[key] : null;
 }
 
-/** Tippt in das Suchfeld und wartet den Entpreller der Inhaltssuche ab. */
+/** Oeffnet die Palette, tippt die Frage und wartet den Entpreller ab. */
 async function search(container, value) {
-  const input = container.querySelector(".sidebar-search");
-  assert.ok(input, "das Suchfeld der Leiste fehlt");
+  if (!container.querySelector("#sidebar-search-palette")) {
+    const button = container.querySelector(".sidebar-search-btn");
+    assert.ok(button, "der Suchknopf der Leiste fehlt");
+    await act(async () => { button.click(); });
+  }
+  const input = container.querySelector("#sidebar-search-palette input");
+  assert.ok(input, "das Eingabefeld der Palette fehlt");
   await act(async () => {
     reactProps(input)?.onChange?.({ target: { value }, currentTarget: input });
   });
@@ -290,10 +294,13 @@ function pointerDown(node) {
   node.dispatchEvent(event);
 }
 
-function keydown(target, key) {
+function keydown(target, key, init = {}) {
   const event = new window.Event("keydown", { bubbles: true, cancelable: true });
-  Object.defineProperty(event, "key", { value: key, configurable: true });
+  for (const [name, value] of Object.entries({ key, ctrlKey: false, metaKey: false, altKey: false, ...init })) {
+    Object.defineProperty(event, name, { value, configurable: true });
+  }
   target.dispatchEvent(event);
+  return event;
 }
 
 /** Oeffnet das Zeilenmenue einer Sitzung und liefert seine Eintraege (Portal am body). */
@@ -477,14 +484,14 @@ test("der Menueknopf ist auch auf dem Desktop ohne Hover da", async () => {
   assert.ok(container.querySelector('[title="Session actions"]'), "der Menueknopf fehlt ohne Hover");
 });
 
-test("Sessionzeile ist mobil 44px hoch und auf dem Desktop 40", async () => {
+test("Session- und Projektzeilen sind mobil 44px hoch, auf dem Desktop 32/36", async () => {
   storage.clear();
   runningIds = [];
   const desktop = await mount();
   const desktopRow = [...desktop.container.querySelectorAll("div")]
     .find((node) => node.getAttribute("title") === "hello there").parentElement;
-  assert.equal(desktopRow.style.height, "40px");
-  assert.equal(virtuosoProps.at(-1).defaultItemHeight, 40);
+  assert.equal(desktopRow.style.height, "32px");
+  assert.equal(desktop.container.querySelector(".c-project-head").style.minHeight, "36px");
 
   mobileViewport = true;
   try {
@@ -492,7 +499,7 @@ test("Sessionzeile ist mobil 44px hoch und auf dem Desktop 40", async () => {
     const mobileRow = [...mobile.container.querySelectorAll("div")]
       .find((node) => node.getAttribute("title") === "hello there").parentElement;
     assert.equal(mobileRow.style.height, "44px");
-    assert.equal(virtuosoProps.at(-1).defaultItemHeight, 44);
+    assert.equal(mobile.container.querySelector(".c-project-head").style.minHeight, "44px");
   } finally {
     mobileViewport = false;
   }
@@ -601,47 +608,140 @@ test("Klick auf den Menueknopf und auf einen Eintrag waehlt die Sitzung nicht au
   assert.ok(container.querySelector("input"), "der Eintrag Rename hat das Eingabefeld nicht geoeffnet");
 });
 
-test("Kontextmenue-Ereignis ruft refresh und der Explorer meldet Aenderungen", async () => {
+test("Kontextmenue-Ereignis ruft refresh; der Explorer ist immer offen und zeigt die Badge", async () => {
   storage.clear();
+  storageAccess.length = 0;
   runningIds = [];
+  let refreshed = 0;
   const listener = (event) => {
     event.preventDefault();
     event.detail.refresh();
+    refreshed += 1;
   };
   window.addEventListener("pi-web:session-row-contextmenu", listener);
-  const { container } = await mount();
+  const { container, root } = await mount();
   try {
-    // Der Explorer startet seit der Gewichtung zu und meldet Aenderungen erst,
-    // wenn er offen ist — also zuerst aufklappen.
-    const explorerToggle = [...container.querySelectorAll("button")]
-      .find((node) => node.textContent?.trim() === "Explorer");
-    assert.ok(explorerToggle, "der Explorer-Knopf fehlt");
-    await act(async () => { explorerToggle.click(); });
-    await settle();
     const row = [...container.querySelectorAll("div")].find((node) => node.getAttribute("title") === "hello there");
     await act(async () => {
       row.dispatchEvent(Object.assign(new window.Event("contextmenu", { bubbles: true, cancelable: true }), { clientX: 5, clientY: 5 }));
     });
     await settle();
+    assert.equal(refreshed, 1, "das Kontextmenue-Ereignis hat refresh nicht gerufen");
 
-    const toolbar = container.querySelector('[title="1 changed files"]');
-    assert.ok(toolbar, "der Aenderungs-Knopf des Explorers fehlt");
-    assert.equal(toolbar.getAttribute("aria-pressed"), "false");
-    await act(async () => {
-      toolbar.dispatchEvent(new window.Event("mouseover", { bubbles: true, relatedTarget: window.document.body }));
-    });
-    await act(async () => {
-      toolbar.dispatchEvent(new window.Event("mouseout", { bubbles: true, relatedTarget: window.document.body }));
-    });
-    await act(async () => { toolbar.click(); });
-    await settle();
-    assert.equal(container.querySelector('[title="1 changed files"]').getAttribute("aria-pressed"), "true");
+    // Der Explorer ist ohne Klick da; die Badge ist kein Umschaltknopf mehr,
+    // sondern zeigt Anzahl und Aufschluesselung.
+    const head = container.querySelector(".explorer-head-main");
+    assert.ok(head, "der Explorer-Kopf fehlt");
+    assert.equal(head.getAttribute("aria-expanded"), "true");
+    assert.equal(container.querySelector(".explorer-c").id, "explorer-pane");
+    assert.equal(container.querySelector('[title="1 changed files"]'), null, "der alte Umschaltknopf ist noch da");
+    const badge = container.querySelector(".changed-badge");
+    assert.ok(badge, "die Aenderungs-Badge fehlt");
+    assert.equal(badge.textContent, "1");
+    assert.equal(badge.getAttribute("title"), "1 changed files · 1 modified · 0 added");
+    assert.ok(container.querySelector('[role="treeitem"]'), "der Datei-Baum ist nicht gerendert");
+    assert.equal(storageAccess.includes("pi-web:file-explorer:open"), false, "der Explorer-Zustand wird noch im Speicher gelesen oder geschrieben");
 
     await act(async () => {
       window.document.dispatchEvent(Object.assign(new window.Event("mousedown", { bubbles: true }), { target: window.document.body }));
     });
   } finally {
     window.removeEventListener("pi-web:session-row-contextmenu", listener);
+    await act(async () => root.unmount());
+    gitStatusAnswer = null;
+    sessionList = [SESSION];
+  }
+});
+
+test("Badge-Zustaende: 5 mit Aufschluesselung, 0 sichtbar, laedt, Fehler und ohne cwd", async () => {
+  storage.clear();
+  runningIds = [];
+
+  // 4 geaenderte + 1 neue Datei = 5, mit Aufschluesselung im Tooltip.
+  const modified = ["a.txt", "b.txt", "c.txt", "d.txt"].map((name) => ({
+    filePath: `${CWD}/${name}`,
+    status: "modified",
+    code: "M",
+    indexStatus: "M",
+    worktreeStatus: " ",
+  }));
+  const added = [{
+    filePath: `${CWD}/new.txt`,
+    status: "added",
+    code: "A",
+    indexStatus: "A",
+    worktreeStatus: " ",
+  }];
+  gitStatusAnswer = { isGitRepository: true, repositoryRoot: CWD, files: [...modified, ...added], additions: 3, deletions: 1 };
+  let mounted = await mount();
+  try {
+    const badge = mounted.container.querySelector(".changed-badge");
+    assert.ok(badge, "die Badge fehlt");
+    assert.equal(badge.textContent, "5");
+    assert.equal(badge.getAttribute("title"), "5 changed files · 4 modified · 1 added");
+    assert.equal(badge.getAttribute("data-status"), "ready");
+  } finally {
+    await act(async () => mounted.root.unmount());
+  }
+
+  // Leeres Repository: die Null ist sichtbar, kein Verschwinden.
+  gitStatusAnswer = { isGitRepository: true, repositoryRoot: CWD, files: [], additions: 0, deletions: 0 };
+  mounted = await mount();
+  try {
+    const badge = mounted.container.querySelector(".changed-badge");
+    assert.ok(badge, "die Badge fehlt bei 0");
+    assert.equal(badge.textContent, "0");
+    assert.equal(badge.getAttribute("data-status"), "ready");
+  } finally {
+    await act(async () => mounted.root.unmount());
+  }
+
+  // Laedt: ellipsis, solange die Git-Antwort aussteht.
+  gitStatusAnswer = "pending";
+  mounted = await mount();
+  try {
+    const badge = mounted.container.querySelector(".changed-badge");
+    assert.ok(badge, "die Badge fehlt beim Laden");
+    assert.equal(badge.textContent, "…");
+    assert.equal(badge.getAttribute("title"), "0 changed files");
+    assert.equal(badge.getAttribute("data-status"), "loading");
+  } finally {
+    await act(async () => mounted.root.unmount());
+  }
+
+  // Fehler: Strich statt Absturz oder erfundener Zahl.
+  gitStatusAnswer = "error";
+  mounted = await mount();
+  try {
+    const badge = mounted.container.querySelector(".changed-badge");
+    assert.ok(badge, "die Badge fehlt im Fehlerfall");
+    assert.equal(badge.textContent, "—");
+    assert.equal(badge.getAttribute("title"), "0 changed files");
+    assert.equal(badge.getAttribute("data-status"), "error");
+  } finally {
+    await act(async () => mounted.root.unmount());
+  }
+
+  // Ohne ausgewaehltes Projekt/Arbeitsverzeichnis: Strich, kein Explorer-Request.
+  gitStatusAnswer = null;
+  sessionList = [];
+  const before = requests.length;
+  mounted = await mount();
+  try {
+    assert.equal(mounted.container.querySelector(".explorer-c").id, "explorer-pane");
+    const badge = mounted.container.querySelector(".changed-badge");
+    assert.ok(badge, "die Badge fehlt ohne cwd");
+    assert.equal(badge.textContent, "—");
+    assert.equal(badge.getAttribute("data-status"), "error");
+    assert.equal(
+      requests.slice(before).some((request) => request.url.includes("/api/git/status")),
+      false,
+      "ohne cwd darf kein Git-Abruf laufen",
+    );
+  } finally {
+    await act(async () => mounted.root.unmount());
+    gitStatusAnswer = null;
+    sessionList = [SESSION];
   }
 });
 
@@ -670,14 +770,14 @@ test("die Navigations-Knoepfe stehen in der linken Randleiste, in fester Reihenf
   });
   await settle(20);
 
-  // Acht Ziele: Schalter, Neue Sitzung, Projekte, Kalender, Zeitplan, Skills,
-  // Newsletter, Einstellungen. Stats fehlt fuer ein Nicht-Admin-Konto.
+  // Acht Ziele: Neue Sitzung, Projekte, Kalender, Zeitplan, Skills, Newsletter,
+  // Einstellungen und am Ende der Sidebar-Schalter. Stats fehlt fuer ein
+  // Nicht-Admin-Konto.
   const buttons = [...container.querySelectorAll("nav.app-rail button")];
   assert.equal(buttons.length, 8, "die Leiste hat nicht acht Ziele");
   assert.deepEqual(
     buttons.map((node) => node.getAttribute("title")),
     [
-      "Hide sidebar",
       "New session in /home/alice/work",
       "Projects",
       "Kalender öffnen",
@@ -685,10 +785,11 @@ test("die Navigations-Knoepfe stehen in der linken Randleiste, in fester Reihenf
       "Skills",
       "Open newsletters",
       "Settings",
+      "Hide sidebar",
     ],
   );
 
-  const newsletter = buttons[6];
+  const newsletter = buttons[5];
   assert.equal(newsletter.getAttribute("aria-pressed"), "false");
   await act(async () => { newsletter.click(); });
   assert.equal(opened, 1);
@@ -699,8 +800,8 @@ test("die Navigations-Knoepfe stehen in der linken Randleiste, in fester Reihenf
 // --- Inhaltssuche -----------------------------------------------------------------
 //
 // Der Filter oben durchsucht die geladenen Titel; die Route durchsucht die
-// Transkripte. Beide antworten im selben Feld, und der Block ueber der Liste
-// ist die einzige Stelle, an der ein Inhaltstreffer landet.
+// Transkripte. Beide antworten im selben Feld; die Suchpalette ist die einzige
+// Stelle, an der ein Inhaltstreffer landet.
 
 const CONTENT_MATCH = {
   sessionId: "s1",
@@ -711,7 +812,7 @@ const CONTENT_MATCH = {
   snippet: "…the needle sits in the transcript…",
 };
 
-test("Inhaltstreffer stehen mit Titel, Pfad und Ausschnitt ueber der Liste", async () => {
+test("Inhaltstreffer stehen mit Titel, Pfad und Ausschnitt in der Palette", async () => {
   storage.clear();
   searchAnswer = { matches: [CONTENT_MATCH], truncated: true, scanned: 7 };
   const { container, root } = await mount();
@@ -721,22 +822,17 @@ test("Inhaltstreffer stehen mit Titel, Pfad und Ausschnitt ueber der Liste", asy
 
   await search(container, "needle");
 
-  assert.match(container.textContent, /Content matches \(1\)/);
-  assert.match(container.textContent, /the needle sits in the transcript/, "der Ausschnitt fehlt");
+  const palette = container.querySelector("#sidebar-search-palette");
+  assert.ok(palette, "die Palette ist nicht offen");
+  assert.match(palette.textContent, /Content matches \(1\)/);
+  assert.match(palette.textContent, /the needle sits in the transcript/, "der Ausschnitt fehlt");
   // Der Pfad ist um die Home gekuerzt — dieselbe Anzeige wie in der Zeile.
-  assert.match(container.textContent, /~\/work/);
-  assert.match(container.textContent, /Search limit reached/, "der Hinweis auf die Grenze fehlt");
-
-  // Der Block haengt vor der Liste, nicht in ihren Zeilen.
-  const text = container.textContent;
-  assert.ok(
-    text.indexOf("Content matches (1)") < text.indexOf("No matching projects"),
-    "die Treffer stehen nicht ueber der Liste",
-  );
+  assert.match(palette.textContent, /~\/work/);
+  assert.match(palette.textContent, /Search limit reached/, "der Hinweis auf die Grenze fehlt");
   await act(async () => { root.unmount(); });
 });
 
-test("ein Klick auf einen Treffer waehlt genau diese Session", async () => {
+test("ein Klick auf einen Treffer waehlt genau diese Session und schliesst die Palette", async () => {
   storage.clear();
   searchAnswer = { matches: [CONTENT_MATCH], truncated: false, scanned: 1 };
   const selected = [];
@@ -752,6 +848,7 @@ test("ein Klick auf einen Treffer waehlt genau diese Session", async () => {
   await act(async () => { row.click(); });
   await settle();
   assert.deepEqual(selected.map((session) => session.id), ["s1"]);
+  assert.ok(!container.querySelector("#sidebar-search-palette"), "die Palette bleibt offen");
   await act(async () => { root.unmount(); });
 });
 
@@ -779,9 +876,10 @@ test("eine abgelehnte Inhaltssuche ist eine stille Zeile, kein Absturz", async (
   await search(container, "needle");
 
   assert.match(container.textContent, /The content search failed\. index offline/);
-  // Die Leiste steht weiter: das Suchfeld ist da, und die Auswahl bleibt
-  // bedienbar — ein Fehler der Inhaltssuche ist kein Fehler der Liste.
-  assert.ok(container.querySelector(".sidebar-search"), "die Leiste ist verschwunden");
+  // Die Palette bleibt offen und der Suchknopf steht weiter: ein Fehler der
+  // Inhaltssuche ist kein Fehler der Liste.
+  assert.ok(container.querySelector("#sidebar-search-palette"), "die Palette ist verschwunden");
+  assert.ok(container.querySelector(".sidebar-search-btn"), "der Suchknopf ist verschwunden");
   await act(async () => { root.unmount(); });
 });
 
@@ -884,5 +982,270 @@ test("ein Bot-Home als gewaehlter Pfad wird keine leere Projektzeile", async () 
   } finally {
     botViews = [];
     sessionList = [SESSION];
+  }
+});
+
+// --- Werkhalle S5/S7: Kopf, Menue, Strips, Footer -----------------------------
+
+test("Workspace-Kopf zeigt Name, Pfad, Branch-Chip und Aktionen; × nur im Dialog", async () => {
+  storage.clear();
+  botViews = [];
+  runningIds = [];
+  updateAnswer = { updateAvailable: false };
+  const { container, root } = await mount();
+  try {
+    const aside = container.querySelector('aside.sidebar-c[data-testid="sidebar-root"]');
+    assert.ok(aside, "die Sidebar ist kein aside.sidebar-c");
+    const head = container.querySelector(".sidebar-ws-head");
+    assert.ok(head, "der Workspace-Kopf fehlt");
+    assert.equal(container.querySelector(".ws-name").textContent, "work");
+    assert.equal(container.querySelector(".ws-path").textContent, "~/work");
+    const trigger = container.querySelector(".ws-name-btn");
+    assert.equal(trigger.getAttribute("aria-haspopup"), "menu");
+    assert.equal(trigger.getAttribute("aria-controls"), "ws-menu-c");
+    assert.equal(trigger.getAttribute("aria-expanded"), "false");
+    assert.equal(trigger.getAttribute("aria-label"), "Switch project…");
+    assert.match(container.querySelector(".branch-chip").textContent, /main/);
+    const plus = container.querySelector(".ws-actions .ws-icon-btn:not(.ws-close)");
+    assert.ok(plus, "der Plus-Knopf fehlt");
+    assert.equal(plus.disabled, false);
+    assert.match(plus.getAttribute("aria-label"), /New session in/);
+    assert.ok(!container.querySelector(".ws-close"), "ohne Dialog gibt es kein ×");
+  } finally {
+    await act(async () => root.unmount());
+  }
+
+  let closed = 0;
+  const dialog = await mount({ sidebarDialog: true, onCloseSidebar: () => { closed += 1; } });
+  try {
+    const close = dialog.container.querySelector('.ws-close[data-sidebar-close="true"]');
+    assert.ok(close, "im Dialog fehlt der Schliessen-Knopf");
+    assert.equal(close.getAttribute("aria-controls"), "session-sidebar");
+    assert.equal(close.getAttribute("aria-label"), "Close sidebar");
+    await act(async () => { close.click(); });
+    assert.equal(closed, 1);
+  } finally {
+    await act(async () => dialog.root.unmount());
+  }
+});
+
+test("der Suchknopf oeffnet und schliesst die Palette; kein natives Suchfeld mehr", async () => {
+  storage.clear();
+  runningIds = [];
+  const { container, root } = await mount();
+  try {
+    const button = container.querySelector(".sidebar-search-btn");
+    assert.ok(button, "der Suchknopf fehlt");
+    assert.equal(button.getAttribute("aria-haspopup"), "dialog");
+    assert.equal(button.getAttribute("aria-expanded"), "false");
+    assert.equal(button.getAttribute("aria-controls"), "sidebar-search-palette");
+    assert.equal(button.querySelector("kbd").textContent, "Ctrl+K");
+    assert.ok(!container.querySelector(".sidebar-search"), "das alte Suchfeld ist noch da");
+    assert.equal(container.querySelector('input[type="search"]'), null, "die Palette nutzt kein input[type=search]");
+    await act(async () => { button.click(); });
+    assert.ok(container.querySelector('#sidebar-search-palette[data-sidebar-palette="open"]'), "die Palette ist nicht offen");
+    assert.equal(button.getAttribute("aria-expanded"), "true");
+    const input = container.querySelector("#sidebar-search-palette input");
+    assert.equal(window.document.activeElement, input, "der Fokus steht nicht im Eingabefeld");
+    await act(async () => { button.click(); });
+    assert.ok(!container.querySelector("#sidebar-search-palette"));
+    assert.equal(button.getAttribute("aria-expanded"), "false");
+    assert.equal(window.document.activeElement, button, "der Fokus kehrt nicht zum Suchknopf zurueck");
+  } finally {
+    await act(async () => root.unmount());
+  }
+});
+
+test("das Workspace-Menue haengt am Body, ist tastaturbedienbar und schliesst per Esc/Aussenklick", async () => {
+  storage.clear();
+  runningIds = [];
+  const { container, root } = await mount();
+  try {
+    const rootEl = container.querySelector('[data-testid="sidebar-root"]');
+    rootEl.getBoundingClientRect = () => ({ left: 100, top: 20, right: 420, bottom: 600, width: 320, height: 580, x: 100, y: 20 });
+    const trigger = container.querySelector(".ws-name-btn");
+    await act(async () => { trigger.click(); });
+    await settle(10);
+    const menu = window.document.querySelector("#ws-menu-c");
+    assert.ok(menu, "das Workspace-Menue ist nicht offen");
+    assert.equal(menu.parentElement, window.document.body, "das Menue haengt nicht am body");
+    assert.equal(menu.getAttribute("role"), "menu");
+    assert.equal(menu.getAttribute("aria-label"), "Switch project…");
+    assert.equal(menu.style.position, "fixed");
+    assert.equal(menu.style.left, "108px");
+    assert.equal(menu.style.top, "76px");
+    assert.equal(menu.style.width, "304px");
+    assert.equal(menu.style.zIndex, "300");
+    const items = [...menu.querySelectorAll('[role="menuitem"]')];
+    assert.deepEqual(
+      items.map((item) => item.textContent),
+      ["Switch project…", "Create worktree…", "Refresh worktrees", "Remove from sidebar"],
+    );
+    assert.ok(menu.querySelector('[role="separator"]'), "der Trenner fehlt");
+    assert.equal(window.document.activeElement, items[0], "der Fokus steht nicht auf dem ersten Eintrag");
+    await act(async () => { keydown(window.document.activeElement, "ArrowDown"); });
+    assert.equal(window.document.activeElement, items[1]);
+    await act(async () => { keydown(window.document.activeElement, "ArrowUp"); });
+    assert.equal(window.document.activeElement, items[0]);
+    let esc;
+    await act(async () => { esc = keydown(window.document, "Escape"); });
+    assert.equal(esc.defaultPrevented, true);
+    assert.ok(!window.document.querySelector("#ws-menu-c"), "Esc schliesst das Menue nicht");
+    assert.equal(window.document.activeElement, trigger, "Esc gibt den Fokus nicht an den Trigger zurueck");
+
+    await act(async () => { trigger.click(); });
+    await settle(10);
+    assert.ok(window.document.querySelector("#ws-menu-c"));
+    await act(async () => { window.document.body.dispatchEvent(new window.Event("mousedown", { bubbles: true })); });
+    assert.ok(!window.document.querySelector("#ws-menu-c"), "Aussenklick schliesst das Menue nicht");
+    assert.equal(window.document.activeElement, trigger);
+  } finally {
+    await act(async () => root.unmount());
+  }
+});
+
+test("Projekt wechseln fokussiert die Projektzeile", async () => {
+  storage.clear();
+  runningIds = [];
+  const { container, root } = await mount();
+  try {
+    const trigger = container.querySelector(".ws-name-btn");
+    await act(async () => { trigger.click(); });
+    await settle(10);
+    const row = container.querySelector('[data-project-row]');
+    let scrolledTo = null;
+    row.scrollIntoView = () => { scrolledTo = row; };
+    const item = [...window.document.querySelectorAll('#ws-menu-c [role="menuitem"]')]
+      .find((node) => node.textContent === "Switch project…");
+    await act(async () => { item.click(); });
+    assert.ok(!window.document.querySelector("#ws-menu-c"));
+    assert.equal(scrolledTo, row, "die Projektzeile wurde nicht ins Sichtfeld gerollt");
+    assert.equal(window.document.activeElement, row, "der Fokus steht nicht auf der Projektzeile");
+  } finally {
+    await act(async () => root.unmount());
+  }
+});
+
+test("Worktree anlegen und aktualisieren laufen ueber das Workspace-Menue", async () => {
+  storage.clear();
+  runningIds = [];
+  const { container, root } = await mount();
+  try {
+    const trigger = container.querySelector(".ws-name-btn");
+    const before = requests.filter((request) => request.url.startsWith("/api/worktrees?cwd=")).length;
+    await act(async () => { trigger.click(); });
+    await settle(10);
+    const createItem = [...window.document.querySelectorAll('#ws-menu-c [role="menuitem"]')]
+      .find((node) => node.textContent === "Create worktree…");
+    assert.equal(createItem.disabled, false, "Worktree anlegen ist trotz Git-Projekt deaktiviert");
+    await act(async () => { createItem.click(); });
+    await settle(120);
+    const branchInput = window.document.querySelector('[data-project-menu] input[placeholder="branch name"]');
+    assert.ok(branchInput, "das Worktree-Formular wurde nicht geoeffnet");
+    await act(async () => {
+      reactProps(branchInput)?.onChange?.({ target: { value: "feature-x" }, currentTarget: branchInput });
+    });
+    const createButton = [...window.document.querySelectorAll("[data-project-menu] button")]
+      .find((node) => node.textContent.trim() === "Create");
+    assert.ok(createButton, "der Anlegen-Knopf fehlt");
+    await act(async () => { createButton.click(); });
+    await settle(120);
+    const post = requests.find((request) => request.url === "/api/worktrees" && request.method === "POST");
+    assert.ok(post, "der POST /api/worktrees fehlt");
+    assert.deepEqual(JSON.parse(post.body), { cwd: CWD, branch: "feature-x" });
+
+    await act(async () => { window.document.body.dispatchEvent(new window.Event("mousedown", { bubbles: true })); });
+    await settle(300);
+    await act(async () => { trigger.click(); });
+    await settle(10);
+    const refreshItem = [...window.document.querySelectorAll('#ws-menu-c [role="menuitem"]')]
+      .find((node) => node.textContent === "Refresh worktrees");
+    await act(async () => { refreshItem.click(); });
+    await settle(80);
+    const after = requests.filter((request) => request.url.startsWith("/api/worktrees?cwd=")).length;
+    assert.ok(after > before, "das Aktualisieren hat keinen Worktree-Abruf ausgeloest");
+    assert.ok(!window.document.querySelector("#ws-menu-c"));
+    assert.equal(window.document.activeElement, trigger);
+  } finally {
+    await act(async () => root.unmount());
+  }
+});
+
+test("Aus der Seitenleiste entfernen im Workspace-Menue entfernt das Projekt", async () => {
+  storage.clear();
+  runningIds = [];
+  const { container, root } = await mount();
+  try {
+    const trigger = container.querySelector(".ws-name-btn");
+    await act(async () => { trigger.click(); });
+    await settle(10);
+    const removeItem = [...window.document.querySelectorAll('#ws-menu-c [role="menuitem"]')]
+      .find((node) => node.textContent === "Remove from sidebar");
+    await act(async () => { removeItem.click(); });
+    assert.equal(container.querySelector('[data-project-row]'), null, "die Projektzeile blieb stehen");
+    assert.deepEqual(JSON.parse(storage.get("omp-web:removed-projects")), [CWD]);
+    assert.ok(!window.document.querySelector("#ws-menu-c"));
+  } finally {
+    await act(async () => root.unmount());
+  }
+});
+
+test("Sitzungs-Pane ist der einzige Scroll; Bots-, Projekte- und Archiv-Strips stehen darin", async () => {
+  storage.clear();
+  runningIds = [];
+  const { container, root } = await mount();
+  try {
+    const pane = container.querySelector('[data-testid="sidebar-scroll"]');
+    assert.ok(pane, "die Sitzungs-Pane fehlt");
+    assert.ok(pane.classList.contains("c-pane-sessions"));
+    assert.equal(container.querySelectorAll('[data-testid="sidebar-scroll"]').length, 1);
+    const strips = [...pane.querySelectorAll(".sidebar-plate-strip")];
+    assert.ok(strips.length >= 2, "Bots- und Projekte-Plate-Strip fehlen");
+    const projectsStrip = strips[1];
+    assert.match(projectsStrip.textContent, /Projects/);
+    assert.ok(projectsStrip.querySelector('[title="Refresh"]'), "der Aktualisieren-Knopf fehlt im Projects-Strip");
+    assert.ok(projectsStrip.querySelector('[title="Add custom project path"]'), "der Hinzufuegen-Knopf fehlt");
+    assert.ok(pane.querySelector('[data-project-row]'), "die Projektzeile steht nicht in der Pane");
+    assert.ok(pane.querySelector('[data-session-id="s1"]'), "die Sessionzeile steht nicht in der Pane");
+    assert.ok(pane.querySelector(".c-rows"), "die Zeilen sind nicht in .c-rows");
+  } finally {
+    await act(async () => root.unmount());
+  }
+});
+
+test("Footer-Stack: Update-Streifen 32px ueber dem Running-Footer 28px, ausserhalb des Scrolls", async () => {
+  storage.clear();
+  runningIds = ["s1"];
+  updateAnswer = {
+    updateAvailable: true,
+    currentAppVersion: "1.0.0",
+    latestRelease: {
+      version: "1.2.0",
+      name: "Release 1.2.0",
+      body: "Notes",
+      htmlUrl: "https://example.test/releases/1.2.0",
+      publishedAt: "2026-11-01T10:00:00Z",
+    },
+  };
+  const { container, root } = await mount();
+  try {
+    await settle(80);
+    const pane = container.querySelector('[data-testid="sidebar-scroll"]');
+    const stack = container.querySelector(".sidebar-footer-stack");
+    assert.ok(stack, "der Footer-Stack fehlt");
+    assert.equal(pane.contains(stack), false, "der Footer-Stack steht im Scroll");
+    assert.equal(stack.children.length, 2);
+    const updateButton = stack.children[0].querySelector("button");
+    assert.ok(updateButton, "der Update-Streifen fehlt");
+    assert.match(updateButton.textContent, /1\.2\.0/);
+    assert.equal(updateButton.style.minHeight, "32px");
+    assert.equal(updateButton.style.height, "32px");
+    const running = stack.children[1];
+    assert.equal(running.getAttribute("aria-label"), "Agent running…");
+    assert.equal(running.style.height, "28px");
+  } finally {
+    updateAnswer = { updateAvailable: false };
+    runningIds = [];
+    await act(async () => root.unmount());
   }
 });

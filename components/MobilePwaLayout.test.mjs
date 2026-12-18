@@ -8,6 +8,8 @@ const appShellSource = await readFile(new URL("./AppShell.tsx", import.meta.url)
 const chatWindowSource = await readFile(new URL("./ChatWindow.tsx", import.meta.url), "utf8");
 const chatInputSource = await readFile(new URL("./ChatInput.tsx", import.meta.url), "utf8");
 const viewportHookSource = await readFile(new URL("../hooks/useViewportHeight.ts", import.meta.url), "utf8");
+const sessionSidebarSource = await readFile(new URL("./SessionSidebar.tsx", import.meta.url), "utf8");
+const botsSource = await readFile(new URL("./BotsSection.tsx", import.meta.url), "utf8");
 
 test("configures iOS standalone mode to use the full screen", () => {
   assert.match(layoutSource, /statusBarStyle: "default"/);
@@ -36,6 +38,30 @@ test("tracks the visual viewport while the software keyboard is open", () => {
   assert.match(chatWindowSource, /paddingBottom: "env\(safe-area-inset-bottom\)"/);
 });
 
+test("mobile Topbar-Trigger sind 44x44 und die Topbar liegt ueber Backdrop und Drawer", () => {
+  assert.match(appShellSource, /const MOBILE_TOP_BAR_ICON_BUTTON_SIZE = 44;/);
+  const mobileTriggerSizes = appShellSource.match(
+    /width: MOBILE_TOP_BAR_ICON_BUTTON_SIZE, height: MOBILE_TOP_BAR_ICON_BUTTON_SIZE/g,
+  ) ?? [];
+  assert.equal(mobileTriggerSizes.length, 2, "Grid- und Sidebar-Trigger nutzen die 44-px-Konstante");
+  assert.match(appShellSource, /data-mobile-sidebar-trigger="true"/);
+  assert.match(appShellSource, /aria-controls="session-sidebar"[\s\S]{0,120}aria-expanded=\{mobileSidebarOpen\}/);
+  assert.match(appShellSource, /data-app-topbar="true"/);
+  assert.match(appShellSource, /style=\{\{ width: 36, flexShrink: 0 \}\}/, "der 36-px-Freiraum bleibt");
+  assert.match(
+    cssSource,
+    /@media \(max-width: 640px\) \{[\s\S]*?\[data-app-topbar\] \{\s*z-index: 210;\s*\}/,
+  );
+  assert.match(
+    cssSource,
+    /\.sidebar-container \{[\s\S]*?width: min\(340px, 88vw\) !important;[\s\S]*?height: calc\(100dvh - 44px - env\(safe-area-inset-top\)\);/,
+  );
+  assert.match(
+    cssSource,
+    /\.sidebar-overlay-backdrop \{[\s\S]*?top: calc\(44px \+ env\(safe-area-inset-top\)\);[\s\S]*?z-index: 199;/,
+  );
+});
+
 test("contains chat content and inputs within the mobile viewport", () => {
   assert.match(cssSource, /\.markdown-body \{[\s\S]*?min-width: 0;[\s\S]*?max-width: 100%;[\s\S]*?overflow-x: hidden;/);
   assert.match(cssSource, /\.markdown-code-block \{[\s\S]*?min-width: 0;[\s\S]*?max-width: 100%;/);
@@ -57,4 +83,22 @@ test("der Menueknopf einer Baumzeile bleibt bei offenem Menue anklickbar", () =>
     /\.tree-row-action \{[\s\S]{0,400}?pointer-events: auto;/,
     "der Zeilenknopf erbt sonst das `pointer-events: none` des modalen Menues",
   );
+});
+
+test("C mobil: Splitter verschwindet, Tabs sind 36 px hoch mit 44-px-Trefferflaeche", () => {
+  const marker = cssSource.indexOf("/* C mobil: Tabs statt Split-Pane");
+  assert.ok(marker > 0, "der mobile C-Block fehlt in globals.css");
+  const mobileCss = cssSource.slice(marker);
+  assert.match(mobileCss, /@media \(max-width: 640px\)\s*\{/);
+  assert.match(mobileCss, /\.h-splitter\s*\{\s*display:\s*none;\s*\}/, "mobile darf keine Split-Trennlinie zeigen");
+  assert.match(mobileCss, /\.explorer-c \.explorer-head\s*\{[^}]*height:\s*44px;/s, "mobil ist der Explorer-Kopf 44 px hoch");
+  assert.match(mobileCss, /\.c-tabs\s*\{[^}]*display:\s*flex;[^}]*height:\s*36px;/s);
+  assert.match(mobileCss, /\.c-tabs \[role="tab"\]\s*\{[^}]*height:\s*100%;/s);
+  assert.match(
+    mobileCss,
+    /\.c-tabs \[role="tab"\]::after\s*\{[^}]*inset:\s*-4px 0;[^}]*\}/s,
+    "36 px + 2x4 px ergibt die 44-px-Trefferflaeche der Tabs",
+  );
+  assert.doesNotMatch(sessionSidebarSource, /maxHeight:\s*"40%"/);
+  assert.doesNotMatch(botsSource, /maxHeight:\s*"40%"/);
 });

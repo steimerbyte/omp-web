@@ -1,6 +1,14 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import test from "node:test";
+import { createJiti } from "jiti";
+
+const jiti = createJiti(import.meta.url);
+const {
+  SIDEBAR_DEFAULT_WIDTH,
+  SIDEBAR_MAX_WIDTH,
+  SIDEBAR_MIN_WIDTH,
+} = await jiti.import("../lib/panel-layout.ts");
 
 // The unit contract of `resize()` is invisible in the type signature: it takes
 // `number | string`, but the library parses the value the same way it parses
@@ -14,6 +22,21 @@ const source = fs.readFileSync(new URL("./AppShell.tsx", import.meta.url), "utf8
 const resizeCalls = [...source.matchAll(/\b[a-zA-Z]+\.resize\(([\s\S]*?)\);/g)].map(
   (match) => match[1],
 );
+
+test("die Sidebar-Konstanten bleiben 320/260/460", () => {
+  assert.equal(SIDEBAR_DEFAULT_WIDTH, 320);
+  assert.equal(SIDEBAR_MIN_WIDTH, 260);
+  assert.equal(SIDEBAR_MAX_WIDTH, 460);
+});
+
+test("der Sidebar-Splitter wird nur im festen Modus gerendert", () => {
+  assert.match(
+    source,
+    /\{sidebarMode === "fixed" && sidebarVisible && \(\s*<Separator/,
+    "Overlay und Drawer duerfen keinen Sidebar-Resize-Handle rendern",
+  );
+  assert.match(source, /data-resize-handle="sidebar"/);
+});
 
 test("jeder resize()-Aufruf übergibt einen Prozent-String", () => {
   assert.ok(resizeCalls.length >= 3, `erwartet mindestens 3 resize-Aufrufe, gefunden: ${resizeCalls.length}`);

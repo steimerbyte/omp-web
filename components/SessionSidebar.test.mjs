@@ -4,6 +4,10 @@ import test from "node:test";
 
 const source = await readFile(new URL("./SessionSidebar.tsx", import.meta.url), "utf8");
 const sessionItemSource = source.slice(source.indexOf("function SessionItem("));
+const botsSource = await readFile(new URL("./BotsSection.tsx", import.meta.url), "utf8");
+const appShellSource = await readFile(new URL("./AppShell.tsx", import.meta.url), "utf8");
+const updateSource = await readFile(new URL("./OmpUpdateIndicator.tsx", import.meta.url), "utf8");
+const globalsCss = await readFile(new URL("../app/globals.css", import.meta.url), "utf8");
 
 test("the Delete entry always asks for confirmation", () => {
   // Seit Delete im Zeilenmenue steht, gibt es keinen Shift-Klick mehr, der die
@@ -77,4 +81,36 @@ test("does not expose disk-backed actions for transient sessions", () => {
   // Zeilen; ohne Hover-Bedingung, damit es auf dem Telefon erreichbar ist.
   assert.match(sessionItemSource, /\{!session\.transient && \(\s*<DropdownMenu>/);
   assert.doesNotMatch(sessionItemSource, /hovered \|\| isMobile/);
+});
+
+test("Werkhalle S5: eine Liste ohne Virtuoso, Hoehenkaps und alten Filter", () => {
+  assert.doesNotMatch(source, /virtuoso|Virtuoso/i);
+  assert.doesNotMatch(source, /maxHeight: "40%"/);
+  assert.doesNotMatch(source, /sidebar\.searchProjectsAndSessions/);
+  assert.doesNotMatch(source, /className="sidebar-search"[^a-z-]/);
+  assert.match(source, /className="c-pane-sessions"/);
+  assert.equal((source.match(/className="c-pane-sessions"/g) ?? []).length, 1, "es gibt mehr als einen Sitzungs-Scroll");
+  assert.match(source, /<BotsSection[\s\S]*?stickyHeader/);
+  assert.match(source, /sidebar-plate-strip/);
+  assert.match(source, /<OmpUpdateIndicator \/>/);
+  assert.match(source, /sidebar\.searchButton/);
+  assert.match(source, /sidebar\.paletteLabel/);
+  assert.match(source, /sidebar\.workspaceSwitch/);
+  assert.match(source, /sidebar\.worktreeCreate/);
+});
+
+test("Werkhalle S5: BotsSection ohne Hoehenkaps und ohne eigenen Scroll", () => {
+  assert.doesNotMatch(botsSource, /maxHeight: "40%"/);
+  assert.doesNotMatch(botsSource, /overflowY: "auto"/);
+  assert.match(botsSource, /sidebar-plate-strip/);
+  assert.match(botsSource, /minHeight: 44/);
+});
+
+test("Werkhalle S7: OmpUpdateIndicator 32px im Sidebar-Footer, nicht mehr in AppShell", () => {
+  assert.match(updateSource, /minHeight: 32/);
+  assert.match(updateSource, /height: 32/);
+  assert.doesNotMatch(appShellSource, /OmpUpdateIndicator/);
+  assert.match(source, /sidebar-footer-stack/);
+  assert.match(source, /<OmpUpdateIndicator \/>/);
+  assert.match(globalsCss, /\.sidebar-footer-stack\s*\{[^}]*flex-shrink: 0/s);
 });

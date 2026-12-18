@@ -32,8 +32,7 @@ import type { SessionInfo } from "@/lib/types";
  *
  * Der Abschnitt ist nicht virtualisiert: Bots sind wenige, und eine
  * aufklappbare Zeile braucht eine Hoehe, die eine Liste messen muesste.
- * Stattdessen rollt der Abschnitt selbst und ist bei 40 % gedeckelt — dieselbe
- * Grenze wie der Trefferblock der Inhaltssuche.
+ * Er rollt nicht selbst — die Sitzungs-Pane der Sidebar ist der eine Scroll.
  */
 
 interface Props {
@@ -176,30 +175,20 @@ export function BotsSection({ sessions, onSelectSession, onNewSession, stickyHea
         display: "flex",
         flexDirection: "column",
         flexShrink: 0,
-        maxHeight: "40%",
         minHeight: 0,
-        padding: "8px 8px 6px",
-        borderBottom: "1px solid var(--border)",
       }}
     >
-      <header style={{
-        display: "flex",
-        alignItems: "center",
-        gap: 6,
-        flexShrink: 0,
-        padding: "0 2px 6px 4px",
-        ...(stickyHeader ? { position: "sticky", top: 0, zIndex: 2, background: "var(--bg)" } : {}),
-      }}>
-        <h2 style={{ margin: 0, color: "var(--text-muted)", fontFamily: "var(--font-mono)", fontSize: 9.5, fontWeight: 500, letterSpacing: "0.6px", lineHeight: 1.2, textTransform: "uppercase" }}>
+      <header className={stickyHeader ? "sidebar-plate-strip" : "sidebar-plate-strip sidebar-plate-strip-static"}>
+        <h2 style={{ margin: 0, color: "var(--text-muted)", fontFamily: "var(--font-mono)", fontSize: 10, fontWeight: 500, letterSpacing: "0.6px", lineHeight: 1.2, textTransform: "uppercase" }}>
           {t("bots.title")}
         </h2>
-        <span className="os-num" style={{ color: "var(--text-dim)", fontFamily: "var(--font-mono)", fontSize: 9.5 }}>{visibleBots.length}</span>
+        <span className="os-num" style={{ color: "var(--text-muted)", fontFamily: "var(--font-mono)", fontSize: 10 }}>{visibleBots.length}</span>
         {isEmpty && (
           <span
             title={t("bots.emptyHint")}
             style={{
               minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap",
-              color: "var(--text-dim)", fontSize: 10.5,
+              color: "var(--text-muted)", fontSize: 10.5,
             }}
           >
             {t("bots.empty")}
@@ -233,14 +222,14 @@ export function BotsSection({ sessions, onSelectSession, onNewSession, stickyHea
         </button>
       </header>
 
-      <div style={{ minHeight: 0, overflowY: "auto", overflowX: "hidden" }}>
+      <div style={{ minHeight: 0, padding: "4px 8px 6px" }}>
         {error !== null && (
           <p role="status" style={{ margin: "4px 6px", fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--danger)" }}>
             {t("bots.loadFailed")} {error}
           </p>
         )}
         {!loaded && error === null && (
-          <p style={{ margin: "4px 6px", fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--text-dim)" }}>{t("bots.loading")}</p>
+          <p style={{ margin: "4px 6px", fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--text-muted)" }}>{t("bots.loading")}</p>
         )}
 
         {visibleBots.map((bot) => {
@@ -262,6 +251,7 @@ export function BotsSection({ sessions, onSelectSession, onNewSession, stickyHea
                     gap: 8,
                     flex: 1,
                     minWidth: 0,
+                    minHeight: 44,
                     padding: "6px 2px",
                     border: "none",
                     background: "transparent",
@@ -289,14 +279,14 @@ export function BotsSection({ sessions, onSelectSession, onNewSession, stickyHea
                     {Array.from(bot.name.trim())[0]?.toUpperCase() ?? "?"}
                   </span>
                   <span style={{ display: "flex", flexDirection: "column", minWidth: 0, flex: 1 }}>
-                    <span style={{ fontFamily: "var(--font-mono)", fontSize: 11, letterSpacing: "0.02em", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                    <span style={{ fontFamily: "var(--font-mono)", fontSize: 12, letterSpacing: "0.02em", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                       {bot.name}
                     </span>
                     <span style={{ fontSize: 11, color: "var(--text-muted)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                       {bot.purpose}
                     </span>
                   </span>
-                  <span style={{ flexShrink: 0, textAlign: "right", color: "var(--text-dim)", fontFamily: "var(--font-mono)", fontSize: 9, lineHeight: 1.4 }}>
+                  <span style={{ flexShrink: 0, textAlign: "right", color: "var(--text-muted)", fontFamily: "var(--font-mono)", fontSize: 10, lineHeight: 1.4 }}>
                     <span style={{ display: "block" }}>{formatRelativeTime(lastActivity, locale)}</span>
                     <span className="os-num" style={{ display: "block" }}>{t("bots.chatCount", { count: chats.length })}</span>
                   </span>
@@ -319,7 +309,7 @@ export function BotsSection({ sessions, onSelectSession, onNewSession, stickyHea
                         border: "none",
                         borderRadius: 0,
                         background: "transparent",
-                        color: "var(--text-dim)",
+                        color: "var(--text-muted)",
                         cursor: "pointer",
                         flexShrink: 0,
                       }}
@@ -361,6 +351,7 @@ export function BotsSection({ sessions, onSelectSession, onNewSession, stickyHea
                             cursor: "pointer",
                             textAlign: "left",
                             fontSize: 11.5,
+                            lineHeight: 1.35,
                             overflow: "hidden",
                             textOverflow: "ellipsis",
                             whiteSpace: "nowrap",
@@ -372,7 +363,7 @@ export function BotsSection({ sessions, onSelectSession, onNewSession, stickyHea
                     ))}
                   </ul>
                 ) : (
-                  <p style={{ margin: "0 0 6px", padding: "2px 6px 2px 23px", fontSize: 11, color: "var(--text-dim)" }}>
+                  <p style={{ margin: "0 0 6px", padding: "2px 6px 2px 23px", fontSize: 11, color: "var(--text-muted)" }}>
                     {t("sidebar.noSessions")}
                   </p>
                 )
@@ -400,7 +391,7 @@ function Field({ label, htmlFor, hint, children }: { label: string; htmlFor: str
     <div>
       <label style={labelStyle} htmlFor={htmlFor}>{label}</label>
       {children}
-      {hint ? <p style={{ margin: "2px 0 0", fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--text-dim)" }}>{hint}</p> : null}
+      {hint ? <p style={{ margin: "2px 0 0", fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--text-muted)" }}>{hint}</p> : null}
     </div>
   );
 }
@@ -457,7 +448,7 @@ function BotFormDialog({ bot, onClose }: { bot: BotView | null; onClose: () => v
             </DialogDescription>
           </DialogHeader>
 
-          <div style={{ display: "flex", flexDirection: "column", gap: 12, marginTop: 8, flex: "1 1 auto", minHeight: 0, overflowY: "auto", paddingRight: 2 }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: 12, marginTop: 8, flex: "1 1 auto", minHeight: 0, overflow: "auto", paddingRight: 2 }}>
             <Field label={t("bots.name")} htmlFor="bot-name">
               <input
                 id="bot-name"

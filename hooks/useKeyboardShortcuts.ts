@@ -48,6 +48,9 @@ export function useGlobalKeyboardShortcuts(
     const handler = (e: KeyboardEvent): void => {
       // ---- Esc: stop agent ----
       if (e.key === "Escape") {
+        // Eine obere Schicht (Sidebar-Overlay/Drawer, Palette, Dialog) hat Esc
+        // bereits konsumiert; der Agent darf dann nicht zusaetzlich stoppen.
+        if (e.defaultPrevented) return;
         if (!globalAbortHandler) return;
 
         const tag = (e.target as HTMLElement)?.tagName;

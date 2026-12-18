@@ -14,6 +14,7 @@ import {
   type PanelSize,
 } from "react-resizable-panels";
 import { useGlobalKeyboardShortcuts } from "@/hooks/useKeyboardShortcuts";
+import { useSidebarMode } from "@/hooks/useSidebarMode";
 import { SessionSidebar } from "./SessionSidebar";
 import { AppRail } from "./AppRail";
 import { MobileNavGrid } from "./MobileNavGrid";
@@ -36,7 +37,6 @@ import { Shimmer } from "./motion/Shimmer";
 import { Pressable } from "./motion/Pressable";
 import { Spin } from "./motion/Enter";
 import { ProjectTrustDialog } from "./ProjectTrustDialog";
-import { OmpUpdateIndicator } from "./OmpUpdateIndicator";
 
 import { useTheme } from "@/hooks/useTheme";
 import { useI18n } from "@/hooks/useI18n";
@@ -85,6 +85,7 @@ type AutoNameStatus =
   | { kind: "error"; message: string };
 
 const TOP_BAR_ICON_BUTTON_SIZE = 36;
+const MOBILE_TOP_BAR_ICON_BUTTON_SIZE = 44;
 const LANGUAGE_MENU_WIDTH = 176;
 
 /**
@@ -130,6 +131,63 @@ function getSplitPanelSnapshot(): boolean {
 
 function useIsSplitViewport(): boolean {
   return useSyncExternalStore(subscribeSplitPanel, getSplitPanelSnapshot, () => true);
+}
+
+/** Fokussierbare Elemente im Sidebar-Shell, ohne versteckte/gesperrte. */
+function getSidebarFocusableElements(root: HTMLElement): HTMLElement[] {
+  const candidates = Array.from(root.querySelectorAll<HTMLElement>(
+    "a[href], button, input, select, textarea, [tabindex]",
+  ));
+  return candidates.filter((element) => {
+    if (element.hasAttribute("disabled") || element.hasAttribute("hidden")) return false;
+    if (element.getAttribute("aria-hidden") === "true") return false;
+    const tabIndex = element.getAttribute("tabindex");
+    if (tabIndex !== null && Number(tabIndex) < 0) return false;
+    if (element.tagName === "A" && !element.hasAttribute("href")) return false;
+    if (element.tagName === "INPUT" && element.getAttribute("type") === "hidden") return false;
+    let ancestor: HTMLElement | null = element;
+    while (ancestor) {
+      if (
+        ancestor.hasAttribute("hidden")
+        || ancestor.hasAttribute("inert")
+        || ancestor.getAttribute("aria-hidden") === "true"
+      ) return false;
+      ancestor = ancestor.parentElement;
+    }
+    if (typeof window !== "undefined" && typeof window.getComputedStyle === "function") {
+      try {
+        const style = window.getComputedStyle(element);
+        if (style && (style.display === "none" || style.visibility === "hidden")) return false;
+      } catch {
+        // Test-DOMs ohne vollstaendiges CSSStyleDeclaration.
+      }
+    }
+    return true;
+  });
+}
+
+function focusSidebarElement(element: HTMLElement | null | undefined): void {
+  if (element && typeof element.focus === "function") element.focus();
+}
+
+function getSidebarInitialFocus(shell: HTMLElement): HTMLElement {
+  const closeButton = shell.querySelector<HTMLElement>("[data-sidebar-close]");
+  if (closeButton) return closeButton;
+  return getSidebarFocusableElements(shell)[0] ?? shell;
+}
+
+function hasOpenRadixDialogOutside(shell: HTMLElement): boolean {
+  const dialogs = document.querySelectorAll('[role="dialog"][data-state="open"]');
+  for (const dialog of Array.from(dialogs)) {
+    if (!shell.contains(dialog)) return true;
+  }
+  return false;
+}
+
+function hasOpenRadixLayer(): boolean {
+  return Boolean(document.querySelector(
+    '[data-state="open"][role="menu"], [data-state="open"][role="dialog"], [data-state="open"][role="listbox"], [data-radix-popper-content-wrapper]',
+  ));
 }
 
 /**
@@ -255,6 +313,13 @@ export function AppShell() {
     preference === "light" ? "theme.light" : preference === "dark" ? "theme.dark" : "theme.auto";
   const { locale, setLocale, t: translate, supportedLocales } = useI18n();
   const isMobile = useIsMobile();
+  const {
+    mode: sidebarMode,
+    sidebarOpen: persistedSidebarOpen,
+    openSidebar,
+    closeSidebar,
+    toggleSidebar,
+  } = useSidebarMode();
   useViewportHeight();
   // Audio ownership lives here (not in ChatWindow) so the completion tone can
   // also fire for tasks finishing in a non-active workspace whose ChatWindow
@@ -280,10 +345,28 @@ export function AppShell() {
   const [projectTrustDialogOpen, setProjectTrustDialogOpen] = useState(false);
   const [projectTrustBusy, setProjectTrustBusy] = useState(false);
   const [projectTrustError, setProjectTrustError] = useState<string | null>(null);
-  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [rightPanelOpen, setRightPanelOpen] = useState(false);
   const [mobileSidebarReady, setMobileSidebarReady] = useState(false);
+  const isMobileMode = sidebarMode === "mobile";
+  const dialogMode = sidebarMode !== "fixed";
+  const sidebarVisible = isMobileMode ? mobileSidebarOpen : persistedSidebarOpen;
+  const setSidebarVisible = useCallback((open: boolean) => {
+    if (isMobileMode) {
+      setMobileSidebarOpen(open);
+      return;
+    }
+    if (open) openSidebar();
+    else closeSidebar();
+  }, [isMobileMode, openSidebar, closeSidebar]);
+  const toggleSidebarVisible = useCallback(() => {
+    if (isMobileMode) {
+      setMobileSidebarOpen((open) => !open);
+      return;
+    }
+    toggleSidebar();
+  }, [isMobileMode, toggleSidebar]);
   // Ist das grosse Explorer-Fenster offen? Gemeldet von dem Explorer in der
   // Seitenleiste, nicht von diesem Baum: der Explorer ist eine Komponente in
   // `SessionSidebar` und haelt den Zustand des Fensters in sich. Solange das
@@ -307,6 +390,9 @@ export function AppShell() {
   const filePanelRef = usePanelRef();
   const sidebarPanelElementRef = useRef<HTMLDivElement | null>(null);
   const filePanelElementRef = useRef<HTMLDivElement | null>(null);
+  const sidebarShellRef = useRef<HTMLDivElement | null>(null);
+  const sidebarTriggerRef = useRef<HTMLElement | null>(null);
+  const sidebarDialogOpenRef = useRef(false);
   // Last size each panel had while it was open, in percent of the group. A
   // collapsed panel reports 0, and 0 is not something worth remembering — see
   // `normalizePanelLayout`.
@@ -379,14 +465,131 @@ export function AppShell() {
     [sidebarPanelRef, chatPanelRef, filePanelRef],
   );
 
-  // On mobile the sidebar is an overlay drawer; hide it by default so the chat
-  // is visible on load. Runs once the breakpoint resolves after hydration.
+  // Der mobile Drawer ist lokal und startet immer geschlossen; sobald der
+  // Modus ihn verlaesst, faellt der lokale Zustand zurueck.
   useEffect(() => {
-    if (isMobile) setSidebarOpen(false);
-  }, [isMobile]);
+    if (sidebarMode !== "mobile") setMobileSidebarOpen(false);
+  }, [sidebarMode]);
   useEffect(() => {
     setMobileSidebarReady(true);
   }, []);
+
+  // Fokus beim Oeffnen in den Shell (Close-Button bevorzugt, sonst erstes
+  // fokussierbares Element) und beim Schliessen zurueck an den Ausloeser —
+  // aber nur, wenn der Fokus vorher im Sidebar/Backdrop oder auf body lag.
+  useEffect(() => {
+    const shell = sidebarShellRef.current;
+    if (!dialogMode) {
+      const wasDialogOpen = sidebarDialogOpenRef.current;
+      sidebarDialogOpenRef.current = false;
+      if (wasDialogOpen && !sidebarVisible) {
+        const active = document.activeElement as HTMLElement | null;
+        const focusWasInside = !active || active === document.body || (shell ? shell.contains(active) : false);
+        if (focusWasInside) {
+          focusSidebarElement(document.querySelector<HTMLElement>('[data-sidebar-toggle="true"]'));
+        }
+      }
+      return;
+    }
+
+    const wasDialogOpen = sidebarDialogOpenRef.current;
+    sidebarDialogOpenRef.current = sidebarVisible;
+    if (!wasDialogOpen && sidebarVisible) {
+      const active = document.activeElement as HTMLElement | null;
+      const activeTrigger = active?.closest?.("[data-sidebar-toggle], [data-mobile-sidebar-trigger]") as HTMLElement | null;
+      sidebarTriggerRef.current = activeTrigger ?? (isMobileMode
+        ? document.querySelector<HTMLElement>('[data-mobile-sidebar-trigger="true"]')
+        : document.querySelector<HTMLElement>('[data-sidebar-toggle="true"]'));
+      if (shell) focusSidebarElement(getSidebarInitialFocus(shell));
+      return;
+    }
+
+    if (wasDialogOpen && !sidebarVisible) {
+      const active = document.activeElement as HTMLElement | null;
+      const focusWasInside = !active || active === document.body || (shell ? shell.contains(active) : false);
+      if (focusWasInside) {
+        const stored = sidebarTriggerRef.current;
+        const matchesMode = stored && (isMobileMode
+          ? stored.hasAttribute("data-mobile-sidebar-trigger")
+          : stored.hasAttribute("data-sidebar-toggle"));
+        const trigger = matchesMode && stored.isConnected !== false
+          ? stored
+          : (isMobileMode
+            ? document.querySelector<HTMLElement>('[data-mobile-sidebar-trigger="true"]')
+            : document.querySelector<HTMLElement>('[data-sidebar-toggle="true"]'));
+        focusSidebarElement(trigger);
+      }
+      sidebarTriggerRef.current = null;
+    }
+  }, [dialogMode, sidebarVisible, isMobileMode]);
+
+  // Fokusfalle fuer Overlay/Drawer: Tab/Shift+Tab zyklisch, focusin ausserhalb
+  // holt den Fokus zurueck. Offene Radix-Dialoge/Menues behalten ihre eigene
+  // Falle und werden nicht gestoert.
+  useEffect(() => {
+    if (!dialogMode || !sidebarVisible) return;
+    const shell = sidebarShellRef.current;
+    if (!shell) return;
+
+    const trapSuspended = (): boolean => {
+      if (hasOpenRadixDialogOutside(shell)) return true;
+      return hasOpenRadixLayer();
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Tab" || event.altKey || event.ctrlKey || event.metaKey) return;
+      if (trapSuspended()) return;
+      const focusables = getSidebarFocusableElements(shell);
+      if (focusables.length === 0) {
+        event.preventDefault();
+        focusSidebarElement(shell);
+        return;
+      }
+      const active = document.activeElement as HTMLElement | null;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (event.shiftKey) {
+        if (!active || active === shell || active === first || !shell.contains(active)) {
+          event.preventDefault();
+          focusSidebarElement(last);
+        }
+      } else if (!active || active === shell || active === last || !shell.contains(active)) {
+        event.preventDefault();
+        focusSidebarElement(first);
+      }
+    };
+    const handleFocusIn = (event: FocusEvent) => {
+      if (trapSuspended()) return;
+      const target = event.target as Node | null;
+      if (target && shell.contains(target)) return;
+      focusSidebarElement(getSidebarInitialFocus(shell));
+    };
+
+    window.addEventListener("keydown", handleKeyDown, true);
+    window.addEventListener("focusin", handleFocusIn, true);
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown, true);
+      window.removeEventListener("focusin", handleFocusIn, true);
+    };
+  }, [dialogMode, sidebarVisible]);
+
+  // Esc-Schichtung: Palette und offene Radix-Ebenen konsumieren Esc selbst;
+  // erst danach schliesst Sidebar-Overlay/Drawer. Capture + stopImmediate,
+  // damit der globale Abort-Handler nicht zusaetzlich den Agenten stoppt.
+  useEffect(() => {
+    if (!dialogMode || !sidebarVisible) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      if (document.getElementById("sidebar-search-palette") || document.querySelector('[data-sidebar-palette="open"]')) {
+        return;
+      }
+      if (hasOpenRadixLayer()) return;
+      event.preventDefault();
+      event.stopImmediatePropagation?.();
+      setSidebarVisible(false);
+    };
+    window.addEventListener("keydown", handleKeyDown, true);
+    return () => window.removeEventListener("keydown", handleKeyDown, true);
+  }, [dialogMode, sidebarVisible, setSidebarVisible]);
 
   // Die Breiten liegen unter `PANEL_LAYOUT_STORAGE_KEY` als Prozente, weil
   // `react-resizable-panels` selbst nichts speichert — die Bibliothek hat kein
@@ -424,13 +627,19 @@ export function AppShell() {
   }, [groupRef]);
 
   // Open and close by collapsing the panel rather than by unmounting it: the
-  // file viewer and its terminals have to survive being closed.
+  // file viewer and its terminals have to survive being closed. Im Overlay/
+  // Drawer bleibt das Panel expandiert; die CSS-Regeln zeigen/verstecken es
+  // und `#session-sidebar[data-panel]` nimmt ihm den Platz in der Zeile.
   useEffect(() => {
     const panel = sidebarPanelRef.current;
     if (!panel) return;
-    if (sidebarOpen) panel.expand();
-    else panel.collapse();
-  }, [sidebarPanelRef, sidebarOpen]);
+    if (sidebarMode === "fixed") {
+      if (sidebarVisible) panel.expand();
+      else panel.collapse();
+    } else {
+      panel.expand();
+    }
+  }, [sidebarPanelRef, sidebarMode, sidebarVisible]);
   useEffect(() => {
     const panel = filePanelRef.current;
     if (!panel) return;
@@ -579,19 +788,19 @@ export function AppShell() {
   const [topPanelPos, setTopPanelPos] = useState<{ top: number; left: number; width: number } | null>(null);
 
   const toggleTopPanel = useCallback((panel: "branches" | "system" | "session" | "language") => {
-    if (isMobile) { setSidebarOpen(false); setMobileNavOpen(false); }
+    if (isMobile) { setSidebarVisible(false); setMobileNavOpen(false); }
     setActiveTopPanel((cur) => cur === panel ? null : panel);
-  }, [isMobile]);
+  }, [isMobile, setSidebarVisible]);
 
   const openSessionStatsPanel = useCallback(() => {
-    if (isMobile) { setSidebarOpen(false); setMobileNavOpen(false); }
+    if (isMobile) { setSidebarVisible(false); setMobileNavOpen(false); }
     setActiveTopPanel("session");
-  }, [isMobile]);
+  }, [isMobile, setSidebarVisible]);
 
   const handleSidebarToggle = useCallback(() => {
     if (isMobile) { setActiveTopPanel(null); setMobileNavOpen(false); }
-    setSidebarOpen((open) => !open);
-  }, [isMobile]);
+    toggleSidebarVisible();
+  }, [isMobile, toggleSidebarVisible]);
 
   useEffect(() => {
     if (!activeTopPanel || !topBarRef.current) return;
@@ -624,19 +833,19 @@ export function AppShell() {
   // read tool resolves it the same way (it strips the @ prefix).
   const handleAtMention = useCallback((relativePath: string, isDir: boolean) => {
     chatInputRef.current?.insertText(buildAtMentionText(relativePath, isDir));
-    if (isMobile) { setRightPanelOpen(false); setSidebarOpen(false); }
-  }, [isMobile]);
+    if (isMobile) { setRightPanelOpen(false); setSidebarVisible(false); }
+  }, [isMobile, setSidebarVisible]);
 
   const handleAtMentions = useCallback((relativePaths: string[]) => {
     const mentions = buildFileAtMentionsText(relativePaths);
     if (mentions) chatInputRef.current?.insertText(mentions);
-    if (isMobile) { setRightPanelOpen(false); setSidebarOpen(false); }
-  }, [isMobile]);
+    if (isMobile) { setRightPanelOpen(false); setSidebarVisible(false); }
+  }, [isMobile, setSidebarVisible]);
 
   const handleFileLineMention = useCallback((relativePath: string, startLine: number, endLine: number) => {
     chatInputRef.current?.insertText(buildFileLineMentionText(relativePath, startLine, endLine));
-    if (isMobile) { setRightPanelOpen(false); setSidebarOpen(false); }
-  }, [isMobile]);
+    if (isMobile) { setRightPanelOpen(false); setSidebarVisible(false); }
+  }, [isMobile, setSidebarVisible]);
 
   const initialSessionId = initialNavigation.sessionId;
   const [activeCwd, setActiveCwd] = useState<string | null>(null);
@@ -823,7 +1032,7 @@ export function AppShell() {
         (selectedSession.projectRoot ?? selectedSession.cwd) ===
         (session.projectRoot ?? session.cwd);
       if (selectedSession.id === session.id && sameProject) {
-        if (isMobile) setSidebarOpen(false);
+        if (dialogMode) setSidebarVisible(false);
         return;
       }
     }
@@ -832,8 +1041,8 @@ export function AppShell() {
     setSessionKey((k) => k + 1);
     setSystemPrompt(null);
     setInitialSessionRestored(true);
-    // On mobile, collapse the overlay drawer so the chat is revealed after pick.
-    if (isMobile && !isRestore) setSidebarOpen(false);
+    // Im Overlay/Drawer schliessen, damit der Chat nach der Auswahl sichtbar ist.
+    if (dialogMode && !isRestore) setSidebarVisible(false);
     if (isRestore) {
       // Suppress the redundant sessionKey bump that would come from the
       // onCwdChange effect firing after setSelectedCwd in the sidebar
@@ -844,7 +1053,7 @@ export function AppShell() {
     if (!isRestore) {
       router.replace(`?session=${encodeURIComponent(session.id)}`, { scroll: false });
     }
-  }, [invalidateWorkspaceRestore, router, isMobile, selectedSession]);
+  }, [invalidateWorkspaceRestore, router, dialogMode, setSidebarVisible, selectedSession]);
 
   const handleNewSession = useCallback((_sessionId: string, cwd: string) => {
     invalidateWorkspaceRestore();
@@ -857,9 +1066,9 @@ export function AppShell() {
     setBranchActiveLeafId(null);
     setSystemPrompt(null);
     setActiveTopPanel(null);
-    if (isMobile) setSidebarOpen(false);
+    if (dialogMode) setSidebarVisible(false);
     router.replace("/", { scroll: false });
-  }, [invalidateWorkspaceRestore, router, isMobile]);
+  }, [invalidateWorkspaceRestore, router, dialogMode, setSidebarVisible]);
 
   /** "Neue Sitzung" der Randleiste: der vorhandene Weg mit dem aktiven cwd. */
   const handleNewSessionFromRail = useCallback(() => {
@@ -1120,9 +1329,9 @@ export function AppShell() {
     });
     setActiveFileTabId(tabId);
     setRightPanelOpen(true);
-    // On mobile the file panel is full-screen; close the drawer so it shows.
-    if (isMobile) setSidebarOpen(false);
-  }, [isMobile]);
+    // Im Overlay/Drawer das Datei-Panel zeigen, indem die Leiste schliesst.
+    if (dialogMode) setSidebarVisible(false);
+  }, [dialogMode, setSidebarVisible]);
 
   const handleOpenLinkedFile = useCallback((filePath: string) => {
     handleOpenFile(filePath, getFileName(filePath), { sourceSessionId: selectedSession?.id ?? null });
@@ -1312,18 +1521,14 @@ export function AppShell() {
   }, [windowTitle]);
 
   const sidebarContent = (
-    <>
-      {/* Auf dem Telefon liegt die Randleiste im Schubfach; auf dem Desktop
-          steht sie ausserhalb der `Group` und diese hier ist `display:none`. */}
-      <AppRail
-        variant="drawer"
-        activeView={activeView}
-        isAdmin={isAdmin}
-        sessionCwd={activeCwd}
-        onNewSession={handleNewSessionFromRail}
-        onSelectView={setActiveView}
-        onOpenSettings={() => setSettingsConfigOpen(true)}
-      />
+    <div
+      className="sidebar-c-shell"
+      ref={sidebarShellRef}
+      tabIndex={-1}
+      role={dialogMode ? "dialog" : undefined}
+      aria-modal={dialogMode ? "true" : undefined}
+      aria-label={dialogMode ? translate("appRail.sidebarLabel") : undefined}
+    >
       <SessionSidebar
         selectedSessionId={selectedSession?.id ?? null}
         optimisticSession={selectedSession}
@@ -1343,27 +1548,15 @@ export function AppShell() {
         onAtMention={handleAtMention}
         onAtMentions={handleAtMentions}
         onBackgroundTaskDone={handleBackgroundTaskDone}
+        sidebarDialog={dialogMode}
+        sidebarVisible={sidebarVisible}
+        onCloseSidebar={() => setSidebarVisible(false)}
       />
-      <div style={{ padding: "0 8px", flexShrink: 0 }}>
-        <OmpUpdateIndicator />
-      </div>
-    </>
+    </div>
   );
 
   return (
     <>
-<style>{`
-      @media (max-width: 640px) {
-        .sidebar-overlay-backdrop.sidebar-mobile-pending {
-          opacity: 0 !important;
-          pointer-events: none !important;
-        }
-        .sidebar-container.sidebar-mobile-pending.sidebar-open {
-          transform: translateX(calc(-100% - env(safe-area-inset-left)));
-          box-shadow: none;
-        }
-      }
-    `}</style>
     <div style={{
       display: "flex",
       width: "100%",
@@ -1373,31 +1566,19 @@ export function AppShell() {
       overflow: "hidden",
       background: "var(--bg)",
     }}>
-      {/* Mobile overlay backdrop */}
+      {/* Overlay-/Drawer-Backdrop; Position, Farbe und Uebergaenge stehen in
+          `globals.css` (Default aus, Overlay/Drawer an). */}
       <div
-        className={`sidebar-overlay-backdrop${mobileSidebarReady ? "" : " sidebar-mobile-pending"}`}
-        onClick={() => setSidebarOpen(false)}
-        style={{
-          position: "fixed",
-          inset: 0,
-          zIndex: 199,
-          background: "color-mix(in srgb, #000 40%, transparent)",
-          opacity: sidebarOpen ? 1 : 0,
-          pointerEvents: sidebarOpen ? "auto" : "none",
-          /* Ein- und Abgang getrennt wie beim Datei-Panel-Backdrop in
-             `globals.css`: 180 ms herein, 140 ms hinaus. 250 ms für eine
-             reine Deckkraftblende standen da wie ein Hänger. */
-          transition: sidebarOpen
-            ? "opacity var(--duration-enter) var(--ease-standard)"
-            : "opacity var(--duration-exit) linear",
-        }}
+        aria-hidden="true"
+        className={`sidebar-overlay-backdrop${dialogMode && sidebarVisible ? " is-open" : ""}${mobileSidebarReady ? "" : " sidebar-mobile-pending"}`}
+        onClick={() => setSidebarVisible(false)}
       />
 
-      {/* Die Randleiste liegt NEBEN der Group, nicht in ihr: sie ist nicht
-          skalierbar. Kein `z-index` (siehe `AppRail.tsx`). */}
+      {/* Die eine Randleiste liegt NEBEN der Group, nicht in ihr: sie ist nicht
+          skalierbar. Kein `z-index` (siehe `AppRail.tsx`); auf dem Telefon
+          blendet CSS sie aus, den Drawer oeffnet der Topbar-Trigger. */}
       <AppRail
-        variant="desktop"
-        sidebarOpen={sidebarOpen}
+        sidebarOpen={sidebarVisible}
         onToggleSidebar={handleSidebarToggle}
         activeView={activeView}
         isAdmin={isAdmin}
@@ -1423,7 +1604,7 @@ export function AppShell() {
         {/* Left sidebar */}
         <Panel
           id={SIDEBAR_PANEL_ID}
-          className={`sidebar-container${sidebarOpen ? " sidebar-open" : " sidebar-closed"}${mobileSidebarReady ? "" : " sidebar-mobile-pending"}`}
+          className={`sidebar-container${sidebarVisible ? " sidebar-open" : " sidebar-closed"}${mobileSidebarReady ? "" : " sidebar-mobile-pending"}`}
           style={{
             /* Der Grund der Leiste ist die dunkle Seite (#08090b); das
                Chat-Panel hebt sich als #121212 ab. */
@@ -1438,7 +1619,7 @@ export function AppShell() {
             overflow: "hidden",
             /* KEIN z-index hier. Die Seitenleiste trage auf dem Desktop keines,
              * und das ist Absicht, nicht Versehen: `position: relative` kommt aus
-             * `.sidebar-container` (globals.css, `@media (min-width: 641px)`),
+             * `.sidebar-container` (globals.css, Default/fixed),
              * und `position` + `z-index` wuerden zusammen einen Stapelkontext
              * erzeugen. Alles, was im Explorer der Seitenleiste liegt — auch
              * `position: fixed` — bliebe darin gefangen, auch wenn es selbst
@@ -1448,8 +1629,8 @@ export function AppShell() {
              * beide nie in derselben Stapelebene lagen. Ohne `z-index` hat die
              * Seitenleiste auf dem Desktop keinen Stapelkontext, das Fenster
              * zaehlt wieder gegen die ganze Seite — und der Resizer liegt wieder
-             * darunter. Auf dem Telefon traegt `.sidebar-container` das
-             * `z-index: 200` im zugehoerigen Media-Query, weil es dort ueber
+             * darunter. Im Overlay und auf dem Telefon traegt `.sidebar-container`
+             * das `z-index: 200` im zugehoerigen Media-Query, weil es dort ueber
              * seinem eigenen Backdrop (199) liegen muss.
              *
              * Dass die Seitenleiste jetzt ein Panel der Bibliothek ist, aendert
@@ -1473,7 +1654,7 @@ export function AppShell() {
             disabled separator, so while the window above it is open the handle
             is not merely hidden (`.overlay-blocked-resizer`) but also gone from
             the tab order and from the keyboard handling. */}
-        {sidebarOpen && (
+        {sidebarMode === "fixed" && sidebarVisible && (
           <Separator
             aria-label={translate("layout.resizeSidebar")}
             className={`panel-resize-handle sidebar-resize-handle${explorerWindowOpen ? " overlay-blocked-resizer" : ""}`}
@@ -1524,6 +1705,7 @@ export function AppShell() {
             haelt den 36px hohen Streifen flach. */}
         <div
           data-topbar-fade={barFade.left && barFade.right ? "both" : barFade.left ? "left" : barFade.right ? "right" : "none"}
+          data-app-topbar="true"
           style={{ position: "relative", flexShrink: 0 }}
         >
         <div data-testid="topbar-scroll" ref={topBarRef} style={{ display: "flex", alignItems: "center", flexShrink: 0, overflowX: "auto", overflowY: "hidden", scrollbarWidth: "none", borderBottom: "1px solid var(--border)", height: `calc(${isMobile ? 44 : 48}px + env(safe-area-inset-top))`, paddingTop: "env(safe-area-inset-top)", background: "var(--bg-panel)" }}>
@@ -1545,7 +1727,7 @@ export function AppShell() {
                 // Seitenleiste war an der linken Ecke nicht mehr zu oeffnen.
                 order: -2,
                 display: "flex", alignItems: "center", justifyContent: "center",
-                width: TOP_BAR_ICON_BUTTON_SIZE, height: TOP_BAR_ICON_BUTTON_SIZE, padding: 0,
+                width: MOBILE_TOP_BAR_ICON_BUTTON_SIZE, height: MOBILE_TOP_BAR_ICON_BUTTON_SIZE, padding: 0,
                 background: "none", border: "none", borderRight: "1px solid var(--border)",
                 color: "var(--text-muted)", cursor: "pointer", flexShrink: 0, transition: HOVER_TRANSITION,
               }}
@@ -1571,13 +1753,16 @@ export function AppShell() {
           {isMobile && (
             <Pressable
                tint
-               onClick={() => setSidebarOpen(true)}
+               onClick={() => setMobileSidebarOpen(true)}
                title={translate("mobileNav.showSidebar")}
                aria-label={translate("mobileNav.showSidebar")}
+               aria-controls="session-sidebar"
+               aria-expanded={mobileSidebarOpen}
+               data-mobile-sidebar-trigger="true"
               style={{
                 order: -2,
                 display: "flex", alignItems: "center", justifyContent: "center",
-                width: TOP_BAR_ICON_BUTTON_SIZE, height: TOP_BAR_ICON_BUTTON_SIZE, padding: 0,
+                width: MOBILE_TOP_BAR_ICON_BUTTON_SIZE, height: MOBILE_TOP_BAR_ICON_BUTTON_SIZE, padding: 0,
                 background: "none", border: "none", borderRight: "1px solid var(--border)",
                 color: "var(--text-muted)", cursor: "pointer", flexShrink: 0, transition: HOVER_TRANSITION,
               }}
