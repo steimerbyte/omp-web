@@ -410,7 +410,32 @@ Theme-Variablen statt Farbwerten, aus demselben Grund wie überall sonst:
 Der heutige Tag trägt zusätzlich einen Glow-Rahmen aus `var(--accent)`
 (`[data-cal-today]`), der in der Monatszelle und in der Kopfzelle der Wochen-
 und Tagesansicht sitzt. Ein 1-px-Ring auf der Zellkante plus ein weicher Schein
-nach außen; nichts bewegt sich, damit Tageszahl und Termine ruhig bleiben.
+nach außen; der Ring selbst bewegt sich nicht, damit Tageszahl und Termine
+ruhig bleiben.
+
+#### Der Wafer folgt dem heutigen Tag
+
+Der weiche Farbverlauf (`.os-wafer`, 420×200, `blur(56px)`) liegt nicht mehr
+fest in der unteren rechten Ecke, sondern **hinter dem heutigen Tag**: seine
+Mitte ist die Mitte der Bounding-Box von `[data-cal-today="true"]`, relativ
+zum Kalender-Container (`waferCenterFor` in
+`components/calendar/calendar-model.ts`). Er hängt als Wrapper `.cal-wafer`
+direkt am Container, nicht in der Zelle, und strahlt deshalb ungeklippt über
+die Zellgrenzen; `pointer-events: none` und `aria-hidden="true"` halten ihn aus
+Zeigern und Accessibility-Baum.
+
+Die Position steht in den CSS-Variablen `--cal-wafer-x`/`--cal-wafer-y` am
+Wrapper (Verschiebung per `translate`, Rotation `rotate: -6deg`), getrennt vom
+`transform: scale()` der Atem-Animation auf dem inneren `.os-wafer`. Ein
+Layout-Effekt misst nach jedem Commit; `ResizeObserver` auf Container und
+heutigem Element, Fenster-`resize` und `scroll` in der Capture-Phase am
+Container stoßen die Messung gebündelt über `requestAnimationFrame` an — der
+Wafer folgt damit Ansichtswechsel (Monat/Woche/Tag), Blättern, Sidebar-Zug,
+Resize, Scrollen und dem Wechsel der Breakpoint-Größe. Steht der heutige Tag
+nicht in der Ansicht (in einen anderen Monat geblättert), blendet der Wrapper
+aus (`opacity: 0`, `data-cal-wafer="hidden"`); beim Zurückblättern erscheint er
+wieder an der Tageszelle. Bei `prefers-reduced-motion: reduce` sind sowohl die
+Positions-Transition als auch das Atmen aus.
 
 #### Die Tagesübersicht
 

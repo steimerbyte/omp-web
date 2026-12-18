@@ -16,6 +16,7 @@ const {
   moveEventToSlot,
   shiftMonth,
   todayDateString,
+  waferCenterFor,
 } = await jiti.import("@/components/calendar/calendar-model.ts");
 
 /** Ein Termin mit Uhrzeit. */
@@ -71,6 +72,57 @@ test("today is the local day, not the UTC day", () => {
   assert.equal(today.slice(0, 4), String(now.getFullYear()));
   assert.equal(Number(today.slice(5, 7)), now.getMonth() + 1);
   assert.equal(Number(today.slice(8, 10)), now.getDate());
+});
+
+// --- Die Position des Kalender-Wafers --------------------------------------------
+
+test("the wafer center is the middle of today relative to the calendar container", () => {
+  const container = { left: 100, top: 40, width: 900, height: 700 };
+  // Eine Zelle irgendwo im Raster, nicht in der ersten Zeile.
+  const today = { left: 460, top: 240, width: 120, height: 96 };
+  assert.deepEqual(waferCenterFor(container, today), { x: 420, y: 248 });
+});
+
+test("the wafer center depends only on the offset between container and today", () => {
+  const container = { left: -30, top: -120, width: 800, height: 600 };
+  const today = { left: 5, top: 42, width: 100, height: 80 };
+  const expected = { x: 5 + 50 - (-30), y: 42 + 40 - (-120) };
+  assert.deepEqual(waferCenterFor(container, today), expected);
+  // Ein Seiten- oder Fensterversatz verschiebt beide Rechtecke gleich: die
+  // relative Mitte bleibt dieselbe.
+  const shiftedContainer = { ...container, left: 170, top: -20 };
+  const shiftedToday = { ...today, left: 205, top: 142 };
+  assert.deepEqual(waferCenterFor(shiftedContainer, shiftedToday), expected);
+});
+
+test("the wafer center stays on the cell edge instead of clamping to the container", () => {
+  // Heute liegt in der fuehrenden Randzelle des Monatsrasters: der Mittelpunkt
+  // darf am Rand (oder davor) liegen, damit der Schein wirklich am Tag sitzt.
+  const container = { left: 20, top: 10, width: 960, height: 720 };
+  const edge = { left: 20, top: 10, width: 137, height: 120 };
+  assert.deepEqual(waferCenterFor(container, edge), { x: 68.5, y: 60 });
+});
+
+test("the container's own scroll offset is added so the absolute wafer stays on the visual today", () => {
+  // Der Wafer sitzt absolut im Scroll-Inhalt des Containers und wandert mit
+  // dessen Scrollposition; die Container-Koordinate muss sie deshalb enthalten.
+  const container = { left: 0, top: 44, width: 390, height: 800 };
+  const today = { left: 168.84375, top: 426.65625, width: 55.71875, height: 104.34375 };
+  const base = waferCenterFor(container, today);
+  assert.deepEqual(
+    waferCenterFor(container, today, { left: 54, top: 12 }),
+    { x: base.x + 54, y: base.y + 12 },
+  );
+});
+
+test("the wafer center is null when today is not rendered or has no box", () => {
+  const container = { left: 0, top: 0, width: 800, height: 600 };
+  assert.equal(waferCenterFor(container, null), null);
+  // Ein Element ohne Layout (0×0, etwa display:none) ist keine Position.
+  assert.equal(waferCenterFor(container, { left: 10, top: 10, width: 0, height: 50 }), null);
+  assert.equal(waferCenterFor(container, { left: 10, top: 10, width: 50, height: 0 }), null);
+  // Auch ein Container ohne Flaeche hat kein Zentrum.
+  assert.equal(waferCenterFor({ left: 0, top: 0, width: 0, height: 0 }, { left: 10, top: 10, width: 50, height: 50 }), null);
 });
 
 // --- Die Tage eines Termins -------------------------------------------------------

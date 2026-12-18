@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Bell, Plus } from "lucide-react";
 import {
   GERMAN_WEEKDAYS_MIN,
@@ -28,6 +28,7 @@ import {
   moveEventToSlot,
   shiftMonth,
   todayDateString,
+  waferCenterFor,
 } from "./calendar/calendar-model";
 import { useCalendar, type CalendarEventInput } from "@/hooks/useCalendar";
 import { useCalendarReminders } from "@/hooks/useCalendarReminders";
@@ -176,6 +177,115 @@ export function CalendarView() {
   const dayListTrigger = useRef<HTMLElement | null>(null);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
+
+  /**
+   * Der Kalender-Wafer.
+   *
+   * ### Warum er dem heutigen Tag folgt
+   *
+   * Der weiche Farbverlauf liegt nicht an einer festen Ecke, sondern hinter
+   * dem heutigen Tag: seine Mitte ist die Mitte der Bounding-Box von
+   * `[data-cal-today="true"]`, relativ zum Kalender-Container gerechnet
+   * (`waferCenterFor`). Groesse (420×200), Blur und Verlauf bleiben die des
+   * `.os-wafer`; er haengt als eigenes Element am Container und nicht in der
+   * Tageszelle, damit er ungeklippt ueber die Zellgrenzen strahlen kann.
+   *
+   * ### Warum die Position direkt am DOM steht
+   *
+   * Ein Resize waehrend eines Sidebar-Zugs oder ein Scroll-Frame wuerde mit
+   * React-State den ganzen Kalender (42 Monatszellen samt Terminen) pro Frame
+   * neu rendern. Die Messung schreibt deshalb nur die CSS-Variablen
+   * `--cal-wafer-x`/`--cal-wafer-y` und das Sichtbarkeits-Attribut am Wrapper.
+   *
+   * Der Layout-Effekt misst nach jedem Commit (Ansichtswechsel, Anker,
+   * Termine, Hinweiszeile); `ResizeObserver` auf Container und heutigem
+   * Element, Fenster-Resize und Scroll-Ereignisse der inneren Scroller
+   * stossen die Messung ueber `requestAnimationFrame` an, damit mehrere
+   * Ereignisse im selben Frame nur eine Messung kosten. Die Schreibzugriffe
+   * aendern weder Groesse noch Layout von Container oder Tageszelle — daraus
+   * entsteht keine Resize-Schleife.
+   *
+   * Steht der heutige Tag nicht in der aktuellen Ansicht (in einen anderen
+   * Monat geblaettert), wird der Wrapper ausgeblendet
+   * (`data-cal-wafer="hidden"`): ein Glow an der zuletzt gemessenen Stelle
+   * wuerde einen Tag markieren, der gar nicht auf dem Schirm steht.
+   */
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const waferRef = useRef<HTMLSpanElement | null>(null);
+  const waferObserverRef = useRef<ResizeObserver | null>(null);
+  const observedTodayRef = useRef<Element | null>(null);
+  const waferReadyRef = useRef(false);
+
+  const placeWafer = useCallback(() => {
+    const container = containerRef.current;
+    const wafer = waferRef.current;
+    if (!container || !wafer) return;
+    const today = container.querySelector<HTMLElement>('[data-cal-today="true"]');
+    const observer = waferObserverRef.current;
+    if (observer && observedTodayRef.current !== today) {
+      if (observedTodayRef.current) observer.unobserve(observedTodayRef.current);
+      if (today) observer.observe(today);
+      observedTodayRef.current = today;
+    }
+    const center = waferCenterFor(
+      container.getBoundingClientRect(),
+      today ? today.getBoundingClientRect() : null,
+      // Ein Test-Harness ohne Layout kennt `scrollLeft` nicht (`undefined`);
+      // im Browser ist beides immer eine Zahl.
+      { left: container.scrollLeft || 0, top: container.scrollTop || 0 },
+    );
+    if (!center) {
+      wafer.dataset.calWafer = "hidden";
+      return;
+    }
+    wafer.style.setProperty("--cal-wafer-x", `${center.x}px`);
+    wafer.style.setProperty("--cal-wafer-y", `${center.y}px`);
+    wafer.dataset.calWafer = "visible";
+    if (!waferReadyRef.current) {
+      waferReadyRef.current = true;
+      // Die erste Messung steht vor dem ersten Malen. Erst ab dem naechsten
+      // Frame duerfen Positionswechsel gleiten, sonst floege der Wafer beim
+      // Oeffnen von der linken oberen Ecke zu seinem Tag.
+      requestAnimationFrame(() => {
+        wafer.dataset.calWaferReady = "true";
+      });
+    }
+  }, []);
+
+  useLayoutEffect(() => {
+    placeWafer();
+  });
+
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+    let frame: number | null = null;
+    const schedule = () => {
+      if (frame !== null) return;
+      frame = requestAnimationFrame(() => {
+        frame = null;
+        placeWafer();
+      });
+    };
+    const observer = typeof ResizeObserver === "function" ? new ResizeObserver(schedule) : null;
+    waferObserverRef.current = observer;
+    observer?.observe(container);
+    placeWafer();
+    window.addEventListener("resize", schedule);
+    window.addEventListener("orientationchange", schedule);
+    // `scroll` blubbert nicht; in der Capture-Phase erreicht der Listener
+    // auch die inneren Scroller (Monatsraster waagerecht, Stundenplan).
+    container.addEventListener("scroll", schedule, true);
+    return () => {
+      if (frame !== null) cancelAnimationFrame(frame);
+      observer?.disconnect();
+      waferObserverRef.current = null;
+      observedTodayRef.current = null;
+      window.removeEventListener("resize", schedule);
+      window.removeEventListener("orientationchange", schedule);
+      container.removeEventListener("scroll", schedule, true);
+    };
+  }, [placeWafer]);
 
   /**
    * Der Fehler des offenen Dialogs.
@@ -383,6 +493,11 @@ export function CalendarView() {
   const toolbar = (
     <header
       style={{
+        position: "relative",
+        // Die Kopfzeile liegt als Inhalt ueber dem Wafer (z-index 0); sie hat
+        // keine eigene Flaeche, der Verlauf bleibt hinter Text und Knoepfen
+        // sichtbar.
+        zIndex: 2,
         display: "flex",
         flexWrap: "wrap",
         alignItems: "center",
@@ -623,6 +738,8 @@ export function CalendarView() {
 
   return (
     <div
+      ref={containerRef}
+      data-cal-root="true"
       style={{
         display: "flex",
         flexDirection: "column",
@@ -636,6 +753,11 @@ export function CalendarView() {
         overflow: "hidden",
         color: "var(--text)",
         position: "relative",
+        // Eigener Stacking-Kontext: der Wafer liegt auf Ebene 0 ueber den
+        // Zellflaechen, aber unter allen Inhalten (z-index 1+) und unter der
+        // Kopfzeile (z-index 2). Fremde Ebenen ausserhalb koennen ihn nicht
+        // ueberlagern.
+        isolation: "isolate",
       }}
     >
       {toolbar}
@@ -645,6 +767,8 @@ export function CalendarView() {
           role="status"
           className="os-num"
           style={{
+            position: "relative",
+            zIndex: 2,
             padding: "5px 20px",
             fontFamily: "var(--font-mono)",
             fontSize: 10,
@@ -739,13 +863,24 @@ export function CalendarView() {
         />
       ) : null}
 
-      {/* Der eine Wafer des Bildschirms: gedimmtes Licht an der Rasterkante,
-          kein Hero. `pointer-events: none` haelt Ziehen und Klicken frei. */}
+      {/* Der eine Wafer des Bildschirms: gedimmtes Licht hinter dem heutigen
+          Tag. Der Wrapper traegt Position, Rotation und Sichtbarkeit
+          (`.cal-wafer`, `--cal-wafer-x`/`--cal-wafer-y`), das innere
+          `.os-wafer` behaelt Verlauf, Groesse und das Atmen. `aria-hidden`
+          und `pointer-events: none` halten den Schein aus Baum und Zeigern. */}
       <span
+        ref={waferRef}
         aria-hidden="true"
-        className="os-wafer"
-        style={{ width: 420, height: 200, right: -80, bottom: 32, transform: "rotate(-6deg)" }}
-      />
+        className="cal-wafer"
+        data-cal-wafer="hidden"
+        style={{ width: 420, height: 200 }}
+      >
+        <span
+          aria-hidden="true"
+          className="os-wafer"
+          style={{ inset: 0, width: "100%", height: "100%" }}
+        />
+      </span>
     </div>
   );
 }
@@ -1014,6 +1149,10 @@ function MonthGrid({
           {/* Die Wochentagskopfzeile — Montag zuerst. */}
           <div
             style={{
+              // Ueber dem Wafer, wie die Tageszahlen: der Schein soll hinter
+              // der Schrift liegen, nicht darueber.
+              position: "relative",
+              zIndex: 1,
               display: "grid",
               // `minmax(0, 1fr)` statt `1fr`: `1fr` ist `minmax(auto, 1fr)`,
               // und `auto` ist die Mindestbreite des Inhalts — die Wochentage
@@ -1515,7 +1654,10 @@ function TimeGrid({
 
           {/* Die Stundenskala. */}
           <div style={{ display: "grid", gridTemplateColumns: `${axisWidth}px repeat(${days.length}, ${columnTemplate})`, flex: 1, minHeight: HOUR_HEIGHT * (MINUTES_PER_DAY / 60) }}>
-        <div>
+        {/* Skala und Tagesspalten liegen ueber dem Wafer (z-index 0): Stunden-
+            zahlen, Linien und Terminbloecke bleiben lesbar, waehrend der Schein
+            durch die transparenten Zellen dahinter sichtbar bleibt. */}
+        <div style={{ position: "relative", zIndex: 1 }}>
           {Array.from({ length: MINUTES_PER_DAY / 60 }, (_, hour) => (
             <div
               key={hour}
@@ -1545,6 +1687,7 @@ function TimeGrid({
             style={{
               borderRight: "1px solid var(--border)",
               position: "relative",
+              zIndex: 1,
               background: weekdayIndex(date) >= 5 ? WEEKEND_BG : "none",
             }}
           >
@@ -1640,6 +1783,8 @@ function TimeGrid({
       {events.length === 0 ? (
         <div
           style={{
+            position: "relative",
+            zIndex: 1,
             padding: "24px",
             textAlign: "center",
             color: "var(--text-dim)",

@@ -48,6 +48,58 @@ export function todayDateString(): string {
   return `${now.getFullYear()}-${month}-${day}`;
 }
 
+/** Die vier Zahlen eines Rechtecks, die die Wafer-Rechnung braucht; `DOMRect` passt hinein. */
+export interface WaferRect {
+  left: number;
+  top: number;
+  width: number;
+  height: number;
+}
+
+/** Die Scrollposition des Kalender-Containers (eigene Scrollbalken). */
+export interface WaferScroll {
+  left: number;
+  top: number;
+}
+
+/**
+ * Die Mitte des Kalender-Wafers, relativ zur linken oberen Ecke des
+ * Kalender-Containers.
+ *
+ * Beide Rechtecke sind `getBoundingClientRect()`-Werte im selben
+ * Viewport-Koordinatensystem; die Differenz der Mittelpunkte hebt damit
+ * Seitenversatz und Scrollposition von selbst auf. Der Wafer wird nicht auf
+ * die Tageszelle geklemmt: sein Mittelpunkt ist die Mitte des heutigen Tages,
+ * auch wenn die Zelle am Rand des Rasters oder der sichtbare Teil des
+ * Kalenders liegt.
+ *
+ * `scroll` ist die eigene Scrollposition des Containers. Ein absolut
+ * positioniertes Kind sitzt im Scroll-Inhalt des Containers und wandert mit
+ * dessen `scrollLeft`/`scrollTop` mit, waehrend `getBoundingClientRect()` des
+ * Containers unveraendert bleibt. Ohne diesen Anteil sitzt der Wafer um genau
+ * die Scrollstrecke neben dem Tag, sobald der Container selbst scrollt — auf
+ * dem Telefon sichtbar, wenn ein fokussierter Reiter den versteckten
+ * Ueberlauf der Kopfzeile zur Seite schiebt.
+ *
+ * `null` heisst: der heutige Tag ist in der aktuellen Ansicht nicht
+ * gerendert (etwa in einen anderen Monat geblaettert) oder hat keine Flaeche
+ * (0×0, z. B. ausgeblendet). Ein Glow an der zuletzt gemessenen Stelle waere
+ * dann ein Verweis auf einen Tag, der nicht auf dem Schirm steht.
+ */
+export function waferCenterFor(
+  container: WaferRect,
+  today: WaferRect | null,
+  scroll: WaferScroll = { left: 0, top: 0 },
+): { x: number; y: number } | null {
+  if (!today) return null;
+  if (!(container.width > 0 && container.height > 0)) return null;
+  if (!(today.width > 0 && today.height > 0)) return null;
+  return {
+    x: today.left + today.width / 2 - container.left + scroll.left,
+    y: today.top + today.height / 2 - container.top + scroll.top,
+  };
+}
+
 /**
  * Der erste Tag des Monats, der `delta` Monate von `anchor` entfernt liegt.
  *

@@ -96,7 +96,30 @@ globalThis.document = win.document;
 globalThis.navigator = fakeNavigator;
 globalThis.requestAnimationFrame = (cb) => setTimeout(() => cb(Date.now()), 16);
 globalThis.cancelAnimationFrame = (id) => clearTimeout(id);
-globalThis.ResizeObserver = class { observe() {} unobserve() {} disconnect() {} };
+/**
+ * Die ResizeObserver, die waehrend eines Mounts angelegt wurden.
+ *
+ * Der Kalender-Wafer haengt an der Rueckmeldung des Beobachters auf Container
+ * und heutigem Tag; der Wafer-Test stoesst sie von Hand an, weil linkedom
+ * kein Layout und damit keine echten Groessenaenderungen kennt.
+ */
+const resizeObservers = [];
+globalThis.ResizeObserver = class {
+  constructor(callback) {
+    this.callback = callback;
+    this.targets = [];
+    resizeObservers.push(this);
+  }
+  observe(target) {
+    if (!this.targets.includes(target)) this.targets.push(target);
+  }
+  unobserve(target) {
+    this.targets = this.targets.filter((entry) => entry !== target);
+  }
+  disconnect() {
+    this.targets = [];
+  }
+};
 globalThis.MutationObserver = class { observe() {} disconnect() {} takeRecords() { return []; } };
 globalThis.IntersectionObserver = class { observe() {} unobserve() {} disconnect() {} };
 for (const [name, value] of Object.entries(linkedom)) {
@@ -217,6 +240,7 @@ const { act } = await import("react");
 
 async function mount() {
   requests.length = 0;
+  resizeObservers.length = 0;
   win.document.body.innerHTML = "";
   const container = win.document.createElement("div");
   win.document.body.appendChild(container);
@@ -831,6 +855,146 @@ test("die Wochenansicht markiert den heutigen Tag in der Kopfzeile, nicht in der
   assert.ok(marked[0].textContent.startsWith(`${today.getDate()}.`), "die markierte Kopfzelle zeigt nicht den heutigen Tag");
 
   await act(async () => { root.unmount(); });
+});
+
+// --------------------------------- Der Wafer hinter dem heutigen Tag ---------
+
+/**
+ * Gibt dem Kalender im Test ein messbares Layout.
+ *
+ * linkedom rechnet kein Layout — jedes Rechteck ist 0×0, und der Wafer wuerde
+ * (richtig) ausblenden. Fuer diesen Test bekommt der Container ein festes
+ * Rechteck und `[data-cal-today]` das Rechteck aus `layout.today`; alle
+ * anderen Elemente bleiben bei 0×0.
+ */
+async function withWaferLayout(layout, run) {
+  const proto = win.Element.prototype;
+  const original = proto.getBoundingClientRect;
+  const box = (rect) => ({
+    left: rect.left,
+    top: rect.top,
+    right: rect.left + rect.width,
+    bottom: rect.top + rect.height,
+    width: rect.width,
+    height: rect.height,
+    x: rect.left,
+    y: rect.top,
+    toJSON() { return this; },
+  });
+  const empty = box({ left: 0, top: 0, width: 0, height: 0 });
+  proto.getBoundingClientRect = function getBoundingClientRect() {
+    if (this.getAttribute?.("data-cal-root") === "true") return box(layout.container);
+    if (this.getAttribute?.("data-cal-today") === "true") return layout.today ? box(layout.today) : empty;
+    return empty;
+  };
+  try {
+    return await run();
+  } finally {
+    proto.getBoundingClientRect = original;
+  }
+}
+
+test("der Wafer sitzt hinter dem heutigen Tag, folgt Ansicht und Layout und blendet ohne heutigen Tag aus", async () => {
+  const layout = {
+    container: { left: 100, top: 40, width: 1000, height: 720 },
+    // Monatszelle in der dritten Spalte, zweiten Zeile.
+    today: { left: 100 + 2 * 140 + 10, top: 40 + 70 + 1 * 110 + 12, width: 140, height: 110 },
+  };
+  const centerOf = (rect) => ({
+    x: rect.left + rect.width / 2 - layout.container.left,
+    y: rect.top + rect.height / 2 - layout.container.top,
+  });
+  const monthRect = layout.today;
+  const monthCenter = centerOf(monthRect);
+
+  await withWaferLayout(layout, async () => {
+    const { root } = await mount();
+    try {
+      const rootEl = win.document.querySelector("[data-cal-root]");
+      assert.ok(rootEl, "der Kalender-Container fehlt");
+      const wafer = [...rootEl.children].find((child) => child.classList.contains("cal-wafer"));
+      assert.ok(wafer, "der Kalender-Wafer fehlt");
+      const glow = wafer.querySelector(".os-wafer");
+      assert.ok(glow, "der weiche Gradient (.os-wafer) fehlt im Wafer");
+      assert.equal(wafer.getAttribute("aria-hidden"), "true", "der Wafer ist nicht aus dem Accessibility-Baum genommen");
+      assert.equal(glow.getAttribute("aria-hidden"), "true");
+      // Grundform und Groesse bleiben die des bisherigen Wafers; der Wrapper
+      // sitzt direkt am Container und nicht in einer Zelle — kein Clipping.
+      assert.equal(wafer.style.width, "420px", "die Breite des Wafers hat sich geaendert");
+      assert.equal(wafer.style.height, "200px", "die Hoehe des Wafers hat sich geaendert");
+      assert.equal(wafer.parentElement, rootEl, "der Wafer haengt nicht direkt am Kalender-Container");
+      assert.equal(wafer.closest("[data-cal-today]"), null, "der Wafer steckt in der Tageszelle");
+      assert.equal(wafer.closest("[data-cal-cell]"), null, "der Wafer steckt in einer Monatszelle");
+      assert.equal(wafer.closest("[data-cal-dayhead]"), null, "der Wafer steckt im Tageskopf");
+
+      assert.equal(wafer.getAttribute("data-cal-wafer"), "visible", "der Wafer ist trotz heutigem Tag unsichtbar");
+      assert.equal(wafer.getAttribute("data-cal-wafer-ready"), "true", "die Transition ist nicht nach der ersten Messung freigeschaltet");
+      assert.equal(wafer.style.getPropertyValue("--cal-wafer-x"), `${monthCenter.x}px`, "der Wafer sitzt nicht auf der Monatszelle");
+      assert.equal(wafer.style.getPropertyValue("--cal-wafer-y"), `${monthCenter.y}px`);
+
+      // Wochenansicht: der heutige Tag wandert in die Kopfzelle — der Wafer folgt.
+      const headerRect = { left: 100 + 56 + 3 * 130, top: 40 + 64, width: 130, height: 34 };
+      layout.today = headerRect;
+      await act(async () => { buttonWith(deMessages["calendar.week"]).click(); });
+      await act(async () => { await new Promise((r) => setTimeout(r, 60)); });
+      const headerMarked = win.document.querySelector("[data-cal-today]");
+      assert.ok(headerMarked, "die Wochenansicht markiert den heutigen Tag nicht");
+      assert.equal(headerMarked.getAttribute("data-cal-dayhead"), "true");
+      const headerCenter = centerOf(headerRect);
+      assert.notDeepEqual(headerCenter, monthCenter, "der Test misst in beiden Ansichten dieselbe Stelle");
+      assert.equal(wafer.style.getPropertyValue("--cal-wafer-x"), `${headerCenter.x}px`, "der Wafer folgt dem Wechsel in die Wochenansicht nicht");
+      assert.equal(wafer.style.getPropertyValue("--cal-wafer-y"), `${headerCenter.y}px`);
+      assert.equal(wafer.getAttribute("data-cal-wafer"), "visible");
+
+      // Layout-Aenderung (Sidebar-Zug, schmaleres Panel): der ResizeObserver
+      // des Containers stoesst eine neue Messung an.
+      const movedRect = { ...headerRect, left: headerRect.left + 37, top: headerRect.top + 12 };
+      layout.today = movedRect;
+      const observer = resizeObservers.find((entry) => entry.targets.includes(rootEl));
+      assert.ok(observer, "kein ResizeObserver fuer den Kalender-Container");
+      await act(async () => {
+        observer.callback([]);
+        await new Promise((r) => setTimeout(r, 40));
+      });
+      const movedCenter = centerOf(movedRect);
+      assert.equal(wafer.style.getPropertyValue("--cal-wafer-x"), `${movedCenter.x}px`, "der ResizeObserver bewegt den Wafer nicht");
+      assert.equal(wafer.style.getPropertyValue("--cal-wafer-y"), `${movedCenter.y}px`);
+
+      // Fenster-Resize: derselbe Weg ueber den resize-Listener.
+      const resizedRect = { ...movedRect, left: movedRect.left - 25, top: movedRect.top + 18 };
+      layout.today = resizedRect;
+      await act(async () => {
+        win.dispatchEvent(new win.Event("resize"));
+        await new Promise((r) => setTimeout(r, 40));
+      });
+      const resizedCenter = centerOf(resizedRect);
+      assert.equal(wafer.style.getPropertyValue("--cal-wafer-x"), `${resizedCenter.x}px`, "der resize-Listener bewegt den Wafer nicht");
+      assert.equal(wafer.style.getPropertyValue("--cal-wafer-y"), `${resizedCenter.y}px`);
+
+      // Monatsansicht, dann zwei Monate weiter: heute steht in keinem Raster
+      // mehr. Der Wafer blendet aus statt an der alten Stelle weiterzuleuchten.
+      await act(async () => { buttonWith(deMessages["calendar.month"]).click(); });
+      await act(async () => { await new Promise((r) => setTimeout(r, 60)); });
+      const nextLabel = deMessages["calendar.next"];
+      await act(async () => { win.document.querySelector(`button[aria-label="${nextLabel}"]`).click(); });
+      await act(async () => { await new Promise((r) => setTimeout(r, 40)); });
+      await act(async () => { win.document.querySelector(`button[aria-label="${nextLabel}"]`).click(); });
+      await act(async () => { await new Promise((r) => setTimeout(r, 60)); });
+      assert.equal(win.document.querySelectorAll("[data-cal-today]").length, 0, "der Test ist nicht in einem Raster ohne heutigen Tag");
+      assert.equal(wafer.getAttribute("data-cal-wafer"), "hidden", "der Wafer leuchtet weiter, obwohl der heutige Tag nicht gerendert ist");
+
+      // "Heute" holt den Tag zurueck — und der Wafer steht wieder auf ihm.
+      layout.today = monthRect;
+      await act(async () => { buttonWith(deMessages["calendar.today"]).click(); });
+      await act(async () => { await new Promise((r) => setTimeout(r, 60)); });
+      assert.equal(win.document.querySelectorAll("[data-cal-today]").length, 1, "der Heute-Knopf zeigt den heutigen Tag nicht");
+      assert.equal(wafer.getAttribute("data-cal-wafer"), "visible", "der Wafer kommt mit dem heutigen Tag nicht zurueck");
+      assert.equal(wafer.style.getPropertyValue("--cal-wafer-x"), `${monthCenter.x}px`);
+      assert.equal(wafer.style.getPropertyValue("--cal-wafer-y"), `${monthCenter.y}px`);
+    } finally {
+      await act(async () => { root.unmount(); });
+    }
+  });
 });
 
 // ------------------------- Uhrzeit im Dialog, aus jeder Ansicht heraus --

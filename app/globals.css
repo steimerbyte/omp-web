@@ -2761,6 +2761,38 @@ html[data-omp-animations="off"] .omp-thinking-dot.is-live {
   50% { transform: scale(1.06); opacity: 0.2; }
 }
 
+/* Der Kalender-Wafer folgt dem heutigen Tag.
+ *
+ * `--cal-wafer-x`/`--cal-wafer-y` sind die Mitte des heutigen Elements relativ
+ * zum Kalender-Container; `translate` setzt die linke obere Ecke dorthin und
+ * zieht die halbe eigene Groesse ab, sodass der Mittelpunkt dort liegt.
+ * `translate` und `rotate` sind eigene Eigenschaften, weil `os-wafer-breathe`
+ * auf dem inneren `.os-wafer` `transform: scale()` animiert und eine
+ * Verschiebung im selben `transform` jeden Frame ueberschrieben wuerde.
+ * `opacity: 0` blendet den Wrapper aus, wenn der heutige Tag nicht gerendert
+ * ist (in einen anderen Monat geblaettert); die Animation des inneren
+ * `.os-wafer` bleibt davon unberuehrt. Die Transition steht nur am
+ * `data-cal-wafer-ready`-Zustand, damit die erste Messung vor dem ersten
+ * Malen nicht von der linken oberen Ecke zum Tag fliegt. */
+.cal-wafer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 0;
+  pointer-events: none;
+  translate: calc(var(--cal-wafer-x, 0px) - 50%) calc(var(--cal-wafer-y, 0px) - 50%);
+  rotate: -6deg;
+  opacity: 0;
+}
+.cal-wafer[data-cal-wafer="visible"] {
+  opacity: 1;
+}
+.cal-wafer[data-cal-wafer-ready="true"] {
+  transition:
+    translate var(--duration-enter) var(--ease-emphasized),
+    opacity var(--duration-enter) var(--ease-standard);
+}
+
 .os-btn-primary {
   position: relative;
   display: inline-flex;
@@ -2819,6 +2851,7 @@ html[data-omp-animations="off"] .omp-thinking-dot.is-live {
   .os-live-dot {
     animation: none;
   }
+  .cal-wafer[data-cal-wafer-ready="true"],
   .os-corner-ticks::after {
     transition: none;
   }

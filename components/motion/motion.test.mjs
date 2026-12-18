@@ -1031,6 +1031,34 @@ test("Keine Komponente tippt eine Uebergangszeit ab", () => {
   }
 });
 
+test("Der Kalender-Wafer bewegt sich nur ueber Tokens und steht bei reduzierter Bewegung still", () => {
+  const css = stripComments(readFileSync(new URL("../../app/globals.css", import.meta.url), "utf8"));
+  const wafer = cssRuleBody(css, ".cal-wafer {");
+  assert.ok(wafer, ".cal-wafer fehlt in globals.css");
+  assert.match(wafer, /position:\s*absolute/);
+  assert.match(wafer, /pointer-events:\s*none/);
+  assert.match(wafer, /opacity:\s*0/, "der Wafer startet sichtbar, obwohl der heutige Tag fehlen kann");
+  assert.match(wafer, /translate:\s*calc\(var\(--cal-wafer-x, 0px\) - 50%\)/, "der Wafer wird nicht auf seine eigene Mitte bezogen");
+  const transition = cssRuleBody(css, '.cal-wafer[data-cal-wafer-ready="true"]');
+  assert.ok(transition, "die Transition des Wafers fehlt");
+  assert.doesNotMatch(transition, /cubic-bezier|\d+m?s\b/, "feste Dauer oder Kurve am Kalender-Wafer");
+  assert.match(transition, /translate\s+var\(--duration-enter\)\s+var\(--ease-emphasized\)/);
+
+  // Bei reduzierter Bewegung stehen sowohl die Positions-Transition als auch
+  // das Atmen des inneren .os-wafer still.
+  const reducedBlocks = atRuleBodies(css, "@media (prefers-reduced-motion: reduce)");
+  const waferReduced = reducedBlocks
+    .map((block) => cssRuleBody(block, '.cal-wafer[data-cal-wafer-ready="true"]'))
+    .filter((body) => body !== null);
+  assert.ok(waferReduced.length > 0, "keine reduced-motion-Regel fuer den Kalender-Wafer");
+  for (const rule of waferReduced) assert.match(rule, /transition:\s*none/);
+  const glowReduced = reducedBlocks
+    .map((block) => cssRuleBody(block, ".os-wafer"))
+    .filter((body) => body !== null);
+  assert.ok(glowReduced.length > 0, "keine reduced-motion-Regel fuer .os-wafer");
+  for (const rule of glowReduced) assert.match(rule, /animation:\s*none/);
+});
+
 test("Der Sweep laeuft auf der Standardkurve", () => {
   // Nicht der Quelltext, sondern die zurueckgegebene Transition: der Hook
   // rendert wirklich, und was er liefert, ist der Vertrag.
