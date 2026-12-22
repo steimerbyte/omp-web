@@ -169,7 +169,7 @@ const ghostButton = {
   whiteSpace: "nowrap" as const,
 } as const;
 
-/** Der Primaerknopf: Akzentplatte mit Tastenkontrast, Radius 6. */
+/** Der Primaerknopf: Akzentplatte mit Tastenkontrast, Kontrollradius. */
 const primaryPlate = {
   display: "inline-flex",
   alignItems: "center",
@@ -181,9 +181,9 @@ const primaryPlate = {
   fontWeight: 600,
   fontFamily: "var(--font-body, inherit)",
   cursor: "pointer",
-  border: "1px solid var(--accent)",
-  background: "var(--accent)",
-  color: "var(--accent-fg)",
+  border: "1px solid var(--plate)",
+  background: "var(--plate)",
+  color: "var(--plate-ink)",
   borderRadius: "var(--radius-control)",
   whiteSpace: "nowrap" as const,
 } as const;
@@ -211,7 +211,7 @@ const menuItemStyle = {
   fontWeight: 500,
   textAlign: "left" as const,
   cursor: "pointer",
-  borderRadius: 4,
+  borderRadius: "var(--radius-control)",
   whiteSpace: "nowrap" as const,
 } as const;
 
@@ -360,7 +360,7 @@ export function ScheduledTasksView({ onOpenSession }: {
           flexShrink: 0,
         }}
       >
-        <h1 className="atelier-page-title">{t("scheduled.title")}</h1>
+        <h1 className="omp-page-title">{t("scheduled.title")}</h1>
         <button
           type="button"
           onClick={() => { setActionError(null); setDialog({ mode: "create" }); }}
@@ -397,10 +397,10 @@ export function ScheduledTasksView({ onOpenSession }: {
             </button>
           </div>
         ) : list === null ? (
-          <p className="atelier-meta" style={{ margin: 0 }}>{t("scheduled.loading")}</p>
+          <p className="omp-meta" style={{ margin: 0 }}>{t("scheduled.loading")}</p>
         ) : list.length === 0 ? (
           <div
-            className="atelier-card"
+            className="omp-card"
             style={{
               display: "flex",
               flexDirection: "column",
@@ -413,7 +413,7 @@ export function ScheduledTasksView({ onOpenSession }: {
               width: "100%",
             }}
           >
-            <p style={{ margin: 0, fontFamily: "var(--font-serif)", fontSize: 22, fontWeight: 500, lineHeight: 1.2 }}>
+            <p style={{ margin: 0, fontFamily: "var(--font-display)", fontSize: 22, fontWeight: 600, letterSpacing: "-0.01em", lineHeight: 1.2 }}>
               {t("scheduled.empty")}
             </p>
             <p style={{ margin: 0, fontSize: 13.5, color: "var(--text-muted)", maxWidth: "56ch", lineHeight: 1.6 }}>
@@ -473,7 +473,7 @@ export function ScheduledTasksView({ onOpenSession }: {
   );
 }
 
-/** Eine Aufgabe als Papierkarte mit einer Aktionsreihe. */
+/** Eine Aufgabe als Aufgabenkarte mit einer Aktionsreihe. */
 function TaskRow({ task, nowMs, onToggle, onEdit, onRunNow, onDelete, running, runError, runCwd, onOpenSession }: {
   task: ScheduledTaskView;
   nowMs: number;
@@ -517,7 +517,7 @@ function TaskRow({ task, nowMs, onToggle, onEdit, onRunNow, onDelete, running, r
   return (
     <li style={{ listStyle: "none" }}>
       <article
-        className="atelier-card"
+        className="omp-card"
         data-scheduled-task={task.id}
         style={{
           position: "relative",
@@ -531,7 +531,7 @@ function TaskRow({ task, nowMs, onToggle, onEdit, onRunNow, onDelete, running, r
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", minWidth: 0 }}>
-          <h2 style={{ margin: 0, minWidth: 0, fontFamily: "var(--font-serif)", fontSize: 19, fontWeight: 500, lineHeight: 1.2, color: "var(--text)", overflowWrap: "anywhere" }}>
+          <h2 style={{ margin: 0, minWidth: 0, fontFamily: "var(--font-display)", fontSize: 19, fontWeight: 600, letterSpacing: "-0.01em", lineHeight: 1.2, color: "var(--text)", overflowWrap: "anywhere" }}>
             {task.name}
           </h2>
           {!task.enabled ? (
@@ -1009,7 +1009,7 @@ function TaskDialog({ task, busy, error, onCancel, onSave, onDelete, home, folde
           style={{ display: "flex", flexDirection: "column", minHeight: 0, flex: "1 1 auto" }}
         >
           <DialogHeader style={{ flexShrink: 0 }}>
-            <DialogTitle style={{ fontFamily: "var(--font-serif)", fontSize: 20, fontWeight: 500, lineHeight: 1.2, color: "var(--text)" }}>
+            <DialogTitle style={{ fontFamily: "var(--font-display)", fontSize: 20, fontWeight: 600, letterSpacing: "-0.01em", lineHeight: 1.2, color: "var(--text)" }}>
               {task ? t("scheduled.editTask") : t("scheduled.newTask")}
             </DialogTitle>
             <DialogDescription style={{ fontSize: 12.5, lineHeight: 1.5, color: "var(--text-muted)" }}>

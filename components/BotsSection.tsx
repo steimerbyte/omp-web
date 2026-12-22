@@ -21,7 +21,7 @@ import { createBot, deleteBot, updateBot, useBots } from "@/hooks/useBots";
 import { formatRelativeTime } from "@/lib/i18n/format";
 import type { BotView } from "@/lib/bots";
 import type { SessionInfo } from "@/lib/types";
-import styles from "./AtelierSidebarExplorer.module.css";
+import styles from "./SidebarExplorer.module.css";
 
 /**
  * Die Bots im Panel: eine Persoenlichkeit pro Zeile, ihre Chats darunter.
@@ -95,7 +95,7 @@ const secondaryButton = {
   borderRadius: "var(--radius-control)",
 } as const;
 
-/** Die eine Bestaetigung des Dialogs: weisse Platte, Tinte. */
+/** Die eine Bestaetigung des Dialogs: Noctalia-Primaerplatte, Tinte. */
 const primaryButtonStyle = {
   height: 30,
   padding: "0 14px",
@@ -104,8 +104,6 @@ const primaryButtonStyle = {
   fontFamily: "var(--font-body, inherit)",
   cursor: "pointer",
   border: "none",
-  background: "var(--text)",
-  color: "var(--bg)",
   borderRadius: "var(--radius-control)",
 } as const;
 
@@ -119,7 +117,7 @@ const dangerButton = {
 
 const dialogPanel = {
   background: "var(--bg-panel)",
-  border: "1px solid var(--border-strong)",
+  border: "1px solid var(--border)",
   color: "var(--text)",
   width: "calc(100% - 32px)",
   maxHeight: "calc(100dvh - 32px)",
@@ -203,7 +201,7 @@ export function BotsSection({ sessions, onSelectSession, onNewSession, stickyHea
           onClick={() => setDialog({ kind: "create" })}
           title={t("bots.new")}
           aria-label={t("bots.new")}
-          className="sidebar-icon-button os-corner-ticks"
+          className="sidebar-icon-button"
           style={{
             display: "flex",
             alignItems: "center",
@@ -213,7 +211,7 @@ export function BotsSection({ sessions, onSelectSession, onNewSession, stickyHea
             boxSizing: "content-box",
             padding: 0,
             border: "1px solid var(--border)",
-            borderRadius: 0,
+            borderRadius: "var(--radius-control)",
             background: "transparent",
             color: "var(--text-muted)",
             cursor: "pointer",
@@ -445,7 +443,7 @@ function BotFormDialog({ bot, onClose }: { bot: BotView | null; onClose: () => v
       <DialogContent layer={300} showCloseButton={false} style={{ ...dialogPanel, maxWidth: 460 }}>
         <form onSubmit={handleSubmit} noValidate style={{ display: "flex", flexDirection: "column", minHeight: 0, flex: "1 1 auto" }}>
           <DialogHeader style={{ flexShrink: 0 }}>
-            <DialogTitle style={{ fontFamily: "var(--font-display)", fontSize: 18, fontWeight: 300, color: "var(--text)" }}>
+            <DialogTitle style={{ fontFamily: "var(--font-display)", fontSize: 18, fontWeight: 600, letterSpacing: "-0.01em", color: "var(--text)" }}>
               {bot ? t("bots.editTitle") : t("bots.new")}
             </DialogTitle>
             <DialogDescription style={{ fontSize: 13, color: "var(--text-muted)" }}>
@@ -522,7 +520,7 @@ function BotFormDialog({ bot, onClose }: { bot: BotView | null; onClose: () => v
             <button
               type="submit"
               disabled={!canSave}
-              className={styles.botDialogBtn}
+              className={`${styles.botDialogBtn} ${styles.botPrimaryBtn}`}
               style={{
                 ...primaryButtonStyle,
                 cursor: canSave ? "pointer" : "not-allowed",
@@ -563,7 +561,7 @@ function BotDeleteDialog({ bot, onClose }: { bot: BotView; onClose: () => void }
     <Dialog open onOpenChange={(open) => { if (!open && !busy) onClose(); }}>
       <DialogContent layer={300} showCloseButton={false} style={{ ...dialogPanel, maxWidth: 420 }}>
         <DialogHeader>
-          <DialogTitle style={{ fontFamily: "var(--font-display)", fontSize: 18, fontWeight: 300, color: "var(--text)" }}>{t("bots.deleteTitle")}</DialogTitle>
+          <DialogTitle style={{ fontFamily: "var(--font-display)", fontSize: 18, fontWeight: 600, letterSpacing: "-0.01em", color: "var(--text)" }}>{t("bots.deleteTitle")}</DialogTitle>
           <DialogDescription style={{ fontSize: 13, color: "var(--text-muted)" }}>
             {t("bots.deleteConfirm", { name: bot.name })}
           </DialogDescription>

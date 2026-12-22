@@ -541,7 +541,7 @@ export function CalendarView() {
       style={{
         position: "relative",
         // Die Kopfzeile liegt als Inhalt ueber dem Wafer (z-index 0) und
-        // traegt die Papierflaeche des Atelier-Panels; der Wafer bleibt
+        // traegt die Panel-Flaeche des Noctalia-Shell; der Wafer bleibt
         // unterhalb des Rasters sichtbar.
         zIndex: 2,
         display: "flex",
@@ -600,7 +600,7 @@ export function CalendarView() {
             margin: 0,
             fontFamily: "var(--font-display)",
             fontSize: isMobile ? 22 : 24,
-            fontWeight: 500,
+            fontWeight: 600,
             letterSpacing: "-0.01em",
             lineHeight: 1.18,
             color: "var(--text)",
@@ -657,7 +657,7 @@ export function CalendarView() {
         }}
       >
         {/* Die Umschaltung zwischen den Ansichten: mobil mit Agenda, sonst
-            Monat/Woche/Tag. Die aktive Zelle traegt den Terrakotta-Akzent. */}
+            Monat/Woche/Tag. Die aktive Zelle traegt den Noctalia-Akzent. */}
         <div
           role="tablist"
           aria-label={t("calendar.title")}
@@ -759,7 +759,6 @@ export function CalendarView() {
               type="button"
               onClick={reminders.requestPermission}
               title={t("calendar.reminders.hint")}
-              className="os-corner-ticks"
               style={{
                 display: "inline-flex",
                 alignItems: "center",
@@ -1013,7 +1012,6 @@ function IconButton({
       onClick={onClick}
       title={label}
       aria-label={label}
-      className="os-corner-ticks"
       style={{
         display: "inline-flex",
         alignItems: "center",
@@ -1415,9 +1413,9 @@ function MonthGrid({
                 minHeight: compact ? MONTH_CELL_MIN_HEIGHT_MOBILE : 0,
                 boxSizing: "border-box",
                 overflow: "hidden",
-                // Der heutige Tag ist die aktive Zelle: Terrakotta-Kante
-                // links und ein zarter Akzent-Schleier. Wochenenden bleiben
-                // ruhig in der zweiten Papierflaeche.
+                // Der heutige Tag ist die aktive Zelle: tonale Akzentflaeche
+                // ohne Seitenkante. Wochenenden bleiben ruhig in der
+                // zweiten Panel-Flaeche.
                 background: isToday
                   ? "var(--accent-softer)"
                   : weekend
@@ -1425,7 +1423,6 @@ function MonthGrid({
                     : outside
                       ? "color-mix(in srgb, var(--bg) 60%, var(--bg-panel))"
                       : "none",
-                boxShadow: isToday ? "inset 3px 0 0 var(--accent)" : "none",
                 cursor: "pointer",
                 transition: "background-color var(--duration-hover) var(--ease-standard)",
               }}
@@ -1450,12 +1447,6 @@ function MonthGrid({
                   cursor: "pointer",
                 }}
               />
-              {/* Die Ecke des heutigen Tages: ein 1px-Kreuz, wie an den
-                  Panel-Ecken der Vorlage. Es liegt hinter dem Tag und faengt
-                  keinen Klick. */}
-              {isToday ? (
-                <span aria-hidden="true" className="os-crosshair" style={{ top: 5, right: 5 }} />
-              ) : null}
               {/* Die Tageszeile ist ein *Geschwister* des Chips, nicht sein
                   Vorfahr. Sie darf den Zug deshalb nicht auffangen — sonst
                   waere ueber der Tageszahl kein Fall moeglich. */}
@@ -1475,7 +1466,7 @@ function MonthGrid({
                     minWidth: isToday ? 20 : undefined,
                     height: isToday ? 20 : undefined,
                     padding: isToday ? "0 4px" : 0,
-                    borderRadius: isToday ? 5 : 0,
+                    borderRadius: isToday ? 999 : "var(--radius-control)",
                     background: isToday ? "var(--accent)" : "transparent",
                     fontFamily: "var(--font-mono)",
                     fontSize: 12,
@@ -1759,7 +1750,6 @@ function TimeGrid({
                       : weekend
                         ? WEEKEND_BG
                         : "var(--bg-panel)",
-                    boxShadow: date === todayDate ? "inset 0 -3px 0 var(--accent)" : "none",
                   }}
                 >
                   {/* Dieselbe Tagesuebersicht wie in der Monatszelle: die
@@ -1934,7 +1924,7 @@ function TimeGrid({
                     gap: short ? 4 : undefined,
                     border: "1px solid var(--border)",
                     borderLeft: `3px solid ${palette.bar}`,
-                    borderRadius: 4,
+                    borderRadius: "var(--radius-control)",
                     background: palette.background,
                     color: palette.ink,
                     padding: short ? "0 5px" : "2px 5px",
@@ -2059,7 +2049,7 @@ function EventChip({
         maxWidth: compact ? "100%" : undefined,
         border: "1px solid var(--border)",
         borderLeft: `3px solid ${palette.bar}`,
-        borderRadius: 4,
+        borderRadius: "var(--radius-control)",
         background: palette.background,
         color: palette.ink,
         fontSize: 11,

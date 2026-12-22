@@ -245,7 +245,7 @@ test("Recover ist deutsch, lang=de und Submit bei leerem Feld deaktiviert", () =
 
 test("Auth-CSS haelt 44-px-Ziele, 16-px-Eingaben mobil, Fokus ueber --focus und Token-Farben", () => {
   for (const css of [loginCss, recoverCss]) {
-    assert.match(ruleBody(css, "\\.title"), /font-family:\s*var\(--font-serif\)/);
+    assert.match(ruleBody(css, "\\.title"), /font-family:\s*var\(--font-display\)/);
     assert.match(css, /@media\s*\(max-width:\s*640px\)\s*\{[\s\S]*\.input\s*\{\s*font-size:\s*16px;\s*\}/);
     assert.doesNotMatch(
       stripComments(css),

@@ -46,7 +46,7 @@
 .backdrop {
   position: fixed;
   inset: 0;
-  /* OpenScale: `dot-field` steht auf `none`; der Schleier bleibt derselbe. */
+  /* Noctalia-Shell: der Schleier kommt aus `--scrim`. */
   background-color: var(--scrim);
 }
 

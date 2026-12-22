@@ -1,0 +1,107 @@
+{
+  "codeCopy": {
+    "raw": {
+      "x": 286.6,
+      "y": 384,
+      "width": 66.4,
+      "height": 17.9
+    },
+    "hitBounds": {
+      "minX": 286,
+      "maxX": 352,
+      "minY": 383,
+      "maxY": 401,
+      "width": 67,
+      "height": 19
+    },
+    "distinctX": 67,
+    "distinctY": 19,
+    "hitCount": 1200,
+    "fullBBoxHits": 1273,
+    "coverageOfRect": 0.94
+  },
+  "wsName": {
+    "raw": {
+      "x": 12,
+      "y": 95.8,
+      "width": 229,
+      "height": 22
+    },
+    "hitBounds": {
+      "minX": 8,
+      "maxX": 244,
+      "minY": 89,
+      "maxY": 128,
+      "width": 237,
+      "height": 40
+    },
+    "distinctX": 237,
+    "distinctY": 40,
+    "hitCount": 9480,
+    "fullBBoxHits": 9480,
+    "coverageOfRect": 1
+  },
+  "botCreate": {
+    "raw": {
+      "x": 307,
+      "y": 261,
+      "width": 26,
+      "height": 26
+    },
+    "hitBounds": {
+      "minX": 298,
+      "maxX": 338,
+      "minY": 254,
+      "maxY": 293,
+      "width": 41,
+      "height": 40
+    },
+    "distinctX": 41,
+    "distinctY": 40,
+    "hitCount": 1640,
+    "fullBBoxHits": 1640,
+    "coverageOfRect": 1
+  },
+  "refresh": {
+    "raw": {
+      "x": 279,
+      "y": 304,
+      "width": 24,
+      "height": 24
+    },
+    "hitBounds": {
+      "minX": 269,
+      "maxX": 298,
+      "minY": 294,
+      "maxY": 337,
+      "width": 30,
+      "height": 44
+    },
+    "distinctX": 30,
+    "distinctY": 44,
+    "hitCount": 1320,
+    "fullBBoxHits": 1320,
+    "coverageOfRect": 1
+  },
+  "addProjectPath": {
+    "raw": {
+      "x": 309,
+      "y": 304,
+      "width": 24,
+      "height": 24
+    },
+    "hitBounds": {
+      "minX": 299,
+      "maxX": 338,
+      "minY": 294,
+      "maxY": 337,
+      "width": 40,
+      "height": 44
+    },
+    "distinctX": 40,
+    "distinctY": 44,
+    "hitCount": 1760,
+    "fullBBoxHits": 1760,
+    "coverageOfRect": 1
+  }
+}

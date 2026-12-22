@@ -258,7 +258,7 @@ export function SystemStatsBadge({ sessionStats, compact = false }: { sessionSta
       >
         <span style={{ display: "flex", alignItems: "center", gap: 4 }} title={stats ? `CPU across ${stats.cpuCores} cores` : undefined}>
           {!isMobile && (
-            <span aria-hidden="true" style={{ width: 6, height: 6, borderRadius: 0, background: colorFor(cpuPct), flexShrink: 0 }} />
+            <span aria-hidden="true" style={{ width: 6, height: 6, borderRadius: "50%", background: colorFor(cpuPct), flexShrink: 0 }} />
           )}
           <span style={{ color: "var(--text-dim)" }}>CPU</span>
           <span className="os-num" style={{ color: "var(--text)", fontWeight: 500 }}>
@@ -277,7 +277,7 @@ export function SystemStatsBadge({ sessionStats, compact = false }: { sessionSta
         </span>
         <span style={{ display: "flex", alignItems: "center", gap: 4 }} title={stats ? `Memory: ${formatBytes(stats.memory.usedBytes)} of ${formatBytes(stats.memory.totalBytes)}` : undefined}>
           {!isMobile && (
-            <span aria-hidden="true" style={{ width: 6, height: 6, borderRadius: 0, background: colorFor(memPct), flexShrink: 0 }} />
+            <span aria-hidden="true" style={{ width: 6, height: 6, borderRadius: "50%", background: colorFor(memPct), flexShrink: 0 }} />
           )}
           <span style={{ color: "var(--text-dim)" }}>RAM</span>
           <span className="os-num" style={{ color: "var(--text)", fontWeight: 500 }}>
@@ -296,7 +296,7 @@ export function SystemStatsBadge({ sessionStats, compact = false }: { sessionSta
             stehen weiter im Popover. */}
         {!isMobile && (
           <span style={{ display: "flex", alignItems: "center", gap: 4 }} title={stats ? gpuLabel : undefined}>
-            <span aria-hidden="true" style={{ width: 6, height: 6, borderRadius: 0, background: colorFor(gpuPct), flexShrink: 0 }} />
+            <span aria-hidden="true" style={{ width: 6, height: 6, borderRadius: "50%", background: colorFor(gpuPct), flexShrink: 0 }} />
             <span style={{ color: "var(--text-dim)" }}>GPU</span>
             <span className="os-num" style={{ color: "var(--text)", fontWeight: 500 }}>
               {gpuPct === null ? "—" : `${gpuPct.toFixed(0)}%`}
@@ -327,8 +327,8 @@ export function SystemStatsBadge({ sessionStats, compact = false }: { sessionSta
             marginTop: 0,
             background: "var(--bg-panel)",
             border: "1px solid var(--border)",
-            borderRadius: 0,
-            boxShadow: "0 12px 32px -12px #000c",
+            borderRadius: "var(--radius-panel)",
+            boxShadow: "var(--shadow-2)",
             zIndex: 220,
             padding: "10px 12px 12px",
             transformOrigin: "top right",
@@ -352,7 +352,7 @@ export function SystemStatsBadge({ sessionStats, compact = false }: { sessionSta
                 padding: 0,
                 background: "transparent",
                 border: "1px solid var(--border)",
-                borderRadius: 0,
+                borderRadius: "var(--radius-control)",
                 color: "var(--text-muted)",
                 cursor: "pointer",
                 fontSize: 11,

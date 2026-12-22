@@ -388,7 +388,7 @@ export function CalendarImportButton({
               margin: 0,
               fontFamily: "var(--font-display)",
               fontSize: 20,
-              fontWeight: 500,
+              fontWeight: 600,
               letterSpacing: "-0.01em",
               color: "var(--text)",
             }}
@@ -413,7 +413,7 @@ export function CalendarImportButton({
                 flexDirection: "column",
                 gap: 4,
                 padding: "9px 11px",
-                borderRadius: 0,
+                borderRadius: "var(--radius-control)",
                 border: "1px solid color-mix(in srgb, var(--danger) 55%, transparent)",
                 background: "color-mix(in srgb, var(--danger) 10%, transparent)",
               }}
@@ -554,7 +554,6 @@ export function CalendarImportButton({
               <button
                 type="button"
                 onClick={handleCancel}
-                className="os-corner-ticks"
                 style={{
                   padding: "0 12px",
                   height: 32,
@@ -566,7 +565,7 @@ export function CalendarImportButton({
                   border: "1px solid var(--border)",
                   background: "var(--bg-subtle)",
                   color: "var(--text-muted)",
-                  borderRadius: 0,
+                  borderRadius: "var(--radius-control)",
                 }}
               >
                 {t("calendar.import.close")}
@@ -577,7 +576,6 @@ export function CalendarImportButton({
                   type="button"
                   onClick={handleCancel}
                   disabled={busy}
-                  className="os-corner-ticks"
                   style={{
                     padding: "0 12px",
                     height: 32,
@@ -589,7 +587,7 @@ export function CalendarImportButton({
                     border: "1px solid var(--border)",
                     background: "var(--bg-subtle)",
                     color: "var(--text-muted)",
-                    borderRadius: 0,
+                    borderRadius: "var(--radius-control)",
                     opacity: busy ? 0.6 : 1,
                   }}
                 >
@@ -635,7 +633,6 @@ export function CalendarImportButton({
       <button
         type="button"
         onClick={() => fileInputRef.current?.click()}
-        className="os-corner-ticks"
         style={{
           display: "inline-flex",
           alignItems: "center",

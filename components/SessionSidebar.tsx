@@ -28,7 +28,7 @@ import { DURATION_EXIT } from "./motion/animations";
 import { DirectoryPicker } from "./DirectoryPicker";
 import { FileExplorer, type ChangesSummary, type FileExplorerHandle } from "./FileExplorer";
 import { SidebarSplitter } from "./SidebarSplitter";
-import styles from "./AtelierSidebarExplorer.module.css";
+import styles from "./SidebarExplorer.module.css";
 
 const SIDEBAR_ROOT_CLASS = styles.sidebarScope ? `sidebar-c ${styles.sidebarScope}` : "sidebar-c";
 const WS_MENU_CLASS = styles.wsMenu ? `ws-menu-c ${styles.wsMenu}` : "ws-menu-c";
@@ -2130,7 +2130,7 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
                     fontWeight: 600,
                   }}
                 >
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flexShrink: 0, color: isSelectedProject ? "var(--accent)" : "var(--text-muted)" }}>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flexShrink: 0, color: isSelectedProject ? "var(--accent-text)" : "var(--text-muted)" }}>
                     <path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2h7.5A2.5 2.5 0 0 1 21 9.5v7A2.5 2.5 0 0 1 18.5 19h-13A2.5 2.5 0 0 1 3 16.5v-9Z" />
                   </svg>
                   {/* Zwei Zeilen statt einer abgeschnittenen: auf dem Telefon
@@ -2182,8 +2182,8 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
                     flexShrink: 0,
                   }}
                   onMouseEnter={(event) => {
-                    event.currentTarget.style.background = "var(--bg-selected)";
-                    event.currentTarget.style.color = "var(--accent)";
+                    event.currentTarget.style.background = "var(--bg-hover)";
+                    event.currentTarget.style.color = "var(--accent-text)";
                   }}
                   onMouseLeave={(event) => {
                     event.currentTarget.style.background = "transparent";
@@ -2226,8 +2226,8 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
                         padding: 0,
                         border: "none",
                         borderRadius: "var(--radius-control)",
-                        background: projectMenuOpen === project ? "var(--bg-selected)" : "transparent",
-                        color: isSelectedProject && currentWt && !currentWt.isMain ? "var(--accent)" : "var(--text-muted)",
+                        background: projectMenuOpen === project ? "var(--accent-soft)" : "transparent",
+                        color: projectMenuOpen === project || (isSelectedProject && currentWt && !currentWt.isMain) ? "var(--accent-text)" : "var(--text-muted)",
                         cursor: "pointer",
                         /* Immer sichtbar und tippbar: der Hover-Halt war auf
                            dem Telefon der Fehler, dort gibt es kein Hover —
@@ -2284,8 +2284,8 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
                               padding: "0 10px",
                               border: "none",
                               borderBottom: wtDropdownOpen ? "1px solid var(--border)" : "none",
-                              background: wtDropdownOpen ? "var(--bg-selected)" : "transparent",
-                              color: "var(--text-muted)",
+                              background: wtDropdownOpen ? "var(--accent-soft)" : "transparent",
+                              color: wtDropdownOpen ? "var(--accent-text)" : "var(--text-muted)",
                               cursor: "pointer",
                               textAlign: "left",
                               fontSize: 12,
@@ -2306,7 +2306,7 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
                               background: "var(--bg)",
                               border: "none",
                               borderTop: "1px solid var(--border)",
-                              borderRadius: 0,
+                              borderRadius: "var(--radius-control)",
                               boxShadow: "none",
                               boxSizing: "border-box",
                               overflow: "hidden",
@@ -2351,7 +2351,7 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
                             <button
                               onClick={() => void handleRemoveWorktree(wt.path, true)}
                               disabled={wtBusy}
-                              style={{ padding: "3px 9px", background: "var(--danger)", border: "none", borderRadius: "var(--radius-control)", color: "var(--bg)", fontSize: 12, fontWeight: 600, cursor: "pointer", flexShrink: 0 }}
+                              style={{ padding: "3px 9px", background: "var(--danger)", border: "none", borderRadius: "var(--radius-control)", color: "var(--on-error)", fontSize: 12, fontWeight: 600, cursor: "pointer", flexShrink: 0 }}
                             >
                               {t("sidebar.force")}
                             </button>
@@ -2395,7 +2395,7 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
                             }}
                           >
                             {isCurrent ? (
-                              <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
+                              <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="var(--accent-text)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
                                 <polyline points="1.5 5 4 7.5 8.5 2.5" />
                               </svg>
                             ) : (
@@ -2505,10 +2505,10 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
                           style={{
                             flex: 1,
                             padding: "4px 0",
-                            background: "var(--accent)",
+                            background: "var(--plate)",
                             border: "none",
                             borderRadius: "var(--radius-control)",
-                            color: "var(--bg)",
+                            color: "var(--plate-ink)",
                             fontSize: 12,
                             fontWeight: 600,
                             cursor: wtBusy || !wtNewBranch.trim() ? "not-allowed" : "pointer",
@@ -2670,7 +2670,7 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
             padding: "0 12px",
             borderTop: "1px solid var(--border)",
             background: "var(--bg-subtle)",
-            color: "var(--accent)",
+            color: "var(--accent-text)",
             fontFamily: "var(--font-mono)",
             fontSize: 11,
             fontWeight: 500,
@@ -2786,9 +2786,9 @@ function ArchivedSessionsSection({
                   display: "flex", alignItems: "center",
                   paddingLeft: 14, paddingRight: 4, gap: 4,
                   cursor: "pointer", overflow: "hidden",
-                  borderLeft: s.id === selectedSessionId ? "3px solid var(--accent)" : "3px solid transparent",
                   background: s.id === selectedSessionId ? "var(--accent-soft)" : "transparent",
                   borderBottom: "1px solid var(--border)",
+                  borderRadius: "var(--radius-control)",
                 }}
               >
                 <div style={{ flex: 1, minWidth: 0, fontSize: 13, color: "var(--text)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
@@ -2830,7 +2830,7 @@ function RunningSessionIndicator() {
         alignItems: "center",
         justifyContent: "center",
         flexShrink: 0,
-        color: "var(--accent)",
+        color: "var(--accent-text)",
       }}
     >
       <ThinkingDots isWorking size={12} />
@@ -2854,7 +2854,7 @@ function UnreadSessionIndicator() {
         alignItems: "center",
         justifyContent: "center",
         flexShrink: 0,
-        color: "var(--accent)",
+        color: "var(--accent-text)",
       }}
     >
       <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true" style={{ display: "block" }}>
@@ -2889,7 +2889,7 @@ function showProjectActivity(
         <span
           title={t("sidebar.agentRunning")}
           aria-label={`${t("sidebar.agentRunning")} (${activity.running})`}
-          style={{ display: "inline-flex", alignItems: "center", gap: 3, color: "var(--accent)", fontSize: 11, fontFamily: "var(--font-mono)" }}
+          style={{ display: "inline-flex", alignItems: "center", gap: 3, color: "var(--accent-text)", fontSize: 11, fontFamily: "var(--font-mono)" }}
         >
           <ThinkingDots isWorking size={12} />
           {activity.running}
@@ -2899,7 +2899,7 @@ function showProjectActivity(
         <span
           title={t("sidebar.newSessionActivity")}
           aria-label={`${t("sidebar.newSessionActivity")} (${activity.unread})`}
-          style={{ display: "inline-flex", alignItems: "center", gap: 3, color: "var(--accent)", fontSize: 11, fontFamily: "var(--font-mono)" }}
+          style={{ display: "inline-flex", alignItems: "center", gap: 3, color: "var(--accent-text)", fontSize: 11, fontFamily: "var(--font-mono)" }}
         >
           <span style={{ width: 6, height: 6, borderRadius: "50%", background: "currentColor", display: "inline-block" }} />
           {activity.unread}
@@ -3079,12 +3079,9 @@ function SessionItem({
         paddingRight: 4,
         cursor: confirmDelete || renaming ? "default" : "pointer",
         background: confirmDelete
-          ? "color-mix(in srgb, var(--danger) 6%, transparent)"
+          ? "color-mix(in srgb, var(--danger) 12%, var(--bg-panel))"
           : isSelected ? "var(--accent-soft)" : hovered ? "var(--bg-hover)" : "transparent",
-        borderLeft: confirmDelete
-          ? "3px solid var(--danger)"
-          : isSelected ? "3px solid var(--accent)" : "3px solid transparent",
-        borderBottom: "1px solid var(--border)",
+        borderRadius: "var(--radius-control)",
         transition: "background var(--duration-hover)",
         opacity: deleting ? 0.5 : 1,
         gap: 4,
@@ -3104,7 +3101,7 @@ function SessionItem({
                 display: "flex", alignItems: "center", justifyContent: "center", gap: 4,
                 height: rowHeight >= 44 ? 44 : 30, padding: "0 11px",
                 background: "var(--danger)", border: "none",
-                borderRadius: "var(--radius-control)", color: "var(--bg)",
+                borderRadius: "var(--radius-control)", color: "var(--on-error)",
                 cursor: "pointer", fontSize: 12, fontWeight: 600,
                 whiteSpace: "nowrap",
               }}
@@ -3199,7 +3196,7 @@ function SessionItem({
             {isRunning && <RunningSessionIndicator />}
             {!isRunning && isUnread && <UnreadSessionIndicator />}
             {session.worktreeBranch && (
-              <span title={t("sidebar.worktreePath", { path: session.cwd })} style={{ display: "flex", color: "var(--accent)", flexShrink: 0 }}>
+              <span title={t("sidebar.worktreePath", { path: session.cwd })} style={{ display: "flex", color: "var(--accent-text)", flexShrink: 0 }}>
                 <GitBranch size={10} strokeWidth={2.4} />
               </span>
             )}
@@ -3248,8 +3245,8 @@ function SessionItem({
                     transition: "background var(--duration-hover), color var(--duration-hover)",
                   }}
                   onMouseEnter={(event) => {
-                    event.currentTarget.style.background = "var(--bg-selected)";
-                    event.currentTarget.style.color = "var(--accent)";
+                    event.currentTarget.style.background = "var(--bg-hover)";
+                    event.currentTarget.style.color = "var(--accent-text)";
                   }}
                   onMouseLeave={(event) => {
                     event.currentTarget.style.background = "transparent";

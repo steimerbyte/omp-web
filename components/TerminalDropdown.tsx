@@ -216,7 +216,7 @@ export function TerminalDropdown({ cwd, onOpenTerminal }: Props) {
               minWidth: 18,
               height: 16,
               padding: "0 4px",
-              borderRadius: 0,
+              borderRadius: 999,
               background: "color-mix(in srgb, var(--accent) 12%, transparent)",
               border: "1px solid color-mix(in srgb, var(--accent) 30%, transparent)",
               color: "var(--accent)",
@@ -243,9 +243,8 @@ export function TerminalDropdown({ cwd, onOpenTerminal }: Props) {
             marginTop: 0,
             background: "var(--bg-panel)",
             border: "1px solid var(--border-strong)",
-            borderRadius: 0,
-            // Popups sind die eine erlaubte Schatten-Ausnahme der Grammatik.
-            boxShadow: "0 12px 32px -12px #000c",
+            borderRadius: "var(--radius-panel)",
+            boxShadow: "var(--shadow-2)",
             zIndex: 250,
           }}
         >
@@ -255,7 +254,7 @@ export function TerminalDropdown({ cwd, onOpenTerminal }: Props) {
               {runningCount}/{terminals.length}
             </span>
           </div>
-          {/* Die einzige Primaerplatte im Menue: weisse Stufe, Ink-Text. */}
+          {/* Die einzige Primaerplatte im Menue: --plate mit --plate-ink. */}
           <div style={{ padding: 8, borderBottom: "1px solid var(--border)" }}>
             <Pressable
               className="os-btn-primary"
@@ -273,10 +272,7 @@ export function TerminalDropdown({ cwd, onOpenTerminal }: Props) {
                 height: 36,
                 padding: "0 12px",
                 textAlign: "left",
-                // Inline, weil `.os-btn-primary:hover` (lead-owned) auf
-                // --bg-selected umfaerbt und Ink-Text dort unlesbar waere.
-                background: "var(--text)",
-                color: "var(--bg)",
+                borderRadius: 999,
                 cursor: busy ? "not-allowed" : "pointer",
               }}
             >
@@ -289,7 +285,7 @@ export function TerminalDropdown({ cwd, onOpenTerminal }: Props) {
                   doing, in the same wash every other loading surface in the app
                   uses. */}
               {busy ? (
-                <Shimmer radius={0} style={{ flex: 1, padding: "1px 0", whiteSpace: "nowrap" }}>Starting…</Shimmer>
+                <Shimmer radius={999} style={{ flex: 1, padding: "1px 0", whiteSpace: "nowrap" }}>Starting…</Shimmer>
               ) : (
                 // Eine Zeile pro Eintrag: der Name bleibt ganz, der Pfad daneben
                 // gibt nach und kuerzt sich. Mit `flex: 1` am Namen bekam er nur
@@ -297,7 +293,7 @@ export function TerminalDropdown({ cwd, onOpenTerminal }: Props) {
                 <span style={{ flexShrink: 0, whiteSpace: "nowrap" }}>New terminal</span>
               )}
               {cwd && (
-                <span title={cwd} style={{ fontSize: 10, color: "rgba(8, 9, 11, 0.55)", fontFamily: "var(--font-mono)", flex: "0 1 auto", minWidth: 0, maxWidth: 140, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                <span title={cwd} style={{ fontSize: 10, color: "var(--text-dim)", fontFamily: "var(--font-mono)", flex: "0 1 auto", minWidth: 0, maxWidth: 140, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                   {cwd}
                 </span>
               )}
@@ -381,7 +377,7 @@ export function TerminalDropdown({ cwd, onOpenTerminal }: Props) {
                     padding: 0,
                     background: "transparent",
                     border: "1px solid var(--border)",
-                    borderRadius: 0,
+                    borderRadius: "var(--radius-control)",
                     color: "var(--text-muted)",
                     cursor: "pointer",
                     fontSize: 11,

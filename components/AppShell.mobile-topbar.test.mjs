@@ -9,7 +9,7 @@ import { createJiti } from "jiti";
 import { captureLinkedomPrototypes } from "../lib/test-linkedom.mjs";
 
 /**
- * Atelier v2 (Item #114): mobile Zwei-Zeilen-Topbar (89 px), kompaktes
+ * Noctalia Shell: mobile Zwei-Zeilen-Topbar (89 px), kompaktes
  * 1024er-Band, Skip-Link als erster Tab-Stop und das mobile Nav-Grid mit
  * Overlay-Semantik (inert/aria-hidden, Fokusfalle, Esc, Fokus-Rueckgabe).
  */

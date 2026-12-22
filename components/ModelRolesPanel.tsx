@@ -157,7 +157,7 @@ export function ModelRolesPanel({ cwd, onRolesChanged }: Props) {
                 padding: "0 10px",
                 border: "none",
                 borderRight: option === "global" ? "1px solid var(--border)" : "none",
-                borderRadius: 0,
+                borderRadius: "var(--radius-control)",
                 background: scope === option ? "var(--accent-soft)" : "transparent",
                 color: scope === option ? "var(--accent-text)" : "var(--text-muted)",
                 cursor: "pointer",

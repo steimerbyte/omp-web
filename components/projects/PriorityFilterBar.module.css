@@ -14,8 +14,8 @@
  * of defect the strip exists to remove. So it is hidden, and the strip stays
  * scrollable by touch, wheel and keyboard.
  *
- * OpenScale: rectangular chips on hairlines; the scroller itself paints
- * nothing, so no radius, border or shadow belongs here. Any transition added
+ * Noctalia: pills on hairlines; the scroller itself paints nothing, so no
+ * radius, border or shadow belongs here. Any transition added
  * here must use the shared --duration-* / --ease-* tokens (motion.test.mjs
  * checks that).
  */

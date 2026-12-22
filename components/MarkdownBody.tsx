@@ -33,7 +33,7 @@ export function MarkdownBody({ children, className, isStreaming, cwd, onOpenFile
         <code
           className="markdown-inline-code"
           {...props}
-          style={{ borderRadius: 0 }}
+          style={{ borderRadius: "var(--radius-control)" }}
         >
           {children}
         </code>

@@ -1685,50 +1685,94 @@ browser-started session and a TUI session resume the same way. Do not strip
 
 ## CSS Variables (`app/globals.css`)
 
-The palette is the Nothing-OS design system (`~/.omp/agent/managed-skills/
-nothing-os-design/SKILL.md`): monochrome surfaces, OLED black `#000` for the
-dark mode and warm off-white `#f5f5f5` for the light one. `--accent` is the
-interactive colour and is deliberately monochrome (light `#111`, dark `#f2f2f2`)
-— links, focus and primary buttons invert instead of adding a second hue. Red
-is semantic only: `--danger` is the exact Nothing red `#d71921` in the light
-theme and a lighter red in the dark one, where the brand red falls below the
-contrast floor. An imported omp palette
-still wins at runtime (`applyOmpPalette`), so a component must never write a
-raw colour literal. The app ships two own palettes next to omp's — `noctalia`
-(dark) and `noctalia-light` (light), both in `lib/omp-theme.ts` and offered in
-Settings → Themes; `lib/omp-theme.unit.test.mjs` compares them key by key with
-`app/globals.css`, because the login page paints before `/api/theme` is asked.
+The palette is the Noctalia Shell theme (`m3-tonal-spot`, warm gold and sage
+from the active wallpaper palette; design dossier
+`docs/design/2026-12-noctalia-shell.md`): dark surface `#16130B`, panel
+`#221F17`, gold `--accent: #DCC66E`; light surface `#FFF9EE`, panel `#F4EDDF`,
+gold `--accent: #6E5D0E`. `--accent` is the interactive colour (links, focus,
+primary buttons). Status roles follow the same palette: `--success`
+(`#AAD0B2`/`#44664E`), `--warning` (`#D2C6A1`/`#675E40`), `--danger`
+(`#FFB4AB`/`#BA1A1A`) and `--on-error` (`#690005`/`#FFFFFF`, ink on `--danger`
+fills). Chip families (`--chip-{accent,sage,amber,indigo,red}-{bg,ink,bar}`),
+Markdown (`--omp-md-*`), Git (`--git-*`) and focus (`--focus`/`--focus-soft`)
+tokens follow the same roles; `--plate`, `--plate-ink`, `--plate-hover` alias
+the accent trio and `--mark-cross`/`--mark-tick` alias `--mark-ink`.
+`--text-muted` and `--text-dim` are contrast-floored (`≥6`/`≥5` on `--bg` and
+`--bg-panel`), and `lib/theme-contrast.test.mjs` holds every pair at AA.
+
+An imported omp palette still wins at runtime (`applyOmpPalette`), so a
+component must never write a raw colour literal. Default names stay `titanium`
+(dark) and `light` (light); `noctalia` and `noctalia-light` are selectable
+aliases pointing at the same two palette objects in `lib/omp-theme.ts` and
+offered in Settings → Themes. Each map holds 55 colour/alias tokens (50 colour
+values + 5 aliases); `lib/omp-theme.unit.test.mjs` compares them key by key
+with `app/globals.css`, because the login page paints before `/api/theme` is
+asked. `THEME_CONFIG_VERSION = 3` in `hooks/useTheme.ts` and the SSR bootstrap
+in `app/layout.tsx` rejects versionless and stale v2 caches, falling back to
+`#16130B`/`#FFF9EE`. The fallback mapper and `DEFAULT_THEME_PALETTE_FIXES`
+stay unchanged; `app/manifest.ts` and `themeColor` use `#16130B`.
 
 ```
---bg --bg-panel --bg-hover --bg-selected --border
+--bg --bg-panel --bg-hover --bg-selected --border --border-strong
 --text --text-muted --text-dim
---accent --accent-hover --user-bg --assistant-bg --tool-bg --bg-subtle
---success --danger --warning --violet
+--accent --accent-fg --accent-hover --accent-text --accent-soft --accent-softer
+--focus --focus-soft --plate --plate-ink --plate-hover --on-error
+--user-bg --assistant-bg --tool-bg --bg-subtle
+--success --danger --danger-text --warning --violet
+--chip-accent-* --chip-sage-* --chip-amber-* --chip-indigo-* --chip-red-*
+--omp-md-heading --omp-md-link --omp-md-code --git-*
 --font-body --font-mono --font-display
+--radius-control --radius-panel
+--duration-hover --duration-enter --duration-enter-panel --duration-exit
+--duration-alert --duration-sidebar-hover --duration-sidebar-enter
+--duration-sidebar-exit --duration-sidebar-instant
+--ease-standard --ease-emphasized --ease-exit --ease-instrument
 ```
 
-Typography has three layers: Space Grotesk (`--font-body`) for text, Space Mono
-(`--font-mono`) for labels and code, Doto (`--font-display`) only at 36 px and
-up. All three are self-hosted under `public/fonts/` (SIL OFL, licence files
-beside the WOFF2) — a local-first tool must not fetch a font from a CDN at build
-or at runtime.
+Radii are `--radius-control: 12px` and `--radius-panel: 16px`, with
+pills/capsules at a literal `999px` (bottom sheets `20px 20px 0 0`). Surfaces
+use the tonal M3 container ramp instead of decorative 1-px borders; cards take
+`--shadow-1`, popovers/dialogs `--shadow-2`.
 
-### Texturen: ein Punktmuster, mehrere Flächen
+Typography has two families: Inter for both body and display (`--font-body`
+and `--font-display` = `"Inter", "Adwaita Sans", "Noto Sans", system-ui,
+sans-serif`; display weight 600 with `letter-spacing: -0.01em`) and Geist Mono
+(`--font-mono`) for labels, code and numbers. Both are self-hosted under
+`public/fonts/` (SIL OFL, licence files beside the WOFF2) — a local-first tool
+must not fetch a font from a CDN at build or at runtime. The type scale
+(`11/13/14/16/20px`), the 36-px login/recover title (mobile 28 px) and the
+14-px root stay; there is no `--font-serif`, P052 or Stack Sans Notch.
 
-`--dither-dot` und `--dither-tile` in `app/globals.css` sind die **einzige**
-Definition des Nothing-Punktmusters (4-px-Raster, 6 % Textfarbe). `.dot-field`
-legt es als Fläche an — Login und Recover, der leere Chat hinter Wortmarke und
-Composer, der Dialog-Hintergrund —, `.omp-project-card::after` als maskiertes
-Band an den Kartenkopf. Eine zweite Kopie der Zahlen ist die
-Konvention, die `lib/theme-dither.test.mjs` verhindert; die Login-Fläche trug
-ihren eigenen Verlauf, bis die Klasse ihn ersetzte (gleiche Pixel).
+Motion tokens live in `components/motion/animations.ts` and `app/globals.css`
+in sync: 120 ms hover, 180 ms enter, 220 ms enter-panel, 140 ms exit, 220 ms
+alert, sidebar 120/220/140 ms plus 0 s instant. Easing tokens:
+`--ease-standard` = cubic-bezier(0.2, 0, 0, 1),
+`--ease-emphasized`/`--ease-instrument` = cubic-bezier(0.16, 1, 0.3, 1),
+`--ease-exit` = cubic-bezier(0.4, 0, 1, 1). Reduced motion switches motion off;
+the login scanline and the centered `.cal-wafer` contract stay.
 
-Die Texturen sind statisch (kein `animation`/`transition` im Muster) und
-`pointer-events: none`, damit sie keine Klicks fangen. Die Markdown-Trennlinie
-ist ein Punktstrich statt eines Verlaufs nach transparent — die einzige weiche
-Kante im Fließtext. Doto trägt die Anzeige-Typografie ab 36 px (Login- und
-Recover-Titel); Body bleibt Space Grotesk, Labels Space Mono CAPS mit
-`letter-spacing: .08em` (die „Projekte"-Überschrift der Seitenleiste).
+Atelier/OpenScale residue is gone: no grain overlay, crosshairs, corner ticks,
+staircase clip-paths, rainbow wafer, π/icon chat watermark, `//` eyebrow
+glyphs, 3-px left accent brackets or square `border-radius: 0` edges.
+Utilities are `.omp-*` (not `.atelier-*`); the former module
+`AtelierSidebarExplorer.module.css` is `SidebarExplorer.module.css`. Historical
+design docs under `docs/design/` describing discarded directions remain
+unchanged as history.
+
+### Texturen: Token bleibt, Fläche leer
+
+`--dither-dot` und `--dither-tile` in `app/globals.css` bleiben die **einzige**
+Definition des Punktmusters (`--dither-tile: 4px 4px`, 4-px-Raster; historisch
+6 % Textfarbe) — mit der Noctalia-Shell steht `--dither-dot: none`, es gibt also
+weder Nothing-Dither noch Papierkorn auf einer Fläche. `.dot-field` (Login,
+Recover, leerer Chat, Dialog-Hintergrund) und `.omp-project-card::after` lesen
+weiterhin nur dieses Token; eine zweite Kopie der Zahlen verhindert
+`lib/theme-dither.test.mjs`, das auch die statischen Regeln (kein
+`animation`/`transition` im Muster, `pointer-events: none`) und den einen
+Punktstrich der Markdown-Trennlinie festhält. Wer die Textur zurückwill,
+stellt den Verlauf an genau dieser einen Stelle her, nicht an Einzelflächen.
+Labels bleiben Geist Mono; die Anzeige-Typografie ist Inter 600 (Login- und
+Recover-Titel 36 px), nicht mehr Doto, Space Grotesk oder Space Mono.
 
 <!-- gitnexus:start -->
 # GitNexus — Code Intelligence

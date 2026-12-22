@@ -464,7 +464,7 @@ test("hovering an inactive skill row paints and clears its background", async ()
   // The selected row ignores the hover painters.
   const alphaRow = row(container, "alpha");
   await act(async () => { reactProps(alphaRow).onMouseEnter({ currentTarget: alphaRow }); });
-  assert.equal(alphaRow.style.background, "var(--bg-selected)");
+  assert.equal(alphaRow.style.background, "var(--accent-soft)");
   await unmount();
 });
 
@@ -542,7 +542,7 @@ test("the main error card retries the list on its own", async () => {
       return json({ skill: BETA, content: "beta body" });
     },
   });
-  const retry = container.querySelector('.atelier-card[data-skills-state="error"] button');
+  const retry = container.querySelector('.omp-card[data-skills-state="error"] button');
   assert.ok(retry, "der Reload-Knopf der Fehlerkarte fehlt");
   fail = false;
   await act(async () => { retry.click(); });
@@ -564,7 +564,7 @@ test("the detail error card retries the failed skill load", async () => {
       return json({ skill: BETA, content: "beta body" });
     },
   });
-  const retry = container.querySelector('.atelier-card[role="alert"] button');
+  const retry = container.querySelector('.omp-card[role="alert"] button');
   assert.ok(retry, "der Reload-Knopf der Detail-Fehlerkarte fehlt");
   fail = false;
   await act(async () => { retry.click(); });

@@ -168,7 +168,7 @@ export function OmpUpdateIndicator() {
           padding: "6px 10px",
           border: "none",
           borderTop: "1px solid var(--border)",
-          borderRadius: 0,
+          borderRadius: "var(--radius-control)",
           background: "var(--bg-subtle)",
           color: "var(--text-muted)",
           cursor: "pointer",
@@ -211,13 +211,14 @@ export function OmpUpdateIndicator() {
             border: "1px solid var(--border)",
             borderRadius: "var(--radius-panel)",
             background: "var(--bg-panel)",
+            boxShadow: "var(--shadow-2)",
           }}
         >
           <div style={{ padding: "13px 14px 11px", borderBottom: "1px solid var(--border)", background: "var(--bg-subtle)" }}>
             <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: 12 }}>
               <div>
                 <div className="os-eyebrow">{t("updates.dialogEyebrow")}</div>
-                <div style={{ marginTop: 3, color: "var(--text)", fontFamily: "var(--font-display)", fontSize: 20, fontWeight: 300, lineHeight: 1.1 }}>{t("updates.dialogTitle")}</div>
+                <div style={{ marginTop: 3, color: "var(--text)", fontFamily: "var(--font-display)", fontSize: 20, fontWeight: 600, letterSpacing: "-0.01em", lineHeight: 1.1 }}>{t("updates.dialogTitle")}</div>
               </div>
               <div className="os-num" style={{ color: "var(--warning)", fontFamily: "var(--font-mono)", fontSize: 12 }}>{displayVersion(release.version)}</div>
             </div>

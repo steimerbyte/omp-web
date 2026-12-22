@@ -1,6 +1,5 @@
-/* Searchable select, OpenScale instrument grammar: a well, a hairline frame,
-   radius 0, mono text. The popover is the one element allowed a shadow
-   (DESIGN.md: Popups/Dialoge). */
+/* Searchable select, Noctalia Shell: tonal control surface, control radius,
+   mono text and panel-radius popover with elevated shadow. */
 
 .root {
   position: relative;
@@ -19,9 +18,8 @@
   gap: 10px;
   padding: 0 9px 0 10px;
   border: 1px solid var(--border);
-  border-radius: 0;
+  border-radius: var(--radius-control);
   background: var(--bg);
-  box-shadow: inset 0 1px 2px color-mix(in srgb, var(--text) 6%, transparent);
   color: var(--text);
   cursor: pointer;
   font: inherit;
@@ -37,7 +35,7 @@
 }
 
 .trigger:focus-visible {
-  outline: 1px solid var(--text);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
   border-color: var(--border-strong);
 }
@@ -78,10 +76,10 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  border: 1px solid var(--border-strong);
-  border-radius: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
   background: var(--bg-panel);
-  box-shadow: 0 12px 32px -12px #000c;
+  box-shadow: var(--shadow-2);
 }
 
 .searchWrap {
@@ -110,7 +108,7 @@
   height: 31px;
   padding: 0 9px 0 29px;
   border: 1px solid var(--border);
-  border-radius: 0;
+  border-radius: var(--radius-control);
   outline: none;
   background: var(--bg);
   color: var(--text);
@@ -120,7 +118,7 @@
 
 .search:focus {
   border-color: var(--border-strong);
-  outline: 1px solid var(--text);
+  outline: 2px solid var(--focus);
   outline-offset: 1px;
 }
 
@@ -145,8 +143,7 @@
   gap: 12px;
   padding: 6px 8px;
   border: 0;
-  border-left: 2px solid transparent;
-  border-radius: 0;
+  border-radius: var(--radius-control);
   background: transparent;
   color: var(--text-muted);
   cursor: pointer;
@@ -156,13 +153,12 @@
 }
 
 .option[data-active="true"] {
-  border-left-color: var(--accent);
-  background: var(--bg-subtle);
-  color: var(--text);
+  background: var(--accent-soft);
+  color: var(--accent-text);
 }
 
 .option[data-selected="true"] {
-  color: var(--accent);
+  color: var(--accent-text);
 }
 
 .option:disabled {

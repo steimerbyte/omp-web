@@ -186,7 +186,7 @@ function ValueButton({ kind, which, value, label, disabled = false, onClick }: {
         color: "var(--text)",
         background: "var(--bg)",
         border: "1px solid var(--border)",
-        borderRadius: 0,
+        borderRadius: "var(--radius-control)",
         boxSizing: "border-box",
         cursor: disabled ? "not-allowed" : "pointer",
         opacity: disabled ? 0.45 : 1,
@@ -697,7 +697,7 @@ export function CalendarEventDialog({
               style={{
                 fontFamily: "var(--font-display)",
                 fontSize: isMobile ? 22 : 20,
-                fontWeight: 500,
+                fontWeight: 600,
                 letterSpacing: "-0.01em",
                 color: "var(--text)",
               }}
@@ -867,7 +867,7 @@ export function CalendarEventDialog({
                         width: isMobile ? 44 : 22,
                         height: isMobile ? 44 : 22,
                         boxSizing: isMobile ? "border-box" : undefined,
-                        borderRadius: 0,
+                        borderRadius: "50%",
                         // `flexShrink: 0`: das Farbfeld darf nicht kleiner
                         // werden, sonst waere die Farbe nicht mehr erkennbar.
                         // Die Reihe bricht lieber um.
@@ -904,7 +904,7 @@ export function CalendarEventDialog({
                     border: customSelected ? "2px solid var(--text)" : "1px solid var(--border)",
                     background: "none",
                     color: "var(--text-muted)",
-                    borderRadius: 0,
+                    borderRadius: 999,
                   }}
                 >
                   {t("calendar.customColor")}
@@ -931,7 +931,7 @@ export function CalendarEventDialog({
                         flexShrink: 0,
                         padding: 2,
                         border: "1px solid var(--border)",
-                        borderRadius: 0,
+                        borderRadius: "var(--radius-control)",
                         background: "var(--bg)",
                         cursor: "pointer",
                       }}
@@ -990,7 +990,7 @@ export function CalendarEventDialog({
                 color: "var(--danger)",
                 background: "color-mix(in srgb, var(--danger) 8%, transparent)",
                 border: "1px solid color-mix(in srgb, var(--danger) 45%, transparent)",
-                borderRadius: 0,
+                borderRadius: "var(--radius-control)",
               }}
             >
               {error}
@@ -1035,7 +1035,8 @@ export function CalendarEventDialog({
                 ? {
                   background: "color-mix(in srgb, var(--danger) 9%, transparent)",
                   borderTop: "1px solid color-mix(in srgb, var(--danger) 45%, transparent)",
-                  borderRadius: 0,
+                  borderBottomLeftRadius: "var(--radius-panel)",
+                  borderBottomRightRadius: "var(--radius-panel)",
                 }
                 : {}),
             }}
@@ -1072,7 +1073,6 @@ export function CalendarEventDialog({
                     type="button"
                     onClick={handleDeleteCancel}
                     disabled={busy}
-                    className="os-corner-ticks"
                     style={{
                       height: isMobile ? 44 : 32,
                       flex: isMobile ? "1 1 0" : undefined,
@@ -1086,7 +1086,7 @@ export function CalendarEventDialog({
                       border: "1px solid var(--border)",
                       background: "var(--bg-subtle)",
                       color: "var(--text-muted)",
-                      borderRadius: 0,
+                      borderRadius: "var(--radius-control)",
                     }}
                   >
                     {t("calendar.cancel")}
@@ -1112,7 +1112,7 @@ export function CalendarEventDialog({
                       border: "1px solid var(--danger)",
                       background: "color-mix(in srgb, var(--danger) 12%, transparent)",
                       color: "var(--danger)",
-                      borderRadius: 0,
+                      borderRadius: "var(--radius-control)",
                       opacity: busy ? 0.6 : 1,
                     }}
                   >
@@ -1162,7 +1162,6 @@ export function CalendarEventDialog({
                   <button
                     type="button"
                     onClick={onCancel}
-                    className="os-corner-ticks"
                     style={{
                       height: isMobile ? 44 : 32,
                       flex: isMobile ? "1 1 0" : undefined,

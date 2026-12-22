@@ -15,7 +15,7 @@ import { getFileIcon, FolderIcon } from "./FileIcons";
 import { Pressable } from "./motion/Pressable";
 import { Skeleton } from "./motion/Skeleton";
 import windowStyles from "./FileExplorerWindow.module.css";
-import styles from "./AtelierSidebarExplorer.module.css";
+import styles from "./SidebarExplorer.module.css";
 import {
   encodeFilePathForApi,
   getFileDirectory,
@@ -596,7 +596,7 @@ function PropertiesDialog({ target, onClose, t }: { target: SelectionEntry; onCl
           // eigenes Portal nicht mehr in dessen Stapelkontext liegt.
           background: "var(--scrim)",
         }}
-        className="os-corner-ticks"
+
         style={{
           width: 360,
           maxWidth: "calc(100vw - 32px)",
@@ -775,10 +775,6 @@ function EmptyTabView({
             padding: "0 12px",
             flexShrink: 0,
             border: "none",
-            borderRadius: "var(--radius-control)",
-            // Inline, damit der Utility-Hover die weisse Platte nicht umstellt.
-            background: "var(--text)",
-            color: "var(--bg)",
             cursor: path.trim() ? "pointer" : "not-allowed",
             opacity: path.trim() ? 1 : 0.45,
             fontSize: 12,
@@ -1027,7 +1023,7 @@ function FileExplorerWindow({
         aria-labelledby={titleId}
         overlayClassName={windowStyles.backdrop}
         onEscapeKeyDown={onEscapeKeyDown}
-        className={`${windowStyles.panel} os-corner-ticks`}
+        className={windowStyles.panel}
       >
         <div className={windowStyles.header}>
           <span id={titleId} className={windowStyles.title} title={cwd}>
@@ -1822,13 +1818,10 @@ function ExplorerRow({
         cursor: "pointer",
         // Auswahl schlaegt Hover: eine markierte Zeile soll auch dann
         // markiert bleiben, wenn der Zeiger sie gerade nicht beruehrt.
-        // Eine Definition von "ausgewaehlt" in der ganzen App: die Flaeche
-        // plus eine 3-px-Akzentkante links. Auch die nicht gewaehlte Zeile
-        // traegt die Kante (transparent), damit beim Auswaehlen nichts springt.
-        borderLeft: node.isSelected ? "3px solid var(--accent)" : "3px solid transparent",
+        // Noctalia-Selektion ist tonal: --accent-soft plus Kontrollradius.
         background: node.isSelected ? "var(--accent-soft)" : hovered ? "var(--bg-hover)" : "transparent",
         boxShadow: "inset 0 -1px 0 var(--border)",
-        borderRadius: 0,
+        borderRadius: "var(--radius-control)",
         userSelect: "none",
       }}
     >
@@ -2107,8 +2100,8 @@ function ExplorerTree({
   /** Die Linie, die beim Ziehen anzeigt, wohin der Eintrag fallen wuerde. */
   const renderCursor = useCallback(({ top, left, indent }: CursorProps) => (
     <div style={{ position: "absolute", pointerEvents: "none", top: top - 2, left, right: indent, display: "flex", alignItems: "center", zIndex: 1 }}>
-      <span style={{ width: 3, height: 3, borderRadius: 0, background: "var(--accent)", flexShrink: 0 }} />
-      <span style={{ flex: 1, height: 1, borderRadius: 0, background: "var(--accent)" }} />
+      <span style={{ width: 3, height: 3, borderRadius: "50%", background: "var(--accent)", flexShrink: 0 }} />
+      <span style={{ flex: 1, height: 1, borderRadius: 999, background: "var(--accent)" }} />
     </div>
   ), []);
 
@@ -2353,7 +2346,7 @@ function Breadcrumb({
                     padding: "1px 5px",
                     background: "transparent",
                     border: "none",
-                    borderRadius: 0,
+                    borderRadius: "var(--radius-control)",
                     color: isLast ? "var(--text)" : "var(--text-muted)",
                     fontWeight: isLast ? 500 : 400,
                     fontSize: 12,
@@ -2434,9 +2427,8 @@ function ChangeRow({
         minHeight: 26,
         cursor: "pointer",
         background: hovered ? "var(--bg-hover)" : "transparent",
-        borderLeft: "2px solid transparent",
         boxShadow: "inset 0 -1px 0 var(--border)",
-        borderRadius: 0,
+        borderRadius: "var(--radius-control)",
         userSelect: "none",
       }}
     >
@@ -3460,7 +3452,7 @@ export const FileExplorer = forwardRef<FileExplorerHandle, Props>(function FileE
         )}
 
         {pendingConflict && (
-          <div role="alert" style={{ padding: 8, border: "1px solid var(--border)", borderLeft: "2px solid var(--warning)", borderRadius: "var(--radius-control)", background: "var(--bg-subtle)" }}>
+          <div role="alert" style={{ padding: 8, border: "1px solid color-mix(in srgb, var(--warning) 35%, var(--border))", borderRadius: "var(--radius-control)", background: "var(--bg-subtle)" }}>
             <div style={{ fontSize: 11, color: "var(--text)", lineHeight: 1.35, overflowWrap: "anywhere" }}>
               {t("files.conflictSummary", { count: pendingConflict.conflicts.length, countSuffix: pendingConflict.conflicts.length === 1 ? "" : "s", files: pendingConflict.conflicts.join(", ") })}
             </div>

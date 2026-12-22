@@ -32,7 +32,7 @@ import { useI18n } from "@/hooks/useI18n";
  */
 const CUSTOM = "\u0000custom";
 
-/** Well + Haarlinie, Radius 0; Pfade stehen in Mono. */
+/** Tonal + Haarlinie, --radius-control; Pfade stehen in Mono. */
 const inputStyle = {
   width: "100%",
   minWidth: 0,
@@ -42,7 +42,7 @@ const inputStyle = {
   color: "var(--text)",
   background: "var(--tool-bg)",
   border: "1px solid var(--border)",
-  borderRadius: 0,
+  borderRadius: "var(--radius-control)",
   boxSizing: "border-box" as const,
 };
 

@@ -77,7 +77,7 @@ export function MermaidBlock({ code, isStreaming, defaultPreview = false }: Merm
       disabled={isStreaming}
       title={isStreaming ? t("i18n.previewAfterStreaming") : (previewVisible ? t("i18n.showMermaidSource") : t("i18n.previewMermaid"))}
       className={["markdown-code-action", previewVisible ? "is-active" : ""].filter(Boolean).join(" ")}
-      style={{ borderRadius: 0, fontFamily: "var(--font-mono)", fontSize: 9.5, letterSpacing: "0.6px", textTransform: "uppercase", padding: "2px 7px", background: "transparent" }}
+      style={{ borderRadius: "var(--radius-control)", fontFamily: "var(--font-mono)", fontSize: 9.5, letterSpacing: "0.6px", textTransform: "uppercase", padding: "2px 7px", background: "transparent" }}
     >
       {previewVisible ? t("i18n.source") : t("i18n.preview")}
     </button>
@@ -108,7 +108,7 @@ export function MermaidBlock({ code, isStreaming, defaultPreview = false }: Merm
     );
 
   return (
-    <div className="markdown-code-block" style={{ borderRadius: 0, borderColor: "var(--border)", background: "var(--tool-bg)", boxShadow: "none", margin: "8px 0" }}>
+    <div className="markdown-code-block" style={{ borderRadius: "var(--radius-panel)", borderColor: "var(--border)", background: "var(--tool-bg)", boxShadow: "none", margin: "8px 0" }}>
       <div
         className="markdown-code-header"
         style={{ background: "var(--bg-subtle)", borderBottomColor: "var(--border)", padding: "5px 10px", height: 26 }}
@@ -258,7 +258,7 @@ export const CodeBlock = memo(function CodeBlock({ code, lang, headerAction, isS
   };
 
   return (
-    <div className="markdown-code-block" style={{ borderRadius: 0, borderColor: "var(--border)", background: "var(--tool-bg)", boxShadow: "none", margin: "8px 0" }}>
+    <div className="markdown-code-block" style={{ borderRadius: "var(--radius-panel)", borderColor: "var(--border)", background: "var(--tool-bg)", boxShadow: "none", margin: "8px 0" }}>
       <div
         className="markdown-code-header"
         style={{ background: "var(--bg-subtle)", borderBottomColor: "var(--border)", padding: "5px 10px", height: 26 }}
@@ -274,7 +274,7 @@ export const CodeBlock = memo(function CodeBlock({ code, lang, headerAction, isS
           <button
             onClick={copy}
             className="markdown-code-action"
-            style={{ borderRadius: 0, fontFamily: "var(--font-mono)", fontSize: 9.5, letterSpacing: "0.6px", textTransform: "uppercase", padding: "2px 7px", background: "transparent" }}
+            style={{ borderRadius: "var(--radius-control)", fontFamily: "var(--font-mono)", fontSize: 9.5, letterSpacing: "0.6px", textTransform: "uppercase", padding: "2px 7px", background: "transparent" }}
           >
             {copied ? t("i18n.copied") : t("i18n.copy")}
           </button>
@@ -304,7 +304,7 @@ export const CodeBlock = memo(function CodeBlock({ code, lang, headerAction, isS
             padding: "11px 13px",
             fontSize: 12.5,
             lineHeight: 1.6,
-            borderRadius: 0,
+            borderRadius: "var(--radius-panel)",
             background: "var(--tool-bg)",
           }}
           codeTagProps={{ style: { fontFamily: "var(--font-mono)" } }}

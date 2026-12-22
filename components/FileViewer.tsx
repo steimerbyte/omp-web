@@ -28,7 +28,7 @@ import type { GitFileDiffResponse } from "@/lib/git-types";
 import { Skeleton } from "./motion/Skeleton";
 import { useI18n } from "@/hooks/useI18n";
 import { useIsMobile } from "@/hooks/useIsMobile";
-import styles from "./AtelierSidebarExplorer.module.css";
+import styles from "./SidebarExplorer.module.css";
 import dynamic from "next/dynamic";
 
 const FILE_SHELL_CLASS = styles.fileScope ? `file-viewer-shell ${styles.fileScope}` : "file-viewer-shell";
@@ -970,11 +970,10 @@ function TextFileViewer({ filePath, cwd, sourceSessionId, onOpenFile, onMentionL
                     aria-pressed={active}
                     className="file-viewer-mode-button"
                     style={{
-                      borderRadius: 0,
+                      borderRadius: "var(--radius-control)",
                       background: active ? "var(--accent-soft)" : "transparent",
                       color: active ? "var(--accent-text)" : "var(--text-muted)",
                       fontWeight: active ? 600 : 500,
-                      boxShadow: active ? "inset 0 -2px 0 var(--accent)" : "none",
                     }}
                   >
                     {DISPLAY_MODE_LABELS[mode]}

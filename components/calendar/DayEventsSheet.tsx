@@ -154,7 +154,7 @@ export function DayEventsSheet({
             style={{
               fontFamily: "var(--font-display)",
               fontSize: compact ? 22 : 20,
-              fontWeight: 500,
+              fontWeight: 600,
               letterSpacing: "-0.01em",
               color: "var(--text)",
             }}
@@ -222,7 +222,7 @@ export function DayEventsSheet({
                 border: "none",
                 borderTop: index === 0 ? "none" : "1px solid var(--border)",
                 borderLeft: `3px solid ${palette.bar}`,
-                borderRadius: 0,
+                borderRadius: "var(--radius-control)",
                 background: "transparent",
                 color: "var(--text)",
                 fontFamily: "inherit",
@@ -268,7 +268,6 @@ export function DayEventsSheet({
           <button
             type="button"
             onClick={onClose}
-            className="os-corner-ticks"
             style={{
               padding: "0 12px", minHeight: 44, fontSize: 10, fontWeight: 500,
               letterSpacing: "0.5px", textTransform: "uppercase", fontFamily: "var(--font-mono)",

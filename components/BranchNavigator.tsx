@@ -198,7 +198,7 @@ function TreeNodeView({ node, activePathIds, depth, isLast, parentLines, onSelec
             color: role === "user" ? "var(--accent)" : "var(--text-dim)",
             background: role === "user" ? "var(--bg-selected)" : "var(--bg-hover)",
             border: "1px solid var(--border)",
-            borderRadius: 0,
+            borderRadius: 999,
             padding: "0 4px",
             marginRight: 5,
             flexShrink: 0,
@@ -347,7 +347,8 @@ export function BranchNavigator({ tree, activeLeafId, onLeafChange, inline, cont
             background: "var(--bg-panel)",
             border: "1px solid var(--border)",
             borderTop: "none",
-            boxShadow: "0 12px 32px -12px #000c",
+            borderRadius: "var(--radius-panel)",
+            boxShadow: "var(--shadow-2)",
             zIndex: 500,
           }}>
             {hasContent ? (
@@ -413,7 +414,8 @@ export function BranchNavigator({ tree, activeLeafId, onLeafChange, inline, cont
           background: "var(--bg-panel)",
           border: "1px solid var(--border)",
           borderTop: "none",
-          boxShadow: "0 12px 32px -12px #000c",
+          borderRadius: "var(--radius-panel)",
+          boxShadow: "var(--shadow-2)",
           zIndex: 100,
         }}>
           {hasContent ? (

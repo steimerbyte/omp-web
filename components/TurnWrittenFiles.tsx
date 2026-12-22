@@ -40,7 +40,7 @@ export function TurnWrittenFiles({ files, onOpenFile }: {
               color: "var(--text-muted)",
               background: "transparent",
               border: "1px solid var(--border)",
-              borderRadius: 0,
+              borderRadius: 999,
               cursor: "pointer",
             }}
             onMouseEnter={(event) => { event.currentTarget.style.borderColor = "var(--border-strong)"; event.currentTarget.style.color = "var(--text)"; }}

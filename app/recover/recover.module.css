@@ -5,21 +5,11 @@
   flex-direction: column;
   padding: 24px;
   overflow: hidden;
-  /* OpenScale: `dot-field` steht auf `none`; die Kurzform waere gleichgueltig. */
+  /* Noctalia-Shell: `dot-field` bleibt auf `none`; die Klasse ist nur noch
+     ein stabiler Platzhalter ohne sichtbare Textur. */
   background-color: var(--bg);
   color: var(--text);
   font-family: var(--font-body);
-}
-
-/* Dieselben Rahmen-Linien wie auf der Login-Seite; auf Telefonen entfallen
-   sie, dort laegen sie zu nah am Rand. */
-.rails {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    linear-gradient(var(--border), var(--border)) left 11vw / 1px 100% no-repeat,
-    linear-gradient(var(--border), var(--border)) right 11vw / 1px 100% no-repeat;
 }
 
 .frame {
@@ -71,9 +61,9 @@
 
 .title {
   margin: 0;
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
   font-size: 36px;
-  font-weight: 400;
+  font-weight: 600;
   line-height: 1.1;
   letter-spacing: -0.01em;
   color: var(--text);
@@ -86,8 +76,7 @@
 }
 .hero .eyebrow { color: var(--accent-text); }
 
-/* Eck-Klammern und Platte sind zwei Knoten: die Platte ist die Flaeche, die
-   Klammern des Utils liegen auf dem Rahmen. */
+/* Die Platte ist die Flaeche; der Rahmen traegt keine Eck-Klammern mehr. */
 .plateFrame {
   position: relative;
   width: min(100%, 420px);
@@ -97,10 +86,10 @@
 .card {
   width: 100%;
   overflow: hidden;
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--border);
   border-radius: var(--radius-panel);
   background: var(--bg-panel);
-  box-shadow: var(--shadow-1);
+  box-shadow: var(--shadow-2);
 }
 
 .strip { height: 36px; }
@@ -168,7 +157,7 @@
 .input:disabled { opacity: .6; }
 .input::placeholder { color: var(--text-dim); }
 
-/* Atelier-Primaerplatte: Terrakotta, 44-px-Ziel, klare Kante. */
+/* Noctalia-Primaerplatte: Akzentfläche, 44-px-Ziel. */
 .primary {
   display: inline-flex;
   align-items: center;
@@ -176,10 +165,10 @@
   width: 100%;
   height: 44px;
   padding: 0 20px;
-  border: 1px solid var(--accent);
+  border: 1px solid var(--plate);
   border-radius: var(--radius-control);
-  background: var(--accent);
-  color: var(--accent-fg);
+  background: var(--plate);
+  color: var(--plate-ink);
   cursor: pointer;
   font: 600 14px var(--font-body);
   letter-spacing: -0.01em;
@@ -190,8 +179,8 @@
 }
 
 .primary:hover {
-  border-color: var(--accent-hover);
-  background: var(--accent-hover);
+  border-color: var(--plate-hover);
+  background: var(--plate-hover);
 }
 
 .primary:disabled {
@@ -201,7 +190,7 @@
   color: var(--text-dim);
 }
 
-/* Sekundaer ist eine Platte, kein Geist: 1 px Hairline, Flaeche, Klammern. */
+/* Sekundaer ist eine Platte, kein Geist: 1 px Hairline und Flaeche. */
 .secondary {
   display: flex;
   align-items: center;
@@ -245,7 +234,6 @@
 
 @media (max-width: 640px) {
   .page { padding: 16px; }
-  .rails { display: none; }
   .hero { padding: 40px 0 32px; }
   .title { font-size: 28px; }
   .topMeta { display: none; }
