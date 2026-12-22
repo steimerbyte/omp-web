@@ -13,8 +13,8 @@ vorhanden, übrige Mobil-Fixes noch offen), `after/` (finaler Build 4).
 (`/home/steimerbyte/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome`),
 Playwright aus `node_modules/playwright-core`.
 **Artefakte:** `before/` 39 Dateien (35 PNG, 1 JSON, 3 Textlogs), `after/`
-82 Dateien (80 PNG, 1 JSON, 1 Textlog), `gates/` 5 Logs; Pack gesamt 129
-Dateien (inkl. `README.md`, `AUDIT.md`, `DEPLOY.md`).
+82 Dateien (80 PNG, 1 JSON, 1 Textlog), `gates/` 5 Logs; Pack gesamt 130
+Dateien (inkl. `README.md`, `AUDIT.md`, `DEPLOY.md`, `REPORT.md`).
 
 ## Gates
 
