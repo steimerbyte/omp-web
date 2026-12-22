@@ -188,6 +188,7 @@ export function ProjectCard({
           padding: 0,
           display: "flex",
           alignItems: "center",
+          justifyContent: "flex-start",
           width: "100%",
           minWidth: 0,
           maxWidth: "100%",

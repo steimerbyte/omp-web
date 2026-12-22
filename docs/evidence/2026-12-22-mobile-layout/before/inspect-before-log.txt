@@ -1,0 +1,261 @@
+TOPBAR CHAT [
+  {
+    "kind": "sidebar",
+    "left": 0,
+    "right": 44,
+    "top": 0,
+    "bottom": 44,
+    "text": "",
+    "label": "Show sidebar"
+  },
+  {
+    "kind": "nav",
+    "left": 44,
+    "right": 88,
+    "top": 0,
+    "bottom": 44,
+    "text": "",
+    "label": "Open navigation"
+  },
+  {
+    "kind": "title",
+    "left": 88,
+    "right": 184,
+    "top": 0,
+    "bottom": 44,
+    "text": "/tmp/omp-web-mobile-layout/qa-",
+    "label": null
+  },
+  {
+    "kind": "theme",
+    "left": 184,
+    "right": 228,
+    "top": 0,
+    "bottom": 44,
+    "text": "",
+    "label": "System theme (click for light)"
+  },
+  {
+    "kind": "language",
+    "left": 228,
+    "right": 272,
+    "top": 0,
+    "bottom": 44,
+    "text": "",
+    "label": "Language"
+  },
+  {
+    "kind": "session",
+    "left": 272,
+    "right": 316,
+    "top": 0,
+    "bottom": 44,
+    "text": "",
+    "label": "Session tools"
+  }
+]
+PROJECTS {
+  "root": {
+    "rect": {
+      "x": 0,
+      "y": 89,
+      "width": 360,
+      "height": 711,
+      "top": 89,
+      "right": 360,
+      "bottom": 800,
+      "left": 0
+    },
+    "scrollWidth": 424,
+    "clientWidth": 360,
+    "overflowX": "auto",
+    "overflowY": "auto"
+  },
+  "wide": [
+    {
+      "tag": "div",
+      "cls": "os-wafer",
+      "left": -144.2,
+      "right": 424.2,
+      "width": 568.4,
+      "pos": "absolute",
+      "text": ""
+    },
+    {
+      "tag": "button",
+      "cls": "os-btn os-btn-tab os-btn-sm ProjectControls_compact__KlVKB",
+      "left": 285.3,
+      "right": 410.9,
+      "width": 125.6,
+      "pos": "static",
+      "text": "Nice to have\n1"
+    },
+    {
+      "tag": "span",
+      "cls": "os-num",
+      "left": 381.9,
+      "right": 397.9,
+      "width": 16,
+      "pos": "static",
+      "text": "1"
+    }
+  ],
+  "strip": {
+    "rect": {
+      "x": 20,
+      "y": 287.875,
+      "width": 320,
+      "height": 44,
+      "top": 287.875,
+      "right": 340,
+      "bottom": 331.875,
+      "left": 20
+    },
+    "scrollWidth": 391,
+    "clientWidth": 320,
+    "scrollbarWidth": "none",
+    "attrs": [
+      "class=PriorityFilterBar_strip__yjS3M",
+      "style=display: flex; align-items: center; gap: 6px;"
+    ],
+    "parentAttrs": [
+      "style=display: flex; align-items: center; gap: 8px; flex-wrap: nowrap;"
+    ]
+  },
+  "nameBtn": {
+    "rect": {
+      "x": 37,
+      "y": 421.875,
+      "width": 286,
+      "height": 44,
+      "top": 421.875,
+      "right": 323,
+      "bottom": 465.875,
+      "left": 37
+    },
+    "justify": "center",
+    "align": "center",
+    "padding": "0px",
+    "height": "44px",
+    "style": "margin: 0px; padding: 0px; display: flex; align-items: center; width: 100%; min-width: 0px; max-width: 100%; text-align: left;"
+  },
+  "card": {
+    "rect": {
+      "x": 20,
+      "y": 376.375,
+      "width": 320,
+      "height": 294.75,
+      "top": 376.375,
+      "right": 340,
+      "bottom": 671.125,
+      "left": 20
+    },
+    "scrollWidth": 318,
+    "clientWidth": 318
+  }
+}
+SETTINGS Models {
+  "dialog": {
+    "left": 9,
+    "right": 351,
+    "width": 342
+  },
+  "scrollers": [],
+  "content": {
+    "rect": {
+      "left": 106,
+      "right": 350,
+      "width": 244
+    },
+    "scrollWidth": 244,
+    "clientWidth": 244,
+    "overflowX": "hidden",
+    "overflowY": "hidden"
+  },
+  "overflowers": [],
+  "choices": [],
+  "tabs": [],
+  "listRows": [
+    {
+      "text": "~/.omp/agent/models.yml",
+      "left": 188.2,
+      "right": 340,
+      "width": 151.8
+    }
+  ]
+}
+SETTINGS Model {
+  "dialog": {
+    "left": 9,
+    "right": 351,
+    "width": 342
+  },
+  "scrollers": [],
+  "content": {
+    "rect": {
+      "left": 106,
+      "right": 350,
+      "width": 244
+    },
+    "scrollWidth": 244,
+    "clientWidth": 244,
+    "overflowX": "hidden",
+    "overflowY": "hidden"
+  },
+  "overflowers": [],
+  "choices": [],
+  "tabs": [],
+  "listRows": [
+    {
+      "text": "~/.omp/agent/models.yml",
+      "left": 188.2,
+      "right": 340,
+      "width": 151.8
+    }
+  ]
+}
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('[role="dialog"][aria-label="Settings"]').locator('button').filter({ hasText: 'Skills' }).first()
+    - locator resolved to <button disabled type="button" data-active="false" title="Skills requires a project" class="SettingsConfig_navButton__CUOqu os-btn os-btn-ghost">…</button>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is not enabled
+    - retrying click action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is not enabled
+    - retrying click action
+      - waiting 100ms
+    56 × waiting for element to be visible, enabled and stable
+       - element is not enabled
+     - retrying click action
+       - waiting 500ms
+
+    at inspectSection (/tmp/omp-web-mobile-layout/qa/inspect.cjs:87:15)
+    at /tmp/omp-web-mobile-layout/qa/inspect.cjs:139:9 {
+  log: [
+    `  - waiting for locator('[role="dialog"][aria-label="Settings"]').locator('button').filter({ hasText: 'Skills' }).first()`,
+    '    - locator resolved to <button disabled type="button" data-active="false" title="Skills requires a project" class="SettingsConfig_navButton__CUOqu os-btn os-btn-ghost">…</button>',
+    '  - attempting click action',
+    '    2 × waiting for element to be visible, enabled and stable',
+    '      - element is not enabled',
+    '    - retrying click action',
+    '    - waiting 20ms',
+    '    2 × waiting for element to be visible, enabled and stable',
+    '      - element is not enabled',
+    '    - retrying click action',
+    '      - waiting 100ms',
+    '    56 × waiting for element to be visible, enabled and stable',
+    '       - element is not enabled',
+    '     - retrying click action',
+    '       - waiting 500ms'
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v22.24.0

@@ -538,13 +538,14 @@ test("mobile 390x844: Drawer, Fokus, Falle, Esc-Schichtung, Backdrop, Persistenz
     const bar = view.container.querySelector('[data-testid="topbar-scroll"]');
     assert.ok(bar, "die mobile Topbar fehlt");
     assert.equal(bar.parentElement.getAttribute("data-app-topbar"), "true");
-    const gridTrigger = bar.firstElementChild;
-    assert.equal(gridTrigger.style.width, "44px");
-    assert.equal(gridTrigger.style.height, "44px");
-    const trigger = view.container.querySelector('[data-mobile-sidebar-trigger="true"]');
-    assert.ok(trigger, "der mobile Sidebar-Trigger fehlt");
+    const trigger = bar.firstElementChild;
+    assert.equal(trigger.getAttribute("data-mobile-sidebar-trigger"), "true", "der Sidebar-Trigger ist das erste Control oben links");
     assert.equal(trigger.style.width, "44px");
     assert.equal(trigger.style.height, "44px");
+    const gridTrigger = bar.children[1];
+    assert.equal(gridTrigger.getAttribute("data-mobile-nav-trigger"), "true", "der Nav-Grid-Trigger steht direkt daneben");
+    assert.equal(gridTrigger.style.width, "44px");
+    assert.equal(gridTrigger.style.height, "44px");
     assert.equal(trigger.getAttribute("aria-controls"), "session-sidebar");
     assert.equal(trigger.getAttribute("aria-expanded"), "false");
 
@@ -565,6 +566,17 @@ test("mobile 390x844: Drawer, Fokus, Falle, Esc-Schichtung, Backdrop, Persistenz
     assert.equal(trigger.getAttribute("aria-expanded"), "true");
     assert.ok(win.document.activeElement === closeButton, "Fokus liegt auf dem Close-Button");
     assert.deepEqual(sidebarStorageCalls(), { reads: [], writes: [] }, "Oeffnen schreibt mobil nicht");
+
+    // Derselbe Topbar-Schalter schliesst den Drawer wieder; danach oeffnet er
+    // erneut fuer die Fokus- und Esc-Pruefungen unten.
+    await act(async () => { trigger.click(); });
+    await settle(30);
+    assert.ok(view.container.querySelector(".sidebar-container.sidebar-closed"), "Topbar-Trigger schliesst den Drawer");
+    assert.equal(trigger.getAttribute("aria-expanded"), "false");
+    await act(async () => { trigger.click(); });
+    await settle(30);
+    assert.ok(view.container.querySelector(".sidebar-container.sidebar-open"));
+    assert.ok(win.document.activeElement === closeButton, "Fokus liegt wieder auf dem Close-Button");
 
     // Tab/Shift+Tab zyklisch.
     const focusables = focusablesIn(shell);
@@ -765,7 +777,7 @@ test("CSS-Vertrag: Overlay- und Drawer-Geometrie, Tokens, Topbar-z", () => {
 
   // Tokens statt roher Zeiten; Trigger 44 und ARIA-Vertrag.
   assert.match(appShell, /const MOBILE_TOP_BAR_ICON_BUTTON_SIZE = 44;/);
-  assert.match(appShell, /onClick=\{\(\) => setMobileSidebarOpen\(true\)\}/);
+  assert.match(appShell, /onClick=\{handleSidebarToggle\}/);
   assert.match(appShell, /data-mobile-sidebar-trigger="true"[\s\S]*?aria-controls="session-sidebar"|aria-controls="session-sidebar"[\s\S]*?aria-expanded=\{mobileSidebarOpen\}[\s\S]*?data-mobile-sidebar-trigger="true"/);
   assert.match(appShell, /data-app-topbar="true"/);
   assert.match(

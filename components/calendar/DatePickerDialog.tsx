@@ -45,7 +45,7 @@ export function DatePickerDialog({
   value,
   onCancel,
   onConfirm,
-  layer = 60,
+  layer = 270,
 }: {
   /** Das Datum, mit dem der Dialog aufgeht (`YYYY-MM-DD`). */
   value: string | null;

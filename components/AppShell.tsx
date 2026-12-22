@@ -1801,7 +1801,43 @@ export function AppShell() {
         >
           {/* Auf dem Desktop lebt dieser Schalter in der Randleiste; hier
               bleibt er nur auf dem Telefon, wo die Leiste selbst im Schubfach
-              liegt und sich sonst nicht schliessen liesse. */}
+              liegt und sich sonst nicht schliessen liesse. Er steht als
+              erstes Control oben links (Owner, Item #125) und toggelt den
+              Drawer in beiden Richtungen. */}
+          {isMobile && (
+            <Pressable
+               type="button"
+               onClick={handleSidebarToggle}
+               title={mobileSidebarOpen ? translate("sidebar.hide") : translate("sidebar.show")}
+               aria-label={mobileSidebarOpen ? translate("sidebar.hide") : translate("sidebar.show")}
+               aria-controls="session-sidebar"
+               aria-expanded={mobileSidebarOpen}
+               data-mobile-sidebar-trigger="true"
+               data-topbar-control="sidebar"
+               className={`os-btn os-btn-ghost os-btn-icon-lg${mobileSidebarOpen ? " is-active" : ""}`}
+              style={{
+                width: MOBILE_TOP_BAR_ICON_BUTTON_SIZE, height: MOBILE_TOP_BAR_ICON_BUTTON_SIZE, padding: 0,
+                flexShrink: 0,
+              }}
+            >
+              {mobileSidebarOpen ? (
+                /* Panel-Icon: Rahmen mit linker Spalte (Sidebar-Andeutung). */
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="2" />
+                  <line x1="9" y1="3" x2="9" y2="21" />
+                </svg>
+              ) : (
+                /* Hamburger: Sidebar oeffnen, wie im Desktop-Rail. */
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
+                  <line x1="3" y1="6" x2="21" y2="6" />
+                  <line x1="3" y1="12" x2="21" y2="12" />
+                  <line x1="3" y1="18" x2="21" y2="18" />
+                </svg>
+              )}
+            </Pressable>
+          )}
+          {/* Entscheidung A (Owner): der Navigations-Grid-Zugang bleibt ein
+              eigener Knopf direkt rechts neben dem Sidebar-Schalter. */}
           {isMobile && (
             <Pressable
                ref={mobileNavTriggerRef}
@@ -1819,7 +1855,7 @@ export function AppShell() {
               }}
             >
               {/* 3×3-Punkte-Raster: das Grid-Oeffnen-Symbol (Draft). */}
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
                 <circle cx="6" cy="6" r="1.4" fill="currentColor" stroke="none" />
                 <circle cx="12" cy="6" r="1.4" fill="currentColor" stroke="none" />
                 <circle cx="18" cy="6" r="1.4" fill="currentColor" stroke="none" />
@@ -1829,31 +1865,6 @@ export function AppShell() {
                 <circle cx="6" cy="18" r="1.4" fill="currentColor" stroke="none" />
                 <circle cx="12" cy="18" r="1.4" fill="currentColor" stroke="none" />
                 <circle cx="18" cy="18" r="1.4" fill="currentColor" stroke="none" />
-              </svg>
-            </Pressable>
-          )}
-          {/* Entscheidung A (Owner): der Schubfach-Zugang ist ein eigener
-              Knopf neben dem Grid-Trigger, keine Grid-Zelle. */}
-          {isMobile && (
-            <Pressable
-               type="button"
-               onClick={() => setMobileSidebarOpen(true)}
-               title={translate("mobileNav.showSidebar")}
-               aria-label={translate("mobileNav.showSidebar")}
-               aria-controls="session-sidebar"
-               aria-expanded={mobileSidebarOpen}
-               data-mobile-sidebar-trigger="true"
-               data-topbar-control="sidebar"
-               className={`os-btn os-btn-ghost os-btn-icon-lg${mobileSidebarOpen ? " is-active" : ""}`}
-              style={{
-                width: MOBILE_TOP_BAR_ICON_BUTTON_SIZE, height: MOBILE_TOP_BAR_ICON_BUTTON_SIZE, padding: 0,
-                flexShrink: 0,
-              }}
-            >
-              {/* Panel-Icon: Rahmen mit linker Spalte (Sidebar-Andeutung). */}
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                <rect x="3" y="3" width="18" height="18" rx="2" />
-                <line x1="9" y1="3" x2="9" y2="21" />
               </svg>
             </Pressable>
           )}

@@ -362,7 +362,7 @@ test("auf dem Telefon steht der System-Badge vor den Werkzeugen", async () => {
 
 
 
-test("the mobile nav toggle stays the first item in the top bar and in the rail on desktop", async () => {
+test("the mobile sidebar toggle stays the first item in the top bar and in the rail on desktop", async () => {
   FakeEventSource.instances = [];
   FakeNotification.instances = [];
 
@@ -373,19 +373,26 @@ test("the mobile nav toggle stays the first item in the top bar and in the rail 
   assert.equal(mobileBar.style.borderBottom, "", "kein Rahmen, der die Inhaltshoehe auf 43 px drueckt");
   assert.match(mobileBar.style.boxShadow, /inset 0 -1px 0/, "die untere Kante liegt als Inset-Schatten im Streifen");
   const mobileToggle = mobileBar.firstElementChild;
-  // Decision A: the first top-bar item on mobile is the 3x3-grid toggle,
-  // not the sidebar drawer. Die Zwei-Zeilen-Leiste sortiert die Telemetrie
-  // per `order: 10` in Zeile 2; in Zeile 1 bleibt der Toggle das erste Element.
-  assert.match(
-    mobileToggle.getAttribute("aria-label") ?? "",
-    /Navigation|navigation/i,
-    "the mobile nav toggle is not the first top-bar item",
-  );
-  assert.equal(mobileToggle.getAttribute("aria-expanded"), "false", "the grid starts closed");
-  assert.equal(mobileToggle.getAttribute("data-mobile-nav-trigger"), "true");
+  // Owner-Regel Item #125: first top-bar item on mobile is the sidebar drawer
+  // toggle (top-left, 44x44), followed by the 3x3-grid toggle. Die
+  // Zwei-Zeilen-Leiste sortiert die Telemetrie per `order: 10` in Zeile 2.
+  assert.equal(mobileToggle.getAttribute("aria-label"), "Show sidebar", "the sidebar toggle is not the first top-bar item");
+  assert.equal(mobileToggle.getAttribute("aria-expanded"), "false", "the drawer starts closed");
+  assert.equal(mobileToggle.getAttribute("aria-controls"), "session-sidebar");
+  assert.equal(mobileToggle.getAttribute("data-mobile-sidebar-trigger"), "true");
   assert.equal(mobileToggle.style.order, "", "the toggle stays in DOM order without negative sorting");
-  assert.equal(mobileToggle.style.width, "44px", "the grid trigger is 44px wide on mobile");
-  assert.equal(mobileToggle.style.height, "44px", "the grid trigger is 44px high on mobile");
+  assert.equal(mobileToggle.style.width, "44px", "the drawer trigger is 44px wide on mobile");
+  assert.equal(mobileToggle.style.height, "44px", "the drawer trigger is 44px high on mobile");
+  const mobileNavToggle = mobileBar.children[1];
+  assert.match(
+    mobileNavToggle.getAttribute("aria-label") ?? "",
+    /Navigation|navigation/i,
+    "the mobile nav grid toggle sits directly next to the sidebar toggle",
+  );
+  assert.equal(mobileNavToggle.getAttribute("aria-expanded"), "false", "the grid starts closed");
+  assert.equal(mobileNavToggle.getAttribute("data-mobile-nav-trigger"), "true");
+  assert.equal(mobileNavToggle.style.width, "44px", "the grid trigger is 44px wide on mobile");
+  assert.equal(mobileNavToggle.style.height, "44px", "the grid trigger is 44px high on mobile");
   assert.equal(mobile.container.querySelectorAll("nav.app-rail").length, 1, "the single rail stays mounted");
   assert.equal(
     mobile.container.querySelector('[data-testid="topbar-system-badge"]').style.order,
@@ -465,11 +472,21 @@ test("the sidebar drawer has its own top-bar button on mobile", async () => {
     "the backdrop did not open after clicking the drawer button",
   );
   assert.equal(drawerButton.getAttribute("aria-expanded"), "true");
+  assert.equal(drawerButton.getAttribute("aria-label"), "Hide sidebar", "the label flips while the drawer is open");
   assert.equal(
     mobile.container.querySelector('[data-resize-handle="sidebar"]'),
     null,
     "the mobile drawer must not render a resize handle",
   );
+  // Derselbe Topbar-Knopf schliesst das Schubfach wieder.
+  await act(async () => { drawerButton.click(); });
+  await settle(100);
+  assert.ok(
+    mobile.container.querySelector(".sidebar-container.sidebar-closed"),
+    "the sidebar did not close after clicking the drawer button again",
+  );
+  assert.equal(drawerButton.getAttribute("aria-expanded"), "false");
+  assert.equal(drawerButton.getAttribute("aria-label"), "Show sidebar");
   await act(async () => mobile.root.unmount());
 });
 

@@ -1157,21 +1157,19 @@ export function CalendarEventDialog({
 
       {/* Die Wahl liegt *ueber* diesem Dialog: sie schreibt in ein Feld, das
           hier steht, und muss deshalb sichtbar bleiben, waehrend sie offen
-          ist. `layer` hebt sie ueber das Fenster darunter. */}
+          ist. Die Picker tragen Ebene 270, dieser Dialog 260. */}
       {picker ? (
         picker.kind === "date" ? (
           <DatePickerDialog
             value={picker.which === "start" ? startDate : endDate}
             onCancel={() => setPicker(null)}
             onConfirm={(date) => applyPickedDate(picker.which, date)}
-            layer={60}
           />
         ) : (
           <TimePickerDialog
             value={picker.which === "start" ? startTime : endTime}
             onCancel={() => setPicker(null)}
             onConfirm={(time) => applyPickedTime(picker.which, time)}
-            layer={60}
           />
         )
       ) : null}

@@ -976,7 +976,6 @@ export const deLocale: LocalePlugin = {
     "mobileNav.stats": "Stats",
     "mobileNav.settings": "Einstellungen",
     "mobileNav.new": "Neu",
-    "mobileNav.showSidebar": "Sidebar anzeigen",
     "sessionActions.label": "Session-Werkzeuge",
     "sessionActions.terminal": "Terminal",
     "bots.title": "Bots",

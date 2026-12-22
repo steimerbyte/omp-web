@@ -55,7 +55,8 @@ function DialogContent({
   overlayClassName,
   overlayStyle,
   bare = false,
-  layer = 50,
+  // Über der mobilen Topbar (210) und dem Datei-Panel (250), unter Zeilenmenüs (300).
+  layer = 260,
   style,
   children,
   showCloseButton = true,

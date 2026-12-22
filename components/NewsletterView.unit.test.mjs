@@ -274,6 +274,7 @@ test("the dialog creates a newsletter with topics, schedule and model", async ()
   const harness = await mount();
   await click(button(harness.container, "New newsletter"));
   assert.ok(dialog(), "der Dialog ist nicht aufgegangen");
+  assert.equal(dialog().style.zIndex, "260", "der Dialog muss ueber der mobilen Topbar (210) liegen");
 
   await change(win.document.querySelector("#newsletter-name"), "Fresh digest");
   await change(win.document.querySelector("#newsletter-topics"), "beta, gamma");

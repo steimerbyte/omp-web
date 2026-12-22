@@ -75,6 +75,7 @@ export function CwdPicker({ id, value, home, folders, inheritLabel, onChange, di
     <>
       <select
         id={id}
+        data-cwd-picker="true"
         value={selected}
         disabled={disabled}
         onChange={(event) => {
@@ -100,6 +101,7 @@ export function CwdPicker({ id, value, home, folders, inheritLabel, onChange, di
       {showCustom ? (
         <input
           id={`${id}-path`}
+          data-cwd-picker="true"
           type="text"
           spellCheck={false}
           value={value ?? ""}

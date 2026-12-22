@@ -57,9 +57,9 @@ import { zhCNLocale } from "../lib/i18n/messages/zh-CN.ts";
 
 /**
  * Beschriftungen des Nav-Grid-Triggers in jeder ausgelieferten Sprache.
- * Die Noctalia-Shell setzt ihn als erstes interaktives Element an
- * die linke Ecke der obersten Topbar-Zeile; welche Sprache gerade gilt,
- * haengt am Browser, also wird gegen alle geprueft statt gegen eine geratene.
+ * Er steht mobil direkt rechts neben dem Sidebar-Schalter; welche Sprache
+ * gerade gilt, haengt am Browser, also wird gegen alle geprueft statt gegen
+ * eine geratene.
  */
 const NAV_TRIGGER_LABELS = new Set(
   [deLocale, enLocale, zhCNLocale].flatMap((plugin) => [
@@ -69,14 +69,13 @@ const NAV_TRIGGER_LABELS = new Set(
 );
 
 /**
- * Beschriftungen des eigenen Sidebar-/Schubladen-Knopfs neben dem Nav-Trigger
- * (`mobileNav.showSidebar`) sowie der bisherigen Schubladen-Beschriftungen
- * (`sidebar.show`/`sidebar.hide`). Welche Sprache gerade gilt, haengt am
- * Browser, also wird gegen alle ausgelieferten Sprachen geprueft.
+ * Beschriftungen des Sidebar-/Schubladen-Knopfs (`sidebar.show`/`sidebar.hide`).
+ * Er ist mobil das erste Control oben links an der linken Ecke der obersten
+ * Topbar-Zeile. Welche Sprache gerade gilt, haengt am Browser, also wird
+ * gegen alle ausgelieferten Sprachen geprueft.
  */
 const SIDEBAR_TOGGLE_LABELS = new Set(
   [deLocale, enLocale, zhCNLocale].flatMap((plugin) => [
-    plugin.messages["mobileNav.showSidebar"],
     plugin.messages["sidebar.show"],
     plugin.messages["sidebar.hide"],
   ]),
@@ -717,8 +716,8 @@ async function auditState(page, viewport, state, baseUrl, projects) {
   // an einem Geschwister schiebt den vordersten Knopf aus der Ecke, waehrend
   // sein eigener Hit-Test weiter stimmt (gemessen: der CPU/RAM-Badge nahm auf
   // dem Telefon den ersten Platz ein). Die Noctalia-Shell legt den
-  // Nav-Grid-Trigger als linkestes Element in die oberste Zeile an die linke
-  // Bar-Kante; direkt daneben steht der eigene Sidebar-Trigger. Der Stats-Badge
+  // Sidebar-Trigger als linkestes Element in die oberste Zeile an die linke
+  // Bar-Kante; direkt daneben steht der Nav-Grid-Trigger. Der Stats-Badge
   // kann in Zeile 2 ebenfalls `left=0` haben, deshalb wird die oberste Zeile
   // ueber `top` gebildet und darin die linke Kante gemessen (nicht DOM-Position).
   if (viewport.mobile && topbarRegion) {
@@ -745,33 +744,33 @@ async function auditState(page, viewport, state, baseUrl, projects) {
       problems.push("nav grid trigger not found in the bar (no aria-label from mobileNav.open/close)");
     }
     if (sidebarTrigger === null) {
-      problems.push("sidebar trigger not found in the bar (no aria-label from mobileNav.showSidebar/sidebar.show/hide)");
+      problems.push("sidebar trigger not found in the bar (no aria-label from sidebar.show/hide)");
     }
-    if (navTrigger !== null) {
-      const inTopRow = topRow.some((item) => item.id === navTrigger.id);
-      const inCorner = isAlignedToEdge(navTrigger.left, layout.barLeft)
-        && isAlignedToEdge(navTrigger.top, layout.barTop);
+    if (sidebarTrigger !== null) {
+      const inTopRow = topRow.some((item) => item.id === sidebarTrigger.id);
+      const inCorner = isAlignedToEdge(sidebarTrigger.left, layout.barLeft)
+        && isAlignedToEdge(sidebarTrigger.top, layout.barTop);
       if (!inTopRow) {
-        problems.push(`nav grid trigger is not in the top row (top ${Math.round(navTrigger.top)} vs row top ${Math.round(topRowTop)})`);
+        problems.push(`sidebar trigger is not in the top row (top ${Math.round(sidebarTrigger.top)} vs row top ${Math.round(topRowTop)})`);
       }
       if (!inCorner) {
-        problems.push(`nav grid trigger is not aligned to the bar corner (left ${Math.round(navTrigger.left)} vs ${Math.round(layout.barLeft)}, top ${Math.round(navTrigger.top)} vs ${Math.round(layout.barTop)})`);
+        problems.push(`sidebar trigger is not aligned to the bar corner (left ${Math.round(sidebarTrigger.left)} vs ${Math.round(layout.barLeft)}, top ${Math.round(sidebarTrigger.top)} vs ${Math.round(layout.barTop)})`);
       }
-      if (topLeftmost === null || topLeftmost.id !== navTrigger.id) {
+      if (topLeftmost === null || topLeftmost.id !== sidebarTrigger.id) {
         problems.push(`leftmost in top row is "${topLeftmost?.label ?? "(none)"}" @${Math.round(topLeftmost?.left ?? 0)}`);
       }
     }
     const verdict = problems.length === 0 ? "PASS" : "FAIL";
-    const navDetail = navTrigger !== null
-      ? `nav grid trigger "${navTrigger.label}" left ${Math.round(navTrigger.left)} (Δ${Math.round(navTrigger.left - layout.barLeft)}), top ${Math.round(navTrigger.top)} (Δ${Math.round(navTrigger.top - layout.barTop)})`
-      : "nav grid trigger missing";
     const sidebarDetail = sidebarTrigger !== null
-      ? `sidebar trigger "${sidebarTrigger.label}" @${Math.round(sidebarTrigger.left)}`
+      ? `sidebar trigger "${sidebarTrigger.label}" left ${Math.round(sidebarTrigger.left)} (Δ${Math.round(sidebarTrigger.left - layout.barLeft)}), top ${Math.round(sidebarTrigger.top)} (Δ${Math.round(sidebarTrigger.top - layout.barTop)})`
       : "sidebar trigger missing";
+    const navDetail = navTrigger !== null
+      ? `nav grid trigger "${navTrigger.label}" @${Math.round(navTrigger.left)}`
+      : "nav grid trigger missing";
     record(viewport.name, state.name, "topbar order", verdict,
       verdict === "PASS"
-        ? `bar edge ${Math.round(layout.barLeft)}, ${navDetail}, leftmost of top row (${topRow.length}/${items.length} controls); ${sidebarDetail}`
-        : `bar edge ${Math.round(layout.barLeft)}, ${navDetail}; ${sidebarDetail}; top row: ${measuredTop || "(none)"}; all: ${measured || "(none)"}${problems.length ? ` — ${problems.join("; ")}` : ""}`);
+        ? `bar edge ${Math.round(layout.barLeft)}, ${sidebarDetail}, leftmost of top row (${topRow.length}/${items.length} controls); ${navDetail}`
+        : `bar edge ${Math.round(layout.barLeft)}, ${sidebarDetail}; ${navDetail}; top row: ${measuredTop || "(none)"}; all: ${measured || "(none)"}${problems.length ? ` — ${problems.join("; ")}` : ""}`);
   }
 
   // --- Roll-Andeutung + Dokumentbreite -----------------------------------

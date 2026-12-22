@@ -46,6 +46,12 @@ test("mobile Topbar-Trigger sind 44x44 und die Topbar liegt ueber Backdrop und D
   assert.equal(mobileTriggerSizes.length, 2, "Grid- und Sidebar-Trigger nutzen die 44-px-Konstante");
   assert.match(appShellSource, /data-mobile-sidebar-trigger="true"/);
   assert.match(appShellSource, /aria-controls="session-sidebar"[\s\S]{0,120}aria-expanded=\{mobileSidebarOpen\}/);
+  assert.match(appShellSource, /aria-label=\{mobileSidebarOpen \? translate\("sidebar\.hide"\) : translate\("sidebar\.show"\)\}/);
+  assert.match(appShellSource, /onClick=\{handleSidebarToggle\}/, "der Topbar-Trigger toggelt den Drawer in beide Richtungen");
+  assert.ok(
+    appShellSource.indexOf('data-topbar-control="sidebar"') < appShellSource.indexOf('data-topbar-control="nav"'),
+    "der Sidebar-Trigger steht als erstes Control vor dem Nav-Grid-Trigger",
+  );
   assert.match(appShellSource, /data-app-topbar="true"/);
   assert.match(appShellSource, /style=\{\{ width: topBarIconButtonSize, flexShrink: 0 \}\}/, "der Freiraum folgt der Knopfgroesse (36 Desktop / 44 mobil)");
   assert.match(

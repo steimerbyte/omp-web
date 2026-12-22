@@ -1552,9 +1552,10 @@ TypeScript half type-checks against — keep the two in sync.
   accounts confirmation inherited them and wrapped its text to one word per
   line.
 - **`DialogContent` owns the layer of the pair.** `components/ui/dialog.tsx`
-  writes the same `z-index` (`layer`, default 50) onto the overlay *and* the
+  writes the same `z-index` (`layer`, default 260: above the mobile topbar
+  210 and file panel 250, below row menus 300) onto the overlay *and* the
   window; the window follows in the DOM and wins the tie. Callers pass numbers
-  only: confirm/new-project 200, settings and users 1000, skills delete 1200,
+  only: confirm/new-project 260, settings and users 1000, skills delete 1200,
   explorer window 1300, image preview 1302, properties 1400. A `bare` panel
   centres itself and there is no `page` context — a `z-index` on the overlay
   alone also stacks the window underneath it, and under `backdrop-filter`,
@@ -1565,10 +1566,10 @@ TypeScript half type-checks against — keep the two in sync.
   bubble through the *React* tree, so without the stop a click on a menu item
   also fires the row handler whose button opened the menu. Hit targets are
   26 px (session row) and 24 px (tree row) on desktop, 44 px on touch.
-- **A row menu sits on layer 300, not on the primitive's default 50.** The
-  default is the dialog layer and is below the phone's drawer (200, its backdrop
-  199) and the file panel (250); measured, the menu was open but covered, and
-  the tap hit the drawer's backdrop and closed the sidebar. The explorer window
+- **A row menu sits on layer 300, above the dialog's default 260.** The
+  default dialog layer already clears the phone's drawer (200, its backdrop
+  199), topbar (210) and file panel (250); the menu stays above it, so a row
+  menu is never covered by a dialog surface. The explorer window
   keeps 1310 so its menu clears its own panel (1300). And because
   `body { pointer-events: none }` while such a menu is open, a touch row action
   needs `pointer-events: auto` on itself (`.tree-row-action`,

@@ -209,6 +209,9 @@ test("clearing the role sends null", async () => {
 
 test("switching the scope changes what the write declares", async () => {
   const { container, calls, unmount } = await mount();
+  const scopeGroup = button(container, "This project")?.parentElement;
+  assert.match(scopeGroup?.getAttribute("style") ?? "", /flex-wrap:\s*wrap/, "die Bereichswahl muss auf schmalen Fenstern umbrechen duerfen");
+  assert.match(scopeGroup?.getAttribute("style") ?? "", /max-width:\s*100%/, "die Bereichswahl darf nicht ueber den Inhalt hinausragen");
   await act(async () => { button(container, "This project").click(); });
   assert.match(container.textContent, /\.omp\/config\.yml/);
   await chooseModel(container, "Default", "Claude Sonnet 4");

@@ -150,6 +150,7 @@ test("nennt Titel, Chatzahl und den Ordner und bestaetigt per Klick", async () =
 
   const panel = dialog();
   assert.ok(panel, "der Dialog wurde nicht gerendert");
+  assert.equal(panel.style.zIndex, "260", "der Dialog muss ueber der mobilen Topbar (210) liegen");
   assert.equal(panel.getAttribute("aria-modal"), "true");
   assert.equal(panel.getAttribute("aria-label"), de["projects.delete.title"]);
   assert.match(panel.textContent, new RegExp(de["projects.delete.title"]));

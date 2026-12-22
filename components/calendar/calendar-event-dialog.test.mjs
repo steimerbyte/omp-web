@@ -1182,3 +1182,25 @@ test("breit: der Termin-Dialog behaelt seine kompakten Desktop-Masse", async () 
   assert.equal(cancel.parentElement.style.marginLeft, "auto");
   assert.equal(cancel.parentElement.style.width, "");
 });
+
+test("der Termin-Dialog liegt ueber der mobilen Topbar, seine Picker darueber", async () => {
+  const { root } = await mount(React.createElement(CalendarEventDialog, {
+    event: null,
+    preset: { date: "2026-03-14", time: null },
+    busy: false,
+    onCancel: () => {},
+    onSave: () => {},
+    onDelete: () => {},
+  }));
+
+  const content = win.document.querySelector('[data-slot="dialog-content"]');
+  assert.ok(content, "der Termin-Dialog wurde nicht gerendert");
+  assert.equal(content.style.zIndex, "260", "der Dialog muss ueber der mobilen Topbar (210) liegen");
+
+  await click(wahlKnopf("date", "start"));
+  const picker = win.document.querySelector('[data-date-picker="true"]');
+  assert.ok(picker, "die Datumswahl ist nicht aufgegangen");
+  assert.equal(picker.style.zIndex, "270", "die Datumswahl muss ueber dem Termin-Dialog liegen");
+
+  await act(async () => { root.unmount(); });
+});

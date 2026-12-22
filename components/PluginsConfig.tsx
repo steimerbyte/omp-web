@@ -255,6 +255,7 @@ function AddPluginPanel({
           </div>
           <a
             href="https://github.com/can1357/oh-my-pi#plugins"
+            data-plugin-docs="true"
             target="_blank"
             rel="noopener noreferrer"
             style={{
