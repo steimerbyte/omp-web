@@ -9,7 +9,11 @@
 - **Basis:** `main` @ HEAD `b59b7a7`; Arbeitsbaum 80 Dateien geändert
   (+1099/−1326), inkl. Rename `components/AtelierSidebarExplorer.module.css` →
   `components/SidebarExplorer.module.css` (R100 im Index, 18/12-Zeilen-Diff im
-  Worktree). Kein Commit, kein Push, kein Deploy. Keine Backend-/API-/Auth-Datei
+  Worktree). PR [#5](https://github.com/steimerbyte/omp-web/pull/5)
+  (`feat/noctalia-shell-theme`) gemergt am 2026-12-22T07:30:44Z, Commit
+  `e3a4f5f7dac880aac654d25240ddb1f665e300a6`, Merge-Commit/Deploy-SHA
+  `68ffdcac507348e5ca8c5862e63b1fda3df234b5` (115 Dateien, +10292/−1364 inkl.
+  Doku/Evidenz); Deploy siehe unten. Keine Backend-/API-/Auth-Datei
   geändert; Defaults `titanium`/`light` tragen Noctalia, Aliase
   `noctalia`/`noctalia-light` zeigen auf dieselben Paletten.
 - **Aktive Palette:** `/tmp/noctalia-active.json`, SHA-256
@@ -148,5 +152,63 @@ Die Probe selbst meldet keine Console-/Page-/HTTP-Fehler.
 - Historische Design-Dokumente unter `docs/design/` (u. a. Atelier v2,
   OpenScale, Sidebars) beschreiben verworfene Richtungen und bleiben als
   Historie unverändert.
-- **Deploy:** noch nicht erfolgt; dieser Abschnitt wird nach dem Deploy ergänzt
-  (Prod-SHA, BUILD_ID, Backup, Healthcheck, Live-Checks, Rollback).
+
+## Deploy (Produktion)
+
+**Ziel:** agent-pc LXC 101, `/home/pi/omp-web`, Deploy am 2026-12-22
+(Build 07:33–07:34 UTC).
+
+| Punkt | Gemessen |
+|---|---|
+| Checkout | Detached HEAD `68ffdcac507348e5ca8c5862e63b1fda3df234b5`, `git status` leer |
+| BUILD_ID | neu `VgduXB0g8EfhOmzOggbul` (alt `cRuqfyUM2Wtw5c6P8NWwF`) |
+| Build | Exit 0, 83 s, `taskset -c 5,6`, `UV_THREADPOOL_SIZE=2`, `CARGO_BUILD_JOBS=2`, `RAYON_NUM_THREADS=2`, unter `/tmp/omp-global-build.lock`; `tsconfig.json` danach sauber |
+| Bundle | 64.228.975 B, SHA-256 `4917a576b5a13cab0cd6fb6a3fae189fabc53efe414fa0b662d104f8cb6d72b0` (`365e78f5..68ffdcac`, Prereq erfüllt) |
+
+**Service & Healthcheck:**
+
+| Punkt | Gemessen |
+|---|---|
+| Service | `omp-web.service` active (MainPID 54400 seit 07:34:06 UTC) |
+| Timer | `omp-web-healthcheck.timer` active; nächster Lauf 07:44:58 UTC |
+| Healthcheck Timer-Start | 07:34:06–07:34:21 transient `curl exit=7`/Exit 1 während Service-Start |
+| Manueller Rerun | 07:34:58 `ExecMainStatus=0`/`Result=success` |
+| Timer-Lauf | 07:39:58 `ExecMainStatus=0`/`Result=success` |
+| Journal | keine Errors; nur vorbestehende `[secrets] 2 secret(s) are inherited ... BRAVE_API_KEY, PARALLEL_API_KEY`-Warnung 07:34:06 |
+
+**Live extern (ohne Auth):**
+
+| Prüfung | Ergebnis |
+|---|---|
+| `https://omp.steimercloud.xyz/` | 302 `/login`, TLS verify 0 |
+| `https://omp.steimercloud.xyz/login` | 200, TLS verify 0 |
+| `http://omp.steimercloud.xyz/login` | 301 https |
+| HEAD `/login` | HTTP/2 200 (`openresty`) |
+| Login-HTML | 12.962 B, SHA-256 `46ebf1789c877332ffb095a8e88d7d62e6dad29c3be9af4de0cb49b2363eee34`; `#16130B`=4, `#FFF9EE`=4, Inter=2; atelier/`#FAF6EE`/P052=0 |
+| CSS `/_next/static/css/d7c4ff9865a512d3.css` | 123.871 B, SHA-256 `b92a620f4cfd58d4e4421ffc66a8a9b070730bd92e7527bbee8f09e83ba6eda4`; 3 Dateien gesamt 154.960 B; aggregiert `#16130B`=2, `#FFF9EE`=2, `#6E5D0E`=3, `#DCC66E`=4, `--radius-panel:16px`, `--dither-dot:none`, Inter=63; atelier/`#FAF6EE`/P052=0 |
+
+**Authentifiziert:** gültige App-Session `steimerbyte`, Cookie-Jar 0600 danach
+gelöscht; `/etc/omp-web.env` enthält kein `OMP_WEB_PASSWORD`, Prod nutzt
+Stored-Digest `/home/pi/.omp/agent/omp-web-auth.json`.
+
+- `GET /` 200 mit `#16130B`=4/`#FFF9EE`=4; `/api/whoami` 200 `isAdmin=true`;
+  `/api/sessions` 200 = 506 aktiv + 3 archiviert über 11 Roots;
+  `/api/projects` 200 = 5 Karten.
+- Session-Dateien 1168 `.jsonl` vorher = 1168 nachher. Projektregistry-SHA
+  `f0cea8d3…` → `d09f4566…` (mtime 07:37:51, 2229 B) durch
+  Größen-Cache-Update des GET `/api/projects` (5 Projekte/5 Prioritäten
+  unverändert).
+
+**Backup & Rollback:** altes `.next` nach
+`/home/pi/omp-web-next-prev-365e78f5` (enthält BUILD_ID
+`cRuqfyUM2Wtw5c6P8NWwF`). Rollback ohne Rebuild:
+
+```bash
+systemctl stop omp-web-healthcheck.timer omp-web.service && mv /home/pi/omp-web/.next /tmp/omp-failed-next-68ffdca && mv /home/pi/omp-web-next-prev-365e78f5 /home/pi/omp-web/.next && git -C /home/pi/omp-web checkout --detach 365e78f5016ad6ca445434337b025019afea8d1e && systemctl start omp-web.service omp-web-healthcheck.timer
+```
+
+Aufräumen: Bundles/Cookies/Temp-Branch entfernt; Backup behalten.
+
+**Hinweis:** Bestehende Domain/Proxy-Konfiguration (NPM/DNS) unverändert, nur
+App-Build/Checkout auf vorhandenem Host aktualisiert; Zertifikat/TLS extern
+verifiziert.
