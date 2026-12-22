@@ -137,11 +137,12 @@ function Sparkline({
   );
 }
 
-export function SystemStatsBadge({ sessionStats }: { sessionStats?: SessionStatsInfo | null }) {
+export function SystemStatsBadge({ sessionStats, compact = false }: { sessionStats?: SessionStatsInfo | null; compact?: boolean }) {
   const [stats, setStats] = useState<Stats | null>(null);
   const [history, setHistory] = useState<Sample[]>([]);
   const [open, setOpen] = useState(false);
   const isMobile = useIsMobile();
+  const compactView = isMobile || compact;
   const popoverRef = useRef<HTMLDivElement | null>(null);
   const rootRef = useRef<HTMLDivElement | null>(null);
   const triggerRef = useRef<HTMLButtonElement | null>(null);
@@ -238,8 +239,8 @@ export function SystemStatsBadge({ sessionStats }: { sessionStats?: SessionStats
         style={{
           display: "flex",
           alignItems: "center",
-          gap: isMobile ? 8 : 12,
-          padding: isMobile ? "0 8px" : "0 12px",
+          gap: isMobile ? 8 : compact ? 8 : 12,
+          padding: isMobile ? "0 8px" : compact ? "0 8px" : "0 12px",
           height: "100%",
           background: open ? "var(--bg-selected)" : "none",
           border: "none",
@@ -256,29 +257,34 @@ export function SystemStatsBadge({ sessionStats }: { sessionStats?: SessionStats
         onMouseLeave={(event) => { event.currentTarget.style.color = "var(--text-muted)"; }}
       >
         <span style={{ display: "flex", alignItems: "center", gap: 4 }} title={stats ? `CPU across ${stats.cpuCores} cores` : undefined}>
-          <span aria-hidden="true" style={{ width: 6, height: 6, borderRadius: 0, background: colorFor(cpuPct), flexShrink: 0 }} />
+          {!isMobile && (
+            <span aria-hidden="true" style={{ width: 6, height: 6, borderRadius: 0, background: colorFor(cpuPct), flexShrink: 0 }} />
+          )}
           <span style={{ color: "var(--text-dim)" }}>CPU</span>
           <span className="os-num" style={{ color: "var(--text)", fontWeight: 500 }}>
             {cpuPct === null ? "—" : `${cpuPct.toFixed(0)}%`}
           </span>
           {/* Die absolute Zahl ist der Wert, den man gegen `nproc` haelt, also
               gehoert sie neben den Prozentsatz statt nur ins Popover — ausser
-              auf dem Telefon: dort bleibt der Badge bei Punkt + Prozent, weil
-              jede zusaetzliche Spalte die Kopfleiste weiter aufrollt. */}
-          {!isMobile && (
-            <span style={{ color: "var(--text-dim)" }}>
+              auf dem Telefon und im kompakten Desktop-Band: dort bleibt der
+              Badge bei Prozent, weil jede zusaetzliche Spalte die Kopfleiste
+              weiter aufrollt. */}
+          {!compactView && (
+            <span className="tel-extra" style={{ color: "var(--text-dim)" }}>
               {stats ? `${stats.cpuCores}c` : ""}
             </span>
           )}
         </span>
         <span style={{ display: "flex", alignItems: "center", gap: 4 }} title={stats ? `Memory: ${formatBytes(stats.memory.usedBytes)} of ${formatBytes(stats.memory.totalBytes)}` : undefined}>
-          <span aria-hidden="true" style={{ width: 6, height: 6, borderRadius: 0, background: colorFor(memPct), flexShrink: 0 }} />
+          {!isMobile && (
+            <span aria-hidden="true" style={{ width: 6, height: 6, borderRadius: 0, background: colorFor(memPct), flexShrink: 0 }} />
+          )}
           <span style={{ color: "var(--text-dim)" }}>RAM</span>
           <span className="os-num" style={{ color: "var(--text)", fontWeight: 500 }}>
             {memPct === null ? "—" : `${memPct.toFixed(0)}%`}
           </span>
-          {!isMobile && (
-            <span style={{ color: "var(--text-dim)" }}>
+          {!compactView && (
+            <span className="tel-extra" style={{ color: "var(--text-dim)" }}>
               {stats ? formatBytes(stats.memory.totalBytes) : ""}
             </span>
           )}
@@ -295,9 +301,11 @@ export function SystemStatsBadge({ sessionStats }: { sessionStats?: SessionStats
             <span className="os-num" style={{ color: "var(--text)", fontWeight: 500 }}>
               {gpuPct === null ? "—" : `${gpuPct.toFixed(0)}%`}
             </span>
-            <span style={{ color: "var(--text-dim)" }}>
-              {stats?.gpu?.present ? (stats.gpu.vendor ?? "") : ""}
-            </span>
+            {!compact && (
+              <span className="tel-extra" style={{ color: "var(--text-dim)" }}>
+                {stats?.gpu?.present ? (stats.gpu.vendor ?? "") : ""}
+              </span>
+            )}
           </span>
         )}
       </button>

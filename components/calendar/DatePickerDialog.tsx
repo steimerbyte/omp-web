@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import { useIsMobile } from "@/hooks/useIsMobile";
 import { formatGermanDate, normalizeDateInput, sanitizeDateInput, startOfMonth } from "@/lib/calendar";
 import { todayDateString } from "./calendar-model";
 import { useCalendarText } from "./useCalendarText";
@@ -55,6 +56,9 @@ export function DatePickerDialog({
   layer?: number;
 }) {
   const t = useCalendarText();
+  const isMobile = useIsMobile();
+  const chevron = isMobile ? { ...chevronStyle, width: 44, height: 44 } : chevronStyle;
+  const footerButton = isMobile ? { ...footerButtonStyle, height: 44 } : footerButtonStyle;
   const today = todayDateString();
   const [selected, setSelected] = useState(value ?? today);
   /**
@@ -144,12 +148,12 @@ export function DatePickerDialog({
         data-date-picker="true"
         style={{
           background: "var(--bg-panel)",
-          border: "1px solid var(--border)",
-          borderRadius: 0,
+          border: "1px solid var(--border-strong)",
+          borderRadius: "var(--radius-panel)",
           color: "var(--text)",
           maxWidth: "calc(100vw - 16px)",
           overflow: "hidden",
-          boxShadow: "0 12px 32px -12px #000c",
+          boxShadow: "var(--shadow-2)",
         }}
       >
         <form
@@ -214,7 +218,7 @@ export function DatePickerDialog({
                 onClick={() => setMonth(shiftPickerMonth(month, -1))}
                 aria-label={t("calendar.picker.previousMonth")}
                 data-picker-previous="true"
-                style={chevronStyle}
+                style={chevron}
               >
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="m15 18-6-6 6-6" />
@@ -241,7 +245,7 @@ export function DatePickerDialog({
                 onClick={() => setMonth(shiftPickerMonth(month, 1))}
                 aria-label={t("calendar.picker.nextMonth")}
                 data-picker-next="true"
-                style={chevronStyle}
+                style={chevron}
               >
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d="m9 18 6-6-6-6" />
@@ -305,6 +309,7 @@ export function DatePickerDialog({
                         ...dayStyle,
                         width: "100%",
                         aspectRatio: "1",
+                        ...(isMobile ? { minHeight: 44 } : null),
                         ...(date === selected
                           ? { background: "var(--bg-selected)", border: "1px solid var(--border-strong)" }
                           : null),
@@ -347,7 +352,8 @@ export function DatePickerDialog({
                       color: "var(--text)",
                       background: "var(--bg)",
                       border: `1px solid ${draftInvalid ? "var(--danger)" : "var(--border)"}`,
-                      borderRadius: 0,
+                      borderRadius: "var(--radius-control)",
+                      minHeight: isMobile ? 44 : undefined,
                     }}
                   />
                   {draftInvalid
@@ -369,20 +375,20 @@ export function DatePickerDialog({
               aria-label={t("calendar.picker.keyboard")}
               aria-pressed={typing}
               data-picker-text-toggle="true"
-              style={chevronStyle}
+              style={chevron}
             >
               <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M3 6h18a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1Zm2 2v2h2V8H5Zm4 0v2h2V8H9Zm4 0v2h2V8h-2Zm4 0v2h2V8h-2ZM5 12v2h2v-2H5Zm4 0v2h2v-2H9Zm4 0v2h2v-2h-2Zm4 0v2h2v-2h-2Zm-8 4v1h8v-1H9Z" />
               </svg>
             </button>
             <div style={{ marginLeft: "auto", display: "flex", gap: 6 }}>
-              <button type="button" onClick={onCancel} className="os-corner-ticks" style={footerButtonStyle}>
+              <button type="button" onClick={onCancel} className="os-corner-ticks" style={footerButton}>
                 {t("common.cancel")}
               </button>
               <button
                 type="submit"
                 className="os-btn-primary"
-                style={{ height: 32, padding: "0 14px", fontSize: 13 }}
+                style={{ height: isMobile ? 44 : 32, minWidth: isMobile ? 44 : undefined, padding: "0 14px", fontSize: 13 }}
               >
                 {t("common.ok")}
               </button>
@@ -405,7 +411,7 @@ const dayStyle: React.CSSProperties = {
   color: "var(--text)",
   background: "transparent",
   border: "1px solid transparent",
-  borderRadius: 0,
+  borderRadius: "var(--radius-control)",
   cursor: "pointer",
 };
 
@@ -416,9 +422,9 @@ const chevronStyle: React.CSSProperties = {
   width: 32,
   height: 32,
   color: "var(--text-muted)",
-  background: "transparent",
-  border: "1px solid var(--border)",
-  borderRadius: 0,
+  background: "var(--bg-panel)",
+  border: "1px solid var(--border-strong)",
+  borderRadius: "var(--radius-control)",
   cursor: "pointer",
 };
 
@@ -432,8 +438,8 @@ const footerButtonStyle: React.CSSProperties = {
   letterSpacing: "0.5px",
   textTransform: "uppercase",
   color: "var(--text-muted)",
-  background: "var(--bg-subtle)",
-  border: "1px solid var(--border)",
-  borderRadius: 0,
+  background: "var(--bg-panel)",
+  border: "1px solid var(--border-strong)",
+  borderRadius: "var(--radius-control)",
   cursor: "pointer",
 };

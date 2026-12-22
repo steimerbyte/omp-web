@@ -17,7 +17,7 @@ import { DEFAULT_PRIORITIES, PRIORITY_IDS, type PriorityDef } from "@/lib/projec
 const COUNT_SLOT = 16;
 
 /**
- * Category chips: a single row of rectangular, mono-labelled plates.
+ * Category chips: a single row of Atelier pills.
  *
  * Filtering is client-side over the already-loaded list: the whole dashboard
  * is one `GET`, and filtering a list of folders in memory cannot get out of
@@ -113,20 +113,19 @@ function Count({
         textAlign: "right",
         fontFamily: "var(--font-mono)",
         fontSize: 11,
-        fontWeight: 400,
-        letterSpacing: "0.6px",
-        color: active ? "var(--accent)" : "var(--text-dim)",
+        fontWeight: 500,
+        letterSpacing: "0.02em",
+        color: active ? "var(--accent-text)" : "var(--text-muted)",
       }}
     >
-      {loading ? <Skeleton width={COUNT_SLOT} height={10} radius={0} /> : value}
+      {loading ? <Skeleton width={COUNT_SLOT} height={10} radius={4} /> : value}
     </span>
   );
 }
 
 /**
- * One rectangular chip in the OpenScale grammar: 1px hairline, radius 0,
- * mono uppercase name, tabular count. The active chip is a raised white-alpha
- * fill with a 2px mint top edge — the "selected plate" mark, never a pill.
+ * One Atelier pill: body face, hairline, tabular count. The active chip uses
+ * the accent surface and becomes semibold instead of a raised plate.
  */
 function Chip({
   active,
@@ -140,27 +139,25 @@ function Chip({
   return (
     <Pressable
       onClick={onClick}
-      className="max-[900px]:min-h-[44px]"
+      className="max-sm:min-h-[44px]"
       style={{
         display: "inline-flex",
         alignItems: "center",
         gap: 7,
-        height: 30,
+        height: 34,
         /* The strip scrolls, so a chip is never squeezed to fit. */
         flexShrink: 0,
         whiteSpace: "nowrap",
-        padding: "0 10px",
-        fontSize: 11,
-        fontFamily: "var(--font-mono)",
-        fontWeight: 500,
-        letterSpacing: "0.6px",
-        textTransform: "uppercase",
-        borderRadius: 0,
+        padding: "0 12px",
+        fontSize: 12.5,
+        fontFamily: "var(--font-body)",
+        fontWeight: active ? 600 : 500,
+        letterSpacing: "0.01em",
+        borderRadius: 999,
         cursor: "pointer",
-        border: `1px solid ${active ? "var(--border-strong)" : "var(--border)"}`,
-        background: active ? "rgba(237, 237, 237, 0.06)" : "transparent",
-        boxShadow: active ? "inset 0 2px 0 var(--accent)" : "none",
-        color: active ? "var(--text)" : "var(--text-muted)",
+        border: `1px solid ${active ? "var(--accent)" : "var(--border-strong)"}`,
+        background: active ? "var(--accent-soft)" : "var(--bg-panel)",
+        color: active ? "var(--accent-text)" : "var(--text-muted)",
       }}
     >
       {children}

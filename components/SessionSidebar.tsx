@@ -28,6 +28,10 @@ import { DURATION_EXIT } from "./motion/animations";
 import { DirectoryPicker } from "./DirectoryPicker";
 import { FileExplorer, type ChangesSummary, type FileExplorerHandle } from "./FileExplorer";
 import { SidebarSplitter } from "./SidebarSplitter";
+import styles from "./AtelierSidebarExplorer.module.css";
+
+const SIDEBAR_ROOT_CLASS = styles.sidebarScope ? `sidebar-c ${styles.sidebarScope}` : "sidebar-c";
+const WS_MENU_CLASS = styles.wsMenu ? `ws-menu-c ${styles.wsMenu}` : "ws-menu-c";
 
 declare global {
   interface Window {
@@ -401,7 +405,10 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
   );
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const [selectedCwd, setSelectedCwd] = useState<string | null>(null);
+  // Der erste Render kennt das aktive Projekt bereits aus dem Prop (z. B. in
+  // Kalender/Geplant/Skills/Stats ohne offene Sitzung), statt erst nach dem
+  // Sync-Effekt oder der Auto-Auswahl zu springen.
+  const [selectedCwd, setSelectedCwd] = useState<string | null>(selectedCwdProp || null);
   const [homeDir, setHomeDir] = useState<string>("");
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [paletteQuery, setPaletteQuery] = useState("");
@@ -685,6 +692,21 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
     onCwdChange?.(selectedCwd, projectRootFor(selectedCwd));
   }, [selectedCwd, onCwdChange, projectRootFor]);
 
+  // Merkt sich, ob selectedCwd nur eine reine Anzeige-Fallback-Auswahl ist
+  // (Dashboard-Views ohne Session). Ein spaeterer expliziter Klick auf genau
+  // dieses Projekt muss den Parent trotzdem benachrichtigen.
+  const displayFallbackCwdRef = useRef<string | null>(null);
+  const handleSelectProjectClick = useCallback((project: string) => {
+    const clickedFallback = displayFallbackCwdRef.current === project && project === selectedCwd;
+    displayFallbackCwdRef.current = null;
+    if (clickedFallback) {
+      lastNotifiedCwdRef.current = project;
+      onCwdChange?.(project, projectRootFor(project));
+      return;
+    }
+    setSelectedCwd(project);
+  }, [selectedCwd, onCwdChange, projectRootFor]);
+
   // Sync the worktree switcher to the selected session's cwd. Sessions of all
   // worktrees in a project share one list, so clicking a session from another
   // worktree should move the effective cwd there. Only fires when the prop
@@ -731,7 +753,24 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
 
   // Auto-select cwd and restore session from URL on first load
   useEffect(() => {
-    if (allSessions.length === 0 || skipInitialProjectSelection) return;
+    if (allSessions.length === 0) return;
+
+    if (skipInitialProjectSelection) {
+      // Direktaufrufe wie `/?view=calendar` duerfen die View nicht ueber
+      // `onCwdChange` in den Chat schalten. Kopf und Projektzeile brauchen
+      // trotzdem ein aktives Projekt: das rezenteste ohne entfernte Projekte
+      // rein lokal fuer die Anzeige uebernehmen und als bereits gemeldet
+      // merken, damit der onCwdChange-Effekt nicht feuert.
+      if (selectedCwd !== null || selectedCwdProp) return;
+      const projects = getRecentProjects(allSessions)
+        .filter((project) => !removedProjects.has(normalizeProjectKey(project)));
+      if (projects.length === 0) return;
+      const fallbackProject = projects[0];
+      displayFallbackCwdRef.current = fallbackProject;
+      lastNotifiedCwdRef.current = fallbackProject;
+      setSelectedCwd(fallbackProject);
+      return;
+    }
 
     if (selectedCwd === null) {
       // If restoring a session, set cwd to match that session
@@ -750,7 +789,7 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
         .filter((project) => !removedProjects.has(normalizeProjectKey(project)));
       if (projects.length > 0) setSelectedCwd(projects[0]);
     }
-  }, [allSessions, selectedCwd, initialSessionId, skipInitialProjectSelection, onSelectSession, onInitialRestoreDone, removedProjects]);
+  }, [allSessions, selectedCwd, selectedCwdProp, initialSessionId, skipInitialProjectSelection, onSelectSession, onInitialRestoreDone, removedProjects]);
 
   const commitCustomPath = useCallback(async (candidate: string) => {
     const path = candidate.trim();
@@ -1432,7 +1471,7 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
 
     if (row.kind === "empty") {
       return (
-        <div style={{ padding: "6px 12px 7px 32px", color: "var(--text-muted)", fontSize: 11 }}>
+        <div style={{ padding: "6px 12px 7px 32px", color: "var(--text-muted)", fontSize: 12 }}>
           {t("sidebar.noSessions")}
         </div>
       );
@@ -1464,7 +1503,7 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
     return null;
   };
 
-  const workspacePath = selectedProject ?? selectedCwd ?? "";
+  const workspacePath = selectedProject || selectedCwd || selectedCwdProp || "";
   const workspaceName = workspacePath ? projectBaseName(workspacePath) : t("sidebar.selectProject");
   const paletteEntries = paletteOptions.map((option, index) => ({ option, index }));
   const botPaletteEntries = paletteEntries.filter(({ option }) => option.kind === "bot");
@@ -1491,7 +1530,7 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
   return (
     <aside
       ref={sidebarRootRef}
-      className="sidebar-c"
+      className={SIDEBAR_ROOT_CLASS}
       data-testid="sidebar-root"
       style={{
         display: "flex",
@@ -1500,7 +1539,7 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
         minWidth: 0,
         position: "relative",
         overflow: "hidden",
-        background: "var(--bg)",
+        background: "var(--bg-panel)",
       }}
     >
       {customPathOpen && (
@@ -1571,7 +1610,7 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
         <div
           id="ws-menu-c"
           ref={wsMenuRef}
-          className="ws-menu-c"
+          className={WS_MENU_CLASS}
           data-ws-menu=""
           data-state="open"
           role="menu"
@@ -1925,7 +1964,7 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
           <h2 className="os-eyebrow" style={{ margin: 0, flex: "0 0 auto", lineHeight: 1.2 }}>
             {t("sidebar.projects")}
           </h2>
-          <span className="os-num" style={{ color: "var(--text-muted)", fontSize: 10 }}>
+          <span className="os-num" style={{ color: "var(--text-muted)", fontSize: 11, background: "var(--bg-panel)", border: "1px solid var(--border)", borderRadius: 999, padding: "0 6px", lineHeight: 1.45 }}>
             {projectPaths.length}
           </span>
           <span style={{ flex: 1 }} />
@@ -2002,7 +2041,7 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
               </div>
             )}
             {!loading && !error && projectGroups.length === 0 && (
-              <div style={{ padding: "12px 8px", color: "var(--text-muted)", fontSize: 12 }}>
+              <div style={{ padding: "12px 10px", color: "var(--text-muted)", fontSize: 13 }}>
                 {t("sidebar.noSessions")}
               </div>
             )}
@@ -2030,7 +2069,7 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
                     alignItems: "center",
                     minHeight: projectRowHeight,
                     position: "relative",
-                    borderRadius: 0,
+                    borderRadius: "var(--radius-control)",
                   }}
                 >
                 <Pressable
@@ -2072,7 +2111,7 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
                 <button
                   type="button"
                   data-project-row={project}
-                  onClick={() => setSelectedCwd(project)}
+                  onClick={() => handleSelectProjectClick(project)}
                   title={project}
                   style={{
                     display: "flex",
@@ -2087,8 +2126,8 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
                     color: isSelectedProject ? "var(--text)" : "var(--text-muted)",
                     cursor: "pointer",
                     textAlign: "left",
-                    fontSize: 12,
-                    fontWeight: 500,
+                    fontSize: 13,
+                    fontWeight: 600,
                   }}
                 >
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flexShrink: 0, color: isSelectedProject ? "var(--accent)" : "var(--text-muted)" }}>
@@ -2113,7 +2152,7 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
                   style={{
                     flexShrink: 0,
                     fontFamily: "var(--font-mono)",
-                    fontSize: 10,
+                    fontSize: 11,
                     color: "var(--text-muted)",
                     padding: "0 4px",
                   }}
@@ -2214,7 +2253,7 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
                         /* Ueber Schubfach (200) und Datei-Panel (250), wie die
                            Menues der Sitzungs- und Baumzeilen (300). */
                         zIndex: 300,
-                        background: "var(--bg)",
+                        background: "var(--bg-panel)",
                         border: "1px solid var(--border)",
                         borderRadius: "var(--radius-panel)",
                         boxSizing: "border-box",
@@ -2249,7 +2288,7 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
                               color: "var(--text-muted)",
                               cursor: "pointer",
                               textAlign: "left",
-                              fontSize: 11,
+                              fontSize: 12,
                             }}
                           >
                             <GitBranch size={14} strokeWidth={2} />
@@ -2288,12 +2327,11 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
                         autoFocus
                         style={{
                           width: "100%",
-                          fontSize: 11,
+                          fontSize: 12,
                           fontFamily: "var(--font-mono)",
                           padding: "5px 8px",
                           border: "1px solid var(--border)",
                           borderRadius: "var(--radius-control)",
-                          outline: "none",
                           background: "var(--bg)",
                           color: "var(--text)",
                           boxSizing: "border-box",
@@ -2307,19 +2345,19 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
                       if (wtConfirmRemove === wt.path) {
                         return (
                           <div key={wt.path} style={{ display: "flex", alignItems: "center", gap: 6, padding: "7px 10px", borderBottom: "1px solid var(--border)", background: "color-mix(in srgb, var(--danger) 6%, transparent)" }}>
-                            <span style={{ flex: 1, fontSize: 11, color: "var(--text)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                            <span style={{ flex: 1, fontSize: 12, color: "var(--text)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                               {t("sidebar.forceRemoveCheckout")}
                             </span>
                             <button
                               onClick={() => void handleRemoveWorktree(wt.path, true)}
                               disabled={wtBusy}
-                              style={{ padding: "3px 9px", background: "var(--danger)", border: "none", borderRadius: "var(--radius-control)", color: "var(--bg)", fontSize: 11, fontWeight: 600, cursor: "pointer", flexShrink: 0 }}
+                              style={{ padding: "3px 9px", background: "var(--danger)", border: "none", borderRadius: "var(--radius-control)", color: "var(--bg)", fontSize: 12, fontWeight: 600, cursor: "pointer", flexShrink: 0 }}
                             >
                               {t("sidebar.force")}
                             </button>
                             <button
                               onClick={() => setWtConfirmRemove(null)}
-                              style={{ padding: "3px 9px", background: "var(--bg-hover)", border: "1px solid var(--border)", borderRadius: "var(--radius-control)", color: "var(--text-muted)", fontSize: 11, cursor: "pointer", flexShrink: 0 }}
+                              style={{ padding: "3px 9px", background: "var(--bg-hover)", border: "1px solid var(--border)", borderRadius: "var(--radius-control)", color: "var(--text-muted)", fontSize: 12, cursor: "pointer", flexShrink: 0 }}
                             >
                               {t("sidebar.cancel")}
                             </button>
@@ -2352,7 +2390,7 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
                               color: isCurrent ? "var(--text)" : "var(--text-muted)",
                               cursor: "pointer",
                               textAlign: "left",
-                              fontSize: 11,
+                              fontSize: 12,
                               fontFamily: "var(--font-mono)",
                             }}
                           >
@@ -2364,7 +2402,7 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
                               <span style={{ width: 10, flexShrink: 0 }} />
                             )}
                             <PathLabel text={wt.branch ?? displayCwd(wt.path, homeDir)} style={{ flex: 1 }} />
-                            {wt.isMain && <span style={{ flexShrink: 0, color: "var(--text-muted)", fontSize: 10 }}>{t("sidebar.main")}</span>}
+                            {wt.isMain && <span style={{ flexShrink: 0, color: "var(--text-muted)", fontSize: 11 }}>{t("sidebar.main")}</span>}
                           </button>
                           {!wt.isMain && (
                             <button
@@ -2394,7 +2432,7 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
                       );
                     })}
                     {showWtFilter && visibleWorktrees.length === 0 && wtFilter.trim() && (
-                      <div style={{ padding: "8px 10px", fontSize: 11, color: "var(--text-muted)" }}>{t("sidebar.noMatchingWorktrees")}</div>
+                      <div style={{ padding: "8px 10px", fontSize: 12, color: "var(--text-muted)" }}>{t("sidebar.noMatchingWorktrees")}</div>
                     )}
                   </div>
 
@@ -2418,7 +2456,7 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
                         color: "var(--text-muted)",
                         cursor: "pointer",
                         textAlign: "left",
-                        fontSize: 11,
+                        fontSize: 12,
                       }}
                     >
                       <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" style={{ flexShrink: 0 }}>
@@ -2450,12 +2488,11 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
                          placeholder={t("sidebar.branchName")}
                         style={{
                           width: "100%",
-                          fontSize: 11,
+                          fontSize: 12,
                           fontFamily: "var(--font-mono)",
                           padding: "5px 8px",
                           border: "1px solid var(--accent)",
                           borderRadius: "var(--radius-control)",
-                          outline: "none",
                           background: "var(--bg)",
                           color: "var(--text)",
                           boxSizing: "border-box",
@@ -2472,7 +2509,7 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
                             border: "none",
                             borderRadius: "var(--radius-control)",
                             color: "var(--bg)",
-                            fontSize: 11,
+                            fontSize: 12,
                             fontWeight: 600,
                             cursor: wtBusy || !wtNewBranch.trim() ? "not-allowed" : "pointer",
                             opacity: wtBusy || !wtNewBranch.trim() ? 0.65 : 1,
@@ -2489,7 +2526,7 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
                             border: "1px solid var(--border)",
                             borderRadius: "var(--radius-control)",
                             color: "var(--text-muted)",
-                            fontSize: 11,
+                            fontSize: 12,
                             cursor: "pointer",
                           }}
                         >
@@ -2502,7 +2539,7 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
                     <div style={{
                       padding: "5px 10px 8px",
                       color: "var(--danger)",
-                      fontSize: 11,
+                      fontSize: 12,
                       lineHeight: 1.35,
                       overflowWrap: "anywhere",
                     }}>
@@ -2529,7 +2566,7 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
                             color: "var(--danger)",
                             cursor: "pointer",
                             textAlign: "left",
-                            fontSize: 11,
+                            fontSize: 12,
                           }}
                           onMouseEnter={(event) => {
                             event.currentTarget.style.background = "color-mix(in srgb, var(--danger) 10%, transparent)";
@@ -2635,9 +2672,9 @@ export function SessionSidebar({ selectedSessionId, optimisticSession, onSelectS
             background: "var(--bg-subtle)",
             color: "var(--accent)",
             fontFamily: "var(--font-mono)",
-            fontSize: 10,
+            fontSize: 11,
             fontWeight: 500,
-            letterSpacing: "0.6px",
+            letterSpacing: "0.06em",
             textTransform: "uppercase",
             whiteSpace: "nowrap",
             overflow: "hidden",
@@ -2715,7 +2752,7 @@ function ArchivedSessionsSection({
             width: "100%", height: "100%", padding: 0,
             background: "transparent", border: "none",
             color: "var(--text-muted)", cursor: "pointer",
-            fontSize: 10, fontWeight: 500, letterSpacing: "0.6px",
+            fontSize: 11, fontWeight: 600, letterSpacing: "0.07em",
             textTransform: "uppercase", textAlign: "left",
             fontFamily: "var(--font-mono)",
           }}
@@ -2733,7 +2770,7 @@ function ArchivedSessionsSection({
       {open && (
         <div style={{ padding: "0 6px" }}>
           {sessions.length === 0 && (
-            <div style={{ padding: "4px 12px 8px 14px", color: "var(--text-muted)", fontSize: 11 }}>
+            <div style={{ padding: "4px 12px 8px 14px", color: "var(--text-muted)", fontSize: 12 }}>
               {t("sidebar.noArchivedSessions")}
             </div>
           )}
@@ -2750,11 +2787,11 @@ function ArchivedSessionsSection({
                   paddingLeft: 14, paddingRight: 4, gap: 4,
                   cursor: "pointer", overflow: "hidden",
                   borderLeft: s.id === selectedSessionId ? "3px solid var(--accent)" : "3px solid transparent",
-                  background: s.id === selectedSessionId ? "var(--bg-selected)" : "transparent",
+                  background: s.id === selectedSessionId ? "var(--accent-soft)" : "transparent",
                   borderBottom: "1px solid var(--border)",
                 }}
               >
-                <div style={{ flex: 1, minWidth: 0, fontSize: 12, color: "var(--text)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                <div style={{ flex: 1, minWidth: 0, fontSize: 13, color: "var(--text)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                   {title}
                 </div>
                 <button
@@ -2766,7 +2803,7 @@ function ArchivedSessionsSection({
                     height: 24, padding: "0 8px", flexShrink: 0,
                     background: "var(--bg)", border: "1px solid var(--border)",
                     borderRadius: "var(--radius-control)", color: "var(--text-muted)",
-                    cursor: "pointer", fontSize: 11, fontWeight: 500,
+                    cursor: "pointer", fontSize: 12, fontWeight: 500,
                   }}
                 >
                   {t("sidebar.restore")}
@@ -2852,7 +2889,7 @@ function showProjectActivity(
         <span
           title={t("sidebar.agentRunning")}
           aria-label={`${t("sidebar.agentRunning")} (${activity.running})`}
-          style={{ display: "inline-flex", alignItems: "center", gap: 3, color: "var(--accent)", fontSize: 10, fontFamily: "var(--font-mono)" }}
+          style={{ display: "inline-flex", alignItems: "center", gap: 3, color: "var(--accent)", fontSize: 11, fontFamily: "var(--font-mono)" }}
         >
           <ThinkingDots isWorking size={12} />
           {activity.running}
@@ -2862,7 +2899,7 @@ function showProjectActivity(
         <span
           title={t("sidebar.newSessionActivity")}
           aria-label={`${t("sidebar.newSessionActivity")} (${activity.unread})`}
-          style={{ display: "inline-flex", alignItems: "center", gap: 3, color: "var(--accent)", fontSize: 10, fontFamily: "var(--font-mono)" }}
+          style={{ display: "inline-flex", alignItems: "center", gap: 3, color: "var(--accent)", fontSize: 11, fontFamily: "var(--font-mono)" }}
         >
           <span style={{ width: 6, height: 6, borderRadius: "50%", background: "currentColor", display: "inline-block" }} />
           {activity.unread}
@@ -3043,7 +3080,7 @@ function SessionItem({
         cursor: confirmDelete || renaming ? "default" : "pointer",
         background: confirmDelete
           ? "color-mix(in srgb, var(--danger) 6%, transparent)"
-          : isSelected ? "var(--bg-selected)" : hovered ? "var(--bg-hover)" : "transparent",
+          : isSelected ? "var(--accent-soft)" : hovered ? "var(--bg-hover)" : "transparent",
         borderLeft: confirmDelete
           ? "3px solid var(--danger)"
           : isSelected ? "3px solid var(--accent)" : "3px solid transparent",
@@ -3057,7 +3094,7 @@ function SessionItem({
       {confirmDelete ? (
         /* ── Delete confirmation: same height, two flat buttons ── */
         <>
-          <div style={{ flex: 1, minWidth: 0, fontSize: 12, color: "var(--text)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+          <div style={{ flex: 1, minWidth: 0, fontSize: 13, color: "var(--text)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
             {t("sidebar.deleteSession", { title: title.slice(0, 22) + (title.length > 22 ? "…" : "") })}
           </div>
           <div style={{ display: "flex", gap: 5, flexShrink: 0 }}>
@@ -3109,14 +3146,14 @@ function SessionItem({
           autoFocus
           style={{
             flex: 1,
-            fontSize: 12,
+            minWidth: 0,
+            fontSize: 13,
             padding: "5px 8px",
             border: "1px solid var(--accent)",
             borderRadius: "var(--radius-control)",
-            outline: "none",
             background: "var(--bg)",
             color: "var(--text)",
-            height: 30,
+            height: rowHeight >= 44 ? 38 : 30,
           }}
         />
       ) : (
@@ -3135,8 +3172,8 @@ function SessionItem({
               flex: 1,
               minWidth: 0,
               color: "var(--text)",
-              fontSize: 12.5,
-              fontWeight: isSelected ? 500 : 400,
+              fontSize: 13,
+              fontWeight: isSelected ? 600 : 400,
               lineHeight: 1.35,
             }}
           >
@@ -3151,9 +3188,9 @@ function SessionItem({
                   flexShrink: 0,
                   paddingLeft: 4,
                   fontFamily: "var(--font-mono)",
-                  fontSize: 10,
-                  letterSpacing: "0.2px",
-                  color: "var(--text-muted)",
+                  fontSize: 11,
+                  letterSpacing: "0.02em",
+                  color: isSelected ? "var(--accent-text)" : "var(--text-muted)",
                 }}
               >
                 {modifiedLabel}

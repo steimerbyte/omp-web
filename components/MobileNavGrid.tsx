@@ -1,9 +1,22 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import { Pressable } from "./motion/Pressable";
 import { useI18n } from "@/hooks/useI18n";
 import { useCalendarText } from "./calendar/useCalendarText";
 import type { InitialNavigation } from "@/lib/initial-navigation";
+
+/** Fokussierbare Ziele im Grid (Schliessen-Knopf und Kacheln). */
+function getGridFocusableElements(root: HTMLElement): HTMLElement[] {
+  return Array.from(root.querySelectorAll<HTMLElement>("button, a[href], [tabindex]")).filter((element) => {
+    if (element.hasAttribute("disabled") || element.hasAttribute("hidden")) return false;
+    if (element.getAttribute("aria-hidden") === "true") return false;
+    const tabIndex = element.getAttribute("tabindex");
+    if (tabIndex !== null && Number(tabIndex) < 0) return false;
+    if (element.tagName === "A" && !element.hasAttribute("href")) return false;
+    return true;
+  });
+}
 
 type AppView = InitialNavigation["requestedView"];
 
@@ -55,6 +68,7 @@ export function MobileNavGrid({
   onSelectView,
   onNewSession,
   onOpenSettings,
+  onClose,
 }: {
   open: boolean;
   activeView: AppView;
@@ -63,9 +77,57 @@ export function MobileNavGrid({
   onSelectView: (view: Exclude<AppView, "chat">) => void;
   onNewSession: () => void;
   onOpenSettings: () => void;
+  onClose: () => void;
 }) {
   const { t } = useI18n();
   const calendarText = useCalendarText();
+  const navRef = useRef<HTMLElement | null>(null);
+  const closeButtonRef = useRef<HTMLButtonElement | null>(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+
+  // E6: Das Grid bleibt im Fluss (kein Scrim), wird aber als Overlay bedient:
+  // Fokus startet auf dem Schliessen-Knopf, Tab/Shift+Tab bleiben im Grid und
+  // Escape schliesst. Die uebrige Shell ist waehrenddessen `inert`/`aria-hidden`.
+  useEffect(() => {
+    if (!open) return;
+    const closeButton = closeButtonRef.current;
+    if (closeButton && typeof closeButton.focus === "function") closeButton.focus();
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        event.stopImmediatePropagation?.();
+        event.stopPropagation();
+        onCloseRef.current();
+        return;
+      }
+      if (event.key !== "Tab" || event.altKey || event.ctrlKey || event.metaKey) return;
+      const root = navRef.current;
+      if (!root) return;
+      const focusables = getGridFocusableElements(root);
+      if (focusables.length === 0) {
+        event.preventDefault();
+        closeButtonRef.current?.focus();
+        return;
+      }
+      const active = document.activeElement as HTMLElement | null;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (event.shiftKey) {
+        if (!active || active === first || !root.contains(active)) {
+          event.preventDefault();
+          last.focus();
+        }
+      } else if (!active || active === last || !root.contains(active)) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown, true);
+    return () => window.removeEventListener("keydown", handleKeyDown, true);
+  }, [open]);
 
   const targets: GridTarget[] = [
     {
@@ -192,9 +254,11 @@ export function MobileNavGrid({
 
   return (
     <nav
+      ref={navRef}
       aria-label={t("mobileNav.label")}
       className="mobile-nav-grid"
       data-open={open ? "true" : "false"}
+      style={{ position: "relative" }}
     >
       {cells.map((cell, index) => (
         <Pressable
@@ -220,6 +284,39 @@ export function MobileNavGrid({
           <span className="mobile-nav-cell-label">{cell.label}</span>
         </Pressable>
       ))}
+      {/* 10. Element im Grid: Schliessen-Knopf (44x44) innerhalb der Flaeche. */}
+      <button
+        ref={closeButtonRef}
+        type="button"
+        onClick={onClose}
+        title={t("mobileNav.close")}
+        aria-label={t("mobileNav.close")}
+        data-mobile-nav-close="true"
+        className="mobile-nav-close"
+        style={{
+          position: "absolute",
+          top: 6,
+          right: 6,
+          zIndex: 2,
+          width: 44,
+          height: 44,
+          display: "inline-flex",
+          alignItems: "center",
+          justifyContent: "center",
+          padding: 0,
+          border: "1px solid var(--border-strong)",
+          borderRadius: 999,
+          background: "var(--bg-panel)",
+          color: "var(--text)",
+          boxShadow: "var(--shadow-1)",
+          cursor: "pointer",
+        }}
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
+          <line x1="5" y1="5" x2="19" y2="19" />
+          <line x1="19" y1="5" x2="5" y2="19" />
+        </svg>
+      </button>
     </nav>
   );
 }

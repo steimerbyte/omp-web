@@ -170,6 +170,7 @@ export const deLocale: LocalePlugin = {
     "layout.resizeSidebar": "Seitenleiste skalieren",
     "layout.resizeFilePanel": "Dateibereich skalieren",
     "layout.resizeHint": "Zum Skalieren ziehen. Doppelklick oder Eingabetaste setzt zurück.",
+    "layout.skipToContent": "Zum Hauptinhalt springen",
     "sidebar.new": "Neu",
     "sidebar.newSessionTitle": "Neue Session in {path}",
     "sidebar.refresh": "Aktualisieren",
@@ -1107,5 +1108,9 @@ export const deLocale: LocalePlugin = {
     "calendar.picker.keyboard": "Tippen statt wählen",
     "calendar.picker.previousMonth": "Voriger Monat",
     "calendar.picker.nextMonth": "Nächster Monat",
+    "calendar.agenda": "Agenda",
+    "calendar.addEventOn": "Termin hinzufügen am {date}",
+    "calendar.agendaEmptyTitle": "Keine Termine in dieser Woche",
+    "calendar.agendaEmptyHint": "Lege den ersten Termin an, um deine Woche zu planen.",
   },
 };

@@ -1,0 +1,32 @@
+/* Der Zusatzknopf „+“ einer Monatszelle ist erst bei Hover oder Fokus
+   sichtbar. Er bleibt fokussierbar (nur `opacity`/`pointer-events`), damit
+   die Tastatur ihn erreicht; mobil wird er gar nicht gerendert. */
+.cell .add {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-hover) var(--ease-standard);
+}
+
+.cell:hover .add,
+.cell:focus-within .add,
+.cell .add:focus-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.cell .add:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+@media (max-width: 640px) {
+  .cell .add {
+    display: none;
+  }
+}
+
+/* Die Zeilen der Tagesuebersicht reagieren auf Hover, ohne ihre Flaeche im
+   Ruhezustand zu faerben. */
+.sheetRow:hover {
+  background: var(--bg-hover);
+}

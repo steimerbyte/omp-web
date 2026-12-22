@@ -196,9 +196,88 @@ test("lists tasks with schedule, run state, folder, and actions", async () => {
   assert.equal(calls.filter((call) => call.url === "/api/scheduled-tasks/task-1/run").length, 1);
   assert.equal(calls.filter((call) => call.url === "/api/scheduled-tasks").length >= 2, true);
 
+  await act(async () => { el('button[aria-haspopup="menu"]').click(); });
+  assert.ok(el('[role="menu"]'), "das Aktionsmenue der Aufgabe fehlt");
   await act(async () => { button(container, "Open the session of the last run").click(); });
   assert.deepEqual(calls.find((call) => call.url === "open-session"), { url: "open-session", id: "session-old" });
   await unmount();
+});
+
+test("task cards keep the action row order switch, edit, run now, kebab", async () => {
+  const { container, unmount } = await mount();
+  const card = container.querySelector('article[data-scheduled-task="task-1"]');
+  assert.ok(card, "die Aufgabenkarte fehlt");
+  const buttons = [...card.querySelectorAll("button")];
+  assert.equal(buttons.length, 4, "die geschlossene Karte zeigt genau die vier Aktionsknoepfe");
+  assert.equal(buttons[0].getAttribute("role"), "switch");
+  assert.equal((buttons[0].textContent ?? "").trim(), "Active");
+  assert.equal((buttons[1].textContent ?? "").trim(), "Edit");
+  assert.equal((buttons[2].textContent ?? "").trim(), "Run now");
+  assert.equal(buttons[3].getAttribute("aria-haspopup"), "menu");
+  assert.match(
+    buttons[3].parentElement?.getAttribute("style") ?? "",
+    /margin-left:\s*auto/,
+    "das Kebab-Menue steht nicht am rechten Rand der Aktionsreihe",
+  );
+  assert.match(
+    card.textContent ?? "",
+    /Weekdays at 08:00 · 0 8 \* \* 1-5/,
+    "Klartext und Roh-Cron stehen nicht zusammen in der Karte",
+  );
+  await unmount();
+});
+
+test("the row kebab menu opens, closes on Escape or outside, and deletes inline", async () => {
+  const { container, calls, unmount } = await mount();
+  const kebab = () => el('button[aria-haspopup="menu"]');
+  const menuButton = (text) => [...(el('[role="menu"]')?.querySelectorAll("button") ?? [])]
+    .find((node) => (node.textContent ?? "").trim() === text);
+
+  await act(async () => { kebab().click(); });
+  assert.ok(el('[role="menu"]'));
+  const escape = new win.Event("keydown", { bubbles: true });
+  Object.defineProperty(escape, "key", { value: "Escape" });
+  await act(async () => { win.document.dispatchEvent(escape); });
+  assert.equal(el('[role="menu"]'), null, "Escape schliesst das Aktionsmenue nicht");
+
+  await act(async () => { kebab().click(); });
+  await act(async () => { win.document.body.dispatchEvent(new win.Event("pointerdown", { bubbles: true })); });
+  assert.equal(el('[role="menu"]'), null, "ein Klick daneben schliesst das Aktionsmenue nicht");
+
+  await act(async () => { kebab().click(); });
+  await act(async () => { menuButton("Delete").click(); });
+  assert.match(el('[role="menu"]').textContent, /Delete “Morning brief”\?/);
+  await act(async () => { menuButton("Cancel").click(); });
+  assert.equal(el('[role="menu"]'), null);
+  assert.equal(calls.filter((call) => call.method === "DELETE").length, 0);
+
+  await act(async () => { kebab().click(); });
+  await act(async () => { menuButton("Delete").click(); });
+  await act(async () => { menuButton("Delete").click(); });
+  await act(async () => { await new Promise((resolve) => setTimeout(resolve, 25)); });
+  assert.equal(calls.filter((call) => call.method === "DELETE").length, 1);
+  assert.match(container.textContent, /No scheduled tasks/);
+  await unmount();
+});
+
+test("German cards show the plain-text schedule next to the raw cron", async () => {
+  globalThis.localStorage.setItem("pi-locale", "de");
+  try {
+    const { container, unmount } = await mount({
+      tasks: [
+        task({ id: "monthly", name: "Monatsbericht", cron: "0 6 1 * *" }),
+        task({ id: "workdays", name: "Morgenbrief", cron: "0 8 * * 1-5" }),
+      ],
+    });
+    const text = container.textContent ?? "";
+    assert.match(text, /Monatlich am 1\. um 06:00/);
+    assert.match(text, /0 6 1 \* \*/);
+    assert.match(text, /Werktags um 08:00/);
+    assert.match(text, /0 8 \* \* 1-5/);
+    await unmount();
+  } finally {
+    globalThis.localStorage.removeItem("pi-locale");
+  }
 });
 
 test("a failed hand start stays on its own row", async () => {

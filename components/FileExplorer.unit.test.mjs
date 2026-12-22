@@ -443,7 +443,7 @@ test("Menueklick waehlt die Zeile nicht; Copy path und Delete laufen ueber ihre 
   }
 });
 
-test("Mobil ist die Baumzeile 36 px hoch und der Baum remountet dabei nicht in Schleife", async () => {
+test("Mobil ist die Baumzeile 44 px hoch und der Baum remountet dabei nicht in Schleife", async () => {
   const originalMatchMedia = win.matchMedia;
   win.matchMedia = () => ({
     matches: true, media: "(max-width: 640px)", addEventListener() {}, removeEventListener() {},
@@ -453,7 +453,7 @@ test("Mobil ist die Baumzeile 36 px hoch und der Baum remountet dabei nicht in S
     const container = await mount();
     const row = rowByName("notes.txt");
     assert.ok(row, "die Zeile fehlt");
-    assert.equal(row.firstElementChild.style.height, "36px", "mobil ist die Zeile 36 px hoch");
+    assert.equal(row.firstElementChild.style.height, "44px", "mobil ist die Zeile 44 px hoch");
     // Ein instabiler Schluessel wuerde den Baum bei jedem Rendern neu bauen;
     // dieselbe DOM-Zeile nach mehreren Renders belegt das Gegenteil.
     await settle(60);
@@ -667,7 +667,7 @@ test("onChangesSummaryChange: Ladezustand, modified/added aus Status-Kinds, Fehl
   assert.deepEqual(errors.at(-1), { status: "error", count: 0, modified: 0, added: 0 });
 });
 
-test("Zeilenmetriken: 24/36 visuell, 44er-Trefferflaeche und 3-px-Auswahlkante", async () => {
+test("Zeilenmetriken: 24/44 visuell, 44er-Trefferflaeche und 3-px-Auswahlkante", async () => {
   const container = await mount();
   const notes = rowByName("notes.txt");
   assert.ok(notes, "die Zeile notes.txt fehlt");
@@ -682,5 +682,6 @@ test("Zeilenmetriken: 24/36 visuell, 44er-Trefferflaeche und 3-px-Auswahlkante",
   const selected = container.querySelector('[role="treeitem"][data-selected="true"]');
   assert.ok(selected, "die markierte Zeile fehlt");
   assert.equal(selected.style.borderLeft, "3px solid var(--accent)", "die Auswahlkante ist 3 px --accent");
-  assert.equal(selected.style.background, "var(--bg-selected)");
+  assert.equal(selected.style.background, "var(--accent-soft)");
+
 });

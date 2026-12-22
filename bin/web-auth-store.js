@@ -417,14 +417,14 @@ function isWritableDirectory(dir) {
 
 /** Reject passwords that cannot protect anything. Returns an error message, or null when acceptable. */
 function validatePassword(password) {
-  if (typeof password !== "string") return "A password is required.";
+  if (typeof password !== "string") return "Ein Passwort ist erforderlich.";
   if (password.length < MIN_PASSWORD_LENGTH) {
-    return `The password must be at least ${MIN_PASSWORD_LENGTH} characters long.`;
+    return `Das Passwort muss mindestens ${MIN_PASSWORD_LENGTH} Zeichen lang sein.`;
   }
   if (password.length > MAX_PASSWORD_LENGTH) {
-    return `The password must be at most ${MAX_PASSWORD_LENGTH} characters long.`;
+    return `Das Passwort darf höchstens ${MAX_PASSWORD_LENGTH} Zeichen lang sein.`;
   }
-  if (password.trim().length === 0) return "The password cannot be only whitespace.";
+  if (password.trim().length === 0) return "Das Passwort darf nicht nur aus Leerzeichen bestehen.";
   return null;
 }
 

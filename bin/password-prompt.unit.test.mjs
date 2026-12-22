@@ -130,7 +130,7 @@ test("readNewPassword wiederholt kurze und abweichende Eingaben", () => withTerm
     for (const chunk of ["kurz\r", "langgenug\r", "anders\r", "langgenug\r", "langgenug\r"]) stdin.push(chunk);
     const password = await readNewPassword();
     assert.equal(password, "langgenug");
-    assert.match(stdout.text, /at least 8 characters long/);
+    assert.match(stdout.text, /mindestens 8 Zeichen lang/);
     assert.match(stdout.text, /The passwords do not match/);
     assert.equal((stdout.text.match(/New password: /g) ?? []).length >= 2, true);
   }));

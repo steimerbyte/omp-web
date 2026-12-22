@@ -21,22 +21,19 @@
    -------------------------------------------------------------------------- */
 
 /**
- * Die Standardkurve (`cubic-bezier(0.33, 0.66, 0.66, 1)`): Noctalias Default,
- * die CSS-Näherung der EaseOutQuad `t(2−t)`. Sanfter Beginn, die Strecke liegt
- * in der Mitte, kein Überschwinger — deshalb dürfen Text und Symbole mit ihr
- * fahren. Sie ist für die kurzen Wege gedacht: Hover, Zustandswechsel,
- * Backdrop.
+ * Die Standardkurve des Ateliers (`cubic-bezier(0.2, 0.7, 0.2, 1)`): schneller
+ * Beginn, ruhiges Ausrollen, kein Überschwinger. Text, Symbole, Hover und
+ * Zustandswechsel fahren mit ihr.
  */
-export const EASE_STANDARD = [0.33, 0.66, 0.66, 1] as const;
+export const EASE_STANDARD = [0.2, 0.7, 0.2, 1] as const;
 
 /**
  * Die betonte Kurve für Flächen, die weit fahren: Panels, Dialoge, Karten,
- * Schubladen (`cubic-bezier(0.33, 1, 0.68, 1)`). Noctalia benutzt diese
- * EaseOutCubic für weite Wege — sie fährt sofort los und hat danach eine lange
- * Bremse. Das ist der Unterschied, der zählt: eine 470-px-Karte, die 40 ms
- * lang kaum anfährt, liest sich als Verzögerung.
+ * Schubladen. Das Atelier benutzt dieselbe Kurve wie `EASE_STANDARD`; die
+ * Rolle bleibt getrennt, damit eine spätere Abweichung eine bewusste
+ * Entscheidung ist und kein Drift.
  */
-export const EASE_EMPHASIZED = [0.33, 1, 0.68, 1] as const;
+export const EASE_EMPHASIZED = [0.2, 0.7, 0.2, 1] as const;
 
 /**
  * Die Abgangskurve: beschleunigt weg (`cubic-bezier(0.4, 0, 1, 1)`).
@@ -57,56 +54,51 @@ export const EASE_INSTRUMENT = [0.16, 1, 0.3, 1] as const;
    Dauern
    -------------------------------------------------------------------------- */
 
-/** Hover und Zustandswechsel: 100 ms, Noctalias `fast`, wie `--duration-hover`. */
-export const DURATION_HOVER = 0.1;
+/** Hover und Zustandswechsel: 120 ms, Ateliers dur-1 (reagieren). */
+export const DURATION_HOVER = 0.12;
 
 /**
- * Kleine Flächen, die auftreten: Menüs, Popover, Backdrops. 200 ms ist
- * Noctalias `base` und liegt im 160–240-ms-Fenster, in dem ein Einblenden als
- * sofort und nicht als Verzögerung gelesen wird.
+ * Kleine Flächen, die auftreten: Menüs, Popover, Backdrops. 180 ms, Ateliers
+ * dur-2 — sofort gelesen, aber nicht abrupt.
  */
-export const DURATION_ENTER = 0.2;
+export const DURATION_ENTER = 0.18;
 
 /**
- * Große Flächen, die auftreten: Panels, Dialoge, Karten. 400 ms ist Noctalias
- * `slow`; eine große Fläche darf länger brauchen als ein Menü, sonst springt
- * sie ins Bild.
+ * Große Flächen, die auftreten: Panels, Dialoge, Karten. 220 ms; eine große
+ * Fläche darf länger brauchen als ein Menü, sonst springt sie ins Bild.
  */
-export const DURATION_ENTER_PANEL = 0.4;
+export const DURATION_ENTER_PANEL = 0.22;
 
 /**
- * Alles, was verschwindet: 100 ms, Noctalias `fast` — der Abgang bleibt
- * deutlich unter dem Auftritt, er soll nur nicht schneiden.
+ * Alles, was verschwindet: 120 ms — der Abgang bleibt deutlich unter dem
+ * Auftritt, er soll nur nicht schneiden.
  */
-export const DURATION_EXIT = 0.1;
+export const DURATION_EXIT = 0.12;
 
 /**
- * Die eine Ausnahme: die Rückweisung auf der Login-Seite. Sie erzählt eine
- * Ablehnung (Hinschlagen, Zurückfedern) statt eine Fläche zu platzieren und
- * darf deshalb länger sein als ein Einblenden — aber nicht so lang, dass der
- * nächste Versuch dahinter warten muss.
+ * Die Rückweisung auf der Login-Seite bleibt die Ausnahme mit eigener Rolle:
+ * sie erzählt eine Ablehnung (Hinschlagen, Zurückfedern) statt eine Fläche zu
+ * platzieren, bleibt aber im Atelier-Budget von 120–220 ms.
  */
-export const DURATION_ALERT = 0.36;
+export const DURATION_ALERT = 0.22;
 
 /**
- * Hover und Zustandswechsel in Rail, Sidebar und Palette: 200 ms, wie
- * `--duration-sidebar-hover`. Ruhiger als die 100 ms der übrigen App, weil
- * die Werkhalle eine dichte Fläche ist und ein zu schneller Wechsel flackert.
+ * Hover und Zustandswechsel in Rail, Sidebar und Palette: 120 ms, dieselbe
+ * Reaktionsstufe wie der Rest des Ateliers.
  */
-export const DURATION_SIDEBAR_HOVER = 0.2;
+export const DURATION_SIDEBAR_HOVER = 0.12;
 
 /**
- * Overlay, Drawer und Palette treten ein: 300 ms, wie
- * `--duration-sidebar-enter`. Die Fläche fährt weit genug, dass 300 ms als
- * Ankunft und nicht als Hänger gelesen werden.
+ * Overlay, Drawer und Palette treten ein: 220 ms — dieselbe ruhige Ankunft
+ * wie Panels und Dialoge.
  */
-export const DURATION_SIDEBAR_ENTER = 0.3;
+export const DURATION_SIDEBAR_ENTER = 0.22;
 
 /**
- * Overlay, Drawer und Palette gehen: 150 ms, wie `--duration-sidebar-exit`.
- * Der Abgang bleibt deutlich unter dem Auftritt, er soll nur nicht schneiden.
+ * Overlay, Drawer und Palette gehen: 120 ms — der Abgang bleibt deutlich
+ * unter dem Auftritt, er soll nur nicht schneiden.
  */
-export const DURATION_SIDEBAR_EXIT = 0.15;
+export const DURATION_SIDEBAR_EXIT = 0.12;
 
 /* --------------------------------------------------------------------------
    Federn

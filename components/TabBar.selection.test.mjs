@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import fs from "node:fs";
 import test from "node:test";
 import { restoreLinkedomPrototypesOnExit } from "../lib/test-linkedom.mjs";
 import * as linkedom from "linkedom";
@@ -209,4 +210,12 @@ test("Ohne onReorder bleibt die Leiste unveraendert", async () => {
   });
   const tile = host.querySelector("[data-tab-close]").parentElement;
   assert.doesNotMatch(tile.getAttribute("class"), /select-none/, "eine Kachel ohne Griff ist nicht mehr markierbar");
+});
+
+test("Mobil ist die Tab-Leiste 44 px hoch, scrollt statt ueberzulaufen und schliesst mit 44-px-Ziel", () => {
+  const source = fs.readFileSync(new URL("./TabBar.tsx", import.meta.url), "utf8");
+  assert.match(source, /max-sm:h-\[44px\]/, "die Leiste hat keine 44-px-Hoehe (h-11 waere bei 14-px-Root nur 38,5 px)");
+  assert.match(source, /overflow-x-auto/, "die Leiste muss horizontal scrollen statt das Panel zu sprengen");
+  assert.match(source, /max-sm:size-\[44px\]/, "der Schliessen-Knopf ist mobil kein 44-px-Ziel");
+  assert.match(source, /min-w-0 max-w-full/, "die Leiste darf die Breite ihres Panels nicht ueberschreiten");
 });

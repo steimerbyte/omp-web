@@ -28,7 +28,10 @@ import type { GitFileDiffResponse } from "@/lib/git-types";
 import { Skeleton } from "./motion/Skeleton";
 import { useI18n } from "@/hooks/useI18n";
 import { useIsMobile } from "@/hooks/useIsMobile";
+import styles from "./AtelierSidebarExplorer.module.css";
 import dynamic from "next/dynamic";
+
+const FILE_SHELL_CLASS = styles.fileScope ? `file-viewer-shell ${styles.fileScope}` : "file-viewer-shell";
 
 /**
  * The diff surface is loaded on demand.
@@ -248,7 +251,7 @@ function DownloadLink({ filePath, sourceSessionId }: { filePath: string; sourceS
       title={t("i18n.downloadFile")}
       aria-label={t("i18n.downloadFile")}
       className="file-viewer-icon-button"
-      style={{ borderRadius: 0 }}
+      style={{ borderRadius: "var(--radius-control)" }}
     >
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
@@ -313,9 +316,9 @@ function ImageViewer({ filePath, cwd, sourceSessionId }: Props) {
   const formatSizeStr = size != null ? formatSize(size) : null;
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", height: "100%", overflow: "hidden" }}>
+    <div className={FILE_SHELL_CLASS} style={{ display: "flex", flexDirection: "column", height: "100%", overflow: "hidden" }}>
       <div
-        className="os-plate-strip"
+        className="os-plate-strip file-viewer-plate"
         style={{
           gap: 12,
           padding: "0 12px 0 16px",
@@ -323,7 +326,7 @@ function ImageViewer({ filePath, cwd, sourceSessionId }: Props) {
           flexShrink: 0,
         }}
       >
-        <span style={{ fontFamily: "var(--font-mono)", fontSize: 11, textTransform: "none", letterSpacing: 0, color: "var(--text)" }} title={filePath}>
+        <span className="file-viewer-plate-path" style={{ fontFamily: "var(--font-mono)", fontSize: 12, fontWeight: 600, textTransform: "none", letterSpacing: "0.01em", color: "var(--text)" }} title={filePath}>
           {getRelativeFilePath(filePath, cwd)}
         </span>
         <span style={{ marginLeft: "auto" }}>{ext || "image"}</span>
@@ -441,9 +444,9 @@ function AudioViewer({ filePath, cwd, sourceSessionId }: Props) {
   const src = getFileApiUrl(filePath, "read", sourceSessionId, bust ? { v: bust } : undefined);
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", height: "100%", overflow: "hidden" }}>
+    <div className={FILE_SHELL_CLASS} style={{ display: "flex", flexDirection: "column", height: "100%", overflow: "hidden" }}>
       <div
-        className="os-plate-strip"
+        className="os-plate-strip file-viewer-plate"
         style={{
           gap: 12,
           padding: "0 12px 0 16px",
@@ -451,7 +454,7 @@ function AudioViewer({ filePath, cwd, sourceSessionId }: Props) {
           flexShrink: 0,
         }}
       >
-        <span style={{ fontFamily: "var(--font-mono)", fontSize: 11, textTransform: "none", letterSpacing: 0, color: "var(--text)" }} title={filePath}>
+        <span className="file-viewer-plate-path" style={{ fontFamily: "var(--font-mono)", fontSize: 12, fontWeight: 600, textTransform: "none", letterSpacing: "0.01em", color: "var(--text)" }} title={filePath}>
           {getRelativeFilePath(filePath, cwd)}
         </span>
         <span style={{ marginLeft: "auto" }}>{ext || "audio"}</span>
@@ -571,9 +574,9 @@ function DocumentViewer({ filePath, cwd, sourceSessionId }: Props) {
   }, [filePath, isPdf, sourceSessionId]);
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", height: "100%", overflow: "hidden" }}>
+    <div className={FILE_SHELL_CLASS} style={{ display: "flex", flexDirection: "column", height: "100%", overflow: "hidden" }}>
       <div
-        className="os-plate-strip"
+        className="os-plate-strip file-viewer-plate"
         style={{
           gap: 12,
           padding: "0 12px 0 16px",
@@ -581,7 +584,7 @@ function DocumentViewer({ filePath, cwd, sourceSessionId }: Props) {
           flexShrink: 0,
         }}
       >
-        <span style={{ fontFamily: "var(--font-mono)", fontSize: 11, textTransform: "none", letterSpacing: 0, color: "var(--text)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }} title={filePath}>
+        <span className="file-viewer-plate-path" style={{ fontFamily: "var(--font-mono)", fontSize: 12, fontWeight: 600, textTransform: "none", letterSpacing: "0.01em", color: "var(--text)" }} title={filePath}>
           {getRelativeFilePath(filePath, cwd)}
         </span>
         <span style={{ marginLeft: "auto" }}>{ext === "docx" ? "docx preview" : "pdf"}</span>
@@ -927,7 +930,7 @@ function TextFileViewer({ filePath, cwd, sourceSessionId, onOpenFile, onMentionL
     : `${language} · ${lines.length} lines · ${formatSize(data!.size)}`;
 
   return (
-    <div className="file-viewer-shell" style={{ display: "flex", flexDirection: "column", height: "100%", overflow: "hidden" }}>
+    <div className={FILE_SHELL_CLASS} style={{ display: "flex", flexDirection: "column", height: "100%", overflow: "hidden" }}>
       <div
         className="file-viewer-toolbar os-plate-strip"
         style={{
@@ -937,11 +940,11 @@ function TextFileViewer({ filePath, cwd, sourceSessionId, onOpenFile, onMentionL
           flexShrink: 0,
         }}
       >
-        <span className="file-viewer-path" style={{ fontFamily: "var(--font-mono)", fontSize: 11, textTransform: "none", letterSpacing: 0, color: "var(--text)" }} title={filePath}>
+        <span className="file-viewer-path" style={{ fontFamily: "var(--font-mono)", fontSize: 14, fontWeight: 600, textTransform: "none", letterSpacing: "0.01em", color: "var(--text)" }} title={filePath}>
           {getRelativeFilePath(filePath, cwd)}
         </span>
 
-        <span className="file-viewer-meta" style={{ fontFamily: "var(--font-mono)", fontSize: 9, letterSpacing: 0.6, textTransform: "uppercase", color: "var(--text-dim)", fontVariantNumeric: "tabular-nums" }} title={metadata}>{metadata}</span>
+        <span className="file-viewer-meta" style={{ fontFamily: "var(--font-mono)", fontSize: 11, letterSpacing: "0.05em", textTransform: "uppercase", color: "var(--text-muted)", fontVariantNumeric: "tabular-nums" }} title={metadata}>{metadata}</span>
         {!isDeletedDiff && (
           <span
             title={watching ? t("i18n.liveSync") : t("i18n.notWatching")}
@@ -955,7 +958,7 @@ function TextFileViewer({ filePath, cwd, sourceSessionId, onOpenFile, onMentionL
 
         <div className="file-viewer-controls">
           {displayModes.length > 1 && (
-            <div className="file-viewer-mode-switch" aria-label={t("i18n.fileViewMode")} style={{ borderRadius: 0 }}>
+            <div className="file-viewer-mode-switch" aria-label={t("i18n.fileViewMode")} style={{ borderRadius: "var(--radius-control)" }}>
               {displayModes.map((mode) => {
                 const active = effectiveDisplayMode === mode;
                 return (
@@ -968,9 +971,10 @@ function TextFileViewer({ filePath, cwd, sourceSessionId, onOpenFile, onMentionL
                     className="file-viewer-mode-button"
                     style={{
                       borderRadius: 0,
-                      background: active ? "var(--bg-selected)" : "transparent",
-                      color: active ? "var(--text)" : "var(--text-muted)",
-                      boxShadow: active ? "inset 0 -1px 0 var(--accent)" : "none",
+                      background: active ? "var(--accent-soft)" : "transparent",
+                      color: active ? "var(--accent-text)" : "var(--text-muted)",
+                      fontWeight: active ? 600 : 500,
+                      boxShadow: active ? "inset 0 -2px 0 var(--accent)" : "none",
                     }}
                   >
                     {DISPLAY_MODE_LABELS[mode]}
@@ -1003,7 +1007,7 @@ function TextFileViewer({ filePath, cwd, sourceSessionId, onOpenFile, onMentionL
                 aria-label={t("files.mention")}
                 disabled={!onAtMention && !onMentionLines}
                 className="file-viewer-icon-button"
-                style={{ borderRadius: 0 }}
+                style={{ borderRadius: "var(--radius-control)" }}
               >
                 <MentionIcon />
               </button>
@@ -1018,9 +1022,9 @@ function TextFileViewer({ filePath, cwd, sourceSessionId, onOpenFile, onMentionL
                   aria-pressed={wrapLines}
                   className="file-viewer-icon-button"
                   style={{
-                    borderRadius: 0,
-                    background: wrapLines ? "var(--bg-selected)" : "transparent",
-                    color: wrapLines ? "var(--text)" : "var(--text-muted)",
+                    borderRadius: "var(--radius-control)",
+                    background: wrapLines ? "var(--accent-soft)" : "transparent",
+                    color: wrapLines ? "var(--accent-text)" : "var(--text-muted)",
                   }}
                 >
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -1058,7 +1062,7 @@ function TextFileViewer({ filePath, cwd, sourceSessionId, onOpenFile, onMentionL
                   title="Discard changes"
                   aria-label="Discard changes"
                   className="file-viewer-icon-button"
-                  style={{ borderRadius: 0 }}
+                  style={{ borderRadius: "var(--radius-control)" }}
                 >
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d="M3 12a9 9 0 1 0 3-6.7" />
@@ -1073,7 +1077,10 @@ function TextFileViewer({ filePath, cwd, sourceSessionId, onOpenFile, onMentionL
                   aria-label="Save"
                   className="file-viewer-icon-button"
                   style={{
-                    borderRadius: 0,
+                    borderRadius: "var(--radius-control)",
+                    width: "auto",
+                    flex: "0 0 auto",
+                    padding: "0 9px",
                     background: editDirty ? "var(--accent)" : "transparent",
                     color: editDirty ? "var(--accent-fg, var(--bg))" : "var(--text-muted)",
                     fontWeight: 500,
@@ -1193,8 +1200,8 @@ function TextFileViewer({ filePath, cwd, sourceSessionId, onOpenFile, onMentionL
                       setEditConflict(null);
                       setEditError(null);
                     }}
-                    className="file-viewer-icon-button max-sm:min-h-[44px]"
-                    style={{ padding: "2px 10px", height: 22, fontSize: 11, borderRadius: 0, flex: "0 0 auto" }}
+                    className="max-sm:min-h-[44px]"
+                    style={{ padding: "4px 10px", height: 22, fontSize: 12, borderRadius: "var(--radius-control)", flex: "0 0 auto", border: "1px solid var(--border-strong)", background: "var(--bg-panel)", color: "var(--text)", cursor: "pointer", whiteSpace: "nowrap" }}
                   >
                     Reload from disk
                   </button>
@@ -1221,13 +1228,12 @@ function TextFileViewer({ filePath, cwd, sourceSessionId, onOpenFile, onMentionL
                 padding: "16px 20px",
                 margin: 0,
                 border: 0,
-                outline: "none",
                 resize: "none",
                 background: "var(--tool-bg)",
                 color: "var(--text)",
                 fontFamily: "var(--font-mono)",
-                fontSize: 13,
-                lineHeight: 1.6,
+                fontSize: 14,
+                lineHeight: 1.65,
                 tabSize: 2,
                 whiteSpace: wrapLines ? "pre-wrap" : "pre",
                 overflow: "auto",

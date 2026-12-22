@@ -45,37 +45,49 @@ export function ConfirmDialog({
         role="alertdialog"
         aria-modal="true"
         aria-label={t("projects.delete.title")}
-        className="os-corner-ticks"
         overlayClassName="supports-backdrop-filter:backdrop-blur-none"
         overlayStyle={{ background: "color-mix(in srgb, var(--bg) 78%, transparent)" }}
         style={{
           width: "100%",
-          maxWidth: 430,
-          borderRadius: 0,
-          border: "1px solid var(--border)",
+          maxWidth: 440,
+          maxHeight: "calc(100dvh - 32px)",
+          borderRadius: "var(--radius-panel)",
+          border: "1px solid var(--border-strong)",
           background: "var(--bg-panel)",
+          color: "var(--text)",
           padding: 0,
           display: "flex",
           flexDirection: "column",
-          boxShadow: "0 12px 32px -12px #000c",
+          overflow: "hidden",
+          boxShadow: "var(--shadow-2)",
         }}
       >
-        <div className="os-plate-strip" style={{ height: 38, padding: "0 20px", flexShrink: 0 }}>
+        <div style={{ padding: "20px 20px 0", flexShrink: 0 }}>
           <h2
             style={{
               margin: 0,
-              font: "inherit",
-              letterSpacing: "inherit",
-              textTransform: "inherit",
-              color: "inherit",
+              fontFamily: "var(--font-serif)",
+              fontSize: 20,
+              fontWeight: 500,
+              lineHeight: 1.2,
+              color: "var(--text)",
             }}
           >
             {t("projects.delete.title")}
           </h2>
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: 13, padding: "16px 20px 20px" }}>
-          <div style={{ fontSize: 13, color: "var(--text-muted)", lineHeight: 1.5 }}>
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            gap: 14,
+            padding: "12px 20px 20px",
+            minHeight: 0,
+            overflowY: "auto",
+          }}
+        >
+          <div style={{ fontSize: 13.5, color: "var(--text-muted)", lineHeight: 1.6 }}>
             {/* A protected folder gets the reason instead of the warning: the
                 warning would describe a deletion that cannot happen, and the
                 confirm button below is disabled to match. */}
@@ -90,12 +102,12 @@ export function ConfirmDialog({
             title={project.root}
             style={{
               fontFamily: "var(--font-mono)",
-              fontSize: 11,
-              color: "var(--text-dim)",
-              background: "var(--user-bg)",
+              fontSize: 11.5,
+              color: "var(--text-muted)",
+              background: "var(--bg-subtle)",
               border: "1px solid var(--border)",
-              borderRadius: 0,
-              padding: "7px 9px",
+              borderRadius: "var(--radius-control)",
+              padding: "8px 10px",
               overflow: "hidden",
               textOverflow: "ellipsis",
               whiteSpace: "nowrap",
@@ -108,15 +120,19 @@ export function ConfirmDialog({
             <Pressable
               onClick={onCancel}
               disabled={busy}
-              className="max-[900px]:min-h-[44px]"
+              className="max-sm:min-h-[44px]"
               style={{
-                height: 32,
+                display: "inline-flex",
+                alignItems: "center",
+                justifyContent: "center",
+                height: 34,
                 padding: "0 14px",
-                fontSize: 13,
-                borderRadius: 0,
+                fontSize: 12.5,
+                fontWeight: 500,
+                borderRadius: "var(--radius-control)",
                 cursor: busy ? "default" : "pointer",
-                border: "1px solid var(--border)",
-                background: "transparent",
+                border: "1px solid var(--border-strong)",
+                background: "var(--bg-panel)",
                 color: "var(--text-muted)",
                 fontFamily: "var(--font-body)",
                 opacity: busy ? 0.6 : 1,
@@ -133,15 +149,18 @@ export function ConfirmDialog({
               // It is a courtesy, not the protection: `ProjectsDashboard`
               // still surfaces the `code: "protected"` refusal.
               disabled={busy || project.isProtected === true}
-              className="max-[900px]:min-h-[44px]"
+              className="max-sm:min-h-[44px]"
               style={{
-                height: 32,
+                display: "inline-flex",
+                alignItems: "center",
+                justifyContent: "center",
+                height: 34,
                 padding: "0 14px",
-                fontSize: 13,
-                fontWeight: 500,
-                borderRadius: 0,
+                fontSize: 12.5,
+                fontWeight: 600,
+                borderRadius: "var(--radius-control)",
                 cursor: busy || project.isProtected ? "default" : "pointer",
-                border: "1px solid var(--danger)",
+                border: "1px solid color-mix(in srgb, var(--danger) 45%, transparent)",
                 background: "color-mix(in srgb, var(--danger) 12%, transparent)",
                 color: "var(--danger)",
                 fontFamily: "var(--font-body)",

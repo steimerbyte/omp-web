@@ -253,6 +253,14 @@ async function mount() {
 /** Der Knopf mit dem gegebenen Text. */
 const buttonWith = (text) => [...win.document.querySelectorAll("button")].find((b) => b.textContent.trim() === text);
 
+/** Schaltet ueber die Tab-Leiste in eine Ansicht (mobil startet die Agenda). */
+async function showMode(key) {
+  const tab = buttonWith(deMessages[key]);
+  assert.ok(tab, `der Reiter ${key} fehlt`);
+  await act(async () => { tab.click(); });
+  await act(async () => { await new Promise((r) => setTimeout(r, 60)); });
+}
+
 /** Ein Element ueber seine Kennung. */
 const byId = (id) => win.document.getElementById(id);
 
@@ -490,8 +498,9 @@ async function withMobile(run) {
 test("schmal: ein Klick auf einen Tag oeffnet die Tagesuebersicht", async () => {
   await withMobile(async () => {
     const { root } = await mount();
+    await showMode("calendar.month");
 
-    const chip = chipWith("Teammeeting");
+    const chip = chipWith("Urlaub");
     assert.ok(chip, "der Termin-Chip wurde nicht gerendert");
     const cell = chip.closest("[data-cal-cell]");
     assert.ok(cell, "die Tageszelle wurde nicht gefunden");
@@ -501,14 +510,19 @@ test("schmal: ein Klick auf einen Tag oeffnet die Tagesuebersicht", async () => 
     // Der Termin-Dialog ist **nicht** aufgegangen: erst kommt die Uebersicht.
     assert.equal(byId("calendar-title"), null, "der Termin-Dialog ging ohne Zwischenschritt auf");
     assert.ok(sheet(), "die Tagesuebersicht wurde nicht geoeffnet");
-    // Dieselbe Geometrie wie breit: kein Bottom-Sheet, sondern der zentrierte
-    // Dialog des Primaerformulars, 420 px breit mit Rand ringsum.
-    assert.equal(
-      sheet().className.includes("calendar-day-sheet"),
-      false,
-      "die Uebersicht haengt auf schmalem Schirm wieder unten",
-    );
-    assert.equal(sheet().style.maxWidth, "420px", "die Uebersicht hat nicht die Breite des Dialogs");
+    // Schmal ist die Uebersicht ein Bottom-Sheet: volle Breite, unten
+    // verankert, oben abgerundet, auf 86dvh gekappt.
+    assert.equal(sheet().getAttribute("data-cal-sheet-layout"), "bottom");
+    assert.equal(sheet().getAttribute("aria-modal"), "true");
+    assert.equal(sheet().style.maxWidth, "none", "das Bottom-Sheet ist nicht volle Breite");
+    assert.equal(sheet().style.width, "100%");
+    assert.ok(["0", "0px"].includes(sheet().style.bottom), `bottom: ${sheet().style.bottom}`);
+    assert.equal(sheet().style.top, "auto");
+    assert.ok(["0", "0px"].includes(sheet().style.left), `left: ${sheet().style.left}`);
+    assert.ok(["0", "0px"].includes(sheet().style.right), `right: ${sheet().style.right}`);
+    assert.equal(sheet().style.translate, "none", "Tailwind-translate verschiebt das Bottom-Sheet (D02)");
+    assert.equal(sheet().style.borderRadius, "16px 16px 0 0");
+    assert.equal(sheet().style.maxHeight, "86dvh");
     assert.ok(
       sheet().textContent.includes(deMessages["calendar.eventCountMany"].replace("{count}", "2")),
       "die Tagesuebersicht nennt nicht beide Termine",
@@ -576,10 +590,10 @@ test("breit mit verdeckten Terminen: der Klick auf den Tag oeffnet die Liste", a
     // Der Hinweis ist kein Knopf mehr — er ist ein Hinweis auf die Uebersicht,
     // die der Klick auf die Zelle oeffnet.
     const more = [...win.document.querySelectorAll("[data-cal-cell] *")]
-      .find((element) => element.children.length === 0 && /^\d+ weitere$/.test(element.textContent.trim()));
-    assert.ok(more, "der Hinweis „N weitere\" wurde nicht gerendert");
+      .find((element) => element.children.length === 0 && /^\+\d+ weitere$/.test(element.textContent.trim()));
+    assert.ok(more, "der Hinweis „+N weitere\" wurde nicht gerendert");
     // Zwei Termine, Platz fuer einen: die Zelle verschluckt einen davon.
-    assert.equal(more.textContent.trim(), "2 weitere", "der Hinweis nennt nicht beide verdeckten Termine");
+    assert.equal(more.textContent.trim(), "+2 weitere", "der Hinweis nennt nicht beide verdeckten Termine");
     const cell = more.closest("[data-cal-cell]");
     assert.ok(cell, "die Tageszelle wurde nicht gefunden");
 
@@ -605,6 +619,7 @@ test("breit mit verdeckten Terminen: der Klick auf den Tag oeffnet die Liste", a
 test("schmal: ein leerer Tag oeffnet die Uebersicht mit ihrem Leer-Text", async () => {
   await withMobile(async () => {
     const { root } = await mount();
+    await showMode("calendar.month");
 
     const empty = [...win.document.querySelectorAll("[data-cal-cell]")]
       .find((cell) => !cell.querySelector("[data-cal-chip]"));
@@ -796,14 +811,17 @@ test("breit: die Kopfzeile behaelt ihr einzeiliges Desktop-Layout", async () => 
 test("schmal: Monatszellen passen in die Breite, Titel-Chips kuerzen sauber und die Woche scrollt lesbar waagerecht", async () => {
   await withMobile(async () => {
     const { root } = await mount();
+    await showMode("calendar.month");
 
     // Das Monatsraster: sieben Spalten, keine harte Mindestbreite. Beides
     // ist der Unterschied zwischen „alle sieben Tage sichtbar" und 672
-    // Pixeln Raster auf 390 Pixeln Bildschirm.
+    // Pixeln Raster auf 390 Pixeln Bildschirm. Schmal sind die sechs Zeilen
+    // mindestens 88 px hoch und scrollen senkrecht statt zu quetschen.
     const month = [...win.document.querySelectorAll("div")].find(
-      (d) => d.style.gridTemplateRows === "repeat(6, 1fr)",
+      (d) => d.style.gridTemplateRows === "repeat(6, minmax(88px, 1fr))",
     );
     assert.ok(month, "das Monatsraster wurde nicht gerendert");
+    assert.equal(month.style.minHeight, "528px", "die sechs Zeilen sind nicht 6 x 88 px hoch");
     assert.equal(
       month.style.gridTemplateColumns,
       "repeat(7, minmax(0, 1fr))",
@@ -814,18 +832,27 @@ test("schmal: Monatszellen passen in die Breite, Titel-Chips kuerzen sauber und 
       ["0", "0px", ""].includes(monthBox.style.minWidth),
       `die Mindestbreite ${monthBox.style.minWidth} erzwingt seitliches Scrollen`,
     );
+    const monthScroller = monthBox.parentElement;
+    assert.equal(monthScroller.style.overflowY, "auto", "das schmale Monatsraster scrollt nicht senkrecht");
+    const firstCell = month.querySelector("[data-cal-cell]");
+    assert.equal(firstCell.style.minHeight, "88px", "eine Monatszelle ist schmal keine 88 px hoch");
 
-    // Monats-Chips: schmal ohne Uhrzeit, damit der Titel die Chipbreite
-    // bekommt; er wird ellipsiert und der Tooltip traegt den Volltext.
-    const monthChip = chipWith("Teammeeting");
+    // Monats-Chips: schmal zeigt die Zelle genau einen Chip, ohne Uhrzeit,
+    // damit der Titel die Chipbreite bekommt; er wird ellipsiert und der
+    // Tooltip traegt den Volltext.
+    const monthChip = chipWith("Urlaub");
     assert.ok(monthChip, "der Monats-Chip fehlt");
-    assert.equal(monthChip.textContent.trim(), "Teammeeting", "der Monats-Chip verschwendet schmal Platz auf die Uhrzeit");
-    assert.ok(monthChip.getAttribute("title").includes("Teammeeting"), "der Tooltip fehlt");
-    assert.equal(monthChip.style.padding, "1px 3px");
+    assert.equal(monthChip.textContent.trim(), "Urlaub", "der Monats-Chip verschwendet schmal Platz auf die Uhrzeit");
+    assert.ok(monthChip.getAttribute("title").includes("Urlaub"), "der Tooltip fehlt");
+    assert.equal(monthChip.style.padding, "0 3px");
+    assert.equal(monthChip.style.minHeight, "19px", "der schmale Chip ist nicht 19 px hoch");
+    assert.equal(monthChip.style.fontSize, "11px");
+    assert.equal(monthChip.style.background, "var(--chip-accent-bg)");
+    assert.equal(monthChip.style.borderLeft, "3px solid var(--chip-accent-bar)");
     assert.ok(["0", "0px"].includes(monthChip.style.minWidth), `minWidth: ${monthChip.style.minWidth}`);
     assert.equal(monthChip.style.maxWidth, "100%");
     const monthTitle = monthChip.lastElementChild;
-    assert.equal(monthTitle.textContent.trim(), "Teammeeting");
+    assert.equal(monthTitle.textContent.trim(), "Urlaub");
     assert.equal(monthTitle.style.overflow, "hidden");
     assert.equal(monthTitle.style.textOverflow, "ellipsis");
     assert.equal(monthTitle.style.whiteSpace, "nowrap");
@@ -834,11 +861,10 @@ test("schmal: Monatszellen passen in die Breite, Titel-Chips kuerzen sauber und 
 
     const allDayChip = chipWith("Urlaub");
     assert.ok(allDayChip, "der Ganztags-Chip im Monat fehlt");
-    assert.equal(allDayChip.style.padding, "1px 3px");
+    assert.equal(allDayChip.style.padding, "0 3px");
 
-    // Die Wochenansicht: Stundenskala 28 statt 56, Tagesspalten mit 96-px-
-    // Mindestbreite. 28 + 7 × 96 = 700 px scrollen im Bereich, nicht im
-    // Kalender-Wurzelcontainer.
+    // Die Wochenansicht: Stundenskala 28 statt 56, Innenbreite 760 px; die
+    // Flaeche scrollt waagerecht, nicht der Kalender-Wurzelcontainer.
     await act(async () => { buttonWith("Woche").click(); });
     await act(async () => { await new Promise((r) => setTimeout(r, 60)); });
 
@@ -853,7 +879,7 @@ test("schmal: Monatszellen passen in die Breite, Titel-Chips kuerzen sauber und 
     );
     const weekScroller = week.parentElement.parentElement;
     assert.equal(weekScroller.style.overflowX, "auto", "die schmale Woche scrollt nicht waagerecht");
-    assert.equal(week.parentElement.style.minWidth, "700px", "der Wocheninhalt hat nicht die Mindestbreite 700 px");
+    assert.equal(week.parentElement.style.minWidth, "760px", "der Wocheninhalt hat nicht die Mindestbreite 760 px");
     const dayheads = [...win.document.querySelectorAll("[data-cal-dayhead]")];
     assert.equal(dayheads.length, 7, "die sieben Wochen-Dayheads fehlen");
     for (const head of dayheads) {
@@ -883,7 +909,7 @@ test("schmal: Wochen- und Tagesansicht scrollen senkrecht bis 24:00", async () =
     const { root } = await mount();
 
     for (const [tab, overflowX, columns, minWidth] of [
-      ["Woche", "auto", "28px repeat(7, minmax(96px, 1fr))", "700px"],
+      ["Woche", "auto", "28px repeat(7, minmax(96px, 1fr))", "760px"],
       ["Tag", "hidden", "28px repeat(1, minmax(0, 1fr))", null],
     ]) {
       await act(async () => { buttonWith(tab).click(); });
@@ -898,13 +924,13 @@ test("schmal: Wochen- und Tagesansicht scrollen senkrecht bis 24:00", async () =
         `${tab}: der schmale Bildschirm scrollt waagerecht in der falschen Ansicht`,
       );
 
-      // 48 Pixel je Stunde, 24 Stunden: 1152 Pixel. Die Zahl steht auch im
+      // 88 Pixel je Stunde, 24 Stunden: 2112 Pixel. Die Zahl steht auch im
       // Kommentar am Scrollbereich — der Test haelt sie fest.
       const hourGrid = [...win.document.querySelectorAll("div")]
         .find((d) => d.style.gridTemplateColumns?.startsWith("28px repeat(") && d.style.minHeight);
       assert.ok(hourGrid, `${tab}: das Stundenraster fehlt`);
       assert.equal(hourGrid.style.gridTemplateColumns, columns, `${tab}: die Spaltenvorlage passt nicht`);
-      assert.equal(hourGrid.style.minHeight, "1152px", `${tab}: das Raster ist nicht 24 Stunden hoch`);
+      assert.equal(hourGrid.style.minHeight, "2112px", `${tab}: das Raster ist nicht 24 Stunden hoch`);
       assert.equal(hourGrid.children[0].children.length, 24, `${tab}: die Stundenskala endet vor 24 Uhr`);
       if (minWidth) {
         assert.equal(hourGrid.parentElement.style.minWidth, minWidth, `${tab}: die Mindestbreite fehlt`);
@@ -1205,6 +1231,9 @@ test("schmal: der Wafer sitzt in Monat, Woche und Tag exakt am heutigen Tag und 
     await withWaferLayout(layout, async () => {
       const { root } = await mount();
       try {
+        // Mobil startet die Agenda; der Wafer wird in den drei Rastern
+        // geprueft — zuerst im Monat.
+        await showMode("calendar.month");
         const rootEl = win.document.querySelector("[data-cal-root]");
         const wafer = rootEl.querySelector(".cal-wafer");
         const expectCenter = (rect, message) => {
@@ -1349,8 +1378,9 @@ test("Wochenansicht: der Klick auf einen Terminblock oeffnet die Tagesuebersicht
 test("Tagesuebersicht: die gewaehlte Zeile oeffnet ihren Termin, nicht den ersten", async () => {
   await withMobile(async () => {
     const { root } = await mount();
+    await showMode("calendar.month");
 
-    const chip = chipWith("Teammeeting");
+    const chip = chipWith("Urlaub");
     const cell = chip.closest("[data-cal-cell]");
     await openDay(cell);
 
@@ -1376,8 +1406,9 @@ test("Tagesuebersicht: die gewaehlte Zeile oeffnet ihren Termin, nicht den erste
 test("Tagesuebersicht: „Termin hinzufügen“ oeffnet einen leeren Dialog am Tag der Uebersicht", async () => {
   await withMobile(async () => {
     const { root } = await mount();
+    await showMode("calendar.month");
 
-    const chip = chipWith("Teammeeting");
+    const chip = chipWith("Urlaub");
     const cell = chip.closest("[data-cal-cell]");
     await openDay(cell);
 
@@ -1422,6 +1453,7 @@ test("Tagesuebersicht: zwoelf Termine stehen vollstaendig im DOM und die Liste s
   try {
     await withMobile(async () => {
       const { root } = await mount();
+      await showMode("calendar.month");
 
       const chip = chipWith("Termin 1");
       assert.ok(chip, "der erste Termin wurde nicht gerendert");

@@ -74,6 +74,7 @@ async function mount(props = {}) {
           onSelectView: () => {},
           onNewSession: () => {},
           onOpenSettings: () => {},
+          onClose: () => {},
           ...props,
         })),
     );
@@ -126,6 +127,28 @@ test("mit sessionCwd ist die Neu-Zelle aktivierbar", async () => {
   const newCell = cells(container).find((node) => node.querySelector(".mobile-nav-cell-label")?.textContent === "New");
   assert.ok(newCell);
   assert.equal(newCell.disabled, false, "Neu ist mit cwd nicht gesperrt");
+  await act(async () => { root.unmount(); });
+});
+
+test("Schliessen-Knopf ist das 10. Element im Grid (44x44) und ruft onClose", async () => {
+  let closed = 0;
+  const { container, root } = await mount({
+    isAdmin: true,
+    sessionCwd: "/tmp/x",
+    onClose: () => { closed += 1; },
+  });
+  const grid = container.querySelector("nav.mobile-nav-grid");
+  assert.ok(grid, "das Grid fehlt");
+  assert.equal(grid.children.length, 10, "9 Kacheln plus Schliessen-Knopf als 10. Element");
+  const close = grid.lastElementChild;
+  assert.equal(close.getAttribute("data-mobile-nav-close"), "true");
+  assert.equal(close.getAttribute("aria-label"), "Close navigation");
+  assert.equal(close.style.width, "44px", "Schliessen-Knopf ist 44px breit");
+  assert.equal(close.style.height, "44px", "Schliessen-Knopf ist 44px hoch");
+  assert.equal(close.style.position, "absolute");
+  assert.equal(labels(container).length, 9, "die 9 Kacheln und ihre Reihenfolge bleiben");
+  await act(async () => { close.click(); });
+  assert.equal(closed, 1, "Klick auf Schliessen ruft onClose");
   await act(async () => { root.unmount(); });
 });
 

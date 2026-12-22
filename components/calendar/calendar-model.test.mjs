@@ -44,8 +44,11 @@ test("the hour scale has the documented size", () => {
   // Der Wert bestimmt, wie hoch ein Tag in der Wochenansicht ist. Er steht
   // in einer Konstante, weil er an zwei Stellen gebraucht wird — und der
   // Test haelt die Zahl fest, damit sie nicht stillschweigend wandert.
-  assert.equal(MINUTE_HEIGHT, 0.8);
-  assert.equal(HOUR_HEIGHT, 48);
+  // 15 Minuten sind 22 Pixel hoch: die kuerzeste lesbare Terminhoehe im
+  // Stundenraster (MD5).
+  assert.equal(MINUTE_HEIGHT, 22 / 15);
+  assert.equal(HOUR_HEIGHT, 88);
+  assert.equal(MINUTE_HEIGHT * 15, 22);
   assert.equal(MINUTES_PER_DAY, 1440);
 });
 

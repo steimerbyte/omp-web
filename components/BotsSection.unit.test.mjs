@@ -179,6 +179,7 @@ test("Werkhalle S5: Plate-Strip-Kopf, kein Hoehen-Cap/Scroll und 44px-Zeilen", a
     assert.equal(section.style.overflowY, "", "die Sektion scrollt selbst");
     const header = container.querySelector("header");
     assert.ok(header.classList.contains("sidebar-plate-strip"));
+    assert.equal(container.querySelector("h2").style.fontSize, "11px");
     const list = header.nextElementSibling;
     assert.ok(list, "die Bot-Liste fehlt");
     assert.equal(list.style.overflowY, "", "die Liste hat einen eigenen Scroll");

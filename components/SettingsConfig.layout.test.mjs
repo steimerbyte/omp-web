@@ -356,3 +356,77 @@ test("the settings window leaves 2.5 % per side and keeps its 1180 px cap", () =
       `95 % der Basisregel wuerden sonst bei gleicher Spezifitaet ueberschrieben`);
   }
 });
+
+test("the Models tab adds its third column only through data-has-providers and resets to 96 px on mobile", () => {
+  // Base `.withRail` stays 2-column; the attribute adds the provider column.
+  const baseColumns = declaration(ruleBody(css, ".withRail"), "grid-template-columns");
+  assert.equal(baseColumns.split(/\s+(?![^(]*\))/).length, 2,
+    `.withRail bleibt ohne Attribut 2-spaltig; gefunden: ${baseColumns}`);
+  const columns = declaration(ruleBody(css, '.withRail[data-has-providers="true"]'), "grid-template-columns");
+  assert.equal(columns, "248px 212px minmax(0, 1fr)",
+    "der Models-Tab braucht 248 px Nav | 212 px Provider | minmax(0,1fr) Inhalt");
+
+  const mobileStart = css.indexOf("@media (max-width: 760px)");
+  assert.notEqual(mobileStart, -1, "@media (max-width: 760px) fehlt");
+  const touchStart = css.indexOf("@media (max-width: 768px)", mobileStart);
+  const mobile = css.slice(mobileStart, touchStart === -1 ? undefined : touchStart);
+
+  const mobileColumns = declaration(
+    ruleBody(mobile, '.withRail[data-has-providers="true"]'),
+    "grid-template-columns",
+  );
+  assert.equal(mobileColumns, "96px minmax(0, 1fr)",
+    "die Attribut-Regel hat hoehere Spezifitaet als .withRail und muss im 760er-Block " +
+    "explizit auf 96 px zurueckgesetzt werden");
+  assert.equal(mobileColumns.split(/\s+(?![^(]*\))/).length, 2);
+  assert.equal(declaration(ruleBody(mobile, ".providerColumn"), "display"), "none",
+    "die Provider-Spalte samt Kopf muss auf dem Telefon display:none sein");
+
+  const settingsSource = readFileSync(new URL("./SettingsConfig.tsx", import.meta.url), "utf8");
+  assert.match(settingsSource, /data-has-providers=\{showProviders \? "true" : undefined\}/,
+    "DialogContent muss das Attribut aus showProviders setzen");
+  assert.match(settingsSource, /const showProviders = !query\.trim\(\) && section === "models";/,
+    "data-has-providers darf nur im Models-Tab (nicht in der Suche) aktiv sein");
+});
+
+test("the mobile settings rail scrolls every entry, pins close and uses 12 px labels", () => {
+  const baseNav = ruleBody(css, ".nav");
+  assert.match(baseNav, /overflow-y:\s*auto/, "die Nav muss alle 21 Eintraege scrollen koennen");
+  assert.match(baseNav, /min-height:\s*0/, "die Nav braucht min-height:0, sonst sprengt sie die Rail");
+  assert.match(baseNav, /flex:\s*1/, "die Nav nimmt den freien Platz zwischen Brand und Close-Rail");
+  assert.match(ruleBody(css, ".closeRail"), /flex:\s*0 0 auto/,
+    "die Close-Rail darf nicht schrumpfen und bleibt am unteren Rand fixiert");
+  assert.match(ruleBody(css, ".sidebar"), /min-height:\s*0/);
+
+  const mobileStart = css.indexOf("@media (max-width: 760px)");
+  assert.notEqual(mobileStart, -1, "@media (max-width: 760px) fehlt");
+  const touchStart = css.indexOf("@media (max-width: 768px)", mobileStart);
+  const mobile = css.slice(mobileStart, touchStart === -1 ? undefined : touchStart);
+
+  const mobileButton = ruleBody(mobile, ".navButton");
+  const minHeight = Number.parseFloat(declaration(mobileButton, "min-height") ?? "");
+  assert.ok(minHeight >= 44, `mobile Nav-Eintraege brauchen >=44 px Hoehe; gefunden: ${minHeight}`);
+  const label = ruleBody(mobile, ".navButton span");
+  assert.equal(declaration(label, "font-size"), "12px",
+    "die mobilen Nav-Labels muessen 12 px statt 9 px sein");
+  const close = ruleBody(mobile, ".closeButton");
+  const closeMinHeight = Number.parseFloat(declaration(close, "min-height") ?? "");
+  assert.ok(closeMinHeight >= 44, `der Schliessen-Knopf braucht >=44 px; gefunden: ${closeMinHeight}`);
+});
+
+test("the mobile Models tab swaps the provider column for a compact head and hides the roles intro", () => {
+  const baseHead = ruleBody(css, ".modelsMobileHead");
+  assert.equal(declaration(baseHead, "display"), "none",
+    "die kompakte Modelle-Zeile darf auf dem Desktop nicht sichtbar sein");
+
+  const mobileStart = css.indexOf("@media (max-width: 760px)");
+  assert.notEqual(mobileStart, -1, "@media (max-width: 760px) fehlt");
+  const touchStart = css.indexOf("@media (max-width: 768px)", mobileStart);
+  const mobile = css.slice(mobileStart, touchStart === -1 ? undefined : touchStart);
+
+  const mobileHead = ruleBody(mobile, ".modelsMobileHead");
+  assert.equal(declaration(mobileHead, "display"), "flex",
+    "mobil erscheint die kompakte Zeile mit Modellpfad an der Stelle der Provider-Spalte");
+  assert.equal(declaration(ruleBody(mobile, ".content [data-models-intro]"), "display"), "none",
+    "mobil beginnt der Models-Inhalt mit der Speichern-in-Zeile, nicht mit der Intro");
+});

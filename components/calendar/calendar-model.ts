@@ -24,8 +24,8 @@ import {
   type CalendarEvent,
 } from "@/lib/calendar";
 
-/** Pixel, die eine Minute im Stundenraster belegt. */
-export const MINUTE_HEIGHT = 0.8;
+/** Pixel, die eine Minute im Stundenraster belegt (15 Minuten = 22 Pixel). */
+export const MINUTE_HEIGHT = 22 / 15;
 
 /** Pixel, die eine Stunde im Stundenraster belegt. */
 export const HOUR_HEIGHT = MINUTE_HEIGHT * 60;

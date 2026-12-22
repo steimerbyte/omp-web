@@ -349,6 +349,8 @@ test("Text: Quelle mit Zeilennummern, Metadaten, Download, Umbruch und Mention",
   const { root, container, events } = await mount();
   assert.match(container.querySelector(".file-viewer-meta").textContent, /text · 3 lines · 19 B/);
   assert.equal(container.querySelector(".file-viewer-path").textContent, "notes.txt");
+  assert.equal(container.querySelector(".file-viewer-path").style.fontWeight, "600");
+  assert.equal(container.querySelector(".file-viewer-meta").style.fontSize, "11px");
   assert.ok(container.querySelector(".file-source-line"), "der Syntax-Renderer hat keine Zeilen geliefert");
   assert.equal(container.querySelectorAll(".file-source-line").length, 3);
   assert.equal(container.querySelector('.file-source-line[data-line-number="2"] .file-source-line-content').textContent.trim(), "zweite");

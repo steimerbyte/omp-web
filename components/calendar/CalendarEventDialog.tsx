@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 import {
   Dialog,
   DialogContent,
@@ -202,6 +202,7 @@ export function CalendarEventDialog({
   preset,
   busy,
   error,
+  returnFocus,
   onCancel,
   onSave,
   onDelete,
@@ -221,6 +222,13 @@ export function CalendarEventDialog({
    * unerreichbar, solange der Dialog offen ist.
    */
   error?: string | null;
+  /**
+   * Der tatsaechliche Ausloeser (Toolbar-Knopf, Tageszelle, `+` der Zelle
+   * oder Agenda-Zeile). Der Dialog merkt sich beim Oeffnen ueber die
+   * Tagesuebersicht nicht deren gleich verschwindende Zeile, sondern die
+   * Zelle, die die Kette gestartet hat.
+   */
+  returnFocus?: RefObject<HTMLElement | null>;
   onCancel: () => void;
   onSave: (input: CalendarEventInput, id: string | null) => void | Promise<void>;
   onDelete: (id: string) => void | Promise<void>;
@@ -562,7 +570,7 @@ export function CalendarEventDialog({
     color: "var(--text)",
     background: "var(--bg)",
     border: "1px solid var(--border)",
-    borderRadius: 0,
+    borderRadius: "var(--radius-control)",
     boxSizing: "border-box" as const,
   };
 
@@ -630,10 +638,12 @@ export function CalendarEventDialog({
     <Dialog open onOpenChange={(open) => { if (!open) onCancel(); }}>
       <DialogContent
         showCloseButton={false}
+        aria-modal="true"
+        data-cal-event-dialog="true"
         style={{
           background: "var(--bg-panel)",
-          border: "1px solid var(--border)",
-          borderRadius: 0,
+          border: "1px solid var(--border-strong)",
+          borderRadius: "var(--radius-panel)",
           color: "var(--text)",
           maxWidth: 420,
           // `100%` statt `100vw`: `vw` enthaelt die Breite des
@@ -649,7 +659,14 @@ export function CalendarEventDialog({
           flexDirection: "column",
           // Der Inhalt scrollt *innerhalb* des Dialogs; der Fuss bleibt stehen.
           overflow: "hidden",
-          boxShadow: "0 12px 32px -12px #000c",
+          boxShadow: "var(--shadow-2)",
+        }}
+        onCloseAutoFocus={(event) => {
+          const target = returnFocus?.current;
+          if (!target) return;
+          event.preventDefault();
+          returnFocus.current = null;
+          if (target.isConnected !== false) target.focus();
         }}
       >
         <form
@@ -679,8 +696,8 @@ export function CalendarEventDialog({
             <DialogTitle
               style={{
                 fontFamily: "var(--font-display)",
-                fontSize: 18,
-                fontWeight: 300,
+                fontSize: isMobile ? 22 : 20,
+                fontWeight: 500,
                 letterSpacing: "-0.01em",
                 color: "var(--text)",
               }}
@@ -1123,7 +1140,7 @@ export function CalendarEventDialog({
                       border: "1px solid var(--danger)",
                       background: "color-mix(in srgb, var(--danger) 8%, transparent)",
                       color: "var(--danger)",
-                      borderRadius: 0,
+                      borderRadius: "var(--radius-control)",
                     }}
                   >
                     {t("calendar.delete")}
@@ -1156,10 +1173,10 @@ export function CalendarEventDialog({
                       textTransform: "uppercase",
                       fontFamily: "var(--font-mono)",
                       cursor: "pointer",
-                      border: "1px solid var(--border)",
-                      background: "var(--bg-subtle)",
+                      border: "1px solid var(--border-strong)",
+                      background: "var(--bg-panel)",
                       color: "var(--text-muted)",
-                      borderRadius: 0,
+                      borderRadius: "var(--radius-control)",
                     }}
                   >
                     {t("calendar.cancel")}

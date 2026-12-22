@@ -42,7 +42,7 @@ function DialogOverlay({
         // `dot-field`: der Dialog steht auf derselben Textur wie die Seite
         // (eine Definition, siehe globals.css), statt auf einer saubereren
         // Flaeche als die App.
-        "dot-field fixed inset-0 isolate z-50 bg-black/40 duration-100 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=closed]:animate-out data-[state=closed]:fade-out-0",
+        "dot-field fixed inset-0 isolate z-50 bg-[var(--scrim)] duration-100 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=closed]:animate-out data-[state=closed]:fade-out-0",
         className
       )}
       {...props}
@@ -125,7 +125,7 @@ function DialogContent({
         }
         className={cn(
           !bare &&
-            "fixed top-1/2 left-1/2 z-50 grid w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-4 rounded-none border border-[var(--border)] bg-popover p-4 text-sm text-popover-foreground duration-100 outline-none sm:max-w-sm data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95",
+            "fixed top-1/2 left-1/2 z-50 grid w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-4 rounded-[var(--radius-panel)] border border-[var(--border-strong)] bg-popover p-4 text-sm text-popover-foreground shadow-[var(--shadow-2)] duration-100 outline-none sm:max-w-sm data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95",
           className
         )}
         {...props}
@@ -171,7 +171,7 @@ function DialogFooter({
     <div
       data-slot="dialog-footer"
       className={cn(
-        "-mx-4 -mb-4 flex flex-col-reverse gap-2 rounded-none border-t border-[var(--border)] bg-muted/50 p-4 sm:flex-row sm:justify-end",
+        "-mx-4 -mb-4 flex flex-col-reverse gap-2 rounded-b-[var(--radius-panel)] border-t border-[var(--border)] bg-muted/50 p-4 sm:flex-row sm:justify-end",
         className
       )}
       {...props}

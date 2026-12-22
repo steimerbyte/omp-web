@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { Skeleton } from "@/components/motion/Skeleton";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { useI18n } from "@/hooks/useI18n";
 import { useIsMobile } from "@/hooks/useIsMobile";
@@ -224,7 +225,8 @@ export function SkillsManagerView({
           alignItems: "flex-start",
           gap: 8,
           width: "100%",
-          padding: "8px 8px 8px 10px",
+          minHeight: isMobile ? 44 : undefined,
+          padding: "9px 8px 9px 10px",
           borderRadius: 0,
           border: "none",
           borderLeft: active ? "2px solid var(--accent)" : "2px solid transparent",
@@ -258,7 +260,7 @@ export function SkillsManagerView({
               display: "flex",
               alignItems: "center",
               gap: 5,
-              fontSize: 12,
+              fontSize: 13,
               fontWeight: 500,
               fontFamily: "var(--font-mono)",
               overflow: "hidden",
@@ -279,8 +281,8 @@ export function SkillsManagerView({
           <span
             style={{
               marginTop: 2,
-              fontSize: 11,
-              lineHeight: 1.4,
+              fontSize: 12,
+              lineHeight: 1.45,
               color: "var(--text-muted)",
               overflow: "hidden",
               display: "-webkit-box",
@@ -292,22 +294,26 @@ export function SkillsManagerView({
           </span>
           <span
             style={{
-              display: "block",
-              marginTop: 4,
+              display: "flex",
+              alignItems: "center",
+              flexWrap: "wrap",
+              gap: 4,
+              marginTop: 5,
               fontFamily: "var(--font-mono)",
-              fontSize: 9,
-              letterSpacing: "0.5px",
+              fontSize: 11,
+              lineHeight: 1.35,
+              letterSpacing: "0.4px",
               textTransform: "uppercase",
-              color: "var(--text-dim)",
+              color: "var(--text-muted)",
             }}
           >
             <span
               style={{
-                padding: "0 4px",
-                marginRight: 4,
+                padding: "1px 5px",
                 border: skill.source === "native:user" ? "1px solid color-mix(in srgb, var(--accent) 40%, transparent)" : "1px solid var(--border)",
-                background: skill.source === "native:user" ? "color-mix(in srgb, var(--accent) 12%, transparent)" : "none",
-                color: skill.source === "native:user" ? "var(--text)" : "var(--text-dim)",
+                borderRadius: "var(--radius-control)",
+                background: skill.source === "native:user" ? "var(--chip-accent-bg)" : "var(--bg-subtle)",
+                color: skill.source === "native:user" ? "var(--chip-accent-ink)" : "var(--text-muted)",
               }}
             >
               {skill.source === "native:user" ? "user" : "custom"}
@@ -326,33 +332,33 @@ export function SkillsManagerView({
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
+          flexWrap: "wrap",
           gap: 12,
-          padding: "14px 20px",
+          padding: isMobile ? "12px 14px" : "14px 20px",
           borderBottom: "1px solid var(--border)",
           background: "var(--bg-subtle)",
           flexShrink: 0,
         }}
       >
-        <div style={{ display: "flex", alignItems: "baseline", gap: 10, minWidth: 0 }}>
-          <span style={{ fontFamily: "var(--font-display)", fontSize: 20, fontWeight: 300, letterSpacing: "-0.2px", color: "var(--text)" }}>
-            {t("skills.title")}
-          </span>
-          {data && (
-            <code
-              title={data.directory}
-              style={{
-                fontSize: 11,
-                color: "var(--text-muted)",
-                fontFamily: "var(--font-mono)",
-                maxWidth: 320,
-                overflow: "hidden",
-                textOverflow: "ellipsis",
-                whiteSpace: "nowrap",
-              }}
-            >
-              {shortenPath(data.directory)}
-            </code>
-          )}
+        <div style={{ minWidth: 0, flex: "1 1 180px" }}>
+          <div className="atelier-kicker" style={{ marginBottom: 2 }}>{t("skills.directory")}</div>
+          <div style={{ display: "flex", alignItems: "baseline", gap: 10, minWidth: 0, flexWrap: "wrap" }}>
+            <h1 className="atelier-page-title">{t("skills.title")}</h1>
+            {data && (
+              <code
+                className="atelier-meta"
+                title={data.directory}
+                style={{
+                  maxWidth: isMobile ? 170 : 320,
+                  overflow: "hidden",
+                  textOverflow: "ellipsis",
+                  whiteSpace: "nowrap",
+                }}
+              >
+                {shortenPath(data.directory)}
+              </code>
+            )}
+          </div>
         </div>
         <div style={{ display: "flex", alignItems: "center", gap: 8, flexShrink: 0 }}>
           <button
@@ -361,15 +367,15 @@ export function SkillsManagerView({
             title={dirty ? t("skills.dirty") : t("skills.reload")}
             aria-label={t("skills.reload")}
             style={{
-              width: isMobile ? 44 : 28,
-              height: isMobile ? 44 : 28,
+              width: isMobile ? 44 : 30,
+              height: isMobile ? 44 : 30,
               fontFamily: "var(--font-mono)",
-              borderRadius: 0,
+              borderRadius: "var(--radius-control)",
               border: "1px solid var(--border)",
-              background: "none",
+              background: "var(--bg-panel)",
               color: "var(--text-muted)",
               cursor: "pointer",
-              fontSize: 13,
+              fontSize: 14,
             }}
           >
             ↻
@@ -380,14 +386,14 @@ export function SkillsManagerView({
             disabled={!data || !canStartChat}
             title={canStartChat ? t("skills.new") : t("skills.needProject")}
             style={{
-              minHeight: isMobile ? 44 : 30,
+              minHeight: isMobile ? 44 : 32,
               padding: "0 14px",
-              borderRadius: 0,
-              border: canStartChat ? "none" : "1px solid var(--border)",
-              background: canStartChat ? "var(--text)" : "none",
-              color: canStartChat ? "var(--bg)" : "var(--text-dim)",
+              borderRadius: "var(--radius-control)",
+              border: canStartChat ? "1px solid transparent" : "1px solid var(--border)",
+              background: canStartChat ? "var(--accent)" : "none",
+              color: canStartChat ? "var(--accent-fg)" : "var(--text-dim)",
               cursor: canStartChat ? "pointer" : "not-allowed",
-              fontSize: 12,
+              fontSize: 12.5,
               fontWeight: 500,
             }}
           >
@@ -400,11 +406,12 @@ export function SkillsManagerView({
         <div
           role="status"
           style={{
-            padding: "8px 18px",
-            borderBottom: "1px solid var(--border)",
+            padding: isMobile ? "8px 14px" : "10px 18px",
+            borderBottom: "1px solid color-mix(in srgb, var(--warning) 40%, var(--border))",
             background: "var(--bg-panel)",
             color: "var(--text-muted)",
-            fontSize: 12,
+            fontSize: 12.5,
+            lineHeight: 1.5,
           }}
         >
           <strong style={{ color: "var(--warning)" }}>{t("skills.storeProblem")}: </strong>
@@ -428,15 +435,47 @@ export function SkillsManagerView({
         >
           <div style={{ padding: "8px 6px" }}>
             {loading ? (
-              <div style={{ padding: "10px 8px", fontSize: 12, color: "var(--text-muted)" }}>
-                {t("i18n.loading")}
+              <div
+                role="status"
+                aria-busy="true"
+                data-skills-state="loading"
+                style={{ padding: "10px 8px", display: "flex", flexDirection: "column", gap: 8 }}
+              >
+                <span className="atelier-meta">{t("i18n.loading")}</span>
+                <Skeleton height={42} radius={6} />
+                <Skeleton height={42} radius={6} />
+                <Skeleton height={42} radius={6} />
               </div>
             ) : loadError ? (
-              <div role="alert" style={{ padding: "10px 8px", fontSize: 11, color: "var(--danger)" }}>
-                {t("skills.loadFailed")} {loadError}
+              <div
+                role="alert"
+                data-skills-state="error"
+                style={{
+                  padding: "10px 8px",
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: 8,
+                  fontSize: 12.5,
+                  lineHeight: 1.5,
+                  color: "var(--danger)",
+                }}
+              >
+                <span>{t("skills.loadFailed")} {loadError}</span>
+                <button
+                  type="button"
+                  onClick={() => void loadList()}
+                  style={{
+                    ...smallButton,
+                    alignSelf: "flex-start",
+                    minHeight: isMobile ? 44 : undefined,
+                    color: "var(--text)",
+                  }}
+                >
+                  {t("skills.reload")}
+                </button>
               </div>
             ) : skills.length === 0 ? (
-              <div style={{ padding: "10px 8px", fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--text-dim)" }}>
+              <div style={{ padding: "10px 8px", fontFamily: "var(--font-mono)", fontSize: 11, lineHeight: 1.5, color: "var(--text-muted)" }}>
                 {t("i18n.noSkills")}
               </div>
             ) : (
@@ -456,35 +495,78 @@ export function SkillsManagerView({
                 gap: 10,
                 marginBottom: 14,
                 padding: "10px 12px",
-                borderRadius: 0,
-                border: "1px solid color-mix(in srgb, var(--warning) 50%, transparent)",
-                background: "color-mix(in srgb, var(--warning) 8%, transparent)",
-                fontSize: 12,
+                borderRadius: "var(--radius-control)",
+                border: "1px solid color-mix(in srgb, var(--warning) 50%, var(--border))",
+                background: "color-mix(in srgb, var(--warning) 8%, var(--bg-panel))",
+                fontSize: 12.5,
+                lineHeight: 1.45,
               }}
             >
               <span style={{ flex: 1 }}>{t("skills.discardSwitch")}</span>
-              <button type="button" onClick={confirmSwitch} style={smallButton}>
+              <button type="button" onClick={confirmSwitch} style={{ ...smallButton, minHeight: isMobile ? 44 : undefined }}>
                 {t("skills.switchConfirm")}
               </button>
-              <button type="button" onClick={() => setPendingName(null)} style={smallButton}>
+              <button type="button" onClick={() => setPendingName(null)} style={{ ...smallButton, minHeight: isMobile ? 44 : undefined }}>
                 {t("common.cancel")}
               </button>
             </div>
           )}
 
-          {!loading && skills.length === 0 && !detailError && !loadError ? (
+          {loading && !data ? (
             <div
+              role="status"
+              aria-busy="true"
+              data-skills-state="detail-loading"
+              style={{ display: "flex", flexDirection: "column", gap: 12 }}
+            >
+              <span className="atelier-meta">{t("i18n.loading")}</span>
+              <Skeleton width="45%" height={22} radius={6} />
+              <Skeleton height={isMobile ? 240 : 360} radius={12} />
+            </div>
+          ) : loadError && !data ? (
+            <div
+              role="alert"
+              data-skills-state="error"
+              className="atelier-card"
+              style={{
+                padding: isMobile ? 14 : 18,
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "flex-start",
+                gap: 10,
+                borderColor: "color-mix(in srgb, var(--danger) 45%, var(--border))",
+              }}
+            >
+              <div className="atelier-eyebrow">{t("skills.directory")}</div>
+              <h2 className="atelier-page-title" style={{ fontSize: 22 }}>{t("skills.loadFailed")}</h2>
+              <p style={{ margin: 0, fontSize: 13, lineHeight: 1.5, color: "var(--text-muted)" }}>
+                {loadError}
+              </p>
+              <button
+                type="button"
+                onClick={() => void loadList()}
+                style={{ ...primaryButton, minHeight: isMobile ? 44 : undefined }}
+              >
+                {t("skills.reload")}
+              </button>
+            </div>
+          ) : !loading && skills.length === 0 && !detailError && !loadError ? (
+            <div
+              className="atelier-card"
+              data-skills-state="empty"
               style={{
                 maxWidth: 560,
-                margin: "8vh auto 0",
+                margin: isMobile ? "2vh auto 0" : "6vh auto 0",
+                padding: isMobile ? 18 : 24,
                 display: "flex",
                 flexDirection: "column",
                 alignItems: "flex-start",
                 gap: 12,
               }}
             >
-              <h2 style={{ margin: 0, fontFamily: "var(--font-display)", fontSize: 24, fontWeight: 300, letterSpacing: "-0.3px" }}>{t("skills.emptyTitle")}</h2>
-              <p style={{ margin: 0, fontSize: 13, lineHeight: 1.55, color: "var(--text-muted)" }}>
+              <div className="atelier-eyebrow">{t("skills.directory")}</div>
+              <h2 className="atelier-page-title" style={{ fontSize: 24 }}>{t("skills.emptyTitle")}</h2>
+              <p style={{ margin: 0, fontSize: 13.5, lineHeight: 1.6, color: "var(--text-muted)" }}>
                 {t("skills.emptyBody")}
               </p>
               <button
@@ -493,12 +575,12 @@ export function SkillsManagerView({
                 disabled={!data || !canStartChat}
                 title={canStartChat ? t("skills.new") : t("skills.needProject")}
                 style={{
-                  height: 34,
+                  minHeight: isMobile ? 44 : 36,
                   padding: "0 16px",
-                  borderRadius: 0,
-                  border: "none",
-                  background: "var(--text)",
-                  color: "var(--bg)",
+                  borderRadius: "var(--radius-control)",
+                  border: "1px solid transparent",
+                  background: canStartChat ? "var(--accent)" : "var(--bg-subtle)",
+                  color: canStartChat ? "var(--accent-fg)" : "var(--text-dim)",
                   cursor: canStartChat ? "pointer" : "not-allowed",
                   fontSize: 13,
                   fontWeight: 500,
@@ -506,16 +588,46 @@ export function SkillsManagerView({
               >
                 + {t("skills.new")}
               </button>
-              <p style={{ margin: 0, fontSize: 11, lineHeight: 1.5, color: "var(--text-dim)" }}>
+              <p className="atelier-meta" style={{ margin: 0, lineHeight: 1.55 }}>
                 {t("skills.emptyHint")} {t("skills.reloadHint")}
               </p>
             </div>
           ) : detailError ? (
-            <div role="alert" style={{ fontSize: 12, color: "var(--danger)" }}>
-              {detailError}
+            <div
+              role="alert"
+              className="atelier-card"
+              style={{
+                padding: isMobile ? 14 : 18,
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "flex-start",
+                gap: 10,
+                fontSize: 13,
+                lineHeight: 1.5,
+                color: "var(--danger)",
+                borderColor: "color-mix(in srgb, var(--danger) 45%, var(--border))",
+              }}
+            >
+              <span>{detailError}</span>
+              <button
+                type="button"
+                onClick={() => setDetailKey((key) => key + 1)}
+                style={{ ...smallButton, minHeight: isMobile ? 44 : undefined, color: "var(--text)" }}
+              >
+                {t("skills.reload")}
+              </button>
             </div>
           ) : detailLoading ? (
-            <div style={{ fontSize: 12, color: "var(--text-muted)" }}>{t("i18n.loading")}</div>
+            <div
+              role="status"
+              aria-busy="true"
+              data-skills-state="detail-loading"
+              style={{ display: "flex", flexDirection: "column", gap: 12 }}
+            >
+              <span className="atelier-meta">{t("i18n.loading")}</span>
+              <Skeleton width="45%" height={22} radius={6} />
+              <Skeleton height={isMobile ? 240 : 360} radius={12} />
+            </div>
           ) : detail ? (
             <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
               <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", flexWrap: "wrap", gap: 12 }}>
@@ -523,25 +635,24 @@ export function SkillsManagerView({
                   <h2
                     style={{
                       margin: 0,
-                      fontSize: 18,
+                      fontSize: 19,
                       fontWeight: 500,
                       fontFamily: "var(--font-mono)",
+                      color: "var(--text)",
                       overflowWrap: "anywhere",
                     }}
                   >
                     {detail.skill.name}
                   </h2>
                   <div
+                    className="atelier-meta"
                     style={{
                       display: "flex",
                       flexWrap: "wrap",
                       gap: 8,
-                      marginTop: 4,
-                      fontFamily: "var(--font-mono)",
-                      fontSize: 9.5,
+                      marginTop: 5,
                       letterSpacing: "0.4px",
                       textTransform: "uppercase",
-                      color: "var(--text-dim)",
                     }}
                   >
                     <span>{detail.skill.source}</span>
@@ -575,7 +686,12 @@ export function SkillsManagerView({
                       setDeleteError(null);
                       setDeleteOpen(true);
                     }}
-                    style={{ ...smallButton, minHeight: isMobile ? 44 : undefined, color: "var(--danger)" }}
+                    style={{
+                      ...smallButton,
+                      minHeight: isMobile ? 44 : undefined,
+                      color: "var(--danger)",
+                      borderColor: "color-mix(in srgb, var(--danger) 40%, var(--border))",
+                    }}
                   >
                     {t("skills.delete")}
                   </button>
@@ -586,12 +702,12 @@ export function SkillsManagerView({
                 <div
                   role="status"
                   style={{
-                    padding: "8px 10px",
-                    borderRadius: 0,
-                    border: "1px solid color-mix(in srgb, var(--warning) 45%, transparent)",
-                    background: "color-mix(in srgb, var(--warning) 7%, transparent)",
-                    fontSize: 12,
-                    lineHeight: 1.5,
+                    padding: "10px 12px",
+                    borderRadius: "var(--radius-control)",
+                    border: "1px solid color-mix(in srgb, var(--warning) 45%, var(--border))",
+                    background: "color-mix(in srgb, var(--warning) 8%, var(--bg-panel))",
+                    fontSize: 12.5,
+                    lineHeight: 1.55,
                   }}
                 >
                   <strong style={{ color: "var(--warning)" }}>{t("skills.problem")}: </strong>
@@ -600,7 +716,7 @@ export function SkillsManagerView({
               )}
 
               {!detail.skill.hasSkillFile && (
-                <div style={{ fontSize: 12, color: "var(--text-muted)" }}>{t("skills.emptyFolder")}</div>
+                <div style={{ fontSize: 12.5, lineHeight: 1.5, color: "var(--text-muted)" }}>{t("skills.emptyFolder")}</div>
               )}
 
               <textarea
@@ -613,31 +729,54 @@ export function SkillsManagerView({
                 aria-label="SKILL.md"
                 style={{
                   width: "100%",
-                  minHeight: 420,
+                  minHeight: isMobile ? 280 : 420,
                   resize: "vertical",
                   padding: 12,
-                  borderRadius: 0,
+                  borderRadius: "var(--radius-control)",
                   border: "1px solid var(--border)",
-                  background: "var(--bg)",
+                  background: "var(--bg-panel)",
                   color: "var(--text)",
                   fontFamily: "var(--font-mono)",
-                  fontSize: 12,
-                  lineHeight: 1.55,
+                  fontSize: 12.5,
+                  lineHeight: 1.6,
                 }}
               />
 
               {saveError && (
-                <div role="alert" style={{ fontSize: 12, color: "var(--danger)" }}>
-                  {t("skills.saveFailed")} {saveError}{" "}
+                <div
+                  role="alert"
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    flexWrap: "wrap",
+                    gap: 6,
+                    padding: "9px 12px",
+                    borderRadius: "var(--radius-control)",
+                    border: "1px solid color-mix(in srgb, var(--danger) 40%, var(--border))",
+                    background: "color-mix(in srgb, var(--danger) 8%, var(--bg-panel))",
+                    fontSize: 12.5,
+                    lineHeight: 1.5,
+                    color: "var(--danger)",
+                  }}
+                >
+                  <span>{t("skills.saveFailed")} {saveError}</span>
                   {saveError.includes("changed on disk") && (
-                    <button type="button" onClick={() => setDetailKey((key) => key + 1)} style={linkButton}>
+                    <button
+                      type="button"
+                      onClick={() => setDetailKey((key) => key + 1)}
+                      style={{ ...linkButton, minHeight: isMobile ? 44 : undefined }}
+                    >
                       {t("skills.reload")}
                     </button>
                   )}
                 </div>
               )}
               {savedNotice && (
-                <div role="status" style={{ display: "flex", alignItems: "center", gap: 6, fontFamily: "var(--font-mono)", fontSize: 10, letterSpacing: "0.4px", textTransform: "uppercase", color: "var(--text)" }}>
+                <div
+                  role="status"
+                  className="atelier-meta"
+                  style={{ display: "flex", alignItems: "center", gap: 6, textTransform: "uppercase", color: "var(--success)" }}
+                >
                   <span aria-hidden="true" className="os-live-dot" />
                   {t("skills.saved")}
                 </div>
@@ -675,7 +814,7 @@ export function SkillsManagerView({
                   {t("skills.discard")}
                 </button>
                 {dirty && (
-                  <span style={{ fontSize: 11, color: "var(--warning)" }}>{t("skills.dirty")}</span>
+                  <span style={{ fontSize: 12, color: "var(--warning)" }}>{t("skills.dirty")}</span>
                 )}
               </div>
             </div>
@@ -686,8 +825,9 @@ export function SkillsManagerView({
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                color: "var(--text-dim)",
+                color: "var(--text-muted)",
                 fontSize: 13,
+                textAlign: "center",
               }}
             >
               {t("skills.select")}
@@ -705,31 +845,32 @@ export function SkillsManagerView({
             aria-modal="true"
             aria-label={t("skills.deleteTitle", { name: detail.skill.name })}
             overlayClassName="supports-backdrop-filter:backdrop-blur-none"
-            overlayStyle={{ background: "rgba(0,0,0,0.45)" }}
+            overlayStyle={{ background: "var(--scrim)" }}
             style={{
               width: 420,
               maxWidth: "calc(100vw - 32px)",
-              background: "var(--bg)",
+              background: "var(--bg-panel)",
               border: "1px solid var(--border-strong)",
-              borderRadius: 0,
-              padding: 18,
+              borderRadius: "var(--radius-panel)",
+              boxShadow: "var(--shadow-2)",
+              padding: 20,
               display: "flex",
               flexDirection: "column",
               gap: 12,
             }}
           >
-            <h3 style={{ margin: 0, fontFamily: "var(--font-display)", fontSize: 18, fontWeight: 300 }}>
+            <h3 style={{ margin: 0, fontFamily: "var(--font-serif)", fontSize: 20, fontWeight: 400, color: "var(--text)" }}>
               {t("skills.deleteTitle", { name: detail.skill.name })}
             </h3>
-            <p style={{ margin: 0, fontSize: 12, lineHeight: 1.55, color: "var(--text-muted)" }}>
+            <p style={{ margin: 0, fontSize: 13, lineHeight: 1.55, color: "var(--text-muted)" }}>
               {t("skills.deleteBody")}
             </p>
             {deleteError && (
-              <div role="alert" style={{ fontSize: 12, color: "var(--danger)" }}>
+              <div role="alert" style={{ fontSize: 12.5, lineHeight: 1.5, color: "var(--danger)" }}>
                 {t("skills.deleteFailed")} {deleteError}
               </div>
             )}
-            <div style={{ display: "flex", justifyContent: "flex-end", gap: 8 }}>
+            <div style={{ display: "flex", justifyContent: "flex-end", gap: 8, flexWrap: "wrap" }}>
               <button
                 type="button"
                 autoFocus
@@ -744,14 +885,14 @@ export function SkillsManagerView({
                 onClick={() => void confirmDelete()}
                 disabled={deleting}
                 style={{
-                  minHeight: isMobile ? 44 : 30,
-                  padding: "0 12px",
-                  borderRadius: 0,
+                  minHeight: isMobile ? 44 : 32,
+                  padding: "0 14px",
+                  borderRadius: "var(--radius-control)",
                   border: "1px solid color-mix(in srgb, var(--danger) 45%, transparent)",
                   background: "color-mix(in srgb, var(--danger) 12%, transparent)",
                   color: "var(--danger)",
                   cursor: deleting ? "wait" : "pointer",
-                  fontSize: 12,
+                  fontSize: 12.5,
                   fontWeight: 500,
                 }}
               >
@@ -766,35 +907,38 @@ export function SkillsManagerView({
 }
 
 const smallButton: CSSProperties = {
-  height: 28,
-  padding: "0 11px",
-  borderRadius: 0,
+  height: 30,
+  padding: "0 12px",
+  borderRadius: "var(--radius-control)",
   border: "1px solid var(--border)",
-  background: "none",
+  background: "var(--bg-panel)",
   color: "var(--text-muted)",
   cursor: "pointer",
-  fontSize: 11.5,
+  fontSize: 12,
 };
 
-/** Die Primaerplatte: weiss, Tinte, Radius 0. */
+/** Die Primaerplatte: Terrakotta, helle Schrift, Kontrollradius. */
 const primaryButton: CSSProperties = {
   height: 32,
   padding: "0 16px",
-  borderRadius: 0,
-  border: "none",
-  background: "var(--text)",
-  color: "var(--bg)",
+  borderRadius: "var(--radius-control)",
+  border: "1px solid transparent",
+  background: "var(--accent)",
+  color: "var(--accent-fg)",
   cursor: "pointer",
-  fontSize: 12,
+  fontSize: 12.5,
   fontWeight: 500,
 };
 
 const linkButton: CSSProperties = {
+  display: "inline-flex",
+  alignItems: "center",
   padding: 0,
   border: "none",
   background: "none",
   color: "var(--text)",
   cursor: "pointer",
+  fontFamily: "inherit",
   fontSize: 12,
   textDecoration: "underline",
   textUnderlineOffset: 3,

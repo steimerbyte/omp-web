@@ -109,7 +109,7 @@ const PROVIDER_ICONS: Record<string, { Icon: IconComponent; hasColor: boolean }>
 
 // ── Types ─────────────────────────────────────────────────────────────────────
 
-interface OAuthProvider {
+export interface OAuthProvider {
   id: string;
   name: string;
   usesCallbackServer: boolean;
@@ -118,7 +118,7 @@ interface OAuthProvider {
   supportsApiKey?: boolean;
 }
 
-interface ApiKeyProvider {
+export interface ApiKeyProvider {
   id: string;
   displayName: string;
   configured: boolean;
@@ -139,7 +139,7 @@ type OAuthLoginState =
   | { phase: "success" }
   | { phase: "error"; message: string };
 
-interface ModelEntry {
+export interface ModelEntry {
   id: string;
   name?: string;
   api?: string;
@@ -153,7 +153,7 @@ interface ModelEntry {
   compat?: Record<string, unknown>;
 }
 
-interface ProviderEntry {
+export interface ProviderEntry {
   baseUrl?: string;
   api?: string;
   apiKey?: string;
@@ -185,7 +185,7 @@ type ModelCatalogState =
   | { phase: "success"; recommendation: ModelCatalogRecommendation; appliedCount: number }
   | { phase: "error"; message: string };
 
-type Selection =
+export type ModelsSelection =
   | { type: "roles" }
   | { type: "provider"; name: string }
   | { type: "model"; providerName: string; index: number }
@@ -1785,18 +1785,53 @@ function AddProviderPicker({
   );
 }
 
-// ── Main component ────────────────────────────────────────────────────────────
+// ── Shared controller + provider column ───────────────────────────────────────
 
-export function ModelsConfig({ cwd, onClose, embedded = false, onModelsChanged }: { cwd?: string | null; onClose: () => void; embedded?: boolean; onModelsChanged?: () => void }) {
-  const animationMode = useAnimationMode();
-  const isMobile = useIsMobile();
-  const { t } = useI18n();
+/**
+ * State/IO contract shared by both hosts of the Models surface:
+ *   - `ModelsConfig` renders its own standalone modal (provider tree inline);
+ *   - `SettingsConfig` renders `ModelsProviderPanel` as the 212-px modal column
+ *     plus `ModelsConfigContent` in the content column, only on the Models tab.
+ *
+ * Selection is owned here and handed to the presentational `ModelsProviderPanel`
+ * (`selection` + `select`) and to the detail views, so switching a provider or
+ * model in either host resolves the same detail.
+ */
+export interface ModelsConfigController {
+  loading: boolean;
+  saving: boolean;
+  saveError: string | null;
+  savedOk: boolean;
+  selection: ModelsSelection | null;
+  select: (selection: ModelsSelection | null) => void;
+  config: ModelsJson;
+  providers: Array<[string, ProviderEntry]>;
+  oauthProviders: OAuthProvider[];
+  apiKeyProviders: ApiKeyProvider[];
+  pickerOpen: boolean;
+  openPicker: () => void;
+  closePicker: () => void;
+  refreshAuthProviders: () => void;
+  addCustomProvider: () => void;
+  updateProvider: (name: string, provider: ProviderEntry) => void;
+  renameProvider: (oldName: string, newName: string) => void;
+  deleteProvider: (name: string) => void;
+  addModel: (providerName: string) => void;
+  addDiscoveredModels: (providerName: string, discovered: DiscoveredModel[]) => void;
+  updateModel: (providerName: string, index: number, model: ModelEntry) => void;
+  removeModel: (providerName: string, index: number) => void;
+  handleSave: () => Promise<void>;
+  /** Detail view resolved for the current selection, or null for the empty state. */
+  detail: React.ReactNode;
+}
+
+export function useModelsConfigController({ cwd, onModelsChanged }: { cwd?: string | null; onModelsChanged?: () => void } = {}): ModelsConfigController {
   const [config, setConfig] = useState<ModelsJson>({ providers: {} });
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [saveError, setSaveError] = useState<string | null>(null);
   const [savedOk, setSavedOk] = useState(false);
-  const [selection, setSelection] = useState<Selection | null>({ type: "roles" });
+  const [selection, setSelection] = useState<ModelsSelection | null>({ type: "roles" });
   const [oauthProviders, setOauthProviders] = useState<OAuthProvider[]>([]);
   const [apiKeyProviders, setApiKeyProviders] = useState<ApiKeyProvider[]>([]);
   const [pickerOpen, setPickerOpen] = useState(false);
@@ -1804,14 +1839,14 @@ export function ModelsConfig({ cwd, onClose, embedded = false, onModelsChanged }
   const loadOAuthProviders = useCallback(() => {
     fetch("/api/auth/providers")
       .then((r) => r.json())
-      .then((d: { providers: OAuthProvider[] }) => setOauthProviders(d.providers))
+      .then((d: { providers?: OAuthProvider[] }) => setOauthProviders(d.providers ?? []))
       .catch(() => {});
   }, []);
 
   const loadApiKeyProviders = useCallback(() => {
     fetch("/api/auth/all-providers")
       .then((r) => r.json())
-      .then((d: { providers: ApiKeyProvider[] }) => setApiKeyProviders(d.providers))
+      .then((d: { providers?: ApiKeyProvider[] }) => setApiKeyProviders(d.providers ?? []))
       .catch(() => {});
   }, []);
 
@@ -1947,8 +1982,6 @@ export function ModelsConfig({ cwd, onClose, embedded = false, onModelsChanged }
   }, [config, onModelsChanged]);
 
   const providers = Object.entries(config.providers ?? {});
-  const activeOAuth = oauthProviders.filter((p) => p.loggedIn);
-  const activeApiKey = apiKeyProviders.filter((p) => p.configured);
 
   // Resolve current detail
   const detailContent = (() => {
@@ -1996,237 +2029,447 @@ export function ModelsConfig({ cwd, onClose, embedded = false, onModelsChanged }
     );
   })();
 
+  return {
+    loading,
+    saving,
+    saveError,
+    savedOk,
+    selection,
+    select: setSelection,
+    config,
+    providers,
+    oauthProviders,
+    apiKeyProviders,
+    pickerOpen,
+    openPicker: () => setPickerOpen(true),
+    closePicker: () => setPickerOpen(false),
+    refreshAuthProviders,
+    addCustomProvider,
+    updateProvider,
+    renameProvider,
+    deleteProvider,
+    addModel,
+    addDiscoveredModels,
+    updateModel,
+    removeModel,
+    handleSave,
+    detail: detailContent,
+  };
+}
+
+// ── Provider column (shared by standalone ModelsConfig and Settings) ──────────
+
+export interface ModelsProviderPanelProps {
+  /** Current selection; `null` highlights nothing and resolves no detail. */
+  selection: ModelsSelection | null;
+  /** Selects a row (roles, managed provider, custom provider or model). */
+  onSelect: (selection: ModelsSelection) => void;
+  /** Custom providers from `/api/models-config`, in file order. */
+  providers: Array<[string, ProviderEntry]>;
+  /** Already-fetched OAuth providers; only `loggedIn` ones are listed. */
+  oauthProviders: OAuthProvider[];
+  /** Already-fetched API-key providers; only `configured` ones are listed. */
+  apiKeyProviders: ApiKeyProvider[];
+  /** True while `config` is loading from `/api/models-config`. */
+  loading: boolean;
+  /** Appends an empty model to a provider and selects it. */
+  onAddModel: (providerName: string) => void;
+  /** Opens the host's add-provider picker. */
+  onAddProvider: () => void;
+  /**
+   * `tree` = standalone ModelsConfig column (plain names).
+   * `settings` = own Settings modal column; the active provider carries the
+   * `//` mono kicker of the Settings grammar. The column head lives in
+   * `SettingsConfig`.
+   */
+  variant?: "tree" | "settings";
+}
+
+/**
+ * The provider list / model tree used by both hosts of the Models surface.
+ * All state arrives through props, so `SettingsConfig` can render the very
+ * same rows in its 212-px modal column that standalone `ModelsConfig` renders
+ * in its inline 210-px tree.
+ */
+export function ModelsProviderPanel({
+  selection,
+  onSelect,
+  providers,
+  oauthProviders,
+  apiKeyProviders,
+  loading,
+  onAddModel,
+  onAddProvider,
+  variant = "tree",
+}: ModelsProviderPanelProps) {
+  const isMobile = useIsMobile();
+  const { t } = useI18n();
+  const activeOAuth = oauthProviders.filter((p) => p.loggedIn);
+  const activeApiKey = apiKeyProviders.filter((p) => p.configured);
+  const selectedProviderName = selection?.type === "provider"
+    ? selection.name
+    : selection?.type === "model"
+      ? selection.providerName
+      : null;
+  // With roles selected the editor still shows the first provider, so that
+  // provider carries the kicker in the Settings column.
+  const activeProviderName = selectedProviderName ?? (variant === "settings" ? providers[0]?.[0] ?? null : null);
+
+  const rowStyle = (active: boolean, extra?: React.CSSProperties): React.CSSProperties => ({
+    display: "flex",
+    alignItems: "center",
+    gap: 7,
+    padding: "5px 8px",
+    minHeight: isMobile ? 44 : undefined,
+    borderRadius: "var(--radius-control)",
+    cursor: "pointer",
+    background: active ? "var(--accent-soft)" : "none",
+    boxShadow: active ? "inset 3px 0 0 var(--accent)" : "none",
+    color: active ? "var(--accent-text)" : "var(--text)",
+    ...extra,
+  });
+
+  const hover = (active: boolean) => ({
+    onMouseEnter: (e: React.MouseEvent<HTMLDivElement>) => {
+      if (!active) e.currentTarget.style.background = "var(--bg-hover)";
+    },
+    onMouseLeave: (e: React.MouseEvent<HTMLDivElement>) => {
+      if (!active) e.currentTarget.style.background = "none";
+    },
+  });
+
   return (
-    <>
-    <div style={{ position: embedded ? "relative" : "fixed", inset: embedded ? undefined : 0, width: "100%", height: "100%", zIndex: embedded ? undefined : 1000, background: embedded ? "transparent" : "rgba(0,0,0,0.35)", display: "flex", alignItems: "center", justifyContent: "center" }}
-      onClick={(e) => { if (!embedded && e.target === e.currentTarget) onClose(); }}>
-      <div style={{ width: embedded ? "100%" : isMobile ? "calc(100vw - 16px)" : 860, maxWidth: embedded ? "none" : "calc(100vw - 16px)", height: embedded ? "100%" : isMobile ? "calc(100dvh - 16px)" : "78vh", maxHeight: embedded ? "none" : "calc(100dvh - 16px)", background: embedded ? "transparent" : "var(--bg-panel)", border: embedded ? "none" : "1px solid var(--border)", borderRadius: 0, display: "flex", flexDirection: "column", overflow: "hidden" }}>
+    <div data-models-provider-panel={variant} style={{ flex: 1, minHeight: 0, overflowY: "auto", padding: "8px 6px" }}>
+      {/* omp routes work by role; keep that the first thing in the panel. */}
+      <div
+        onClick={() => onSelect({ type: "roles" })}
+        data-selection="roles"
+        data-active={selection?.type === "roles" ? "true" : undefined}
+        style={rowStyle(selection?.type === "roles")}
+        {...hover(selection?.type === "roles")}
+      >
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{ color: "currentColor", flexShrink: 0 }}>
+          <line x1="4" y1="7" x2="20" y2="7" /><circle cx="9" cy="7" r="2.2" />
+          <line x1="4" y1="17" x2="20" y2="17" /><circle cx="15" cy="17" r="2.2" />
+        </svg>
+        <span style={{ fontSize: 12, color: "inherit", flex: 1 }}>{t("roles.title")}</span>
+      </div>
+      <Separator className="mx-2 my-1" />
 
-        {/* Header */}
-        {/* Plate-strip head: mono label left, source path right. */}
-        <div className="max-[900px]:min-h-[44px]" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, height: isMobile ? 44 : 34, padding: "0 14px", background: "var(--bg-subtle)", borderBottom: "1px solid var(--border)", flexShrink: 0 }}>
-          <div style={{ display: "flex", alignItems: "baseline", gap: 10, minWidth: 0 }}>
-            <span style={{ fontFamily: "var(--font-mono)", fontSize: 10, fontWeight: 500, letterSpacing: "0.8px", textTransform: "uppercase", color: "var(--text-muted)" }}>{t("common.models")}</span>
-            <code style={{ fontSize: 10, color: "var(--text-dim)", fontFamily: "var(--font-mono)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>~/.omp/agent/models.yml</code>
+      {/* Active OAuth subscriptions */}
+      {activeOAuth.map((p) => {
+        const isSelected = selection?.type === "oauth" && selection.providerId === p.id;
+        return (
+          <div
+            key={p.id}
+            onClick={() => onSelect({ type: "oauth", providerId: p.id })}
+            data-oauth-provider={p.id}
+            data-active={isSelected ? "true" : undefined}
+            style={rowStyle(isSelected)}
+            {...hover(isSelected)}
+          >
+            <ProviderIcon id={p.id} size={16} />
+            <span style={{ fontSize: 12, color: "inherit", flex: 1, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{p.name}</span>
           </div>
-          <button onClick={onClose} aria-label={t("i18n.close")} className="max-[900px]:inline-flex max-[900px]:min-w-[44px] max-[900px]:min-h-[44px] max-[900px]:items-center max-[900px]:justify-center" style={{ background: "none", border: "none", color: "var(--text-muted)", cursor: "pointer", fontSize: 16, lineHeight: 1, padding: "2px 4px", width: isMobile ? 44 : undefined, height: isMobile ? 44 : undefined }}>×</button>
-        </div>
+        );
+      })}
 
-        {/* Body */}
-        <div style={{ flex: 1, display: "flex", flexDirection: isMobile ? "column" : "row", overflow: "hidden" }}>
-
-          {/* Left: tree */}
-          <div style={{
-            width: isMobile ? "100%" : 210,
-            maxHeight: isMobile ? "40vh" : undefined,
-            borderRight: isMobile ? "none" : "1px solid var(--border)",
-            borderBottom: isMobile ? "1px solid var(--border)" : "none",
-            display: "flex", flexDirection: "column", flexShrink: 0, background: "var(--bg)",
-          }}>
-            <div style={{ flex: 1, overflowY: "auto", padding: "8px 6px" }}>
-              {/* omp routes work by role; keep that the first thing in the panel. */}
-              <div
-                onClick={() => setSelection({ type: "roles" })}
-                style={{ display: "flex", alignItems: "center", gap: 7, padding: "5px 8px", minHeight: isMobile ? 44 : undefined, borderRadius: 0, cursor: "pointer", background: selection?.type === "roles" ? "var(--bg-selected)" : "none", boxShadow: selection?.type === "roles" ? "inset 2px 0 0 var(--accent)" : "none" }}
-                onMouseEnter={(e) => { if (selection?.type !== "roles") e.currentTarget.style.background = "var(--bg-hover)"; }}
-                onMouseLeave={(e) => { if (selection?.type !== "roles") e.currentTarget.style.background = "none"; }}
-              >
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{ color: "var(--text-muted)", flexShrink: 0 }}>
-                  <line x1="4" y1="7" x2="20" y2="7" /><circle cx="9" cy="7" r="2.2" />
-                  <line x1="4" y1="17" x2="20" y2="17" /><circle cx="15" cy="17" r="2.2" />
-                </svg>
-                <span style={{ fontSize: 12, color: "var(--text)", flex: 1 }}>{t("roles.title")}</span>
-              </div>
-              <Separator className="mx-2 my-1" />
-
-              {/* Active OAuth subscriptions */}
-              {activeOAuth.map((p) => {
-                const isSelected = selection?.type === "oauth" && selection.providerId === p.id;
-                return (
-                  <div
-                    key={p.id}
-                    onClick={() => setSelection({ type: "oauth", providerId: p.id })}
-                    style={{ display: "flex", alignItems: "center", gap: 7, padding: "5px 8px", minHeight: isMobile ? 44 : undefined, borderRadius: 0, cursor: "pointer", background: isSelected ? "var(--bg-selected)" : "none", boxShadow: isSelected ? "inset 2px 0 0 var(--accent)" : "none" }}
-                    onMouseEnter={(e) => { if (!isSelected) e.currentTarget.style.background = "var(--bg-hover)"; }}
-                    onMouseLeave={(e) => { if (!isSelected) e.currentTarget.style.background = "none"; }}
-                  >
-                    <ProviderIcon id={p.id} size={16} />
-                    <span style={{ fontSize: 12, color: "var(--text)", flex: 1, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{p.name}</span>
-                  </div>
-                );
-              })}
-
-              {/* Active API key providers */}
-              {activeApiKey.map((p) => {
-                const isSelected = selection?.type === "apikey" && selection.providerId === p.id;
-                return (
-                  <div
-                    key={p.id}
-                    onClick={() => setSelection({ type: "apikey", providerId: p.id })}
-                    style={{ display: "flex", alignItems: "center", gap: 7, padding: "5px 8px", minHeight: isMobile ? 44 : undefined, borderRadius: 0, cursor: "pointer", background: isSelected ? "var(--bg-selected)" : "none", boxShadow: isSelected ? "inset 2px 0 0 var(--accent)" : "none" }}
-                    onMouseEnter={(e) => { if (!isSelected) e.currentTarget.style.background = "var(--bg-hover)"; }}
-                    onMouseLeave={(e) => { if (!isSelected) e.currentTarget.style.background = "none"; }}
-                  >
-                    <ProviderIcon id={p.id} size={16} />
-                    <span style={{ fontSize: 12, color: "var(--text)", flex: 1, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{p.displayName}</span>
-                  </div>
-                );
-              })}
-
-              {/* Divider before custom providers, only when there are active managed providers */}
-              {(activeOAuth.length > 0 || activeApiKey.length > 0) && providers.length > 0 && (
-                <Separator className="mx-2 my-1" />
-              )}
-
-              {/* Custom providers */}
-              {loading ? (
-                 <div style={{ padding: "10px 8px", fontSize: 12, color: "var(--text-muted)" }}>{t("i18n.loading")}</div>
-              ) : providers.map(([pName, pData]) => {
-                const isProviderSelected = selection?.type === "provider" && selection.name === pName;
-                const models = pData.models ?? [];
-                return (
-                  <div key={pName} style={{ marginBottom: 2 }}>
-                    {/* Provider row */}
-                    <div
-                      onClick={() => setSelection({ type: "provider", name: pName })}
-                      style={{ display: "flex", alignItems: "center", gap: 6, padding: "7px 8px", minHeight: isMobile ? 44 : undefined, borderRadius: 0, cursor: "pointer", background: isProviderSelected ? "var(--bg-selected)" : "none", boxShadow: isProviderSelected ? "inset 2px 0 0 var(--accent)" : "none" }}
-                      onMouseEnter={(e) => { if (!isProviderSelected) e.currentTarget.style.background = "var(--bg-hover)"; }}
-                      onMouseLeave={(e) => { if (!isProviderSelected) e.currentTarget.style.background = "none"; }}
-                    >
-                      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ color: "var(--text-dim)", flexShrink: 0 }}>
-                        <rect x="4" y="4" width="16" height="16" rx="2" /><rect x="9" y="9" width="6" height="6" />
-                        <line x1="9" y1="1" x2="9" y2="4" /><line x1="15" y1="1" x2="15" y2="4" />
-                        <line x1="9" y1="20" x2="9" y2="23" /><line x1="15" y1="20" x2="15" y2="23" />
-                        <line x1="20" y1="9" x2="23" y2="9" /><line x1="20" y1="14" x2="23" y2="14" />
-                        <line x1="1" y1="9" x2="4" y2="9" /><line x1="1" y1="14" x2="4" y2="14" />
-                      </svg>
-                      <span style={{ fontSize: 12, fontWeight: isProviderSelected ? 600 : 400, color: "var(--text)", fontFamily: "var(--font-mono)", flex: 1, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-                        {pName}
-                      </span>
-                    </div>
-
-                    {/* Model rows */}
-                    {models.map((m, i) => {
-                      const isModelSelected = selection?.type === "model" && selection.providerName === pName && selection.index === i;
-                      return (
-                        <div
-                          key={i}
-                          onClick={() => setSelection({ type: "model", providerName: pName, index: i })}
-                          style={{ display: "flex", alignItems: "center", gap: 6, padding: "5px 8px 5px 26px", minHeight: isMobile ? 44 : undefined, borderRadius: 0, cursor: "pointer", background: isModelSelected ? "var(--bg-selected)" : "none", boxShadow: isModelSelected ? "inset 2px 0 0 var(--accent)" : "none" }}
-                          onMouseEnter={(e) => { if (!isModelSelected) e.currentTarget.style.background = "var(--bg-hover)"; }}
-                          onMouseLeave={(e) => { if (!isModelSelected) e.currentTarget.style.background = "none"; }}
-                        >
-                          <span style={{ fontSize: 11, fontFamily: "var(--font-mono)", color: m.id ? "var(--text-muted)" : "var(--text-dim)", flex: 1, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-                             {m.id || t("i18n.newModel")}
-                          </span>
-                          {m.reasoning && (
-                            <span style={{ fontSize: 9, padding: "1px 4px", background: "color-mix(in srgb, var(--violet) 12%, transparent)", color: "var(--violet)", borderRadius: 0, flexShrink: 0 }}>T</span>
-                          )}
-                        </div>
-                      );
-                    })}
-
-                    {/* Add model button */}
-                    <div
-                      onClick={(e) => { e.stopPropagation(); addModel(pName); }}
-                      style={{ display: "flex", alignItems: "center", gap: 4, padding: "4px 8px 4px 26px", minHeight: isMobile ? 44 : undefined, borderRadius: 0, cursor: "pointer", color: "var(--text-dim)" }}
-                      onMouseEnter={(e) => { e.currentTarget.style.color = "var(--accent)"; e.currentTarget.style.background = "var(--bg-hover)"; }}
-                      onMouseLeave={(e) => { e.currentTarget.style.color = "var(--text-dim)"; e.currentTarget.style.background = "none"; }}
-                    >
-                       <span style={{ fontSize: 11 }}>+ {t("i18n.model")}</span>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-
-            {/* Add provider */}
-            <div style={{ borderTop: "1px solid var(--border)", padding: "8px 6px" }}>
-              <button onClick={() => setPickerOpen(true)} style={{
-                display: "flex", alignItems: "center", justifyContent: "center", gap: 5,
-                width: "100%", height: isMobile ? 44 : 30, background: "transparent", border: "1px solid var(--border)", borderRadius: 0,
-                color: "var(--text-muted)", cursor: "pointer", fontFamily: "var(--font-mono)", fontSize: 10, fontWeight: 500,
-                letterSpacing: "0.5px", textTransform: "uppercase",
-              }}
-                onMouseEnter={(e) => { e.currentTarget.style.borderColor = "var(--border-strong)"; e.currentTarget.style.color = "var(--text)"; }}
-                onMouseLeave={(e) => { e.currentTarget.style.borderColor = "var(--border)"; e.currentTarget.style.color = "var(--text-muted)"; }}
-              >
-                 + {t("i18n.addProvider")}
-              </button>
-            </div>
+      {/* Active API key providers */}
+      {activeApiKey.map((p) => {
+        const isSelected = selection?.type === "apikey" && selection.providerId === p.id;
+        return (
+          <div
+            key={p.id}
+            onClick={() => onSelect({ type: "apikey", providerId: p.id })}
+            data-apikey-provider={p.id}
+            data-active={isSelected ? "true" : undefined}
+            style={rowStyle(isSelected)}
+            {...hover(isSelected)}
+          >
+            <ProviderIcon id={p.id} size={16} />
+            <span style={{ fontSize: 12, color: "inherit", flex: 1, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{p.displayName}</span>
           </div>
+        );
+      })}
 
-          {/* Right: detail */}
-          <div style={{ flex: 1, overflowY: "auto", padding: isMobile ? 14 : 20 }}>
-            {loading ? (
-              <div style={{ display: "flex", flexDirection: "column", gap: 12 }} aria-label={t("i18n.loading")}>
-                <Skeleton height={18} width="45%" />
-                <Skeleton height={13} />
-                <Skeleton height={13} width="88%" />
-                <Skeleton height={13} width="72%" />
-              </div>
-            ) : detailContent ?? (
-              <div style={{ height: "100%", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--text-dim)", fontSize: 13 }}>
-                 {t("i18n.selectProviderModel")}
-              </div>
-            )}
-          </div>
-        </div>
+      {/* Divider before custom providers, only when there are active managed providers */}
+      {(activeOAuth.length > 0 || activeApiKey.length > 0) && providers.length > 0 && (
+        <Separator className="mx-2 my-1" />
+      )}
 
-        {/* Footer */}
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "flex-end", gap: 10, padding: "10px 18px", borderTop: "1px solid var(--border)", flexShrink: 0 }}>
-          {saveError && <span style={{ fontSize: 12, color: "var(--danger)", flex: 1 }}>{saveError}</span>}
-          <button onClick={onClose} className="max-[900px]:min-h-[44px]" style={{ padding: "0 14px", height: 34, background: "transparent", border: "1px solid var(--border)", borderRadius: 0, color: "var(--text-muted)", cursor: "pointer", fontFamily: "var(--font-mono)", fontSize: 10, fontWeight: 500, letterSpacing: "0.5px", textTransform: "uppercase" }}>
-             {t("i18n.cancel")}
-          </button>
-          <motion.button
-            onClick={handleSave}
-            disabled={saving || savedOk}
-            // Same reason as `Pressable.tsx:53`: a gesture animation runs
-            // through `AnimationState.startAnimation` → `animateSingleValue`,
-            // which never consults `shouldReduceMotion`. In
-            // node_modules/motion-dom/dist/cjs/index.js that flag is
-            // evaluated only at line ~3753 (resolving an `animate` target, and
-            // only for `positionalKeys`) and line ~8997 (layout animations),
-            // so `MotionConfig reducedMotion` leaves this tap scaling.
-            whileTap={animationMode === "off" ? undefined : { scale: 0.96 }}
-            transition={SPRING_PRESS}
-            className="os-btn-primary max-[900px]:min-h-[44px]"
-            style={{
-            position: "relative",
-            minWidth: 92,
-            height: 34,
-            ...(savedOk ? { background: "var(--accent)", color: "var(--accent-fg)" } : {}),
-            ...(saving ? { background: "var(--bg-panel)", color: "var(--text-muted)" } : {}),
-            cursor: (saving || savedOk) ? "default" : "pointer",
-            gap: 6,
-          }}>
-            {savedOk && (
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"
-                style={{ flexShrink: 0 }}>
-                <motion.polyline
-                  points="20 6 9 17 4 12"
-                  initial={{ pathLength: 0, opacity: 0 }}
-                  animate={{ pathLength: 1, opacity: 1 }}
-                  transition={{ pathLength: { duration: 0.35, ease: "easeOut" }, opacity: { duration: 0.15 } }}
-                />
+      {/* Custom providers */}
+      {loading ? (
+        <div style={{ padding: "10px 8px", fontSize: 12, color: "var(--text-muted)" }}>{t("i18n.loading")}</div>
+      ) : providers.map(([pName, pData]) => {
+        const isProviderSelected = selection?.type === "provider" && selection.name === pName;
+        const showKicker = variant === "settings" && activeProviderName === pName;
+        const models = pData.models ?? [];
+        return (
+          <div key={pName} style={{ marginBottom: 2 }}>
+            {/* Provider row */}
+            <div
+              onClick={() => onSelect({ type: "provider", name: pName })}
+              data-provider-row={pName}
+              data-active={isProviderSelected ? "true" : undefined}
+              style={rowStyle(isProviderSelected, { gap: 6, padding: "7px 8px" })}
+              {...hover(isProviderSelected)}
+            >
+              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ color: "currentColor", flexShrink: 0 }}>
+                <rect x="4" y="4" width="16" height="16" rx="2" /><rect x="9" y="9" width="6" height="6" />
+                <line x1="9" y1="1" x2="9" y2="4" /><line x1="15" y1="1" x2="15" y2="4" />
+                <line x1="9" y1="20" x2="9" y2="23" /><line x1="15" y1="20" x2="15" y2="23" />
+                <line x1="20" y1="9" x2="23" y2="9" /><line x1="20" y1="14" x2="23" y2="14" />
+                <line x1="1" y1="9" x2="4" y2="9" /><line x1="1" y1="14" x2="4" y2="14" />
               </svg>
-            )}
-             <span>{savedOk ? t("i18n.saved") : saving ? t("i18n.saving") : t("i18n.save")}</span>
-          </motion.button>
-        </div>
+              <span style={{ fontSize: 12, fontWeight: isProviderSelected || showKicker ? 600 : 400, color: "inherit", fontFamily: "var(--font-mono)", flex: 1, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                {showKicker ? `// ${pName}` : pName}
+              </span>
+            </div>
+
+            {/* Model rows */}
+            {models.map((m, i) => {
+              const isModelSelected = selection?.type === "model" && selection.providerName === pName && selection.index === i;
+              return (
+                <div
+                  key={i}
+                  onClick={() => onSelect({ type: "model", providerName: pName, index: i })}
+                  data-model-row={`${pName}/${m.id || i}`}
+                  data-active={isModelSelected ? "true" : undefined}
+                  style={rowStyle(isModelSelected, { gap: 6, padding: "5px 8px 5px 26px" })}
+                  {...hover(isModelSelected)}
+                >
+                  <span style={{ fontSize: 11, fontFamily: "var(--font-mono)", color: isModelSelected ? "var(--accent-text)" : m.id ? "var(--text-muted)" : "var(--text-dim)", flex: 1, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                    {m.id || t("i18n.newModel")}
+                  </span>
+                  {m.reasoning && (
+                    <span style={{ fontSize: 9, padding: "1px 4px", background: "color-mix(in srgb, var(--violet) 12%, transparent)", color: "var(--violet)", borderRadius: 3, flexShrink: 0 }}>T</span>
+                  )}
+                </div>
+              );
+            })}
+
+            {/* Add model button */}
+            <div
+              onClick={(e) => { e.stopPropagation(); onAddModel(pName); }}
+              data-add-model={pName}
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: 4,
+                padding: "4px 8px 4px 26px",
+                minHeight: isMobile ? 44 : 30,
+                borderRadius: "var(--radius-control)",
+                cursor: "pointer",
+                color: "var(--text-muted)",
+                fontFamily: "var(--font-mono)",
+                fontSize: 11,
+                letterSpacing: "0.04em",
+                textTransform: "uppercase",
+              }}
+              onMouseEnter={(e) => { e.currentTarget.style.color = "var(--accent-text)"; e.currentTarget.style.background = "var(--bg-hover)"; }}
+              onMouseLeave={(e) => { e.currentTarget.style.color = "var(--text-muted)"; e.currentTarget.style.background = "none"; }}
+            >
+              <span style={{ fontSize: 11 }}>+ {t("i18n.model")}</span>
+            </div>
+          </div>
+        );
+      })}
+
+      {/* Add provider */}
+      <div style={{ borderTop: "1px solid var(--border)", marginTop: 8, padding: "8px 0 0" }}>
+        <button
+          onClick={onAddProvider}
+          data-add-provider
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            gap: 5,
+            width: "100%",
+            height: isMobile ? 44 : 32,
+            background: "transparent",
+            border: "1px dashed var(--border-strong)",
+            borderRadius: "var(--radius-control)",
+            color: "var(--text-muted)",
+            cursor: "pointer",
+            fontFamily: "var(--font-mono)",
+            fontSize: 11,
+            fontWeight: 500,
+            letterSpacing: "0.05em",
+            textTransform: "uppercase",
+          }}
+          onMouseEnter={(e) => { e.currentTarget.style.borderColor = "var(--accent)"; e.currentTarget.style.color = "var(--text)"; }}
+          onMouseLeave={(e) => { e.currentTarget.style.borderColor = "var(--border-strong)"; e.currentTarget.style.color = "var(--text-muted)"; }}
+        >
+          + {t("i18n.addProvider")}
+        </button>
       </div>
     </div>
-    {pickerOpen && (
-      <AddProviderPicker
-        oauthProviders={oauthProviders}
-        apiKeyProviders={apiKeyProviders}
-        onSelectOAuth={(id) => setSelection({ type: "oauth", providerId: id })}
-        onSelectApiKey={(id) => setSelection({ type: "apikey", providerId: id })}
-        onAddCustom={addCustomProvider}
-        onClose={() => setPickerOpen(false)}
-      />
-    )}
+  );
+}
+
+// ── Save footer, picker and content shared with Settings ──────────────────────
+
+function ModelsFooter({ controller, onClose }: { controller: ModelsConfigController; onClose: () => void }) {
+  const animationMode = useAnimationMode();
+  const { t } = useI18n();
+  return (
+    <div style={{ display: "flex", alignItems: "center", justifyContent: "flex-end", gap: 10, padding: "10px 18px", borderTop: "1px solid var(--border)", flexShrink: 0, background: "var(--bg-panel)" }}>
+      {controller.saveError && <span style={{ fontSize: 12, color: "var(--danger)", flex: 1 }}>{controller.saveError}</span>}
+      <button
+        onClick={onClose}
+        className="max-[900px]:min-h-[44px]"
+        style={{ padding: "0 14px", height: 34, background: "transparent", border: "1px solid var(--border)", borderRadius: "var(--radius-control)", color: "var(--text-muted)", cursor: "pointer", fontFamily: "var(--font-mono)", fontSize: 10, fontWeight: 500, letterSpacing: "0.5px", textTransform: "uppercase" }}
+      >
+        {t("i18n.cancel")}
+      </button>
+      <motion.button
+        onClick={controller.handleSave}
+        disabled={controller.saving || controller.savedOk}
+        // Same reason as `Pressable.tsx:53`: a gesture animation runs
+        // through `AnimationState.startAnimation` → `animateSingleValue`,
+        // which never consults `shouldReduceMotion`. In
+        // node_modules/motion-dom/dist/cjs/index.js that flag is
+        // evaluated only at line ~3753 (resolving an `animate` target, and
+        // only for `positionalKeys`) and line ~8997 (layout animations),
+        // so `MotionConfig reducedMotion` leaves this tap scaling.
+        whileTap={animationMode === "off" ? undefined : { scale: 0.96 }}
+        transition={SPRING_PRESS}
+        className="os-btn-primary max-[900px]:min-h-[44px]"
+        style={{
+          position: "relative",
+          minWidth: 92,
+          height: 34,
+          ...(controller.savedOk ? { background: "var(--accent)", color: "var(--accent-fg)" } : {}),
+          ...(controller.saving ? { background: "var(--bg-panel)", color: "var(--text-muted)" } : {}),
+          cursor: controller.saving || controller.savedOk ? "default" : "pointer",
+          gap: 6,
+        }}
+      >
+        {controller.savedOk && (
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"
+            style={{ flexShrink: 0 }}>
+            <motion.polyline
+              points="20 6 9 17 4 12"
+              initial={{ pathLength: 0, opacity: 0 }}
+              animate={{ pathLength: 1, opacity: 1 }}
+              transition={{ pathLength: { duration: 0.35, ease: "easeOut" }, opacity: { duration: 0.15 } }}
+            />
+          </svg>
+        )}
+        <span>{controller.savedOk ? t("i18n.saved") : controller.saving ? t("i18n.saving") : t("i18n.save")}</span>
+      </motion.button>
+    </div>
+  );
+}
+
+function ModelsProviderPicker({ controller }: { controller: ModelsConfigController }) {
+  if (!controller.pickerOpen) return null;
+  return (
+    <AddProviderPicker
+      oauthProviders={controller.oauthProviders}
+      apiKeyProviders={controller.apiKeyProviders}
+      onSelectOAuth={(id) => controller.select({ type: "oauth", providerId: id })}
+      onSelectApiKey={(id) => controller.select({ type: "apikey", providerId: id })}
+      onAddCustom={controller.addCustomProvider}
+      onClose={controller.closePicker}
+    />
+  );
+}
+
+function ModelsLoading({ label }: { label: string }) {
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: 12 }} aria-label={label}>
+      <Skeleton height={18} width="45%" />
+      <Skeleton height={13} />
+      <Skeleton height={13} width="88%" />
+      <Skeleton height={13} width="72%" />
+    </div>
+  );
+}
+
+/**
+ * Detail + footer + add-provider picker for the Models tab inside Settings
+ * (`SettingsConfig` supplies the content column, the compact mobile head and
+ * the `ModelsProviderPanel` column). `onClose` closes the settings dialog.
+ */
+export function ModelsConfigContent({ controller, onClose }: { controller: ModelsConfigController; onClose: () => void }) {
+  const isMobile = useIsMobile();
+  const { t } = useI18n();
+  return (
+    <>
+      <div style={{ flex: 1, minHeight: 0, overflowY: "auto", padding: isMobile ? 14 : 20 }}>
+        {controller.loading ? (
+          <ModelsLoading label={t("i18n.loading")} />
+        ) : controller.detail ?? (
+          <div style={{ height: "100%", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--text-dim)", fontSize: 13 }}>
+            {t("i18n.selectProviderModel")}
+          </div>
+        )}
+      </div>
+      <ModelsFooter controller={controller} onClose={onClose} />
+      <ModelsProviderPicker controller={controller} />
+    </>
+  );
+}
+
+// ── Standalone modal (no embedded variant anymore) ────────────────────────────
+
+export function ModelsConfig({ cwd, onClose, onModelsChanged }: { cwd?: string | null; onClose: () => void; onModelsChanged?: () => void }) {
+  const isMobile = useIsMobile();
+  const { t } = useI18n();
+  const controller = useModelsConfigController({ cwd, onModelsChanged });
+  return (
+    <>
+      <div style={{ position: "fixed", inset: 0, width: "100%", height: "100%", zIndex: 1000, background: "rgba(0,0,0,0.35)", display: "flex", alignItems: "center", justifyContent: "center" }}
+        onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
+        <div style={{ width: isMobile ? "calc(100vw - 16px)" : 860, maxWidth: "calc(100vw - 16px)", height: isMobile ? "calc(100dvh - 16px)" : "78vh", maxHeight: "calc(100dvh - 16px)", background: "var(--bg-panel)", border: "1px solid var(--border)", borderRadius: "var(--radius-panel)", display: "flex", flexDirection: "column", overflow: "hidden" }}>
+
+          {/* Header */}
+          <div className="max-[900px]:min-h-[44px]" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, height: isMobile ? 44 : 34, padding: "0 14px", background: "var(--bg-subtle)", borderBottom: "1px solid var(--border)", flexShrink: 0 }}>
+            <div style={{ display: "flex", alignItems: "baseline", gap: 10, minWidth: 0 }}>
+              <span style={{ fontFamily: "var(--font-mono)", fontSize: 10, fontWeight: 500, letterSpacing: "0.8px", textTransform: "uppercase", color: "var(--text-muted)" }}>{t("common.models")}</span>
+              <code style={{ fontSize: 10, color: "var(--text-dim)", fontFamily: "var(--font-mono)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>~/.omp/agent/models.yml</code>
+            </div>
+            <button onClick={onClose} aria-label={t("i18n.close")} className="max-[900px]:inline-flex max-[900px]:min-w-[44px] max-[900px]:min-h-[44px] max-[900px]:items-center max-[900px]:justify-center" style={{ background: "none", border: "none", color: "var(--text-muted)", cursor: "pointer", fontSize: 16, lineHeight: 1, padding: "2px 4px", width: isMobile ? 44 : undefined, height: isMobile ? 44 : undefined }}>×</button>
+          </div>
+
+          {/* Body */}
+          <div style={{ flex: 1, display: "flex", flexDirection: isMobile ? "column" : "row", overflow: "hidden", minHeight: 0 }}>
+            <div style={{
+              width: isMobile ? "100%" : 210,
+              maxHeight: isMobile ? "40vh" : undefined,
+              borderRight: isMobile ? "none" : "1px solid var(--border)",
+              borderBottom: isMobile ? "1px solid var(--border)" : "none",
+              display: "flex", flexDirection: "column", flexShrink: 0, background: "var(--bg-panel)",
+            }}>
+              <ModelsProviderPanel
+                variant="tree"
+                selection={controller.selection}
+                onSelect={controller.select}
+                providers={controller.providers}
+                oauthProviders={controller.oauthProviders}
+                apiKeyProviders={controller.apiKeyProviders}
+                loading={controller.loading}
+                onAddModel={controller.addModel}
+                onAddProvider={controller.openPicker}
+              />
+            </div>
+            <div style={{ flex: 1, minHeight: 0, overflowY: "auto", padding: isMobile ? 14 : 20 }}>
+              {controller.loading ? (
+                <ModelsLoading label={t("i18n.loading")} />
+              ) : controller.detail ?? (
+                <div style={{ height: "100%", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--text-dim)", fontSize: 13 }}>
+                  {t("i18n.selectProviderModel")}
+                </div>
+              )}
+            </div>
+          </div>
+
+          <ModelsFooter controller={controller} onClose={onClose} />
+        </div>
+      </div>
+      <ModelsProviderPicker controller={controller} />
     </>
   );
 }

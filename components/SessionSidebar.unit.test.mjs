@@ -134,6 +134,17 @@ const SESSION = {
   name: null,
   transient: false,
 };
+const OTHER_CWD = "/home/alice/other";
+const OTHER_SESSION = {
+  ...SESSION,
+  id: "s2",
+  path: "/tmp/s2.jsonl",
+  cwd: OTHER_CWD,
+  projectRoot: OTHER_CWD,
+  modified: "2026-09-01T00:00:00Z",
+  messageCount: 1,
+  firstMessage: "other project",
+};
 const PAGE = {
   entries: [{ name: "notes.txt", isDir: false, size: 1536, modified: "" }],
   path: CWD,
@@ -184,6 +195,15 @@ function installFetch() {
     if (url.startsWith("/api/updates")) return json(updateAnswer);
     if (url === `/api/worktrees?cwd=${BOT_HOME}`) return json({ error: "not a git repository" });
     if (url.startsWith("/api/worktrees?cwd=")) {
+      const requestedCwd = decodeURIComponent(url.slice("/api/worktrees?cwd=".length));
+      if (requestedCwd === OTHER_CWD) {
+        return json({
+          projectRoot: OTHER_CWD,
+          isGit: true,
+          isTopLevel: true,
+          worktrees: [{ path: OTHER_CWD, branch: "main", isMain: true }],
+        });
+      }
       return json({
         projectRoot: CWD,
         isGit: true,
@@ -502,6 +522,144 @@ test("Session- und Projektzeilen sind mobil 44px hoch, auf dem Desktop 32/36", a
     assert.equal(mobile.container.querySelector(".c-project-head").style.minHeight, "44px");
   } finally {
     mobileViewport = false;
+  }
+});
+
+test("U8: aktives Projekt aus selectedCwd steht im Kopf, auch wenn keine Sitzung geladen ist", async () => {
+  storage.clear();
+  runningIds = [];
+  const previousList = sessionList;
+  sessionList = [];
+  try {
+    const { container } = await mount({
+      selectedCwd: CWD,
+      skipInitialProjectSelection: true,
+    });
+    assert.equal(container.querySelector(".ws-name").textContent, "work");
+    assert.equal(container.querySelector(".ws-path").textContent, "~/work");
+    assert.doesNotMatch(container.querySelector(".ws-path").textContent, /Select project/);
+    const newSession = container.querySelector(".sidebar-ws-head .ws-icon-btn");
+    assert.equal(newSession.disabled, false, "der Neue-Sitzung-Knopf ist ohne Sitzungen aktiv");
+  } finally {
+    sessionList = previousList;
+  }
+});
+
+test("D05: skipInitialProjectSelection zeigt das rezenteste Projekt nur als Anzeige-Fallback", async () => {
+  storage.clear();
+  runningIds = [];
+  const previousList = sessionList;
+  sessionList = [OTHER_SESSION, SESSION];
+  const cwdCalls = [];
+  const { container, root } = await mount({
+    selectedCwd: null,
+    skipInitialProjectSelection: true,
+    onCwdChange: (cwd, projectRoot) => cwdCalls.push({ cwd, projectRoot }),
+  });
+  try {
+    assert.equal(container.querySelector(".ws-name").textContent, "work");
+    assert.equal(container.querySelector(".ws-path").textContent, "~/work");
+    const selectedRow = container.querySelector(".c-project-head.is-selected");
+    assert.ok(selectedRow, "die Projektzeile des Anzeige-Fallbacks ist nicht als aktiv markiert");
+    assert.equal(selectedRow.parentElement?.getAttribute("data-project"), CWD);
+    assert.deepEqual(cwdCalls, [], "der Anzeige-Fallback darf onCwdChange nicht auslösen");
+  } finally {
+    sessionList = previousList;
+    await act(async () => root.unmount());
+  }
+});
+
+test("D05: selectedCwdProp gewinnt gegen den Anzeige-Fallback", async () => {
+  storage.clear();
+  runningIds = [];
+  const previousList = sessionList;
+  sessionList = [OTHER_SESSION, SESSION];
+  const cwdCalls = [];
+  const { container, root } = await mount({
+    selectedCwd: OTHER_CWD,
+    skipInitialProjectSelection: true,
+    onCwdChange: (cwd) => cwdCalls.push(cwd),
+  });
+  try {
+    assert.equal(container.querySelector(".ws-name").textContent, "other");
+    assert.equal(container.querySelector(".ws-path").textContent, "~/other");
+    assert.equal(
+      container.querySelector(".c-project-head.is-selected")?.parentElement?.getAttribute("data-project"),
+      OTHER_CWD,
+    );
+    assert.equal(cwdCalls.includes(CWD), false, "der neuere Session-Fallback hat den Prop überschrieben");
+  } finally {
+    sessionList = previousList;
+    await act(async () => root.unmount());
+  }
+});
+
+test("D05: ohne Sessions bleibt trotz skipInitialProjectSelection der Platzhalter", async () => {
+  storage.clear();
+  runningIds = [];
+  const previousList = sessionList;
+  sessionList = [];
+  const cwdCalls = [];
+  const { container, root } = await mount({
+    selectedCwd: null,
+    skipInitialProjectSelection: true,
+    onCwdChange: (cwd) => cwdCalls.push(cwd),
+  });
+  try {
+    assert.match(container.querySelector(".ws-name").textContent, /Select project/);
+    assert.match(container.querySelector(".ws-path").textContent, /Select project/);
+    assert.equal(container.querySelector(".c-project-head.is-selected"), null);
+    assert.deepEqual(cwdCalls, []);
+  } finally {
+    sessionList = previousList;
+    await act(async () => root.unmount());
+  }
+});
+
+test("D05: manueller Klick auf ein anderes Projekt meldet onCwdChange", async () => {
+  storage.clear();
+  runningIds = [];
+  const previousList = sessionList;
+  sessionList = [OTHER_SESSION, SESSION];
+  const cwdCalls = [];
+  const { container, root } = await mount({
+    selectedCwd: null,
+    skipInitialProjectSelection: true,
+    onCwdChange: (cwd, projectRoot) => cwdCalls.push({ cwd, projectRoot }),
+  });
+  try {
+    assert.deepEqual(cwdCalls, [], "schon der Fallback darf nicht gemeldet werden");
+    const otherRow = container.querySelector(`[data-project-row="${OTHER_CWD}"]`);
+    assert.ok(otherRow, "die Projektzeile des anderen Projekts fehlt");
+    await act(async () => { otherRow.click(); });
+    await settle(80);
+    assert.deepEqual(cwdCalls.map(({ cwd }) => cwd), [OTHER_CWD]);
+  } finally {
+    sessionList = previousList;
+    await act(async () => root.unmount());
+  }
+});
+
+test("D05: Klick auf das angezeigte Fallback-Projekt meldet onCwdChange", async () => {
+  storage.clear();
+  runningIds = [];
+  const previousList = sessionList;
+  sessionList = [OTHER_SESSION, SESSION];
+  const cwdCalls = [];
+  const { container, root } = await mount({
+    selectedCwd: null,
+    skipInitialProjectSelection: true,
+    onCwdChange: (cwd, projectRoot) => cwdCalls.push({ cwd, projectRoot }),
+  });
+  try {
+    const fallbackRow = container.querySelector(`[data-project-row="${CWD}"]`);
+    assert.ok(fallbackRow, "die Projektzeile des Fallback-Projekts fehlt");
+    await act(async () => { fallbackRow.click(); });
+    await settle(20);
+    assert.deepEqual(cwdCalls.map(({ cwd }) => cwd), [CWD]);
+  } finally {
+    sessionList = previousList;
+    await act(async () => root.unmount());
   }
 });
 

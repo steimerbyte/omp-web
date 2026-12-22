@@ -95,10 +95,10 @@ function StatusStrip({ label }: { label: string }) {
   return (
     <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "6px 0" }}>
       <span className="os-live-dot" aria-hidden="true" />
-      <span style={{ fontFamily: "var(--font-mono)", fontSize: 9.5, fontWeight: 500, letterSpacing: "0.8px", textTransform: "uppercase", color: "var(--text-dim)", flexShrink: 0 }}>
+      <span style={{ fontFamily: "var(--font-mono)", fontSize: 11, fontWeight: 500, letterSpacing: "0.8px", textTransform: "uppercase", color: "var(--text-dim)", flexShrink: 0 }}>
         RUNNING
       </span>
-      <span style={{ fontFamily: "var(--font-mono)", fontSize: 11, color: "var(--text-muted)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{label}</span>
+      <span style={{ fontFamily: "var(--font-mono)", fontSize: 12, color: "var(--text-muted)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{label}</span>
       <span style={{ flex: 1, height: 1, background: "var(--border)" }} />
     </div>
   );
@@ -184,6 +184,7 @@ function withAssistantBlocks(
 // historical, and a turn that ended without a final answer exists only here.
 // The running turn is unaffected because the live tail renders ungrouped.
 function ProcessDetailsGroup({ collapsed, onToggle, messageCount, toolCallCount, children, t }: { collapsed: boolean; onToggle: () => void; messageCount: number; toolCallCount: number; children: ReactNode; t: (key: string, params?: Record<string, string | number>) => string }) {
+  const isMobile = useIsMobile();
   const expanded = !collapsed;
   const parts = [t("chat.processDetails"), `${messageCount} ${t(messageCount === 1 ? "chat.message" : "chat.messages")}`];
   if (toolCallCount > 0) parts.push(`${toolCallCount} ${t(toolCallCount === 1 ? "chat.toolCall" : "chat.toolCalls")}`);
@@ -199,15 +200,15 @@ function ProcessDetailsGroup({ collapsed, onToggle, messageCount, toolCallCount,
           alignItems: "center",
           gap: 8,
           width: "auto",
-          minHeight: 26,
-          padding: "3px 10px",
+          minHeight: isMobile ? 44 : 30,
+          padding: isMobile ? "0 10px" : "4px 10px",
           border: "1px solid var(--border)",
-          borderRadius: 0,
+          borderRadius: "var(--radius-control)",
           background: "var(--bg-subtle)",
           color: "var(--text-muted)",
           cursor: "pointer",
           fontFamily: "var(--font-mono)",
-          fontSize: 9.5,
+          fontSize: 11,
           fontWeight: 500,
           letterSpacing: "0.6px",
           textTransform: "uppercase",
@@ -215,7 +216,7 @@ function ProcessDetailsGroup({ collapsed, onToggle, messageCount, toolCallCount,
         }}
         title={expanded ? t("chat.collapseProcess") : t("chat.expandProcess")}
       >
-        <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, transform: expanded ? "rotate(90deg)" : "none", transition: "transform var(--duration-hover) var(--ease-standard)" }}>
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, transform: expanded ? "rotate(90deg)" : "none", transition: "transform var(--duration-hover) var(--ease-standard)" }}>
           <polyline points="4 2.5 7.5 6 4 9.5" />
         </svg>
         <span className="os-num" style={{ minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
@@ -558,7 +559,7 @@ export function ChatWindow({ session, newSessionCwd, onAgentEnd, onAttentionNeed
               <rect x="3" y="3" width="22" height="22" />
               <path d="M14 8v12M8 14h12" />
             </svg>
-            <span style={{ fontFamily: "var(--font-mono)", fontSize: 9.5, fontWeight: 500, letterSpacing: "0.8px", textTransform: "uppercase", color: "var(--text-muted)" }}>
+            <span style={{ fontFamily: "var(--font-mono)", fontSize: 11, fontWeight: 500, letterSpacing: "0.8px", textTransform: "uppercase", color: "var(--text-muted)" }}>
               drop to attach
             </span>
           </div>
@@ -588,15 +589,15 @@ export function ChatWindow({ session, newSessionCwd, onAgentEnd, onAttentionNeed
           style={isMobile ? { justifyContent: "flex-end", paddingBottom: 0, backgroundImage: "none" } : { justifyContent: "center", backgroundImage: "none" }}
         >
           <div className="w-full max-w-[760px]">
-            <div className="mb-3" style={{ border: "1px solid var(--border)", borderRadius: 0, background: "var(--bg-panel)" }}>
-              <div style={{ display: "flex", alignItems: "center", gap: 8, height: 26, padding: "0 10px", borderBottom: "1px solid var(--border)", background: "var(--bg-subtle)" }}>
-                <span className="os-eyebrow">NEW SESSION</span>
+            <div className="mb-3" style={{ border: "1px solid var(--border-strong)", borderRadius: "var(--radius-panel)", background: "var(--bg-panel)", boxShadow: "var(--shadow-1)" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 10, minHeight: 34, padding: "6px 12px", borderBottom: "1px solid var(--border)", background: "var(--bg-subtle)" }}>
+                <span className="os-eyebrow" style={{ fontSize: 11, flexShrink: 0 }}>{"// NEW SESSION //"}</span>
                 <span style={{ flex: 1, height: 1, background: "var(--border)" }} />
-                <span className="os-num" style={{ minWidth: 0, flexShrink: 1, overflow: "hidden", textOverflow: "ellipsis", fontFamily: "var(--font-mono)", fontSize: 9.5, letterSpacing: "0.4px", color: "var(--text-dim)", whiteSpace: "nowrap" }}>
+                <span className="os-num" style={{ minWidth: 0, flexShrink: 1, overflow: "hidden", textOverflow: "ellipsis", fontFamily: "var(--font-mono)", fontSize: 11, letterSpacing: "0.4px", color: "var(--text-dim)", whiteSpace: "nowrap" }}>
                   web v{process.env.NEXT_PUBLIC_APP_VERSION ?? "0.0.0"} · omp v{process.env.NEXT_PUBLIC_OMP_VERSION ?? "0.0.0"}
                 </span>
               </div>
-              <div style={{ padding: "18px 16px" }}>
+              <div style={{ padding: "20px 18px" }}>
                 <OmpWordmark />
               </div>
             </div>
@@ -846,8 +847,8 @@ export function ChatWindow({ session, newSessionCwd, onAgentEnd, onAttentionNeed
                           display: "flex", alignItems: "center", gap: 8, width: "100%",
                           minHeight: isMobile ? 44 : 36, padding: "0 10px",
                           background: "var(--bg-panel)", border: "1px solid var(--border)",
-                          borderRadius: 0, color: "var(--text-muted)",
-                          fontFamily: "var(--font-mono)", fontSize: 10.5, letterSpacing: "0.06em",
+                          borderRadius: "var(--radius-control)", color: "var(--text-muted)",
+                          fontFamily: "var(--font-mono)", fontSize: 11, letterSpacing: "0.06em",
                           cursor: "pointer", textAlign: "left",
                         }}
                       >
@@ -855,7 +856,7 @@ export function ChatWindow({ session, newSessionCwd, onAgentEnd, onAttentionNeed
                           <polyline points="6 9 12 15 18 9" />
                         </svg>
                         <span>{t(historyPlan.hiddenCount === 1 ? "chat.hiddenMessage" : "chat.hiddenMessages", { count: historyPlan.hiddenCount })}</span>
-                        <span style={{ marginLeft: "auto", fontSize: 9.5, color: "var(--text-dim)", textTransform: "uppercase" }}>
+                        <span style={{ marginLeft: "auto", fontSize: 11, color: "var(--text-dim)", textTransform: "uppercase" }}>
                           {historyOpen ? t("chat.hideOlder") : t("chat.showOlder")}
                         </span>
                       </button>
@@ -867,7 +868,7 @@ export function ChatWindow({ session, newSessionCwd, onAgentEnd, onAttentionNeed
                     const firstOfFileRun = item.presentsFiles && (offset === 0 || !windowRows[offset - 1].presentsFiles);
                     const fileNote = offset < historyPlan.cut && firstOfFileRun ? (
                       <div style={{ display: "flex", justifyContent: "flex-end", marginBottom: 4 }}>
-                        <span style={{ fontFamily: "var(--font-mono)", fontSize: 9, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--success)", border: "1px solid color-mix(in srgb, var(--success) 35%, transparent)", padding: "1px 5px" }}>
+                        <span style={{ fontFamily: "var(--font-mono)", fontSize: 11, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--success)", border: "1px solid color-mix(in srgb, var(--success) 35%, transparent)", borderRadius: "var(--radius-control)", padding: "2px 6px" }}>
                           {t("chat.fileMessage")}
                         </span>
                       </div>
@@ -971,12 +972,13 @@ export function ChatWindow({ session, newSessionCwd, onAgentEnd, onAttentionNeed
               display: "flex",
               alignItems: "center",
               gap: 6,
-              padding: "6px 12px",
-              borderRadius: 0,
+              minHeight: isMobile ? 44 : 32,
+              padding: isMobile ? "0 14px" : "6px 12px",
+              borderRadius: "var(--radius-control)",
               border: "1px solid var(--border-strong)",
               background: "var(--bg-panel)",
               color: "var(--text-muted)",
-              fontSize: 9.5,
+              fontSize: 11,
               fontWeight: 500,
               letterSpacing: "0.6px",
               textTransform: "uppercase",
@@ -1049,7 +1051,7 @@ function GoalBar({ goal, t }: { goal: GoalStatusInfo | null; t: (key: string, pa
         marginBottom: 8,
         padding: "5px 10px",
         border: "1px solid var(--border)",
-        borderRadius: 0,
+        borderRadius: "var(--radius-control)",
         background: "var(--bg-subtle)",
         color: "var(--text-muted)",
         fontSize: 11,
@@ -1057,16 +1059,16 @@ function GoalBar({ goal, t }: { goal: GoalStatusInfo | null; t: (key: string, pa
         opacity: paused ? 0.7 : 1,
       }}
     >
-      <span style={{ color: paused ? "var(--text-dim)" : "var(--accent)", fontWeight: 500, letterSpacing: "0.6px", textTransform: "uppercase", flexShrink: 0, fontSize: 9.5 }}>
+      <span style={{ color: paused ? "var(--text-dim)" : "var(--accent)", fontWeight: 500, letterSpacing: "0.6px", textTransform: "uppercase", flexShrink: 0, fontSize: 11 }}>
         {t("chat.goalLabel")}
       </span>
       <span style={{ minWidth: 0, flex: 1, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", color: "var(--text)" }}>
         {goal.objective}
       </span>
-      <span style={{ flexShrink: 0, color: "var(--text-dim)", fontSize: 9.5, letterSpacing: "0.6px", textTransform: "uppercase" }}>
+      <span style={{ flexShrink: 0, color: "var(--text-dim)", fontSize: 11, letterSpacing: "0.6px", textTransform: "uppercase" }}>
         {paused ? t("chat.goalPaused") : goal.status}
       </span>
-      <span className="os-num" style={{ flexShrink: 0, color: "var(--text-dim)", fontSize: 10 }}>{budget}</span>
+      <span className="os-num" style={{ flexShrink: 0, color: "var(--text-dim)", fontSize: 11 }}>{budget}</span>
     </div>
   );
 }
@@ -1085,14 +1087,14 @@ function VibeBar({ vibe, t }: { vibe: VibeStatusInfo | null; t: (key: string, pa
         gap: 8,
         padding: "5px 10px",
         border: "1px solid var(--border)",
-        borderRadius: 0,
+        borderRadius: "var(--radius-control)",
         background: "var(--bg-subtle)",
         color: "var(--text-muted)",
         fontSize: 11,
         fontFamily: "var(--font-mono)",
       }}
     >
-      <span style={{ color: "var(--accent)", fontWeight: 500, letterSpacing: "0.6px", textTransform: "uppercase", flexShrink: 0, fontSize: 9.5 }}>
+      <span style={{ color: "var(--accent)", fontWeight: 500, letterSpacing: "0.6px", textTransform: "uppercase", flexShrink: 0, fontSize: 11 }}>
         {t("chat.vibeLabel")}
       </span>
       <span className="os-num" style={{ flexGrow: 1, flexShrink: 0, whiteSpace: "nowrap", color: "var(--text)" }}>
@@ -1112,15 +1114,15 @@ function ExtensionWidgets({ widgets }: { widgets: Array<{ key: string; lines: st
           key={widget.key}
           style={{
             border: "1px solid var(--border)",
-            borderRadius: 0,
+            borderRadius: "var(--radius-control)",
             background: "var(--bg-panel)",
             overflow: "hidden",
           }}
         >
-          <div style={{ padding: "4px 9px", borderBottom: "1px solid var(--border)", background: "var(--bg-subtle)", color: "var(--text-dim)", fontSize: 9.5, fontWeight: 500, letterSpacing: "0.6px", textTransform: "uppercase", fontFamily: "var(--font-mono)" }}>
+          <div style={{ padding: "4px 9px", borderBottom: "1px solid var(--border)", background: "var(--bg-subtle)", color: "var(--text-dim)", fontSize: 11, fontWeight: 500, letterSpacing: "0.6px", textTransform: "uppercase", fontFamily: "var(--font-mono)" }}>
             {widget.key}
           </div>
-          <pre style={{ margin: 0, padding: "8px 9px", color: "var(--text-muted)", fontSize: 11.5, lineHeight: 1.55, whiteSpace: "pre-wrap", wordBreak: "break-word", fontFamily: "var(--font-mono)" }}>
+          <pre style={{ margin: 0, padding: "8px 9px", color: "var(--text-muted)", fontSize: 12, lineHeight: 1.55, whiteSpace: "pre-wrap", wordBreak: "break-word", fontFamily: "var(--font-mono)" }}>
             {widget.lines.join("\n")}
           </pre>
         </div>
@@ -1334,7 +1336,7 @@ function ExtensionDialog({
                 placeItems: "center",
                 width: 24,
                 height: 24,
-                borderRadius: 0,
+                borderRadius: "var(--radius-control)",
                 border: "1px solid var(--border)",
                 background: "var(--bg-subtle)",
                 color: "var(--text-muted)",
@@ -1346,7 +1348,7 @@ function ExtensionDialog({
               ?
             </span>
             <div style={{ minWidth: 0 }}>
-              <div style={{ color: "var(--text)", fontFamily: "var(--font-mono)", fontSize: 10, fontWeight: 500, letterSpacing: "0.8px", textTransform: "uppercase" }}>{t("chat.agentQuestion")}</div>
+              <div style={{ color: "var(--text)", fontFamily: "var(--font-mono)", fontSize: 11, fontWeight: 500, letterSpacing: "0.8px", textTransform: "uppercase" }}>{t("chat.agentQuestion")}</div>
               <div style={{ marginTop: 1, color: "var(--text-dim)", fontSize: 11 }}>{t("chat.agentQuestionHint")}</div>
             </div>
           </div>
@@ -1361,18 +1363,18 @@ function ExtensionDialog({
                     style={{
                       padding: 14,
                       border: "1px solid var(--border)",
-                      borderRadius: 0,
+                      borderRadius: "var(--radius-control)",
                       background: "var(--bg-panel)",
                     }}
                   >
                     <div style={{ display: "flex", alignItems: "baseline", gap: 8, marginBottom: 10 }}>
                       {question.header && (
-                        <span style={{ color: "var(--text-muted)", fontFamily: "var(--font-mono)", fontSize: 9.5, fontWeight: 500, letterSpacing: "0.8px", textTransform: "uppercase" }}>
+                        <span style={{ color: "var(--text-muted)", fontFamily: "var(--font-mono)", fontSize: 11, fontWeight: 500, letterSpacing: "0.8px", textTransform: "uppercase" }}>
                           {question.header}
                         </span>
                       )}
                       {request.questions.length > 1 && (
-                        <span style={{ marginLeft: "auto", color: "var(--text-dim)", fontSize: 10, fontVariantNumeric: "tabular-nums" }}>
+                        <span style={{ marginLeft: "auto", color: "var(--text-dim)", fontSize: 11, fontVariantNumeric: "tabular-nums" }}>
                           {questionIndex + 1}/{request.questions.length}
                         </span>
                       )}
@@ -1401,10 +1403,11 @@ function ExtensionDialog({
                               alignItems: "start",
                               gap: 9,
                               width: "100%",
+                              minHeight: isMobile ? 44 : undefined,
                               padding: "9px 10px",
                               border: `1px solid ${checked ? "color-mix(in srgb, var(--accent) 55%, var(--border))" : "var(--border)"}`,
                               borderLeft: checked ? "2px solid var(--accent)" : "1px solid var(--border)",
-                              borderRadius: 0,
+                              borderRadius: "var(--radius-control)",
                               background: checked ? "var(--bg-selected)" : "var(--bg)",
                               color: "var(--text)",
                               cursor: "pointer",
@@ -1420,10 +1423,10 @@ function ExtensionDialog({
                                 height: 16,
                                 marginTop: 1,
                                 border: `1px solid ${checked ? "var(--accent)" : "var(--text-dim)"}`,
-                                borderRadius: 0,
+                                borderRadius: "var(--radius-control)",
                                 background: checked ? "var(--accent)" : "transparent",
                                 color: "var(--accent-fg, var(--bg))",
-                                fontSize: 10,
+                                fontSize: 11,
                                 lineHeight: 1,
                               }}
                             >
@@ -1432,7 +1435,7 @@ function ExtensionDialog({
                                   <polyline points="2 5.2 4.1 7.2 8 2.8" />
                                 </svg>
                               ) : (
-                                <span style={{ width: 5, height: 5, borderRadius: 0, background: "currentColor" }} />
+                                <span style={{ width: 5, height: 5, borderRadius: "var(--radius-control)", background: "currentColor" }} />
                               ))}
                             </span>
                             <span style={{ minWidth: 0 }}>
@@ -1449,7 +1452,7 @@ function ExtensionDialog({
                               )}
                             </span>
                             {recommended && (
-                              <span style={{ color: "var(--text-dim)", fontFamily: "var(--font-mono)", fontSize: 9, fontWeight: 500, letterSpacing: "0.6px", textTransform: "uppercase", whiteSpace: "nowrap" }}>
+                              <span style={{ color: "var(--text-dim)", fontFamily: "var(--font-mono)", fontSize: 11, fontWeight: 500, letterSpacing: "0.6px", textTransform: "uppercase", whiteSpace: "nowrap" }}>
                                 {t("chat.recommended")}
                               </span>
                             )}
@@ -1467,12 +1470,11 @@ function ExtensionDialog({
                       aria-label={t("chat.customAnswer")}
                       style={{
                         width: "100%",
-                        height: 34,
+                        height: isMobile ? 44 : 34,
                         marginTop: 9,
                         padding: "0 10px",
                         border: "1px solid var(--border)",
-                        borderRadius: 0,
-                        outline: "none",
+                        borderRadius: "var(--radius-control)",
                         background: "var(--bg)",
                         color: "var(--text)",
                         fontFamily: "var(--font-mono)",
@@ -1489,14 +1491,14 @@ function ExtensionDialog({
             <button
               type="button"
               onClick={() => onRespond(request, { cancelled: true })}
-              style={{ minHeight: isMobile ? 44 : 28, padding: "0 12px", border: "1px solid var(--border-strong)", borderRadius: 0, background: "transparent", color: "var(--text-muted)", cursor: "pointer", fontFamily: "var(--font-mono)", fontSize: 9.5, fontWeight: 500, letterSpacing: "0.6px", textTransform: "uppercase" }}
+              style={{ minHeight: isMobile ? 44 : 28, padding: "0 12px", border: "1px solid var(--border-strong)", borderRadius: "var(--radius-control)", background: "transparent", color: "var(--text-muted)", cursor: "pointer", fontFamily: "var(--font-mono)", fontSize: 11, fontWeight: 500, letterSpacing: "0.6px", textTransform: "uppercase" }}
             >
               {t("chat.cancel")}
             </button>
             <button
               type="button"
               onClick={() => onRespond(request, { value: JSON.stringify({ kind: "chat" }) })}
-              style={{ minHeight: isMobile ? 44 : 28, padding: "0 12px", border: "1px solid var(--border-strong)", borderRadius: 0, background: "transparent", color: "var(--text)", cursor: "pointer", fontFamily: "var(--font-mono)", fontSize: 9.5, fontWeight: 500, letterSpacing: "0.6px", textTransform: "uppercase" }}
+              style={{ minHeight: isMobile ? 44 : 28, padding: "0 12px", border: "1px solid var(--border-strong)", borderRadius: "var(--radius-control)", background: "transparent", color: "var(--text)", cursor: "pointer", fontFamily: "var(--font-mono)", fontSize: 11, fontWeight: 500, letterSpacing: "0.6px", textTransform: "uppercase" }}
             >
               {t("chat.chatAboutThis")}
             </button>
@@ -1551,13 +1553,13 @@ function ExtensionDialog({
           }}
         >
           <div style={{ padding: "10px 16px 12px", borderBottom: "1px solid var(--border)", background: "var(--bg-subtle)" }}>
-            <div style={{ color: "var(--text-dim)", fontFamily: "var(--font-mono)", fontSize: 9.5, fontWeight: 500, letterSpacing: "0.8px", textTransform: "uppercase" }}>
+            <div style={{ color: "var(--text-dim)", fontFamily: "var(--font-mono)", fontSize: 11, fontWeight: 500, letterSpacing: "0.8px", textTransform: "uppercase" }}>
               {t("chat.planApproval")}
             </div>
             <div id={`plan-review-${request.id}`} style={{ marginTop: 2, color: "var(--text)", fontFamily: "var(--font-display)", fontSize: 20, fontWeight: 300, letterSpacing: "-0.2px" }}>
               {request.title}
             </div>
-            <div style={{ marginTop: 5, color: "var(--text-dim)", fontFamily: "var(--font-mono)", fontSize: 10, overflowWrap: "anywhere" }}>
+            <div style={{ marginTop: 5, color: "var(--text-dim)", fontFamily: "var(--font-mono)", fontSize: 11, overflowWrap: "anywhere" }}>
               {request.planFilePath}
             </div>
           </div>
@@ -1578,8 +1580,7 @@ function ExtensionDialog({
                 maxHeight: 150,
                 padding: "9px 10px",
                 border: "1px solid var(--border)",
-                borderRadius: 0,
-                outline: "none",
+                borderRadius: "var(--radius-control)",
                 resize: "vertical",
                 background: "var(--bg)",
                 color: "var(--text)",
@@ -1594,7 +1595,7 @@ function ExtensionDialog({
                 onClick={() => onRespond(request, {
                   value: JSON.stringify({ action: "refine", feedback: planFeedback.trim() }),
                 })}
-                style={{ minHeight: isMobile ? 44 : 28, padding: "0 12px", border: "1px solid var(--border-strong)", borderRadius: 0, background: "transparent", color: "var(--text)", cursor: "pointer", fontFamily: "var(--font-mono)", fontSize: 9.5, fontWeight: 500, letterSpacing: "0.6px", textTransform: "uppercase" }}
+                style={{ minHeight: isMobile ? 44 : 28, padding: "0 12px", border: "1px solid var(--border-strong)", borderRadius: "var(--radius-control)", background: "transparent", color: "var(--text)", cursor: "pointer", fontFamily: "var(--font-mono)", fontSize: 11, fontWeight: 500, letterSpacing: "0.6px", textTransform: "uppercase" }}
               >
                 {t("chat.refinePlan")}
               </button>
@@ -1633,14 +1634,15 @@ function ExtensionDialog({
         style={{
           width: "min(560px, 100%)",
           border: "1px solid var(--border-strong)",
-          borderRadius: 0,
+          borderRadius: "var(--radius-panel)",
+          boxShadow: "var(--shadow-2)",
           background: "var(--bg)",
           overflow: "hidden",
         }}
       >
         <div style={{ padding: "8px 14px", borderBottom: "1px solid var(--border)", background: "var(--bg-subtle)" }}>
-          <div style={{ color: "var(--text)", fontFamily: "var(--font-mono)", fontSize: 10, fontWeight: 500, letterSpacing: "0.8px", textTransform: "uppercase" }}>{request.title}</div>
-          <div style={{ marginTop: 1, color: "var(--text-dim)", fontSize: 10.5, fontFamily: "var(--font-mono)" }}>{t("chat.extensionRequest")}</div>
+          <div style={{ color: "var(--text)", fontFamily: "var(--font-mono)", fontSize: 11, fontWeight: 500, letterSpacing: "0.8px", textTransform: "uppercase" }}>{request.title}</div>
+          <div style={{ marginTop: 1, color: "var(--text-dim)", fontSize: 11, fontFamily: "var(--font-mono)" }}>{t("chat.extensionRequest")}</div>
         </div>
 
         <div style={{ padding: 14 }}>
@@ -1655,8 +1657,9 @@ function ExtensionDialog({
                   onClick={() => onRespond(request, { value: option })}
                   style={{
                     width: "100%",
+                    minHeight: isMobile ? 44 : undefined,
                     padding: "9px 10px",
-                    borderRadius: 0,
+                    borderRadius: "var(--radius-control)",
                     border: "1px solid var(--border)",
                     background: "var(--bg-panel)",
                     color: "var(--text)",
@@ -1682,12 +1685,12 @@ function ExtensionDialog({
               }}
               style={{
                 width: "100%",
+                minHeight: isMobile ? 44 : undefined,
                 padding: "9px 10px",
-                borderRadius: 0,
+                borderRadius: "var(--radius-control)",
                 border: "1px solid var(--border)",
                 background: "var(--bg-subtle)",
                 color: "var(--text)",
-                outline: "none",
                 fontSize: 13,
               }}
             />
@@ -1705,11 +1708,10 @@ function ExtensionDialog({
                 width: "100%",
                 minHeight: 220,
                 padding: 10,
-                borderRadius: 0,
+                borderRadius: "var(--radius-control)",
                 border: "1px solid var(--border)",
                 background: "var(--bg-subtle)",
                 color: "var(--text)",
-                outline: "none",
                 resize: "vertical",
                 fontSize: 13,
                 lineHeight: 1.55,
@@ -1725,13 +1727,13 @@ function ExtensionDialog({
             style={{
               minHeight: isMobile ? 44 : 28,
               padding: "0 12px",
-              borderRadius: 0,
+              borderRadius: "var(--radius-control)",
               border: "1px solid var(--border-strong)",
               background: "transparent",
               color: "var(--text-muted)",
               cursor: "pointer",
               fontFamily: "var(--font-mono)",
-              fontSize: 9.5,
+              fontSize: 11,
               fontWeight: 500,
               letterSpacing: "0.6px",
               textTransform: "uppercase",
@@ -1780,6 +1782,7 @@ function ExtensionCustomPanel({
   onInput: (request: ExtensionCustomRequest, data: string) => void;
 }) {
   const { t } = useI18n();
+  const isMobile = useIsMobile();
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const composingRef = useRef(false);
   const displayLines = normalizeCustomPanelLines(request.lines);
@@ -1812,10 +1815,10 @@ function ExtensionCustomPanel({
           width: "min(920px, 100%)",
           maxHeight: "min(760px, calc(100vh - 40px))",
           border: "1px solid var(--border-strong)",
-          borderRadius: 0,
+          borderRadius: "var(--radius-panel)",
+          boxShadow: "var(--shadow-2)",
           background: "var(--bg)",
           overflow: "hidden",
-          outline: "none",
         }}
       >
         <textarea
@@ -1867,18 +1870,19 @@ function ExtensionCustomPanel({
           }}
         />
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, padding: "5px 10px", borderBottom: "1px solid var(--border)", background: "var(--bg-subtle)" }}>
-           <div style={{ color: "var(--text)", fontFamily: "var(--font-mono)", fontSize: 9.5, fontWeight: 500, letterSpacing: "0.8px", textTransform: "uppercase" }}>{t("chat.extensionPanel")}</div>
+           <div style={{ color: "var(--text)", fontFamily: "var(--font-mono)", fontSize: 11, fontWeight: 500, letterSpacing: "0.8px", textTransform: "uppercase" }}>{t("chat.extensionPanel")}</div>
           <button
             onClick={() => onInput(request, "\x03")}
             style={{
-              padding: "3px 9px",
-              borderRadius: 0,
+              minHeight: isMobile ? 44 : 28,
+              padding: isMobile ? "0 12px" : "3px 9px",
+              borderRadius: "var(--radius-control)",
               border: "1px solid var(--border-strong)",
               background: "transparent",
               color: "var(--text-muted)",
               cursor: "pointer",
               fontFamily: "var(--font-mono)",
-              fontSize: 9.5,
+              fontSize: 11,
               fontWeight: 500,
               letterSpacing: "0.6px",
               textTransform: "uppercase",

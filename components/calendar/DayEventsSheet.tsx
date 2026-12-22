@@ -10,8 +10,10 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { useIsMobile } from "@/hooks/useIsMobile";
-import { formatGermanLongDate, resolveEventColor, type CalendarEvent } from "@/lib/calendar";
+import { formatGermanLongDate, type CalendarEvent } from "@/lib/calendar";
+import { eventChipPalette } from "./calendar-chip";
 import { useCalendarText } from "./useCalendarText";
+import styles from "./calendar.module.css";
 
 /**
  * Alle Termine eines Tages — die Tagesuebersicht.
@@ -40,8 +42,9 @@ import { useCalendarText } from "./useCalendarText";
  * Arbeit, die ein Popup sonst selbst machen muesste. `components/ui/dialog`
  * bringt genau das mit und wird vom Termin-Dialog ohnehin benutzt — ein
  * zweites Popup-Primitiv waere eine zweite Sorte Verhalten im selben
- * Bildschirm. Auf jeder Breite ist es derselbe zentrierte Dialog; nur der
- * Fuss stapelt unter 640 Pixeln.
+ * Bildschirm. Breit ist es ein zentrierter Dialog; unter 640 Pixeln liegt es
+ * als Bottom-Sheet am unteren Rand, mit abgerundeten oberen Ecken, eigener
+ * Kappung (86dvh) und sicherem Abstand fuer die Geraeteleiste.
  *
  * ### Warum der Fokus zurueck zur Tageszelle geht
  *
@@ -81,29 +84,58 @@ export function DayEventsSheet({
     <Dialog open onOpenChange={(open) => { if (!open) onClose(); }}>
       <DialogContent
         showCloseButton={false}
+        aria-modal="true"
         data-cal-day-sheet="true"
-        // Die Zentrierung des Primaerformulars (`top-1/2 left-1/2`
-        // `-translate-*`) bleibt stehen: die Uebersicht ist auf jeder Breite
-        // derselbe zentrierte Dialog, nur mit eigener Breite und Kappung.
-        // Inline gewinnt gegen jede Klasse, deshalb kommen beide von hier.
-        style={{
-          background: "var(--bg-panel)",
-          border: "1px solid var(--border)",
-          borderRadius: 0,
-          color: "var(--text)",
-          maxWidth: 420,
-          width: "calc(100% - 32px)",
-          maxHeight: "calc(100dvh - 32px)",
-          display: "flex",
-          flexDirection: "column",
-          overflow: "hidden",
-          boxShadow: "0 12px 32px -12px #000c",
-        }}
+        data-cal-sheet-layout={compact ? "bottom" : "center"}
+        // Breit zentriert (Klassen des Primaerformulars), schmal ein
+        // Bottom-Sheet: inline gewinnt gegen die zentrierenden Klassen.
+        style={compact
+          ? {
+            position: "fixed",
+            top: "auto",
+            bottom: 0,
+            left: 0,
+            right: 0,
+            // Tailwind v4 setzt `-translate-x-1/2 -translate-y-1/2` ueber die
+            // CSS-Property `translate`; `transform: none` allein laesst das
+            // Bottom-Sheet um 50 % nach links rutschen (D02).
+            transform: "none",
+            translate: "none",
+            background: "var(--bg-panel)",
+            border: "1px solid var(--border-strong)",
+            borderBottom: "none",
+            borderRadius: "16px 16px 0 0",
+            color: "var(--text)",
+            maxWidth: "none",
+            width: "100%",
+            maxHeight: "86dvh",
+            paddingBottom: "calc(16px + env(safe-area-inset-bottom))",
+            display: "flex",
+            flexDirection: "column",
+            overflow: "hidden",
+            boxShadow: "var(--shadow-2)",
+            gap: 12,
+          }
+          : {
+            background: "var(--bg-panel)",
+            border: "1px solid var(--border-strong)",
+            borderRadius: "var(--radius-panel)",
+            color: "var(--text)",
+            maxWidth: 420,
+            width: "calc(100% - 32px)",
+            maxHeight: "calc(100dvh - 32px)",
+            display: "flex",
+            flexDirection: "column",
+            overflow: "hidden",
+            boxShadow: "var(--shadow-2)",
+            gap: 12,
+          }}
         onCloseAutoFocus={(event) => {
           const target = returnFocus.current;
           if (!target) return;
           event.preventDefault();
-          target.focus();
+          returnFocus.current = null;
+          if (target.isConnected !== false) target.focus();
         }}
       >
         <DialogHeader
@@ -121,8 +153,8 @@ export function DayEventsSheet({
           <DialogTitle
             style={{
               fontFamily: "var(--font-display)",
-              fontSize: 18,
-              fontWeight: 300,
+              fontSize: compact ? 22 : 20,
+              fontWeight: 500,
               letterSpacing: "-0.01em",
               color: "var(--text)",
             }}
@@ -161,29 +193,35 @@ export function DayEventsSheet({
             overflowY: "auto",
             overscrollBehavior: "contain",
             border: "1px solid var(--border)",
-            background: "var(--bg)",
+            borderRadius: "var(--radius-control)",
+            background: "var(--bg-panel)",
           }}
         >
-          {events.map((event, index) => (
+          {events.map((event, index) => {
+            const palette = eventChipPalette(event);
+            return (
             <button
               key={event.id}
               type="button"
+              data-cal-sheet-row={event.id}
+              className={styles.sheetRow}
               onClick={() => onSelect(event)}
-              // 44 Pixel: das ist die kleinste Flaeche, die ein Finger
-              // zuverlaessig trifft (dieselbe Zahl wie die Knoepfe der
-              // Seitenleiste in `app/globals.css`).
+              // 44 Pixel ist die kleinste Flaeche, die ein Finger
+              // zuverlaessig trifft; schmal sind die Zeilen 56 px hoch.
               style={{
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "space-between",
                 gap: 10,
-                minHeight: 44,
+                minHeight: compact ? 56 : 48,
                 width: "100%",
-                padding: "6px 10px",
+                boxSizing: "border-box",
+                padding: "8px 12px 8px 10px",
                 // Hairline-Trenner zwischen Zeilen, kein Kasten pro Zeile:
                 // die Liste ist eine Platte, nicht eine Reihe von Karten.
                 border: "none",
                 borderTop: index === 0 ? "none" : "1px solid var(--border)",
+                borderLeft: `3px solid ${palette.bar}`,
                 borderRadius: 0,
                 background: "transparent",
                 color: "var(--text)",
@@ -193,7 +231,7 @@ export function DayEventsSheet({
                 transition: "background-color var(--duration-hover) var(--ease-standard)",
               }}
             >
-              <span style={{ minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", fontSize: 13 }}>
+              <span style={{ minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", fontSize: 14, fontWeight: 500 }}>
                 {event.title}
               </span>
               <span
@@ -203,7 +241,7 @@ export function DayEventsSheet({
                   fontFamily: "var(--font-mono)",
                   fontSize: 10,
                   letterSpacing: "0.4px",
-                  color: event.allDay ? "var(--text-muted)" : resolveEventColor(event),
+                  color: event.allDay ? "var(--text-muted)" : palette.ink,
                 }}
               >
                 {event.allDay
@@ -211,7 +249,8 @@ export function DayEventsSheet({
                   : `${event.start.slice(11, 16)}–${event.end.slice(11, 16)}`}
               </span>
             </button>
-          ))}
+            );
+          })}
         </div>
 
         <DialogFooter
@@ -233,8 +272,8 @@ export function DayEventsSheet({
             style={{
               padding: "0 12px", minHeight: 44, fontSize: 10, fontWeight: 500,
               letterSpacing: "0.5px", textTransform: "uppercase", fontFamily: "var(--font-mono)",
-              borderRadius: 0, cursor: "pointer",
-              border: "1px solid var(--border)", background: "var(--bg-subtle)", color: "var(--text-muted)",
+              borderRadius: "var(--radius-control)", cursor: "pointer",
+              border: "1px solid var(--border-strong)", background: "var(--bg-panel)", color: "var(--text-muted)",
             }}
           >
             {t("calendar.close")}

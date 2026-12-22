@@ -318,10 +318,10 @@ test("auf dem Telefon steht der System-Badge vor den Werkzeugen", async () => {
 
   const badgeSlot = container.querySelector('[data-testid="topbar-system-badge"]');
   assert.ok(badgeSlot, "der System-Badge fehlt");
-  // `order: -1` setzt den Badge in der Flex-Zeile direkt hinter den
-  // Menue-Knopf (`order: -2`); die Leiste selbst bleibt in DOM-Reihenfolge und
-  // Desktop-Layout unberuehrt.
-  assert.equal(badgeSlot.style.order, "-1", "der Badge steht auf dem Telefon nicht vorn");
+  // Mobil sitzt der Badge in der zweiten Topbar-Zeile (`order: 10`), die
+  // Session-Statistik direkt daneben (`order: 11`); die sechs Werkzeuge
+  // bleiben darueber in Original-Reihenfolge.
+  assert.equal(badgeSlot.style.order, "10", "der Badge steht auf dem Telefon in Zeile 2");
   // Decision B: die Session-Werkzeuge (inkl. Terminal) liegen im "⋯"-Menue,
   // nicht mehr inline. Das Menue ist auf dem Telefon ein Sheet.
   const toolsTrigger = container.querySelector('[aria-label="Session tools"]');
@@ -374,22 +374,28 @@ test("the mobile nav toggle stays the first item in the top bar and in the rail 
   assert.match(mobileBar.style.boxShadow, /inset 0 -1px 0/, "die untere Kante liegt als Inset-Schatten im Streifen");
   const mobileToggle = mobileBar.firstElementChild;
   // Decision A: the first top-bar item on mobile is the 3x3-grid toggle,
-  // not the sidebar drawer. Nothing may sort itself in front of it: with
-  // `order: -1` on the badge and no order here, the badge took slot 0.
+  // not the sidebar drawer. Die Zwei-Zeilen-Leiste sortiert die Telemetrie
+  // per `order: 10` in Zeile 2; in Zeile 1 bleibt der Toggle das erste Element.
   assert.match(
     mobileToggle.getAttribute("aria-label") ?? "",
     /Navigation|navigation/i,
     "the mobile nav toggle is not the first top-bar item",
   );
   assert.equal(mobileToggle.getAttribute("aria-expanded"), "false", "the grid starts closed");
-  assert.equal(mobileToggle.style.order, "-2", "the toggle must sort before the badge on mobile");
+  assert.equal(mobileToggle.getAttribute("data-mobile-nav-trigger"), "true");
+  assert.equal(mobileToggle.style.order, "", "the toggle stays in DOM order without negative sorting");
   assert.equal(mobileToggle.style.width, "44px", "the grid trigger is 44px wide on mobile");
   assert.equal(mobileToggle.style.height, "44px", "the grid trigger is 44px high on mobile");
   assert.equal(mobile.container.querySelectorAll("nav.app-rail").length, 1, "the single rail stays mounted");
   assert.equal(
     mobile.container.querySelector('[data-testid="topbar-system-badge"]').style.order,
-    "-1",
-    "the badge belongs directly behind the toggle on mobile",
+    "10",
+    "the badge belongs to the second top-bar row on mobile",
+  );
+  assert.equal(
+    mobile.container.querySelector('[data-testid="topbar-row-break"]').style.order,
+    "9",
+    "the row break sorts between row 1 and row 2",
   );
   // The grid is not in the DOM while closed.
   assert.equal(

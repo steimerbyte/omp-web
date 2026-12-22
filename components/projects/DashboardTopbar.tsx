@@ -58,24 +58,15 @@ export function DashboardTopbar({
         alignItems: "center",
         gap: 14,
         rowGap: 10,
-        padding: "18px 24px 14px",
+        padding: "16px 20px 12px",
         borderBottom: "1px solid var(--border)",
+        background: "var(--bg-panel)",
         flexWrap: "wrap",
+        flexShrink: 0,
       }}
     >
       <div style={{ minWidth: 0 }}>
-        <h1
-          style={{
-            margin: 0,
-            fontFamily: "var(--font-display)",
-            fontSize: 22,
-            fontWeight: 300,
-            lineHeight: 1.1,
-            color: "var(--text)",
-          }}
-        >
-          {t("projects.title")}
-        </h1>
+        <h1 className="atelier-page-title">{t("projects.title")}</h1>
         {loading ? (
           // Wrapped in an inline-flex span on purpose: a bare block-level
           // placeholder collapses the line box and the header loses height, so
@@ -84,7 +75,7 @@ export function DashboardTopbar({
             style={{
               display: "inline-flex",
               alignItems: "center",
-              minHeight: 14,
+              minHeight: 15,
               marginTop: 4,
             }}
           >
@@ -92,18 +83,8 @@ export function DashboardTopbar({
           </span>
         ) : (
           <span
-            className="os-num"
-            style={{
-              display: "inline-block",
-              marginTop: 4,
-              lineHeight: "14px",
-              fontFamily: "var(--font-mono)",
-              fontSize: 10,
-              fontWeight: 500,
-              letterSpacing: "0.8px",
-              textTransform: "uppercase",
-              color: "var(--text-muted)",
-            }}
+            className="atelier-kicker os-num"
+            style={{ display: "inline-block", marginTop: 4 }}
           >
             {t("projects.subtitle", { count: projectCount, chats: chatCount })}
           </span>
@@ -125,47 +106,47 @@ export function DashboardTopbar({
           onChange={(event) => onQueryChange(event.target.value)}
           placeholder={t("projects.search")}
           aria-label={t("projects.search")}
-          className="max-[900px]:min-h-[44px]"
+          className="max-sm:min-h-[44px]"
           style={{
             flex: "0 1 220px",
             minWidth: 150,
             maxWidth: "100%",
-            height: 32,
+            height: 34,
             padding: "0 10px",
-            fontSize: 12,
-            fontFamily: "var(--font-mono)",
+            fontSize: 13,
+            fontFamily: "var(--font-body)",
             color: "var(--text)",
-            background: "var(--user-bg)",
-            border: "1px solid var(--border)",
-            borderRadius: 0,
-            boxShadow: "inset 0 1px 2px rgba(0, 0, 0, 0.5)",
-            outline: "none",
-          }}
-          onFocus={(event) => {
-            // OpenScale focus: a 1px white ring with 2px offset, never a glow.
-            event.currentTarget.style.outline = "1px solid var(--text)";
-            event.currentTarget.style.outlineOffset = "2px";
-          }}
-          onBlur={(event) => {
-            event.currentTarget.style.outline = "none";
-            event.currentTarget.style.outlineOffset = "0px";
+            background: "var(--bg)",
+            border: "1px solid var(--border-strong)",
+            borderRadius: "var(--radius-control)",
           }}
         />
 
         {canCreate ? (
           <Pressable
             onClick={onNewProject}
-            className="os-btn-primary max-[900px]:min-h-[44px]"
+            className="max-sm:min-h-[44px]"
             style={{
-              height: 32,
-              padding: "0 16px",
-              gap: 7,
-              fontSize: 13,
-              letterSpacing: "-0.16px",
+              display: "inline-flex",
+              alignItems: "center",
+              justifyContent: "center",
+              height: 34,
+              padding: "0 14px",
+              gap: 6,
+              fontSize: 12.5,
+              fontWeight: 600,
+              fontFamily: "var(--font-body)",
+              letterSpacing: "0.01em",
               flexShrink: 0,
+              whiteSpace: "nowrap",
+              border: "1px solid var(--accent)",
+              background: "var(--accent)",
+              color: "var(--accent-fg)",
+              borderRadius: "var(--radius-control)",
+              cursor: "pointer",
             }}
           >
-            <Plus size={13} strokeWidth={2.5} />
+            <Plus size={14} strokeWidth={2.5} aria-hidden="true" />
             {t("projects.new")}
           </Pressable>
         ) : null}

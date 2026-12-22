@@ -97,7 +97,7 @@ export default function LoginPage() {
       });
       if (!response.ok) {
         const data = await response.json().catch(() => null) as { error?: string } | null;
-        setError(data?.error ?? `HTTP ${response.status}`);
+        setError(data?.error ?? `Anmeldung fehlgeschlagen (HTTP ${response.status}).`);
         setRejected((count) => count + 1);
         return;
       }
@@ -112,7 +112,7 @@ export default function LoginPage() {
 
   return (
     <AnimationProvider>
-      <main className={`${styles.page} dot-field`}>
+      <main className={`${styles.page} dot-field`} lang="de">
         {/* Ein Wafer pro Seite, hinter der Platte; `translate`/`rotate` stehen
             getrennt von `transform`, damit die 26-s-Atmung des Utils ihre
             eigene Achse behaelt. */}
@@ -123,16 +123,16 @@ export default function LoginPage() {
           <header className={styles.top}>
             <OmpWordmark
               markSize={18}
-              labelStyle={{ fontFamily: "var(--font-display)", fontSize: 15, fontWeight: 300, letterSpacing: "2px" }}
+              labelStyle={{ fontFamily: "var(--font-serif)", fontSize: 18, fontWeight: 400, letterSpacing: "0.01em" }}
             />
             <span className={styles.topMeta}>Local · No telemetry</span>
           </header>
 
           <div className={styles.hero}>
-            <p className="os-eyebrow">Single operator instance</p>
-            <h1 className={styles.title}>Welcome back</h1>
+            <p className={`os-eyebrow ${styles.eyebrow}`}>Single operator instance</p>
+            <h1 className={styles.title}>Willkommen zurück</h1>
             <p className={styles.lead}>
-              omp-web is locked. Sign in with the configured username and password.
+              omp-web ist gesperrt. Melden Sie sich mit dem konfigurierten Benutzernamen und Passwort an.
             </p>
           </div>
 
@@ -144,7 +144,7 @@ export default function LoginPage() {
           <div className={`${styles.plateFrame} os-corner-ticks`}>
             <div className={`${styles.card} ${styles.scanline}`}>
               <div className={`os-plate-strip ${styles.strip}`}>
-                <span className="os-eyebrow">Secure access</span>
+                <span className={`os-eyebrow ${styles.eyebrow}`}>Sicherer Zugang</span>
                 <span className={styles.stripStatus} aria-hidden="true">
                   <span className="os-live-dot" />
                 </span>
@@ -158,7 +158,7 @@ export default function LoginPage() {
                   }}
                 >
                   <label className={styles.field}>
-                    <span>Username</span>
+                    <span>Benutzername</span>
                     <div className={styles.fieldGroup}>
                       <input
                         className={styles.input}
@@ -175,7 +175,7 @@ export default function LoginPage() {
                   </label>
 
                   <label className={styles.field}>
-                    <span>Password</span>
+                    <span>Passwort</span>
                     <div className={styles.control}>
                       <input
                         ref={inputRef}
@@ -189,7 +189,7 @@ export default function LoginPage() {
                       <button
                         type="button"
                         className={styles.reveal}
-                        aria-label={revealed ? "Hide password" : "Show password"}
+                        aria-label={revealed ? "Passwort ausblenden" : "Passwort anzeigen"}
                         aria-pressed={revealed}
                         onClick={() => {
                           setRevealed((current) => !current);
@@ -201,7 +201,7 @@ export default function LoginPage() {
                           focusPassword();
                         }}
                       >
-                        {revealed ? "Hide" : "Show"}
+                        {revealed ? "Ausblenden" : "Anzeigen"}
                       </button>
                     </div>
                   </label>
@@ -213,27 +213,23 @@ export default function LoginPage() {
                   <button
                     type="submit"
                     key={rejected}
-                    className={
-                      error
-                        ? `os-btn-primary ${styles.primary} ${styles.rejected}`
-                        : `os-btn-primary ${styles.primary}`
-                    }
+                    className={error ? `${styles.primary} ${styles.rejected}` : styles.primary}
                     disabled={busy || username.length === 0 || password.length === 0}
                   >
-                    {busy ? "Signing in…" : "Sign in"}
+                    {busy ? "Anmeldung läuft…" : "Anmelden"}
                   </button>
                 </form>
 
                 <p className={styles.aside}>
-                  <Link href="/recover">Forgot password?</Link>
+                  <Link href="/recover">Passwort vergessen?</Link>
                 </p>
               </div>
             </div>
           </div>
 
           <footer className={styles.foot}>
-            <span>Single operator instance</span>
-            <span>No telemetry · local sessions only</span>
+            <span>Einzelplatzinstanz</span>
+            <span>Keine Telemetrie · nur lokale Sitzungen</span>
           </footer>
         </div>
       </main>

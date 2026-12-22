@@ -42,7 +42,7 @@ function announceRecoveryCode(code: string, expiresAt: number): void {
 
 export async function POST(req: Request) {
   if (!hasJsonContentType(req)) {
-    return NextResponse.json({ error: "Expected a JSON body" }, { status: 415 });
+    return NextResponse.json({ error: "JSON-Body erwartet." }, { status: 415 });
   }
 
   let body: { action?: unknown; code?: unknown; password?: unknown };
@@ -58,15 +58,15 @@ export async function POST(req: Request) {
     if (error instanceof RequestBodyTooLargeError) {
       return NextResponse.json(CREDENTIAL_BODY_TOO_LARGE, { status: 413 });
     }
-    return NextResponse.json({ error: "Expected a JSON body" }, { status: 400 });
+    return NextResponse.json({ error: "JSON-Body erwartet." }, { status: 400 });
   }
 
   const status = getWebAccessStatus();
   if (status.managedByEnvironment) {
     return NextResponse.json({
-      error: "Password access is configured by the deployment through OMP_WEB_PASSWORD"
-        + " (the unit environment or the secrets file at OMP_WEB_SECRETS_FILE), which omp-web cannot reset."
-        + " Change it on the server and restart it.",
+      error: "Der Passwortzugang wird von der Bereitstellung über OMP_WEB_PASSWORD konfiguriert"
+        + " (die Unit-Umgebung oder die Geheimnisdatei unter OMP_WEB_SECRETS_FILE); omp-web kann ihn nicht zurücksetzen."
+        + " Ändern Sie ihn auf dem Server und starten Sie den Dienst neu.",
     }, { status: 409 });
   }
   // A credential file that cannot be parsed cannot hold a recovery code either,
@@ -74,13 +74,13 @@ export async function POST(req: Request) {
   // whose password nobody can verify. That case needs a shell on the machine.
   if (status.unreadable) {
     return NextResponse.json({
-      error: `The credential file at ${status.file} could not be read.`
-        + " Run `omp-web --reset-password` on the server to replace it.",
+      error: `Die Zugangsdatei unter ${status.file} konnte nicht gelesen werden.`
+        + " Führen Sie `omp-web --reset-password` auf dem Server aus, um sie zu ersetzen.",
     }, { status: 409 });
   }
   if (!status.stored) {
     return NextResponse.json(
-      { error: "No password is configured, so there is nothing to recover." },
+      { error: "Es ist kein Passwort konfiguriert, es gibt also nichts wiederherzustellen." },
       { status: 409 },
     );
   }
@@ -91,8 +91,9 @@ export async function POST(req: Request) {
       const minutes = Math.ceil(issued.retryAfterMs / 60_000);
       return NextResponse.json(
         {
-          error: "A recovery code is already pending on the server console and stays valid for about"
-            + ` ${minutes} more minute(s). Read that one, or run \`omp-web --reset-password\` on the server.`,
+          error: "Auf der Serverkonsole ist bereits ein Wiederherstellungscode offen und noch etwa"
+            + ` ${minutes} ${minutes === 1 ? "Minute" : "Minuten"} gültig. Lesen Sie diesen Code,`
+            + " oder führen Sie `omp-web --reset-password` auf dem Server aus.",
         },
         { status: 429, headers: { "Retry-After": String(Math.ceil(issued.retryAfterMs / 1000)) } },
       );
@@ -115,17 +116,18 @@ export async function POST(req: Request) {
       case "invalid-code":
         return NextResponse.json({
           error: result.remainingAttempts > 0
-            ? `That recovery code is not valid. ${result.remainingAttempts} attempt(s) left before it is discarded.`
-            : "That recovery code is not valid, and it has now been discarded. Request a new one.",
+            ? `Dieser Wiederherstellungscode ist ungültig. ${result.remainingAttempts}`
+              + ` ${result.remainingAttempts === 1 ? "Versuch bleibt" : "Versuche bleiben"}, bevor er verworfen wird.`
+            : "Dieser Wiederherstellungscode ist ungültig und wurde jetzt verworfen. Fordern Sie einen neuen an.",
         }, { status: 403 });
       case "expired":
-        return NextResponse.json({ error: "That recovery code has expired. Request a new one." }, { status: 403 });
+        return NextResponse.json({ error: "Dieser Wiederherstellungscode ist abgelaufen. Fordern Sie einen neuen an." }, { status: 403 });
       case "too-many-attempts":
-        return NextResponse.json({ error: "Too many attempts. Request a new recovery code." }, { status: 429 });
+        return NextResponse.json({ error: "Zu viele Versuche. Fordern Sie einen neuen Wiederherstellungscode an." }, { status: 429 });
       case "no-code":
-        return NextResponse.json({ error: "No recovery code is pending. Request one first." }, { status: 409 });
+        return NextResponse.json({ error: "Es ist kein Wiederherstellungscode offen. Fordern Sie zuerst einen an." }, { status: 409 });
     }
   }
 
-  return NextResponse.json({ error: "Unknown action" }, { status: 400 });
+  return NextResponse.json({ error: "Unbekannte Aktion." }, { status: 400 });
 }

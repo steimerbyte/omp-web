@@ -175,14 +175,15 @@ async function fireChange(input, value) {
 test("der erste Render bietet Code-Eingabe und deaktiviertes Absenden", () => {
   const html = renderToStaticMarkup(React.createElement(RecoverPage));
 
-  assert.match(html, /Recover access/);
+  assert.match(html, /Zugang wiederherstellen/);
+  assert.match(html, /lang="de"/);
   assert.match(html, /XXXX-XXXX-XXXX/, "das Code-Feld fehlt");
-  assert.match(html, /New password/);
-  assert.match(html, /Confirm password/);
+  assert.match(html, /Neues Passwort/);
+  assert.match(html, /Passwort bestätigen/);
   // Ohne Code ist der Absende-Knopf deaktiviert — sonst waere der erste Klick
   // ein Request mit leerem Code.
-  assert.match(html, /<button[^>]*disabled=""[^>]*>Set new password<\/button>/);
-  assert.doesNotMatch(html, /The password was changed/, "der Erfolgsschritt darf nicht vorab erscheinen");
+  assert.match(html, /<button[^>]*disabled=""[^>]*>Neues Passwort setzen<\/button>/);
+  assert.doesNotMatch(html, /Das Passwort wurde geändert/, "der Erfolgsschritt darf nicht vorab erscheinen");
 });
 
 // -------------------------------------------------------------- gemountet --
@@ -191,29 +192,29 @@ test("der Knopf fordert einen Code an und zeigt den Hinweis", async () => {
   const calls = installFetch([{ ok: true, expiresAt: Date.UTC(2026, 0, 1, 12, 0, 0) }]);
   const { container, unmount } = await mount();
 
-  const button = [...container.querySelectorAll("button")].find((entry) => /recovery code/.test(entry.textContent));
+  const button = [...container.querySelectorAll("button")].find((entry) => /Wiederherstellungscode/.test(entry.textContent));
   assert.ok(button, "der Anfordern-Knopf fehlt");
   await act(async () => {
     button.click();
   });
 
   assert.deepEqual(calls, [{ url: "/api/web-access/recovery", body: { action: "request" } }]);
-  assert.match(container.textContent, /A code was printed on the server console/);
-  assert.match(container.textContent, /Send another code/);
+  assert.match(container.textContent, /Ein Wiederherstellungscode wurde auf der Serverkonsole ausgegeben/);
+  assert.match(container.textContent, /Weiteren Code senden/);
   await unmount();
 });
 
 test("ein Fehler der Route wird angezeigt, nicht verschluckt", async () => {
-  installFetch([{ ok: false, status: 429, error: "Too many requests" }]);
+  installFetch([{ ok: false, status: 429, error: "Zu viele Anfragen" }]);
   const { container, unmount } = await mount();
 
-  const button = [...container.querySelectorAll("button")].find((entry) => /recovery code/.test(entry.textContent));
+  const button = [...container.querySelectorAll("button")].find((entry) => /Wiederherstellungscode/.test(entry.textContent));
   await act(async () => {
     button.click();
   });
 
-  assert.match(container.textContent, /Too many requests/);
-  assert.match(container.textContent, /Print a recovery code/, "der Knopf bleibt im Ausgangszustand");
+  assert.match(container.textContent, /Zu viele Anfragen/);
+  assert.match(container.textContent, /Wiederherstellungscode drucken/, "der Knopf bleibt im Ausgangszustand");
   await unmount();
 });
 
@@ -221,7 +222,7 @@ test("der Anfordern-Knopf ist der einzige Weg zu einer Anfrage", async () => {
   const calls = installFetch([{ ok: true }, { ok: true }]);
   const { container, unmount } = await mount();
 
-  const request = [...container.querySelectorAll("button")].find((entry) => /recovery code/.test(entry.textContent));
+  const request = [...container.querySelectorAll("button")].find((entry) => /Wiederherstellungscode/.test(entry.textContent));
   await act(async () => {
     request.click();
   });
@@ -229,7 +230,7 @@ test("der Anfordern-Knopf ist der einzige Weg zu einer Anfrage", async () => {
   assert.deepEqual(calls[0], { url: "/api/web-access/recovery", body: { action: "request" } });
   // Der Absende-Knopf bleibt ohne Code und Passwort deaktiviert: der Erfolg
   // kann nicht durch einen Klick auf einem leeren Formular entstehen.
-  const submit = [...container.querySelectorAll("button")].find((entry) => /Set new password/.test(entry.textContent));
+  const submit = [...container.querySelectorAll("button")].find((entry) => /Neues Passwort setzen/.test(entry.textContent));
   assert.equal(submit.disabled, true);
   await act(async () => {
     submit.click();
@@ -247,7 +248,7 @@ test("ein vollstaendiger Ablauf setzt das Passwort und zeigt den Erfolgsschritt"
   await fireChange(inputs[1], "eins-zwei-drei");
   await fireChange(inputs[2], "eins-zwei-drei");
 
-  const submit = [...container.querySelectorAll("button")].find((entry) => /Set new password/.test(entry.textContent));
+  const submit = [...container.querySelectorAll("button")].find((entry) => /Neues Passwort setzen/.test(entry.textContent));
   assert.equal(submit.disabled, false, "mit Code und zwei gleichen Passwoertern muss der Knopf aktiv sein");
 
   await act(async () => {
@@ -258,8 +259,8 @@ test("ein vollstaendiger Ablauf setzt das Passwort und zeigt den Erfolgsschritt"
     url: "/api/web-access/recovery",
     body: { action: "complete", code: "ABCD-EFGH-IJKL", password: "eins-zwei-drei" },
   });
-  assert.match(container.textContent, /The password was changed/);
-  assert.match(container.textContent, /Back to omp-web/);
+  assert.match(container.textContent, /Das Passwort wurde geändert/);
+  assert.match(container.textContent, /Zurück zu omp-web/);
   await unmount();
 });
 
@@ -272,7 +273,7 @@ test("ungleiche Passwoerter lassen den Knopf gesperrt", async () => {
   await fireChange(inputs[1], "eins-zwei-drei");
   await fireChange(inputs[2], "eins-zwei-drei-vier");
 
-  const submit = [...container.querySelectorAll("button")].find((entry) => /Set new password/.test(entry.textContent));
+  const submit = [...container.querySelectorAll("button")].find((entry) => /Neues Passwort setzen/.test(entry.textContent));
   assert.equal(submit.disabled, true);
   assert.equal(calls.length, 0);
   await unmount();
@@ -281,7 +282,7 @@ test("ungleiche Passwoerter lassen den Knopf gesperrt", async () => {
 test("ein abgelehnter Code zeigt die Meldung der Route", async () => {
   // Der Server kann den Code ablehnen, auch wenn das Formular ihn fuer
   // vollstaendig haelt — abgelaufen, schon benutzt, falsch.
-  const calls = installFetch([{ ok: false, status: 400, error: "The recovery code has expired." }]);
+  const calls = installFetch([{ ok: false, status: 400, error: "Dieser Wiederherstellungscode ist abgelaufen. Fordern Sie einen neuen an." }]);
   const { container, unmount } = await mount();
 
   const inputs = [...container.querySelectorAll("input")];
@@ -289,13 +290,13 @@ test("ein abgelehnter Code zeigt die Meldung der Route", async () => {
   await fireChange(inputs[1], "eins-zwei-drei");
   await fireChange(inputs[2], "eins-zwei-drei");
 
-  const submit = [...container.querySelectorAll("button")].find((entry) => /Set new password/.test(entry.textContent));
+  const submit = [...container.querySelectorAll("button")].find((entry) => /Neues Passwort setzen/.test(entry.textContent));
   await act(async () => {
     submit.click();
   });
 
   assert.equal(calls.at(-1).body.action, "complete");
-  assert.match(container.textContent, /The recovery code has expired/);
-  assert.doesNotMatch(container.textContent, /The password was changed/);
+  assert.match(container.textContent, /Dieser Wiederherstellungscode ist abgelaufen/);
+  assert.doesNotMatch(container.textContent, /Das Passwort wurde geändert/);
   await unmount();
 });

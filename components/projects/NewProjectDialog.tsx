@@ -66,60 +66,75 @@ export function NewProjectDialog({
         showCloseButton={false}
         aria-modal="true"
         aria-label={t("projects.new")}
-        className="os-corner-ticks"
         overlayClassName="supports-backdrop-filter:backdrop-blur-none"
         overlayStyle={{ background: "color-mix(in srgb, var(--bg) 78%, transparent)" }}
         style={{
           width: "100%",
-          maxWidth: 430,
-          borderRadius: 0,
-          border: "1px solid var(--border)",
+          maxWidth: 440,
+          maxHeight: "calc(100dvh - 32px)",
+          borderRadius: "var(--radius-panel)",
+          border: "1px solid var(--border-strong)",
           background: "var(--bg-panel)",
+          color: "var(--text)",
           padding: 0,
           display: "flex",
           flexDirection: "column",
-          boxShadow: "0 12px 32px -12px #000c",
+          overflow: "hidden",
+          boxShadow: "var(--shadow-2)",
         }}
       >
-        <div className="os-plate-strip" style={{ height: 38, padding: "0 20px", flexShrink: 0 }}>
+        <div style={{ padding: "20px 20px 0", flexShrink: 0 }}>
           <h2
             style={{
               margin: 0,
-              font: "inherit",
-              letterSpacing: "inherit",
-              textTransform: "inherit",
-              color: "inherit",
+              fontFamily: "var(--font-serif)",
+              fontSize: 20,
+              fontWeight: 500,
+              lineHeight: 1.2,
+              color: "var(--text)",
             }}
           >
             {t("projects.new")}
           </h2>
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: 14, padding: "16px 20px 20px" }}>
-          <div style={{ fontSize: 12, lineHeight: 1.5, color: "var(--text-muted)" }}>
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            gap: 14,
+            padding: "12px 20px 20px",
+            minHeight: 0,
+            overflowY: "auto",
+          }}
+        >
+          <div style={{ fontSize: 12.5, lineHeight: 1.6, color: "var(--text-muted)" }}>
             {t("projects.create.lede")}{" "}
             <code
               style={{
                 fontFamily: "var(--font-mono)",
+                fontSize: 11.5,
                 color: "var(--text)",
                 background: "var(--bg-subtle)",
-                padding: "1px 4px",
+                padding: "1px 5px",
+                borderRadius: 4,
+                overflowWrap: "anywhere",
               }}
             >
               {home}/workspace/
             </code>
           </div>
 
-          <div style={{ display: "flex", flexDirection: "column", gap: 5 }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
             <label
               htmlFor="omp-project-name"
               style={{
                 fontFamily: "var(--font-mono)",
-                fontSize: 10,
-                fontWeight: 500,
-                letterSpacing: "0.6px",
+                fontSize: 11,
+                fontWeight: 600,
+                letterSpacing: "0.06em",
                 textTransform: "uppercase",
-                color: "var(--text-dim)",
+                color: "var(--text-muted)",
               }}
             >
               {t("projects.create.name")}
@@ -128,34 +143,24 @@ export function NewProjectDialog({
               id="omp-project-name"
               value={name}
               autoFocus
-              className="max-[900px]:min-h-[44px]"
+              className="max-sm:min-h-[44px]"
               onChange={(event) => setName(event.target.value)}
               placeholder={t("projects.create.namePlaceholder")}
               style={{
-                height: isMobile ? 44 : 32,
+                height: isMobile ? 44 : 36,
                 padding: "0 10px",
                 fontSize: 13,
                 fontFamily: "var(--font-mono)",
                 color: "var(--text)",
-                background: "var(--user-bg)",
-                border: `1px solid ${invalid ? "var(--danger)" : "var(--border)"}`,
-                borderRadius: 0,
-                boxShadow: "inset 0 1px 2px rgba(0, 0, 0, 0.5)",
-                outline: "none",
-              }}
-              onFocus={(event) => {
-                event.currentTarget.style.outline = "1px solid var(--text)";
-                event.currentTarget.style.outlineOffset = "2px";
-              }}
-              onBlur={(event) => {
-                event.currentTarget.style.outline = "none";
-                event.currentTarget.style.outlineOffset = "0px";
+                background: "var(--bg)",
+                border: `1px solid ${invalid ? "var(--danger)" : "var(--border-strong)"}`,
+                borderRadius: "var(--radius-control)",
               }}
             />
             {invalid ? (
-              <span style={{ fontSize: 11, color: "var(--danger)" }}>{t("projects.create.nameInvalid")}</span>
+              <span style={{ fontSize: 11.5, color: "var(--danger)" }}>{t("projects.create.nameInvalid")}</span>
             ) : (
-              <span style={{ fontSize: 11, color: "var(--text-dim)" }}>{t("projects.create.nameHelp")}</span>
+              <span style={{ fontSize: 11.5, color: "var(--text-muted)" }}>{t("projects.create.nameHelp")}</span>
             )}
           </div>
 
@@ -163,11 +168,11 @@ export function NewProjectDialog({
             <span
               style={{
                 fontFamily: "var(--font-mono)",
-                fontSize: 10,
-                fontWeight: 500,
-                letterSpacing: "0.6px",
+                fontSize: 11,
+                fontWeight: 600,
+                letterSpacing: "0.06em",
                 textTransform: "uppercase",
-                color: "var(--text-dim)",
+                color: "var(--text-muted)",
               }}
             >
               {t("projects.create.priority")}
@@ -180,23 +185,22 @@ export function NewProjectDialog({
                   <Pressable
                     key={id}
                     onClick={() => setPriority(id)}
-                    className="max-[900px]:min-h-[44px]"
+                    className="max-sm:min-h-[44px]"
                     style={{
                       display: "inline-flex",
                       alignItems: "center",
-                      height: 28,
-                      padding: "0 10px",
+                      height: 30,
+                      padding: "0 11px",
                       fontFamily: "var(--font-mono)",
-                      fontSize: 10,
-                      fontWeight: 500,
-                      letterSpacing: "0.6px",
+                      fontSize: 11,
+                      fontWeight: selected ? 600 : 500,
+                      letterSpacing: "0.05em",
                       textTransform: "uppercase",
-                      borderRadius: 0,
+                      borderRadius: 999,
                       cursor: "pointer",
-                      border: `1px solid ${selected ? "var(--border-strong)" : "var(--border)"}`,
-                      background: selected ? "rgba(237, 237, 237, 0.06)" : "transparent",
-                      boxShadow: selected ? "inset 0 2px 0 var(--accent)" : "none",
-                      color: selected ? "var(--text)" : "var(--text-muted)",
+                      border: `1px solid ${selected ? "var(--accent)" : "var(--border-strong)"}`,
+                      background: selected ? "var(--accent-soft)" : "var(--bg-panel)",
+                      color: selected ? "var(--accent-text)" : "var(--text-muted)",
                     }}
                   >
                     {def?.name ?? id}
@@ -207,12 +211,12 @@ export function NewProjectDialog({
           </div>
 
           <label
-            className="max-[900px]:min-h-[44px]"
+            className="max-sm:min-h-[44px]"
             style={{
               display: "flex",
               alignItems: "center",
               gap: 8,
-              fontSize: 12,
+              fontSize: 12.5,
               color: "var(--text-muted)",
               cursor: "pointer",
             }}
@@ -221,20 +225,20 @@ export function NewProjectDialog({
               type="checkbox"
               checked={initGit}
               onChange={(event) => setInitGit(event.target.checked)}
-              style={{ accentColor: "var(--accent)", width: isMobile ? 20 : 14, height: isMobile ? 20 : 14 }}
+              style={{ accentColor: "var(--accent)", width: isMobile ? 20 : 16, height: isMobile ? 20 : 16 }}
             />
             {t("projects.create.initGit")}
           </label>
 
           <div
             style={{
-              fontSize: 11,
+              fontSize: 11.5,
               lineHeight: 1.6,
               color: "var(--text-muted)",
               background: "var(--bg-subtle)",
               border: "1px solid var(--border)",
-              borderRadius: 0,
-              padding: "9px 11px",
+              borderRadius: "var(--radius-control)",
+              padding: "10px 12px",
             }}
           >
             {t("projects.create.deleteNote")}
@@ -244,15 +248,19 @@ export function NewProjectDialog({
             <Pressable
               onClick={onCancel}
               disabled={busy}
-              className="max-[900px]:min-h-[44px]"
+              className="max-sm:min-h-[44px]"
               style={{
-                height: 32,
+                display: "inline-flex",
+                alignItems: "center",
+                justifyContent: "center",
+                height: 34,
                 padding: "0 14px",
-                fontSize: 13,
-                borderRadius: 0,
+                fontSize: 12.5,
+                fontWeight: 500,
+                borderRadius: "var(--radius-control)",
                 cursor: busy ? "default" : "pointer",
-                border: "1px solid var(--border)",
-                background: "transparent",
+                border: "1px solid var(--border-strong)",
+                background: "var(--bg-panel)",
                 color: "var(--text-muted)",
                 fontFamily: "var(--font-body)",
                 opacity: busy ? 0.6 : 1,
@@ -263,13 +271,21 @@ export function NewProjectDialog({
             <Pressable
               onClick={() => onSubmit({ name: trimmed, priority, initGit })}
               disabled={!canSubmit}
-              className="os-btn-primary max-[900px]:min-h-[44px]"
+              className="max-sm:min-h-[44px]"
               style={{
-                height: 32,
-                padding: "0 16px",
-                fontSize: 13,
-                letterSpacing: "-0.16px",
+                display: "inline-flex",
+                alignItems: "center",
+                justifyContent: "center",
+                height: 34,
+                padding: "0 14px",
+                fontSize: 12.5,
+                fontWeight: 600,
+                borderRadius: "var(--radius-control)",
                 cursor: canSubmit ? "pointer" : "default",
+                border: "1px solid var(--accent)",
+                background: "var(--accent)",
+                color: "var(--accent-fg)",
+                fontFamily: "var(--font-body)",
                 opacity: canSubmit ? 1 : 0.5,
               }}
             >

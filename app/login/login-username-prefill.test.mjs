@@ -98,7 +98,7 @@ globalThis.fetch = async (url, init) => {
   return {
     ok: false,
     status: 401,
-    json: async () => ({ error: "Sign-in failed. Check the password and try again." }),
+    json: async () => ({ error: "Anmeldung fehlgeschlagen. Prüfen Sie das Passwort und versuchen Sie es erneut." }),
   };
 };
 
@@ -162,7 +162,7 @@ test.after(async () => {
 /** Das Benutzername-Feld anhand seines Labels, nicht anhand seiner Position. */
 function usernameInput(container) {
   const labels = [...container.querySelectorAll("label")];
-  const label = labels.find((candidate) => /username/i.test(candidate.textContent ?? ""));
+  const label = labels.find((candidate) => /benutzername/i.test(candidate.textContent ?? ""));
   const input = label?.querySelector("input");
   assert.ok(input, `kein Benutzername-Feld gefunden; labels=${JSON.stringify(labels.map((l) => l.textContent))}`);
   return input;
@@ -270,5 +270,5 @@ test("Ein abgelehnter Versuch zeigt weiter die Fehlermeldung", async () => {
   await type(container.querySelector('input[type="password"]'), "wrong");
   await submit(container);
   const alert = container.querySelector('[role="alert"]');
-  assert.match(alert?.textContent ?? "", /Sign-in failed/);
+  assert.match(alert?.textContent ?? "", /Anmeldung fehlgeschlagen/);
 });

@@ -314,3 +314,27 @@ test("globals.css: 72-px-Rail, kein z-index, Label ohne text-transform: uppercas
 
   assert.match(css, /@media \(max-width: 640px\) \{\s*\.app-rail \{\s*display: none;/);
 });
+
+test("Atelier-Rail: Terrakotta-Aktivkante, Mono-Label, Trefferflaeche >= 44 px, Tokens", () => {
+  const css = readFileSync(new URL("../app/globals.css", import.meta.url), "utf8");
+  const railRule = /\.app-rail\s*\{([^}]*)\}/.exec(css);
+  assert.ok(railRule, ".app-rail fehlt in globals.css");
+  assert.match(railRule[1], /background:\s*var\(--bg-panel\)/, "Paper/Nacht ueber Token");
+  assert.match(railRule[1], /border-right:\s*1px solid var\(--border\)/);
+
+  const buttonRule = /\.app-rail-button\s*\{([^}]*)\}/.exec(css);
+  assert.ok(buttonRule, ".app-rail-button fehlt in globals.css");
+  assert.match(buttonRule[1], /width:\s*var\(--rail-w\)/);
+  assert.match(buttonRule[1], /min-height:\s*64px/, "Rail-Trefferflaeche bleibt >= 44x44");
+  assert.match(css, /\.app-rail-button\.app-rail-new\s*\{[\s\S]*?width:\s*64px;[\s\S]*?height:\s*64px;/);
+
+  const activeRule = /\.app-rail-button\.is-active[^{]*\{([^}]*)\}/.exec(css);
+  assert.ok(activeRule, "die Aktiv-Regel der Rail fehlt");
+  assert.match(activeRule[1], /box-shadow:\s*inset 3px 0 0 var\(--accent\)/, "Terrakotta-Aktivkante");
+  assert.match(activeRule[1], /color:\s*var\(--accent\)/);
+  assert.match(activeRule[1], /background-color:\s*color-mix\(in srgb, var\(--accent\) 10%, transparent\)/);
+
+  const labelRule = /\.app-rail-label\s*\{([^}]*)\}/.exec(css);
+  assert.ok(labelRule, ".app-rail-label fehlt in globals.css");
+  assert.match(labelRule[1], /font-family:\s*var\(--font-mono\)/, "Mono-Label");
+});

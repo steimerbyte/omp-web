@@ -504,9 +504,9 @@
       "uncovered": 0
     },
     "app/login/page.tsx": {
-      "functionsFound": 10,
-      "functionsHit": 8,
-      "uncovered": 2
+      "functionsFound": 11,
+      "functionsHit": 10,
+      "uncovered": 1
     },
     "app/page.tsx": {
       "functionsFound": 1,
@@ -539,9 +539,9 @@
       "uncovered": 0
     },
     "bin/runtime.js": {
-      "functionsFound": 18,
-      "functionsHit": 10,
-      "uncovered": 8
+      "functionsFound": 9,
+      "functionsHit": 9,
+      "uncovered": 0
     },
     "bin/web-auth-store.js": {
       "functionsFound": 76,
@@ -564,13 +564,13 @@
       "uncovered": 0
     },
     "components/AppShell.tsx": {
-      "functionsFound": 167,
-      "functionsHit": 81,
-      "uncovered": 86
+      "functionsFound": 202,
+      "functionsHit": 117,
+      "uncovered": 85
     },
     "components/BotsSection.tsx": {
-      "functionsFound": 30,
-      "functionsHit": 30,
+      "functionsFound": 31,
+      "functionsHit": 31,
       "uncovered": 0
     },
     "components/BranchNavigator.tsx": {
@@ -578,9 +578,19 @@
       "functionsHit": 19,
       "uncovered": 8
     },
+    "components/calendar/agenda-model.ts": {
+      "functionsFound": 2,
+      "functionsHit": 2,
+      "uncovered": 0
+    },
+    "components/calendar/calendar-chip.ts": {
+      "functionsFound": 1,
+      "functionsHit": 1,
+      "uncovered": 0
+    },
     "components/calendar/calendar-model.ts": {
-      "functionsFound": 13,
-      "functionsHit": 13,
+      "functionsFound": 14,
+      "functionsHit": 14,
       "uncovered": 0
     },
     "components/calendar/calendar-picker.ts": {
@@ -588,10 +598,15 @@
       "functionsHit": 11,
       "uncovered": 0
     },
+    "components/calendar/CalendarAgenda.tsx": {
+      "functionsFound": 6,
+      "functionsHit": 6,
+      "uncovered": 0
+    },
     "components/calendar/CalendarEventDialog.tsx": {
-      "functionsFound": 40,
-      "functionsHit": 37,
-      "uncovered": 3
+      "functionsFound": 41,
+      "functionsHit": 39,
+      "uncovered": 2
     },
     "components/calendar/CalendarImport.tsx": {
       "functionsFound": 19,
@@ -619,19 +634,19 @@
       "uncovered": 0
     },
     "components/CalendarView.tsx": {
-      "functionsFound": 64,
-      "functionsHit": 54,
-      "uncovered": 10
+      "functionsFound": 71,
+      "functionsHit": 64,
+      "uncovered": 7
     },
     "components/ChatInput.tsx": {
-      "functionsFound": 223,
-      "functionsHit": 148,
-      "uncovered": 75
+      "functionsFound": 228,
+      "functionsHit": 154,
+      "uncovered": 74
     },
     "components/ChatWindow.tsx": {
-      "functionsFound": 99,
+      "functionsFound": 100,
       "functionsHit": 84,
-      "uncovered": 15
+      "uncovered": 16
     },
     "components/CodeHighlighter.tsx": {
       "functionsFound": 1,
@@ -674,8 +689,8 @@
       "uncovered": 1
     },
     "components/FileExplorer.tsx": {
-      "functionsFound": 239,
-      "functionsHit": 154,
+      "functionsFound": 241,
+      "functionsHit": 156,
       "uncovered": 85
     },
     "components/FileIcons.tsx": {
@@ -710,8 +725,13 @@
     },
     "components/MessageView.tsx": {
       "functionsFound": 160,
-      "functionsHit": 140,
-      "uncovered": 20
+      "functionsHit": 139,
+      "uncovered": 21
+    },
+    "components/MobileNavGrid.tsx": {
+      "functionsFound": 14,
+      "functionsHit": 14,
+      "uncovered": 0
     },
     "components/ModelRolesPanel.tsx": {
       "functionsFound": 17,
@@ -809,14 +829,14 @@
       "uncovered": 0
     },
     "components/projects/DashboardTopbar.tsx": {
-      "functionsFound": 4,
+      "functionsFound": 2,
       "functionsHit": 1,
-      "uncovered": 3
+      "uncovered": 1
     },
     "components/projects/NewProjectDialog.tsx": {
-      "functionsFound": 11,
-      "functionsHit": 10,
-      "uncovered": 1
+      "functionsFound": 9,
+      "functionsHit": 9,
+      "uncovered": 0
     },
     "components/projects/PriorityFilterBar.tsx": {
       "functionsFound": 9,
@@ -864,8 +884,8 @@
       "uncovered": 0
     },
     "components/ScheduledTasksView.tsx": {
-      "functionsFound": 54,
-      "functionsHit": 50,
+      "functionsFound": 64,
+      "functionsHit": 60,
       "uncovered": 4
     },
     "components/SearchableSelect.tsx": {
@@ -873,15 +893,25 @@
       "functionsHit": 31,
       "uncovered": 1
     },
+    "components/SessionActionsMenu.tsx": {
+      "functionsFound": 13,
+      "functionsHit": 13,
+      "uncovered": 0
+    },
     "components/SessionSidebar.tsx": {
-      "functionsFound": 215,
-      "functionsHit": 149,
-      "uncovered": 66
+      "functionsFound": 264,
+      "functionsHit": 210,
+      "uncovered": 54
     },
     "components/SettingsConfig.tsx": {
-      "functionsFound": 97,
-      "functionsHit": 91,
-      "uncovered": 6
+      "functionsFound": 98,
+      "functionsHit": 93,
+      "uncovered": 5
+    },
+    "components/SidebarSplitter.tsx": {
+      "functionsFound": 12,
+      "functionsHit": 12,
+      "uncovered": 0
     },
     "components/SkillsConfig.tsx": {
       "functionsFound": 75,
@@ -889,8 +919,8 @@
       "uncovered": 0
     },
     "components/SkillsManagerView.tsx": {
-      "functionsFound": 44,
-      "functionsHit": 41,
+      "functionsFound": 48,
+      "functionsHit": 45,
       "uncovered": 3
     },
     "components/StatsView.tsx": {
@@ -1091,6 +1121,11 @@
     "hooks/useShowHiddenMessages.ts": {
       "functionsFound": 7,
       "functionsHit": 7,
+      "uncovered": 0
+    },
+    "hooks/useSidebarMode.ts": {
+      "functionsFound": 17,
+      "functionsHit": 17,
       "uncovered": 0
     },
     "hooks/useStats.ts": {
@@ -1317,6 +1352,11 @@
       "functionsFound": 43,
       "functionsHit": 42,
       "uncovered": 1
+    },
+    "lib/history-collapse.ts": {
+      "functionsFound": 7,
+      "functionsHit": 7,
+      "uncovered": 0
     },
     "lib/http-dispatcher.ts": {
       "functionsFound": 15,
@@ -1585,8 +1625,8 @@
     },
     "lib/rpc-manager.ts": {
       "functionsFound": 214,
-      "functionsHit": 164,
-      "uncovered": 50
+      "functionsHit": 161,
+      "uncovered": 53
     },
     "lib/runtime-secrets.ts": {
       "functionsFound": 11,
@@ -1601,6 +1641,11 @@
     "lib/schedule-editor.ts": {
       "functionsFound": 3,
       "functionsHit": 3,
+      "uncovered": 0
+    },
+    "lib/schedule-format.ts": {
+      "functionsFound": 27,
+      "functionsHit": 27,
       "uncovered": 0
     },
     "lib/schedule.ts": {
@@ -1703,6 +1748,11 @@
       "functionsHit": 2,
       "uncovered": 0
     },
+    "lib/sidebar-open.ts": {
+      "functionsFound": 3,
+      "functionsHit": 3,
+      "uncovered": 0
+    },
     "lib/skill-lock.ts": {
       "functionsFound": 13,
       "functionsHit": 13,
@@ -1750,8 +1800,8 @@
     },
     "lib/system-resources.ts": {
       "functionsFound": 18,
-      "functionsHit": 16,
-      "uncovered": 2
+      "functionsHit": 17,
+      "uncovered": 1
     },
     "lib/tenant-config.ts": {
       "functionsFound": 2,

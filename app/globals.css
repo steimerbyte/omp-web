@@ -82,195 +82,198 @@
   --color-violet: var(--violet);
   --font-mono-font: var(--font-mono);
   --font-body: "Inter", system-ui, sans-serif;
-  --font-display: "Stack Sans Notch", "Inter", system-ui, sans-serif;
+  --font-display: var(--font-serif);
   --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 /* ---------------------------------------------------------------------------
-   Noctalia palette
+   Atelier v2 palette (docs/design/2026-12-full-reset/concepts/atelier-v2)
    ---------------------------------------------------------------------------
-   The palette is the Noctalia shell's (noctalia 5.6.0, builtin theme
-   "Noctalia"), taken from `lib/ui/palette.h` and
-   `src/theme/builtin_palettes.cpp` through the design-token styleguide. Both
-   modes are documented there: dark is the builtin theme, light the same
-   theme's light projection. A value marked `derived` follows one of the
-   styleguide's three derivation rules — the 30 % accent-in-surface mix, the
-   surface ladder, contrast forced by shifting Oklch lightness — and is held
-   by lib/theme-contrast.test.mjs.
-
-   Roles, not shades: `--accent` is the interactive colour (Noctalia
-   `primary`); `--success`, `--danger` and `--warning` are the semantic status
-   colours. Noctalia has no `warning` role, so it is the 35 % mix of primary
-   and error — inside the palette instead of a hue the shell does not own.
-   `--violet` is Noctalia's `secondary`, the fifth calendar preset.
-
-   The role names follow Noctalia's own Tailwind site (`@theme`:
-   `--color-void`/`-surface-raised`/`-fg`/`-fg-dim`/`-accent`/`-accent-2`/
-   `-accent-3`/`-on-accent`, light block on the theme selector): `--bg` is
-   `void`, `--bg-panel` is `surface-raised`, `--accent-fg` is `on-accent`.
-   Its `--m*` shell aliases are for plugin pages that build their own HTML;
-   omp-web has no such consumer. The theme selector stays `html.dark` — that
-   is what `useTheme` and the SSR bootstrap toggle, and the site's
-   `data-theme="light"` is the same switch with the other default.
-   --------------------------------------------------------------------------- */
-
+   Warm paper by day, warm ink by night, one burnt-terracotta accent. Every
+   surface is an opaque colour; text roles (`--text-muted`, `--accent-text`)
+   stay AA on all five surfaces and are held by lib/theme-contrast.test.mjs.
+   `html.dark` is the same token set, not a second vocabulary. `useTheme` and
+   the SSR bootstrap toggle it, and an imported omp theme overrides these
+   values inline. */
 :root {
-  /* Native controls (scrollbars, selects) follow the mode. `applyOmpPalette`
-     writes the same property inline when an imported palette is active, so
-     this is the fallback for the built-in themes. */
   color-scheme: light;
-  /* Noctalia light: the surface ladder from #dcddea (page) down to #b5bad5
-     (selected). A surface separates by lightness, never by a shadow. */
-  --bg: #dcddea;
-  --bg-panel: #cfd2e4;
-  --bg-hover: #c2c6dd;
-  --bg-selected: #b5bad5;
-  --border: #a4aac9;
-  --border-strong: #8b91b5;
-  --text: #292b45;
-  --text-muted: #414765;
-  /* Dim is still text (11-px labels) and doubles as the file-icon colour, so it
-     has to clear 4.5:1 on --bg. derived: on_surface_variant lightened until it
-     sits at 5.3:1 on --bg. Held by lib/theme-contrast.test.mjs. */
-  --text-dim: #505675;
-  --accent: #5058b1;
-  /* Text on the accent fill — Noctalia's `on_primary`. The palette carried the
-     slot all along: eleven call sites already ask for
-     `var(--accent-fg, var(--bg))`. */
-  --accent-fg: #f0eff7;
-  /* derived: primary darkened until it clears 7:1 on --bg. */
-  --accent-hover: #373b91;
-  --user-bg: #d5d7e7;
-  --assistant-bg: #dcddea;
-  --tool-bg: #cfd2e4;
-  --bg-subtle: rgba(41,43,69,0.05);
-  /* derived: Noctalia's dark tertiary mint, lightness shifted down to 4.5:1 on
-     --bg-panel; the palette's only green. */
-  --success: #4b6056;
-  --danger: #a53c59;
-  /* derived: primary's yellow shifted down to 4.5:1 on --bg-panel. */
-  --warning: #685b1b;
-  /* Git status in the explorer tree; the letter carries the meaning. Letters
-     are 11 px, so every value has to clear 4.5:1 on --bg-panel. `git-deleted`
-     is `derived`: error shifted down to the same floor. */
-  --git-modified: #685b1b;
-  --git-added: #4b6056;
-  --git-deleted: #9e3653;
-  --git-renamed: #414765;
-  /* The calendar's fifth preset colour. `applyOmpPalette` does not map this
-     colour (that mapper knows accent, success, error and warning only), so an
-     imported theme keeps the application value. */
-  --violet: #555e88;
-  /* OpenScale instrument marks: hairline crosshairs and corner ticks.
-     Declared in both theme blocks because they are geometry, like `--violet`.
-     Dark uses pure white ink (the one place that is not --text); light uses
-     the label grey so the marks stay visible on stone. */
-  --mark-ink: #6f6862;
+  /* Atelier Light: paper, raised panel, warm stone borders. */
+  --bg: #FAF6EE;
+  --bg-panel: #FFFDF8;
+  --bg-hover: #F3EDE2;
+  --bg-selected: #EAE2D4;
+  --border: #D8CEBD;
+  --border-strong: #B3A590;
+  --text: #241F19;
+  --text-muted: #6B5F51;
+  --text-dim: #6B5F51;
+  --accent: #9E421C;
+  --accent-fg: #FFFDF8;
+  --accent-hover: #853515;
+  --accent-text: #8A3A17;
+  --accent-soft: #F6E4D6;
+  --accent-softer: #FBEFE5;
+  --focus: #1F5C8A;
+  --focus-soft: #D9E6F0;
+  --user-bg: #F3EDE2;
+  --assistant-bg: #FAF6EE;
+  --tool-bg: #FFFDF8;
+  --bg-subtle: #F3EDE2;
+  --success: #45613B;
+  --danger: #8A322B;
+  --danger-text: #8A322B;
+  --warning: #8A5F18;
+  --git-modified: #69470F;
+  --git-added: #45613B;
+  --git-deleted: #93372F;
+  --git-renamed: #6B5F51;
+  --violet: #354675;
+  --omp-md-heading: #853515;
+  --omp-md-link: #8A3A17;
+  --omp-md-code: #853515;
+  --mark-ink: #B3A590;
   --mark-cross: var(--mark-ink);
   --mark-tick: var(--mark-ink);
-  /* Die „Neu“-Platte der Rail: Light nimmt die dunkle Textfarbe mit dem
-     Seitengrund als Beschriftung; Dark setzt Weiß auf Tiefschwarz (D14). */
-  --plate: var(--text);
-  --plate-ink: var(--bg);
-  --plate-hover: color-mix(in srgb, var(--text) 88%, var(--bg));
-  /* Geometry, not colour, but declared in both blocks for the same reason as
-     `--violet`: a value that exists in one theme only would be invisible in
-     the other. The scale is Noctalia's — radii 3/6/9/12, of which the two
-     roles below are 6 (buttons, inputs, the rows of the dense lists) and 12
-     (menus, dialogs, cards); `--duration-hover` is the styleguide's fast
-     100 ms.
-
-     Exceptions stay numbers because they are tied to a size, not a role:
-     `4` for the 24/28-px tree and dialog rows, `1` for hairline bars, `0`
-     for flush edges, `14` and `999` for the composer bar and the pills.
-     Held by lib/theme-tokens.test.mjs. */
-  --radius-control: 0px;
-  --radius-panel: 0px;
-  --duration-hover: 100ms;
-  /* Richtung C „Werkhalle“: Rail-Breite, Plate-Höhe, Scrim und Schatten der
-     Sidebar-Flächen. Nur hier — der dunkle Block erbt sie. */
+  --plate: var(--accent);
+  --plate-ink: var(--accent-fg);
+  --plate-hover: var(--accent-hover);
+  /* Chip fills and their readable ink; the bar is the solid dot/edge. */
+  --chip-accent-bg: #F6E4D6;
+  --chip-accent-ink: #853515;
+  --chip-accent-bar: #9E421C;
+  --chip-sage-bg: #E4EBDD;
+  --chip-sage-ink: #365030;
+  --chip-sage-bar: #45613B;
+  --chip-amber-bg: #F3E7CF;
+  --chip-amber-ink: #69470F;
+  --chip-amber-bar: #8A5F18;
+  --chip-indigo-bg: #E6E9F1;
+  --chip-indigo-ink: #2C3B66;
+  --chip-indigo-bar: #354675;
+  --chip-red-bg: #F6E1DB;
+  --chip-red-ink: #7C2C25;
+  --chip-red-bar: #93372F;
+  /* Geometry, declared in both blocks: 6 px controls, 12 px panels, 120 ms
+     hover. Exceptions stay numbers in the components (4 px rows, 1 px hairlines,
+     0 flush edges, 14 px composer, 999 pills). */
+  --radius-control: 6px;
+  --radius-panel: 12px;
+  --duration-hover: 120ms;
+  /* Root-only shell geometry and shadows; html.dark inherits them. */
   --rail-w: 72px;
   --sidebar-plate-h: 32px;
-  --sidebar-scrim: color-mix(in srgb, #000 40%, transparent);
-  --sidebar-popover-shadow: 0 12px 32px -12px #000c;
+  --mobile-topbar-height: 89px;
+  --scrim: rgba(24, 19, 14, 0.58);
+  --shadow-1: 0 1px 2px rgba(24, 19, 14, 0.06), 0 1px 1px rgba(24, 19, 14, 0.04);
+  --shadow-2: 0 24px 64px -28px rgba(24, 19, 14, 0.55), 0 2px 6px rgba(24, 19, 14, 0.08);
+  --sidebar-scrim: var(--scrim);
+  --sidebar-popover-shadow: var(--shadow-2);
 
-  /* Die Taktung der Bewegung, gespiegelt aus `components/motion/animations.ts`.
-     Sie steht nur hier und nicht auch im dunklen Block: Bewegung hängt nicht
-     am Theme, und zwei Kopien wären zwei Werte, die auseinanderlaufen können.
-     `html.dark` erbt sie, weil es dasselbe Element ist. Die Werte sind in
-     Millisekunden geschrieben, weil CSS sie so braucht; die TS-Seite führt
-     Sekunden. `components/motion/motion.test.mjs` rechnet beide Seiten
-     gegeneinander und schlägt fehl, sobald sie sich unterscheiden.
-
-     Rollen (Noctalia: fast 100, base 200, slow 400):
-       --duration-hover        reagieren (100 ms, fast)
-       --duration-enter        Menü, Popover, Backdrop (200 ms, base)
-       --duration-enter-panel  Panel, Dialog, Karte (400 ms, slow)
-       --duration-exit         alles, was verschwindet (100 ms, fast)
-       --duration-alert        die Login-Rückweisung (360 ms, omp-web-eigen)
-       --duration-sidebar-hover  Hover in Rail, Sidebar, Palette (200 ms)
-       --duration-sidebar-enter  Sidebar-Overlay/Drawer/Palette ein (300 ms)
-       --duration-sidebar-exit   Sidebar-Overlay/Drawer/Palette aus (150 ms)
-       --ease-standard         EaseOutQuad, Noctalias Default
-       --ease-emphasized       EaseOutCubic, Noctalias Kurve für weite Wege
-       --ease-exit             Abgänge; Noctalia hat keine eigene Abgangskurve
-       --ease-instrument       Instrumentenkurve der Werkhalle */
-  --duration-enter: 200ms;
-  --duration-enter-panel: 400ms;
-  --duration-exit: 100ms;
-  --duration-alert: 360ms;
-  --duration-sidebar-hover: 200ms;
-  --duration-sidebar-enter: 300ms;
-  --duration-sidebar-exit: 150ms;
-  /* 0 s fuer die diskrete `visibility`-Uebergangszeit; als Token, damit der
-     Motion-Scan keine rohe Zeit in `transition:` findet. */
+  /* Motion timings, mirrored from components/motion/animations.ts. They live
+     only here; html.dark inherits them because it is the same element.
+     Atelier: 120 ms to react, 180 ms to appear, 220 ms for a large surface,
+     one ease curve cubic-bezier(0.2, 0.7, 0.2, 1). */
+  --duration-enter: 180ms;
+  --duration-enter-panel: 220ms;
+  --duration-exit: 120ms;
+  --duration-alert: 220ms;
+  --duration-sidebar-hover: 120ms;
+  --duration-sidebar-enter: 220ms;
+  --duration-sidebar-exit: 120ms;
   --duration-sidebar-instant: 0s;
-  --ease-standard: cubic-bezier(0.33, 0.66, 0.66, 1);
-  --ease-emphasized: cubic-bezier(0.33, 1, 0.68, 1);
+  --ease-standard: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-emphasized: cubic-bezier(0.2, 0.7, 0.2, 1);
   --ease-exit: cubic-bezier(0.4, 0, 1, 1);
   --ease-instrument: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 html.dark {
   color-scheme: dark;
-  /* OpenScale instrument-panel palette (docs/design/2026-12-openscale).
-     Ground #08090b (page) / #121212 (panels), white-alpha elevation, mint
-     #34e3a0 as the single accent. Borders are the 6-digit equivalent of
-     8 % / 16 % white so theme-contrast.test.mjs can parse them. */
-  --bg: #08090b;
-  --bg-panel: #121212;
-  --bg-hover: #1a1a1a;
-  --bg-selected: #222222;
-  --border: #252525;          /* 8 % white on --bg-panel */
-  --border-strong: #383838;   /* 16 % white on --bg-panel */
-  --text: #ededed;
-  --text-muted: #8a8a8a;      /* ~50 % white, 6-digit so the contrast test parses it */
-  --text-dim: #7a7a7a;        /* ~30 % white, decoration/labels only */
-  --accent: #34e3a0;
-  --accent-fg: #04140d;       /* ink on the mint fill */
-  --accent-hover: #25c98a;
-  --user-bg: #0c0c0c;
-  --assistant-bg: #08090b;
-  --tool-bg: #0c0c0c;
-  --bg-subtle: rgba(237,237,237,0.04);
-  --success: #34e3a0;
-  --danger: #ff6b6b;
-  --warning: #f5b14b;
-  --git-modified: #f5b14b;
-  --git-added: #34e3a0;
-  --git-deleted: #ff6b6b;
-  --git-renamed: #8a8a8a;
-  --violet: #b3b8ed;
-  --mark-ink: #ffffff;
-  --mark-cross: color-mix(in srgb, #fff 65%, transparent);
-  --mark-tick: color-mix(in srgb, #fff 50%, transparent);
-  --plate: #ffffff;
-  --plate-ink: #08090b;
-  --plate-hover: #e6e8ec;
-  /* Same geometry as the light theme; see the long note in `:root`. */
-  --radius-control: 0px;
-  --radius-panel: 0px;
-  --duration-hover: 100ms;
+  /* Atelier Dark: the same tokens on warm ink. */
+  --bg: #1B1916;
+  --bg-panel: #24211D;
+  --bg-hover: #2C2722;
+  --bg-selected: #36302A;
+  --border: #3B342D;
+  --border-strong: #574C40;
+  --text: #EFE7DA;
+  --text-muted: #AFA292;
+  --text-dim: #AFA292;
+  --accent: #E5966A;
+  --accent-fg: #241F19;
+  --accent-hover: #F0A778;
+  --accent-text: #EFAE87;
+  --accent-soft: #3D2A1E;
+  --accent-softer: #33241B;
+  --focus: #F2B78C;
+  --focus-soft: #4A382A;
+  --user-bg: #2C2722;
+  --assistant-bg: #1B1916;
+  --tool-bg: #24211D;
+  --bg-subtle: #2C2722;
+  --success: #AECBA2;
+  --danger: #F0A29A;
+  --danger-text: #F0A29A;
+  --warning: #E8BB73;
+  --git-modified: #EDC98C;
+  --git-added: #AECBA2;
+  --git-deleted: #F0A29A;
+  --git-renamed: #AFA292;
+  --violet: #B3C1EE;
+  --omp-md-heading: #EFAE87;
+  --omp-md-link: #EFAE87;
+  --omp-md-code: #EFAE87;
+  --mark-ink: #574C40;
+  --mark-cross: var(--mark-ink);
+  --mark-tick: var(--mark-ink);
+  --plate: var(--accent);
+  --plate-ink: var(--accent-fg);
+  --plate-hover: var(--accent-hover);
+  --chip-accent-bg: #3D2A1E;
+  --chip-accent-ink: #F2C0A0;
+  --chip-accent-bar: #E5966A;
+  --chip-sage-bg: #263024;
+  --chip-sage-ink: #C6DCBB;
+  --chip-sage-bar: #AECBA2;
+  --chip-amber-bg: #362B1A;
+  --chip-amber-ink: #EDC98C;
+  --chip-amber-bar: #E8BB73;
+  --chip-indigo-bg: #272B3B;
+  --chip-indigo-ink: #CAD4F5;
+  --chip-indigo-bar: #B3C1EE;
+  --chip-red-bg: #3B231F;
+  --chip-red-ink: #F4B4AD;
+  --chip-red-bar: #F0A29A;
+  --scrim: rgba(8, 6, 5, 0.66);
+  --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.35), 0 1px 1px rgba(0, 0, 0, 0.25);
+  --shadow-2: 0 24px 64px -28px rgba(0, 0, 0, 0.75), 0 2px 6px rgba(0, 0, 0, 0.35);
+  --radius-control: 6px;
+  --radius-panel: 12px;
+  --duration-hover: 120ms;
+}
+
+/* Atelier focus: one cool blue ring with a paper halo on every control.
+   Kept in the base layer so components that intentionally suppress the
+   outline on a programmatic panel (`outline-none` on DialogContent) still
+   win in the utilities layer, while plain buttons/links/inputs inherit it. */
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px var(--focus-soft);
+  }
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 1px;
+    box-shadow: none;
+  }
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--accent-fg);
 }
 
 .catppuccin-file-icon {
@@ -409,7 +412,7 @@ body {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--border);
+  background: var(--border-strong);
   border-radius: 2px;
 }
 ::-webkit-scrollbar-thumb:hover {
@@ -438,10 +441,10 @@ body {
 }
 
 :root {
-  /* Noctalia's type scale (Pango sizes, base 14) and its spacing grid — these
-     four steps only, plus the 14-px card and panel padding. The families stay
-     the self-hosted Nothing faces: Noctalia asks for Noto Sans, a system font,
-     and a local tool must not depend on one being installed. */
+  /* Atelier type scale: Inter for body, P052 (URW Palladio, system fallback)
+     for display/editorial titles, Geist Mono for labels and code. P052 ships
+     with ghostscript/URW base35 on Linux; the fallback chain keeps the page
+     readable without a network font. */
   --fs-mini: 11px;
   --fs-caption: 13px;
   --fs-body: 14px;
@@ -452,6 +455,7 @@ body {
   --s-md: 12px;
   --s-lg: 16px;
   --pad: 14px;
+  --font-serif: "P052", "Palatino Linotype", Palatino, "URW Palladio L", "Noto Serif", Georgia, serif;
   --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, "DejaVu Sans Mono", Consolas, "Liberation Mono", "PingFang SC", "Microsoft YaHei", monospace;
 }
 
@@ -1100,7 +1104,7 @@ pre, code {
   opacity: 0.85;
 }
 .mermaid-preview-button:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus);
   outline-offset: -2px;
 }
 
@@ -1194,7 +1198,7 @@ pre, code {
 }
 .mermaid-zoom-stepper button:focus-visible,
 .mermaid-zoom-icon-button:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus);
   outline-offset: -2px;
 }
 .mermaid-zoom-value {
@@ -1357,13 +1361,13 @@ pre, code {
 
 .file-viewer-mode-button:focus-visible,
 .file-viewer-icon-button:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus);
   outline-offset: -2px;
 }
 
 .directory-picker-path:focus-visible {
-  border-color: var(--accent) !important;
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+  border-color: var(--focus) !important;
+  box-shadow: 0 0 0 3px var(--focus-soft);
 }
 
 @media (max-width: 640px) {
@@ -1504,9 +1508,9 @@ span.linenumber {
   min-width: 0;
   min-height: 0;
   overflow: hidden;
-  /* Panel-Flaeche statt --bg: im echten Chat-Zustand ist der obere Bereich
-     dieser Spalte sonst transparent und das dunkle --bg scheint hinter dem
-     Mobile-Nav-Grid durch (dunkles Band unter dem Grid). */
+  /* Panel surface instead of the page ground — im echten Chat-Zustand ist der
+     obere Bereich dieser Spalte sonst transparent und das dunkle `--bg`
+     scheint hinter dem Mobile-Nav-Grid durch (dunkles Band unter dem Grid). */
   background: var(--bg-panel);
 }
 /* Das Wortzeichen als ruhiger Hintergrund des Chatbereichs.
@@ -1894,7 +1898,7 @@ html:not(.dark) .app-rail-button.is-active .app-rail-label {
   cursor: not-allowed;
 }
 .app-rail-button:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus);
   outline-offset: -2px;
 }
 /* Die „Neu“-Platte: 64×64, 3-px-Staircase wie `.os-btn-primary`, Flaeche
@@ -1971,14 +1975,14 @@ html:not(.dark) .app-rail-button.is-active .app-rail-label {
   color: var(--text);
 }
 .sidebar-text-button:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 
 /* Das Suchfeld der Leiste war das einzige Eingabefeld ohne Fokusring
  * (`outline: none` inline). Dieselbe Signatur wie `.app-rail-button`. */
 .sidebar-search:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus);
   outline-offset: 1px;
 }
 
@@ -2062,7 +2066,7 @@ html:not(.dark) .app-rail-button.is-active .app-rail-label {
  * weil die Groesse inline gesetzt ist — dieselbe Regel wie bei den
  * Seitenleisten-Knoepfen. */
 .composer-attach-button:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 @media (max-width: 640px), (hover: none) {
@@ -2154,7 +2158,7 @@ html:not(.dark) .app-rail-button.is-active .app-rail-label {
   }
   .sidebar-overlay-backdrop {
     position: fixed;
-    top: calc(44px + env(safe-area-inset-top));
+    top: calc(var(--mobile-topbar-height) + env(safe-area-inset-top));
     left: 0;
     right: 0;
     bottom: 0;
@@ -2176,7 +2180,7 @@ html:not(.dark) .app-rail-button.is-active .app-rail-label {
   }
   .sidebar-container {
     position: fixed !important;
-    top: calc(44px + env(safe-area-inset-top));
+    top: calc(var(--mobile-topbar-height) + env(safe-area-inset-top));
     left: env(safe-area-inset-left);
     bottom: auto;
     /* `!important` beats the `width: auto` that react-resizable-panels sets
@@ -2186,7 +2190,7 @@ html:not(.dark) .app-rail-button.is-active .app-rail-label {
        nicht erben (sonst doppelter oberer Rand). Die Hoehe folgt der
        Visual-Viewport-Variable, damit die Tastatur den Drawer nicht
        ueberragt. */
-    height: calc(var(--app-viewport-height, 100dvh) - 44px - env(safe-area-inset-top));
+    height: calc(var(--app-viewport-height, 100dvh) - var(--mobile-topbar-height) - env(safe-area-inset-top));
     /* Nur hier, nur auf dem Telefon. Die Seitenleiste liegt dann ueber ihrem
      * eigenen Backdrop (`sidebar-overlay-backdrop`, 199) und muss ihn
      * ueberdecken. Auf dem Desktop traegt sie bewusst KEIN z-index: dort
@@ -2534,9 +2538,18 @@ html[data-omp-animations="off"] .omp-thinking-dot.is-live {
   animation-iteration-count: 1;
 }
 
-/* An OS that asks for reduced motion gets no loop either, and again without
- * the gradient, because a motionless band is the very defect this replaced. */
+/* An OS that asks for reduced motion gets the same catch-all as the explicit
+ * off mode: every CSS-owned transition and animation stops after a millisecond
+ * (long enough for `transitionend`/`animationend` listeners). The shimmer and
+ * working indicator still stand down completely below. */
 @media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
   .omp-shimmer {
     animation: none;
     background-image: none;
@@ -2589,8 +2602,8 @@ html[data-omp-animations="off"] .omp-thinking-dot.is-live {
   --muted-foreground: var(--text-muted);
   --accent-foreground: var(--text);
   --destructive: var(--danger);
-  --input: var(--border);
-  --ring: var(--accent);
+  --input: var(--border-strong);
+  --ring: var(--focus);
   --sidebar: var(--bg-panel);
   --sidebar-foreground: var(--text);
   --sidebar-primary: var(--accent);
@@ -2598,8 +2611,8 @@ html[data-omp-animations="off"] .omp-thinking-dot.is-live {
   --sidebar-accent: var(--bg-selected);
   --sidebar-accent-foreground: var(--text);
   --sidebar-border: var(--border);
-  --sidebar-ring: var(--accent);
-  --radius: 0rem;
+  --sidebar-ring: var(--focus);
+  --radius: 0.375rem;
   --font-sans: var(--font-body);
 }
 
@@ -2659,7 +2672,10 @@ html[data-omp-animations="off"] .omp-thinking-dot.is-live {
    Abgang bleibt kürzer als der Auftritt — das ist der Zustand, in dem der
    Nutzer schon weiter ist. */
 [data-slot="dialog-overlay"],
-[data-slot="dropdown-menu-content"] {
+[data-slot="dropdown-menu-content"],
+[data-slot="context-menu-content"],
+[data-slot="context-menu-sub-content"],
+[data-slot="tooltip-content"] {
   --tw-animation-duration: var(--duration-enter);
   --tw-ease: var(--ease-emphasized);
 }
@@ -2669,7 +2685,10 @@ html[data-omp-animations="off"] .omp-thinking-dot.is-live {
 }
 [data-slot="dialog-overlay"][data-state="closed"],
 [data-slot="dialog-content"][data-state="closed"],
-[data-slot="dropdown-menu-content"][data-state="closed"] {
+[data-slot="dropdown-menu-content"][data-state="closed"],
+[data-slot="context-menu-content"][data-state="closed"],
+[data-slot="context-menu-sub-content"][data-state="closed"],
+[data-slot="tooltip-content"][data-state="closed"] {
   --tw-animation-duration: var(--duration-exit);
   --tw-ease: var(--ease-exit);
 }
@@ -2683,6 +2702,8 @@ html[data-omp-animations="off"] .omp-thinking-dot.is-live {
   [data-slot="dialog-overlay"],
   [data-slot="dialog-content"],
   [data-slot="dropdown-menu-content"],
+  [data-slot="context-menu-content"],
+  [data-slot="context-menu-sub-content"],
   [data-slot="tooltip-content"] {
     --tw-animation-duration: 1ms;
   }
@@ -3124,7 +3145,7 @@ html[data-omp-animations="off"] .omp-thinking-dot.is-live {
 }
 
 .ws-name-btn:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 
@@ -3216,7 +3237,7 @@ html[data-omp-animations="off"] .omp-thinking-dot.is-live {
 }
 
 .sidebar-ws-head .ws-icon-btn:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
 
@@ -3264,7 +3285,7 @@ html[data-omp-animations="off"] .omp-thinking-dot.is-live {
 }
 
 .sidebar-search-btn:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus);
   outline-offset: 1px;
 }
 
@@ -3359,7 +3380,7 @@ html[data-omp-animations="off"] .omp-thinking-dot.is-live {
 }
 
 .h-splitter:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus);
   outline-offset: -1px;
 }
 
@@ -3450,7 +3471,7 @@ html[data-omp-animations="off"] .omp-thinking-dot.is-live {
 }
 
 .explorer-head-main:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus);
   outline-offset: -2px;
 }
 
@@ -3527,12 +3548,12 @@ html[data-omp-animations="off"] .omp-thinking-dot.is-live {
 
 .c-project-head [data-project-row]:focus-visible,
 .c-project-head .sidebar-row-action:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus);
   outline-offset: -2px;
 }
 
 .c-rows [data-session-id] > [role="button"]:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus);
   outline-offset: -2px;
 }
 
@@ -3568,7 +3589,7 @@ html[data-omp-animations="off"] .omp-thinking-dot.is-live {
 }
 
 .palette-input-row:focus-within {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus);
   outline-offset: -2px;
 }
 
@@ -3609,7 +3630,7 @@ html[data-omp-animations="off"] .omp-thinking-dot.is-live {
 }
 
 .palette-esc:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus);
   outline-offset: 1px;
 }
 
@@ -3672,7 +3693,7 @@ html[data-omp-animations="off"] .omp-thinking-dot.is-live {
 
 .p-row:focus-visible,
 .p-content-row:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus);
   outline-offset: -2px;
 }
 
@@ -3826,7 +3847,7 @@ html[data-omp-animations="off"] .omp-thinking-dot.is-live {
 }
 
 .ws-menu-c .menu-row:focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--focus);
   outline-offset: -2px;
 }
 
@@ -4102,7 +4123,7 @@ html.dark .ws-menu-c .menu-row-danger {
   }
 
   .c-tabs [role="tab"]:focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--focus);
     outline-offset: -2px;
   }
 
@@ -4146,4 +4167,87 @@ html.dark .ws-menu-c .menu-row-danger {
     flex: 1 1 auto;
     min-height: 0;
   }
+}
+
+/* ---------------------------------------------------------------------------
+   Atelier v2 shared utilities
+   ---------------------------------------------------------------------------
+   Additive classes for W1–W7b: editorial serif titles, mono kickers/meta,
+   hairline cards and tabular numerals. They read the active theme tokens so
+   an imported omp palette keeps working. */
+@layer components {
+  .atelier-page-title {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 28px;
+    font-weight: 400;
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+    color: var(--text);
+  }
+  .atelier-kicker {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1.35;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .atelier-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1.35;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .atelier-card {
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-panel);
+    box-shadow: var(--shadow-1);
+  }
+  .atelier-meta {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    line-height: 1.35;
+    letter-spacing: 0.02em;
+    color: var(--text-muted);
+  }
+  .atelier-num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (max-width: 640px) {
+  .atelier-page-title {
+    font-size: 24px;
+  }
+}
+
+/* Keyboard skip link. Fixed off the top edge until focused, then it drops
+   under the safe area with a 44-px hit target. */
+.skip-link,
+.omp-skip-link {
+  position: fixed;
+  top: -80px;
+  left: 12px;
+  z-index: 500;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 8px;
+  background-color: var(--accent);
+  color: var(--accent-fg);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: top var(--duration-enter) var(--ease-standard);
+}
+.skip-link:focus,
+.omp-skip-link:focus {
+  top: calc(10px + env(safe-area-inset-top));
 }

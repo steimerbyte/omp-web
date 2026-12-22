@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { ModelsConfig } from "./ModelsConfig";
+import { ModelsConfigContent, ModelsProviderPanel, useModelsConfigController } from "./ModelsConfig";
 import { SkillsConfig } from "./SkillsConfig";
 import { PluginsConfig } from "./PluginsConfig";
 import { AccessConfig } from "./AccessConfig";
@@ -296,6 +296,7 @@ export function SettingsConfig({ cwd, sessionId, initialSection = "models", onCl
   const values = useMemo(() => new Map(settings?.fields.map((field) => [field.path, field.value]) ?? []), [settings?.fields]);
   const visibleFields = useMemo(() => settings?.fields.filter((field) => conditionVisible(field, values)) ?? [], [settings?.fields, values]);
   const activeTab = section.startsWith("settings:") ? section.slice("settings:".length) : null;
+  const showProviders = !query.trim() && section === "models";
   const filteredFields = useMemo(() => {
     const normalized = query.trim().toLowerCase();
     if (normalized) return visibleFields.filter((field) => `${field.label} ${field.description} ${field.path} ${field.group ?? ""}`.toLowerCase().includes(normalized));
@@ -389,6 +390,7 @@ export function SettingsConfig({ cwd, sessionId, initialSection = "models", onCl
         aria-label="Settings"
         overlayClassName={styles.backdrop}
         className={`${styles.window} ${styles.withRail}`}
+        data-has-providers={showProviders ? "true" : undefined}
       >
         <span className={`${styles.corner} ${styles.cornerTl}`} aria-hidden="true" />
         <span className={`${styles.corner} ${styles.cornerTr}`} aria-hidden="true" />
@@ -405,13 +407,56 @@ export function SettingsConfig({ cwd, sessionId, initialSection = "models", onCl
           </nav>
           <div className={styles.closeRail}><button type="button" className={styles.closeButton} onClick={close}><span>Close settings</span><span aria-hidden="true">×</span></button></div>
         </aside>
-        <main className={styles.content}>
-          {/* The one iridescent gradient of this screen, behind the panels. */}
-          <div className="os-wafer" aria-hidden="true" style={{ width: 460, height: 200, right: -90, bottom: -50 }} />
-          {query.trim() ? renderGenericSettings() : section === "models" ? <ModelsConfig cwd={cwd} embedded onClose={close} onModelsChanged={onModelsChanged} /> : section === "themes" ? renderThemeSection() : section === "skills" && cwd ? <SkillsConfig cwd={cwd} embedded onClose={close} /> : section === "plugins" && cwd ? <PluginsConfig cwd={cwd} sessionId={sessionId} embedded onClose={close} onReloaded={onReloaded} /> : section === "mcp" ? <McpSettings cwd={cwd} sessionId={sessionId} onReloaded={onReloaded} /> : section === "access" ? <AccessConfig /> : section === "users" ? <UsersConfig /> : section === "quickPhrases" ? <QuickPhrasesConfig /> : section === "scheduled" ? <ScheduledTasksSettings /> : section === "chat" ? <ChatDisplayConfig /> : section === "animations" ? <AnimationsConfig /> : renderGenericSettings()}
-        </main>
+        {showProviders ? (
+          <ModelsSettingsTab cwd={cwd} onClose={close} onModelsChanged={onModelsChanged} />
+        ) : (
+          <main className={styles.content}>
+            {/* The one iridescent gradient of this screen, behind the panels. */}
+            <div className="os-wafer" aria-hidden="true" style={{ width: 460, height: 200, right: -90, bottom: -50 }} />
+            {query.trim() ? renderGenericSettings() : section === "themes" ? renderThemeSection() : section === "skills" && cwd ? <SkillsConfig cwd={cwd} embedded onClose={close} /> : section === "plugins" && cwd ? <PluginsConfig cwd={cwd} sessionId={sessionId} embedded onClose={close} onReloaded={onReloaded} /> : section === "mcp" ? <McpSettings cwd={cwd} sessionId={sessionId} onReloaded={onReloaded} /> : section === "access" ? <AccessConfig /> : section === "users" ? <UsersConfig /> : section === "quickPhrases" ? <QuickPhrasesConfig /> : section === "scheduled" ? <ScheduledTasksSettings /> : section === "chat" ? <ChatDisplayConfig /> : section === "animations" ? <AnimationsConfig /> : renderGenericSettings()}
+          </main>
+        )}
       </DialogContent>
     </Dialog>
+  );
+}
+
+/**
+ * Models tab: three-column layout (sidebar | provider column | content).
+ * Renders a fragment so both columns are direct children of the dialog grid;
+ * `SettingsConfig` pins `data-has-providers="true"` on `DialogContent` only
+ * while this fragment is mounted (not while searching).
+ */
+function ModelsSettingsTab({ cwd, onClose, onModelsChanged }: { cwd?: string | null; onClose: () => void; onModelsChanged?: () => void }) {
+  const { t } = useI18n();
+  const controller = useModelsConfigController({ cwd, onModelsChanged });
+  return (
+    <>
+      <aside className={styles.providerColumn} data-settings-providers aria-label={t("common.models")}>
+        <div className={styles.providerHead}>
+          <strong className={styles.providerKicker}>{t("common.models")}</strong>
+          <code className={styles.providerPath} title="~/.omp/agent/models.yml">~/.omp/agent/models.yml</code>
+        </div>
+        <ModelsProviderPanel
+          variant="settings"
+          selection={controller.selection}
+          onSelect={controller.select}
+          providers={controller.providers}
+          oauthProviders={controller.oauthProviders}
+          apiKeyProviders={controller.apiKeyProviders}
+          loading={controller.loading}
+          onAddModel={controller.addModel}
+          onAddProvider={controller.openPicker}
+        />
+      </aside>
+      <main className={`${styles.content} ${styles.contentModels}`}>
+        <div className={styles.modelsMobileHead} data-models-mobile-head>
+          <strong>{t("common.models")}</strong>{" "}
+          <code title="~/.omp/agent/models.yml">~/.omp/agent/models.yml</code>
+        </div>
+        <ModelsConfigContent controller={controller} onClose={onClose} />
+      </main>
+    </>
   );
 }
 

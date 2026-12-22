@@ -23,7 +23,7 @@ test("tracks the visual viewport while the software keyboard is open", () => {
   assert.match(appShellSource, /paddingBottom: "env\(safe-area-inset-bottom\)"/);
   assert.match(appShellSource, /paddingLeft: "env\(safe-area-inset-left\)"/);
   assert.match(appShellSource, /paddingRight: "env\(safe-area-inset-right\)"/);
-  assert.match(appShellSource, /height: `calc\(\$\{topBarIconButtonSize\}px \+ env\(safe-area-inset-top\)\)`/);
+  assert.match(appShellSource, /"calc\(var\(--mobile-topbar-height\) \+ env\(safe-area-inset-top\)\)"/);
   assert.match(appShellSource, /\/\* Right panel tab bar \*\/[\s\S]*?height: `calc\(\$\{topBarIconButtonSize\}px \+ env\(safe-area-inset-top\)\)`/);
   assert.match(appShellSource, /height: "var\(--app-viewport-height, 100dvh\)"/);
   assert.match(appShellSource, /right: "env\(safe-area-inset-right\)"/);
@@ -52,13 +52,14 @@ test("mobile Topbar-Trigger sind 44x44 und die Topbar liegt ueber Backdrop und D
     cssSource,
     /@media \(max-width: 640px\) \{[\s\S]*?\[data-app-topbar\] \{\s*z-index: 210;\s*\}/,
   );
+  assert.match(cssSource, /--mobile-topbar-height: 89px;/);
   assert.match(
     cssSource,
-    /\.sidebar-container \{[\s\S]*?width: min\(340px, 88vw\) !important;[\s\S]*?height: calc\(var\(--app-viewport-height, 100dvh\) - 44px - env\(safe-area-inset-top\)\);/,
+    /\.sidebar-container \{[\s\S]*?top: calc\(var\(--mobile-topbar-height\) \+ env\(safe-area-inset-top\)\);[\s\S]*?width: min\(340px, 88vw\) !important;[\s\S]*?height: calc\(var\(--app-viewport-height, 100dvh\) - var\(--mobile-topbar-height\) - env\(safe-area-inset-top\)\);/,
   );
   assert.match(
     cssSource,
-    /\.sidebar-overlay-backdrop \{[\s\S]*?top: calc\(44px \+ env\(safe-area-inset-top\)\);[\s\S]*?z-index: 199;/,
+    /\.sidebar-overlay-backdrop \{[\s\S]*?top: calc\(var\(--mobile-topbar-height\) \+ env\(safe-area-inset-top\)\);[\s\S]*?z-index: 199;/,
   );
 });
 

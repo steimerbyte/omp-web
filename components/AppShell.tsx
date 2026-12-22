@@ -133,6 +133,31 @@ function useIsSplitViewport(): boolean {
   return useSyncExternalStore(subscribeSplitPanel, getSplitPanelSnapshot, () => true);
 }
 
+/**
+ * Kompaktes Desktop-Band fuer die Kopfleiste (641–1240 px): Titel auf 140 px
+ * begrenzen, Telemetrie ohne Zusatzwerte und die Session-Statistik zweizeilig
+ * stapeln, damit alle Werkzeuge ohne Clipping in die Leiste passen. Unter
+ * 641 px gilt die mobile Zwei-Zeilen-Leiste, ab 1240 px bleibt der Desktop
+ * unveraendert.
+ */
+const COMPACT_TOP_BAR_MEDIA_QUERY = "(min-width: 641px) and (max-width: 1240px)";
+
+function subscribeCompactTopBar(cb: () => void): () => void {
+  if (typeof window === "undefined" || !window.matchMedia) return () => {};
+  const mql = window.matchMedia(COMPACT_TOP_BAR_MEDIA_QUERY);
+  mql.addEventListener("change", cb);
+  return () => mql.removeEventListener("change", cb);
+}
+
+function getCompactTopBarSnapshot(): boolean {
+  if (typeof window === "undefined" || !window.matchMedia) return false;
+  return window.matchMedia(COMPACT_TOP_BAR_MEDIA_QUERY).matches;
+}
+
+function useIsCompactTopbar(): boolean {
+  return useSyncExternalStore(subscribeCompactTopBar, getCompactTopBarSnapshot, () => false);
+}
+
 /** Fokussierbare Elemente im Sidebar-Shell, ohne versteckte/gesperrte. */
 function getSidebarFocusableElements(root: HTMLElement): HTMLElement[] {
   const candidates = Array.from(root.querySelectorAll<HTMLElement>(
@@ -349,9 +374,15 @@ export function AppShell() {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [rightPanelOpen, setRightPanelOpen] = useState(false);
   const [mobileSidebarReady, setMobileSidebarReady] = useState(false);
+  const isCompactTopbar = useIsCompactTopbar();
   // Topbar-Werkzeuge und der feste Datei-Panel-Knopf teilen sich die Groesse:
-  // Desktop 36, mobil 44 (Touch-Ziel, DESIGN D3/A11).
-  const topBarIconButtonSize = isMobile ? MOBILE_TOP_BAR_ICON_BUTTON_SIZE : TOP_BAR_ICON_BUTTON_SIZE;
+  // Desktop 36, kompaktes Band (641–1240) 34, mobil 44 (Touch-Ziel, DESIGN D3/A11).
+  const topBarIconButtonSize = isMobile
+    ? MOBILE_TOP_BAR_ICON_BUTTON_SIZE
+    : isCompactTopbar
+      ? 34
+      : TOP_BAR_ICON_BUTTON_SIZE;
+  const topBarTitleMaxWidth = isCompactTopbar ? 140 : 380;
   const isMobileMode = sidebarMode === "mobile";
   const dialogMode = sidebarMode !== "fixed";
   const sidebarVisible = isMobileMode ? mobileSidebarOpen : persistedSidebarOpen;
@@ -396,6 +427,8 @@ export function AppShell() {
   const sidebarShellRef = useRef<HTMLDivElement | null>(null);
   const sidebarTriggerRef = useRef<HTMLElement | null>(null);
   const sidebarDialogOpenRef = useRef(false);
+  const mobileNavTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const mobileNavWasOpenRef = useRef(false);
   // Last size each panel had while it was open, in percent of the group. A
   // collapsed panel reports 0, and 0 is not something worth remembering — see
   // `normalizePanelLayout`.
@@ -593,6 +626,24 @@ export function AppShell() {
     window.addEventListener("keydown", handleKeyDown, true);
     return () => window.removeEventListener("keydown", handleKeyDown, true);
   }, [dialogMode, sidebarVisible, setSidebarVisible]);
+
+  // E6: Nach dem Schliessen des mobilen Nav-Grids (Esc, Schliessen-Knopf oder
+  // Zielwahl) den Fokus an den Grid-Trigger zurueckgeben, sobald er vorher im
+  // Grid oder auf body lag. Offene Folge-Dialoge (z.B. Einstellungen) behalten
+  // ihren eigenen Fokus.
+  useEffect(() => {
+    if (mobileNavOpen) {
+      mobileNavWasOpenRef.current = true;
+      return;
+    }
+    if (!mobileNavWasOpenRef.current) return;
+    mobileNavWasOpenRef.current = false;
+    const trigger = mobileNavTriggerRef.current;
+    if (!trigger || trigger.isConnected === false) return;
+    const active = document.activeElement as HTMLElement | null;
+    const focusWasInGrid = !active || active === document.body || active.isConnected === false;
+    if (focusWasInGrid) focusSidebarElement(trigger);
+  }, [mobileNavOpen]);
 
   // Die Breiten liegen unter `PANEL_LAYOUT_STORAGE_KEY` als Prozente, weil
   // `react-resizable-panels` selbst nichts speichert — die Bibliothek hat kein
@@ -1555,7 +1606,7 @@ export function AppShell() {
         onInitialRestoreDone={handleInitialRestoreDone}
         refreshKey={refreshKey}
         onSessionDeleted={handleSessionDeleted}
-        selectedCwd={selectedSession?.cwd ?? newSessionCwd ?? null}
+        selectedCwd={selectedSession?.cwd ?? newSessionCwd ?? activeCwd ?? null}
         onCwdChange={handleCwdChange}
         onOpenFile={handleOpenFile}
         explorerRefreshKey={explorerRefreshKey}
@@ -1573,6 +1624,7 @@ export function AppShell() {
 
   return (
     <>
+    <a className="skip-link" href="#main-content">{translate("layout.skipToContent")}</a>
     <div style={{
       display: "flex",
       width: "100%",
@@ -1621,6 +1673,8 @@ export function AppShell() {
         <Panel
           id={SIDEBAR_PANEL_ID}
           className={`sidebar-container${sidebarVisible ? " sidebar-open" : " sidebar-closed"}${mobileSidebarReady ? "" : " sidebar-mobile-pending"}`}
+          inert={mobileNavOpen || undefined}
+          aria-hidden={mobileNavOpen ? "true" : undefined}
           style={{
             /* Der Grund der Leiste ist die dunkle Seite (#08090b); das
                Chat-Panel hebt sich als #121212 ab. */
@@ -1691,27 +1745,42 @@ export function AppShell() {
         <Panel
           id={CHAT_PANEL_ID}
           panelRef={chatPanelRef}
-          style={{ position: "relative", display: "flex", flexDirection: "column", overflow: "hidden", background: "var(--bg-panel)" }}
+          style={{ position: "relative", display: "flex", flexDirection: "column", overflow: "clip", background: "var(--bg-panel)" }}
           defaultSize={`${startingPanelLayout[CHAT_PANEL_ID]}%`}
           minSize={getChatMinWidth(isSplitViewport)}
         >
         {/* Der eine Wafer des Screens: gedimmt, weich, an der Kante zum
             Datei-Panel. `pointer-events: none`, damit er nie einen Klick
-            abfaengt. */}
+            abfaengt. Eigene Clip-Ebene: der Wafer ragt absichtlich ueber die
+            Panel-Hoehe hinaus; ohne `overflow: clip` wuerde er das Chat-Panel
+            zu einem programmatisch scrollbaren Vorfahren machen und
+            `scrollIntoView`/`scrollToBottom` die Topbar unter die Kante
+            schieben (D01: 1024x768, Topbar y=-5). */}
         <div
           aria-hidden="true"
-          className="os-wafer"
+          data-testid="chat-wafer-clip"
           style={{
             position: "absolute",
-            right: -40,
-            top: "38%",
-            width: 180,
-            height: 480,
-            opacity: 0.12,
-            zIndex: 0,
+            inset: 0,
+            overflow: "clip",
             pointerEvents: "none",
+            zIndex: 0,
           }}
-        />
+        >
+          <div
+            className="os-wafer"
+            style={{
+              position: "absolute",
+              right: -40,
+              top: "38%",
+              width: 180,
+              height: 480,
+              opacity: 0.12,
+              zIndex: 0,
+              pointerEvents: "none",
+            }}
+          />
+        </div>
         {/* Die Kopfleiste des Chats ist eine Zeile, und auf 390px oder in einem
             schmalen Chatbereich (768px Viewport minus 260px Leiste) passen
             ihre Werkzeuge nicht mehr hinein: gemessen 656px bzw. 1015px
@@ -1725,26 +1794,47 @@ export function AppShell() {
         <div
           data-topbar-fade={barFade.left && barFade.right ? "both" : barFade.left ? "left" : barFade.right ? "right" : "none"}
           data-app-topbar="true"
+          data-topbar-compact={!isMobile && isCompactTopbar ? "true" : undefined}
+          inert={mobileNavOpen || undefined}
+          aria-hidden={mobileNavOpen ? "true" : undefined}
           style={{ position: "relative", flexShrink: 0 }}
         >
-        <div data-testid="topbar-scroll" ref={topBarRef} style={{ display: "flex", alignItems: "center", flexShrink: 0, overflowX: "auto", overflowY: "hidden", scrollbarWidth: "none", boxShadow: "inset 0 -1px 0 var(--border)", height: `calc(${isMobile ? 44 : 48}px + env(safe-area-inset-top))`, paddingTop: "env(safe-area-inset-top)", background: "var(--bg-panel)" }}>
+        <div
+          data-testid="topbar-scroll"
+          ref={topBarRef}
+          style={{
+            display: "flex",
+            alignItems: isMobile ? "flex-start" : "center",
+            flexWrap: isMobile ? "wrap" : "nowrap",
+            flexShrink: 0,
+            overflowX: isMobile ? "hidden" : "auto",
+            overflowY: "hidden",
+            scrollbarWidth: "none",
+            boxShadow: "inset 0 -1px 0 var(--border)",
+            // Mobil zwei feste Zeilen (44 + 1 Trennlinie + 44 = 89 px) ueber
+            // `--mobile-topbar-height`; Desktop bleibt die 48-px-Zeile.
+            height: isMobile
+              ? "calc(var(--mobile-topbar-height) + env(safe-area-inset-top))"
+              : "calc(48px + env(safe-area-inset-top))",
+            paddingTop: "env(safe-area-inset-top)",
+            background: "var(--bg-panel)",
+          }}
+        >
           {/* Auf dem Desktop lebt dieser Schalter in der Randleiste; hier
               bleibt er nur auf dem Telefon, wo die Leiste selbst im Schubfach
               liegt und sich sonst nicht schliessen liesse. */}
           {isMobile && (
             <Pressable
+               ref={mobileNavTriggerRef}
+               type="button"
                tint
                onClick={() => setMobileNavOpen((open) => !open)}
                title={mobileNavOpen ? translate("mobileNav.close") : translate("mobileNav.open")}
                aria-label={mobileNavOpen ? translate("mobileNav.close") : translate("mobileNav.open")}
                aria-expanded={mobileNavOpen}
+               data-mobile-nav-trigger="true"
+               data-topbar-control="nav"
               style={{
-                // Der System-Badge traegt auf dem Telefon `order: -1`; ohne
-                // eigenen negativeren Wert ruecke der Schalter einen Platz nach
-                // rechts, und der linke Rand der Leiste (scrollLeft 0) waere der
-                // Messwert statt des Menue-Knopfs. Gemeldet vom Operator: die
-                // Seitenleiste war an der linken Ecke nicht mehr zu oeffnen.
-                order: -2,
                 display: "flex", alignItems: "center", justifyContent: "center",
                 width: MOBILE_TOP_BAR_ICON_BUTTON_SIZE, height: MOBILE_TOP_BAR_ICON_BUTTON_SIZE, padding: 0,
                 background: "none", border: "none", borderRight: "1px solid var(--border)",
@@ -1771,6 +1861,7 @@ export function AppShell() {
               Knopf neben dem Grid-Trigger, keine Grid-Zelle. */}
           {isMobile && (
             <Pressable
+               type="button"
                tint
                onClick={() => setMobileSidebarOpen(true)}
                title={translate("mobileNav.showSidebar")}
@@ -1778,8 +1869,8 @@ export function AppShell() {
                aria-controls="session-sidebar"
                aria-expanded={mobileSidebarOpen}
                data-mobile-sidebar-trigger="true"
+               data-topbar-control="sidebar"
               style={{
-                order: -2,
                 display: "flex", alignItems: "center", justifyContent: "center",
                 width: MOBILE_TOP_BAR_ICON_BUTTON_SIZE, height: MOBILE_TOP_BAR_ICON_BUTTON_SIZE, padding: 0,
                 background: "none", border: "none", borderRight: "1px solid var(--border)",
@@ -1797,16 +1888,18 @@ export function AppShell() {
           )}
           {showChat && (topBarTitle || topBarMeta) && (
             <div
+              data-topbar-title="true"
               style={{
                 display: "flex",
                 flexDirection: "column",
                 justifyContent: "center",
                 gap: 1,
-                padding: "0 14px",
-                minWidth: 0,
-                maxWidth: isMobile ? 220 : 380,
-                flexShrink: 0,
-                borderRight: "1px solid var(--border)",
+                padding: isMobile ? "0 4px" : isCompactTopbar ? "0 8px" : "0 14px",
+                minWidth: isMobile ? 40 : isCompactTopbar ? 56 : 0,
+                maxWidth: isMobile ? "none" : topBarTitleMaxWidth,
+                flex: isMobile ? "1 1 40px" : isCompactTopbar ? "0 1 140px" : undefined,
+                flexShrink: isMobile ? 1 : isCompactTopbar ? 1 : 0,
+                borderRight: isMobile ? "none" : "1px solid var(--border)",
                 alignSelf: "stretch",
               }}
             >
@@ -1846,6 +1939,8 @@ export function AppShell() {
             </div>
           )}
           <button
+            type="button"
+            data-topbar-control="theme"
             onClick={(e) => {
               const rect = e.currentTarget.getBoundingClientRect();
               toggleTheme({ x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 });
@@ -1884,6 +1979,7 @@ export function AppShell() {
            <button
              ref={languageBtnRef}
              type="button"
+             data-topbar-control="language"
              onClick={() => toggleTopPanel("language")}
              title={translate("common.language")}
              aria-label={translate("common.language")}
@@ -1935,6 +2031,7 @@ export function AppShell() {
             return (
             <SessionActionsMenu
               isMobile={isMobile}
+              compact={isCompactTopbar}
               actions={[
                 {
                   key: "history",
@@ -2005,15 +2102,27 @@ export function AppShell() {
             />
             );
           })()}
-          {/* Auf dem Telefon steht der Live-Messwert direkt hinter dem
-              Menue-Knopf (`order: -1`, der Knopf selbst `-2`), ohne die
-              DOM-Reihenfolge oder das Desktop-Layout anzufassen (die Leiste
-              ist eine Flex-Zeile mit `overflowX: auto`). */}
+          {/* Mobil beginnt hier Zeile 2: eine volle Trennlinie (`order: 9`)
+              erzwingt den Umbruch; Badge (10) und Session-Statistik (11)
+              stehen kompakt darunter, waehrend alle sechs Werkzeuge in Zeile 1
+              bleiben (44 + 1 + 44 = 89 px = --mobile-topbar-height). */}
+          {isMobile && (
+            <div
+              aria-hidden="true"
+              data-testid="topbar-row-break"
+              style={{ order: 9, flex: "0 0 100%", height: 1, background: "var(--border)" }}
+            />
+          )}
           <div
             data-testid="topbar-system-badge"
-            style={{ order: isMobile ? -1 : 0, display: "flex", height: "100%" }}
+            style={{
+              order: isMobile ? 10 : 0,
+              display: "flex",
+              height: isMobile ? MOBILE_TOP_BAR_ICON_BUTTON_SIZE : "100%",
+              flexShrink: 0,
+            }}
           >
-            <SystemStatsBadge sessionStats={sessionStats} />
+            <SystemStatsBadge sessionStats={sessionStats} compact={isCompactTopbar} />
           </div>
           {/* Session stats — right-aligned in top bar */}
           {showChat && (sessionStats || contextUsage) && (() => {
@@ -2057,19 +2166,30 @@ export function AppShell() {
             return (
               <button
                 type="button"
+                data-topbar-control="stats"
                 onClick={() => toggleTopPanel("session")}
                title={tooltip || translate("session.title")}
                  aria-label={translate("session.title")}
                 aria-pressed={activeTopPanel === "session"}
                 style={{
                   marginLeft: "auto",
-                  display: "flex", alignItems: "center", gap: 10,
-                  paddingLeft: 12,
+                  display: "flex",
+                  // Kompaktes Band (641–1240): Tokens/Kosten und Kontext
+                  // zweizeilig gestapelt, damit die Leiste bei 1024 px nicht
+                  // seitlich ueberlaeuft.
+                  flexDirection: isMobile ? "row" : isCompactTopbar ? "column" : "row",
+                  alignItems: isMobile ? "center" : isCompactTopbar ? "flex-end" : "center",
+                  justifyContent: isCompactTopbar && !isMobile ? "center" : undefined,
+                  gap: isMobile ? 0 : isCompactTopbar ? 0 : 10,
+                  paddingLeft: isMobile ? 6 : isCompactTopbar ? 8 : 12,
                   // Der feste Panel-Knopf liegt jetzt hinter dem Freiraum am
                   // Ende der Leiste (data-testid="topbar-clearance"); ein
                   // eigener Zuschlag hier waere doppelt.
-                  paddingRight: 12,
-                  height: "100%",
+                  paddingRight: isMobile ? 10 : isCompactTopbar ? 8 : 12,
+                  height: isMobile ? MOBILE_TOP_BAR_ICON_BUTTON_SIZE : "100%",
+                  minWidth: isMobile ? MOBILE_TOP_BAR_ICON_BUTTON_SIZE : undefined,
+                  order: isMobile ? 11 : 0,
+                  flexShrink: 0,
                   background: activeTopPanel === "session" ? "var(--bg-selected)" : "none",
                   border: "none",
                   borderTop: activeTopPanel === "session" ? "2px solid var(--accent)" : "2px solid transparent",
@@ -2082,45 +2202,52 @@ export function AppShell() {
                 onMouseEnter={(e) => { e.currentTarget.style.color = "var(--text)"; }}
                 onMouseLeave={(e) => { e.currentTarget.style.color = activeTopPanel === "session" ? "var(--text)" : "var(--text-muted)"; }}
               >
-                {isMobile && (
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <circle cx="12" cy="12" r="10" /><line x1="12" y1="16" x2="12" y2="12" /><line x1="12" y1="8" x2="12.01" y2="8" />
-                  </svg>
-                )}
-                 {!isMobile && tokens && tokens.input > 0 && (
-                  <span style={{ display: "flex", alignItems: "center", gap: 4 }}>
-                    <svg width="12" height="12" viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round">
-                      <line x1="5" y1="8.5" x2="5" y2="1.5" /><polyline points="2 4 5 1.5 8 4" />
-                    </svg>
-                     {fmt(tokens.input)}
-                  </span>
-                )}
-                 {!isMobile && tokens && tokens.output > 0 && (
-                  <span style={{ display: "flex", alignItems: "center", gap: 4 }}>
-                    <svg width="12" height="12" viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round">
-                      <line x1="5" y1="1.5" x2="5" y2="8.5" /><polyline points="2 6 5 8.5 8 6" />
-                    </svg>
-                     {fmt(tokens.output)}
-                  </span>
-                )}
-                 {!isMobile && tokens && tokens.cacheRead > 0 && (
-                  <span style={{ display: "flex", alignItems: "center", gap: 4 }}>
-                    <svg width="12" height="12" viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M8.5 5a3.5 3.5 0 1 1-1-2.45" /><polyline points="6.5 1.5 8.5 2.5 7.5 4.5" />
-                    </svg>
-                     {fmt(tokens.cacheRead)}
-                  </span>
-                )}
-                {!isMobile && costStr && (
-                  <span style={{ display: "flex", alignItems: "center", color: "var(--text)", fontWeight: 500 }}>
-                    {costStr}
+                {!isMobile && (
+                  <span
+                    data-topbar-stats-line="tokens"
+                    style={{ display: "flex", alignItems: "center", gap: isCompactTopbar ? 6 : 10 }}
+                  >
+                    {tokens && tokens.input > 0 && (
+                      <span style={{ display: "flex", alignItems: "center", gap: 4 }}>
+                        <svg width="12" height="12" viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round">
+                          <line x1="5" y1="8.5" x2="5" y2="1.5" /><polyline points="2 4 5 1.5 8 4" />
+                        </svg>
+                         {fmt(tokens.input)}
+                      </span>
+                    )}
+                    {tokens && tokens.output > 0 && (
+                      <span style={{ display: "flex", alignItems: "center", gap: 4 }}>
+                        <svg width="12" height="12" viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round">
+                          <line x1="5" y1="1.5" x2="5" y2="8.5" /><polyline points="2 6 5 8.5 8 6" />
+                        </svg>
+                         {fmt(tokens.output)}
+                      </span>
+                    )}
+                    {tokens && tokens.cacheRead > 0 && (
+                      <span style={{ display: "flex", alignItems: "center", gap: 4 }}>
+                        <svg width="12" height="12" viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round">
+                          <path d="M8.5 5a3.5 3.5 0 1 1-1-2.45" /><polyline points="6.5 1.5 8.5 2.5 7.5 4.5" />
+                        </svg>
+                         {fmt(tokens.cacheRead)}
+                      </span>
+                    )}
+                    {costStr && (
+                      <span style={{ display: "flex", alignItems: "center", color: "var(--text)", fontWeight: 500 }}>
+                        {costStr}
+                      </span>
+                    )}
                   </span>
                 )}
                 {ctxStr && (
-                  <span style={{ display: "flex", alignItems: "center", gap: 4, color: ctxColor }}>
-                    <svg width="12" height="12" viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M1 9 L1 5 Q1 1 5 1 Q9 1 9 5 L9 9" /><line x1="1" y1="9" x2="9" y2="9" />
-                    </svg>
+                  <span
+                    data-topbar-stats-line="context"
+                    style={{ display: "flex", alignItems: "center", gap: 4, color: ctxColor }}
+                  >
+                    {!isMobile && (
+                      <svg width="12" height="12" viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M1 9 L1 5 Q1 1 5 1 Q9 1 9 5 L9 9" /><line x1="1" y1="9" x2="9" y2="9" />
+                      </svg>
+                    )}
                     {ctxStr}
                   </span>
                 )}
@@ -2391,19 +2518,6 @@ export function AppShell() {
           )}
 
         </div>
-        {/* Mobile-Navigation als 3×3-Grid oben (Entscheidung A). Ersetzt auf
-            dem Telefon die waagerecht scrollende Randleiste im Schubfach. */}
-        {isMobile && mobileNavOpen && (
-          <MobileNavGrid
-            open={mobileNavOpen}
-            activeView={activeView}
-            isAdmin={isAdmin}
-            sessionCwd={activeCwd}
-            onSelectView={(view) => { setActiveView(view); setMobileNavOpen(false); }}
-            onNewSession={() => { handleNewSessionFromRail(); setMobileNavOpen(false); }}
-            onOpenSettings={() => { setSettingsConfigOpen(true); setMobileNavOpen(false); }}
-          />
-        )}
         {/* Der Trust-Streifen sitzt unter der Leiste, nicht in ihr: Amber ist
             Warning und bleibt so ein eigener Streifen (Mock: chat.svg). Der
             ganze Streifen ist der Knopf, der den Trust-Dialog oeffnet. */}
@@ -2480,8 +2594,30 @@ export function AppShell() {
         />
         </div>
 
+        {/* Mobile-Navigation als 3×3-Grid (Entscheidung A, E6): bleibt im Fluss
+            unter der Kopfleiste (kein Scrim), liegt aber ausserhalb des
+            `inert`-Wrappers, damit das Grid selbst bedienbar bleibt. */}
+        {isMobile && mobileNavOpen && (
+          <MobileNavGrid
+            open={mobileNavOpen}
+            activeView={activeView}
+            isAdmin={isAdmin}
+            sessionCwd={activeCwd}
+            onSelectView={(view) => { setActiveView(view); setMobileNavOpen(false); }}
+            onNewSession={() => { handleNewSessionFromRail(); setMobileNavOpen(false); }}
+            onOpenSettings={() => { setSettingsConfigOpen(true); setMobileNavOpen(false); }}
+            onClose={() => setMobileNavOpen(false)}
+          />
+        )}
+
         {/* Chat content */}
-        <div className="chat-content-layout">
+        <div
+          className="chat-content-layout"
+          id="main-content"
+          tabIndex={-1}
+          inert={mobileNavOpen || undefined}
+          aria-hidden={mobileNavOpen ? "true" : undefined}
+        >
           <div className="chat-session-column" data-view={activeView === "chat" ? "chat" : "other"}>
           {showProjects ? (
             <ProjectsDashboard
@@ -2601,6 +2737,8 @@ export function AppShell() {
         <Panel
           id={FILE_PANEL_ID}
           className={`right-panel-container${rightPanelOpen ? " right-panel-open" : " right-panel-closed"}`}
+          inert={mobileNavOpen || undefined}
+          aria-hidden={mobileNavOpen ? "true" : undefined}
           style={{
             display: "flex",
             flexDirection: "column",
@@ -2699,6 +2837,10 @@ export function AppShell() {
       }}
       tint
       className="os-corner-ticks"
+       type="button"
+       data-topbar-control="panel"
+       inert={mobileNavOpen || undefined}
+       aria-hidden={mobileNavOpen ? "true" : undefined}
        aria-controls="file-panel"
        aria-expanded={rightPanelOpen}
        title={rightPanelOpen ? translate("files.hidePanel") : translate("files.showPanel")}

@@ -4,7 +4,7 @@ import * as React from "react"
 import { cn } from "cn"
 
 /** Der 40x22-Schalter der Einstellungs-Panels. Inline-Styles, weil die beiden
- *  Farben die Laufzeit-Palette sind (`--accent` / `--border`) und kein
+ *  Farben die Laufzeit-Palette sind (`--accent` / `--text-muted`) und kein
  *  Theme-Klasse-Vertrag existiert. */
 function Toggle({
   checked,
@@ -33,14 +33,13 @@ function Toggle({
         flexShrink: 0,
         width: 40,
         height: 22,
-        borderRadius: 11,
+        borderRadius: 999,
         border: "none",
         padding: 0,
         cursor: disabled ? "wait" : "pointer",
-        background: checked ? "var(--accent)" : "var(--border)",
+        background: checked ? "var(--accent)" : "var(--text-muted)",
         position: "relative",
-        transition: "background-color var(--duration-enter) var(--ease-standard)",
-        outline: "none",
+        transition: "background-color var(--duration-hover) var(--ease-standard)",
         opacity: disabled ? 0.65 : 1,
       }}
     >
@@ -56,10 +55,10 @@ function Toggle({
           width: 16,
           height: 16,
           borderRadius: "50%",
-          background: "var(--bg)",
+          background: "var(--bg-panel)",
           transform: checked ? "translateX(18px)" : "none",
           transition:
-            "transform var(--duration-enter) var(--ease-standard), background-color var(--duration-enter) var(--ease-standard)",
+            "transform var(--duration-hover) var(--ease-standard), background-color var(--duration-hover) var(--ease-standard)",
         }}
       />
     </button>

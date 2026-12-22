@@ -172,7 +172,7 @@ test("ein normales Login funktioniert weiter und die 413-Antwort nennt kein Kont
     const tooLarge = await post(streamedBody(MAX_CREDENTIAL_REQUEST_BODY_BYTES + 1024));
     assert.equal(tooLarge.status, 413);
     const payload = await tooLarge.json();
-    assert.deepEqual(payload, { error: "Request body is too large" });
+    assert.deepEqual(payload, { error: "Die Anfrage ist zu groß." });
     assert.doesNotMatch(
       JSON.stringify(payload),
       /alice|unknown|password|account|disabled|exists/i,
@@ -185,6 +185,6 @@ test("ein kaputtes JSON bleibt 400", async (t) => {
   await withAccount(t, async () => {
     const response = await post("{");
     assert.equal(response.status, 400);
-    assert.deepEqual(await response.json(), { error: "Expected a JSON body" });
+    assert.deepEqual(await response.json(), { error: "JSON-Body erwartet." });
   });
 });

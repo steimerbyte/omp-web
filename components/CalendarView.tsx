@@ -13,7 +13,6 @@ import {
   formatGermanWeekRange,
   germanHolidays,
   isoWeekNumber,
-  resolveEventColor,
   weekdayIndex,
   type CalendarEvent,
 } from "@/lib/calendar";
@@ -33,10 +32,13 @@ import {
 import { useCalendar, type CalendarEventInput } from "@/hooks/useCalendar";
 import { useCalendarReminders } from "@/hooks/useCalendarReminders";
 import { useIsMobile } from "@/hooks/useIsMobile";
+import { CalendarAgenda } from "./calendar/CalendarAgenda";
 import { CalendarEventDialog } from "./calendar/CalendarEventDialog";
 import { CalendarImportButton } from "./calendar/CalendarImport";
 import { DayEventsSheet } from "./calendar/DayEventsSheet";
+import { eventChipPalette } from "./calendar/calendar-chip";
 import { useCalendarText } from "./calendar/useCalendarText";
+import styles from "./calendar/calendar.module.css";
 
 /**
  * Der Kalender: Monats-, Wochen- und Tagesansicht.
@@ -58,7 +60,7 @@ import { useCalendarText } from "./calendar/useCalendarText";
  */
 
 /** Die Ansichten, zwischen denen umgeschaltet wird. */
-type CalendarMode = "month" | "week" | "day";
+type CalendarMode = "agenda" | "month" | "week" | "day";
 
 /**
  * Die Mindestbreite des Monatsrasters.
@@ -106,6 +108,24 @@ const TIME_AXIS_WIDTH = 56;
  */
 const TIME_AXIS_WIDTH_SMALL = 28;
 const TIME_COLUMN_MIN_WIDTH_SMALL = 96;
+
+/**
+ * Die Innenbreite der mobilen Wochenansicht.
+ *
+ * 28 px Stundenskala plus sieben lesbare Tagesspalten ergeben rund 760 px;
+ * die Flaeche scrollt waagerecht, statt die Spalten auf die Panelbreite zu
+ * quetschen. Die Tagesansicht hat nur eine Spalte und bleibt ohne Scrollen.
+ */
+const WEEK_MIN_WIDTH_MOBILE = 760;
+
+/**
+ * Die Mindesthoehe einer Monatszelle auf dem schmalen Bildschirm.
+ *
+ * Unter 88 px passen Tageszahl, ein Chip und der „+N weitere"-Hinweis nicht
+ * mehr hinein; das Raster scrollt dann lieber senkrecht, statt die Zeilen
+ * weiter zu quetschen.
+ */
+const MONTH_CELL_MIN_HEIGHT_MOBILE = 88;
 
 /** Der Innenabstand einer Tageszelle, schmal und breit. */
 const CELL_PADDING = "4px 5px";
@@ -160,7 +180,19 @@ export function CalendarView() {
   /** `true` unter 640 Pixel — dieselbe Schwelle wie `app/globals.css`. */
   const isMobile = useIsMobile();
 
-  const [mode, setMode] = useState<CalendarMode>("month");
+  /**
+   * Die verfuegbaren Ansichten und die gewaehlte.
+   *
+   * Mobil ist die Agenda die Startansicht: sie zeigt dieselben Termine in
+   * lesbarer Liste, statt das Monatsraster auf 390 Pixel zu quetschen. Sobald
+   * der Nutzer eine Ansicht waehlt, bleibt diese Wahl; auf dem Desktop gibt
+   * es keinen Agenda-Reiter, dort startet der Kalender weiter im Monat.
+   */
+  const modes: CalendarMode[] = isMobile ? ["agenda", "month", "week", "day"] : ["month", "week", "day"];
+  const [chosenMode, setChosenMode] = useState<CalendarMode | null>(null);
+  const mode: CalendarMode = chosenMode && modes.includes(chosenMode)
+    ? chosenMode
+    : isMobile ? "agenda" : "month";
   const [anchor, setAnchor] = useState<string>(todayDateString);
   const [editing, setEditing] = useState<EditingState | null>(null);
   /**
@@ -178,6 +210,15 @@ export function CalendarView() {
    * Sheet den Fokus aus dem gerade geoeffneten Dialog.
    */
   const dayListTrigger = useRef<HTMLElement | null>(null);
+  /**
+   * Der tatsaechliche Ausloeser des offenen Termin-Dialogs.
+   *
+   * Nicht der aktive Fokus beim Mounten: oeffnet die Tagesuebersicht den
+   * Dialog, wird sie im selben Zug entfernt — ihr Zeilenknopf ist dann ein
+   * ausgebauter, „stale" Trigger. Gemerkt wird deshalb die Tageszelle (bzw.
+   * der Toolbar- oder Agenda-Knopf), die die Kette gestartet hat.
+   */
+  const eventTrigger = useRef<HTMLElement | null>(null);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState<string | null>(null);
 
@@ -322,14 +363,14 @@ export function CalendarView() {
   /** Die Tage, die das Raster der aktuellen Ansicht zeigt. */
   const gridDays = useMemo(() => {
     if (mode === "month") return buildMonthGrid(anchor);
-    if (mode === "week") return buildWeekGrid(anchor);
+    if (mode === "week" || mode === "agenda") return buildWeekGrid(anchor);
     return [anchor.slice(0, 10)];
   }, [anchor, mode]);
 
   /** Die Ueberschrift der Ansicht. */
   const heading = useMemo(() => {
     if (mode === "month") return formatGermanMonthYear(anchor);
-    if (mode === "week") return formatGermanWeekRange(anchor);
+    if (mode === "week" || mode === "agenda") return formatGermanWeekRange(anchor);
     return formatGermanLongDate(anchor.slice(0, 10));
   }, [anchor, mode]);
 
@@ -357,21 +398,23 @@ export function CalendarView() {
         // ist damit immer der erste des folgenden.
         return shiftMonth(current, direction);
       }
-      if (mode === "week") return addDays(current, direction * 7);
+      if (mode === "week" || mode === "agenda") return addDays(current, direction * 7);
       return addDays(current, direction);
     });
   }, [mode]);
 
   /** Oeffnet den Dialog fuer einen neuen Termin an einem Tag und einer Zeit. */
-  const openCreate = useCallback((date: string, time: string | null) => {
+  const openCreate = useCallback((date: string, time: string | null, trigger: HTMLElement | null = null) => {
     // Ein neuer Dialog beginnt ohne Fehler: der alte Fehler gehoerte zum
     // letzten Termin, nicht zu diesem.
+    eventTrigger.current = trigger;
     setDialogError(null);
     setEditing({ event: null, preset: { date, time } });
   }, []);
 
   /** Oeffnet den Dialog fuer einen bestehenden Termin. */
-  const openEdit = useCallback((event: CalendarEvent) => {
+  const openEdit = useCallback((event: CalendarEvent, trigger: HTMLElement | null = null) => {
+    eventTrigger.current = trigger;
     setDialogError(null);
     setEditing({ event, preset: { date: event.start.slice(0, 10), time: null } });
   }, []);
@@ -497,9 +540,9 @@ export function CalendarView() {
     <header
       style={{
         position: "relative",
-        // Die Kopfzeile liegt als Inhalt ueber dem Wafer (z-index 0); sie hat
-        // keine eigene Flaeche, der Verlauf bleibt hinter Text und Knoepfen
-        // sichtbar.
+        // Die Kopfzeile liegt als Inhalt ueber dem Wafer (z-index 0) und
+        // traegt die Papierflaeche des Atelier-Panels; der Wafer bleibt
+        // unterhalb des Rasters sichtbar.
         zIndex: 2,
         display: "flex",
         flexWrap: "wrap",
@@ -510,6 +553,7 @@ export function CalendarView() {
         rowGap: isMobile ? 8 : 10,
         padding: isMobile ? "10px 12px" : "14px 20px 12px",
         borderBottom: "1px solid var(--border)",
+        background: "var(--bg-panel)",
         flexShrink: 0,
       }}
     >
@@ -541,10 +585,9 @@ export function CalendarView() {
           gap: 2,
           minWidth: 0,
           // Die Ueberschrift ist der einzige Teil der Zeile, der schrumpfen
-          // darf: sie ist Text, und ein Text laesst sich notfalls mit
-          // Auslassungspunkten kuerzen. Ohne `minWidth: 0` weigert sich das
-          // Flex-Element aber, seine Beschriftung zu beschneiden, und
-          // schiebt damit die Aktionsgruppe aus dem Panel heraus.
+          // darf: sie bricht um (siehe h1), statt die Aktionsgruppe aus dem
+          // Panel zu schieben. Ohne `minWidth: 0` weigert sich das
+          // Flex-Element zu schrumpfen.
           // Schmal bekommt die Ueberschrift eine eigene volle Zeile: neben
           // den 44-px-Navigationsknoepfen blieben sonst unter 200 px, und
           // die Wochenueberschrift („KW 51 · 14.12.2026 – 20.12.2026“)
@@ -556,14 +599,15 @@ export function CalendarView() {
           style={{
             margin: 0,
             fontFamily: "var(--font-display)",
-            fontSize: 20,
-            fontWeight: 300,
+            fontSize: isMobile ? 22 : 24,
+            fontWeight: 500,
             letterSpacing: "-0.01em",
-            lineHeight: 1.15,
+            lineHeight: 1.18,
             color: "var(--text)",
-            whiteSpace: "nowrap",
-            overflow: "hidden",
-            textOverflow: "ellipsis",
+            // Die Wochenueberschrift („KW 52 · 21.12.2026 – 27.12.2026")
+            // bricht um, statt am Rand abgeschnitten zu werden.
+            whiteSpace: "normal",
+            overflowWrap: "anywhere",
           }}
         >
           {heading}
@@ -578,9 +622,8 @@ export function CalendarView() {
             letterSpacing: "0.6px",
             textTransform: "uppercase",
             color: "var(--text-muted)",
-            whiteSpace: "nowrap",
-            overflow: "hidden",
-            textOverflow: "ellipsis",
+            whiteSpace: "normal",
+            overflowWrap: "anywhere",
           }}
         >
           {weekMeta}
@@ -613,28 +656,28 @@ export function CalendarView() {
           minWidth: isMobile ? 0 : "min-content",
         }}
       >
-        {/* Die Umschaltung zwischen den drei Ansichten: ein rechteckiger
-            Segmentbalken, aktive Zelle mit Mint-Kante unten. */}
+        {/* Die Umschaltung zwischen den Ansichten: mobil mit Agenda, sonst
+            Monat/Woche/Tag. Die aktive Zelle traegt den Terrakotta-Akzent. */}
         <div
           role="tablist"
           aria-label={t("calendar.title")}
           style={{
             display: "inline-flex",
             width: isMobile ? "100%" : undefined,
-            border: "1px solid var(--border)",
-            borderRadius: 0,
+            border: "1px solid var(--border-strong)",
+            borderRadius: "var(--radius-control)",
             overflow: "hidden",
             flexShrink: 0,
-            background: "var(--bg-subtle)",
+            background: "var(--bg-panel)",
           }}
         >
-          {(["month", "week", "day"] as const).map((entry) => (
+          {modes.map((entry) => (
             <button
               key={entry}
               type="button"
               role="tab"
               aria-selected={mode === entry}
-              onClick={() => setMode(entry)}
+              onClick={() => setChosenMode(entry)}
               style={{
                 height: isMobile ? 44 : 28,
                 flex: isMobile ? "1 1 0" : undefined,
@@ -646,11 +689,10 @@ export function CalendarView() {
                 cursor: "pointer",
                 border: "none",
                 borderRight: entry === "day" ? "none" : "1px solid var(--border)",
-                background: mode === entry ? "var(--bg-selected)" : "none",
-                color: mode === entry ? "var(--text)" : "var(--text-muted)",
-                fontWeight: 500,
+                background: mode === entry ? "var(--accent)" : "transparent",
+                color: mode === entry ? "var(--accent-fg)" : "var(--text-muted)",
+                fontWeight: mode === entry ? 600 : 500,
                 whiteSpace: "nowrap",
-                boxShadow: mode === entry ? "inset 0 -2px 0 var(--accent)" : "none",
                 transition: "background-color var(--duration-hover) var(--ease-standard)",
               }}
             >
@@ -730,10 +772,10 @@ export function CalendarView() {
                 letterSpacing: "0.5px",
                 textTransform: "uppercase",
                 fontFamily: "var(--font-mono)",
-                borderRadius: 0,
+                borderRadius: "var(--radius-control)",
                 cursor: "pointer",
-                border: "1px solid var(--border)",
-                background: "var(--bg-subtle)",
+                border: "1px solid var(--border-strong)",
+                background: "var(--bg-panel)",
                 color: "var(--text-muted)",
                 whiteSpace: "nowrap",
                 flexShrink: isMobile ? 1 : 0,
@@ -746,7 +788,7 @@ export function CalendarView() {
 
           <button
             type="button"
-            onClick={() => openCreate(anchor.slice(0, 10), null)}
+            onClick={(clickEvent) => openCreate(anchor.slice(0, 10), null, clickEvent.currentTarget)}
             className="os-btn-primary"
             style={{
               gap: 6,
@@ -839,7 +881,15 @@ export function CalendarView() {
           holidays={holidays}
           compact={isMobile}
           onMove={moveEvent}
+          onCreate={openCreate}
           onOpenDay={openDayList}
+        />
+      ) : mode === "agenda" ? (
+        <CalendarAgenda
+          days={gridDays}
+          events={allEvents}
+          onSelect={openEdit}
+          onCreate={openCreate}
         />
       ) : (
         <TimeGrid
@@ -864,15 +914,18 @@ export function CalendarView() {
             // Erst die Liste schliessen, dann den Dialog oeffnen: der Dialog
             // ist modal, und zwei modale Ebenen uebereinander faengt der
             // Fokus falsch ein. Der Ref wird geleert, damit das schliessende
-            // Sheet dem Dialog nicht den Fokus entzieht.
+            // Sheet dem Dialog nicht den Fokus entzieht — der Termin-Dialog
+            // erbt aber den tatsaechlichen Ausloeser (die Tageszelle).
+            const trigger = dayListTrigger.current;
             dayListTrigger.current = null;
             setDayList(null);
-            openEdit(event);
+            openEdit(event, trigger);
           }}
           onCreate={(date) => {
+            const trigger = dayListTrigger.current;
             dayListTrigger.current = null;
             setDayList(null);
-            openCreate(date, null);
+            openCreate(date, null, trigger);
           }}
           onClose={() => setDayList(null)}
         />
@@ -883,6 +936,7 @@ export function CalendarView() {
           event={editing.event}
           preset={editing.preset}
           busy={busy}
+          returnFocus={eventTrigger}
           // Der Fehler steht *im* Dialog: die Leiste unter der Kopfzeile
           // liegt hinter dem Overlay und waere nicht lesbar.
           error={dialogError}
@@ -968,11 +1022,11 @@ function IconButton({
         height: compact ? 44 : 28,
         minWidth: compact ? 44 : 28,
         padding: text ? (compact ? "0 12px" : "0 10px") : 0,
-        borderRadius: 0,
+        borderRadius: "var(--radius-control)",
         cursor: "pointer",
-        border: "1px solid var(--border)",
-        background: "var(--bg-subtle)",
-        color: "var(--text-muted)",
+        border: "1px solid var(--border-strong)",
+        background: "var(--bg-panel)",
+        color: "var(--text)",
         fontSize: 10,
         fontWeight: 500,
         letterSpacing: "0.5px",
@@ -1068,6 +1122,7 @@ function MonthGrid({
   holidays,
   compact,
   onMove,
+  onCreate,
   onOpenDay,
 }: {
   days: string[];
@@ -1077,6 +1132,8 @@ function MonthGrid({
   /** Schmaler Bildschirm: alle sieben Spalten in der Panelbreite. */
   compact: boolean;
   onMove: (event: CalendarEvent, target: MoveTarget) => void;
+  /** Legt einen neuen Termin an einem Tag an (Desktop-`+` je Zelle). */
+  onCreate: (date: string, time: string | null, trigger?: HTMLElement | null) => void;
   /** Oeffnet die Tagesuebersicht; `trigger` ist die angeklickte Zelle. */
   onOpenDay: (date: string, trigger: HTMLElement | null) => void;
 }) {
@@ -1187,17 +1244,21 @@ function MonthGrid({
           minHeight: 0,
           display: "flex",
           flexDirection: "column",
+          padding: compact ? "8px 8px 10px" : "12px 20px 14px",
           overflowX: compact ? "hidden" : "auto",
-          overflowY: "hidden",
+          // Schmal sind die Zeilen mindestens 88 px hoch; reicht die Hoehe
+          // nicht, scrollt das Raster senkrecht statt die Zellen zu quetschen.
+          overflowY: compact ? "auto" : "hidden",
+          overscrollBehavior: "contain",
         }}
       >
         <div
           style={{
             minWidth: compact ? 0 : MONTH_MIN_WIDTH,
+            minHeight: compact ? 6 * MONTH_CELL_MIN_HEIGHT_MOBILE : 0,
             display: "flex",
             flexDirection: "column",
             flex: 1,
-            minHeight: 0,
           }}
         >
           {/* Die Wochentagskopfzeile — Montag zuerst. */}
@@ -1213,6 +1274,9 @@ function MonthGrid({
               // wuerden die Kopfzeile ueber die Panelbreite hinaustreiben.
               gridTemplateColumns: "repeat(7, minmax(0, 1fr))",
               borderBottom: "1px solid var(--border)",
+              background: "var(--bg-subtle)",
+              borderTopLeftRadius: "var(--radius-panel)",
+              borderTopRightRadius: "var(--radius-panel)",
               flexShrink: 0,
             }}
           >
@@ -1238,7 +1302,7 @@ function MonthGrid({
                     color: "var(--text-muted)",
                     background: "var(--bg-subtle)",
                     textAlign: "center",
-                    borderRight: "1px solid var(--border)",
+                    borderRight: index === 6 ? "none" : "1px solid var(--border)",
                     overflow: "hidden",
                   }}
                 >
@@ -1252,10 +1316,13 @@ function MonthGrid({
             ref={gridRef}
             style={{
               flex: 1,
-              minHeight: 0,
+              minHeight: compact ? 6 * MONTH_CELL_MIN_HEIGHT_MOBILE : 0,
               display: "grid",
               gridTemplateColumns: "repeat(7, minmax(0, 1fr))",
-              gridTemplateRows: "repeat(6, 1fr)",
+              gridTemplateRows: compact
+                ? `repeat(6, minmax(${MONTH_CELL_MIN_HEIGHT_MOBILE}px, 1fr))`
+                : "repeat(6, 1fr)",
+              background: "var(--bg-panel)",
             }}
           >
         {days.map((date) => {
@@ -1277,12 +1344,17 @@ function MonthGrid({
            * Rest als „N weitere" ausgewiesen. Der Klick darauf oeffnet die
            * Terminliste dieses Tages — dort stehen alle Termine.
            */
-          const visibleEvents = visibleEventCount(
-            dayEvents.length,
-            cellSpace,
-            dayRowHeight,
-            chipHeight,
-          );
+          const visibleEvents = compact
+            // Schmal zeigt jede Zelle hoechstens einen Chip und darunter den
+            // „+N weitere"-Hinweis; gemessen wird dort nicht, weil die
+            // Zellenhoehe fest (mindestens 88 px) ist.
+            ? { shown: Math.min(1, dayEvents.length), hidden: Math.max(0, dayEvents.length - 1) }
+            : visibleEventCount(
+              dayEvents.length,
+              cellSpace,
+              dayRowHeight,
+              chipHeight,
+            );
           const shownEvents = dayEvents.slice(0, visibleEvents.shown);
           const hiddenCount = dayEvents.length - visibleEvents.shown;
           const dayLabel = dayEvents.length === 0
@@ -1296,6 +1368,7 @@ function MonthGrid({
               data-cal-date={date}
               data-cal-today={isToday ? "true" : undefined}
               data-cal-weekend={weekend ? "true" : undefined}
+              className={styles.cell}
               // Der Klick haengt an der Zelle, nicht am Knopf darueber: der
               // Knopf liegt flach unter dem Inhalt, und ein Treffer auf einem
               // Termin-Chip muss dieselbe Uebersicht oeffnen wie ein Treffer
@@ -1339,13 +1412,14 @@ function MonthGrid({
                 borderRight: "1px solid var(--border)",
                 borderBottom: "1px solid var(--border)",
                 padding: compact ? CELL_PADDING_SMALL : CELL_PADDING,
-                minHeight: 0,
+                minHeight: compact ? MONTH_CELL_MIN_HEIGHT_MOBILE : 0,
+                boxSizing: "border-box",
                 overflow: "hidden",
-                // Der heutige Tag ist die aktive Zelle: Mint-Kante links,
-                // weisse Alpha-Flaeche. Mint erscheint nur hier, nie am
-                // Wochenende — das traegt dieselbe Alpha-Flaeche in ruhiger.
+                // Der heutige Tag ist die aktive Zelle: Terrakotta-Kante
+                // links und ein zarter Akzent-Schleier. Wochenenden bleiben
+                // ruhig in der zweiten Papierflaeche.
                 background: isToday
-                  ? "var(--bg-subtle)"
+                  ? "var(--accent-softer)"
                   : weekend
                     ? WEEKEND_BG
                     : outside
@@ -1395,11 +1469,23 @@ function MonthGrid({
                 <span
                   className="os-num"
                   style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    minWidth: isToday ? 20 : undefined,
+                    height: isToday ? 20 : undefined,
+                    padding: isToday ? "0 4px" : 0,
+                    borderRadius: isToday ? 5 : 0,
+                    background: isToday ? "var(--accent)" : "transparent",
                     fontFamily: "var(--font-mono)",
                     fontSize: 12,
-                    fontWeight: isToday ? 500 : 400,
+                    fontWeight: isToday ? 600 : 400,
                     letterSpacing: "0.2px",
-                    color: isToday ? "var(--text)" : outside ? "var(--text-dim)" : "var(--text-muted)",
+                    color: isToday
+                      ? "var(--accent-fg)"
+                      : outside
+                        ? "var(--text-dim)"
+                        : "var(--text-muted)",
                   }}
                 >
                   {Number(date.slice(8, 10))}
@@ -1409,7 +1495,7 @@ function MonthGrid({
                     title={holiday}
                     style={{
                       fontSize: 10,
-                      color: "var(--danger)",
+                      color: "var(--accent-text)",
                       overflow: "hidden",
                       textOverflow: "ellipsis",
                       whiteSpace: "nowrap",
@@ -1419,6 +1505,43 @@ function MonthGrid({
                   </span>
                 ) : null}
               </div>
+
+              {/* Der Zusatzknopf fuer einen neuen Termin direkt am Tag.
+                  Desktop: nur bei Hover/Fokus sichtbar (CSS-Modul), aber per
+                  Tastatur erreichbar. Mobil wird er nicht gerendert — dort
+                  oeffnet ein Klick auf die Zelle die Tagesuebersicht. */}
+              {!compact ? (
+                <button
+                  type="button"
+                  data-cal-add={date}
+                  aria-label={t("calendar.addEventOn", { date: formatGermanDate(date) })}
+                  title={t("calendar.addEventOn", { date: formatGermanDate(date) })}
+                  className={styles.add}
+                  onClick={(clickEvent) => {
+                    clickEvent.stopPropagation();
+                    onCreate(date, null, clickEvent.currentTarget);
+                  }}
+                  style={{
+                    position: "absolute",
+                    top: 4,
+                    right: 4,
+                    zIndex: 2,
+                    width: 24,
+                    height: 24,
+                    display: "inline-flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    padding: 0,
+                    border: "1px solid var(--border-strong)",
+                    borderRadius: "var(--radius-control)",
+                    background: "var(--bg-panel)",
+                    color: "var(--accent-text)",
+                    cursor: "pointer",
+                  }}
+                >
+                  <Plus size={14} strokeWidth={2.4} aria-hidden="true" />
+                </button>
+              ) : null}
 
               {shownEvents.map((event) => (
                 <EventChip
@@ -1446,22 +1569,22 @@ function MonthGrid({
                     zIndex: 1,
                     pointerEvents: "none",
                     marginTop: 2,
-                    // Schmal ist die Zelle nur ~44 px breit: mit 8 px
-                    // Monoschrift und knappem Innenabstand passt „2 weitere“
-                    // auch bei 360 px vollstaendig, statt mitten im Wort
-                    // abzuschneiden.
-                    padding: compact ? "1px 1px" : "0 5px",
+                    // Die Zelle zeigt die Zahl als „+N weitere“ (dieselbe
+                    // Form wie in der Vorlage). Schmal 10 px Monoschrift,
+                    // damit der Hinweis in die ~50 px breite Zelle passt.
+                    padding: compact ? "1px 0" : "0 5px",
                     color: "var(--text-muted)",
                     fontFamily: "var(--font-mono)",
-                    fontSize: compact ? 8 : 9,
-                    letterSpacing: compact ? "0.2px" : "0.4px",
-                    lineHeight: compact ? 1.3 : 1.4,
+                    fontSize: compact ? 10 : 10,
+                    fontWeight: 500,
+                    letterSpacing: compact ? "0" : "0.2px",
+                    lineHeight: 1.3,
                     whiteSpace: "nowrap",
                     overflow: "hidden",
                     textOverflow: "ellipsis",
                   }}
                 >
-                  {t("calendar.more", { count: hiddenCount })}
+                  +{t("calendar.more", { count: hiddenCount })}
                 </div>
               ) : null}
 
@@ -1491,41 +1614,6 @@ function MonthGrid({
 }
 
 /**
- * Die Flaeche, auf der ein Termin gezeichnet wird.
- *
- * ### Warum die Farbe *gemischt* wird und nicht gefüllt
- *
- * Der Hintergrund ist die Terminfarbe, mit der Flaeche des Themes gemischt —
- * nicht die Terminfarbe selbst. Das ist der Grund, warum ein Termin auch
- * mit `#ffffff` lesbar bleibt: eine gefuellte weisse Flaeche im hellen Theme
- * waere ein weisses Rechteck auf weissem Grund, ohne Rand und ohne Text, der
- * sich vom Untergrund abhebt. Der Text bleibt deshalb `var(--text)` — die
- * Theme-Farbe, nicht die Terminfarbe. Nur so tragen *alle* Terminfarben
- * denselben Text: der Kontrast haengt am Theme, nicht an der Wahl des
- * Nutzers.
- *
- * Der linke Rand bleibt die volle Terminfarbe. Er ist das, was den Termin
- * auf einen Blick erkennbar macht — eine Flaeche, die nur 20 Prozent der
- * Farbe enthaelt, waere fuer sich allein zu leise.
- */
-function eventSurface(event: CalendarEvent, mixPercent: number): {
-  border: string;
-  borderLeft: string;
-  background: string;
-  color: string;
-} {
-  const color = resolveEventColor(event);
-  return {
-    border: "1px solid var(--border)",
-    // 2px, nicht 3: die Kante ist ein Signal, keine Fuellung. Sie traegt
-    // allein die Terminfarbe, die Flaeche bleibt eine ruhige Mischung.
-    borderLeft: `2px solid ${color}`,
-    background: `color-mix(in srgb, ${color} ${mixPercent}%, var(--bg-panel))`,
-    color: "var(--text)",
-  };
-}
-
-/**
  * Die Wochen- und die Tagesansicht: eine Stundenskala ueber den Tagen.
  *
  * Die beiden Ansichten unterscheiden sich nur in der Zahl der Spalten — der
@@ -1546,7 +1634,7 @@ function TimeGrid({
   holidays: Map<string, string>;
   /** Schmaler Bildschirm: kompakte Achse, lesbare Spalten, Woche scrollt waagerecht. */
   compact: boolean;
-  onCreate: (date: string, time: string | null) => void;
+  onCreate: (date: string, time: string | null, trigger?: HTMLElement | null) => void;
   onMove: (event: CalendarEvent, target: MoveTarget) => void;
   /** Oeffnet die Tagesuebersicht: aus der Kopfzelle und aus einem Terminblock eines Tages. */
   onOpenDay: (date: string, trigger: HTMLElement | null) => void;
@@ -1568,8 +1656,10 @@ function TimeGrid({
   const columnTemplate = compact && singleDay
     ? "minmax(0, 1fr)"
     : `minmax(${columnMin}px, 1fr)`;
-  const gridMinWidth = compact && singleDay
-    ? 0
+  const gridMinWidth = compact
+    ? singleDay
+      ? 0
+      : WEEK_MIN_WIDTH_MOBILE
     : axisWidth + days.length * columnMin;
   /** Die Ganztagestermine eines Tages. */
   const allDayOf = (date: string) =>
@@ -1599,14 +1689,15 @@ function TimeGrid({
         * scrollt, verschiebt beim Scrollen das ganze Fenster.
         *
         * Auf dem schmalen Bildschirm bleibt die Mindestbreite fuer die
-        * Wochenansicht erhalten (96 px je Tag, 28 px Achse = 700 px), damit
-        * Termintitel nicht auf wenige Pixel gequetscht werden; die
-        * Tagesansicht hat nur eine Spalte und braucht kein Scrollen.
+        * Wochenansicht erhalten (760 px Innenbreite), damit Termintitel
+        * nicht auf wenige Pixel gequetscht werden; die Tagesansicht hat nur
+        * eine Spalte und braucht kein Scrollen.
         *
         * Senkrecht scrollt diese Area dagegen **immer**: der Tag ist 24
-        * Stunden hoch (1152 Pixel), und die passt auf kein Display. Auf
-        * dem Handy waere `hidden` das Ende des Rasters bei etwa 18 Uhr.
-        * Nur die Seite scrollt nicht — die Kopfzeile bleibt stehen.
+        * Stunden hoch (88 Pixel je Stunde = 2112 Pixel), und die passt auf
+        * kein Display. Auf dem Handy waere `hidden` das Ende des Rasters bei
+        * etwa 18 Uhr. Nur die Seite scrollt nicht — die Kopfzeile bleibt
+        * stehen.
         */}
       <div style={{ flex: 1, minHeight: 0, overflowY: "auto", overflowX: compact && singleDay ? "hidden" : "auto" }}>
         <div
@@ -1633,7 +1724,7 @@ function TimeGrid({
               position: "sticky",
               top: 0,
               zIndex: 2,
-              background: "var(--bg)",
+              background: "var(--bg-panel)",
             }}
           >
             <div />
@@ -1663,8 +1754,12 @@ function TimeGrid({
                     minHeight: compact ? 44 : undefined,
                     boxSizing: compact ? "border-box" : undefined,
                     borderRight: "1px solid var(--border)",
-                    background: weekend ? WEEKEND_BG : "none",
-                    boxShadow: date === todayDate ? "inset 2px 0 0 var(--accent)" : "none",
+                    background: date === todayDate
+                      ? "var(--accent-softer)"
+                      : weekend
+                        ? WEEKEND_BG
+                        : "var(--bg-panel)",
+                    boxShadow: date === todayDate ? "inset 0 -3px 0 var(--accent)" : "none",
                   }}
                 >
                   {/* Dieselbe Tagesuebersicht wie in der Monatszelle: die
@@ -1697,14 +1792,14 @@ function TimeGrid({
                       fontSize: 11,
                       fontWeight: 500,
                       letterSpacing: "0.2px",
-                      color: date === todayDate ? "var(--text)" : "var(--text-muted)",
+                      color: date === todayDate ? "var(--accent-text)" : "var(--text-muted)",
                     }}
                   >
                     {Number(date.slice(8, 10))}.
                   </div>
                   {holidays.get(date) ? (
                     <div
-                      style={{ position: "relative", zIndex: 1, pointerEvents: "none", fontSize: 10, color: "var(--danger)" }}
+                      style={{ position: "relative", zIndex: 1, pointerEvents: "none", fontSize: 10, color: "var(--accent-text)" }}
                     >
                       {holidays.get(date)}
                     </div>
@@ -1766,7 +1861,7 @@ function TimeGrid({
             {Array.from({ length: MINUTES_PER_DAY / 60 }, (_, hour) => (
               <div
                 key={hour}
-                onClick={() => onCreate(date, `${String(hour).padStart(2, "0")}:00`)}
+                onClick={(clickEvent) => onCreate(date, `${String(hour).padStart(2, "0")}:00`, clickEvent.currentTarget)}
                 onDragEnter={(dragEvent) => {
                   // `dragenter` ist das Ereignis, das Chromium beim *Betreten*
                   // der Stundenzelle feuert; `dragover` folgt erst mit der
@@ -1804,6 +1899,10 @@ function TimeGrid({
               const segment = eventSegmentForDay(event, date);
               if (!segment) return null;
               const position = segment;
+              const palette = eventChipPalette(event);
+              // 15 Minuten sind 22 px hoch; ein kuerzerer Termin bekommt
+              // dieselbe Mindesthoehe, damit Titel und Zeit lesbar bleiben.
+              const short = position.height * MINUTE_HEIGHT <= 28;
               return (
                 <div
                   key={event.id}
@@ -1825,21 +1924,47 @@ function TimeGrid({
                     position: "absolute",
                     top: position.top * MINUTE_HEIGHT,
                     height: position.height * MINUTE_HEIGHT,
+                    minHeight: 22,
+                    boxSizing: "border-box",
                     left: 2,
                     right: 2,
-                    borderRadius: 0,
-                    padding: "2px 5px",
+                    display: short ? "flex" : "block",
+                    flexDirection: short ? "row" : undefined,
+                    alignItems: short ? "center" : undefined,
+                    gap: short ? 4 : undefined,
+                    border: "1px solid var(--border)",
+                    borderLeft: `3px solid ${palette.bar}`,
+                    borderRadius: 4,
+                    background: palette.background,
+                    color: palette.ink,
+                    padding: short ? "0 5px" : "2px 5px",
                     fontSize: 11,
                     lineHeight: 1.25,
                     overflow: "hidden",
                     cursor: "grab",
-                    ...eventSurface(event, 14),
                   }}
                 >
-                  <div style={{ fontWeight: 500, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{event.title}</div>
+                  <div
+                    style={{
+                      flex: short ? "1 1 auto" : undefined,
+                      minWidth: 0,
+                      fontWeight: 500,
+                      overflow: "hidden",
+                      textOverflow: "ellipsis",
+                      whiteSpace: "nowrap",
+                    }}
+                  >
+                    {event.title}
+                  </div>
                   <div
                     className="os-num"
-                    style={{ fontFamily: "var(--font-mono)", color: "var(--text-muted)", fontSize: 9.5, letterSpacing: "0.3px" }}
+                    style={{
+                      flexShrink: short ? 0 : undefined,
+                      fontFamily: "var(--font-mono)",
+                      color: "inherit",
+                      fontSize: 9.5,
+                      letterSpacing: "0.3px",
+                    }}
                   >
                     {event.start.slice(11)}–{event.end.slice(11)}
                   </div>
@@ -1908,6 +2033,7 @@ function EventChip({
   /** Schmal: ohne Uhrzeit und mit knappem Innenabstand, damit der Titel Platz hat. */
   compact?: boolean;
 }) {
+  const palette = eventChipPalette(event);
   return (
     <div
       draggable
@@ -1924,17 +2050,20 @@ function EventChip({
         alignItems: "baseline",
         gap: compact ? 0 : 4,
         marginTop: 2,
-        padding: compact ? "1px 3px" : "1px 5px",
-        minHeight: 17,
+        padding: compact ? "0 3px" : "1px 5px",
+        // Dokumentierte MD5-Ausnahme: Monats-Chips sind 19–20 px hoch und
+        // damit kleiner als das 44-px-Touchziel; die Zelle bleibt ein
+        // 88-px-Ziel und ein Klick oeffnet die Tagesuebersicht.
+        minHeight: compact ? 19 : 20,
         minWidth: compact ? 0 : undefined,
         maxWidth: compact ? "100%" : undefined,
-        // Radius 0, 1px-Haarlinie, Weiss-Alpha-Flaeche: der Chip ist eine
-        // Zeile der Instrumententafel, kein Pill.
         border: "1px solid var(--border)",
-        borderRadius: 0,
-        background: "var(--bg-subtle)",
-        fontSize: 10,
-        lineHeight: "15px",
+        borderLeft: `3px solid ${palette.bar}`,
+        borderRadius: 4,
+        background: palette.background,
+        color: palette.ink,
+        fontSize: 11,
+        lineHeight: compact ? "17px" : "14px",
         whiteSpace: "nowrap",
         overflow: "hidden",
         cursor: "grab",
@@ -1946,9 +2075,9 @@ function EventChip({
           style={{
             flexShrink: 0,
             fontFamily: "var(--font-mono)",
-            fontSize: 9,
+            fontSize: 10,
             letterSpacing: "0.2px",
-            color: resolveEventColor(event),
+            color: palette.ink,
           }}
         >
           {event.start.slice(11, 16)}
@@ -1961,7 +2090,7 @@ function EventChip({
           overflow: "hidden",
           textOverflow: "ellipsis",
           whiteSpace: "nowrap",
-          color: "var(--text)",
+          color: palette.ink,
         }}
       >
         {event.title}

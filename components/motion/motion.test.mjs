@@ -301,6 +301,25 @@ test("Der Shimmer malt keinen Gradienten in sich selbst, sonst ueberlebt er die 
   assert.doesNotMatch(shimmer, /motion\.div/, "Shimmer.tsx ist kein motion.div mehr");
 });
 
+test("Reduced Motion kuerzt auch die CSS-eigenen Transitions und Animationen", () => {
+  // The same contract as `html[data-omp-animations="off"]`: an OS preference
+  // has to reach what MotionConfig does not own (skip link, panel splitters,
+  // workspace buttons). The shimmer keeps its stronger stand-down rules.
+  const css = stripComments(readFileSync(new URL("../../app/globals.css", import.meta.url), "utf8"));
+  const blocks = atRuleBodies(css, "@media (prefers-reduced-motion: reduce)");
+  const owners = blocks.filter((block) => cssRuleBody(block, ".omp-shimmer {") !== null);
+  assert.equal(owners.length, 1, "erwartet genau einen Reduced-Motion-Block mit .omp-shimmer");
+  const catchAll = /(?:^|\})\s*\*\s*,\s*\*::before\s*,\s*\*::after\s*\{([^}]*)\}/.exec(owners[0]);
+  assert.ok(catchAll, "der globale Reduced-Motion-Catch-all fehlt");
+  assert.match(catchAll[1], /animation-duration:\s*1ms\s*!important/);
+  assert.match(catchAll[1], /animation-iteration-count:\s*1\s*!important/);
+  assert.match(catchAll[1], /transition-duration:\s*1ms\s*!important/);
+  const dot = cssRuleBody(owners[0], ".omp-thinking-dot.is-live {");
+  assert.ok(dot, "die Reduced-Motion-Regel fuer den Thinking-Dot fehlt");
+  assert.match(dot, /animation-duration:\s*1ms\s*;/);
+  assert.match(dot, /animation-iteration-count:\s*1\s*;/);
+});
+
 test("Gradient und Animation gehoeren in dieselbe CSS-Regel", () => {
   // One rule for both halves. Split across a class and an inline style they can
   // be torn apart again, which is exactly the defect this replaced.

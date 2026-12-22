@@ -224,3 +224,37 @@ test("a populated range renders chart bars and each breakdown row", async () => 
   await unmount();
 });
 
+test("a failed load is an error state whose retry refetches", async () => {
+  const { container, calls, unmount } = await mount(() => json({ error: "boom" }, false, 500));
+  assert.ok(container.querySelector('[data-state="error"]'), "der Fehlerzustand fehlt");
+  assert.match(container.textContent, /Stats could not be loaded/);
+  assert.match(container.textContent, /HTTP 500/);
+  const retry = [...container.querySelectorAll("button")].find((node) => /retry/i.test(node.textContent ?? ""));
+  assert.ok(retry, "der Retry-Knopf fehlt im Fehlerzustand");
+  await act(async () => { retry.click(); });
+  await act(async () => { await new Promise((resolve) => setTimeout(resolve, 30)); });
+  assert.equal(calls.length, 2);
+  await unmount();
+});
+
+test("the loading state renders a skeleton and clears when data arrives", async () => {
+  let release = () => {};
+  const gate = new Promise((resolve) => { release = resolve; });
+  const { container, unmount } = await mount(async () => {
+    await gate;
+    return json({ success: true, data: payload() });
+  });
+  const loading = container.querySelector('[data-state="loading"]');
+  assert.ok(loading, "der Ladezustand fehlt");
+  assert.ok(loading.querySelector("[data-stats-skeleton]"), "das Skelett fehlt");
+  assert.equal(container.querySelector('svg[role="img"]'), null);
+
+  await act(async () => {
+    release();
+    await new Promise((resolve) => setTimeout(resolve, 30));
+  });
+  assert.equal(container.querySelector('[data-state="loading"]'), null);
+  assert.match(container.textContent, /42/);
+  await unmount();
+});
+

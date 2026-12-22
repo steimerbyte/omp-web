@@ -12,16 +12,16 @@ import { ProjectGrid, ProjectGridSkeleton } from "./projects/ProjectGrid";
 import { encodeFilePathForApi } from "@/lib/file-paths";
 import type { PriorityDef, PriorityId, ProjectSizeEntry, ProjectView } from "@/lib/projects-schema";
 
-/** A failed action, said once: hairline, 10 % danger fill, no radius. */
+/** A failed action, said once: hairline, 10 % danger fill, control radius. */
 const ALERT_STYLE: CSSProperties = {
   fontFamily: "var(--font-mono)",
-  fontSize: 11,
-  letterSpacing: "0.2px",
+  fontSize: 11.5,
+  letterSpacing: "0.02em",
   color: "var(--danger)",
   background: "color-mix(in srgb, var(--danger) 10%, transparent)",
-  border: "1px solid var(--danger)",
-  borderRadius: 0,
-  padding: "7px 11px",
+  border: "1px solid color-mix(in srgb, var(--danger) 45%, transparent)",
+  borderRadius: "var(--radius-control)",
+  padding: "8px 12px",
   marginBottom: 10,
 };
 
@@ -313,7 +313,7 @@ export function ProjectsDashboard({
         onNewProject={() => setShowNew(true)}
       />
 
-      <div style={{ padding: "14px 24px 10px" }}>
+      <div style={{ padding: "14px 20px 10px" }}>
         {notice ? (
           <Reveal role="alert" style={ALERT_STYLE}>
             {notice}
@@ -341,7 +341,7 @@ export function ProjectsDashboard({
         />
       </div>
 
-      <div style={{ padding: "4px 24px 28px", flex: 1 }}>
+      <div style={{ padding: "4px 20px 28px", flex: 1 }}>
         {projects === null && !error ? (
           <ProjectGridSkeleton />
         ) : (

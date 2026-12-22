@@ -27,9 +27,9 @@ export function TodoStepper({
       <span
         className="os-num"
         style={{
-          fontFamily: "var(--font-display)",
-          fontSize: 15,
-          fontWeight: 300,
+          fontFamily: "var(--font-mono)",
+          fontSize: 13,
+          fontWeight: 500,
           color: "var(--text)",
         }}
       >
@@ -46,7 +46,7 @@ export function TodoStepper({
   );
 }
 
-/** One stepper button: a hairline square, mono glyph, no radius. */
+/** One stepper button: a hairline square with the control radius. */
 function StepButton({
   label,
   ariaLabel,
@@ -63,16 +63,16 @@ function StepButton({
       onClick={onClick}
       disabled={disabled}
       aria-label={ariaLabel}
-      className="max-[900px]:min-w-[44px] max-[900px]:min-h-[44px]"
+      className="max-sm:min-w-[44px] max-sm:min-h-[44px]"
       style={{
-        width: 20,
-        height: 20,
+        width: 22,
+        height: 22,
         display: "inline-flex",
         alignItems: "center",
         justifyContent: "center",
-        borderRadius: 0,
-        border: "1px solid var(--border)",
-        background: "transparent",
+        borderRadius: "var(--radius-control)",
+        border: "1px solid var(--border-strong)",
+        background: "var(--bg-panel)",
         color: disabled ? "var(--text-dim)" : "var(--text-muted)",
         fontFamily: "var(--font-mono)",
         fontSize: 12,

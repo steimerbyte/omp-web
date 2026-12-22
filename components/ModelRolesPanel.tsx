@@ -132,16 +132,17 @@ export function ModelRolesPanel({ cwd, onRolesChanged }: Props) {
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
-      <div>
+      {/* Hidden at <=760 px so the mobile content starts with "Speichern in". */}
+      <div data-models-intro>
         <div className="os-eyebrow" style={{ marginBottom: 6 }}>{t("roles.title")}</div>
-        <div style={{ fontSize: 12, color: "var(--text-muted)", lineHeight: 1.5 }}>
+        <div style={{ fontSize: 13, color: "var(--text-muted)", lineHeight: 1.55 }}>
           {t("roles.description")}
         </div>
       </div>
 
       <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
-        <span style={{ ...monoLabel, color: "var(--text-dim)" }}>{t("roles.scope")}</span>
-        <div style={{ display: "flex", border: "1px solid var(--border)", background: "var(--bg)" }}>
+        <span style={{ ...monoLabel, color: "var(--text-muted)", fontSize: 11 }}>{t("roles.scope")}</span>
+        <div style={{ display: "inline-flex", border: "1px solid var(--border-strong)", borderRadius: "var(--radius-control)", background: "var(--bg-panel)", overflow: "hidden" }}>
           {SCOPES.map((option) => (
             <button
               key={option}
@@ -151,18 +152,19 @@ export function ModelRolesPanel({ cwd, onRolesChanged }: Props) {
                 display: "inline-flex",
                 alignItems: "center",
                 justifyContent: "center",
-                height: isMobile ? 44 : 26,
+                minWidth: 44,
+                height: isMobile ? 44 : 30,
                 padding: "0 10px",
                 border: "none",
                 borderRight: option === "global" ? "1px solid var(--border)" : "none",
                 borderRadius: 0,
-                background: scope === option ? "var(--bg-selected)" : "transparent",
-                color: scope === option ? "var(--text)" : "var(--text-muted)",
+                background: scope === option ? "var(--accent-soft)" : "transparent",
+                color: scope === option ? "var(--accent-text)" : "var(--text-muted)",
                 cursor: "pointer",
                 fontFamily: "var(--font-mono)",
-                fontSize: 9,
-                fontWeight: 500,
-                letterSpacing: "0.6px",
+                fontSize: 11,
+                fontWeight: scope === option ? 600 : 500,
+                letterSpacing: "0.05em",
                 textTransform: "uppercase",
               }}
             >
@@ -170,7 +172,7 @@ export function ModelRolesPanel({ cwd, onRolesChanged }: Props) {
             </button>
           ))}
         </div>
-        <span style={{ fontSize: 10, color: "var(--text-dim)", fontFamily: "var(--font-mono)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+        <span style={{ fontSize: 11, color: "var(--text-muted)", background: "var(--bg-subtle)", border: "1px solid var(--border)", borderRadius: 5, padding: "4px 8px", fontFamily: "var(--font-mono)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
           {scope === "global" ? "~/.omp/agent/config.yml" : ".omp/config.yml"}
         </span>
       </div>
@@ -182,7 +184,7 @@ export function ModelRolesPanel({ cwd, onRolesChanged }: Props) {
       {loading ? (
         <div style={{ fontSize: 11, color: "var(--text-muted)", fontFamily: "var(--font-mono)" }}>{t("i18n.loading")}</div>
       ) : (
-        <div style={{ border: "1px solid var(--border)", background: "var(--bg-panel)" }}>
+        <div style={{ border: "1px solid var(--border)", borderRadius: "var(--radius-panel)", overflow: "hidden", background: "var(--bg-panel)" }}>
           {/* Mono table head, as on the instrument panels. */}
           <div
             style={{
@@ -316,15 +318,16 @@ export function ModelRolesPanel({ cwd, onRolesChanged }: Props) {
                               display: "inline-flex",
                               alignItems: "center",
                               justifyContent: "center",
-                              padding: isMobile ? "8px 9px" : "3px 7px",
-                              border: `1px solid ${active ? "var(--border-strong)" : "var(--border)"}`,
-                              borderRadius: 0,
-                              background: active ? "var(--bg-selected)" : "transparent",
-                              color: active ? "var(--text)" : "var(--text-muted)",
+                              minWidth: isMobile ? 44 : undefined,
+                              padding: isMobile ? "8px 9px" : "3px 8px",
+                              border: `1px solid ${active ? "var(--accent)" : "var(--border)"}`,
+                              borderRadius: "var(--radius-control)",
+                              background: active ? "var(--accent-soft)" : "transparent",
+                              color: active ? "var(--accent-text)" : "var(--text-muted)",
                               cursor: pendingRole === role.role ? "not-allowed" : "pointer",
                               fontFamily: "var(--font-mono)",
-                              fontSize: 10,
-                              fontWeight: active ? 500 : 400,
+                              fontSize: 11,
+                              fontWeight: active ? 600 : 400,
                               lineHeight: 1.2,
                               opacity: pendingRole === role.role ? 0.55 : 1,
                             }}

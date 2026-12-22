@@ -19,6 +19,9 @@ const SERVER_SNAPSHOT: ThemeState = { preference: "auto", theme: "light" };
 
 const THEME_MODE_KEY = "omp-theme";
 const THEME_CONFIG_KEY = "omp-theme-config";
+/** Bump together with the version check in app/layout.tsx's SSR script. */
+const THEME_CONFIG_VERSION = 2;
+type CachedThemeConfig = WebThemeConfig & { version?: number };
 let themeConfig: WebThemeConfig | null = null;
 let themeRequestId = 0;
 
@@ -62,6 +65,9 @@ function resolveTheme(preference: ThemePreference): ResolvedTheme {
 function applyOmpPalette(theme: ResolvedTheme): void {
   const root = document.documentElement;
   const palette = themeConfig?.palettes[theme];
+  // Drop the SSR bootstrap's paper background; the stylesheet now owns it via
+  // --bg (which the palette loop may override inline just below).
+  root.style.backgroundColor = "";
   root.dataset.ompThemeMode = theme;
   root.classList.toggle("dark", palette ? palette.colorScheme === "dark" : theme === "dark");
   if (palette) {
@@ -81,6 +87,20 @@ function applyOmpPalette(theme: ResolvedTheme): void {
 function ensureState(): ThemeState {
   if (typeof window === "undefined") return SERVER_SNAPSHOT;
   if (state) return state;
+
+  if (!themeConfig) {
+    try {
+      const cached = localStorage.getItem(THEME_CONFIG_KEY);
+      if (cached) {
+        const parsed = JSON.parse(cached) as CachedThemeConfig;
+        // Versionless caches from before Atelier v2 may carry the old default
+        // palette; ignore them so the stylesheet's Atelier values win.
+        if (parsed.version === THEME_CONFIG_VERSION && parsed.palettes) themeConfig = parsed;
+      }
+    } catch {
+      // Corrupt cache: the stylesheet fallback still paints.
+    }
+  }
 
   const preference = readStoredPreference();
   const theme = resolveTheme(preference);
@@ -155,7 +175,8 @@ export async function refreshOmpTheme(cwd?: string | null): Promise<void> {
   if (requestId !== themeRequestId) return;
   themeConfig = nextConfig;
   try {
-    localStorage.setItem(THEME_CONFIG_KEY, JSON.stringify(themeConfig));
+    const cachedConfig: CachedThemeConfig = { ...nextConfig, version: THEME_CONFIG_VERSION };
+    localStorage.setItem(THEME_CONFIG_KEY, JSON.stringify(cachedConfig));
   } catch {
     // The in-memory configuration still applies when storage is unavailable.
   }
@@ -173,8 +194,11 @@ export function useTheme(options?: { cwd?: string | null; syncWithOmp?: boolean 
       try {
         const cached = localStorage.getItem(THEME_CONFIG_KEY);
         if (cached) {
-          themeConfig = JSON.parse(cached) as WebThemeConfig;
-          applyOmpPalette(ensureState().theme);
+          const parsed = JSON.parse(cached) as CachedThemeConfig;
+          if (parsed.version === THEME_CONFIG_VERSION && parsed.palettes) {
+            themeConfig = parsed;
+            applyOmpPalette(ensureState().theme);
+          }
         }
       } catch {
         // Keep the built-in CSS fallback when neither endpoint nor cache works.

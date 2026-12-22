@@ -749,12 +749,12 @@ test("CSS-Vertrag: Overlay- und Drawer-Geometrie, Tokens, Topbar-z", () => {
   assert.match(overlayBlock, /#session-sidebar\[data-panel\] \{\s*flex-grow: 0 !important;\s*flex-basis: 0 !important;\s*\}/);
   assert.doesNotMatch(overlayBlock, /width: 300px !important/);
 
-  // Mobile: Drawer unter der 44-px-Topbar, Backdrop, Topbar z 210.
+  // Mobile: Drawer unter der 89-px-Topbar (zentrale Variable), Backdrop, Topbar z 210.
   const mobileQuery = css.indexOf("@media (max-width: 640px) {\n  .chat-stats-center");
   assert.ok(mobileQuery > -1, "Mobile-Query fehlt");
   const mobileBlock = css.slice(mobileQuery, mobileQuery + 4500);
-  assert.match(mobileBlock, /\.sidebar-overlay-backdrop \{[\s\S]*?top: calc\(44px \+ env\(safe-area-inset-top\)\);[\s\S]*?left: 0;[\s\S]*?z-index: 199;[\s\S]*?background: var\(--sidebar-scrim\);/);
-  assert.match(mobileBlock, /\.sidebar-container \{[\s\S]*?position: fixed !important;[\s\S]*?top: calc\(44px \+ env\(safe-area-inset-top\)\);[\s\S]*?left: env\(safe-area-inset-left\);[\s\S]*?width: min\(340px, 88vw\) !important;[\s\S]*?height: calc\(var\(--app-viewport-height, 100dvh\) - 44px - env\(safe-area-inset-top\)\);[\s\S]*?z-index: 200;[\s\S]*?border-right: 1px solid var\(--border-strong\) !important;[\s\S]*?padding-bottom: env\(safe-area-inset-bottom\);/);
+  assert.match(mobileBlock, /\.sidebar-overlay-backdrop \{[\s\S]*?top: calc\(var\(--mobile-topbar-height\) \+ env\(safe-area-inset-top\)\);[\s\S]*?left: 0;[\s\S]*?z-index: 199;[\s\S]*?background: var\(--sidebar-scrim\);/);
+  assert.match(mobileBlock, /\.sidebar-container \{[\s\S]*?position: fixed !important;[\s\S]*?top: calc\(var\(--mobile-topbar-height\) \+ env\(safe-area-inset-top\)\);[\s\S]*?left: env\(safe-area-inset-left\);[\s\S]*?width: min\(340px, 88vw\) !important;[\s\S]*?height: calc\(var\(--app-viewport-height, 100dvh\) - var\(--mobile-topbar-height\) - env\(safe-area-inset-top\)\);[\s\S]*?z-index: 200;[\s\S]*?border-right: 1px solid var\(--border-strong\) !important;[\s\S]*?padding-bottom: env\(safe-area-inset-bottom\);/);
   assert.match(mobileBlock, /transform: translateX\(-100%\);/);
   assert.match(mobileBlock, /\.sidebar-container\.sidebar-open \{[\s\S]*?transform: none;[\s\S]*?visibility: visible;/);
   assert.match(mobileBlock, /\.sidebar-overlay-backdrop\.sidebar-mobile-pending \{\s*opacity: 0 !important;\s*pointer-events: none !important;\s*\}/);

@@ -1,0 +1,310 @@
+/*
+ * Atelier v2 — Sidebar, Bots, FileExplorer, FileViewer, TabBar.
+ *
+ * Scoped to the five components of the sidebar/explorer/file-pane stream.
+ * `app/globals.css` keeps its Werkhalle layout rules (44-px touch geometry,
+ * split panes, drawer offsets); this file layers the Atelier typography,
+ * paper surfaces, control radii and the remaining touch targets on top.
+ *
+ * Every selector carries a local scope class (`sidebarScope`, `wsMenu`,
+ * `fileScope`, or the component-local `bot*`/`explorer*` classes) because
+ * Next's CSS Modules run in pure mode: a selector made only of `:global(...)`
+ * parts is rejected at build time. The local classes sit on the same root
+ * elements as the global hooks (sidebar `<aside>`, file-viewer shell, bot
+ * dialog controls), so the cascade still beats the global base rules without
+ * depending on stylesheet order.
+ */
+
+/* ── Sidebar shell, workspace head, search ─────────────────────────── */
+
+.sidebarScope :global(.sidebar-ws-head) {
+  background: var(--bg-panel);
+}
+
+.sidebarScope :global(.ws-name) {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.sidebarScope :global(.ws-path) {
+  font-size: 11px;
+  letter-spacing: 0.01em;
+}
+
+.sidebarScope :global(.branch-chip) {
+  border-radius: var(--radius-control);
+  background: var(--bg);
+  font-size: 11px;
+}
+
+.sidebarScope :global(.sidebar-ws-head .ws-icon-btn) {
+  border-radius: var(--radius-control);
+  background: var(--bg);
+}
+
+.sidebarScope :global(.sidebar-ws-head .ws-icon-btn:hover:not(:disabled)) {
+  background: var(--bg-hover);
+}
+
+.sidebarScope :global(.search-wrap) {
+  background: var(--bg-panel);
+}
+
+.sidebarScope :global(.sidebar-search-btn) {
+  border-radius: var(--radius-control);
+  font-family: var(--font-body);
+  font-size: 13px;
+  background: var(--bg-hover);
+}
+
+.sidebarScope :global(.sidebar-search-btn kbd) {
+  padding: 1px 5px;
+  border-color: var(--border-strong);
+  border-radius: 4px;
+  background: var(--bg-panel);
+  font-size: 11px;
+}
+
+/* Mobile drawer tabs: 11-px mono capitals, active face in the terracotta tint. */
+@media (max-width: 640px) {
+  .sidebarScope :global(.c-tabs [role="tab"]) {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+  }
+
+  .sidebarScope :global(.c-tabs [role="tab"][aria-selected="true"]) {
+    background: var(--accent-soft);
+    color: var(--accent-text);
+  }
+}
+
+/* ── Section strips and explorer head ──────────────────────────────── */
+
+.sidebarScope :global(.sidebar-plate-strip) {
+  background: var(--bg-hover);
+}
+
+.sidebarScope :global(.sidebar-plate-strip .os-eyebrow) {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+.sidebarScope :global(.explorer-c .explorer-head) {
+  background: var(--bg-panel);
+}
+
+.sidebarScope :global(.explorer-head-main .eyebrow) {
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+.sidebarScope :global(.changed-badge) {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--bg-panel);
+  font-size: 11px;
+  letter-spacing: 0;
+}
+
+/* ── Search palette ────────────────────────────────────────────────── */
+
+.sidebarScope :global(.palette) {
+  border-radius: var(--radius-panel);
+}
+
+.sidebarScope :global(.palette-input-row) {
+  background: var(--bg-panel);
+}
+
+.sidebarScope :global(.palette-input-row input) {
+  font-size: 13px;
+}
+
+.sidebarScope :global(.p-group-label) {
+  font-size: 11px;
+  letter-spacing: 0.07em;
+}
+
+.sidebarScope :global(.p-row-title) {
+  font-size: 13px;
+}
+
+.sidebarScope :global(.p-row-sub) {
+  font-size: 11px;
+}
+
+.sidebarScope :global(.p-content-path) {
+  font-size: 11px;
+}
+
+.sidebarScope :global(.p-content-snippet) {
+  font-size: 12px;
+}
+
+.sidebarScope :global(.p-content-session) {
+  font-size: 11px;
+}
+
+.sidebarScope :global(.p-empty-title) {
+  font-weight: 500;
+}
+
+.sidebarScope :global(.p-empty-hint) {
+  font-size: 12px;
+}
+
+.sidebarScope :global(.p-hint-row) {
+  font-size: 11px;
+}
+
+/* ── Bots dialogs: touch targets at 44 px ──────────────────────────── */
+
+.botInput {
+  border-radius: var(--radius-control);
+}
+
+.botDialogBtn {
+  border-radius: var(--radius-control);
+}
+
+.botDialogBtn:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px), (hover: none) {
+  .botInput {
+    min-height: 44px;
+  }
+
+  .botDialogBtn {
+    min-height: 44px;
+  }
+}
+
+/* ── Explorer touch rows and inputs ────────────────────────────────── */
+
+@media (max-width: 640px), (hover: none) {
+  .changeRow {
+    min-height: 44px;
+  }
+
+  .newFolderInput {
+    min-height: 44px;
+  }
+
+  .emptyTabInput {
+    min-height: 44px;
+  }
+
+  .emptyTabButton {
+    min-height: 44px;
+  }
+}
+
+/* ── File viewer head: paper strip, mono hierarchy, no overflow ────── */
+
+.fileScope :global(.file-viewer-toolbar) {
+  height: auto;
+  min-height: 35px;
+  flex-wrap: wrap;
+  row-gap: 4px;
+  font-size: 11px;
+  background: var(--bg-panel);
+}
+
+.fileScope :global(.file-viewer-meta) {
+  color: var(--text-muted);
+}
+
+/* Bei schmalem Panel oder grossen Touch-Knoepfen duerfen die Steuerungen
+   umbrechen, statt seitlich aus der Datei-Leiste zu laufen. */
+.fileScope :global(.file-viewer-controls) {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  min-width: 0;
+  max-width: 100%;
+  flex-shrink: 1;
+}
+
+.fileScope :global(.file-viewer-mode-switch) {
+  border-color: var(--border-strong);
+  background: var(--bg-panel);
+}
+
+.fileScope :global(.file-viewer-mode-button) {
+  font-size: 11px;
+  letter-spacing: 0.03em;
+}
+
+/* Image / audio / document preview strips share the os-plate-strip class.
+   Height grows with the 44-px buttons instead of clipping them, and the path
+   truncates instead of pushing the file pane sideways. */
+.fileScope :global(.file-viewer-plate.os-plate-strip) {
+  height: auto;
+  min-height: 34px;
+  flex-wrap: wrap;
+  row-gap: 2px;
+  font-size: 11px;
+  background: var(--bg-hover);
+}
+
+.fileScope :global(.file-viewer-plate-path) {
+  min-width: 0;
+  flex: 0 1 auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px), (hover: none) {
+  .fileScope :global(.file-viewer-toolbar) {
+    padding-inline: 8px !important;
+  }
+
+  .fileScope :global(.file-viewer-plate.os-plate-strip) {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 380px) {
+  .fileScope :global(.file-viewer-toolbar) {
+    gap: 6px !important;
+  }
+
+  .fileScope :global(.file-viewer-mode-button) {
+    padding-inline: 6px;
+  }
+}
+
+/* ── Popover menus and selected rows ───────────────────────────────── */
+
+/* The workspace menu renders through a portal under `<body>`, outside the
+   sidebar root, so it carries its own local scope class. */
+.wsMenu.wsMenu {
+  border-radius: var(--radius-panel);
+}
+
+.wsMenu.wsMenu :global(.menu-row) {
+  border-radius: var(--radius-control);
+  font-size: 13.5px;
+}
+
+.sidebarScope :global(.palette-esc) {
+  border-radius: var(--radius-control);
+  font-size: 11px;
+}
+
+.sidebarScope :global(.p-row[aria-selected="true"]),
+.sidebarScope :global(.p-content-row[aria-selected="true"]) {
+  background: var(--accent-soft);
+}
+
+.sidebarScope :global(.c-project-head.is-selected) {
+  background: var(--accent-soft);
+}

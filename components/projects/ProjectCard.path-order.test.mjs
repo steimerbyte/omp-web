@@ -343,6 +343,52 @@ test("the header says nothing countable until the registry answers", async () =>
   );
 });
 
+test("the create button stays in the header, outside the filter chip strip", async () => {
+  const jiti = await loader();
+  const { DashboardTopbar } = await jiti.import("./DashboardTopbar.tsx");
+  const { PriorityFilterBar } = await jiti.import("./PriorityFilterBar.tsx");
+
+  const { root, container } = await mount(
+    React.createElement(
+      "div",
+      null,
+      React.createElement(DashboardTopbar, {
+        projectCount: 1,
+        chatCount: 2,
+        query: "",
+        onQueryChange() {},
+        canCreate: true,
+        onNewProject() {},
+      }),
+      React.createElement(PriorityFilterBar, {
+        priorities: PRIORITIES_ALL,
+        activeId: null,
+        onActiveChange() {},
+        counts: new Map([["now", 1]]),
+      }),
+    ),
+  );
+
+  const header = container.querySelector("header");
+  assert.ok(header, "the dashboard header is missing");
+  const create = [...header.querySelectorAll("button")].find((node) =>
+    (node.textContent ?? "").includes("New project"),
+  );
+  assert.ok(create, "the New project button left the header");
+
+  const filterBar = header.nextElementSibling;
+  assert.ok(filterBar && (filterBar.textContent ?? "").includes("All"), "the filter bar is missing");
+  assert.equal(
+    [...filterBar.querySelectorAll("button")].some((node) =>
+      (node.textContent ?? "").includes("New project"),
+    ),
+    false,
+    "the New project button moved into the filter row",
+  );
+
+  await act(async () => root.unmount());
+});
+
 test("the chip strip cannot wrap, so the bar cannot change height", async () => {
   const jiti = await loader();
   const { PriorityFilterBar } = await jiti.import("./PriorityFilterBar.tsx");

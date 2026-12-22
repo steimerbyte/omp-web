@@ -35,7 +35,7 @@ export default function RecoverPage() {
       body: JSON.stringify(body),
     });
     const data = await response.json() as { ok?: boolean; expiresAt?: number; error?: string };
-    if (!response.ok || data.error) throw new Error(data.error ?? `HTTP ${response.status}`);
+    if (!response.ok || data.error) throw new Error(data.error ?? `Wiederherstellung fehlgeschlagen (HTTP ${response.status}).`);
     return data;
   }, []);
 
@@ -55,7 +55,7 @@ export default function RecoverPage() {
 
   const completeRecovery = useCallback(async () => {
     if (password !== confirmation) {
-      setError("The two passwords do not match.");
+      setError("Die beiden Passwörter stimmen nicht überein.");
       return;
     }
     setBusy(true);
@@ -80,7 +80,7 @@ export default function RecoverPage() {
 
   return (
     <AnimationProvider>
-      <main className={`${styles.page} dot-field`}>
+      <main className={`${styles.page} dot-field`} lang="de">
         <div className={`os-wafer ${styles.wafer}`} aria-hidden="true" />
         <div className={styles.rails} aria-hidden="true" />
 
@@ -88,40 +88,41 @@ export default function RecoverPage() {
           <header className={styles.top}>
             <OmpWordmark
               markSize={18}
-              labelStyle={{ fontFamily: "var(--font-display)", fontSize: 15, fontWeight: 300, letterSpacing: "2px" }}
+              labelStyle={{ fontFamily: "var(--font-serif)", fontSize: 18, fontWeight: 400, letterSpacing: "0.01em" }}
             />
             <span className={styles.topMeta}>Local · No telemetry</span>
           </header>
 
           <div className={styles.hero}>
-            <p className="os-eyebrow">Account recovery</p>
-            <h1 className={styles.title}>Recover access</h1>
+            <p className={`os-eyebrow ${styles.eyebrow}`}>Kontowiederherstellung</p>
+            <h1 className={styles.title}>Zugang wiederherstellen</h1>
           </div>
 
           <div className={`${styles.plateFrame} os-corner-ticks`}>
             <div className={styles.card}>
               <div className={`os-plate-strip ${styles.strip}`}>
-                <span className="os-eyebrow">Recovery</span>
+                <span className={`os-eyebrow ${styles.eyebrow}`}>Wiederherstellung</span>
               </div>
 
               <div className={styles.body}>
                 {stage === "done" ? (
                   <>
                     <p className={styles.lead}>
-                      The password was changed and password access is on. Open omp-web and sign in with the
-                      username <code>omp</code> and your new password.
+                      Das Passwort wurde geändert und der Passwortzugang ist wieder aktiv. Öffnen Sie omp-web und
+                      melden Sie sich mit dem Benutzernamen <code>omp</code> und Ihrem neuen Passwort an.
                     </p>
-                    <Link className={`os-btn-primary ${styles.primary}`} href="/">Back to omp-web</Link>
+                    <Link className={styles.primary} href="/">Zurück zu omp-web</Link>
                   </>
                 ) : (
                   <>
                     <p className={styles.lead}>
-                      omp-web stores your password as a hash and cannot read it back. To set a new one, it prints a one-time
-                      recovery code <strong>on its own console</strong> — the terminal running omp-web. Read the code there
-                      and enter it below.
+                      omp-web speichert Ihr Passwort als Hash und kann es nicht zurücklesen. Um ein neues zu setzen,
+                      druckt es einen einmaligen Wiederherstellungscode <strong>auf seiner eigenen Konsole</strong> —
+                      dem Terminal, in dem omp-web läuft. Lesen Sie den Code dort und geben Sie ihn unten ein.
                     </p>
                     <p className={styles.aside}>
-                      No terminal at hand? Run <code>omp-web --reset-password</code> on that machine instead.
+                      Kein Terminal zur Hand? Führen Sie stattdessen <code>omp-web --reset-password</code> auf diesem
+                      Rechner aus.
                     </p>
 
                     <button
@@ -130,18 +131,22 @@ export default function RecoverPage() {
                       disabled={busy}
                       onClick={() => void requestCode()}
                     >
-                      {busy && stage === "idle" ? "Requesting…" : stage === "code-sent" ? "Send another code" : "Print a recovery code"}
+                      {busy
+                        ? "Wird angefordert…"
+                        : stage === "code-sent"
+                          ? "Weiteren Code senden"
+                          : "Wiederherstellungscode drucken"}
                     </button>
 
                     {stage === "code-sent" && (
                       <p className={styles.notice}>
-                        A code was printed on the server console
-                        {expiresAt ? ` and is valid until ${new Date(expiresAt).toLocaleTimeString()}` : ""}.
+                        Ein Wiederherstellungscode wurde auf der Serverkonsole ausgegeben
+                        {expiresAt ? ` und ist gültig bis ${new Date(expiresAt).toLocaleTimeString("de-DE")}` : ""}.
                       </p>
                     )}
 
                     <label className={styles.field}>
-                      <span>Recovery code</span>
+                      <span>Wiederherstellungscode</span>
                       <input
                         className={styles.input}
                         value={code}
@@ -153,7 +158,7 @@ export default function RecoverPage() {
                       />
                     </label>
                     <label className={styles.field}>
-                      <span>New password</span>
+                      <span>Neues Passwort</span>
                       <input
                         className={styles.input}
                         type="password"
@@ -164,7 +169,7 @@ export default function RecoverPage() {
                       />
                     </label>
                     <label className={styles.field}>
-                      <span>Confirm password</span>
+                      <span>Passwort bestätigen</span>
                       <input
                         className={styles.input}
                         type="password"
@@ -176,15 +181,17 @@ export default function RecoverPage() {
                       />
                     </label>
 
-                    {error && <p className={styles.error}>{error}</p>}
+                    {error && (
+                      <p className={styles.error} role="alert" aria-live="polite">{error}</p>
+                    )}
 
                     <button
                       type="button"
-                      className={`os-btn-primary ${styles.primary}`}
+                      className={styles.primary}
                       disabled={!canSubmit}
                       onClick={() => void completeRecovery()}
                     >
-                      {busy && stage === "code-sent" ? "Setting…" : "Set new password"}
+                      {busy && stage === "code-sent" ? "Wird gesetzt…" : "Neues Passwort setzen"}
                     </button>
                   </>
                 )}
@@ -193,8 +200,8 @@ export default function RecoverPage() {
           </div>
 
           <footer className={styles.foot}>
-            <span>Single operator instance</span>
-            <span>No telemetry · local sessions only</span>
+            <span>Einzelplatzinstanz</span>
+            <span>Keine Telemetrie · nur lokale Sitzungen</span>
           </footer>
         </div>
       </main>

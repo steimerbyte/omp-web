@@ -41,10 +41,13 @@ const ICON_PROPS = {
 export function SessionActionsMenu({
   actions,
   isMobile,
+  compact = false,
   anchorRef,
 }: {
   actions: SessionAction[];
   isMobile: boolean;
+  /** Kompaktes Desktop-Band (1024): 34-px-Ausloeser statt 36 px. */
+  compact?: boolean;
   anchorRef?: React.RefObject<HTMLElement | null>;
 }) {
   const { t } = useI18n();
@@ -99,10 +102,13 @@ export function SessionActionsMenu({
       aria-label={t("sessionActions.label")}
       aria-expanded={open}
       aria-haspopup="menu"
+      data-topbar-control="session"
       className="session-actions-trigger"
       style={{
         display: "flex", alignItems: "center", justifyContent: "center",
-        width: isMobile ? 44 : 36, height: isMobile ? 44 : 36, padding: 0,
+        width: isMobile ? 44 : compact ? 34 : 36,
+        height: isMobile ? 44 : compact ? 34 : 36,
+        padding: 0,
         background: open ? "var(--bg-selected)" : "none",
         border: "none", borderTop: open ? "2px solid var(--accent)" : "2px solid transparent",
         color: open ? "var(--text)" : "var(--text-muted)",
@@ -149,7 +155,7 @@ export function SessionActionsMenu({
   );
 
   return (
-    <div ref={rootRef} className="session-actions-root" style={{ display: "flex", height: "100%", flexShrink: 0 }}>
+    <div ref={rootRef} className="session-actions-root" style={{ display: "flex", height: isMobile ? 44 : "100%", flexShrink: 0 }}>
       {trigger}
       {open && isMobile && (
         <div className="session-actions-scrim" onClick={() => setOpen(false)} />

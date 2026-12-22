@@ -111,8 +111,8 @@ const TAB_CLASS =
  * `dark:hover:text-foreground` sind die einzigen radix-Regeln, die ohne
  * `data-active` wirklich treffen, also werden sie hier ueberschrieben. */
 const TRIGGER_CLASS =
-  "h-full min-w-0 flex-1 justify-start gap-1.5 rounded-none border-0 bg-transparent px-3 py-0 text-[11px] " +
-  "font-normal text-current after:hidden hover:text-current dark:text-current dark:hover:text-current";
+  "h-full min-w-0 flex-1 justify-start gap-1.5 rounded-none border-0 bg-transparent px-3 py-0 text-[12px] " +
+  "font-normal data-[state=active]:font-semibold text-current after:hidden hover:text-current dark:text-current dark:hover:text-current";
 
 export function TabBar({ tabs, activeTabId, onSelectTab, onCloseTab, onReorder }: Props) {
   const { t } = useI18n();
@@ -241,11 +241,11 @@ export function TabBar({ tabs, activeTabId, onSelectTab, onCloseTab, onReorder }
       // beim Verschieben ausgetrennt werden muss, und das erledigt der
       // `onMouseDown` am Trigger weiter unten.
       onValueChange={onSelectTab}
-      className="data-horizontal:flex-row h-9 max-sm:h-11 shrink-0 items-stretch gap-0 overflow-x-auto bg-card"
+      className="data-horizontal:flex-row h-9 max-sm:h-[44px] max-sm:min-h-[44px] min-w-0 max-w-full shrink-0 items-stretch gap-0 overflow-x-auto bg-bg-hover"
     >
       <TabsList
         variant="default"
-        className="group-data-horizontal/tabs:h-9 max-sm:group-data-horizontal/tabs:h-11 w-max items-stretch justify-start gap-0 rounded-none bg-transparent p-0"
+        className="group-data-horizontal/tabs:h-9 max-sm:group-data-horizontal/tabs:h-[44px] w-max items-stretch justify-start gap-0 rounded-none bg-transparent p-0"
       >
         {tabs.map((tab, index) => {
           const isActive = tab.id === activeTabId;
@@ -346,14 +346,14 @@ export function TabBar({ tabs, activeTabId, onSelectTab, onCloseTab, onReorder }
                 // weist ihn ohnehin zurueck, und ein Knopf, der dann nichts
                 // tut, waere schlechter als keiner.
                 className={
-                  "mr-1.5 my-auto flex size-6 max-sm:size-11 shrink-0 items-center justify-center rounded-none border-0 bg-transparent p-0 " +
+                  "mr-1.5 my-auto flex size-6 max-sm:size-[44px] max-sm:min-h-[44px] max-sm:min-w-[44px] shrink-0 items-center justify-center rounded-none border-0 bg-transparent p-0 " +
                   "text-text-dim transition-colors hover:bg-bg-hover hover:text-foreground " +
                   (tab.kind === "explorer" ? "hidden" : "")
                 }
                 title={t("i18n.close")}
                 aria-label={`${t("i18n.close")} ${tab.label}`}
               >
-                <X aria-hidden className="size-[11px]" strokeWidth={1.8} />
+                <X aria-hidden className="size-[13px]" strokeWidth={1.8} />
               </button>
             </div>
           );

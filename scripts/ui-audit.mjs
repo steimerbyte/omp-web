@@ -56,13 +56,27 @@ import { enLocale } from "../lib/i18n/messages/en.ts";
 import { zhCNLocale } from "../lib/i18n/messages/zh-CN.ts";
 
 /**
- * Beschriftungen des Schubladen-Knopfs in jeder ausgelieferten Sprache. Der
- * Knopf ist der einzige Zugang zur Seitenleiste auf dem Telefon; welche
- * Sprache gerade gilt, haengt am Browser, also wird gegen alle geprueft statt
- * gegen eine geratene.
+ * Beschriftungen des Nav-Grid-Triggers in jeder ausgelieferten Sprache.
+ * Atelier v2 (Entscheidung A) setzt ihn als erstes interaktives Element an
+ * die linke Ecke der obersten Topbar-Zeile; welche Sprache gerade gilt,
+ * haengt am Browser, also wird gegen alle geprueft statt gegen eine geratene.
+ */
+const NAV_TRIGGER_LABELS = new Set(
+  [deLocale, enLocale, zhCNLocale].flatMap((plugin) => [
+    plugin.messages["mobileNav.open"],
+    plugin.messages["mobileNav.close"],
+  ]),
+);
+
+/**
+ * Beschriftungen des eigenen Sidebar-/Schubladen-Knopfs neben dem Nav-Trigger
+ * (`mobileNav.showSidebar`) sowie der bisherigen Schubladen-Beschriftungen
+ * (`sidebar.show`/`sidebar.hide`). Welche Sprache gerade gilt, haengt am
+ * Browser, also wird gegen alle ausgelieferten Sprachen geprueft.
  */
 const SIDEBAR_TOGGLE_LABELS = new Set(
   [deLocale, enLocale, zhCNLocale].flatMap((plugin) => [
+    plugin.messages["mobileNav.showSidebar"],
     plugin.messages["sidebar.show"],
     plugin.messages["sidebar.hide"],
   ]),
@@ -296,6 +310,12 @@ function installAuditHelpers() {
     const found = [];
     const topbar = document.querySelector('[data-testid="topbar-scroll"]');
     if (topbar) found.push({ name: "topbar", el: topbar, bottomOnly: false });
+    // Der Trust-Streifen sitzt bewusst als eigener Knopf unter der Kopfleiste
+    // (AppShell: Kind von `[data-app-topbar]`, nicht in `topbar-scroll`).
+    // Als eigene Region inventarisieren, damit die Trust-Pruefung ihn ueber
+    // alle inventarisierten Elemente findet und auch die Hit-Tests ihn sehen.
+    const trustStrip = document.querySelector('[data-app-topbar] > button');
+    if (trustStrip) found.push({ name: "trust", el: trustStrip, bottomOnly: false, includeSelf: true });
     const attach = document.querySelector('[data-testid="composer-attach-file"]');
     if (attach) {
       let node = attach.parentElement;
@@ -318,7 +338,10 @@ function installAuditHelpers() {
         const offCanvas = regionRect.right <= 0 || regionRect.left >= innerWidth;
         regionInfo.push({ name: region.name, id: idFor(region.el), selector: selectorFor(region.el), rect: regionRect, offCanvas });
         if (offCanvas) continue;
-        for (const el of region.el.querySelectorAll(INTERACTIVE)) {
+        const candidates = region.includeSelf
+          ? [region.el, ...region.el.querySelectorAll(INTERACTIVE)]
+          : region.el.querySelectorAll(INTERACTIVE);
+        for (const el of candidates) {
           if (!isVisible(el) || !isInteractive(el)) continue;
           const rect = rectOf(el);
           if (region.bottomOnly && rect.top <= regionRect.bottom - 120) continue;
@@ -440,9 +463,19 @@ function installAuditHelpers() {
           aria: el.getAttribute("aria-label") ?? "",
           left: rect.left,
           right: rect.right,
+          top: rect.top,
+          bottom: rect.bottom,
+          width: rect.width,
+          height: rect.height,
         });
       }
-      return { barLeft: barRect.left, barRight: barRect.right, items };
+      return {
+        barLeft: barRect.left,
+        barRight: barRect.right,
+        barTop: barRect.top,
+        barBottom: barRect.bottom,
+        items,
+      };
     },
 
     popups() {
@@ -501,10 +534,20 @@ function installAuditHelpers() {
 // ---------------------------------------------------------------------------
 async function auditState(page, viewport, state, baseUrl, projects) {
   const url = state.cwd ? `${baseUrl}/?cwd=${encodeURIComponent(projects[state.cwd])}` : `${baseUrl}/`;
-  // Der Trust-Zustand entsteht aus `GET /api/project-trust`; erst wenn diese
-  // Antwort da ist, ist "Streifen fehlt" ein Befund und nicht ein Messfehler.
+  // Der Trust-Zustand entsteht aus `POST /api/cwd/validate` gefolgt von
+  // `GET /api/project-trust`; erst wenn diese Antworten da sind, ist
+  // "Streifen fehlt" ein Befund und nicht ein Messfehler. Beide Listener
+  // vor der Navigation anmelden: unter dem Dev-Server koennen Seitenaufbau
+  // und erste Route-Kompilierung zusammen >60 s brauchen, und ein zu frueher
+  // Timeout misst sonst den Platzhalter statt des Trust-Streifens.
+  const cwdValidationResponse = state.cwd
+    ? page.waitForResponse(
+        (response) => response.url().includes("/api/cwd/validate") && response.request().method() === "POST",
+        { timeout: 180_000 },
+      ).catch(() => null)
+    : Promise.resolve(null);
   const trustResponse = state.cwd
-    ? page.waitForResponse((response) => response.url().includes("/api/project-trust"), { timeout: 60_000 }).catch(() => null)
+    ? page.waitForResponse((response) => response.url().includes("/api/project-trust"), { timeout: 180_000 }).catch(() => null)
     : Promise.resolve(null);
   await page.goto(url, { waitUntil: "domcontentloaded", timeout: 120_000 });
   await page.waitForSelector('[data-testid="topbar-scroll"]', { timeout: 120_000 });
@@ -516,10 +559,17 @@ async function auditState(page, viewport, state, baseUrl, projects) {
   await page.waitForFunction(() => document.documentElement.lang !== "en", null, { timeout: 120_000 })
     .catch(() => {});
   // Der `?cwd=`-Zustand entsteht erst nach `POST /api/cwd/validate`; der
-  // Composer ist der sichtbare Beleg dafuer.
+  // Composer ist der sichtbare Beleg dafuer. Danach den Trust-Request
+  // abwarten und bei erwartetem Streifen auf dessen Rendern warten.
   if (state.cwd) {
-    await page.waitForSelector("textarea", { timeout: 20_000 }).catch(() => {});
-    await trustResponse;
+    const validation = await cwdValidationResponse;
+    if (validation) {
+      await page.waitForSelector("textarea", { timeout: 60_000 }).catch(() => {});
+    }
+    const trust = await trustResponse;
+    if (trust && state.expectTrust) {
+      await page.waitForSelector('[data-app-topbar] > button', { timeout: 15_000 }).catch(() => {});
+    }
   }
   await page.waitForTimeout(400);
 
@@ -528,9 +578,12 @@ async function auditState(page, viewport, state, baseUrl, projects) {
   const topbarElements = elements.filter((e) => e.region === "topbar");
 
   // --- Zustand belegen: der Trust-Streifen ist da oder nicht da. -----------
-  const trust = topbarElements.some((e) => /Restricted mode|Eingeschränkter Modus/.test(e.label));
+  // Der Streifen sitzt absichtlich unter der Kopfleiste (Mock `chat.svg`) und
+  // damit ausserhalb von `[data-testid="topbar-scroll"]`; deshalb ueber alle
+  // inventarisierten Chrome-Elemente suchen, nicht nur ueber `region=topbar`.
+  const trust = elements.some((e) => /Restricted mode|Eingeschränkter Modus|受限模式/.test(e.label));
   record(viewport.name, state.name, "top bar state", trust === state.expectTrust ? "PASS" : "FAIL",
-    `${topbarElements.length} top-bar controls, trust strip ${trust ? "present" : "absent"} (expected ${state.expectTrust ? "present" : "absent"})`);
+    `${topbarElements.length} top-bar controls, trust strip ${trust ? "present" : "absent"} below bar (expected ${state.expectTrust ? "present" : "absent"})`);
 
   // --- Reachability -------------------------------------------------------
   const unreachable = [];
@@ -661,32 +714,64 @@ async function auditState(page, viewport, state, baseUrl, projects) {
 
   // --- Reihenfolge der Kopfleiste (nur Telefon) ----------------------------
   // Die Erreichbarkeit sagt nichts ueber die *Reihenfolge*: ein `order: -1`
-  // an einem Geschwister schiebt den Schubladen-Knopf aus der Ecke, waehrend
+  // an einem Geschwister schiebt den vordersten Knopf aus der Ecke, waehrend
   // sein eigener Hit-Test weiter stimmt (gemessen: der CPU/RAM-Badge nahm auf
-  // dem Telefon den ersten Platz ein, die Schublade war nur noch in der Mitte
-  // zu treffen). Deshalb hier die gemessene linke Kante, nicht die DOM-Position.
+  // dem Telefon den ersten Platz ein). Atelier v2 (Entscheidung A) legt den
+  // Nav-Grid-Trigger als linkestes Element in die oberste Zeile an die linke
+  // Bar-Kante; direkt daneben steht der eigene Sidebar-Trigger. Der Stats-Badge
+  // kann in Zeile 2 ebenfalls `left=0` haben, deshalb wird die oberste Zeile
+  // ueber `top` gebildet und darin die linke Kante gemessen (nicht DOM-Position).
   if (viewport.mobile && topbarRegion) {
     await page.evaluate(([cid, value]) => globalThis.__uiAudit.scrollTo(cid, value), [topbarRegion.id, 0]);
     const layout = await page.evaluate((id) => globalThis.__uiAudit.layout(id), topbarRegion.id);
-    const toggle = layout?.items.find((item) => SIDEBAR_TOGGLE_LABELS.has(item.aria)) ?? null;
-    const leftmost = leftmostItem(layout?.items ?? []);
-    const inCorner = toggle !== null && isAlignedToEdge(toggle.left, layout.barLeft);
-    const measured = (layout?.items ?? [])
+    const items = layout?.items ?? [];
+    const navTrigger = items.find((item) => NAV_TRIGGER_LABELS.has(item.aria)) ?? null;
+    const sidebarTrigger = items.find((item) => SIDEBAR_TOGGLE_LABELS.has(item.aria)) ?? null;
+    const topRowTop = items.length > 0 ? Math.min(...items.map((item) => item.top)) : 0;
+    const topRow = items.filter((item) => Math.abs(item.top - topRowTop) <= 2);
+    const topLeftmost = leftmostItem(topRow);
+    const measuredTop = topRow
       .slice()
       .sort((a, b) => a.left - b.left)
       .map((item) => `${item.label} @${Math.round(item.left)}`)
       .join(", ");
-    if (toggle === null) {
-      record(viewport.name, state.name, "topbar order", "FAIL",
-        `drawer toggle not found in the bar (no aria-label from sidebar.show/hide); interactive children: ${measured}`);
-    } else {
-      const verdict = leftmost !== null && leftmost.id === toggle.id && inCorner ? "PASS" : "FAIL";
-      record(viewport.name, state.name, "topbar order", verdict,
-        `bar edge ${Math.round(layout.barLeft)}, drawer toggle "${toggle.label}" left ${Math.round(toggle.left)} (Δ${Math.round(toggle.left - layout.barLeft)})`
-        + (verdict === "PASS"
-          ? `, leftmost of ${layout.items.length} interactive children`
-          : `, leftmost is "${leftmost?.label ?? "(none)"}" @${Math.round(leftmost?.left ?? 0)}; children in order: ${measured}`));
+    const measured = items
+      .slice()
+      .sort((a, b) => a.left - b.left)
+      .map((item) => `${item.label} @${Math.round(item.left)}`)
+      .join(", ");
+    const problems = [];
+    if (navTrigger === null) {
+      problems.push("nav grid trigger not found in the bar (no aria-label from mobileNav.open/close)");
     }
+    if (sidebarTrigger === null) {
+      problems.push("sidebar trigger not found in the bar (no aria-label from mobileNav.showSidebar/sidebar.show/hide)");
+    }
+    if (navTrigger !== null) {
+      const inTopRow = topRow.some((item) => item.id === navTrigger.id);
+      const inCorner = isAlignedToEdge(navTrigger.left, layout.barLeft)
+        && isAlignedToEdge(navTrigger.top, layout.barTop);
+      if (!inTopRow) {
+        problems.push(`nav grid trigger is not in the top row (top ${Math.round(navTrigger.top)} vs row top ${Math.round(topRowTop)})`);
+      }
+      if (!inCorner) {
+        problems.push(`nav grid trigger is not aligned to the bar corner (left ${Math.round(navTrigger.left)} vs ${Math.round(layout.barLeft)}, top ${Math.round(navTrigger.top)} vs ${Math.round(layout.barTop)})`);
+      }
+      if (topLeftmost === null || topLeftmost.id !== navTrigger.id) {
+        problems.push(`leftmost in top row is "${topLeftmost?.label ?? "(none)"}" @${Math.round(topLeftmost?.left ?? 0)}`);
+      }
+    }
+    const verdict = problems.length === 0 ? "PASS" : "FAIL";
+    const navDetail = navTrigger !== null
+      ? `nav grid trigger "${navTrigger.label}" left ${Math.round(navTrigger.left)} (Δ${Math.round(navTrigger.left - layout.barLeft)}), top ${Math.round(navTrigger.top)} (Δ${Math.round(navTrigger.top - layout.barTop)})`
+      : "nav grid trigger missing";
+    const sidebarDetail = sidebarTrigger !== null
+      ? `sidebar trigger "${sidebarTrigger.label}" @${Math.round(sidebarTrigger.left)}`
+      : "sidebar trigger missing";
+    record(viewport.name, state.name, "topbar order", verdict,
+      verdict === "PASS"
+        ? `bar edge ${Math.round(layout.barLeft)}, ${navDetail}, leftmost of top row (${topRow.length}/${items.length} controls); ${sidebarDetail}`
+        : `bar edge ${Math.round(layout.barLeft)}, ${navDetail}; ${sidebarDetail}; top row: ${measuredTop || "(none)"}; all: ${measured || "(none)"}${problems.length ? ` — ${problems.join("; ")}` : ""}`);
   }
 
   // --- Roll-Andeutung + Dokumentbreite -----------------------------------

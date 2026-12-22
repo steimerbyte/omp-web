@@ -17,7 +17,7 @@ import { PRIORITY_IDS, type PriorityColorValue, type PriorityDef, type ProjectVi
  * those two across the whole width and the cards would change size with the
  * number of projects in their group.
  */
-const CARD_GRID_TEMPLATE = "repeat(auto-fill, minmax(258px, 1fr))";
+const CARD_GRID_TEMPLATE = "repeat(auto-fill, minmax(300px, 1fr))";
 
 /**
  * The gap between two cards, and between a group header and its cards.
@@ -87,29 +87,34 @@ export function ProjectGrid({
   if (projects.length === 0) {
     return (
       <div
+        className="atelier-card"
         style={{
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          gap: 6,
-          padding: "56px 24px",
-          border: "1px solid var(--border)",
-          background: "var(--bg-panel)",
+          gap: 10,
+          padding: "52px 24px",
+          maxWidth: 620,
+          margin: "28px auto 0",
+          width: "100%",
           textAlign: "center",
         }}
       >
         <div
           style={{
-            fontFamily: "var(--font-display)",
-            fontSize: 18,
-            fontWeight: 300,
+            fontFamily: "var(--font-serif)",
+            fontSize: 22,
+            fontWeight: 500,
+            lineHeight: 1.2,
             color: "var(--text)",
           }}
         >
           {t("projects.empty")}
         </div>
-        <div style={{ fontSize: 13, color: "var(--text-muted)" }}>{t("projects.emptyHint")}</div>
+        <div style={{ fontSize: 13.5, lineHeight: 1.6, color: "var(--text-muted)", maxWidth: "56ch" }}>
+          {t("projects.emptyHint")}
+        </div>
       </div>
     );
   }
@@ -135,9 +140,9 @@ export function ProjectGrid({
                 style={{
                   margin: 0,
                   fontFamily: "var(--font-mono)",
-                  fontSize: 10,
-                  fontWeight: 500,
-                  letterSpacing: "0.8px",
+                  fontSize: 11,
+                  fontWeight: 600,
+                  letterSpacing: "0.07em",
                   textTransform: "uppercase",
                   color: "var(--text-muted)",
                 }}
@@ -146,7 +151,7 @@ export function ProjectGrid({
               </h2>
               <span
                 className="os-num"
-                style={{ fontFamily: "var(--font-mono)", fontSize: 10, color: "var(--text-dim)" }}
+                style={{ fontFamily: "var(--font-mono)", fontSize: 11, color: "var(--text-muted)" }}
               >
                 {group.length}
               </span>
@@ -208,7 +213,7 @@ export function ProjectGridSkeleton({ rows = 2 }: { rows?: number }) {
               gap: CARD_GRID_GAP,
             }}
           >
-            {/* `minmax(258px, 1fr)` decides how many of these fit; the number
+            {/* `minmax(300px, 1fr)` decides how many of these fit; the number
                 is only "enough to fill the widest board", because a grid track
                 beyond the last card stays empty either way. */}
             {Array.from({ length: 4 }, (_, column) => (

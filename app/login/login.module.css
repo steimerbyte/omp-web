@@ -53,11 +53,11 @@
 
 .topMeta {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 500;
-  letter-spacing: 0.8px;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--text-dim);
+  color: var(--text-muted);
 }
 
 .hero {
@@ -69,24 +69,32 @@
   text-align: center;
 }
 
-/* Stack Sans Notch 300 ist die Display-Ebene; 36 px haelt die Groesse der
-   frueheren Seite (und `lib/theme-dither.test.mjs`) fest, mobil 28 px. */
+/* Atelier: Serif-Titel; 36 px haelt die Groesse der frueheren Seite (und
+   `lib/theme-dither.test.mjs`) fest, mobil 28 px. */
 .title {
   margin: 0;
-  font-family: var(--font-display);
+  font-family: var(--font-serif);
   font-size: 36px;
-  font-weight: 300;
+  font-weight: 400;
   line-height: 1.1;
   letter-spacing: -0.01em;
+  color: var(--text);
 }
 
 .lead {
   margin: 0;
   max-width: 42ch;
   color: var(--text-muted);
-  font-size: 13px;
-  line-height: 1.5;
+  font-size: 14px;
+  line-height: 1.55;
 }
+
+.hero .eyebrow,
+.strip .eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+}
+.hero .eyebrow { color: var(--accent-text); }
 
 /* Eck-Klammern und Platte sind zwei Knoten: die Platte clippt ihre Scanline
    (`overflow: hidden`), die Klammern des Utils liegen auf dem Rahmen. */
@@ -100,8 +108,9 @@
   position: relative;
   width: 100%;
   border: 1px solid var(--border-strong);
-  border-radius: 0;
+  border-radius: var(--radius-panel);
   background: var(--bg-panel);
+  box-shadow: var(--shadow-1);
 }
 
 .strip { height: 36px; }
@@ -403,9 +412,9 @@
   display: block;
   margin-bottom: 6px;
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 500;
-  letter-spacing: .8px;
+  letter-spacing: .06em;
   text-transform: uppercase;
   color: var(--text-muted);
 }
@@ -415,21 +424,21 @@
 .fieldGroup {
   display: flex;
   align-items: stretch;
-  height: 38px;
+  height: 44px;
   border: 1px solid var(--border);
-  border-radius: 0;
+  border-radius: var(--radius-control);
   background: var(--bg);
-  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.35);
   overflow: hidden;
   transition: border-color var(--duration-hover) var(--ease-standard);
 }
 
-/* Fokus ist ein 1-px-Weiss-Ring mit 2 px Abstand, kein Glow. */
+/* Sichtbarer Fokusring ueber --focus (AA) mit weichem Halo, kein Glow. */
 .control:focus-within,
 .fieldGroup:focus-within {
-  border-color: var(--border-strong);
-  outline: 1px solid var(--text);
+  border-color: var(--focus);
+  outline: 2px solid var(--focus);
   outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--focus-soft);
 }
 
 .input {
@@ -440,7 +449,7 @@
   border: 0;
   background: transparent;
   color: var(--text);
-  font: 13px var(--font-mono);
+  font: 14px var(--font-mono);
 }
 
 .input:focus { outline: none; }
@@ -449,26 +458,54 @@
 
 .reveal {
   flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
   padding: 0 12px;
   border: 0;
   border-left: 1px solid var(--border);
   background: transparent;
-  color: var(--text-dim);
+  color: var(--text-muted);
   cursor: pointer;
-  font: 500 10px var(--font-mono);
-  letter-spacing: .8px;
+  font: 500 11px var(--font-mono);
+  letter-spacing: .06em;
   text-transform: uppercase;
   transition: color var(--duration-hover) var(--ease-standard);
 }
 
 .reveal:hover { color: var(--text); }
-.reveal:focus-visible { outline: 1px solid var(--text); outline-offset: -1px; }
+.reveal:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+  box-shadow: none;
+}
 
-/* Die gestufte weisse Platte kommt aus `.os-btn-primary`; hier steht nur die
-   Breite. */
+/* Atelier-Primaerplatte: Terrakotta, 44-px-Ziel, klare Kante. */
 .primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: 100%;
-  height: 40px;
+  height: 44px;
+  padding: 0 20px;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-control);
+  background: var(--accent);
+  color: var(--accent-fg);
+  cursor: pointer;
+  font: 600 14px var(--font-body);
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  transition:
+    background-color var(--duration-hover) var(--ease-standard),
+    border-color var(--duration-hover) var(--ease-standard);
+}
+
+.primary:hover {
+  border-color: var(--accent-hover);
+  background: var(--accent-hover);
 }
 
 /* Ein deaktivierter Knopf ist eine gedaempfte Flaeche, kein halbtransparenter
@@ -476,32 +513,29 @@
  * (Rahmen) und --text-dim (Schrift). */
 .primary:disabled {
   cursor: not-allowed;
+  border-color: var(--border);
   background: var(--bg-hover);
   color: var(--text-dim);
 }
 
-/* A rejected attempt sniffles the plate red and recoils; the key on the
-   button in page.tsx remounts the node per rejection, which restarts the
-   animation instead of letting it sit already-finished after the first miss.
- * `background-color`, nie `background` — die Kurzform würde ein
- * `background-image` löschen, das ein anderes Theme hier später setzt. */
+/* A rejected attempt recoils; the key on the button in page.tsx remounts the
+   node per rejection, which restarts the animation instead of letting it sit
+   already-finished after the first miss. Nur `transform` — Farben wechseln
+   ueber Tokens, nicht per Keyframe. */
 .rejected {
   animation: login-reject var(--duration-alert) var(--ease-standard);
 }
 @keyframes login-reject {
   0% {
-    background-color: var(--text);
     transform: scale(1);
   }
   35% {
-    background-color: color-mix(in srgb, var(--danger) 85%, var(--bg));
     transform: scale(.96);
   }
   62% {
     transform: scale(1.02);
   }
   100% {
-    background-color: var(--text);
     transform: scale(1);
   }
 }
@@ -514,19 +548,24 @@
   margin: 0 0 12px;
   color: var(--danger);
   font-family: var(--font-mono);
-  font-size: 11px;
-  line-height: 1.45;
+  font-size: 12px;
+  line-height: 1.5;
 }
 
 .aside {
-  margin: 16px 0 0;
+  margin: 12px 0 0;
   text-align: center;
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--text-muted);
 }
 
 .aside a {
-  color: inherit;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 8px;
+  border-radius: var(--radius-control);
+  color: var(--text-muted);
   text-decoration: none;
 }
 
@@ -540,11 +579,11 @@
   padding-top: 14px;
   border-top: 1px solid var(--border);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 500;
-  letter-spacing: .8px;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--text-dim);
+  color: var(--text-muted);
 }
 
 @media (max-width: 640px) {
@@ -554,5 +593,6 @@
   .title { font-size: 28px; }
   .topMeta { display: none; }
   .body { padding: 20px; }
+  .input { font-size: 16px; }
   .foot { flex-direction: column; gap: 6px; margin-top: 40px; }
 }

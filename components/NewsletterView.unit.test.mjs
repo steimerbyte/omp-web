@@ -576,3 +576,27 @@ test("a poll failure over loaded data keeps the list and offers a retry", async 
   assert.equal(harness.container.textContent.includes("could not be loaded"), false);
   await harness.unmount();
 });
+
+test("the loading state uses skeletons instead of the empty state", async () => {
+  let release = () => {};
+  const gate = new Promise((resolve) => { release = resolve; });
+  const harness = await mount({
+    handler: async (call) => {
+      if (call.url === "/api/newsletters" && call.method === "GET") {
+        await gate;
+        return json({ newsletters: [newsletter()] });
+      }
+      return null;
+    },
+  });
+  assert.ok(harness.container.querySelector('[data-newsletter-state="loading"]'), "der Ladezustand fehlt");
+  assert.equal(harness.container.querySelector('[data-newsletter-state="empty"]'), null);
+  assert.doesNotMatch(harness.container.textContent, /No newsletter yet/);
+
+  await act(async () => {
+    release();
+    await new Promise((resolve) => setTimeout(resolve, 30));
+  });
+  assert.match(harness.container.textContent, /AI digest/);
+  await harness.unmount();
+});

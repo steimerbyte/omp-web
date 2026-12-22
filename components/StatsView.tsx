@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type CSSProperties, type ReactNode } from "react";
+import { Skeleton } from "@/components/motion/Skeleton";
 import { useI18n } from "@/hooks/useI18n";
 import { useIsMobile } from "@/hooks/useIsMobile";
 import { STATS_RANGE_OPTIONS, useStats, type StatsRange } from "@/hooks/useStats";
@@ -74,20 +75,20 @@ function kpiValues(stats: AggregatedStats, locale: string) {
 }
 
 const headerCell: CSSProperties = {
-  padding: "8px 12px",
+  padding: "9px 12px",
   textAlign: "left",
   fontFamily: "var(--font-mono)",
-  fontSize: 9.5,
+  fontSize: 11,
   fontWeight: 500,
-  letterSpacing: "0.6px",
+  letterSpacing: "0.5px",
   textTransform: "uppercase",
   color: "var(--text-muted)",
   whiteSpace: "nowrap",
 };
 
 const bodyCell: CSSProperties = {
-  padding: "8px 12px",
-  fontSize: 12.5,
+  padding: "9px 12px",
+  fontSize: 13,
   color: "var(--text)",
   borderTop: "1px solid var(--border)",
   whiteSpace: "nowrap",
@@ -104,22 +105,16 @@ const numericCell: CSSProperties = {
 function Kpi({ label, value }: { label: string; value: string }) {
   return (
     <div
+      className="atelier-card"
+      data-kpi
       style={{
-        padding: "12px 14px 14px",
-        border: "1px solid var(--border)",
-        borderRadius: 0,
-        background: "var(--bg-panel)",
+        padding: "13px 15px 15px",
         minWidth: 0,
       }}
     >
       <div
+        className="atelier-eyebrow"
         style={{
-          fontFamily: "var(--font-mono)",
-          fontSize: 9.5,
-          fontWeight: 500,
-          letterSpacing: "0.6px",
-          textTransform: "uppercase",
-          color: "var(--text-muted)",
           overflow: "hidden",
           textOverflow: "ellipsis",
           whiteSpace: "nowrap",
@@ -128,13 +123,13 @@ function Kpi({ label, value }: { label: string; value: string }) {
         {label}
       </div>
       <div
-        className="os-num"
+        className="atelier-num"
         style={{
-          marginTop: 6,
-          fontFamily: "var(--font-display)",
-          fontSize: 28,
-          fontWeight: 300,
-          letterSpacing: "-0.4px",
+          marginTop: 7,
+          fontSize: 26,
+          fontWeight: 400,
+          letterSpacing: "-0.02em",
+          lineHeight: 1.1,
           color: "var(--text)",
           overflow: "hidden",
           textOverflow: "ellipsis",
@@ -149,18 +144,22 @@ function Kpi({ label, value }: { label: string; value: string }) {
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section style={{ marginTop: 20, minWidth: 0 }}>
-      <div
-        style={{
-          border: "1px solid var(--border)",
-          borderRadius: 0,
-          background: "var(--bg-panel)",
-          overflow: "auto",
-          maxHeight: 360,
-        }}
-      >
-        <h2 className="os-plate-strip" style={{ margin: 0, position: "sticky", top: 0, zIndex: 1 }}>{title}</h2>
-        {children}
+    <section style={{ marginTop: 16, minWidth: 0 }}>
+      <div className="atelier-card" style={{ display: "flex", flexDirection: "column", overflow: "hidden" }}>
+        <h2
+          className="atelier-kicker"
+          style={{
+            margin: 0,
+            padding: "10px 14px",
+            background: "var(--bg-subtle)",
+            borderBottom: "1px solid var(--border)",
+            color: "var(--text-muted)",
+            flexShrink: 0,
+          }}
+        >
+          {title}
+        </h2>
+        <div style={{ overflow: "auto", maxHeight: 360, minWidth: 0 }}>{children}</div>
       </div>
     </section>
   );
@@ -195,7 +194,7 @@ function TimeSeriesChart({
 }) {
   if (series.length === 0) {
     return (
-      <div style={{ padding: "16px 12px", fontFamily: "var(--font-mono)", fontSize: 10.5, color: "var(--text-dim)" }}>
+      <div style={{ padding: "18px 14px", fontSize: 13, lineHeight: 1.5, color: "var(--text-muted)" }}>
         {t("stats.chartEmpty")}
       </div>
     );
@@ -288,9 +287,11 @@ function TimeSeriesChart({
           alignItems: "center",
           gap: 14,
           flexWrap: "wrap",
-          padding: "6px 12px 10px",
+          padding: "8px 14px 12px",
+          borderTop: "1px solid var(--border)",
           fontFamily: "var(--font-mono)",
-          fontSize: 9.5,
+          fontSize: 11,
+          lineHeight: 1.4,
           letterSpacing: "0.4px",
           textTransform: "uppercase",
           color: "var(--text-muted)",
@@ -327,20 +328,43 @@ function CenteredState({
     <div
       role="status"
       data-state={state}
+      className="atelier-card"
       style={{
         flex: 1,
         display: "flex",
         flexDirection: "column",
         alignItems: "center",
         justifyContent: "center",
-        gap: 8,
-        padding: 32,
+        gap: 10,
+        padding: "40px 24px",
         textAlign: "center",
+        minHeight: 220,
       }}
     >
-      <div style={{ fontFamily: "var(--font-display)", fontSize: 19, fontWeight: 300, color: "var(--text)" }}>{title}</div>
+      <div className={state === "loading" ? "atelier-eyebrow" : "atelier-page-title"}>{title}</div>
+      {state === "loading" ? (
+        <div
+          aria-hidden
+          data-stats-skeleton
+          style={{
+            width: "100%",
+            maxWidth: 560,
+            marginTop: 6,
+            display: "flex",
+            flexDirection: "column",
+            gap: 10,
+          }}
+        >
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(120px, 1fr))", gap: 8 }}>
+            <Skeleton height={62} radius={10} />
+            <Skeleton height={62} radius={10} />
+            <Skeleton height={62} radius={10} />
+          </div>
+          <Skeleton height={132} radius={10} />
+        </div>
+      ) : null}
       {body ? (
-        <div style={{ maxWidth: 460, fontSize: 12, color: "var(--text-muted)", lineHeight: 1.5 }}>
+        <div style={{ maxWidth: 460, fontSize: 13, color: "var(--text-muted)", lineHeight: 1.55 }}>
           {body}
         </div>
       ) : null}
@@ -363,14 +387,16 @@ export function StatsView() {
       onClick={refresh}
       style={{
         marginTop: 4,
-        height: 30,
+        minHeight: 44,
+        minWidth: 44,
         padding: "0 14px",
-        fontSize: 12,
+        fontSize: 13,
         fontFamily: "inherit",
+        fontWeight: 500,
         color: "var(--text)",
         background: "var(--bg-panel)",
-        border: "1px solid var(--border)",
-        borderRadius: 0,
+        border: "1px solid var(--border-strong)",
+        borderRadius: "var(--radius-control)",
         cursor: "pointer",
       }}
     >
@@ -385,7 +411,8 @@ export function StatsView() {
       style={{
         display: "inline-flex",
         border: "1px solid var(--border)",
-        borderRadius: 0,
+        borderRadius: "var(--radius-control)",
+        background: "var(--bg-panel)",
         overflow: "hidden",
         flexShrink: 0,
       }}
@@ -404,17 +431,17 @@ export function StatsView() {
               display: "inline-flex",
               alignItems: "center",
               justifyContent: "center",
-              minHeight: isMobile ? 44 : undefined,
-              padding: "5px 11px",
+              minHeight: isMobile ? 44 : 32,
+              padding: "6px 12px",
               fontFamily: "var(--font-mono)",
-              fontSize: 10,
+              fontSize: 11,
               letterSpacing: "0.4px",
               textTransform: "uppercase",
               border: "none",
               borderLeft: option === STATS_RANGE_OPTIONS[0] ? "none" : "1px solid var(--border)",
               cursor: "pointer",
-              background: active ? "var(--bg-selected)" : "transparent",
-              color: active ? "var(--text)" : "var(--text-muted)",
+              background: active ? "var(--accent-soft)" : "transparent",
+              color: active ? "var(--accent-text)" : "var(--text-muted)",
             }}
           >
             {t(RANGE_LABEL_KEYS[option])}
@@ -477,8 +504,8 @@ export function StatsView() {
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(158px, 1fr))",
-            gap: 8,
+            gridTemplateColumns: "repeat(auto-fit, minmax(min(158px, 100%), 1fr))",
+            gap: 10,
           }}
         >
           {kpiValues(overall, locale).map((kpi) => (
@@ -491,7 +518,7 @@ export function StatsView() {
         </Section>
 
         <Section title={t("stats.modelsTitle")}>
-          <table style={{ width: "100%", borderCollapse: "collapse" }}>
+          <table style={{ width: "100%", minWidth: 560, borderCollapse: "collapse" }}>
             <thead>
               <tr>
                 <th style={headerCell}>{t("stats.colModel")}</th>
@@ -527,7 +554,7 @@ export function StatsView() {
         </Section>
 
         <Section title={t("stats.projectsTitle")}>
-          <table style={{ width: "100%", borderCollapse: "collapse" }}>
+          <table style={{ width: "100%", minWidth: 420, borderCollapse: "collapse" }}>
             <thead>
               <tr>
                 <th style={headerCell}>{t("stats.colProject")}</th>
@@ -558,7 +585,7 @@ export function StatsView() {
         </Section>
 
         <Section title={t("stats.toolsTitle")}>
-          <table style={{ width: "100%", borderCollapse: "collapse" }}>
+          <table style={{ width: "100%", minWidth: 520, borderCollapse: "collapse" }}>
             <thead>
               <tr>
                 <th style={headerCell}>{t("stats.colTool")}</th>
@@ -614,21 +641,18 @@ export function StatsView() {
           flexShrink: 0,
         }}
       >
-        <div style={{ minWidth: 0 }}>
-          <h1 style={{ margin: 0, fontFamily: "var(--font-display)", fontSize: 24, fontWeight: 300, letterSpacing: "-0.4px", color: "var(--text)" }}>
-            {t("stats.title")}
-          </h1>
-          <span style={{ fontFamily: "var(--font-mono)", fontSize: 10, letterSpacing: "0.4px", textTransform: "uppercase", color: "var(--text-muted)" }}>{t("stats.subtitle")}</span>
+        <div style={{ minWidth: 0, flex: "1 1 220px" }}>
+          <h1 className="atelier-page-title">{t("stats.title")}</h1>
+          <div className="atelier-kicker" style={{ marginTop: 4 }}>{t("stats.subtitle")}</div>
         </div>
-        <div style={{ flex: 1 }} />
         {syncing ? (
           <span
             role="status"
+            className="atelier-meta"
             style={{
               display: "inline-flex",
               alignItems: "center",
               gap: 6,
-              fontSize: 11,
               color: "var(--warning)",
               whiteSpace: "nowrap",
             }}
@@ -648,13 +672,14 @@ export function StatsView() {
           role="alert"
           style={{
             margin: isMobile ? "12px 16px 0" : "12px 24px 0",
-            padding: "8px 12px",
+            padding: "10px 12px",
             fontFamily: "var(--font-mono)",
-            fontSize: 10.5,
+            fontSize: 12,
+            lineHeight: 1.45,
             color: "var(--danger)",
-            border: "1px solid color-mix(in srgb, var(--danger) 45%, transparent)",
-            borderRadius: 0,
-            background: "color-mix(in srgb, var(--danger) 8%, transparent)",
+            border: "1px solid color-mix(in srgb, var(--danger) 45%, var(--border))",
+            borderRadius: "var(--radius-control)",
+            background: "color-mix(in srgb, var(--danger) 8%, var(--bg-panel))",
           }}
         >
           {t("stats.syncErrorTitle")}
@@ -662,7 +687,7 @@ export function StatsView() {
         </div>
       ) : null}
 
-      <div style={{ padding: isMobile ? "12px 16px 20px" : "12px 24px 24px", display: "flex", flexDirection: "column", flex: 1, minHeight: 0 }}>
+      <div style={{ padding: isMobile ? "12px 16px 20px" : "12px 24px 24px", display: "flex", flexDirection: "column", flex: 1, minHeight: 0, minWidth: 0 }}>
         {content}
       </div>
     </div>

@@ -480,3 +480,96 @@ test("a skill folder without SKILL.md says that saving creates it", async () => 
   assert.match(container.textContent, /This folder has no SKILL\.md yet\. Saving creates it\./);
   await unmount();
 });
+
+test("the loading state shows skeletons instead of an empty store", async () => {
+  let release = () => {};
+  const gate = new Promise((resolve) => { release = resolve; });
+  const harness = await mount({
+    respond: async (call) => {
+      await gate;
+      if (call.url === "/api/skills/user") return json(list());
+      if (call.url === "/api/skills/user/alpha") return json({ skill: ALPHA, content: "alpha body" });
+      return json({ skill: BETA, content: "beta body" });
+    },
+  });
+  const loading = harness.container.querySelector('[data-skills-state="loading"]');
+  assert.ok(loading, "der Ladezustand fehlt");
+  assert.ok(loading.querySelectorAll('[aria-hidden="true"]').length >= 3, "die Skelett-Zeilen fehlen");
+  assert.equal(harness.container.querySelector('[data-skills-state="empty"]'), null);
+  assert.doesNotMatch(harness.container.textContent, /No skills yet/);
+
+  await act(async () => {
+    release();
+    await new Promise((resolve) => setTimeout(resolve, 30));
+  });
+  assert.ok(row(harness.container, "alpha"), "die Liste wurde nach dem Laden nicht gezeigt");
+  await harness.unmount();
+});
+
+test("a failed list is retryable from the error state", async () => {
+  let fail = true;
+  const { container, calls, unmount } = await mount({
+    respond: (call) => {
+      if (call.url === "/api/skills/user") {
+        if (fail) return json({ error: "cannot read the store" }, false, 500);
+        return json(list());
+      }
+      if (call.url === "/api/skills/user/alpha") return json({ skill: ALPHA, content: "alpha body" });
+      return json({ skill: BETA, content: "beta body" });
+    },
+  });
+  assert.ok(container.querySelector('[data-skills-state="error"]'), "der Fehlerzustand fehlt");
+  assert.match(container.textContent, /Could not load your skills\. cannot read the store/);
+
+  fail = false;
+  await act(async () => { button(container, "Reload").click(); });
+  await act(async () => { await new Promise((resolve) => setTimeout(resolve, 30)); });
+  assert.equal(calls.filter((call) => call.url === "/api/skills/user").length, 2);
+  assert.ok(row(container, "alpha"));
+  assert.equal(container.querySelector('[data-skills-state="error"]'), null);
+  await unmount();
+});
+
+test("the main error card retries the list on its own", async () => {
+  let fail = true;
+  const { container, calls, unmount } = await mount({
+    respond: (call) => {
+      if (call.url === "/api/skills/user") {
+        if (fail) return json({ error: "store offline" }, false, 503);
+        return json(list());
+      }
+      if (call.url === "/api/skills/user/alpha") return json({ skill: ALPHA, content: "alpha body" });
+      return json({ skill: BETA, content: "beta body" });
+    },
+  });
+  const retry = container.querySelector('.atelier-card[data-skills-state="error"] button');
+  assert.ok(retry, "der Reload-Knopf der Fehlerkarte fehlt");
+  fail = false;
+  await act(async () => { retry.click(); });
+  await act(async () => { await new Promise((resolve) => setTimeout(resolve, 30)); });
+  assert.equal(calls.filter((call) => call.url === "/api/skills/user").length, 2);
+  assert.ok(row(container, "alpha"));
+  await unmount();
+});
+
+test("the detail error card retries the failed skill load", async () => {
+  let fail = true;
+  const { container, calls, unmount } = await mount({
+    respond: (call) => {
+      if (call.url === "/api/skills/user") return json(list());
+      if (call.url === "/api/skills/user/alpha") {
+        if (fail) return json({ error: "SKILL.md unreadable" }, false, 500);
+        return json({ skill: ALPHA, content: "alpha body" });
+      }
+      return json({ skill: BETA, content: "beta body" });
+    },
+  });
+  const retry = container.querySelector('.atelier-card[role="alert"] button');
+  assert.ok(retry, "der Reload-Knopf der Detail-Fehlerkarte fehlt");
+  fail = false;
+  await act(async () => { retry.click(); });
+  await act(async () => { await new Promise((resolve) => setTimeout(resolve, 30)); });
+  assert.equal(calls.filter((call) => call.url === "/api/skills/user/alpha").length, 2);
+  assert.equal(editorValue(container), "alpha body");
+  await unmount();
+});

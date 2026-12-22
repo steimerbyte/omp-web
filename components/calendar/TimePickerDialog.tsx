@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
+import { useIsMobile } from "@/hooks/useIsMobile";
 import { normalizeTimeInput, sanitizeTimeInput } from "@/lib/calendar";
 import { useCalendarText } from "./useCalendarText";
 import {
@@ -67,6 +68,8 @@ export function TimePickerDialog({
   layer?: number;
 }) {
   const t = useCalendarText();
+  const isMobile = useIsMobile();
+  const toggleSize = isMobile ? 44 : 32;
   const initial = parseTime(value);
   const [hour, setHour] = useState(initial.hour);
   const [minute, setMinute] = useState(initial.minute);
@@ -166,7 +169,7 @@ export function TimePickerDialog({
     // Zifferblatt im Feld. Der Rand traegt den Rest.
     background: activeField ? "var(--bg-selected)" : "var(--bg)",
     border: activeField ? "1px solid var(--border-strong)" : "1px solid var(--border)",
-    borderRadius: 0,
+    borderRadius: "var(--radius-control)",
     cursor: "pointer",
   });
 
@@ -181,11 +184,12 @@ export function TimePickerDialog({
         data-time-picker="true"
         style={{
           background: "var(--bg-panel)",
-          border: "1px solid var(--border)",
-          borderRadius: 0,
+          border: "1px solid var(--border-strong)",
+          borderRadius: "var(--radius-panel)",
           color: "var(--text)",
           maxWidth: "calc(100vw - 16px)",
-          boxShadow: "0 12px 32px -12px #000c",
+          overflow: "hidden",
+          boxShadow: "var(--shadow-2)",
         }}
       >
         <form
@@ -277,7 +281,8 @@ export function TimePickerDialog({
                   color: "var(--text)",
                   background: "var(--bg)",
                   border: `1px solid ${draftInvalid ? "var(--danger)" : "var(--border)"}`,
-                  borderRadius: 0,
+                  borderRadius: "var(--radius-control)",
+                  minHeight: isMobile ? 44 : undefined,
                 }}
               />
               {draftInvalid
@@ -373,8 +378,8 @@ export function TimePickerDialog({
                     position: "absolute",
                     left: `${50 + position.dx * 50}%`,
                     top: `${50 + position.dy * 50}%`,
-                    minWidth: 24,
-                    minHeight: 24,
+                    minWidth: isMobile ? 44 : 24,
+                    minHeight: isMobile ? 44 : 24,
                     padding: 0,
                     fontFamily: "var(--font-mono)",
                     fontSize: dial * PICKER_RATIO.dialNumber,
@@ -408,12 +413,12 @@ export function TimePickerDialog({
               style={{
                 display: "grid",
                 placeItems: "center",
-                width: 32,
-                height: 32,
+                width: toggleSize,
+                height: toggleSize,
                 color: "var(--text-muted)",
-                background: "transparent",
-                border: "1px solid var(--border)",
-                borderRadius: 0,
+                background: "var(--bg-panel)",
+                border: "1px solid var(--border-strong)",
+                borderRadius: "var(--radius-control)",
                 cursor: "pointer",
               }}
             >
@@ -422,13 +427,18 @@ export function TimePickerDialog({
               </svg>
             </button>
             <div style={{ marginLeft: "auto", display: "flex", gap: 6 }}>
-              <button type="button" onClick={onCancel} className="os-corner-ticks" style={footerButtonStyle}>
+              <button
+                type="button"
+                onClick={onCancel}
+                className="os-corner-ticks"
+                style={isMobile ? { ...footerButtonStyle, height: 44 } : footerButtonStyle}
+              >
                 {t("common.cancel")}
               </button>
               <button
                 type="submit"
                 className="os-btn-primary"
-                style={{ height: 32, padding: "0 14px", fontSize: 13 }}
+                style={{ height: isMobile ? 44 : 32, minWidth: isMobile ? 44 : undefined, padding: "0 14px", fontSize: 13 }}
               >
                 {t("common.ok")}
               </button>
@@ -450,8 +460,8 @@ const footerButtonStyle: React.CSSProperties = {
   letterSpacing: "0.5px",
   textTransform: "uppercase",
   color: "var(--text-muted)",
-  background: "var(--bg-subtle)",
-  border: "1px solid var(--border)",
-  borderRadius: 0,
+  background: "var(--bg-panel)",
+  border: "1px solid var(--border-strong)",
+  borderRadius: "var(--radius-control)",
   cursor: "pointer",
 };

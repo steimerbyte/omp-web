@@ -16,4 +16,4 @@ export const MAX_CREDENTIAL_REQUEST_BODY_BYTES = 4 * 1024;
  * One answer for both routes. It names neither an account nor the store's
  * state — the same promise the login route makes for every other rejection.
  */
-export const CREDENTIAL_BODY_TOO_LARGE = { error: "Request body is too large" } as const;
+export const CREDENTIAL_BODY_TOO_LARGE = { error: "Die Anfrage ist zu groß." } as const;

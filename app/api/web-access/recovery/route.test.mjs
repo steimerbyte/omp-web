@@ -120,7 +120,7 @@ test("ein chunked Body ueber dem Deckel bekommt 413 und mintet keinen Code", asy
     // be pending and this would be 403 invalid-code instead of 409 no-code.
     const followUp = await complete();
     assert.equal(followUp.status, 409);
-    assert.deepEqual(await followUp.json(), { error: "No recovery code is pending. Request one first." });
+    assert.deepEqual(await followUp.json(), { error: "Es ist kein Wiederherstellungscode offen. Fordern Sie zuerst einen an." });
   });
 });
 
@@ -128,7 +128,7 @@ test("ein normaler Body erreicht weiterhin die Aktionspruefung", async (t) => {
   await withStore(t, async () => {
     const response = await complete();
     assert.equal(response.status, 409);
-    assert.deepEqual(await response.json(), { error: "No recovery code is pending. Request one first." });
+    assert.deepEqual(await response.json(), { error: "Es ist kein Wiederherstellungscode offen. Fordern Sie zuerst einen an." });
   });
 });
 
@@ -143,7 +143,7 @@ test("ein deklarierter Riesen-Body bekommt 413, ohne dass der Strom gelesen wird
     assert.equal(reads(), 0, "der Body wurde trotz Content-Length angefasst");
 
     const payload = await response.json();
-    assert.deepEqual(payload, { error: "Request body is too large" });
+    assert.deepEqual(payload, { error: "Die Anfrage ist zu groß." });
     assert.doesNotMatch(JSON.stringify(payload), /password|code|account|store|state/i);
   });
 });
@@ -177,6 +177,6 @@ test("ein kaputtes JSON bleibt 400", async (t) => {
   await withStore(t, async () => {
     const response = await post("{");
     assert.equal(response.status, 400);
-    assert.deepEqual(await response.json(), { error: "Expected a JSON body" });
+    assert.deepEqual(await response.json(), { error: "JSON-Body erwartet." });
   });
 });

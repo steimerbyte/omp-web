@@ -32,7 +32,7 @@ export const dynamic = "force-dynamic";
  * missing, or the lock is off is exactly what an attacker wants to learn, and
  * none of it helps a person who mistyped their password.
  */
-const REJECTED = "Sign-in failed. Check the password and try again.";
+const REJECTED = "Anmeldung fehlgeschlagen. Prüfen Sie das Passwort und versuchen Sie es erneut.";
 
 /**
  * Roughly the cost of one scrypt verification, paid on every rejected attempt
@@ -55,10 +55,10 @@ function rejected(): NextResponse {
 
 export async function POST(req: Request) {
   if (!isApiRequestAllowed(req)) {
-    return NextResponse.json({ error: "Untrusted API request" }, { status: 403 });
+    return NextResponse.json({ error: "Nicht vertrauenswürdige API-Anfrage" }, { status: 403 });
   }
   if (!hasJsonContentType(req)) {
-    return NextResponse.json({ error: "Expected a JSON body" }, { status: 415 });
+    return NextResponse.json({ error: "JSON-Body erwartet." }, { status: 415 });
   }
 
   let body: { username?: unknown; password?: unknown };
@@ -74,7 +74,7 @@ export async function POST(req: Request) {
     if (error instanceof RequestBodyTooLargeError) {
       return NextResponse.json(CREDENTIAL_BODY_TOO_LARGE, { status: 413 });
     }
-    return NextResponse.json({ error: "Expected a JSON body" }, { status: 400 });
+    return NextResponse.json({ error: "JSON-Body erwartet." }, { status: 400 });
   }
 
   if (typeof body.password !== "string" || body.password.length === 0) {
