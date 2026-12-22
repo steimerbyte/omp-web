@@ -37,7 +37,7 @@ const DIFFS_UNSAFE_CSS = `
   background-color: var(--bg);
   color: var(--text);
   font-family: var(--font-mono);
-  border-radius: 0;
+  border-radius: var(--radius-panel);
   --diffs-font-family: var(--font-mono);
   --diffs-font-size: 12.5px;
   --diffs-bg: var(--bg);
@@ -50,13 +50,6 @@ const DIFFS_UNSAFE_CSS = `
   --diffs-deletion-color-override: var(--danger);
   --diffs-modified-color-override: var(--accent);
   --diffs-bg-selection-override: var(--bg-selected);
-}
-/* omp marks changed lines with a 3px bar on their leading edge. */
-[data-line][data-line-type=change-addition] {
-  box-shadow: inset 3px 0 0 var(--diffs-addition-base);
-}
-[data-line][data-line-type=change-deletion] {
-  box-shadow: inset 3px 0 0 var(--diffs-deletion-base);
 }
 `;
 

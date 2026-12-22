@@ -17,7 +17,7 @@ import { DEFAULT_PRIORITIES, PRIORITY_IDS, type PriorityDef } from "@/lib/projec
 const COUNT_SLOT = 16;
 
 /**
- * Category chips: a single row of Atelier pills.
+ * Category chips: a single row of Noctalia pills.
  *
  * Filtering is client-side over the already-loaded list: the whole dashboard
  * is one `GET`, and filtering a list of folders in memory cannot get out of
@@ -124,7 +124,7 @@ function Count({
 }
 
 /**
- * One Atelier pill: body face, hairline, tabular count. The active chip uses
+ * One Noctalia pill: body face, hairline, tabular count. The active chip uses
  * the accent surface and becomes semibold instead of a raised plate.
  */
 function Chip({

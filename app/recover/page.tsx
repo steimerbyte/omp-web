@@ -82,13 +82,12 @@ export default function RecoverPage() {
     <AnimationProvider>
       <main className={`${styles.page} dot-field`} lang="de">
         <div className={`os-wafer ${styles.wafer}`} aria-hidden="true" />
-        <div className={styles.rails} aria-hidden="true" />
 
         <div className={styles.frame}>
           <header className={styles.top}>
             <OmpWordmark
               markSize={18}
-              labelStyle={{ fontFamily: "var(--font-serif)", fontSize: 18, fontWeight: 400, letterSpacing: "0.01em" }}
+              labelStyle={{ fontFamily: "var(--font-display)", fontSize: 18, fontWeight: 600, letterSpacing: "0.01em" }}
             />
             <span className={styles.topMeta}>Local · No telemetry</span>
           </header>
@@ -98,7 +97,7 @@ export default function RecoverPage() {
             <h1 className={styles.title}>Zugang wiederherstellen</h1>
           </div>
 
-          <div className={`${styles.plateFrame} os-corner-ticks`}>
+          <div className={styles.plateFrame}>
             <div className={styles.card}>
               <div className={`os-plate-strip ${styles.strip}`}>
                 <span className={`os-eyebrow ${styles.eyebrow}`}>Wiederherstellung</span>
@@ -127,7 +126,7 @@ export default function RecoverPage() {
 
                     <button
                       type="button"
-                      className={`${styles.secondary} os-corner-ticks`}
+                      className={styles.secondary}
                       disabled={busy}
                       onClick={() => void requestCode()}
                     >

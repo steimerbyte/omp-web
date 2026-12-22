@@ -162,7 +162,7 @@ function ScopeTag({ scope }: { scope: PluginScope }) {
       style={{
         fontFamily: "var(--font-mono)", fontSize: 9, fontWeight: 500, letterSpacing: "0.4px", textTransform: "uppercase",
         padding: "1px 5px",
-        borderRadius: 0,
+        borderRadius: 999,
         flexShrink: 0,
         border: "1px solid " + (scope === "project" ? "var(--border-strong)" : "transparent"),
         background: scope === "project" ? "transparent" : "var(--bg-subtle)",
@@ -179,7 +179,7 @@ function buttonStyle(disabled?: boolean, danger?: boolean): React.CSSProperties 
     padding: "6px 12px",
     background: danger ? "color-mix(in srgb, var(--danger) 8%, transparent)" : "none",
     border: "1px solid var(--border)",
-    borderRadius: 0,
+    borderRadius: "var(--radius-control)",
     height: 28,
     color: danger ? "var(--danger)" : "var(--text-muted)",
     cursor: disabled ? "not-allowed" : "pointer",
@@ -203,7 +203,7 @@ function SegmentedScope({
       style={{
         display: "inline-flex",
         border: "1px solid var(--border)",
-        borderRadius: 0,
+        borderRadius: "var(--radius-control)",
         overflow: "hidden",
         height: 26,
       }}
@@ -327,7 +327,7 @@ function AddPluginPanel({
             height: 36,
             padding: "0 11px",
             border: "1px solid var(--border)",
-            borderRadius: 0,
+            borderRadius: "var(--radius-control)",
             background: "var(--bg)",
             boxShadow: "inset 0 1px 2px color-mix(in srgb, var(--text) 6%, transparent)",
             color: "var(--text)",
@@ -351,11 +351,14 @@ function AddPluginPanel({
           type="button"
           onClick={onInstall}
           disabled={busy || !source.trim()}
+          onMouseEnter={(event) => { event.currentTarget.style.background = "var(--plate-hover)"; }}
+          onMouseLeave={(event) => { event.currentTarget.style.background = "var(--plate)"; }}
           style={{
             ...buttonStyle(busy || !source.trim()),
-            background: "var(--text)",
-            color: "var(--bg)",
-            borderColor: "var(--text)",
+            background: "var(--plate)",
+            color: "var(--plate-ink)",
+            borderColor: "var(--plate)",
+            borderRadius: 999,
           }}
         >
           {busy ? t("i18n.installing") : t("i18n.install")}
@@ -378,7 +381,7 @@ function AddPluginPanel({
                 textAlign: "left",
                 padding: "6px 9px",
                 border: "1px solid var(--border)",
-                borderRadius: 0,
+                borderRadius: "var(--radius-control)",
                 background: "var(--bg)",
                 color: "var(--text-dim)",
                 cursor: "pointer",
@@ -450,7 +453,7 @@ function PackageDetail({
               style={{
                 fontSize: 10,
                 padding: "1px 5px",
-                borderRadius: 0,
+                borderRadius: 999,
                 background: "var(--bg-subtle)",
                 color: "var(--text-dim)",
               }}
@@ -462,7 +465,7 @@ function PackageDetail({
               style={{
                 fontSize: 10,
                 padding: "1px 5px",
-                borderRadius: 0,
+                borderRadius: 999,
                 background: "color-mix(in srgb, var(--warning) 12%, transparent)",
                 color: "var(--warning)",
               }}
@@ -716,7 +719,7 @@ export function PluginsConfig({
         width: "100%",
         height: "100%",
         zIndex: embedded ? undefined : 1000,
-        background: embedded ? "transparent" : "rgba(0,0,0,0.35)",
+        background: embedded ? "transparent" : "var(--scrim)",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
@@ -733,7 +736,7 @@ export function PluginsConfig({
           maxHeight: embedded ? "none" : "calc(100dvh - 16px)",
           background: embedded ? "transparent" : "var(--bg-panel)",
           border: embedded ? "none" : "1px solid var(--border)",
-          borderRadius: 0,
+          borderRadius: "var(--radius-panel)",
           display: "flex",
           flexDirection: "column",
           overflow: "hidden",
@@ -858,10 +861,9 @@ export function PluginsConfig({
                             alignItems: "center",
                             gap: 7,
                             padding: "8px 8px",
-                            borderRadius: 0,
+                            borderRadius: "var(--radius-control)",
                             cursor: "pointer",
-                            boxShadow: isSelected ? "inset 2px 0 0 var(--accent)" : "none",
-                            background: isSelected ? "var(--bg-selected)" : "none",
+                            background: isSelected ? "var(--accent-soft)" : "none",
                           }}
                           onMouseEnter={(e) => {
                             if (!isSelected) e.currentTarget.style.background = "var(--bg-hover)";
@@ -884,7 +886,7 @@ export function PluginsConfig({
                               style={{
                                 fontSize: 12,
                                 fontWeight: isSelected ? 600 : 400,
-                                color: "var(--text)",
+                                color: isSelected ? "var(--accent-text)" : "var(--text)",
                                 fontFamily: "var(--font-mono)",
                                 overflow: "hidden",
                                 textOverflow: "ellipsis",
@@ -940,12 +942,12 @@ export function PluginsConfig({
                   alignItems: "center",
                   gap: 6,
                   padding: "7px 8px",
-                  borderRadius: 0,
+                  borderRadius: "var(--radius-control)",
                   border: "none",
                   width: "100%",
                   cursor: "pointer",
-                  background: addMode ? "var(--bg-selected)" : "none",
-                  color: addMode ? "var(--accent)" : "var(--text-dim)",
+                  background: addMode ? "var(--accent-soft)" : "none",
+                  color: addMode ? "var(--accent-text)" : "var(--text-dim)",
                   fontSize: 12,
                 }}
                 onMouseEnter={(e) => {

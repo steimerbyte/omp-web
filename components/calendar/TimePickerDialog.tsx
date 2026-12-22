@@ -353,9 +353,8 @@ export function TimePickerDialog({
                   top: `${50 + mark.dy * 50}%`,
                   width: `${PICKER_RATIO.bubble * 100}%`,
                   aspectRatio: "1",
-                  // Rechteck, keine Kreisform: die Wahl ist eine Zelle der
-                  // Instrumententafel, kein Bubble.
-                  borderRadius: 0,
+                  // Tonale Auswahlzelle mit --radius-control, kein Kreis.
+                  borderRadius: "var(--radius-control)",
                   border: "1px solid var(--border-strong)",
                   background: "var(--bg-selected)",
                   transform: "translate(-50%, -50%)",
@@ -388,7 +387,7 @@ export function TimePickerDialog({
                     color: "var(--text)",
                     background: "transparent",
                     border: "none",
-                    borderRadius: 0,
+                    borderRadius: "50%",
                     cursor: "pointer",
                     transform: "translate(-50%, -50%)",
                   }}
@@ -430,7 +429,6 @@ export function TimePickerDialog({
               <button
                 type="button"
                 onClick={onCancel}
-                className="os-corner-ticks"
                 style={isMobile ? { ...footerButtonStyle, height: 44 } : footerButtonStyle}
               >
                 {t("common.cancel")}

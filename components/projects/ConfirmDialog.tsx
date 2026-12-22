@@ -66,9 +66,10 @@ export function ConfirmDialog({
           <h2
             style={{
               margin: 0,
-              fontFamily: "var(--font-serif)",
+              fontFamily: "var(--font-display)",
               fontSize: 20,
-              fontWeight: 500,
+              fontWeight: 600,
+              letterSpacing: "-0.01em",
               lineHeight: 1.2,
               color: "var(--text)",
             }}

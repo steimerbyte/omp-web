@@ -1,10 +1,10 @@
 /*
- * Atelier v2 — Sidebar, Bots, FileExplorer, FileViewer, TabBar.
+ * Noctalia Shell — Sidebar, Bots, FileExplorer, FileViewer, TabBar.
  *
  * Scoped to the five components of the sidebar/explorer/file-pane stream.
- * `app/globals.css` keeps its Werkhalle layout rules (44-px touch geometry,
- * split panes, drawer offsets); this file layers the Atelier typography,
- * paper surfaces, control radii and the remaining touch targets on top.
+ * `app/globals.css` keeps its shell layout rules (44-px touch geometry,
+ * split panes, drawer offsets); this file layers the Noctalia tokens,
+ * tonal surfaces, control radii and the remaining touch targets on top.
  *
  * Every selector carries a local scope class (`sidebarScope`, `wsMenu`,
  * `fileScope`, or the component-local `bot*`/`explorer*` classes) because
@@ -62,12 +62,12 @@
 .sidebarScope :global(.sidebar-search-btn kbd) {
   padding: 1px 5px;
   border-color: var(--border-strong);
-  border-radius: 4px;
+  border-radius: var(--radius-control);
   background: var(--bg-panel);
   font-size: 11px;
 }
 
-/* Mobile drawer tabs: 11-px mono capitals, active face in the terracotta tint. */
+/* Mobile drawer tabs: 11-px mono capitals, active face in the accent tint. */
 @media (max-width: 640px) {
   .sidebarScope :global(.c-tabs [role="tab"]) {
     font-size: 11px;
@@ -113,10 +113,6 @@
 
 /* ── Search palette ────────────────────────────────────────────────── */
 
-.sidebarScope :global(.palette) {
-  border-radius: var(--radius-panel);
-}
-
 .sidebarScope :global(.palette-input-row) {
   background: var(--bg-panel);
 }
@@ -151,7 +147,7 @@
 }
 
 .sidebarScope :global(.p-empty-title) {
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .sidebarScope :global(.p-empty-hint) {
@@ -175,6 +171,16 @@
 .botDialogBtn:focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 2px;
+}
+
+.botPrimaryBtn {
+  background: var(--plate);
+  color: var(--plate-ink);
+}
+
+.botPrimaryBtn:hover:not(:disabled) {
+  background: var(--plate-hover);
+  color: var(--plate-ink);
 }
 
 @media (max-width: 640px), (hover: none) {
@@ -207,7 +213,7 @@
   }
 }
 
-/* ── File viewer head: paper strip, mono hierarchy, no overflow ────── */
+/* ── File viewer head: tonal strip, mono hierarchy, no overflow ─────── */
 
 .fileScope :global(.file-viewer-toolbar) {
   height: auto;

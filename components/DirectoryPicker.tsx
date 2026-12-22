@@ -206,12 +206,12 @@ export function DirectoryPicker({ onCancel, onSelect, busy = false, error }: Pro
         */}
         <DialogOverlay
           className={NO_BACKDROP_BLUR}
-          style={{ zIndex: PICKER_Z_INDEX, background: "rgba(0,0,0,0.35)" }}
+          style={{ zIndex: PICKER_Z_INDEX, background: "var(--scrim)" }}
         />
         <DialogPrimitive.Content
           data-slot="dialog-content"
-          className="os-corner-ticks fixed top-1/2 left-1/2 z-50 flex w-auto max-w-none -translate-x-1/2 -translate-y-1/2 gap-0 rounded-none p-0 outline-none ring-0 sm:max-w-none"
-          style={{ zIndex: PICKER_Z_INDEX, width: 520, maxWidth: "calc(100vw - 16px)", height: "min(620px, calc(100dvh - 16px))", maxHeight: "calc(100dvh - 16px)", flexDirection: "column", overflow: "hidden", background: "var(--bg-panel)", border: "1px solid var(--border)", borderRadius: "var(--radius-panel)", boxShadow: "0 12px 32px -12px #000c" }}
+          className="fixed top-1/2 left-1/2 z-50 flex w-auto max-w-none -translate-x-1/2 -translate-y-1/2 gap-0 p-0 outline-none ring-0 sm:max-w-none"
+          style={{ zIndex: PICKER_Z_INDEX, width: 520, maxWidth: "calc(100vw - 16px)", height: "min(620px, calc(100dvh - 16px))", maxHeight: "calc(100dvh - 16px)", flexDirection: "column", overflow: "hidden", background: "var(--bg-panel)", border: "1px solid var(--border)", borderRadius: "var(--radius-panel)", boxShadow: "var(--shadow-2)" }}
           // Radix setzt beim Oeffnen sonst auf das erste fokussierbare Element,
           // und das ist der X-Knopf in der Kopfzeile. Das `autoFocus` am
           // Eingabefeld aus dem Handcode greift nicht, weil es im Portal-Mount
@@ -257,7 +257,7 @@ export function DirectoryPicker({ onCancel, onSelect, busy = false, error }: Pro
           </div>
 
           <form onSubmit={handlePathSubmit} style={{ display: "flex", alignItems: "center", gap: 8, flexShrink: 0, padding: "10px 14px", borderBottom: "1px solid var(--border)" }}>
-            <button className="directory-picker-back" type="button" onClick={() => void navigateTo(parentDirectory ?? undefined)} disabled={loading || !canNavigateUp} title={t("directoryPicker.goToParent")} aria-label={t("directoryPicker.goToParent")} style={{ width: 34, height: 34, padding: 0, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, border: "1px solid var(--border)", borderRadius: 0, background: "var(--bg-panel)", color: "var(--text-muted)", cursor: canNavigateUp ? "pointer" : "default", opacity: canNavigateUp ? 1 : 0.45 }}>
+            <button className="directory-picker-back" type="button" onClick={() => void navigateTo(parentDirectory ?? undefined)} disabled={loading || !canNavigateUp} title={t("directoryPicker.goToParent")} aria-label={t("directoryPicker.goToParent")} style={{ width: 34, height: 34, padding: 0, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, border: "1px solid var(--border)", borderRadius: "var(--radius-control)", background: "var(--bg-panel)", color: "var(--text-muted)", cursor: canNavigateUp ? "pointer" : "default", opacity: canNavigateUp ? 1 : 0.45 }}>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="m18 15-6-6-6 6" />
               </svg>
@@ -283,14 +283,14 @@ export function DirectoryPicker({ onCancel, onSelect, busy = false, error }: Pro
                 setPathInput(event.target.value);
                 setLoadError(null);
               }}
-              style={{ minWidth: 0, flex: 1, height: 34, padding: "0 10px", border: "1px solid var(--border)", borderRadius: 0, outline: "none", background: "var(--tool-bg)", color: "var(--text)", fontFamily: "var(--font-mono)", fontSize: 12 }}
+              style={{ minWidth: 0, flex: 1, height: 34, padding: "0 10px", border: "1px solid var(--border)", borderRadius: "var(--radius-control)", outline: "none", background: "var(--tool-bg)", color: "var(--text)", fontFamily: "var(--font-mono)", fontSize: 12 }}
             />
             <button
               className="directory-picker-action"
               type="submit"
               disabled={loading || !pathInput.trim()}
               title={t("directoryPicker.goToDirectory")}
-              style={{ minWidth: 58, height: 34, padding: "0 12px", border: "1px solid var(--border)", borderRadius: 0, background: "transparent", color: "var(--text-muted)", cursor: loading || !pathInput.trim() ? "default" : "pointer", opacity: loading || !pathInput.trim() ? 0.6 : 1 }}
+              style={{ minWidth: 58, height: 34, padding: "0 12px", border: "1px solid var(--border)", borderRadius: "var(--radius-control)", background: "transparent", color: "var(--text-muted)", cursor: loading || !pathInput.trim() ? "default" : "pointer", opacity: loading || !pathInput.trim() ? 0.6 : 1 }}
             >
               {t("directoryPicker.go")}
             </button>
@@ -309,7 +309,7 @@ export function DirectoryPicker({ onCancel, onSelect, busy = false, error }: Pro
                       type="button"
                       onClick={() => void navigateTo(drive.path)}
                       title={drive.path}
-                      style={{ width: "100%", minHeight: 32, display: "flex", alignItems: "center", gap: 8, padding: "6px 8px", border: 0, borderBottom: "1px solid var(--border)", borderRadius: 0, background: "none", color: "var(--text)", cursor: "pointer", textAlign: "left", fontFamily: "var(--font-mono)", fontSize: 11 }}
+                      style={{ width: "100%", minHeight: 32, display: "flex", alignItems: "center", gap: 8, padding: "6px 8px", border: 0, borderRadius: "var(--radius-control)", background: "none", color: "var(--text)", cursor: "pointer", textAlign: "left", fontFamily: "var(--font-mono)", fontSize: 11 }}
                     >
                       <DriveIcon />
                       <span>{drive.name}</span>
@@ -327,7 +327,7 @@ export function DirectoryPicker({ onCancel, onSelect, busy = false, error }: Pro
                   type="button"
                   onClick={() => void navigateTo(entry.path)}
                   title={entry.path}
-                  style={{ width: "100%", minHeight: 30, display: "flex", alignItems: "center", gap: 8, padding: "5px 8px", border: 0, borderBottom: "1px solid var(--border)", borderRadius: 0, background: "none", color: "var(--text)", cursor: "pointer", textAlign: "left", fontFamily: "var(--font-mono)", fontSize: 11 }}
+                  style={{ width: "100%", minHeight: 30, display: "flex", alignItems: "center", gap: 8, padding: "5px 8px", border: 0, borderRadius: "var(--radius-control)", background: "none", color: "var(--text)", cursor: "pointer", textAlign: "left", fontFamily: "var(--font-mono)", fontSize: 11 }}
                 >
                   <FolderIcon />
                   <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{entry.name}</span>
@@ -340,14 +340,14 @@ export function DirectoryPicker({ onCancel, onSelect, busy = false, error }: Pro
           </div>
 
           <div className="directory-picker-footer" style={{ display: "flex", justifyContent: "flex-end", alignItems: "center", gap: 10, flexShrink: 0, padding: "10px 18px", borderTop: "1px solid var(--border)" }}>
-            <button className="directory-picker-action" type="button" onClick={onCancel} disabled={busy} style={{ height: 32, padding: "0 14px", border: "1px solid var(--border)", borderRadius: 0, background: "transparent", color: "var(--text-muted)", cursor: busy ? "default" : "pointer", fontSize: 13 }}>{t("i18n.cancel")}</button>
+            <button className="directory-picker-action" type="button" onClick={onCancel} disabled={busy} style={{ height: 32, padding: "0 14px", border: "1px solid var(--border)", borderRadius: "var(--radius-control)", background: "transparent", color: "var(--text-muted)", cursor: busy ? "default" : "pointer", fontSize: 13 }}>{t("i18n.cancel")}</button>
             <button
               className="directory-picker-action os-btn-primary"
               type="button"
               onClick={() => onSelect(currentPath)}
               disabled={!canSelect}
               title={hasUncommittedPath ? t("directoryPicker.openBeforeSelecting") : t("directoryPicker.selectCurrentDirectory")}
-              style={{ height: 32, padding: "0 16px", border: 0, borderRadius: 0, background: "var(--text)", color: "var(--bg)", fontSize: 13, fontWeight: 500, opacity: canSelect ? 1 : 0.6, cursor: canSelect ? "pointer" : "default" }}
+              style={{ height: 32, padding: "0 16px", border: 0, borderRadius: 999, fontSize: 13, fontWeight: 500, opacity: canSelect ? 1 : 0.6, cursor: canSelect ? "pointer" : "default" }}
             >
               {busy ? t("i18n.checking") : t("directoryPicker.selectThisFolder")}
             </button>

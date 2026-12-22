@@ -529,7 +529,6 @@ export function FileContextMenu({ target, onClose, onMutated, onNotify, onOpenIm
             if (phaseRef.current === "confirm-delete") cancelRef.current?.focus();
           }}
           onContextMenu={(event) => event.preventDefault()}
-          className="os-corner-ticks"
           style={{
             zIndex: MENU_Z_INDEX,
             minWidth: MENU_MIN_WIDTH,
@@ -580,7 +579,7 @@ export function FileContextMenu({ target, onClose, onMutated, onNotify, onOpenIm
             zIndex: MENU_Z_INDEX,
             maxWidth: `min(${MENU_MAX_WIDTH}px, calc(100vw - ${MENU_MARGIN * 2}px))`,
           }}
-          className="os-corner-ticks rounded-none border border-border bg-popover p-1.5 text-popover-foreground outline-none"
+          className="rounded-[var(--radius-panel)] border border-border bg-popover p-1.5 text-popover-foreground shadow-[var(--shadow-2)] outline-none"
         >
           {(phase === "rename" || phase === "new-folder") && (
             <form
@@ -695,9 +694,9 @@ export function FileActionToast({ notice, onDismiss }: { notice: FileActionNotic
         maxWidth: "min(360px, calc(100vw - 32px))",
         padding: "7px 8px",
         background: "var(--bg-panel)",
-        border: "1px solid var(--border)",
-        borderLeft: `2px solid ${isError ? "var(--danger)" : "var(--accent)"}`,
-        borderRadius: 0,
+        border: `1px solid color-mix(in srgb, ${isError ? "var(--danger)" : "var(--accent)"} 40%, var(--border))`,
+        borderRadius: "var(--radius-control)",
+        boxShadow: "var(--shadow-1)",
       }}
     >
       <span style={{ minWidth: 0, flex: 1, fontSize: 11, lineHeight: 1.35, color: isError ? "var(--danger)" : "var(--text)", overflowWrap: "anywhere" }}>
@@ -708,7 +707,7 @@ export function FileActionToast({ notice, onDismiss }: { notice: FileActionNotic
         onClick={onDismiss}
         title={t("files.dismissError")}
         aria-label={t("files.dismissError")}
-        style={{ width: isMobile ? 44 : 24, height: isMobile ? 44 : 24, padding: 0, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, border: "none", borderRadius: 0, background: "transparent", color: "var(--text-dim)", cursor: "pointer" }}
+        style={{ width: isMobile ? 44 : 24, height: isMobile ? 44 : 24, padding: 0, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, border: "none", borderRadius: "var(--radius-control)", background: "transparent", color: "var(--text-dim)", cursor: "pointer" }}
       >
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
           <path d="m6 6 12 12" />

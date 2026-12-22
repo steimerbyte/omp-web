@@ -117,13 +117,12 @@ export default function LoginPage() {
             getrennt von `transform`, damit die 26-s-Atmung des Utils ihre
             eigene Achse behaelt. */}
         <div className={`os-wafer ${styles.wafer}`} aria-hidden="true" />
-        <div className={styles.rails} aria-hidden="true" />
 
         <div className={styles.frame}>
           <header className={styles.top}>
             <OmpWordmark
               markSize={18}
-              labelStyle={{ fontFamily: "var(--font-serif)", fontSize: 18, fontWeight: 400, letterSpacing: "0.01em" }}
+              labelStyle={{ fontFamily: "var(--font-display)", fontSize: 18, fontWeight: 600, letterSpacing: "0.01em" }}
             />
             <span className={styles.topMeta}>Local · No telemetry</span>
           </header>
@@ -139,9 +138,8 @@ export default function LoginPage() {
           {/* Kein `Reveal`: die Platte betritt nichts, sie ist da. Die eine
               Bewegung der Seite ist die Scanline auf `::after` — eine
               Animation, ein Element, und nichts, womit ein
-              Inline-`transform` kollidieren könnte. Die Eck-Klammern sitzen
-              auf dem Rahmen, nicht auf der geclippten Platte. */}
-          <div className={`${styles.plateFrame} os-corner-ticks`}>
+              Inline-`transform` kollidieren könnte. */}
+          <div className={styles.plateFrame}>
             <div className={`${styles.card} ${styles.scanline}`}>
               <div className={`os-plate-strip ${styles.strip}`}>
                 <span className={`os-eyebrow ${styles.eyebrow}`}>Sicherer Zugang</span>

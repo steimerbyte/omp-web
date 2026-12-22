@@ -1676,10 +1676,9 @@ export function AppShell() {
           inert={mobileNavOpen || undefined}
           aria-hidden={mobileNavOpen ? "true" : undefined}
           style={{
-            /* Der Grund der Leiste ist die dunkle Seite (#08090b); das
-               Chat-Panel hebt sich als #121212 ab. */
+            /* Tonal: Sidebar (`--bg`) und Chat-Panel (`--bg-panel`) trennen
+               sich ueber die Flaeche, nicht ueber eine Haarlinie. */
             background: "var(--bg)",
-            borderRight: "1px solid var(--border)",
             display: "flex",
             flexDirection: "column",
             paddingTop: "env(safe-area-inset-top)",
@@ -1837,7 +1836,7 @@ export function AppShell() {
               style={{
                 display: "flex", alignItems: "center", justifyContent: "center",
                 width: MOBILE_TOP_BAR_ICON_BUTTON_SIZE, height: MOBILE_TOP_BAR_ICON_BUTTON_SIZE, padding: 0,
-                background: "none", border: "none", borderRight: "1px solid var(--border)",
+                background: "none", border: "none",
                 color: "var(--text-muted)", cursor: "pointer", flexShrink: 0, transition: HOVER_TRANSITION,
               }}
               onMouseEnter={(e) => { e.currentTarget.style.color = "var(--text)"; }}
@@ -1873,7 +1872,7 @@ export function AppShell() {
               style={{
                 display: "flex", alignItems: "center", justifyContent: "center",
                 width: MOBILE_TOP_BAR_ICON_BUTTON_SIZE, height: MOBILE_TOP_BAR_ICON_BUTTON_SIZE, padding: 0,
-                background: "none", border: "none", borderRight: "1px solid var(--border)",
+                background: "none", border: "none",
                 color: "var(--text-muted)", cursor: "pointer", flexShrink: 0, transition: HOVER_TRANSITION,
               }}
               onMouseEnter={(e) => { e.currentTarget.style.color = "var(--text)"; }}
@@ -1899,7 +1898,6 @@ export function AppShell() {
                 maxWidth: isMobile ? "none" : topBarTitleMaxWidth,
                 flex: isMobile ? "1 1 40px" : isCompactTopbar ? "0 1 140px" : undefined,
                 flexShrink: isMobile ? 1 : isCompactTopbar ? 1 : 0,
-                borderRight: isMobile ? "none" : "1px solid var(--border)",
                 alignSelf: "stretch",
               }}
             >
@@ -1950,7 +1948,7 @@ export function AppShell() {
             style={{
               display: "flex", alignItems: "center", justifyContent: "center",
               width: topBarIconButtonSize, height: topBarIconButtonSize, padding: 0,
-              background: "none", border: "none", borderRight: "1px solid var(--border)",
+              background: "none", border: "none",
               color: "var(--text-muted)", cursor: "pointer", flexShrink: 0, transition: HOVER_TRANSITION,
             }}
             onMouseEnter={(e) => { e.currentTarget.style.color = "var(--text)"; }}
@@ -1989,14 +1987,14 @@ export function AppShell() {
              style={{
                display: "flex", alignItems: "center", justifyContent: "center",
                width: topBarIconButtonSize, height: topBarIconButtonSize, padding: 0,
-               background: activeTopPanel === "language" ? "var(--bg-selected)" : "none",
-               border: "none", borderRight: "1px solid var(--border)",
-               color: activeTopPanel === "language" ? "var(--text)" : "var(--text-muted)",
+               background: activeTopPanel === "language" ? "var(--accent-soft)" : "none",
+               border: "none",
+               color: activeTopPanel === "language" ? "var(--accent-text)" : "var(--text-muted)",
                cursor: "pointer", flexShrink: 0, transition: HOVER_TRANSITION,
              }}
-             onMouseEnter={(e) => { e.currentTarget.style.color = "var(--text)"; }}
+             onMouseEnter={(e) => { e.currentTarget.style.color = activeTopPanel === "language" ? "var(--accent-text)" : "var(--text)"; }}
              onMouseLeave={(e) => {
-               e.currentTarget.style.color = activeTopPanel === "language" ? "var(--text)" : "var(--text-muted)";
+               e.currentTarget.style.color = activeTopPanel === "language" ? "var(--accent-text)" : "var(--text-muted)";
              }}
            >
              <svg
@@ -2190,17 +2188,16 @@ export function AppShell() {
                   minWidth: isMobile ? MOBILE_TOP_BAR_ICON_BUTTON_SIZE : undefined,
                   order: isMobile ? 11 : 0,
                   flexShrink: 0,
-                  background: activeTopPanel === "session" ? "var(--bg-selected)" : "none",
+                  background: activeTopPanel === "session" ? "var(--accent-soft)" : "none",
                   border: "none",
-                  borderTop: activeTopPanel === "session" ? "2px solid var(--accent)" : "2px solid transparent",
                   fontFamily: "var(--font-mono)", fontSize: 10.5,
-                  color: "var(--text-muted)", letterSpacing: "0.3px",
+                  color: activeTopPanel === "session" ? "var(--accent-text)" : "var(--text-muted)", letterSpacing: "0.3px",
                   whiteSpace: "nowrap", cursor: "pointer",
                   fontVariantNumeric: "tabular-nums",
                   transition: HOVER_TRANSITION,
                 }}
-                onMouseEnter={(e) => { e.currentTarget.style.color = "var(--text)"; }}
-                onMouseLeave={(e) => { e.currentTarget.style.color = activeTopPanel === "session" ? "var(--text)" : "var(--text-muted)"; }}
+                onMouseEnter={(e) => { e.currentTarget.style.color = activeTopPanel === "session" ? "var(--accent-text)" : "var(--text)"; }}
+                onMouseLeave={(e) => { e.currentTarget.style.color = activeTopPanel === "session" ? "var(--accent-text)" : "var(--text-muted)"; }}
               >
                 {!isMobile && (
                   <span
@@ -2278,10 +2275,8 @@ export function AppShell() {
                   aria-label={translate("common.language")}
                   style={{
                     background: "var(--bg-panel)",
-                    borderLeft: "1px solid var(--border)",
-                    borderRight: "1px solid var(--border)",
-                    borderBottom: "1px solid var(--border)",
-                    boxShadow: "0 12px 32px -12px #000c",
+                    borderRadius: "var(--radius-panel)",
+                    boxShadow: "var(--shadow-2)",
                     overflow: "hidden",
                     padding: 4,
                   }}
@@ -2299,9 +2294,9 @@ export function AppShell() {
                       style={{
                         display: "flex", alignItems: "center",
                         width: "100%", height: isMobile ? 44 : 34, padding: "0 10px",
-                        border: "none", borderRadius: 0,
-                        background: locale === plugin.id ? "var(--bg-selected)" : "transparent",
-                        color: "var(--text)", cursor: "pointer", textAlign: "left", fontSize: 12,
+                        border: "none", borderRadius: "var(--radius-control)",
+                        background: locale === plugin.id ? "var(--accent-soft)" : "transparent",
+                        color: locale === plugin.id ? "var(--accent-text)" : "var(--text)", cursor: "pointer", textAlign: "left", fontSize: 12,
                         transition: HOVER_TRANSITION,
                       }}
                       onMouseEnter={(e) => {
@@ -2438,21 +2433,21 @@ export function AppShell() {
                             width: isMobile ? 44 : 22,
                             height: isMobile ? 44 : 22,
                             marginTop: isMobile ? -8 : -2,
-                            color: copied ? "var(--accent)" : "var(--text-dim)",
+                            color: copied ? "var(--accent-text)" : "var(--text-dim)",
                             background: "transparent",
                             border: "1px solid var(--border)",
-                            borderRadius: 0,
+                            borderRadius: "var(--radius-control)",
                             cursor: "pointer",
                             flex: "0 0 auto",
                             transition: HOVER_TRANSITION,
                           }}
                           onMouseEnter={(e) => {
-                            e.currentTarget.style.color = "var(--accent)";
+                            e.currentTarget.style.color = "var(--accent-text)";
                             e.currentTarget.style.borderColor = "var(--accent)";
                             e.currentTarget.style.background = "var(--bg-hover)";
                           }}
                           onMouseLeave={(e) => {
-                            e.currentTarget.style.color = copied ? "var(--accent)" : "var(--text-dim)";
+                            e.currentTarget.style.color = copied ? "var(--accent-text)" : "var(--text-dim)";
                             e.currentTarget.style.borderColor = "var(--border)";
                             e.currentTarget.style.background = "transparent";
                           }}
@@ -2561,8 +2556,6 @@ export function AppShell() {
         )}
         {/* Crosshairs an den Ecken der Kopfleiste — die Panel-Junctions, die
             der Mock zeigt (chat.svg, y=48). */}
-        <span aria-hidden="true" className="os-crosshair os-crosshair-bl" />
-        <span aria-hidden="true" className="os-crosshair os-crosshair-br" />
         {/* Die Abdunklung liegt ueber der Leiste, nicht als `mask-image` auf
             ihr: die Leiste traegt fest positionierte Popover als Kinder, und
             ob eine Maske die schneidet, haengt an Browser-Details (im
@@ -2690,7 +2683,7 @@ export function AppShell() {
             </div>
           ) : showPlaceholder ? (
             activeCwd ? (
-              <div style={{ height: "100%", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--text-muted)", fontFamily: "var(--font-display)", fontSize: 18, fontWeight: 300 }}>
+              <div style={{ height: "100%", display: "flex", alignItems: "center", justifyContent: "center", color: "var(--text-muted)", fontFamily: "var(--font-display)", fontSize: 18, fontWeight: 600, letterSpacing: "-0.01em" }}>
                  {translate("workspace.selectSession")}
               </div>
             ) : (
@@ -2699,7 +2692,7 @@ export function AppShell() {
                   <line x1="20" y1="12" x2="4" y2="12" /><polyline points="10 6 4 12 10 18" />
                 </svg>
                 <div>
-                   <div style={{ fontFamily: "var(--font-display)", fontSize: 26, fontWeight: 300, letterSpacing: "-0.3px", color: "var(--text)", marginBottom: 8 }}>{translate("workspace.getStarted")}</div>
+                   <div style={{ fontFamily: "var(--font-display)", fontSize: 26, fontWeight: 600, letterSpacing: "-0.01em", color: "var(--text)", marginBottom: 8 }}>{translate("workspace.getStarted")}</div>
                   <div style={{ fontFamily: "var(--font-mono)", fontSize: 11, color: "var(--text-muted)", lineHeight: 1.8 }}>
                      <span style={{ color: "var(--text-dim)", marginRight: 6 }}>1.</span>{translate("workspace.selectProject")}<br />
                      <span style={{ color: "var(--text-dim)", marginRight: 6 }}>2.</span>{translate("workspace.addModels")}
@@ -2743,7 +2736,6 @@ export function AppShell() {
             display: "flex",
             flexDirection: "column",
             overflow: "hidden",
-            borderLeft: "1px solid var(--border)",
             background: "var(--bg)",
           } as React.CSSProperties}
           panelRef={filePanelRef}
@@ -2836,7 +2828,7 @@ export function AppShell() {
         }
       }}
       tint
-      className="os-corner-ticks"
+
        type="button"
        data-topbar-control="panel"
        inert={mobileNavOpen || undefined}
@@ -2849,7 +2841,7 @@ export function AppShell() {
         position: "fixed", top: "env(safe-area-inset-top)", right: "env(safe-area-inset-right)", zIndex: 300,
         display: "flex", alignItems: "center", justifyContent: "center",
         width: topBarIconButtonSize, height: topBarIconButtonSize, padding: 0,
-        background: "var(--bg-panel)", border: "none", borderLeft: "1px solid var(--border)", borderBottom: "1px solid var(--border)",
+        background: "var(--bg-panel)", border: "none", boxShadow: "var(--shadow-1)",
         color: rightPanelOpen ? "var(--text)" : "var(--text-muted)",
         cursor: "pointer", transition: HOVER_TRANSITION,
       }}

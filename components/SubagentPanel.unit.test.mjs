@@ -279,7 +279,7 @@ test("the button counts live work and opens one dialog with the list", async () 
   // 40x40 mit eigener Form: ein Knopf, keine Pille.
   assert.equal(button.style.width, "40px");
   assert.equal(button.style.height, "40px");
-  assert.equal(button.style.borderRadius, "0");
+  assert.equal(button.style.borderRadius, "var(--radius-control)");
 
   await act(async () => { reactProps(button).onClick(); });
   await act(async () => { await new Promise((resolve) => setTimeout(resolve, 10)); });

@@ -70,7 +70,7 @@ export function CalendarAgenda({
               margin: 0,
               fontFamily: "var(--font-display)",
               fontSize: 22,
-              fontWeight: 500,
+              fontWeight: 600,
               letterSpacing: "-0.01em",
               color: "var(--text)",
             }}
@@ -118,7 +118,7 @@ export function CalendarAgenda({
                   margin: 0,
                   fontFamily: "var(--font-display)",
                   fontSize: 20,
-                  fontWeight: 500,
+                  fontWeight: 600,
                   letterSpacing: "-0.01em",
                   color: "var(--text)",
                 }}
@@ -176,7 +176,7 @@ export function CalendarAgenda({
                       border: "none",
                       borderTop: index === 0 ? "none" : "1px solid var(--border)",
                       borderLeft: `3px solid ${palette.bar}`,
-                      borderRadius: 0,
+                      borderRadius: "var(--radius-control)",
                       background: "transparent",
                       color: "var(--text)",
                     }}

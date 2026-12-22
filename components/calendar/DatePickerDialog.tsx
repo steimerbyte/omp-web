@@ -201,7 +201,7 @@ export function DatePickerDialog({
                 fontFamily: "var(--font-display)",
                 fontSize: Math.min(40, PICKER_WIDTH * PICKER_RATIO.bigDate),
                 lineHeight: 1.1,
-                fontWeight: 300,
+                fontWeight: 600,
                 letterSpacing: "-0.01em",
                 color: "var(--text)",
               }}
@@ -382,7 +382,7 @@ export function DatePickerDialog({
               </svg>
             </button>
             <div style={{ marginLeft: "auto", display: "flex", gap: 6 }}>
-              <button type="button" onClick={onCancel} className="os-corner-ticks" style={footerButton}>
+              <button type="button" onClick={onCancel} style={footerButton}>
                 {t("common.cancel")}
               </button>
               <button

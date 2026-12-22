@@ -148,7 +148,7 @@ const secondaryButton = {
   borderRadius: "var(--radius-control)",
 } as const;
 
-/** Der eine Primaerknopf der Ansicht: Terrakotta. */
+/** Der eine Primaerknopf der Ansicht: Noctalia-Akzentfläche. */
 const primaryButton = {
   height: 32,
   padding: "0 14px",
@@ -157,8 +157,8 @@ const primaryButton = {
   fontFamily: "var(--font-body, inherit)",
   cursor: "pointer",
   border: "1px solid transparent",
-  background: "var(--accent)",
-  color: "var(--accent-fg)",
+  background: "var(--plate)",
+  color: "var(--plate-ink)",
   borderRadius: "var(--radius-control)",
 } as const;
 
@@ -274,7 +274,7 @@ export function NewsletterView() {
           flexShrink: 0,
         }}
       >
-        <h1 className="atelier-page-title">
+        <h1 className="omp-page-title">
           {selected ? selected.name : t("newsletters.title")}
         </h1>
         {selected && selected.topics.length > 0 ? (
@@ -380,9 +380,9 @@ export function NewsletterView() {
                   fontSize: 11,
                   letterSpacing: "0.4px",
                   textTransform: "uppercase",
-                  color: entry.id === selected?.id ? "var(--text)" : "var(--text-muted)",
-                  background: entry.id === selected?.id ? "var(--bg-selected)" : "var(--bg-panel)",
-                  borderColor: entry.id === selected?.id ? "var(--border-strong)" : "var(--border)",
+                  color: entry.id === selected?.id ? "var(--accent-text)" : "var(--text-muted)",
+                  background: entry.id === selected?.id ? "var(--accent-soft)" : "var(--bg-panel)",
+                  borderColor: entry.id === selected?.id ? "color-mix(in srgb, var(--accent) 40%, var(--border))" : "var(--border)",
                 }}
               >
                 {entry.name}
@@ -394,7 +394,7 @@ export function NewsletterView() {
         {error && list === null ? (
           <div
             role="alert"
-            className="atelier-card"
+            className="omp-card"
             style={{
               display: "flex",
               alignItems: "center",
@@ -414,7 +414,7 @@ export function NewsletterView() {
             data-newsletter-state="loading"
             style={{ display: "flex", flexDirection: "column", gap: 12 }}
           >
-            <p className="atelier-meta" style={{ margin: 0 }}>{t("newsletters.loading")}</p>
+            <p className="omp-meta" style={{ margin: 0 }}>{t("newsletters.loading")}</p>
             <Skeleton width="45%" height={24} radius={6} />
             <Skeleton width="70%" height={14} radius={4} />
             <Skeleton height={120} radius={12} />
@@ -422,7 +422,7 @@ export function NewsletterView() {
           </div>
         ) : list !== null && list.length === 0 ? (
           <div
-            className="atelier-card"
+            className="omp-card"
             data-newsletter-state="empty"
             style={{
               maxWidth: 560,
@@ -433,8 +433,8 @@ export function NewsletterView() {
               gap: 12,
             }}
           >
-            <div className="atelier-eyebrow">{t("newsletters.title")}</div>
-            <h2 className="atelier-page-title" style={{ fontSize: 24 }}>{t("newsletters.empty")}</h2>
+            <div className="omp-eyebrow">{t("newsletters.title")}</div>
+            <h2 className="omp-page-title" style={{ fontSize: 24 }}>{t("newsletters.empty")}</h2>
             <p style={{ margin: 0, fontSize: 13.5, lineHeight: 1.6, color: "var(--text-muted)" }}>
               {t("newsletters.emptyHint")}
             </p>
@@ -449,7 +449,7 @@ export function NewsletterView() {
         ) : error && list !== null ? (
           <div
             role="alert"
-            className="atelier-card"
+            className="omp-card"
             style={{
               display: "flex",
               alignItems: "center",
@@ -471,11 +471,11 @@ export function NewsletterView() {
               <IssueCard issue={issue} nowMs={nowMs} />
             ) : (
               <div
-                className="atelier-card"
+                className="omp-card"
                 data-newsletter-state="no-issue"
                 style={{ maxWidth: 560, padding: isMobile ? 18 : 22 }}
               >
-                <h2 className="atelier-page-title" style={{ fontSize: 22 }}>{t("newsletters.noIssue")}</h2>
+                <h2 className="omp-page-title" style={{ fontSize: 22 }}>{t("newsletters.noIssue")}</h2>
                 <p style={{ margin: "8px 0 0", fontSize: 13, color: "var(--text-muted)", lineHeight: 1.55 }}>
                   {t("newsletters.noIssueHint")}
                 </p>
@@ -484,7 +484,7 @@ export function NewsletterView() {
 
             {olderIssues.length > 0 ? (
               <section style={{ marginTop: 20 }}>
-                <h2 className="atelier-eyebrow" style={{ margin: "0 0 8px" }}>
+                <h2 className="omp-eyebrow" style={{ margin: "0 0 8px" }}>
                   {t("newsletters.history")}
                 </h2>
                 <div style={{ display: "flex", gap: 6, flexWrap: "wrap" }}>
@@ -495,8 +495,8 @@ export function NewsletterView() {
                     style={{
                       ...secondaryButton,
                       ...touchTarget,
-                      background: issue === selected.issues[0] ? "var(--bg-selected)" : "var(--bg-panel)",
-                      color: issue === selected.issues[0] ? "var(--text)" : "var(--text-muted)",
+                      background: issue === selected.issues[0] ? "var(--accent-soft)" : "var(--bg-panel)",
+                      color: issue === selected.issues[0] ? "var(--accent-text)" : "var(--text-muted)",
                     }}
                   >
                     {t("newsletters.newest")}
@@ -512,8 +512,8 @@ export function NewsletterView() {
                         style={{
                           ...secondaryButton,
                           ...touchTarget,
-                          background: issue?.id === entry.id ? "var(--bg-selected)" : "var(--bg-panel)",
-                          color: issue?.id === entry.id ? "var(--text)" : "var(--text-muted)",
+                          background: issue?.id === entry.id ? "var(--accent-soft)" : "var(--bg-panel)",
+                          color: issue?.id === entry.id ? "var(--accent-text)" : "var(--text-muted)",
                         }}
                       >
                         {Number.isNaN(day) ? entry.generatedAt : absoluteTime(day).slice(0, 10)}
@@ -573,7 +573,7 @@ function IssueCard({ issue, nowMs }: { issue: NewsletterIssue; nowMs: number }) 
   const isMobile = useIsMobile();
   return (
     <article
-      className="atelier-card"
+      className="omp-card"
       data-newsletter-issue={issue.id}
       style={{ overflow: "hidden" }}
     >
@@ -601,7 +601,7 @@ function IssueCard({ issue, nowMs }: { issue: NewsletterIssue; nowMs: number }) 
       </div>
       <div style={{ padding: isMobile ? "14px 14px 16px" : "16px 18px 18px" }}>
         {issue.title ? (
-          <h2 className="atelier-page-title">{issue.title}</h2>
+          <h2 className="omp-page-title">{issue.title}</h2>
         ) : null}
         {issue.intro ? (
           <p style={{ margin: "8px 0 0", fontSize: 13.5, color: "var(--text-muted)", lineHeight: 1.6, maxWidth: "80ch" }}>
@@ -629,7 +629,7 @@ function IssueCard({ issue, nowMs }: { issue: NewsletterIssue; nowMs: number }) 
               minWidth: 0,
             }}
           >
-            <div className="atelier-eyebrow">{section.topic}</div>
+            <div className="omp-eyebrow">{section.topic}</div>
             {section.headline ? (
               <h3 style={{ margin: "5px 0 0", fontSize: 14, fontWeight: 600, lineHeight: 1.35 }}>{section.headline}</h3>
             ) : null}
@@ -799,7 +799,7 @@ function NewsletterDialog({ newsletter, startConfirmingDelete, busy, error, home
           style={{ display: "flex", flexDirection: "column", minHeight: 0, flex: "1 1 auto" }}
         >
           <DialogHeader style={{ flexShrink: 0 }}>
-            <DialogTitle style={{ fontFamily: "var(--font-serif)", fontSize: 20, fontWeight: 400, color: "var(--text)" }}>
+            <DialogTitle style={{ fontFamily: "var(--font-display)", fontSize: 20, fontWeight: 600, letterSpacing: "-0.01em", color: "var(--text)" }}>
               {newsletter ? t("newsletters.editTitle") : t("newsletters.new")}
             </DialogTitle>
             <DialogDescription style={{ fontSize: 13, lineHeight: 1.5, color: "var(--text-muted)" }}>

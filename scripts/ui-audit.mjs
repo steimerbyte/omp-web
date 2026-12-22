@@ -57,7 +57,7 @@ import { zhCNLocale } from "../lib/i18n/messages/zh-CN.ts";
 
 /**
  * Beschriftungen des Nav-Grid-Triggers in jeder ausgelieferten Sprache.
- * Atelier v2 (Entscheidung A) setzt ihn als erstes interaktives Element an
+ * Die Noctalia-Shell setzt ihn als erstes interaktives Element an
  * die linke Ecke der obersten Topbar-Zeile; welche Sprache gerade gilt,
  * haengt am Browser, also wird gegen alle geprueft statt gegen eine geratene.
  */
@@ -716,7 +716,7 @@ async function auditState(page, viewport, state, baseUrl, projects) {
   // Die Erreichbarkeit sagt nichts ueber die *Reihenfolge*: ein `order: -1`
   // an einem Geschwister schiebt den vordersten Knopf aus der Ecke, waehrend
   // sein eigener Hit-Test weiter stimmt (gemessen: der CPU/RAM-Badge nahm auf
-  // dem Telefon den ersten Platz ein). Atelier v2 (Entscheidung A) legt den
+  // dem Telefon den ersten Platz ein). Die Noctalia-Shell legt den
   // Nav-Grid-Trigger als linkestes Element in die oberste Zeile an die linke
   // Bar-Kante; direkt daneben steht der eigene Sidebar-Trigger. Der Stats-Badge
   // kann in Zeile 2 ebenfalls `left=0` haben, deshalb wird die oberste Zeile

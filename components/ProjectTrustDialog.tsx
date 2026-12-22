@@ -130,11 +130,11 @@ export function ProjectTrustDialog({
         */}
         <DialogOverlay
           className={NO_BACKDROP_BLUR}
-          style={{ zIndex: TRUST_Z_INDEX, background: "rgba(0,0,0,0.4)" }}
+          style={{ zIndex: TRUST_Z_INDEX, background: "var(--scrim)" }}
         />
         <DialogPrimitive.Content
           data-slot="dialog-content"
-          className="os-corner-ticks fixed top-1/2 left-1/2 z-50 flex w-auto max-w-none -translate-x-1/2 -translate-y-1/2 gap-0 rounded-none p-0 outline-none ring-0 sm:max-w-none"
+          className="fixed top-1/2 left-1/2 z-50 flex w-auto max-w-none -translate-x-1/2 -translate-y-1/2 gap-0 p-0 outline-none ring-0 sm:max-w-none"
           style={{
             zIndex: TRUST_Z_INDEX,
             flexDirection: "column",
@@ -142,9 +142,9 @@ export function ProjectTrustDialog({
             maxWidth: "calc(100vw - 32px)",
             overflow: "hidden",
             border: "1px solid var(--border)",
-            borderRadius: 0,
+            borderRadius: "var(--radius-panel)",
             background: "var(--bg-panel)",
-            boxShadow: "0 12px 32px -12px #000c",
+            boxShadow: "var(--shadow-2)",
           }}
           onEscapeKeyDown={blockWhileBusy}
           onPointerDownOutside={blockWhileBusy}
@@ -199,7 +199,7 @@ export function ProjectTrustDialog({
                   marginTop: 10,
                   padding: "8px 10px",
                   border: "1px solid var(--border)",
-                  borderRadius: 0,
+                  borderRadius: "var(--radius-control)",
                   background: "var(--tool-bg)",
                   color: "var(--text)",
                   fontFamily: "var(--font-mono)",
@@ -233,7 +233,7 @@ export function ProjectTrustDialog({
                 minHeight: isMobile ? 44 : 32,
                 padding: "0 12px",
                 border: "1px solid var(--border)",
-                borderRadius: 0,
+                borderRadius: "var(--radius-control)",
                 background: "transparent",
                 color: "var(--text-muted)",
                 cursor: busy ? "not-allowed" : "pointer",
@@ -251,11 +251,7 @@ export function ProjectTrustDialog({
                 minHeight: isMobile ? 44 : 32,
                 padding: "0 16px",
                 border: "none",
-                borderRadius: 0,
-                // Inline, damit der Hover der Utility die weisse Platte nicht
-                // auf --bg-selected umstellt (Text wuerde sonst unlesbar).
-                background: "var(--text)",
-                color: "var(--bg)",
+                borderRadius: 999,
                 cursor: busy ? "wait" : "pointer",
                 opacity: busy ? 0.7 : 1,
                 fontSize: 12,

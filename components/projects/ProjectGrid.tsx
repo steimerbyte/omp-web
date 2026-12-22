@@ -87,7 +87,7 @@ export function ProjectGrid({
   if (projects.length === 0) {
     return (
       <div
-        className="atelier-card"
+        className="omp-card"
         style={{
           display: "flex",
           flexDirection: "column",
@@ -103,9 +103,10 @@ export function ProjectGrid({
       >
         <div
           style={{
-            fontFamily: "var(--font-serif)",
+            fontFamily: "var(--font-display)",
             fontSize: 22,
-            fontWeight: 500,
+            fontWeight: 600,
+            letterSpacing: "-0.01em",
             lineHeight: 1.2,
             color: "var(--text)",
           }}

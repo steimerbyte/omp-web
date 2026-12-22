@@ -218,7 +218,7 @@ const inputStyle = {
   padding: "6px 9px",
   background: "var(--bg)",
   border: "1px solid var(--border)",
-  borderRadius: 0,
+  borderRadius: "var(--radius-control)",
   boxShadow: "inset 0 1px 2px color-mix(in srgb, var(--text) 6%, transparent)",
   color: "var(--text)",
   fontFamily: "var(--font-mono)",
@@ -447,7 +447,7 @@ function ProviderDetail({ name, provider, onChange, onRename, onDelete, onAddMod
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
          <SectionTitle>{t("i18n.provider")}</SectionTitle>
         <button onClick={onDelete}
-          style={{ padding: "3px 8px", background: "none", border: "1px solid color-mix(in srgb, var(--danger) 30%, transparent)", borderRadius: 0, color: "var(--danger)", cursor: "pointer", fontSize: 11 }}>
+          style={{ padding: "3px 8px", background: "none", border: "1px solid color-mix(in srgb, var(--danger) 30%, transparent)", borderRadius: "var(--radius-control)", color: "var(--danger)", cursor: "pointer", fontSize: 11 }}>
            {t("i18n.delete")}
         </button>
       </div>
@@ -455,8 +455,8 @@ function ProviderDetail({ name, provider, onChange, onRename, onDelete, onAddMod
        <Field label={t("i18n.providerName")}>
         <TextInput value={editingName} onChange={setEditingName} placeholder="provider-name" mono />
         {editingName !== name && editingName.trim() && (
-          <button onClick={() => onRename(editingName.trim())}
-            style={{ marginTop: 4, padding: "3px 10px", background: "var(--text)", border: "none", borderRadius: 0, color: "var(--bg)", cursor: "pointer", fontSize: 11, alignSelf: "flex-start" }}>
+          <button onClick={() => onRename(editingName.trim())} className="os-btn-primary"
+            style={{ marginTop: 4, height: "auto", padding: "3px 10px", fontSize: 11, alignSelf: "flex-start" }}>
              {t("i18n.rename")}
           </button>
         )}
@@ -495,7 +495,7 @@ function ProviderDetail({ name, provider, onChange, onRename, onDelete, onAddMod
             onClick={handleDiscoverModels}
             disabled={!provider.baseUrl?.trim() || discoveryState.phase === "loading"}
             style={{
-              alignSelf: "flex-start", height: 30, padding: "0 12px", border: "1px solid var(--border)", borderRadius: 0,
+              alignSelf: "flex-start", height: 30, padding: "0 12px", border: "1px solid var(--border)", borderRadius: "var(--radius-control)",
               background: "var(--bg-panel)", color: !provider.baseUrl?.trim() || discoveryState.phase === "loading" ? "var(--text-dim)" : "var(--text-muted)",
               cursor: !provider.baseUrl?.trim() || discoveryState.phase === "loading" ? "not-allowed" : "pointer", fontSize: 11,
             }}
@@ -505,7 +505,7 @@ function ProviderDetail({ name, provider, onChange, onRename, onDelete, onAddMod
         )}
 
         {discoveryState.phase === "error" && (
-          <div style={{ padding: "7px 9px", border: "1px solid color-mix(in srgb, var(--danger) 30%, transparent)", borderRadius: 0, color: "var(--danger)", fontSize: 11, lineHeight: 1.4 }}>
+          <div style={{ padding: "7px 9px", border: "1px solid color-mix(in srgb, var(--danger) 30%, transparent)", borderRadius: "var(--radius-control)", color: "var(--danger)", fontSize: 11, lineHeight: 1.4 }}>
             {discoveryState.message}
           </div>
         )}
@@ -520,7 +520,7 @@ function ProviderDetail({ name, provider, onChange, onRename, onDelete, onAddMod
               style={{ ...inputStyle, width: "100%", minWidth: 0 }}
             />
 
-            <div style={{ maxHeight: 220, overflowY: "auto", border: "1px solid var(--border)", borderRadius: 0, background: "var(--bg-panel)" }}>
+            <div style={{ maxHeight: 220, overflowY: "auto", border: "1px solid var(--border)", borderRadius: "var(--radius-panel)", background: "var(--bg-panel)" }}>
               <label
                 className="max-sm:min-h-[44px]"
                 style={{
@@ -581,7 +581,8 @@ function ProviderDetail({ name, provider, onChange, onRename, onDelete, onAddMod
               <button
                 onClick={addSelectedModels}
                 disabled={selectedCount === 0}
-                style={{ height: 28, padding: "0 11px", background: selectedCount ? "var(--text)" : "var(--bg)", color: selectedCount ? "var(--bg)" : "var(--text-dim)", border: "1px solid " + (selectedCount ? "var(--text)" : "var(--border)"), cursor: selectedCount ? "pointer" : "not-allowed", fontSize: 11, fontWeight: 600, whiteSpace: "nowrap" }}>
+                className="os-btn-primary"
+                style={{ height: 28, padding: "0 11px", fontSize: 11, fontWeight: 600, whiteSpace: "nowrap" }}>
                 {selectedCount
                   ? t("models.discoveryAddSelectedCount", { count: selectedCount })
                   : t("models.discoveryAddSelected")}
@@ -670,7 +671,7 @@ function ThinkingLevelMapEditor({
               flexWrap: "wrap",
               gap: isMobile ? 6 : 8,
               padding: "5px 4px",
-              borderRadius: 0,
+              borderRadius: "var(--radius-control)",
               background: "transparent",
               border: "1px solid transparent",
             }}
@@ -689,7 +690,7 @@ function ThinkingLevelMapEditor({
             </div>
 
             {/* Default + Disabled buttons */}
-            <div style={{ display: "flex", borderRadius: 0, border: "1px solid var(--border)", overflow: "hidden", flexShrink: 0 }}>
+            <div style={{ display: "flex", borderRadius: "var(--radius-control)", border: "1px solid var(--border)", overflow: "hidden", flexShrink: 0 }}>
               <button
                 onClick={() => setLevel(level, "omit")}
                 style={{ ...btnBase, ...(state === "omit" ? btnActive : {}) }}
@@ -705,7 +706,7 @@ function ThinkingLevelMapEditor({
             </div>
 
             {/* Custom button + input fused */}
-            <div style={{ display: "flex", borderRadius: 0, border: `1px solid ${state === "string" ? "var(--accent)" : "var(--border)"}`, overflow: "hidden", transition: "border-color var(--duration-hover) var(--ease-standard)" }}>
+            <div style={{ display: "flex", borderRadius: "var(--radius-control)", border: `1px solid ${state === "string" ? "var(--accent)" : "var(--border)"}`, overflow: "hidden", transition: "border-color var(--duration-hover) var(--ease-standard)" }}>
               <button
                 onClick={() => setLevel(level, strVal || level)}
                 style={{ ...btnBase, ...(state === "string" ? btnActive : {}), borderRight: "1px solid var(--border)", flexShrink: 0 }}
@@ -794,7 +795,7 @@ function HeaderListEditor({ headers, onChange }: {
     padding: "6px 9px",
     background: "none",
     border: "1px solid color-mix(in srgb, var(--danger) 30%, transparent)",
-    borderRadius: 0,
+    borderRadius: "var(--radius-control)",
     color: "var(--danger)",
     cursor: "pointer",
     fontSize: 11,
@@ -815,7 +816,7 @@ function HeaderListEditor({ headers, onChange }: {
         ...current,
         { id: nextRowIdRef.current++, name: "", value: "" },
       ])}
-        style={{ padding: "5px 9px", background: "none", border: "1px solid var(--border)", borderRadius: 0, color: "var(--text-muted)", cursor: "pointer", fontSize: 11, display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 5, alignSelf: "flex-start" }}>
+        style={{ padding: "5px 9px", background: "none", border: "1px solid var(--border)", borderRadius: "var(--radius-control)", color: "var(--text-muted)", cursor: "pointer", fontSize: 11, display: "inline-flex", alignItems: "center", justifyContent: "center", gap: 5, alignSelf: "flex-start" }}>
         + Add header
       </button>
     </div>
@@ -1031,7 +1032,7 @@ function ModelDetail({
                 minHeight: isMobile ? 32 : 24,
                 padding: "0 8px",
                 border: `1px solid ${testState.phase === "error" ? "color-mix(in srgb, var(--danger) 35%, transparent)" : testState.phase === "success" ? "color-mix(in srgb, var(--success) 35%, transparent)" : "var(--border)"}`,
-                borderRadius: 0,
+                borderRadius: 999,
                 background: testState.phase === "error" ? "color-mix(in srgb, var(--danger) 12%, transparent)" : testState.phase === "success" ? "color-mix(in srgb, var(--success) 12%, transparent)" : "var(--bg-subtle)",
                 color: "var(--text)",
                 fontSize: 11,
@@ -1055,7 +1056,7 @@ function ModelDetail({
               padding: "0 8px",
               background: testState.phase === "success" ? "var(--success)" : "none",
               border: `1px solid ${testState.phase === "success" ? "var(--success)" : "var(--border)"}`,
-              borderRadius: 0,
+              borderRadius: "var(--radius-control)",
               color: testState.phase === "success" ? "var(--accent-fg, var(--bg))" : (!model.id.trim() || testState.phase === "testing") ? "var(--text-dim)" : "var(--text-muted)",
               cursor: (!model.id.trim() || testState.phase === "testing") ? "not-allowed" : "pointer",
               fontSize: 11,
@@ -1074,7 +1075,7 @@ function ModelDetail({
              {testState.phase === "testing" ? t("i18n.checking") : testState.phase === "success" ? t("common.ok") : t("i18n.test")}
           </button>
           <button onClick={onDelete}
-            style={{ height: isMobile ? 44 : 24, padding: "0 8px", background: "none", border: "1px solid color-mix(in srgb, var(--danger) 30%, transparent)", borderRadius: 0, color: "var(--danger)", cursor: "pointer", fontSize: 11, boxSizing: "border-box" }}>
+            style={{ height: isMobile ? 44 : 24, padding: "0 8px", background: "none", border: "1px solid color-mix(in srgb, var(--danger) 30%, transparent)", borderRadius: "var(--radius-control)", color: "var(--danger)", cursor: "pointer", fontSize: 11, boxSizing: "border-box" }}>
              {t("i18n.remove")}
           </button>
         </div>
@@ -1091,7 +1092,7 @@ function ModelDetail({
             onClick={() => void handleCatalogFill()}
             disabled={!model.id.trim() || catalogState.phase === "loading"}
             style={{
-              height: isMobile ? 44 : 28, padding: "0 10px", border: "1px solid var(--border)", borderRadius: 0,
+              height: isMobile ? 44 : 28, padding: "0 10px", border: "1px solid var(--border)", borderRadius: "var(--radius-control)",
               background: "var(--bg-panel)",
               color: !model.id.trim() || catalogState.phase === "loading" ? "var(--text-dim)" : "var(--text-muted)",
               cursor: !model.id.trim() || catalogState.phase === "loading" ? "not-allowed" : "pointer",
@@ -1172,7 +1173,7 @@ function ModelDetail({
               {model.thinkingLevelMap && (
                 <button
                   onClick={() => set("thinkingLevelMap", undefined)}
-                  style={{ fontSize: 10, padding: "2px 7px", background: "none", border: "1px solid var(--border)", borderRadius: 0, color: "var(--text-dim)", cursor: "pointer" }}
+                  style={{ fontSize: 10, padding: "2px 7px", background: "none", border: "1px solid var(--border)", borderRadius: "var(--radius-control)", color: "var(--text-dim)", cursor: "pointer" }}
                 >
                   clear all
                 </button>
@@ -1369,7 +1370,7 @@ function OAuthDetail({ provider, onRefresh }: { provider: OAuthProvider; onRefre
                 <button
                   key={option.id}
                   onClick={() => submitSelection(loginState.token, option.id)}
-                  style={{ padding: "6px 9px", background: "var(--bg)", border: "1px solid var(--border)", borderRadius: 0, color: "var(--text)", cursor: "pointer", fontSize: 12, textAlign: "left" }}
+                  style={{ padding: "6px 9px", background: "var(--bg)", border: "1px solid var(--border)", borderRadius: "var(--radius-control)", color: "var(--text)", cursor: "pointer", fontSize: 12, textAlign: "left" }}
                 >
                   {option.label}
                 </button>
@@ -1400,12 +1401,13 @@ function OAuthDetail({ provider, onRefresh }: { provider: OAuthProvider; onRefre
                 onChange={(e) => setInputValue(e.target.value)}
                 onKeyDown={(e) => { if (e.key === "Enter") submitCode(loginState.token, inputValue); }}
                 placeholder={loginState.phase === "auth" ? "http://localhost:1455/auth/callback?code=…" : (loginState.placeholder ?? "Enter value…")}
-                style={{ flex: 1, padding: "6px 9px", background: "var(--bg)", border: "1px solid var(--border)", borderRadius: 0, color: "var(--text)", fontSize: 12, outline: "none", fontFamily: "var(--font-mono)", boxSizing: "border-box" }}
+                style={{ flex: 1, padding: "6px 9px", background: "var(--bg)", border: "1px solid var(--border)", borderRadius: "var(--radius-control)", color: "var(--text)", fontSize: 12, outline: "none", fontFamily: "var(--font-mono)", boxSizing: "border-box" }}
               />
               <button
                 onClick={() => submitCode(loginState.token, inputValue)}
                 disabled={!inputValue.trim()}
-                style={{ padding: "6px 12px", background: inputValue.trim() ? "var(--text)" : "var(--bg)", border: "1px solid " + (inputValue.trim() ? "var(--text)" : "var(--border)"), borderRadius: 0, color: inputValue.trim() ? "var(--bg)" : "var(--text-dim)", cursor: inputValue.trim() ? "pointer" : "not-allowed", fontSize: 12, fontWeight: 600, flexShrink: 0 }}>
+                className="os-btn-primary"
+                style={{ height: "auto", padding: "6px 12px", fontSize: 12, fontWeight: 600, flexShrink: 0 }}>
                  {t("i18n.submit")}
               </button>
             </div>
@@ -1416,7 +1418,7 @@ function OAuthDetail({ provider, onRefresh }: { provider: OAuthProvider; onRefre
             <p style={{ margin: 0, fontSize: 12, color: "var(--text-muted)", lineHeight: 1.5 }}>
               Open the verification page and enter this code:
             </p>
-            <div style={{ padding: "8px 10px", background: "var(--bg)", border: "1px solid var(--border)", borderRadius: 0, color: "var(--text)", fontSize: 16, fontWeight: 700, fontFamily: "var(--font-mono)", letterSpacing: 0 }}>
+            <div style={{ padding: "8px 10px", background: "var(--bg)", border: "1px solid var(--border)", borderRadius: "var(--radius-control)", color: "var(--text)", fontSize: 16, fontWeight: 700, fontFamily: "var(--font-mono)", letterSpacing: 0 }}>
               {loginState.userCode}
             </div>
             <p style={{ margin: 0, fontSize: 11, color: "var(--text-dim)", lineHeight: 1.5 }}>
@@ -1443,7 +1445,7 @@ function OAuthDetail({ provider, onRefresh }: { provider: OAuthProvider; onRefre
         {isWorking ? (
           <button
             onClick={() => { eventSourceRef.current?.close(); setLoginState({ phase: "idle" }); }}
-            style={{ padding: "5px 12px", background: "none", border: "1px solid var(--border)", borderRadius: 0, color: "var(--text-muted)", cursor: "pointer", fontSize: 12 }}
+            style={{ padding: "5px 12px", background: "none", border: "1px solid var(--border)", borderRadius: "var(--radius-control)", color: "var(--text-muted)", cursor: "pointer", fontSize: 12 }}
           >
              {t("i18n.cancel")}
           </button>
@@ -1451,14 +1453,15 @@ function OAuthDetail({ provider, onRefresh }: { provider: OAuthProvider; onRefre
           <>
             <button
               onClick={handleLogin}
-              style={{ padding: "5px 14px", background: "var(--text)", border: "1px solid var(--text)", borderRadius: 0, color: "var(--bg)", cursor: "pointer", fontSize: 12, fontWeight: 600 }}
+              className="os-btn-primary"
+              style={{ height: "auto", padding: "5px 14px", fontSize: 12, fontWeight: 600 }}
             >
                {provider.loggedIn ? t("i18n.relogin") : t("i18n.login")}
             </button>
             {provider.loggedIn && (
               <button
                 onClick={handleLogout}
-                style={{ padding: "5px 12px", background: "none", border: "1px solid color-mix(in srgb, var(--danger) 30%, transparent)", borderRadius: 0, color: "var(--danger)", cursor: "pointer", fontSize: 12 }}
+                style={{ padding: "5px 12px", background: "none", border: "1px solid color-mix(in srgb, var(--danger) 30%, transparent)", borderRadius: "var(--radius-control)", color: "var(--danger)", cursor: "pointer", fontSize: 12 }}
               >
                  {t("i18n.disconnect")}
               </button>
@@ -1562,14 +1565,16 @@ function ApiKeyDetail({ provider, onRefresh }: { provider: ApiKeyProvider; onRef
           <button
             onClick={handleSave}
             disabled={saving || !apiKey.trim() || savedOk}
+            className="os-btn-primary"
             style={{
+              height: "auto",
               padding: "6px 12px",
-              background: savedOk ? "var(--accent)" : apiKey.trim() ? "var(--text)" : "var(--bg)",
-              border: `1px solid ${savedOk ? "var(--accent)" : apiKey.trim() ? "var(--text)" : "var(--border)"}`, borderRadius: 0,
-              color: savedOk ? "var(--accent-fg)" : apiKey.trim() ? "var(--bg)" : "var(--text-dim)",
-              cursor: (saving || !apiKey.trim() || savedOk) ? "not-allowed" : "pointer",
               fontSize: 12, fontWeight: 600, flexShrink: 0,
               display: "flex", alignItems: "center", gap: 5,
+              background: savedOk ? "var(--success)" : undefined,
+              color: savedOk ? "var(--bg)" : undefined,
+              borderColor: savedOk ? "var(--success)" : undefined,
+              opacity: savedOk ? 1 : undefined,
             }}
           >
             {savedOk && (
@@ -1591,7 +1596,7 @@ function ApiKeyDetail({ provider, onRefresh }: { provider: ApiKeyProvider; onRef
           style={{
             alignSelf: "flex-start", padding: "5px 12px",
             background: "none", border: "1px solid color-mix(in srgb, var(--danger) 30%, transparent)",
-            borderRadius: 0, color: "var(--danger)",
+            borderRadius: "var(--radius-control)", color: "var(--danger)",
             cursor: removing ? "not-allowed" : "pointer", fontSize: 12,
           }}
         >
@@ -1621,7 +1626,7 @@ function ProviderIcon({ id, size }: { id: string; size: number }) {
           width: size,
           height: size,
           border: "1px solid var(--border)",
-          borderRadius: 0,
+          borderRadius: "50%",
           color: "var(--text-dim)",
           display: "inline-flex",
           alignItems: "center",
@@ -1676,7 +1681,7 @@ function AddProviderPicker({
     padding: "10px 12px",
     background: "var(--bg-panel)",
     border: "1px solid var(--border)",
-    borderRadius: 0,
+    borderRadius: "var(--radius-panel)",
     boxSizing: "border-box",
     cursor: "pointer",
     minWidth: 0,
@@ -1692,7 +1697,7 @@ function AddProviderPicker({
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       transition={{ duration: DURATION_ENTER, ease: EASE_STANDARD }}
-      style={{ position: "fixed", inset: 0, zIndex: 1100, background: "rgba(0,0,0,0.4)", display: "flex", alignItems: "center", justifyContent: "center" }}
+      style={{ position: "fixed", inset: 0, zIndex: 1100, background: "var(--scrim)", display: "flex", alignItems: "center", justifyContent: "center" }}
       onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
     >
       <motion.div
@@ -1735,7 +1740,7 @@ function AddProviderPicker({
                     <div style={{ fontSize: 12, fontWeight: 600, color: "var(--text)", lineHeight: 1.3, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>OpenAI / Anthropic compatible</div>
                      <div style={{ fontSize: 10, color: "var(--text-dim)", marginTop: 2 }}>{t("i18n.customEndpoint")}</div>
                   </div>
-                  <span style={{ width: 26, height: 26, borderRadius: 0, background: "var(--bg-hover)", border: "1px dashed var(--border)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+                  <span style={{ width: 26, height: 26, borderRadius: "var(--radius-control)", background: "var(--bg-hover)", border: "1px dashed var(--border)", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
                     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ color: "var(--text-dim)" }}>
                       <line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" />
                     </svg>
@@ -2124,7 +2129,6 @@ export function ModelsProviderPanel({
     borderRadius: "var(--radius-control)",
     cursor: "pointer",
     background: active ? "var(--accent-soft)" : "none",
-    boxShadow: active ? "inset 3px 0 0 var(--accent)" : "none",
     color: active ? "var(--accent-text)" : "var(--text)",
     ...extra,
   });
@@ -2242,7 +2246,7 @@ export function ModelsProviderPanel({
                     {m.id || t("i18n.newModel")}
                   </span>
                   {m.reasoning && (
-                    <span style={{ fontSize: 9, padding: "1px 4px", background: "color-mix(in srgb, var(--violet) 12%, transparent)", color: "var(--violet)", borderRadius: 3, flexShrink: 0 }}>T</span>
+                    <span style={{ fontSize: 9, padding: "1px 4px", background: "color-mix(in srgb, var(--violet) 12%, transparent)", color: "var(--violet)", borderRadius: 999, flexShrink: 0 }}>T</span>
                   )}
                 </div>
               );
@@ -2421,7 +2425,7 @@ export function ModelsConfig({ cwd, onClose, onModelsChanged }: { cwd?: string |
   const controller = useModelsConfigController({ cwd, onModelsChanged });
   return (
     <>
-      <div style={{ position: "fixed", inset: 0, width: "100%", height: "100%", zIndex: 1000, background: "rgba(0,0,0,0.35)", display: "flex", alignItems: "center", justifyContent: "center" }}
+      <div style={{ position: "fixed", inset: 0, width: "100%", height: "100%", zIndex: 1000, background: "var(--scrim)", display: "flex", alignItems: "center", justifyContent: "center" }}
         onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}>
         <div style={{ width: isMobile ? "calc(100vw - 16px)" : 860, maxWidth: "calc(100vw - 16px)", height: isMobile ? "calc(100dvh - 16px)" : "78vh", maxHeight: "calc(100dvh - 16px)", background: "var(--bg-panel)", border: "1px solid var(--border)", borderRadius: "var(--radius-panel)", display: "flex", flexDirection: "column", overflow: "hidden" }}>
 

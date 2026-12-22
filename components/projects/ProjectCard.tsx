@@ -20,7 +20,7 @@ type Translate = (key: string, params?: TranslationParams) => string;
 export const PROJECT_CARD_HEIGHT = 232;
 
 /**
- * One project card as Atelier paper: priority chip and status line, serif
+ * One project card in Noctalia Shell: priority chip and status line, display
  * name, branch, three metrics, path and footer.
  *
  * Priority and status stay two separate signals. Priority names the category
@@ -104,7 +104,7 @@ export function ProjectCard({
           minHeight: PROJECT_CARD_HEIGHT,
         } as React.CSSProperties
       }
-      className="omp-project-card atelier-card"
+      className="omp-project-card omp-card"
     >
       <div style={{ display: "flex", alignItems: "center", gap: 8, minHeight: 22, minWidth: 0 }}>
         <span
@@ -117,7 +117,7 @@ export function ProjectCard({
             padding: "2px 8px 2px 6px",
             border: "1px solid var(--border-strong)",
             borderLeft: `3px solid ${priorityColor}`,
-            borderRadius: 4,
+            borderRadius: "var(--radius-control)",
             background: "var(--bg-subtle)",
             fontFamily: "var(--font-mono)",
             fontSize: 11,
@@ -178,9 +178,9 @@ export function ProjectCard({
           minWidth: 0,
           maxWidth: "100%",
           textAlign: "left",
-          fontFamily: "var(--font-serif)",
+          fontFamily: "var(--font-display)",
           fontSize: 21,
-          fontWeight: 500,
+          fontWeight: 600,
           lineHeight: 1.2,
           letterSpacing: "-0.01em",
           color: "var(--text)",

@@ -667,7 +667,7 @@ test("onChangesSummaryChange: Ladezustand, modified/added aus Status-Kinds, Fehl
   assert.deepEqual(errors.at(-1), { status: "error", count: 0, modified: 0, added: 0 });
 });
 
-test("Zeilenmetriken: 24/44 visuell, 44er-Trefferflaeche und 3-px-Auswahlkante", async () => {
+test("Zeilenmetriken: 24/44 visuell, 44er-Trefferflaeche und tonale Auswahl", async () => {
   const container = await mount();
   const notes = rowByName("notes.txt");
   assert.ok(notes, "die Zeile notes.txt fehlt");
@@ -681,7 +681,8 @@ test("Zeilenmetriken: 24/44 visuell, 44er-Trefferflaeche und 3-px-Auswahlkante",
   await act(async () => { invokeTreeSelect(["/work/notes.txt"]); });
   const selected = container.querySelector('[role="treeitem"][data-selected="true"]');
   assert.ok(selected, "die markierte Zeile fehlt");
-  assert.equal(selected.style.borderLeft, "3px solid var(--accent)", "die Auswahlkante ist 3 px --accent");
+  assert.equal(selected.style.borderLeft, "", "die Auswahl traegt keine linke Akzentkante mehr");
   assert.equal(selected.style.background, "var(--accent-soft)");
+  assert.equal(selected.style.borderRadius, "var(--radius-control)");
 
 });

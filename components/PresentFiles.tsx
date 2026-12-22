@@ -65,7 +65,7 @@ function PresentItemCard({ item, t }: { item: PresentItem; t: Translate }) {
       data-present-item={item.abs}
       style={{
         border: "1px solid var(--border)",
-        borderRadius: 0,
+        borderRadius: "var(--radius-panel)",
         overflow: "hidden",
         background: "var(--bg-panel)",
       }}
@@ -186,7 +186,7 @@ const linkStyle: React.CSSProperties = {
   textTransform: "uppercase",
   fontFamily: "var(--font-mono)",
   padding: "2px 8px",
-  borderRadius: 0,
+  borderRadius: "var(--radius-control)",
   border: "1px solid var(--border)",
   color: "var(--text-muted)",
   textDecoration: "none",

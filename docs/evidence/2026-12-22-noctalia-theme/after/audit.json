@@ -1,0 +1,5605 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-22T07:22:29.894Z",
+  "ok": true,
+  "url": "http://127.0.0.1:30143",
+  "shotsDir": "/tmp/omp-web-noctalia-theme/shots",
+  "auditPath": "/tmp/omp-web-noctalia-theme/qa/audit.json",
+  "seeds": {
+    "home": "/tmp/omp-web-noctalia-theme/qa-home",
+    "agentDir": "/tmp/omp-web-noctalia-theme/qa-home/.omp/agent",
+    "secretsFile": "/tmp/omp-web-noctalia-theme/qa-home/secrets.env",
+    "passwordSource": "secrets-file:/tmp/omp-web-noctalia-theme/qa-home/secrets.env",
+    "projects": [
+      {
+        "root": "/home/steimerbyte/workspace",
+        "displayName": "workspace",
+        "priority": "now",
+        "status": "green"
+      },
+      {
+        "root": "/home/steimerbyte/workspace/smart-hyprland-monitors",
+        "displayName": "smart-hyprland-monitors",
+        "note": "smhd substitute: /home/steimerbyte/workspace/smhd does not exist",
+        "priority": "now",
+        "status": "green"
+      }
+    ],
+    "sessions": {
+      "chatSessionId": "11111111-1111-4111-8111-111111111111",
+      "workspaceIds": [
+        "11111111-1111-4111-8111-111111111111",
+        "22222222-2222-4222-8222-222222222222",
+        "33333333-3333-4333-8333-333333333333"
+      ],
+      "smartHyprlandMonitorsIds": [
+        "44444444-4444-4444-8444-444444444444",
+        "55555555-5555-4555-8555-555555555555",
+        "66666666-6666-4666-8666-666666666666"
+      ]
+    },
+    "calendarEvents": 5
+  },
+  "expected": {
+    "tokens": {
+      "light": {
+        "bg": "#FFF9EE",
+        "accent": "#6E5D0E"
+      },
+      "dark": {
+        "bg": "#16130B",
+        "accent": "#DCC66E"
+      }
+    },
+    "views": [
+      "sidebar",
+      "projects",
+      "chat",
+      "calendar",
+      "settings"
+    ],
+    "viewports": [
+      {
+        "name": "desktop",
+        "width": 1440,
+        "height": 900
+      },
+      {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      }
+    ],
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "bodyFontFirst": "Inter",
+    "loginTitleFontFirst": "Inter",
+    "sidebarProjectNames": [
+      "workspace",
+      "smart-hyprland-monitors"
+    ],
+    "activeRowLeftAccentBracket": false,
+    "calendarWaferContract": "[data-cal-today] + .cal-wafer visible (data-cal-wafer=\"visible\")"
+  },
+  "browser": {
+    "playwrightVersion": "1.65.1",
+    "engine": "chromium",
+    "executablePath": "/tmp/omp-web-noctalia-theme/pw-browsers/chromium-1255/chrome-linux64/chrome",
+    "playwrightDefaultExecutablePath": "/home/steimerbyte/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome",
+    "candidates": [
+      "/tmp/omp-web-noctalia-theme/pw-browsers/chromium-1255/chrome-linux64/chrome",
+      "/home/steimerbyte/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome",
+      "/usr/bin/chromium",
+      "/usr/bin/chromium-browser",
+      "/usr/bin/google-chrome",
+      "/usr/bin/google-chrome-stable",
+      "/opt/google/chrome/chrome",
+      "/snap/bin/chromium",
+      "/usr/bin/microsoft-edge"
+    ]
+  },
+  "loginFlow": {
+    "passwordSource": "secrets-file:/tmp/omp-web-noctalia-theme/qa-home/secrets.env",
+    "endpoint": "/api/web-access/login",
+    "username": "omp",
+    "attempts": [
+      {
+        "key": "1440-dark",
+        "mode": "locked-cookie-login",
+        "method": "POST",
+        "endpoint": "/api/web-access/login",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "key": "1440-light",
+        "mode": "locked-cookie-login",
+        "method": "POST",
+        "endpoint": "/api/web-access/login",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "key": "390-dark",
+        "mode": "locked-cookie-login",
+        "method": "POST",
+        "endpoint": "/api/web-access/login",
+        "status": 200,
+        "ok": true
+      },
+      {
+        "key": "390-light",
+        "mode": "locked-cookie-login",
+        "method": "POST",
+        "endpoint": "/api/web-access/login",
+        "status": 200,
+        "ok": true
+      }
+    ]
+  },
+  "states": [
+    {
+      "key": "1440-dark-login",
+      "view": "login",
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "screenshot": "/tmp/omp-web-noctalia-theme/shots/1440-dark-login.png",
+      "screenshotFile": "1440-dark-login.png",
+      "pageUrl": "http://127.0.0.1:30143/login",
+      "pageTitle": "omp-web",
+      "themeState": {
+        "modeAttr": "dark",
+        "hasDarkClass": true,
+        "colorScheme": null,
+        "paletteName": null
+      },
+      "tokens": {
+        "bgRaw": "#16130b",
+        "accentRaw": "#dcc66e",
+        "bgResolved": "rgb(22, 19, 11)",
+        "accentResolved": "rgb(220, 198, 110)",
+        "expectedBg": "#16130B",
+        "expectedAccent": "#DCC66E",
+        "expectedBgResolved": "rgb(22, 19, 11)",
+        "expectedAccentResolved": "rgb(220, 198, 110)",
+        "bgMatchesExpected": true,
+        "accentMatchesExpected": true
+      },
+      "documentOverflow": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "clientWidth": 1440,
+        "documentScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "rootWidth": 1440,
+        "overflowPx": 0,
+        "hasHorizontalOverflow": false
+      },
+      "bodyFontFamily": "Inter, \"Adwaita Sans\", \"Noto Sans\", system-ui, sans-serif",
+      "bodyFontFirst": "Inter",
+      "bodyFontStartsWithInter": true,
+      "sidebar": {
+        "present": false,
+        "visible": false,
+        "containerClass": null,
+        "projectRows": [],
+        "sessionIds": [],
+        "hasWorkspace": false,
+        "hasSmhdLiteral": false,
+        "hasSmhdRepoName": false,
+        "hasSmhd": false,
+        "textSample": ""
+      },
+      "activeRow": {
+        "available": false,
+        "hasAccentBracket": null,
+        "hasAnyVisibleLeftBorder": null,
+        "project": {
+          "available": false,
+          "selectedHead": null,
+          "selectedButton": null,
+          "section": null,
+          "hasAccentBracket": null,
+          "hasAnyVisibleLeftBorder": null
+        },
+        "session": {
+          "available": false,
+          "selectedRow": null,
+          "wrapper": null,
+          "hasAccentBracket": null,
+          "hasAnyVisibleLeftBorder": null
+        }
+      },
+      "activeRowHasAccentBracket": null,
+      "login": {
+        "isLoginView": true,
+        "pathname": "/login",
+        "titleText": "Willkommen zurück",
+        "titleFontFamily": "Inter, \"Adwaita Sans\", \"Noto Sans\", system-ui, sans-serif",
+        "titleFirstFamily": "Inter",
+        "titleUsesInter": true,
+        "passwordInputPresent": true
+      },
+      "loginTitleFontFamily": "Inter, \"Adwaita Sans\", \"Noto Sans\", system-ui, sans-serif",
+      "loginTitleFirstFamily": "Inter",
+      "loginTitleUsesInter": true,
+      "calendar": {
+        "present": false,
+        "todayPresent": false,
+        "todayVisible": false,
+        "waferPresent": false,
+        "waferLayerPresent": false,
+        "waferState": null,
+        "waferVisible": false,
+        "mode": null,
+        "todayRect": null,
+        "waferRect": null,
+        "centerDelta": null,
+        "todayText": null,
+        "eventTitlesFound": []
+      },
+      "projectCards": {
+        "present": false,
+        "count": 0,
+        "names": []
+      },
+      "chat": {
+        "markdownPresent": false,
+        "markdownCount": 0,
+        "hasMarker": false,
+        "hasUserQuestion": false,
+        "hasTable": false,
+        "hasCodeBlock": false,
+        "hasHeading": false
+      },
+      "settings": {
+        "dialogPresent": false,
+        "dialogVisible": false,
+        "inViewport": false,
+        "rect": null,
+        "titleText": null,
+        "dialogOverflow": null
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "loginFlow": {
+        "initialPageWasLogin": true,
+        "forcedLoginNavigation": false
+      }
+    },
+    {
+      "key": "1440-dark-sidebar",
+      "view": "sidebar",
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "screenshot": "/tmp/omp-web-noctalia-theme/shots/1440-dark-sidebar.png",
+      "screenshotFile": "1440-dark-sidebar.png",
+      "actionInfo": {
+        "sidebarMode": "desktop-fixed-open"
+      },
+      "pageUrl": "http://127.0.0.1:30143/?session=11111111-1111-4111-8111-111111111111",
+      "pageTitle": "workspace - omp-web",
+      "themeState": {
+        "modeAttr": "dark",
+        "hasDarkClass": true,
+        "colorScheme": "dark",
+        "paletteName": "titanium"
+      },
+      "tokens": {
+        "bgRaw": "#16130B",
+        "accentRaw": "#DCC66E",
+        "bgResolved": "rgb(22, 19, 11)",
+        "accentResolved": "rgb(220, 198, 110)",
+        "expectedBg": "#16130B",
+        "expectedAccent": "#DCC66E",
+        "expectedBgResolved": "rgb(22, 19, 11)",
+        "expectedAccentResolved": "rgb(220, 198, 110)",
+        "bgMatchesExpected": true,
+        "accentMatchesExpected": true
+      },
+      "documentOverflow": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "clientWidth": 1440,
+        "documentScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "rootWidth": 1440,
+        "overflowPx": 0,
+        "hasHorizontalOverflow": false
+      },
+      "bodyFontFamily": "Inter, \"Adwaita Sans\", \"Noto Sans\", system-ui, sans-serif",
+      "bodyFontFirst": "Inter",
+      "bodyFontStartsWithInter": true,
+      "sidebar": {
+        "present": true,
+        "visible": true,
+        "containerClass": "sidebar-container sidebar-open",
+        "projectRows": [
+          "/home/steimerbyte/workspace",
+          "/home/steimerbyte/workspace/smart-hyprland-monitors"
+        ],
+        "sessionIds": [
+          "11111111-1111-4111-8111-111111111111",
+          "22222222-2222-4222-8222-222222222222",
+          "33333333-3333-4333-8333-333333333333",
+          "44444444-4444-4444-8444-444444444444",
+          "55555555-5555-4555-8555-555555555555",
+          "66666666-6666-4666-8666-666666666666"
+        ],
+        "hasWorkspace": true,
+        "hasSmhdLiteral": false,
+        "hasSmhdRepoName": true,
+        "hasSmhd": true,
+        "textSample": "workspace/home/steimerbyte/workspaceSuchenCtrl+KChatsDateienBots0Noch kein BotProjekte2workspace3Noctalia QA Walkthrough10:00Sidebar-Redesign Notizen21. Dez.Release-Checkliste Dezember20. Dez.smart-hyprland-monitors3Monitor-Profile prüfen09:30Daemon-Logs vom 21.12.21. Dez.Hotplug-Regression19. Dez.Ziehen · Doppelklick = 64 %Datei-Explorer0home/steimerbyte/workspacehexmetrolist-linux-steimerbyteminimax-mcp-rsomp-meta-orchestrationomp-plugin-sqlite-memoryomp-web-steimerbyteorca-openscale-themeorca"
+      },
+      "activeRow": {
+        "available": true,
+        "hasAccentBracket": false,
+        "hasAnyVisibleLeftBorder": false,
+        "project": {
+          "available": true,
+          "selectedHead": {
+            "tag": "div",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "solid",
+            "borderLeftColor": "rgb(233, 226, 212)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgb(84, 70, 0)",
+            "borderRadius": "12px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(233, 226, 212)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": 78,
+              "y": 187,
+              "width": 308,
+              "height": 36
+            }
+          },
+          "selectedButton": {
+            "tag": "button",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "none",
+            "borderLeftColor": "rgb(233, 226, 212)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(233, 226, 212)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": 102,
+              "y": 187,
+              "width": 219,
+              "height": 36
+            }
+          },
+          "section": {
+            "tag": "section",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "solid",
+            "borderLeftColor": "rgb(233, 226, 212)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(233, 226, 212)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": 78,
+              "y": 186,
+              "width": 308,
+              "height": 37
+            }
+          },
+          "hasAccentBracket": false,
+          "hasAnyVisibleLeftBorder": false
+        },
+        "session": {
+          "available": true,
+          "selectedRow": {
+            "tag": "div",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "solid",
+            "borderLeftColor": "rgb(233, 226, 212)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgb(84, 70, 0)",
+            "borderRadius": "12px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(233, 226, 212)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": 90,
+              "y": 232,
+              "width": 296,
+              "height": 32
+            }
+          },
+          "wrapper": {
+            "tag": "div",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "solid",
+            "borderLeftColor": "rgb(233, 226, 212)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(233, 226, 212)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": 78,
+              "y": 232,
+              "width": 308,
+              "height": 32
+            }
+          },
+          "hasAccentBracket": false,
+          "hasAnyVisibleLeftBorder": false
+        }
+      },
+      "activeRowHasAccentBracket": false,
+      "login": {
+        "isLoginView": false,
+        "pathname": "/",
+        "titleText": null,
+        "titleFontFamily": null,
+        "titleFirstFamily": null,
+        "titleUsesInter": null,
+        "passwordInputPresent": false
+      },
+      "loginTitleFontFamily": null,
+      "loginTitleFirstFamily": null,
+      "loginTitleUsesInter": null,
+      "calendar": {
+        "present": false,
+        "todayPresent": false,
+        "todayVisible": false,
+        "waferPresent": false,
+        "waferLayerPresent": false,
+        "waferState": null,
+        "waferVisible": false,
+        "mode": null,
+        "todayRect": null,
+        "waferRect": null,
+        "centerDelta": null,
+        "todayText": null,
+        "eventTitlesFound": []
+      },
+      "projectCards": {
+        "present": false,
+        "count": 0,
+        "names": []
+      },
+      "chat": {
+        "markdownPresent": true,
+        "markdownCount": 2,
+        "hasMarker": true,
+        "hasUserQuestion": true,
+        "hasTable": true,
+        "hasCodeBlock": true,
+        "hasHeading": true
+      },
+      "settings": {
+        "dialogPresent": false,
+        "dialogVisible": false,
+        "inViewport": false,
+        "rect": null,
+        "titleText": null,
+        "dialogOverflow": null
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": []
+    },
+    {
+      "key": "1440-dark-projects",
+      "view": "projects",
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "screenshot": "/tmp/omp-web-noctalia-theme/shots/1440-dark-projects.png",
+      "screenshotFile": "1440-dark-projects.png",
+      "actionInfo": null,
+      "pageUrl": "http://127.0.0.1:30143/?view=projects",
+      "pageTitle": "omp-web",
+      "themeState": {
+        "modeAttr": "dark",
+        "hasDarkClass": true,
+        "colorScheme": "dark",
+        "paletteName": "titanium"
+      },
+      "tokens": {
+        "bgRaw": "#16130B",
+        "accentRaw": "#DCC66E",
+        "bgResolved": "rgb(22, 19, 11)",
+        "accentResolved": "rgb(220, 198, 110)",
+        "expectedBg": "#16130B",
+        "expectedAccent": "#DCC66E",
+        "expectedBgResolved": "rgb(22, 19, 11)",
+        "expectedAccentResolved": "rgb(220, 198, 110)",
+        "bgMatchesExpected": true,
+        "accentMatchesExpected": true
+      },
+      "documentOverflow": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "clientWidth": 1440,
+        "documentScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "rootWidth": 1440,
+        "overflowPx": 0,
+        "hasHorizontalOverflow": false
+      },
+      "bodyFontFamily": "Inter, \"Adwaita Sans\", \"Noto Sans\", system-ui, sans-serif",
+      "bodyFontFirst": "Inter",
+      "bodyFontStartsWithInter": true,
+      "sidebar": {
+        "present": true,
+        "visible": true,
+        "containerClass": "sidebar-container sidebar-open",
+        "projectRows": [
+          "/home/steimerbyte/workspace",
+          "/home/steimerbyte/workspace/smart-hyprland-monitors"
+        ],
+        "sessionIds": [
+          "11111111-1111-4111-8111-111111111111",
+          "22222222-2222-4222-8222-222222222222",
+          "33333333-3333-4333-8333-333333333333",
+          "44444444-4444-4444-8444-444444444444",
+          "55555555-5555-4555-8555-555555555555",
+          "66666666-6666-4666-8666-666666666666"
+        ],
+        "hasWorkspace": true,
+        "hasSmhdLiteral": false,
+        "hasSmhdRepoName": true,
+        "hasSmhd": true,
+        "textSample": "workspace/home/steimerbyte/workspaceSuchenCtrl+KChatsDateienBots0Noch kein BotProjekte2workspace3Noctalia QA Walkthrough10:00Sidebar-Redesign Notizen21. Dez.Release-Checkliste Dezember20. Dez.smart-hyprland-monitors3Monitor-Profile prüfen09:30Daemon-Logs vom 21.12.21. Dez.Hotplug-Regression19. Dez.Ziehen · Doppelklick = 64 %Datei-Explorer0home/steimerbyte/workspacehexmetrolist-linux-steimerbyteminimax-mcp-rsomp-meta-orchestrationomp-plugin-sqlite-memoryomp-web-steimerbyteorca-openscale-themeorca"
+      },
+      "activeRow": {
+        "available": true,
+        "hasAccentBracket": false,
+        "hasAnyVisibleLeftBorder": false,
+        "project": {
+          "available": true,
+          "selectedHead": {
+            "tag": "div",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "solid",
+            "borderLeftColor": "rgb(233, 226, 212)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgb(84, 70, 0)",
+            "borderRadius": "12px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(233, 226, 212)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": 78,
+              "y": 187,
+              "width": 308,
+              "height": 36
+            }
+          },
+          "selectedButton": {
+            "tag": "button",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "none",
+            "borderLeftColor": "rgb(233, 226, 212)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(233, 226, 212)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": 102,
+              "y": 187,
+              "width": 219,
+              "height": 36
+            }
+          },
+          "section": {
+            "tag": "section",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "solid",
+            "borderLeftColor": "rgb(233, 226, 212)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(233, 226, 212)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": 78,
+              "y": 186,
+              "width": 308,
+              "height": 37
+            }
+          },
+          "hasAccentBracket": false,
+          "hasAnyVisibleLeftBorder": false
+        },
+        "session": {
+          "available": false,
+          "selectedRow": null,
+          "wrapper": null,
+          "hasAccentBracket": null,
+          "hasAnyVisibleLeftBorder": null
+        }
+      },
+      "activeRowHasAccentBracket": false,
+      "login": {
+        "isLoginView": false,
+        "pathname": "/",
+        "titleText": null,
+        "titleFontFamily": null,
+        "titleFirstFamily": null,
+        "titleUsesInter": null,
+        "passwordInputPresent": false
+      },
+      "loginTitleFontFamily": null,
+      "loginTitleFirstFamily": null,
+      "loginTitleUsesInter": null,
+      "calendar": {
+        "present": false,
+        "todayPresent": false,
+        "todayVisible": false,
+        "waferPresent": false,
+        "waferLayerPresent": false,
+        "waferState": null,
+        "waferVisible": false,
+        "mode": null,
+        "todayRect": null,
+        "waferRect": null,
+        "centerDelta": null,
+        "todayText": null,
+        "eventTitlesFound": []
+      },
+      "projectCards": {
+        "present": true,
+        "count": 2,
+        "names": [
+          "workspace",
+          "smart-hyprland-monitors"
+        ]
+      },
+      "chat": {
+        "markdownPresent": false,
+        "markdownCount": 0,
+        "hasMarker": false,
+        "hasUserQuestion": false,
+        "hasTable": false,
+        "hasCodeBlock": false,
+        "hasHeading": false
+      },
+      "settings": {
+        "dialogPresent": false,
+        "dialogVisible": false,
+        "inViewport": false,
+        "rect": null,
+        "titleText": null,
+        "dialogOverflow": null
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": []
+    },
+    {
+      "key": "1440-dark-chat",
+      "view": "chat",
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "screenshot": "/tmp/omp-web-noctalia-theme/shots/1440-dark-chat.png",
+      "screenshotFile": "1440-dark-chat.png",
+      "actionInfo": null,
+      "pageUrl": "http://127.0.0.1:30143/?session=11111111-1111-4111-8111-111111111111",
+      "pageTitle": "workspace - omp-web",
+      "themeState": {
+        "modeAttr": "dark",
+        "hasDarkClass": true,
+        "colorScheme": "dark",
+        "paletteName": "titanium"
+      },
+      "tokens": {
+        "bgRaw": "#16130B",
+        "accentRaw": "#DCC66E",
+        "bgResolved": "rgb(22, 19, 11)",
+        "accentResolved": "rgb(220, 198, 110)",
+        "expectedBg": "#16130B",
+        "expectedAccent": "#DCC66E",
+        "expectedBgResolved": "rgb(22, 19, 11)",
+        "expectedAccentResolved": "rgb(220, 198, 110)",
+        "bgMatchesExpected": true,
+        "accentMatchesExpected": true
+      },
+      "documentOverflow": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "clientWidth": 1440,
+        "documentScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "rootWidth": 1440,
+        "overflowPx": 0,
+        "hasHorizontalOverflow": false
+      },
+      "bodyFontFamily": "Inter, \"Adwaita Sans\", \"Noto Sans\", system-ui, sans-serif",
+      "bodyFontFirst": "Inter",
+      "bodyFontStartsWithInter": true,
+      "sidebar": {
+        "present": true,
+        "visible": true,
+        "containerClass": "sidebar-container sidebar-open",
+        "projectRows": [
+          "/home/steimerbyte/workspace",
+          "/home/steimerbyte/workspace/smart-hyprland-monitors"
+        ],
+        "sessionIds": [
+          "11111111-1111-4111-8111-111111111111",
+          "22222222-2222-4222-8222-222222222222",
+          "33333333-3333-4333-8333-333333333333",
+          "44444444-4444-4444-8444-444444444444",
+          "55555555-5555-4555-8555-555555555555",
+          "66666666-6666-4666-8666-666666666666"
+        ],
+        "hasWorkspace": true,
+        "hasSmhdLiteral": false,
+        "hasSmhdRepoName": true,
+        "hasSmhd": true,
+        "textSample": "workspace/home/steimerbyte/workspaceSuchenCtrl+KChatsDateienBots0Noch kein BotProjekte2workspace3Noctalia QA Walkthrough10:00Sidebar-Redesign Notizen21. Dez.Release-Checkliste Dezember20. Dez.smart-hyprland-monitors3Monitor-Profile prüfen09:30Daemon-Logs vom 21.12.21. Dez.Hotplug-Regression19. Dez.Ziehen · Doppelklick = 64 %Datei-Explorer0home/steimerbyte/workspacehexmetrolist-linux-steimerbyteminimax-mcp-rsomp-meta-orchestrationomp-plugin-sqlite-memoryomp-web-steimerbyteorca-openscale-themeorca"
+      },
+      "activeRow": {
+        "available": true,
+        "hasAccentBracket": false,
+        "hasAnyVisibleLeftBorder": false,
+        "project": {
+          "available": true,
+          "selectedHead": {
+            "tag": "div",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "solid",
+            "borderLeftColor": "rgb(233, 226, 212)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgb(84, 70, 0)",
+            "borderRadius": "12px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(233, 226, 212)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": 78,
+              "y": 187,
+              "width": 308,
+              "height": 36
+            }
+          },
+          "selectedButton": {
+            "tag": "button",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "none",
+            "borderLeftColor": "rgb(233, 226, 212)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(233, 226, 212)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": 102,
+              "y": 187,
+              "width": 219,
+              "height": 36
+            }
+          },
+          "section": {
+            "tag": "section",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "solid",
+            "borderLeftColor": "rgb(233, 226, 212)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(233, 226, 212)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": 78,
+              "y": 186,
+              "width": 308,
+              "height": 37
+            }
+          },
+          "hasAccentBracket": false,
+          "hasAnyVisibleLeftBorder": false
+        },
+        "session": {
+          "available": true,
+          "selectedRow": {
+            "tag": "div",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "solid",
+            "borderLeftColor": "rgb(233, 226, 212)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgb(84, 70, 0)",
+            "borderRadius": "12px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(233, 226, 212)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": 90,
+              "y": 232,
+              "width": 296,
+              "height": 32
+            }
+          },
+          "wrapper": {
+            "tag": "div",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "solid",
+            "borderLeftColor": "rgb(233, 226, 212)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(233, 226, 212)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": 78,
+              "y": 232,
+              "width": 308,
+              "height": 32
+            }
+          },
+          "hasAccentBracket": false,
+          "hasAnyVisibleLeftBorder": false
+        }
+      },
+      "activeRowHasAccentBracket": false,
+      "login": {
+        "isLoginView": false,
+        "pathname": "/",
+        "titleText": null,
+        "titleFontFamily": null,
+        "titleFirstFamily": null,
+        "titleUsesInter": null,
+        "passwordInputPresent": false
+      },
+      "loginTitleFontFamily": null,
+      "loginTitleFirstFamily": null,
+      "loginTitleUsesInter": null,
+      "calendar": {
+        "present": false,
+        "todayPresent": false,
+        "todayVisible": false,
+        "waferPresent": false,
+        "waferLayerPresent": false,
+        "waferState": null,
+        "waferVisible": false,
+        "mode": null,
+        "todayRect": null,
+        "waferRect": null,
+        "centerDelta": null,
+        "todayText": null,
+        "eventTitlesFound": []
+      },
+      "projectCards": {
+        "present": false,
+        "count": 0,
+        "names": []
+      },
+      "chat": {
+        "markdownPresent": true,
+        "markdownCount": 2,
+        "hasMarker": true,
+        "hasUserQuestion": true,
+        "hasTable": true,
+        "hasCodeBlock": true,
+        "hasHeading": true
+      },
+      "settings": {
+        "dialogPresent": false,
+        "dialogVisible": false,
+        "inViewport": false,
+        "rect": null,
+        "titleText": null,
+        "dialogOverflow": null
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": []
+    },
+    {
+      "key": "1440-dark-calendar",
+      "view": "calendar",
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "screenshot": "/tmp/omp-web-noctalia-theme/shots/1440-dark-calendar.png",
+      "screenshotFile": "1440-dark-calendar.png",
+      "actionInfo": {
+        "monthTabFound": true,
+        "monthTabLabel": "Monat",
+        "monthTabClicked": false
+      },
+      "pageUrl": "http://127.0.0.1:30143/?view=calendar",
+      "pageTitle": "omp-web",
+      "themeState": {
+        "modeAttr": "dark",
+        "hasDarkClass": true,
+        "colorScheme": "dark",
+        "paletteName": "titanium"
+      },
+      "tokens": {
+        "bgRaw": "#16130B",
+        "accentRaw": "#DCC66E",
+        "bgResolved": "rgb(22, 19, 11)",
+        "accentResolved": "rgb(220, 198, 110)",
+        "expectedBg": "#16130B",
+        "expectedAccent": "#DCC66E",
+        "expectedBgResolved": "rgb(22, 19, 11)",
+        "expectedAccentResolved": "rgb(220, 198, 110)",
+        "bgMatchesExpected": true,
+        "accentMatchesExpected": true
+      },
+      "documentOverflow": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "clientWidth": 1440,
+        "documentScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "rootWidth": 1440,
+        "overflowPx": 0,
+        "hasHorizontalOverflow": false
+      },
+      "bodyFontFamily": "Inter, \"Adwaita Sans\", \"Noto Sans\", system-ui, sans-serif",
+      "bodyFontFirst": "Inter",
+      "bodyFontStartsWithInter": true,
+      "sidebar": {
+        "present": true,
+        "visible": true,
+        "containerClass": "sidebar-container sidebar-open",
+        "projectRows": [
+          "/home/steimerbyte/workspace",
+          "/home/steimerbyte/workspace/smart-hyprland-monitors"
+        ],
+        "sessionIds": [
+          "11111111-1111-4111-8111-111111111111",
+          "22222222-2222-4222-8222-222222222222",
+          "33333333-3333-4333-8333-333333333333",
+          "44444444-4444-4444-8444-444444444444",
+          "55555555-5555-4555-8555-555555555555",
+          "66666666-6666-4666-8666-666666666666"
+        ],
+        "hasWorkspace": true,
+        "hasSmhdLiteral": false,
+        "hasSmhdRepoName": true,
+        "hasSmhd": true,
+        "textSample": "workspace/home/steimerbyte/workspaceSuchenCtrl+KChatsDateienBots0Noch kein BotProjekte2workspace3Noctalia QA Walkthrough10:00Sidebar-Redesign Notizen21. Dez.Release-Checkliste Dezember20. Dez.smart-hyprland-monitors3Monitor-Profile prüfen09:30Daemon-Logs vom 21.12.21. Dez.Hotplug-Regression19. Dez.Ziehen · Doppelklick = 64 %Datei-Explorer0home/steimerbyte/workspacehexmetrolist-linux-steimerbyteminimax-mcp-rsomp-meta-orchestrationomp-plugin-sqlite-memoryomp-web-steimerbyteorca-openscale-themeorca"
+      },
+      "activeRow": {
+        "available": true,
+        "hasAccentBracket": false,
+        "hasAnyVisibleLeftBorder": false,
+        "project": {
+          "available": true,
+          "selectedHead": {
+            "tag": "div",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "solid",
+            "borderLeftColor": "rgb(233, 226, 212)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgb(84, 70, 0)",
+            "borderRadius": "12px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(233, 226, 212)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": 78,
+              "y": 187,
+              "width": 308,
+              "height": 36
+            }
+          },
+          "selectedButton": {
+            "tag": "button",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "none",
+            "borderLeftColor": "rgb(233, 226, 212)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(233, 226, 212)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": 102,
+              "y": 187,
+              "width": 219,
+              "height": 36
+            }
+          },
+          "section": {
+            "tag": "section",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "solid",
+            "borderLeftColor": "rgb(233, 226, 212)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(233, 226, 212)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": 78,
+              "y": 186,
+              "width": 308,
+              "height": 37
+            }
+          },
+          "hasAccentBracket": false,
+          "hasAnyVisibleLeftBorder": false
+        },
+        "session": {
+          "available": false,
+          "selectedRow": null,
+          "wrapper": null,
+          "hasAccentBracket": null,
+          "hasAnyVisibleLeftBorder": null
+        }
+      },
+      "activeRowHasAccentBracket": false,
+      "login": {
+        "isLoginView": false,
+        "pathname": "/",
+        "titleText": null,
+        "titleFontFamily": null,
+        "titleFirstFamily": null,
+        "titleUsesInter": null,
+        "passwordInputPresent": false
+      },
+      "loginTitleFontFamily": null,
+      "loginTitleFirstFamily": null,
+      "loginTitleUsesInter": null,
+      "calendar": {
+        "present": true,
+        "todayPresent": true,
+        "todayVisible": true,
+        "todayText": "22Inventur & Release10:00Noctalia QA-Abnahme",
+        "todayRect": {
+          "x": 556,
+          "y": 524,
+          "top": 524,
+          "right": 700,
+          "bottom": 644,
+          "left": 556,
+          "width": 144,
+          "height": 121,
+          "display": "block",
+          "visibility": "visible",
+          "opacity": "1",
+          "inViewport": true
+        },
+        "waferPresent": true,
+        "waferLayerPresent": true,
+        "waferState": "visible",
+        "waferRect": {
+          "x": 409,
+          "y": 463,
+          "top": 463,
+          "right": 847,
+          "bottom": 705,
+          "left": 409,
+          "width": 439,
+          "height": 243,
+          "display": "block",
+          "visibility": "visible",
+          "opacity": "1",
+          "inViewport": true
+        },
+        "waferVisible": true,
+        "centerDelta": {
+          "dx": 1,
+          "dy": 0
+        },
+        "mode": "Monat",
+        "eventTitlesFound": [
+          "Noctalia QA-Abnahme",
+          "Inventur & Release",
+          "Design-Review",
+          "Winterpause",
+          "Monatsabschluss"
+        ],
+        "rootRect": {
+          "x": 392,
+          "y": 48,
+          "top": 48,
+          "right": 1440,
+          "bottom": 900,
+          "left": 392,
+          "width": 1048,
+          "height": 852,
+          "display": "flex",
+          "visibility": "visible",
+          "opacity": "1",
+          "inViewport": true
+        }
+      },
+      "projectCards": {
+        "present": false,
+        "count": 0,
+        "names": []
+      },
+      "chat": {
+        "markdownPresent": false,
+        "markdownCount": 0,
+        "hasMarker": false,
+        "hasUserQuestion": false,
+        "hasTable": false,
+        "hasCodeBlock": false,
+        "hasHeading": false
+      },
+      "settings": {
+        "dialogPresent": false,
+        "dialogVisible": false,
+        "inViewport": false,
+        "rect": null,
+        "titleText": null,
+        "dialogOverflow": null
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": []
+    },
+    {
+      "key": "1440-dark-settings",
+      "view": "settings",
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "screenshot": "/tmp/omp-web-noctalia-theme/shots/1440-dark-settings.png",
+      "screenshotFile": "1440-dark-settings.png",
+      "actionInfo": {
+        "via": "app-rail",
+        "settingsButtonLabel": "Einstellungen"
+      },
+      "pageUrl": "http://127.0.0.1:30143/?session=11111111-1111-4111-8111-111111111111",
+      "pageTitle": "workspace - omp-web",
+      "themeState": {
+        "modeAttr": "dark",
+        "hasDarkClass": true,
+        "colorScheme": "dark",
+        "paletteName": "titanium"
+      },
+      "tokens": {
+        "bgRaw": "#16130B",
+        "accentRaw": "#DCC66E",
+        "bgResolved": "rgb(22, 19, 11)",
+        "accentResolved": "rgb(220, 198, 110)",
+        "expectedBg": "#16130B",
+        "expectedAccent": "#DCC66E",
+        "expectedBgResolved": "rgb(22, 19, 11)",
+        "expectedAccentResolved": "rgb(220, 198, 110)",
+        "bgMatchesExpected": true,
+        "accentMatchesExpected": true
+      },
+      "documentOverflow": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "clientWidth": 1440,
+        "documentScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "rootWidth": 1440,
+        "overflowPx": 0,
+        "hasHorizontalOverflow": false
+      },
+      "bodyFontFamily": "Inter, \"Adwaita Sans\", \"Noto Sans\", system-ui, sans-serif",
+      "bodyFontFirst": "Inter",
+      "bodyFontStartsWithInter": true,
+      "sidebar": {
+        "present": true,
+        "visible": true,
+        "containerClass": "sidebar-container sidebar-open",
+        "projectRows": [
+          "/home/steimerbyte/workspace",
+          "/home/steimerbyte/workspace/smart-hyprland-monitors"
+        ],
+        "sessionIds": [
+          "11111111-1111-4111-8111-111111111111",
+          "22222222-2222-4222-8222-222222222222",
+          "33333333-3333-4333-8333-333333333333",
+          "44444444-4444-4444-8444-444444444444",
+          "55555555-5555-4555-8555-555555555555",
+          "66666666-6666-4666-8666-666666666666"
+        ],
+        "hasWorkspace": true,
+        "hasSmhdLiteral": false,
+        "hasSmhdRepoName": true,
+        "hasSmhd": true,
+        "textSample": "workspace/home/steimerbyte/workspaceSuchenCtrl+KChatsDateienBots0Noch kein BotProjekte2workspace3Noctalia QA Walkthrough10:00Sidebar-Redesign Notizen21. Dez.Release-Checkliste Dezember20. Dez.smart-hyprland-monitors3Monitor-Profile prüfen09:30Daemon-Logs vom 21.12.21. Dez.Hotplug-Regression19. Dez.Ziehen · Doppelklick = 64 %Datei-Explorer0home/steimerbyte/workspacehexmetrolist-linux-steimerbyteminimax-mcp-rsomp-meta-orchestrationomp-plugin-sqlite-memoryomp-web-steimerbyteorca-openscale-themeorca"
+      },
+      "activeRow": {
+        "available": true,
+        "hasAccentBracket": false,
+        "hasAnyVisibleLeftBorder": false,
+        "project": {
+          "available": true,
+          "selectedHead": {
+            "tag": "div",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "solid",
+            "borderLeftColor": "rgb(233, 226, 212)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgb(84, 70, 0)",
+            "borderRadius": "12px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(233, 226, 212)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": 78,
+              "y": 187,
+              "width": 308,
+              "height": 36
+            }
+          },
+          "selectedButton": {
+            "tag": "button",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "none",
+            "borderLeftColor": "rgb(233, 226, 212)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(233, 226, 212)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": 102,
+              "y": 187,
+              "width": 219,
+              "height": 36
+            }
+          },
+          "section": {
+            "tag": "section",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "solid",
+            "borderLeftColor": "rgb(233, 226, 212)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(233, 226, 212)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": 78,
+              "y": 186,
+              "width": 308,
+              "height": 37
+            }
+          },
+          "hasAccentBracket": false,
+          "hasAnyVisibleLeftBorder": false
+        },
+        "session": {
+          "available": true,
+          "selectedRow": {
+            "tag": "div",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "solid",
+            "borderLeftColor": "rgb(233, 226, 212)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgb(84, 70, 0)",
+            "borderRadius": "12px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(233, 226, 212)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": 90,
+              "y": 232,
+              "width": 296,
+              "height": 32
+            }
+          },
+          "wrapper": {
+            "tag": "div",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "solid",
+            "borderLeftColor": "rgb(233, 226, 212)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(233, 226, 212)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": 78,
+              "y": 232,
+              "width": 308,
+              "height": 32
+            }
+          },
+          "hasAccentBracket": false,
+          "hasAnyVisibleLeftBorder": false
+        }
+      },
+      "activeRowHasAccentBracket": false,
+      "login": {
+        "isLoginView": false,
+        "pathname": "/",
+        "titleText": null,
+        "titleFontFamily": null,
+        "titleFirstFamily": null,
+        "titleUsesInter": null,
+        "passwordInputPresent": false
+      },
+      "loginTitleFontFamily": null,
+      "loginTitleFirstFamily": null,
+      "loginTitleUsesInter": null,
+      "calendar": {
+        "present": false,
+        "todayPresent": false,
+        "todayVisible": false,
+        "waferPresent": false,
+        "waferLayerPresent": false,
+        "waferState": null,
+        "waferVisible": false,
+        "mode": null,
+        "todayRect": null,
+        "waferRect": null,
+        "centerDelta": null,
+        "todayText": null,
+        "eventTitlesFound": []
+      },
+      "projectCards": {
+        "present": false,
+        "count": 0,
+        "names": []
+      },
+      "chat": {
+        "markdownPresent": true,
+        "markdownCount": 2,
+        "hasMarker": true,
+        "hasUserQuestion": true,
+        "hasTable": true,
+        "hasCodeBlock": true,
+        "hasHeading": true
+      },
+      "settings": {
+        "dialogPresent": true,
+        "dialogVisible": true,
+        "inViewport": true,
+        "rect": {
+          "x": 130,
+          "y": 23,
+          "width": 1180,
+          "height": 855,
+          "right": 1310,
+          "bottom": 878
+        },
+        "titleText": "Settings",
+        "dialogOverflow": {
+          "scrollWidth": 1178,
+          "clientWidth": 1178,
+          "scrollHeight": 853,
+          "clientHeight": 853
+        }
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": []
+    },
+    {
+      "key": "1440-light-login",
+      "view": "login",
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "screenshot": "/tmp/omp-web-noctalia-theme/shots/1440-light-login.png",
+      "screenshotFile": "1440-light-login.png",
+      "pageUrl": "http://127.0.0.1:30143/login",
+      "pageTitle": "omp-web",
+      "themeState": {
+        "modeAttr": "light",
+        "hasDarkClass": false,
+        "colorScheme": null,
+        "paletteName": null
+      },
+      "tokens": {
+        "bgRaw": "#fff9ee",
+        "accentRaw": "#6e5d0e",
+        "bgResolved": "rgb(255, 249, 238)",
+        "accentResolved": "rgb(110, 93, 14)",
+        "expectedBg": "#FFF9EE",
+        "expectedAccent": "#6E5D0E",
+        "expectedBgResolved": "rgb(255, 249, 238)",
+        "expectedAccentResolved": "rgb(110, 93, 14)",
+        "bgMatchesExpected": true,
+        "accentMatchesExpected": true
+      },
+      "documentOverflow": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "clientWidth": 1440,
+        "documentScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "rootWidth": 1440,
+        "overflowPx": 0,
+        "hasHorizontalOverflow": false
+      },
+      "bodyFontFamily": "Inter, \"Adwaita Sans\", \"Noto Sans\", system-ui, sans-serif",
+      "bodyFontFirst": "Inter",
+      "bodyFontStartsWithInter": true,
+      "sidebar": {
+        "present": false,
+        "visible": false,
+        "containerClass": null,
+        "projectRows": [],
+        "sessionIds": [],
+        "hasWorkspace": false,
+        "hasSmhdLiteral": false,
+        "hasSmhdRepoName": false,
+        "hasSmhd": false,
+        "textSample": ""
+      },
+      "activeRow": {
+        "available": false,
+        "hasAccentBracket": null,
+        "hasAnyVisibleLeftBorder": null,
+        "project": {
+          "available": false,
+          "selectedHead": null,
+          "selectedButton": null,
+          "section": null,
+          "hasAccentBracket": null,
+          "hasAnyVisibleLeftBorder": null
+        },
+        "session": {
+          "available": false,
+          "selectedRow": null,
+          "wrapper": null,
+          "hasAccentBracket": null,
+          "hasAnyVisibleLeftBorder": null
+        }
+      },
+      "activeRowHasAccentBracket": null,
+      "login": {
+        "isLoginView": true,
+        "pathname": "/login",
+        "titleText": "Willkommen zurück",
+        "titleFontFamily": "Inter, \"Adwaita Sans\", \"Noto Sans\", system-ui, sans-serif",
+        "titleFirstFamily": "Inter",
+        "titleUsesInter": true,
+        "passwordInputPresent": true
+      },
+      "loginTitleFontFamily": "Inter, \"Adwaita Sans\", \"Noto Sans\", system-ui, sans-serif",
+      "loginTitleFirstFamily": "Inter",
+      "loginTitleUsesInter": true,
+      "calendar": {
+        "present": false,
+        "todayPresent": false,
+        "todayVisible": false,
+        "waferPresent": false,
+        "waferLayerPresent": false,
+        "waferState": null,
+        "waferVisible": false,
+        "mode": null,
+        "todayRect": null,
+        "waferRect": null,
+        "centerDelta": null,
+        "todayText": null,
+        "eventTitlesFound": []
+      },
+      "projectCards": {
+        "present": false,
+        "count": 0,
+        "names": []
+      },
+      "chat": {
+        "markdownPresent": false,
+        "markdownCount": 0,
+        "hasMarker": false,
+        "hasUserQuestion": false,
+        "hasTable": false,
+        "hasCodeBlock": false,
+        "hasHeading": false
+      },
+      "settings": {
+        "dialogPresent": false,
+        "dialogVisible": false,
+        "inViewport": false,
+        "rect": null,
+        "titleText": null,
+        "dialogOverflow": null
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "loginFlow": {
+        "initialPageWasLogin": true,
+        "forcedLoginNavigation": false
+      }
+    },
+    {
+      "key": "1440-light-sidebar",
+      "view": "sidebar",
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "screenshot": "/tmp/omp-web-noctalia-theme/shots/1440-light-sidebar.png",
+      "screenshotFile": "1440-light-sidebar.png",
+      "actionInfo": {
+        "sidebarMode": "desktop-fixed-open"
+      },
+      "pageUrl": "http://127.0.0.1:30143/?session=11111111-1111-4111-8111-111111111111",
+      "pageTitle": "workspace - omp-web",
+      "themeState": {
+        "modeAttr": "light",
+        "hasDarkClass": false,
+        "colorScheme": "light",
+        "paletteName": "light"
+      },
+      "tokens": {
+        "bgRaw": "#FFF9EE",
+        "accentRaw": "#6E5D0E",
+        "bgResolved": "rgb(255, 249, 238)",
+        "accentResolved": "rgb(110, 93, 14)",
+        "expectedBg": "#FFF9EE",
+        "expectedAccent": "#6E5D0E",
+        "expectedBgResolved": "rgb(255, 249, 238)",
+        "expectedAccentResolved": "rgb(110, 93, 14)",
+        "bgMatchesExpected": true,
+        "accentMatchesExpected": true
+      },
+      "documentOverflow": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "clientWidth": 1440,
+        "documentScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "rootWidth": 1440,
+        "overflowPx": 0,
+        "hasHorizontalOverflow": false
+      },
+      "bodyFontFamily": "Inter, \"Adwaita Sans\", \"Noto Sans\", system-ui, sans-serif",
+      "bodyFontFirst": "Inter",
+      "bodyFontStartsWithInter": true,
+      "sidebar": {
+        "present": true,
+        "visible": true,
+        "containerClass": "sidebar-container sidebar-open",
+        "projectRows": [
+          "/home/steimerbyte/workspace",
+          "/home/steimerbyte/workspace/smart-hyprland-monitors"
+        ],
+        "sessionIds": [
+          "11111111-1111-4111-8111-111111111111",
+          "22222222-2222-4222-8222-222222222222",
+          "33333333-3333-4333-8333-333333333333",
+          "44444444-4444-4444-8444-444444444444",
+          "55555555-5555-4555-8555-555555555555",
+          "66666666-6666-4666-8666-666666666666"
+        ],
+        "hasWorkspace": true,
+        "hasSmhdLiteral": false,
+        "hasSmhdRepoName": true,
+        "hasSmhd": true,
+        "textSample": "workspace/home/steimerbyte/workspaceSuchenCtrl+KChatsDateienBots0Noch kein BotProjekte2workspace3Noctalia QA Walkthrough10:00Sidebar-Redesign Notizen21. Dez.Release-Checkliste Dezember20. Dez.smart-hyprland-monitors3Monitor-Profile prüfen09:30Daemon-Logs vom 21.12.21. Dez.Hotplug-Regression19. Dez.Ziehen · Doppelklick = 64 %Datei-Explorer0home/steimerbyte/workspacehexmetrolist-linux-steimerbyteminimax-mcp-rsomp-meta-orchestrationomp-plugin-sqlite-memoryomp-web-steimerbyteorca-openscale-themeorca"
+      },
+      "activeRow": {
+        "available": true,
+        "hasAccentBracket": false,
+        "hasAnyVisibleLeftBorder": false,
+        "project": {
+          "available": true,
+          "selectedHead": {
+            "tag": "div",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "solid",
+            "borderLeftColor": "rgb(30, 27, 19)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgb(250, 226, 135)",
+            "borderRadius": "12px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(30, 27, 19)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": 78,
+              "y": 187,
+              "width": 308,
+              "height": 36
+            }
+          },
+          "selectedButton": {
+            "tag": "button",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "none",
+            "borderLeftColor": "rgb(30, 27, 19)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(30, 27, 19)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": 102,
+              "y": 187,
+              "width": 219,
+              "height": 36
+            }
+          },
+          "section": {
+            "tag": "section",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "solid",
+            "borderLeftColor": "rgb(30, 27, 19)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(30, 27, 19)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": 78,
+              "y": 186,
+              "width": 308,
+              "height": 37
+            }
+          },
+          "hasAccentBracket": false,
+          "hasAnyVisibleLeftBorder": false
+        },
+        "session": {
+          "available": true,
+          "selectedRow": {
+            "tag": "div",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "solid",
+            "borderLeftColor": "rgb(30, 27, 19)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgb(250, 226, 135)",
+            "borderRadius": "12px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(30, 27, 19)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": 90,
+              "y": 232,
+              "width": 296,
+              "height": 32
+            }
+          },
+          "wrapper": {
+            "tag": "div",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "solid",
+            "borderLeftColor": "rgb(30, 27, 19)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(30, 27, 19)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": 78,
+              "y": 232,
+              "width": 308,
+              "height": 32
+            }
+          },
+          "hasAccentBracket": false,
+          "hasAnyVisibleLeftBorder": false
+        }
+      },
+      "activeRowHasAccentBracket": false,
+      "login": {
+        "isLoginView": false,
+        "pathname": "/",
+        "titleText": null,
+        "titleFontFamily": null,
+        "titleFirstFamily": null,
+        "titleUsesInter": null,
+        "passwordInputPresent": false
+      },
+      "loginTitleFontFamily": null,
+      "loginTitleFirstFamily": null,
+      "loginTitleUsesInter": null,
+      "calendar": {
+        "present": false,
+        "todayPresent": false,
+        "todayVisible": false,
+        "waferPresent": false,
+        "waferLayerPresent": false,
+        "waferState": null,
+        "waferVisible": false,
+        "mode": null,
+        "todayRect": null,
+        "waferRect": null,
+        "centerDelta": null,
+        "todayText": null,
+        "eventTitlesFound": []
+      },
+      "projectCards": {
+        "present": false,
+        "count": 0,
+        "names": []
+      },
+      "chat": {
+        "markdownPresent": true,
+        "markdownCount": 2,
+        "hasMarker": true,
+        "hasUserQuestion": true,
+        "hasTable": true,
+        "hasCodeBlock": true,
+        "hasHeading": true
+      },
+      "settings": {
+        "dialogPresent": false,
+        "dialogVisible": false,
+        "inViewport": false,
+        "rect": null,
+        "titleText": null,
+        "dialogOverflow": null
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": []
+    },
+    {
+      "key": "1440-light-projects",
+      "view": "projects",
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "screenshot": "/tmp/omp-web-noctalia-theme/shots/1440-light-projects.png",
+      "screenshotFile": "1440-light-projects.png",
+      "actionInfo": null,
+      "pageUrl": "http://127.0.0.1:30143/?view=projects",
+      "pageTitle": "omp-web",
+      "themeState": {
+        "modeAttr": "light",
+        "hasDarkClass": false,
+        "colorScheme": "light",
+        "paletteName": "light"
+      },
+      "tokens": {
+        "bgRaw": "#FFF9EE",
+        "accentRaw": "#6E5D0E",
+        "bgResolved": "rgb(255, 249, 238)",
+        "accentResolved": "rgb(110, 93, 14)",
+        "expectedBg": "#FFF9EE",
+        "expectedAccent": "#6E5D0E",
+        "expectedBgResolved": "rgb(255, 249, 238)",
+        "expectedAccentResolved": "rgb(110, 93, 14)",
+        "bgMatchesExpected": true,
+        "accentMatchesExpected": true
+      },
+      "documentOverflow": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "clientWidth": 1440,
+        "documentScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "rootWidth": 1440,
+        "overflowPx": 0,
+        "hasHorizontalOverflow": false
+      },
+      "bodyFontFamily": "Inter, \"Adwaita Sans\", \"Noto Sans\", system-ui, sans-serif",
+      "bodyFontFirst": "Inter",
+      "bodyFontStartsWithInter": true,
+      "sidebar": {
+        "present": true,
+        "visible": true,
+        "containerClass": "sidebar-container sidebar-open",
+        "projectRows": [
+          "/home/steimerbyte/workspace",
+          "/home/steimerbyte/workspace/smart-hyprland-monitors"
+        ],
+        "sessionIds": [
+          "11111111-1111-4111-8111-111111111111",
+          "22222222-2222-4222-8222-222222222222",
+          "33333333-3333-4333-8333-333333333333",
+          "44444444-4444-4444-8444-444444444444",
+          "55555555-5555-4555-8555-555555555555",
+          "66666666-6666-4666-8666-666666666666"
+        ],
+        "hasWorkspace": true,
+        "hasSmhdLiteral": false,
+        "hasSmhdRepoName": true,
+        "hasSmhd": true,
+        "textSample": "workspace/home/steimerbyte/workspaceSuchenCtrl+KChatsDateienBots0Noch kein BotProjekte2workspace3Noctalia QA Walkthrough10:00Sidebar-Redesign Notizen21. Dez.Release-Checkliste Dezember20. Dez.smart-hyprland-monitors3Monitor-Profile prüfen09:30Daemon-Logs vom 21.12.21. Dez.Hotplug-Regression19. Dez.Ziehen · Doppelklick = 64 %Datei-Explorer0home/steimerbyte/workspacehexmetrolist-linux-steimerbyteminimax-mcp-rsomp-meta-orchestrationomp-plugin-sqlite-memoryomp-web-steimerbyteorca-openscale-themeorca"
+      },
+      "activeRow": {
+        "available": true,
+        "hasAccentBracket": false,
+        "hasAnyVisibleLeftBorder": false,
+        "project": {
+          "available": true,
+          "selectedHead": {
+            "tag": "div",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "solid",
+            "borderLeftColor": "rgb(30, 27, 19)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgb(250, 226, 135)",
+            "borderRadius": "12px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(30, 27, 19)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": 78,
+              "y": 187,
+              "width": 308,
+              "height": 36
+            }
+          },
+          "selectedButton": {
+            "tag": "button",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "none",
+            "borderLeftColor": "rgb(30, 27, 19)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(30, 27, 19)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": 102,
+              "y": 187,
+              "width": 219,
+              "height": 36
+            }
+          },
+          "section": {
+            "tag": "section",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "solid",
+            "borderLeftColor": "rgb(30, 27, 19)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(30, 27, 19)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": 78,
+              "y": 186,
+              "width": 308,
+              "height": 37
+            }
+          },
+          "hasAccentBracket": false,
+          "hasAnyVisibleLeftBorder": false
+        },
+        "session": {
+          "available": false,
+          "selectedRow": null,
+          "wrapper": null,
+          "hasAccentBracket": null,
+          "hasAnyVisibleLeftBorder": null
+        }
+      },
+      "activeRowHasAccentBracket": false,
+      "login": {
+        "isLoginView": false,
+        "pathname": "/",
+        "titleText": null,
+        "titleFontFamily": null,
+        "titleFirstFamily": null,
+        "titleUsesInter": null,
+        "passwordInputPresent": false
+      },
+      "loginTitleFontFamily": null,
+      "loginTitleFirstFamily": null,
+      "loginTitleUsesInter": null,
+      "calendar": {
+        "present": false,
+        "todayPresent": false,
+        "todayVisible": false,
+        "waferPresent": false,
+        "waferLayerPresent": false,
+        "waferState": null,
+        "waferVisible": false,
+        "mode": null,
+        "todayRect": null,
+        "waferRect": null,
+        "centerDelta": null,
+        "todayText": null,
+        "eventTitlesFound": []
+      },
+      "projectCards": {
+        "present": true,
+        "count": 2,
+        "names": [
+          "workspace",
+          "smart-hyprland-monitors"
+        ]
+      },
+      "chat": {
+        "markdownPresent": false,
+        "markdownCount": 0,
+        "hasMarker": false,
+        "hasUserQuestion": false,
+        "hasTable": false,
+        "hasCodeBlock": false,
+        "hasHeading": false
+      },
+      "settings": {
+        "dialogPresent": false,
+        "dialogVisible": false,
+        "inViewport": false,
+        "rect": null,
+        "titleText": null,
+        "dialogOverflow": null
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": []
+    },
+    {
+      "key": "1440-light-chat",
+      "view": "chat",
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "screenshot": "/tmp/omp-web-noctalia-theme/shots/1440-light-chat.png",
+      "screenshotFile": "1440-light-chat.png",
+      "actionInfo": null,
+      "pageUrl": "http://127.0.0.1:30143/?session=11111111-1111-4111-8111-111111111111",
+      "pageTitle": "workspace - omp-web",
+      "themeState": {
+        "modeAttr": "light",
+        "hasDarkClass": false,
+        "colorScheme": "light",
+        "paletteName": "light"
+      },
+      "tokens": {
+        "bgRaw": "#FFF9EE",
+        "accentRaw": "#6E5D0E",
+        "bgResolved": "rgb(255, 249, 238)",
+        "accentResolved": "rgb(110, 93, 14)",
+        "expectedBg": "#FFF9EE",
+        "expectedAccent": "#6E5D0E",
+        "expectedBgResolved": "rgb(255, 249, 238)",
+        "expectedAccentResolved": "rgb(110, 93, 14)",
+        "bgMatchesExpected": true,
+        "accentMatchesExpected": true
+      },
+      "documentOverflow": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "clientWidth": 1440,
+        "documentScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "rootWidth": 1440,
+        "overflowPx": 0,
+        "hasHorizontalOverflow": false
+      },
+      "bodyFontFamily": "Inter, \"Adwaita Sans\", \"Noto Sans\", system-ui, sans-serif",
+      "bodyFontFirst": "Inter",
+      "bodyFontStartsWithInter": true,
+      "sidebar": {
+        "present": true,
+        "visible": true,
+        "containerClass": "sidebar-container sidebar-open",
+        "projectRows": [
+          "/home/steimerbyte/workspace",
+          "/home/steimerbyte/workspace/smart-hyprland-monitors"
+        ],
+        "sessionIds": [
+          "11111111-1111-4111-8111-111111111111",
+          "22222222-2222-4222-8222-222222222222",
+          "33333333-3333-4333-8333-333333333333",
+          "44444444-4444-4444-8444-444444444444",
+          "55555555-5555-4555-8555-555555555555",
+          "66666666-6666-4666-8666-666666666666"
+        ],
+        "hasWorkspace": true,
+        "hasSmhdLiteral": false,
+        "hasSmhdRepoName": true,
+        "hasSmhd": true,
+        "textSample": "workspace/home/steimerbyte/workspaceSuchenCtrl+KChatsDateienBots0Noch kein BotProjekte2workspace3Noctalia QA Walkthrough10:00Sidebar-Redesign Notizen21. Dez.Release-Checkliste Dezember20. Dez.smart-hyprland-monitors3Monitor-Profile prüfen09:30Daemon-Logs vom 21.12.21. Dez.Hotplug-Regression19. Dez.Ziehen · Doppelklick = 64 %Datei-Explorer0home/steimerbyte/workspacehexmetrolist-linux-steimerbyteminimax-mcp-rsomp-meta-orchestrationomp-plugin-sqlite-memoryomp-web-steimerbyteorca-openscale-themeorca"
+      },
+      "activeRow": {
+        "available": true,
+        "hasAccentBracket": false,
+        "hasAnyVisibleLeftBorder": false,
+        "project": {
+          "available": true,
+          "selectedHead": {
+            "tag": "div",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "solid",
+            "borderLeftColor": "rgb(30, 27, 19)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgb(250, 226, 135)",
+            "borderRadius": "12px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(30, 27, 19)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": 78,
+              "y": 187,
+              "width": 308,
+              "height": 36
+            }
+          },
+          "selectedButton": {
+            "tag": "button",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "none",
+            "borderLeftColor": "rgb(30, 27, 19)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(30, 27, 19)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": 102,
+              "y": 187,
+              "width": 219,
+              "height": 36
+            }
+          },
+          "section": {
+            "tag": "section",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "solid",
+            "borderLeftColor": "rgb(30, 27, 19)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(30, 27, 19)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": 78,
+              "y": 186,
+              "width": 308,
+              "height": 37
+            }
+          },
+          "hasAccentBracket": false,
+          "hasAnyVisibleLeftBorder": false
+        },
+        "session": {
+          "available": true,
+          "selectedRow": {
+            "tag": "div",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "solid",
+            "borderLeftColor": "rgb(30, 27, 19)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgb(250, 226, 135)",
+            "borderRadius": "12px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(30, 27, 19)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": 90,
+              "y": 232,
+              "width": 296,
+              "height": 32
+            }
+          },
+          "wrapper": {
+            "tag": "div",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "solid",
+            "borderLeftColor": "rgb(30, 27, 19)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(30, 27, 19)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": 78,
+              "y": 232,
+              "width": 308,
+              "height": 32
+            }
+          },
+          "hasAccentBracket": false,
+          "hasAnyVisibleLeftBorder": false
+        }
+      },
+      "activeRowHasAccentBracket": false,
+      "login": {
+        "isLoginView": false,
+        "pathname": "/",
+        "titleText": null,
+        "titleFontFamily": null,
+        "titleFirstFamily": null,
+        "titleUsesInter": null,
+        "passwordInputPresent": false
+      },
+      "loginTitleFontFamily": null,
+      "loginTitleFirstFamily": null,
+      "loginTitleUsesInter": null,
+      "calendar": {
+        "present": false,
+        "todayPresent": false,
+        "todayVisible": false,
+        "waferPresent": false,
+        "waferLayerPresent": false,
+        "waferState": null,
+        "waferVisible": false,
+        "mode": null,
+        "todayRect": null,
+        "waferRect": null,
+        "centerDelta": null,
+        "todayText": null,
+        "eventTitlesFound": []
+      },
+      "projectCards": {
+        "present": false,
+        "count": 0,
+        "names": []
+      },
+      "chat": {
+        "markdownPresent": true,
+        "markdownCount": 2,
+        "hasMarker": true,
+        "hasUserQuestion": true,
+        "hasTable": true,
+        "hasCodeBlock": true,
+        "hasHeading": true
+      },
+      "settings": {
+        "dialogPresent": false,
+        "dialogVisible": false,
+        "inViewport": false,
+        "rect": null,
+        "titleText": null,
+        "dialogOverflow": null
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": []
+    },
+    {
+      "key": "1440-light-calendar",
+      "view": "calendar",
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "screenshot": "/tmp/omp-web-noctalia-theme/shots/1440-light-calendar.png",
+      "screenshotFile": "1440-light-calendar.png",
+      "actionInfo": {
+        "monthTabFound": true,
+        "monthTabLabel": "Monat",
+        "monthTabClicked": false
+      },
+      "pageUrl": "http://127.0.0.1:30143/?view=calendar",
+      "pageTitle": "omp-web",
+      "themeState": {
+        "modeAttr": "light",
+        "hasDarkClass": false,
+        "colorScheme": "light",
+        "paletteName": "light"
+      },
+      "tokens": {
+        "bgRaw": "#FFF9EE",
+        "accentRaw": "#6E5D0E",
+        "bgResolved": "rgb(255, 249, 238)",
+        "accentResolved": "rgb(110, 93, 14)",
+        "expectedBg": "#FFF9EE",
+        "expectedAccent": "#6E5D0E",
+        "expectedBgResolved": "rgb(255, 249, 238)",
+        "expectedAccentResolved": "rgb(110, 93, 14)",
+        "bgMatchesExpected": true,
+        "accentMatchesExpected": true
+      },
+      "documentOverflow": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "clientWidth": 1440,
+        "documentScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "rootWidth": 1440,
+        "overflowPx": 0,
+        "hasHorizontalOverflow": false
+      },
+      "bodyFontFamily": "Inter, \"Adwaita Sans\", \"Noto Sans\", system-ui, sans-serif",
+      "bodyFontFirst": "Inter",
+      "bodyFontStartsWithInter": true,
+      "sidebar": {
+        "present": true,
+        "visible": true,
+        "containerClass": "sidebar-container sidebar-open",
+        "projectRows": [
+          "/home/steimerbyte/workspace",
+          "/home/steimerbyte/workspace/smart-hyprland-monitors"
+        ],
+        "sessionIds": [
+          "11111111-1111-4111-8111-111111111111",
+          "22222222-2222-4222-8222-222222222222",
+          "33333333-3333-4333-8333-333333333333",
+          "44444444-4444-4444-8444-444444444444",
+          "55555555-5555-4555-8555-555555555555",
+          "66666666-6666-4666-8666-666666666666"
+        ],
+        "hasWorkspace": true,
+        "hasSmhdLiteral": false,
+        "hasSmhdRepoName": true,
+        "hasSmhd": true,
+        "textSample": "workspace/home/steimerbyte/workspaceSuchenCtrl+KChatsDateienBots0Noch kein BotProjekte2workspace3Noctalia QA Walkthrough10:00Sidebar-Redesign Notizen21. Dez.Release-Checkliste Dezember20. Dez.smart-hyprland-monitors3Monitor-Profile prüfen09:30Daemon-Logs vom 21.12.21. Dez.Hotplug-Regression19. Dez.Ziehen · Doppelklick = 64 %Datei-Explorer0home/steimerbyte/workspacehexmetrolist-linux-steimerbyteminimax-mcp-rsomp-meta-orchestrationomp-plugin-sqlite-memoryomp-web-steimerbyteorca-openscale-themeorca"
+      },
+      "activeRow": {
+        "available": true,
+        "hasAccentBracket": false,
+        "hasAnyVisibleLeftBorder": false,
+        "project": {
+          "available": true,
+          "selectedHead": {
+            "tag": "div",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "solid",
+            "borderLeftColor": "rgb(30, 27, 19)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgb(250, 226, 135)",
+            "borderRadius": "12px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(30, 27, 19)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": 78,
+              "y": 187,
+              "width": 308,
+              "height": 36
+            }
+          },
+          "selectedButton": {
+            "tag": "button",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "none",
+            "borderLeftColor": "rgb(30, 27, 19)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(30, 27, 19)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": 102,
+              "y": 187,
+              "width": 219,
+              "height": 36
+            }
+          },
+          "section": {
+            "tag": "section",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "solid",
+            "borderLeftColor": "rgb(30, 27, 19)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(30, 27, 19)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": 78,
+              "y": 186,
+              "width": 308,
+              "height": 37
+            }
+          },
+          "hasAccentBracket": false,
+          "hasAnyVisibleLeftBorder": false
+        },
+        "session": {
+          "available": false,
+          "selectedRow": null,
+          "wrapper": null,
+          "hasAccentBracket": null,
+          "hasAnyVisibleLeftBorder": null
+        }
+      },
+      "activeRowHasAccentBracket": false,
+      "login": {
+        "isLoginView": false,
+        "pathname": "/",
+        "titleText": null,
+        "titleFontFamily": null,
+        "titleFirstFamily": null,
+        "titleUsesInter": null,
+        "passwordInputPresent": false
+      },
+      "loginTitleFontFamily": null,
+      "loginTitleFirstFamily": null,
+      "loginTitleUsesInter": null,
+      "calendar": {
+        "present": true,
+        "todayPresent": true,
+        "todayVisible": true,
+        "todayText": "22Inventur & Release10:00Noctalia QA-Abnahme",
+        "todayRect": {
+          "x": 556,
+          "y": 524,
+          "top": 524,
+          "right": 700,
+          "bottom": 644,
+          "left": 556,
+          "width": 144,
+          "height": 121,
+          "display": "block",
+          "visibility": "visible",
+          "opacity": "1",
+          "inViewport": true
+        },
+        "waferPresent": true,
+        "waferLayerPresent": true,
+        "waferState": "visible",
+        "waferRect": {
+          "x": 409,
+          "y": 463,
+          "top": 463,
+          "right": 847,
+          "bottom": 705,
+          "left": 409,
+          "width": 439,
+          "height": 243,
+          "display": "block",
+          "visibility": "visible",
+          "opacity": "1",
+          "inViewport": true
+        },
+        "waferVisible": true,
+        "centerDelta": {
+          "dx": 1,
+          "dy": 0
+        },
+        "mode": "Monat",
+        "eventTitlesFound": [
+          "Noctalia QA-Abnahme",
+          "Inventur & Release",
+          "Design-Review",
+          "Winterpause",
+          "Monatsabschluss"
+        ],
+        "rootRect": {
+          "x": 392,
+          "y": 48,
+          "top": 48,
+          "right": 1440,
+          "bottom": 900,
+          "left": 392,
+          "width": 1048,
+          "height": 852,
+          "display": "flex",
+          "visibility": "visible",
+          "opacity": "1",
+          "inViewport": true
+        }
+      },
+      "projectCards": {
+        "present": false,
+        "count": 0,
+        "names": []
+      },
+      "chat": {
+        "markdownPresent": false,
+        "markdownCount": 0,
+        "hasMarker": false,
+        "hasUserQuestion": false,
+        "hasTable": false,
+        "hasCodeBlock": false,
+        "hasHeading": false
+      },
+      "settings": {
+        "dialogPresent": false,
+        "dialogVisible": false,
+        "inViewport": false,
+        "rect": null,
+        "titleText": null,
+        "dialogOverflow": null
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": []
+    },
+    {
+      "key": "1440-light-settings",
+      "view": "settings",
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "screenshot": "/tmp/omp-web-noctalia-theme/shots/1440-light-settings.png",
+      "screenshotFile": "1440-light-settings.png",
+      "actionInfo": {
+        "via": "app-rail",
+        "settingsButtonLabel": "Einstellungen"
+      },
+      "pageUrl": "http://127.0.0.1:30143/?session=11111111-1111-4111-8111-111111111111",
+      "pageTitle": "workspace - omp-web",
+      "themeState": {
+        "modeAttr": "light",
+        "hasDarkClass": false,
+        "colorScheme": "light",
+        "paletteName": "light"
+      },
+      "tokens": {
+        "bgRaw": "#FFF9EE",
+        "accentRaw": "#6E5D0E",
+        "bgResolved": "rgb(255, 249, 238)",
+        "accentResolved": "rgb(110, 93, 14)",
+        "expectedBg": "#FFF9EE",
+        "expectedAccent": "#6E5D0E",
+        "expectedBgResolved": "rgb(255, 249, 238)",
+        "expectedAccentResolved": "rgb(110, 93, 14)",
+        "bgMatchesExpected": true,
+        "accentMatchesExpected": true
+      },
+      "documentOverflow": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "clientWidth": 1440,
+        "documentScrollWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "rootWidth": 1440,
+        "overflowPx": 0,
+        "hasHorizontalOverflow": false
+      },
+      "bodyFontFamily": "Inter, \"Adwaita Sans\", \"Noto Sans\", system-ui, sans-serif",
+      "bodyFontFirst": "Inter",
+      "bodyFontStartsWithInter": true,
+      "sidebar": {
+        "present": true,
+        "visible": true,
+        "containerClass": "sidebar-container sidebar-open",
+        "projectRows": [
+          "/home/steimerbyte/workspace",
+          "/home/steimerbyte/workspace/smart-hyprland-monitors"
+        ],
+        "sessionIds": [
+          "11111111-1111-4111-8111-111111111111",
+          "22222222-2222-4222-8222-222222222222",
+          "33333333-3333-4333-8333-333333333333",
+          "44444444-4444-4444-8444-444444444444",
+          "55555555-5555-4555-8555-555555555555",
+          "66666666-6666-4666-8666-666666666666"
+        ],
+        "hasWorkspace": true,
+        "hasSmhdLiteral": false,
+        "hasSmhdRepoName": true,
+        "hasSmhd": true,
+        "textSample": "workspace/home/steimerbyte/workspaceSuchenCtrl+KChatsDateienBots0Noch kein BotProjekte2workspace3Noctalia QA Walkthrough10:00Sidebar-Redesign Notizen21. Dez.Release-Checkliste Dezember20. Dez.smart-hyprland-monitors3Monitor-Profile prüfen09:30Daemon-Logs vom 21.12.21. Dez.Hotplug-Regression19. Dez.Ziehen · Doppelklick = 64 %Datei-Explorer0home/steimerbyte/workspacehexmetrolist-linux-steimerbyteminimax-mcp-rsomp-meta-orchestrationomp-plugin-sqlite-memoryomp-web-steimerbyteorca-openscale-themeorca"
+      },
+      "activeRow": {
+        "available": true,
+        "hasAccentBracket": false,
+        "hasAnyVisibleLeftBorder": false,
+        "project": {
+          "available": true,
+          "selectedHead": {
+            "tag": "div",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "solid",
+            "borderLeftColor": "rgb(30, 27, 19)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgb(250, 226, 135)",
+            "borderRadius": "12px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(30, 27, 19)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": 78,
+              "y": 187,
+              "width": 308,
+              "height": 36
+            }
+          },
+          "selectedButton": {
+            "tag": "button",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "none",
+            "borderLeftColor": "rgb(30, 27, 19)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(30, 27, 19)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": 102,
+              "y": 187,
+              "width": 219,
+              "height": 36
+            }
+          },
+          "section": {
+            "tag": "section",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "solid",
+            "borderLeftColor": "rgb(30, 27, 19)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(30, 27, 19)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": 78,
+              "y": 186,
+              "width": 308,
+              "height": 37
+            }
+          },
+          "hasAccentBracket": false,
+          "hasAnyVisibleLeftBorder": false
+        },
+        "session": {
+          "available": true,
+          "selectedRow": {
+            "tag": "div",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "solid",
+            "borderLeftColor": "rgb(30, 27, 19)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgb(250, 226, 135)",
+            "borderRadius": "12px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(30, 27, 19)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": 90,
+              "y": 232,
+              "width": 296,
+              "height": 32
+            }
+          },
+          "wrapper": {
+            "tag": "div",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "solid",
+            "borderLeftColor": "rgb(30, 27, 19)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(30, 27, 19)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": 78,
+              "y": 232,
+              "width": 308,
+              "height": 32
+            }
+          },
+          "hasAccentBracket": false,
+          "hasAnyVisibleLeftBorder": false
+        }
+      },
+      "activeRowHasAccentBracket": false,
+      "login": {
+        "isLoginView": false,
+        "pathname": "/",
+        "titleText": null,
+        "titleFontFamily": null,
+        "titleFirstFamily": null,
+        "titleUsesInter": null,
+        "passwordInputPresent": false
+      },
+      "loginTitleFontFamily": null,
+      "loginTitleFirstFamily": null,
+      "loginTitleUsesInter": null,
+      "calendar": {
+        "present": false,
+        "todayPresent": false,
+        "todayVisible": false,
+        "waferPresent": false,
+        "waferLayerPresent": false,
+        "waferState": null,
+        "waferVisible": false,
+        "mode": null,
+        "todayRect": null,
+        "waferRect": null,
+        "centerDelta": null,
+        "todayText": null,
+        "eventTitlesFound": []
+      },
+      "projectCards": {
+        "present": false,
+        "count": 0,
+        "names": []
+      },
+      "chat": {
+        "markdownPresent": true,
+        "markdownCount": 2,
+        "hasMarker": true,
+        "hasUserQuestion": true,
+        "hasTable": true,
+        "hasCodeBlock": true,
+        "hasHeading": true
+      },
+      "settings": {
+        "dialogPresent": true,
+        "dialogVisible": true,
+        "inViewport": true,
+        "rect": {
+          "x": 130,
+          "y": 23,
+          "width": 1180,
+          "height": 855,
+          "right": 1310,
+          "bottom": 878
+        },
+        "titleText": "Settings",
+        "dialogOverflow": {
+          "scrollWidth": 1178,
+          "clientWidth": 1178,
+          "scrollHeight": 853,
+          "clientHeight": 853
+        }
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": []
+    },
+    {
+      "key": "390-dark-login",
+      "view": "login",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "screenshot": "/tmp/omp-web-noctalia-theme/shots/390-dark-login.png",
+      "screenshotFile": "390-dark-login.png",
+      "pageUrl": "http://127.0.0.1:30143/login",
+      "pageTitle": "omp-web",
+      "themeState": {
+        "modeAttr": "dark",
+        "hasDarkClass": true,
+        "colorScheme": null,
+        "paletteName": null
+      },
+      "tokens": {
+        "bgRaw": "#16130b",
+        "accentRaw": "#dcc66e",
+        "bgResolved": "rgb(22, 19, 11)",
+        "accentResolved": "rgb(220, 198, 110)",
+        "expectedBg": "#16130B",
+        "expectedAccent": "#DCC66E",
+        "expectedBgResolved": "rgb(22, 19, 11)",
+        "expectedAccentResolved": "rgb(220, 198, 110)",
+        "bgMatchesExpected": true,
+        "accentMatchesExpected": true
+      },
+      "documentOverflow": {
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "clientWidth": 390,
+        "documentScrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "rootWidth": 390,
+        "overflowPx": 0,
+        "hasHorizontalOverflow": false
+      },
+      "bodyFontFamily": "Inter, \"Adwaita Sans\", \"Noto Sans\", system-ui, sans-serif",
+      "bodyFontFirst": "Inter",
+      "bodyFontStartsWithInter": true,
+      "sidebar": {
+        "present": false,
+        "visible": false,
+        "containerClass": null,
+        "projectRows": [],
+        "sessionIds": [],
+        "hasWorkspace": false,
+        "hasSmhdLiteral": false,
+        "hasSmhdRepoName": false,
+        "hasSmhd": false,
+        "textSample": ""
+      },
+      "activeRow": {
+        "available": false,
+        "hasAccentBracket": null,
+        "hasAnyVisibleLeftBorder": null,
+        "project": {
+          "available": false,
+          "selectedHead": null,
+          "selectedButton": null,
+          "section": null,
+          "hasAccentBracket": null,
+          "hasAnyVisibleLeftBorder": null
+        },
+        "session": {
+          "available": false,
+          "selectedRow": null,
+          "wrapper": null,
+          "hasAccentBracket": null,
+          "hasAnyVisibleLeftBorder": null
+        }
+      },
+      "activeRowHasAccentBracket": null,
+      "login": {
+        "isLoginView": true,
+        "pathname": "/login",
+        "titleText": "Willkommen zurück",
+        "titleFontFamily": "Inter, \"Adwaita Sans\", \"Noto Sans\", system-ui, sans-serif",
+        "titleFirstFamily": "Inter",
+        "titleUsesInter": true,
+        "passwordInputPresent": true
+      },
+      "loginTitleFontFamily": "Inter, \"Adwaita Sans\", \"Noto Sans\", system-ui, sans-serif",
+      "loginTitleFirstFamily": "Inter",
+      "loginTitleUsesInter": true,
+      "calendar": {
+        "present": false,
+        "todayPresent": false,
+        "todayVisible": false,
+        "waferPresent": false,
+        "waferLayerPresent": false,
+        "waferState": null,
+        "waferVisible": false,
+        "mode": null,
+        "todayRect": null,
+        "waferRect": null,
+        "centerDelta": null,
+        "todayText": null,
+        "eventTitlesFound": []
+      },
+      "projectCards": {
+        "present": false,
+        "count": 0,
+        "names": []
+      },
+      "chat": {
+        "markdownPresent": false,
+        "markdownCount": 0,
+        "hasMarker": false,
+        "hasUserQuestion": false,
+        "hasTable": false,
+        "hasCodeBlock": false,
+        "hasHeading": false
+      },
+      "settings": {
+        "dialogPresent": false,
+        "dialogVisible": false,
+        "inViewport": false,
+        "rect": null,
+        "titleText": null,
+        "dialogOverflow": null
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "loginFlow": {
+        "initialPageWasLogin": true,
+        "forcedLoginNavigation": false
+      }
+    },
+    {
+      "key": "390-dark-sidebar",
+      "view": "sidebar",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "screenshot": "/tmp/omp-web-noctalia-theme/shots/390-dark-sidebar.png",
+      "screenshotFile": "390-dark-sidebar.png",
+      "actionInfo": {
+        "sidebarMode": "mobile-drawer-opened"
+      },
+      "pageUrl": "http://127.0.0.1:30143/?session=11111111-1111-4111-8111-111111111111",
+      "pageTitle": "workspace - omp-web",
+      "themeState": {
+        "modeAttr": "dark",
+        "hasDarkClass": true,
+        "colorScheme": "dark",
+        "paletteName": "titanium"
+      },
+      "tokens": {
+        "bgRaw": "#16130B",
+        "accentRaw": "#DCC66E",
+        "bgResolved": "rgb(22, 19, 11)",
+        "accentResolved": "rgb(220, 198, 110)",
+        "expectedBg": "#16130B",
+        "expectedAccent": "#DCC66E",
+        "expectedBgResolved": "rgb(22, 19, 11)",
+        "expectedAccentResolved": "rgb(220, 198, 110)",
+        "bgMatchesExpected": true,
+        "accentMatchesExpected": true
+      },
+      "documentOverflow": {
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "clientWidth": 390,
+        "documentScrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "rootWidth": 390,
+        "overflowPx": 0,
+        "hasHorizontalOverflow": false
+      },
+      "bodyFontFamily": "Inter, \"Adwaita Sans\", \"Noto Sans\", system-ui, sans-serif",
+      "bodyFontFirst": "Inter",
+      "bodyFontStartsWithInter": true,
+      "sidebar": {
+        "present": true,
+        "visible": true,
+        "containerClass": "sidebar-container sidebar-open",
+        "projectRows": [
+          "/home/steimerbyte/workspace",
+          "/home/steimerbyte/workspace/smart-hyprland-monitors"
+        ],
+        "sessionIds": [
+          "11111111-1111-4111-8111-111111111111",
+          "22222222-2222-4222-8222-222222222222",
+          "33333333-3333-4333-8333-333333333333",
+          "44444444-4444-4444-8444-444444444444",
+          "55555555-5555-4555-8555-555555555555",
+          "66666666-6666-4666-8666-666666666666"
+        ],
+        "hasWorkspace": true,
+        "hasSmhdLiteral": false,
+        "hasSmhdRepoName": true,
+        "hasSmhd": true,
+        "textSample": "workspace/home/steimerbyte/workspaceSuchenCtrl+KChatsDateienBots0Noch kein BotProjekte2workspace3Noctalia QA Walkthrough10:00Sidebar-Redesign Notizen21. Dez.Release-Checkliste Dezember20. Dez.smart-hyprland-monitors3Monitor-Profile prüfen09:30Daemon-Logs vom 21.12.21. Dez.Hotplug-Regression19. Dez.Ziehen · Doppelklick = 64 %Datei-Explorer0home/steimerbyte/workspacehexmetrolist-linux-steimerbyteminimax-mcp-rsomp-meta-orchestrationomp-plugin-sqlite-memoryomp-web-steimerbyteorca-openscale-themeorca"
+      },
+      "activeRow": {
+        "available": true,
+        "hasAccentBracket": false,
+        "hasAnyVisibleLeftBorder": false,
+        "project": {
+          "available": true,
+          "selectedHead": {
+            "tag": "div",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "solid",
+            "borderLeftColor": "rgb(233, 226, 212)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgb(84, 70, 0)",
+            "borderRadius": "12px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(233, 226, 212)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": 6,
+              "y": 333,
+              "width": 327,
+              "height": 44
+            }
+          },
+          "selectedButton": {
+            "tag": "button",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "none",
+            "borderLeftColor": "rgb(233, 226, 212)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(233, 226, 212)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": 50,
+              "y": 333,
+              "width": 178,
+              "height": 44
+            }
+          },
+          "section": {
+            "tag": "section",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "solid",
+            "borderLeftColor": "rgb(233, 226, 212)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(233, 226, 212)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": 6,
+              "y": 332,
+              "width": 327,
+              "height": 45
+            }
+          },
+          "hasAccentBracket": false,
+          "hasAnyVisibleLeftBorder": false
+        },
+        "session": {
+          "available": true,
+          "selectedRow": {
+            "tag": "div",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "solid",
+            "borderLeftColor": "rgb(233, 226, 212)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgb(84, 70, 0)",
+            "borderRadius": "12px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(233, 226, 212)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": 18,
+              "y": 386,
+              "width": 315,
+              "height": 44
+            }
+          },
+          "wrapper": {
+            "tag": "div",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "solid",
+            "borderLeftColor": "rgb(233, 226, 212)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(233, 226, 212)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": 6,
+              "y": 386,
+              "width": 327,
+              "height": 44
+            }
+          },
+          "hasAccentBracket": false,
+          "hasAnyVisibleLeftBorder": false
+        }
+      },
+      "activeRowHasAccentBracket": false,
+      "login": {
+        "isLoginView": false,
+        "pathname": "/",
+        "titleText": null,
+        "titleFontFamily": null,
+        "titleFirstFamily": null,
+        "titleUsesInter": null,
+        "passwordInputPresent": false
+      },
+      "loginTitleFontFamily": null,
+      "loginTitleFirstFamily": null,
+      "loginTitleUsesInter": null,
+      "calendar": {
+        "present": false,
+        "todayPresent": false,
+        "todayVisible": false,
+        "waferPresent": false,
+        "waferLayerPresent": false,
+        "waferState": null,
+        "waferVisible": false,
+        "mode": null,
+        "todayRect": null,
+        "waferRect": null,
+        "centerDelta": null,
+        "todayText": null,
+        "eventTitlesFound": []
+      },
+      "projectCards": {
+        "present": false,
+        "count": 0,
+        "names": []
+      },
+      "chat": {
+        "markdownPresent": true,
+        "markdownCount": 2,
+        "hasMarker": true,
+        "hasUserQuestion": true,
+        "hasTable": true,
+        "hasCodeBlock": true,
+        "hasHeading": true
+      },
+      "settings": {
+        "dialogPresent": false,
+        "dialogVisible": false,
+        "inViewport": false,
+        "rect": null,
+        "titleText": null,
+        "dialogOverflow": null
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": []
+    },
+    {
+      "key": "390-dark-projects",
+      "view": "projects",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "screenshot": "/tmp/omp-web-noctalia-theme/shots/390-dark-projects.png",
+      "screenshotFile": "390-dark-projects.png",
+      "actionInfo": null,
+      "pageUrl": "http://127.0.0.1:30143/?view=projects",
+      "pageTitle": "omp-web",
+      "themeState": {
+        "modeAttr": "dark",
+        "hasDarkClass": true,
+        "colorScheme": "dark",
+        "paletteName": "titanium"
+      },
+      "tokens": {
+        "bgRaw": "#16130B",
+        "accentRaw": "#DCC66E",
+        "bgResolved": "rgb(22, 19, 11)",
+        "accentResolved": "rgb(220, 198, 110)",
+        "expectedBg": "#16130B",
+        "expectedAccent": "#DCC66E",
+        "expectedBgResolved": "rgb(22, 19, 11)",
+        "expectedAccentResolved": "rgb(220, 198, 110)",
+        "bgMatchesExpected": true,
+        "accentMatchesExpected": true
+      },
+      "documentOverflow": {
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "clientWidth": 390,
+        "documentScrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "rootWidth": 390,
+        "overflowPx": 0,
+        "hasHorizontalOverflow": false
+      },
+      "bodyFontFamily": "Inter, \"Adwaita Sans\", \"Noto Sans\", system-ui, sans-serif",
+      "bodyFontFirst": "Inter",
+      "bodyFontStartsWithInter": true,
+      "sidebar": {
+        "present": true,
+        "visible": false,
+        "containerClass": "sidebar-container sidebar-closed",
+        "projectRows": [
+          "/home/steimerbyte/workspace",
+          "/home/steimerbyte/workspace/smart-hyprland-monitors"
+        ],
+        "sessionIds": [
+          "11111111-1111-4111-8111-111111111111",
+          "22222222-2222-4222-8222-222222222222",
+          "33333333-3333-4333-8333-333333333333",
+          "44444444-4444-4444-8444-444444444444",
+          "55555555-5555-4555-8555-555555555555",
+          "66666666-6666-4666-8666-666666666666"
+        ],
+        "hasWorkspace": true,
+        "hasSmhdLiteral": false,
+        "hasSmhdRepoName": true,
+        "hasSmhd": true,
+        "textSample": "workspace/home/steimerbyte/workspaceSuchenCtrl+KChatsDateienBots0Noch kein BotProjekte2workspace3Noctalia QA Walkthrough10:00Sidebar-Redesign Notizen21. Dez.Release-Checkliste Dezember20. Dez.smart-hyprland-monitors3Monitor-Profile prüfen09:30Daemon-Logs vom 21.12.21. Dez.Hotplug-Regression19. Dez.Ziehen · Doppelklick = 64 %Datei-Explorer0home/steimerbyte/workspacehexmetrolist-linux-steimerbyteminimax-mcp-rsomp-meta-orchestrationomp-plugin-sqlite-memoryomp-web-steimerbyteorca-openscale-themeorca"
+      },
+      "activeRow": {
+        "available": true,
+        "hasAccentBracket": false,
+        "hasAnyVisibleLeftBorder": false,
+        "project": {
+          "available": true,
+          "selectedHead": {
+            "tag": "div",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "solid",
+            "borderLeftColor": "rgb(233, 226, 212)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgb(84, 70, 0)",
+            "borderRadius": "12px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(233, 226, 212)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": -334,
+              "y": 333,
+              "width": 327,
+              "height": 44
+            }
+          },
+          "selectedButton": {
+            "tag": "button",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "none",
+            "borderLeftColor": "rgb(233, 226, 212)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(233, 226, 212)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": -290,
+              "y": 333,
+              "width": 178,
+              "height": 44
+            }
+          },
+          "section": {
+            "tag": "section",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "solid",
+            "borderLeftColor": "rgb(233, 226, 212)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(233, 226, 212)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": -334,
+              "y": 332,
+              "width": 327,
+              "height": 45
+            }
+          },
+          "hasAccentBracket": false,
+          "hasAnyVisibleLeftBorder": false
+        },
+        "session": {
+          "available": false,
+          "selectedRow": null,
+          "wrapper": null,
+          "hasAccentBracket": null,
+          "hasAnyVisibleLeftBorder": null
+        }
+      },
+      "activeRowHasAccentBracket": false,
+      "login": {
+        "isLoginView": false,
+        "pathname": "/",
+        "titleText": null,
+        "titleFontFamily": null,
+        "titleFirstFamily": null,
+        "titleUsesInter": null,
+        "passwordInputPresent": false
+      },
+      "loginTitleFontFamily": null,
+      "loginTitleFirstFamily": null,
+      "loginTitleUsesInter": null,
+      "calendar": {
+        "present": false,
+        "todayPresent": false,
+        "todayVisible": false,
+        "waferPresent": false,
+        "waferLayerPresent": false,
+        "waferState": null,
+        "waferVisible": false,
+        "mode": null,
+        "todayRect": null,
+        "waferRect": null,
+        "centerDelta": null,
+        "todayText": null,
+        "eventTitlesFound": []
+      },
+      "projectCards": {
+        "present": true,
+        "count": 2,
+        "names": [
+          "workspace",
+          "smart-hyprland-monitors"
+        ]
+      },
+      "chat": {
+        "markdownPresent": false,
+        "markdownCount": 0,
+        "hasMarker": false,
+        "hasUserQuestion": false,
+        "hasTable": false,
+        "hasCodeBlock": false,
+        "hasHeading": false
+      },
+      "settings": {
+        "dialogPresent": false,
+        "dialogVisible": false,
+        "inViewport": false,
+        "rect": null,
+        "titleText": null,
+        "dialogOverflow": null
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": []
+    },
+    {
+      "key": "390-dark-chat",
+      "view": "chat",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "screenshot": "/tmp/omp-web-noctalia-theme/shots/390-dark-chat.png",
+      "screenshotFile": "390-dark-chat.png",
+      "actionInfo": null,
+      "pageUrl": "http://127.0.0.1:30143/?session=11111111-1111-4111-8111-111111111111",
+      "pageTitle": "workspace - omp-web",
+      "themeState": {
+        "modeAttr": "dark",
+        "hasDarkClass": true,
+        "colorScheme": "dark",
+        "paletteName": "titanium"
+      },
+      "tokens": {
+        "bgRaw": "#16130B",
+        "accentRaw": "#DCC66E",
+        "bgResolved": "rgb(22, 19, 11)",
+        "accentResolved": "rgb(220, 198, 110)",
+        "expectedBg": "#16130B",
+        "expectedAccent": "#DCC66E",
+        "expectedBgResolved": "rgb(22, 19, 11)",
+        "expectedAccentResolved": "rgb(220, 198, 110)",
+        "bgMatchesExpected": true,
+        "accentMatchesExpected": true
+      },
+      "documentOverflow": {
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "clientWidth": 390,
+        "documentScrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "rootWidth": 390,
+        "overflowPx": 0,
+        "hasHorizontalOverflow": false
+      },
+      "bodyFontFamily": "Inter, \"Adwaita Sans\", \"Noto Sans\", system-ui, sans-serif",
+      "bodyFontFirst": "Inter",
+      "bodyFontStartsWithInter": true,
+      "sidebar": {
+        "present": true,
+        "visible": false,
+        "containerClass": "sidebar-container sidebar-closed",
+        "projectRows": [
+          "/home/steimerbyte/workspace",
+          "/home/steimerbyte/workspace/smart-hyprland-monitors"
+        ],
+        "sessionIds": [
+          "11111111-1111-4111-8111-111111111111",
+          "22222222-2222-4222-8222-222222222222",
+          "33333333-3333-4333-8333-333333333333",
+          "44444444-4444-4444-8444-444444444444",
+          "55555555-5555-4555-8555-555555555555",
+          "66666666-6666-4666-8666-666666666666"
+        ],
+        "hasWorkspace": true,
+        "hasSmhdLiteral": false,
+        "hasSmhdRepoName": true,
+        "hasSmhd": true,
+        "textSample": "workspace/home/steimerbyte/workspaceSuchenCtrl+KChatsDateienBots0Noch kein BotProjekte2workspace3Noctalia QA Walkthrough10:00Sidebar-Redesign Notizen21. Dez.Release-Checkliste Dezember20. Dez.smart-hyprland-monitors3Monitor-Profile prüfen09:30Daemon-Logs vom 21.12.21. Dez.Hotplug-Regression19. Dez.Ziehen · Doppelklick = 64 %Datei-Explorer0home/steimerbyte/workspacehexmetrolist-linux-steimerbyteminimax-mcp-rsomp-meta-orchestrationomp-plugin-sqlite-memoryomp-web-steimerbyteorca-openscale-themeorca"
+      },
+      "activeRow": {
+        "available": true,
+        "hasAccentBracket": false,
+        "hasAnyVisibleLeftBorder": false,
+        "project": {
+          "available": true,
+          "selectedHead": {
+            "tag": "div",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "solid",
+            "borderLeftColor": "rgb(233, 226, 212)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgb(84, 70, 0)",
+            "borderRadius": "12px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(233, 226, 212)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": -334,
+              "y": 333,
+              "width": 327,
+              "height": 44
+            }
+          },
+          "selectedButton": {
+            "tag": "button",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "none",
+            "borderLeftColor": "rgb(233, 226, 212)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(233, 226, 212)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": -290,
+              "y": 333,
+              "width": 178,
+              "height": 44
+            }
+          },
+          "section": {
+            "tag": "section",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "solid",
+            "borderLeftColor": "rgb(233, 226, 212)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(233, 226, 212)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": -334,
+              "y": 332,
+              "width": 327,
+              "height": 45
+            }
+          },
+          "hasAccentBracket": false,
+          "hasAnyVisibleLeftBorder": false
+        },
+        "session": {
+          "available": true,
+          "selectedRow": {
+            "tag": "div",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "solid",
+            "borderLeftColor": "rgb(233, 226, 212)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgb(84, 70, 0)",
+            "borderRadius": "12px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(233, 226, 212)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": -322,
+              "y": 386,
+              "width": 315,
+              "height": 44
+            }
+          },
+          "wrapper": {
+            "tag": "div",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "solid",
+            "borderLeftColor": "rgb(233, 226, 212)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(233, 226, 212)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": -334,
+              "y": 386,
+              "width": 327,
+              "height": 44
+            }
+          },
+          "hasAccentBracket": false,
+          "hasAnyVisibleLeftBorder": false
+        }
+      },
+      "activeRowHasAccentBracket": false,
+      "login": {
+        "isLoginView": false,
+        "pathname": "/",
+        "titleText": null,
+        "titleFontFamily": null,
+        "titleFirstFamily": null,
+        "titleUsesInter": null,
+        "passwordInputPresent": false
+      },
+      "loginTitleFontFamily": null,
+      "loginTitleFirstFamily": null,
+      "loginTitleUsesInter": null,
+      "calendar": {
+        "present": false,
+        "todayPresent": false,
+        "todayVisible": false,
+        "waferPresent": false,
+        "waferLayerPresent": false,
+        "waferState": null,
+        "waferVisible": false,
+        "mode": null,
+        "todayRect": null,
+        "waferRect": null,
+        "centerDelta": null,
+        "todayText": null,
+        "eventTitlesFound": []
+      },
+      "projectCards": {
+        "present": false,
+        "count": 0,
+        "names": []
+      },
+      "chat": {
+        "markdownPresent": true,
+        "markdownCount": 2,
+        "hasMarker": true,
+        "hasUserQuestion": true,
+        "hasTable": true,
+        "hasCodeBlock": true,
+        "hasHeading": true
+      },
+      "settings": {
+        "dialogPresent": false,
+        "dialogVisible": false,
+        "inViewport": false,
+        "rect": null,
+        "titleText": null,
+        "dialogOverflow": null
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": []
+    },
+    {
+      "key": "390-dark-calendar",
+      "view": "calendar",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "screenshot": "/tmp/omp-web-noctalia-theme/shots/390-dark-calendar.png",
+      "screenshotFile": "390-dark-calendar.png",
+      "actionInfo": {
+        "monthTabFound": true,
+        "monthTabLabel": "Monat",
+        "monthTabClicked": true
+      },
+      "pageUrl": "http://127.0.0.1:30143/?view=calendar",
+      "pageTitle": "omp-web",
+      "themeState": {
+        "modeAttr": "dark",
+        "hasDarkClass": true,
+        "colorScheme": "dark",
+        "paletteName": "titanium"
+      },
+      "tokens": {
+        "bgRaw": "#16130B",
+        "accentRaw": "#DCC66E",
+        "bgResolved": "rgb(22, 19, 11)",
+        "accentResolved": "rgb(220, 198, 110)",
+        "expectedBg": "#16130B",
+        "expectedAccent": "#DCC66E",
+        "expectedBgResolved": "rgb(22, 19, 11)",
+        "expectedAccentResolved": "rgb(220, 198, 110)",
+        "bgMatchesExpected": true,
+        "accentMatchesExpected": true
+      },
+      "documentOverflow": {
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "clientWidth": 390,
+        "documentScrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "rootWidth": 390,
+        "overflowPx": 0,
+        "hasHorizontalOverflow": false
+      },
+      "bodyFontFamily": "Inter, \"Adwaita Sans\", \"Noto Sans\", system-ui, sans-serif",
+      "bodyFontFirst": "Inter",
+      "bodyFontStartsWithInter": true,
+      "sidebar": {
+        "present": true,
+        "visible": false,
+        "containerClass": "sidebar-container sidebar-closed",
+        "projectRows": [
+          "/home/steimerbyte/workspace",
+          "/home/steimerbyte/workspace/smart-hyprland-monitors"
+        ],
+        "sessionIds": [
+          "11111111-1111-4111-8111-111111111111",
+          "22222222-2222-4222-8222-222222222222",
+          "33333333-3333-4333-8333-333333333333",
+          "44444444-4444-4444-8444-444444444444",
+          "55555555-5555-4555-8555-555555555555",
+          "66666666-6666-4666-8666-666666666666"
+        ],
+        "hasWorkspace": true,
+        "hasSmhdLiteral": false,
+        "hasSmhdRepoName": true,
+        "hasSmhd": true,
+        "textSample": "workspace/home/steimerbyte/workspaceSuchenCtrl+KChatsDateienBots0Noch kein BotProjekte2workspace3Noctalia QA Walkthrough10:00Sidebar-Redesign Notizen21. Dez.Release-Checkliste Dezember20. Dez.smart-hyprland-monitors3Monitor-Profile prüfen09:30Daemon-Logs vom 21.12.21. Dez.Hotplug-Regression19. Dez.Ziehen · Doppelklick = 64 %Datei-Explorer0home/steimerbyte/workspacehexmetrolist-linux-steimerbyteminimax-mcp-rsomp-meta-orchestrationomp-plugin-sqlite-memoryomp-web-steimerbyteorca-openscale-themeorca"
+      },
+      "activeRow": {
+        "available": true,
+        "hasAccentBracket": false,
+        "hasAnyVisibleLeftBorder": false,
+        "project": {
+          "available": true,
+          "selectedHead": {
+            "tag": "div",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "solid",
+            "borderLeftColor": "rgb(233, 226, 212)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgb(84, 70, 0)",
+            "borderRadius": "12px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(233, 226, 212)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": -334,
+              "y": 333,
+              "width": 327,
+              "height": 44
+            }
+          },
+          "selectedButton": {
+            "tag": "button",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "none",
+            "borderLeftColor": "rgb(233, 226, 212)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(233, 226, 212)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": -290,
+              "y": 333,
+              "width": 178,
+              "height": 44
+            }
+          },
+          "section": {
+            "tag": "section",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "solid",
+            "borderLeftColor": "rgb(233, 226, 212)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(233, 226, 212)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": -334,
+              "y": 332,
+              "width": 327,
+              "height": 45
+            }
+          },
+          "hasAccentBracket": false,
+          "hasAnyVisibleLeftBorder": false
+        },
+        "session": {
+          "available": false,
+          "selectedRow": null,
+          "wrapper": null,
+          "hasAccentBracket": null,
+          "hasAnyVisibleLeftBorder": null
+        }
+      },
+      "activeRowHasAccentBracket": false,
+      "login": {
+        "isLoginView": false,
+        "pathname": "/",
+        "titleText": null,
+        "titleFontFamily": null,
+        "titleFirstFamily": null,
+        "titleUsesInter": null,
+        "passwordInputPresent": false
+      },
+      "loginTitleFontFamily": null,
+      "loginTitleFirstFamily": null,
+      "loginTitleUsesInter": null,
+      "calendar": {
+        "present": true,
+        "todayPresent": true,
+        "todayVisible": true,
+        "todayText": "22Inventur & Release+1 weitere",
+        "todayRect": {
+          "x": 61,
+          "y": 660,
+          "top": 660,
+          "right": 115,
+          "bottom": 748,
+          "left": 61,
+          "width": 53,
+          "height": 88,
+          "display": "block",
+          "visibility": "visible",
+          "opacity": "1",
+          "inViewport": true
+        },
+        "waferPresent": true,
+        "waferLayerPresent": true,
+        "waferState": "visible",
+        "waferRect": {
+          "x": -131,
+          "y": 583,
+          "top": 583,
+          "right": 307,
+          "bottom": 825,
+          "left": -131,
+          "width": 439,
+          "height": 243,
+          "display": "block",
+          "visibility": "visible",
+          "opacity": "1",
+          "inViewport": true
+        },
+        "waferVisible": true,
+        "centerDelta": {
+          "dx": 1,
+          "dy": 1
+        },
+        "mode": "Monat",
+        "eventTitlesFound": [
+          "Inventur & Release",
+          "Design-Review",
+          "Winterpause",
+          "Monatsabschluss"
+        ],
+        "rootRect": {
+          "x": 0,
+          "y": 89,
+          "top": 89,
+          "right": 390,
+          "bottom": 844,
+          "left": 0,
+          "width": 390,
+          "height": 755,
+          "display": "flex",
+          "visibility": "visible",
+          "opacity": "1",
+          "inViewport": true
+        }
+      },
+      "projectCards": {
+        "present": false,
+        "count": 0,
+        "names": []
+      },
+      "chat": {
+        "markdownPresent": false,
+        "markdownCount": 0,
+        "hasMarker": false,
+        "hasUserQuestion": false,
+        "hasTable": false,
+        "hasCodeBlock": false,
+        "hasHeading": false
+      },
+      "settings": {
+        "dialogPresent": false,
+        "dialogVisible": false,
+        "inViewport": false,
+        "rect": null,
+        "titleText": null,
+        "dialogOverflow": null
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": []
+    },
+    {
+      "key": "390-dark-settings",
+      "view": "settings",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "screenshot": "/tmp/omp-web-noctalia-theme/shots/390-dark-settings.png",
+      "screenshotFile": "390-dark-settings.png",
+      "actionInfo": {
+        "via": "mobile-nav-grid",
+        "settingsCellLabel": "Einstellungen"
+      },
+      "pageUrl": "http://127.0.0.1:30143/?session=11111111-1111-4111-8111-111111111111",
+      "pageTitle": "workspace - omp-web",
+      "themeState": {
+        "modeAttr": "dark",
+        "hasDarkClass": true,
+        "colorScheme": "dark",
+        "paletteName": "titanium"
+      },
+      "tokens": {
+        "bgRaw": "#16130B",
+        "accentRaw": "#DCC66E",
+        "bgResolved": "rgb(22, 19, 11)",
+        "accentResolved": "rgb(220, 198, 110)",
+        "expectedBg": "#16130B",
+        "expectedAccent": "#DCC66E",
+        "expectedBgResolved": "rgb(22, 19, 11)",
+        "expectedAccentResolved": "rgb(220, 198, 110)",
+        "bgMatchesExpected": true,
+        "accentMatchesExpected": true
+      },
+      "documentOverflow": {
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "clientWidth": 390,
+        "documentScrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "rootWidth": 390,
+        "overflowPx": 0,
+        "hasHorizontalOverflow": false
+      },
+      "bodyFontFamily": "Inter, \"Adwaita Sans\", \"Noto Sans\", system-ui, sans-serif",
+      "bodyFontFirst": "Inter",
+      "bodyFontStartsWithInter": true,
+      "sidebar": {
+        "present": true,
+        "visible": false,
+        "containerClass": "sidebar-container sidebar-closed",
+        "projectRows": [
+          "/home/steimerbyte/workspace",
+          "/home/steimerbyte/workspace/smart-hyprland-monitors"
+        ],
+        "sessionIds": [
+          "11111111-1111-4111-8111-111111111111",
+          "22222222-2222-4222-8222-222222222222",
+          "33333333-3333-4333-8333-333333333333",
+          "44444444-4444-4444-8444-444444444444",
+          "55555555-5555-4555-8555-555555555555",
+          "66666666-6666-4666-8666-666666666666"
+        ],
+        "hasWorkspace": true,
+        "hasSmhdLiteral": false,
+        "hasSmhdRepoName": true,
+        "hasSmhd": true,
+        "textSample": "workspace/home/steimerbyte/workspaceSuchenCtrl+KChatsDateienBots0Noch kein BotProjekte2workspace3Noctalia QA Walkthrough10:00Sidebar-Redesign Notizen21. Dez.Release-Checkliste Dezember20. Dez.smart-hyprland-monitors3Monitor-Profile prüfen09:30Daemon-Logs vom 21.12.21. Dez.Hotplug-Regression19. Dez.Ziehen · Doppelklick = 64 %Datei-Explorer0home/steimerbyte/workspacehexmetrolist-linux-steimerbyteminimax-mcp-rsomp-meta-orchestrationomp-plugin-sqlite-memoryomp-web-steimerbyteorca-openscale-themeorca"
+      },
+      "activeRow": {
+        "available": true,
+        "hasAccentBracket": false,
+        "hasAnyVisibleLeftBorder": false,
+        "project": {
+          "available": true,
+          "selectedHead": {
+            "tag": "div",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "solid",
+            "borderLeftColor": "rgb(233, 226, 212)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgb(84, 70, 0)",
+            "borderRadius": "12px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(233, 226, 212)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": -334,
+              "y": 333,
+              "width": 327,
+              "height": 44
+            }
+          },
+          "selectedButton": {
+            "tag": "button",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "none",
+            "borderLeftColor": "rgb(233, 226, 212)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(233, 226, 212)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": -290,
+              "y": 333,
+              "width": 178,
+              "height": 44
+            }
+          },
+          "section": {
+            "tag": "section",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "solid",
+            "borderLeftColor": "rgb(233, 226, 212)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(233, 226, 212)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": -334,
+              "y": 332,
+              "width": 327,
+              "height": 45
+            }
+          },
+          "hasAccentBracket": false,
+          "hasAnyVisibleLeftBorder": false
+        },
+        "session": {
+          "available": true,
+          "selectedRow": {
+            "tag": "div",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "solid",
+            "borderLeftColor": "rgb(233, 226, 212)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgb(84, 70, 0)",
+            "borderRadius": "12px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(233, 226, 212)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": -322,
+              "y": 386,
+              "width": 315,
+              "height": 44
+            }
+          },
+          "wrapper": {
+            "tag": "div",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "solid",
+            "borderLeftColor": "rgb(233, 226, 212)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(233, 226, 212)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": -334,
+              "y": 386,
+              "width": 327,
+              "height": 44
+            }
+          },
+          "hasAccentBracket": false,
+          "hasAnyVisibleLeftBorder": false
+        }
+      },
+      "activeRowHasAccentBracket": false,
+      "login": {
+        "isLoginView": false,
+        "pathname": "/",
+        "titleText": null,
+        "titleFontFamily": null,
+        "titleFirstFamily": null,
+        "titleUsesInter": null,
+        "passwordInputPresent": false
+      },
+      "loginTitleFontFamily": null,
+      "loginTitleFirstFamily": null,
+      "loginTitleUsesInter": null,
+      "calendar": {
+        "present": false,
+        "todayPresent": false,
+        "todayVisible": false,
+        "waferPresent": false,
+        "waferLayerPresent": false,
+        "waferState": null,
+        "waferVisible": false,
+        "mode": null,
+        "todayRect": null,
+        "waferRect": null,
+        "centerDelta": null,
+        "todayText": null,
+        "eventTitlesFound": []
+      },
+      "projectCards": {
+        "present": false,
+        "count": 0,
+        "names": []
+      },
+      "chat": {
+        "markdownPresent": true,
+        "markdownCount": 2,
+        "hasMarker": true,
+        "hasUserQuestion": true,
+        "hasTable": true,
+        "hasCodeBlock": true,
+        "hasHeading": true
+      },
+      "settings": {
+        "dialogPresent": true,
+        "dialogVisible": true,
+        "inViewport": true,
+        "rect": {
+          "x": 10,
+          "y": 21,
+          "width": 371,
+          "height": 802,
+          "right": 380,
+          "bottom": 823
+        },
+        "titleText": "Settings",
+        "dialogOverflow": {
+          "scrollWidth": 369,
+          "clientWidth": 369,
+          "scrollHeight": 800,
+          "clientHeight": 800
+        }
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": []
+    },
+    {
+      "key": "390-light-login",
+      "view": "login",
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "screenshot": "/tmp/omp-web-noctalia-theme/shots/390-light-login.png",
+      "screenshotFile": "390-light-login.png",
+      "pageUrl": "http://127.0.0.1:30143/login",
+      "pageTitle": "omp-web",
+      "themeState": {
+        "modeAttr": "light",
+        "hasDarkClass": false,
+        "colorScheme": null,
+        "paletteName": null
+      },
+      "tokens": {
+        "bgRaw": "#fff9ee",
+        "accentRaw": "#6e5d0e",
+        "bgResolved": "rgb(255, 249, 238)",
+        "accentResolved": "rgb(110, 93, 14)",
+        "expectedBg": "#FFF9EE",
+        "expectedAccent": "#6E5D0E",
+        "expectedBgResolved": "rgb(255, 249, 238)",
+        "expectedAccentResolved": "rgb(110, 93, 14)",
+        "bgMatchesExpected": true,
+        "accentMatchesExpected": true
+      },
+      "documentOverflow": {
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "clientWidth": 390,
+        "documentScrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "rootWidth": 390,
+        "overflowPx": 0,
+        "hasHorizontalOverflow": false
+      },
+      "bodyFontFamily": "Inter, \"Adwaita Sans\", \"Noto Sans\", system-ui, sans-serif",
+      "bodyFontFirst": "Inter",
+      "bodyFontStartsWithInter": true,
+      "sidebar": {
+        "present": false,
+        "visible": false,
+        "containerClass": null,
+        "projectRows": [],
+        "sessionIds": [],
+        "hasWorkspace": false,
+        "hasSmhdLiteral": false,
+        "hasSmhdRepoName": false,
+        "hasSmhd": false,
+        "textSample": ""
+      },
+      "activeRow": {
+        "available": false,
+        "hasAccentBracket": null,
+        "hasAnyVisibleLeftBorder": null,
+        "project": {
+          "available": false,
+          "selectedHead": null,
+          "selectedButton": null,
+          "section": null,
+          "hasAccentBracket": null,
+          "hasAnyVisibleLeftBorder": null
+        },
+        "session": {
+          "available": false,
+          "selectedRow": null,
+          "wrapper": null,
+          "hasAccentBracket": null,
+          "hasAnyVisibleLeftBorder": null
+        }
+      },
+      "activeRowHasAccentBracket": null,
+      "login": {
+        "isLoginView": true,
+        "pathname": "/login",
+        "titleText": "Willkommen zurück",
+        "titleFontFamily": "Inter, \"Adwaita Sans\", \"Noto Sans\", system-ui, sans-serif",
+        "titleFirstFamily": "Inter",
+        "titleUsesInter": true,
+        "passwordInputPresent": true
+      },
+      "loginTitleFontFamily": "Inter, \"Adwaita Sans\", \"Noto Sans\", system-ui, sans-serif",
+      "loginTitleFirstFamily": "Inter",
+      "loginTitleUsesInter": true,
+      "calendar": {
+        "present": false,
+        "todayPresent": false,
+        "todayVisible": false,
+        "waferPresent": false,
+        "waferLayerPresent": false,
+        "waferState": null,
+        "waferVisible": false,
+        "mode": null,
+        "todayRect": null,
+        "waferRect": null,
+        "centerDelta": null,
+        "todayText": null,
+        "eventTitlesFound": []
+      },
+      "projectCards": {
+        "present": false,
+        "count": 0,
+        "names": []
+      },
+      "chat": {
+        "markdownPresent": false,
+        "markdownCount": 0,
+        "hasMarker": false,
+        "hasUserQuestion": false,
+        "hasTable": false,
+        "hasCodeBlock": false,
+        "hasHeading": false
+      },
+      "settings": {
+        "dialogPresent": false,
+        "dialogVisible": false,
+        "inViewport": false,
+        "rect": null,
+        "titleText": null,
+        "dialogOverflow": null
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": [],
+      "loginFlow": {
+        "initialPageWasLogin": true,
+        "forcedLoginNavigation": false
+      }
+    },
+    {
+      "key": "390-light-sidebar",
+      "view": "sidebar",
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "screenshot": "/tmp/omp-web-noctalia-theme/shots/390-light-sidebar.png",
+      "screenshotFile": "390-light-sidebar.png",
+      "actionInfo": {
+        "sidebarMode": "mobile-drawer-opened"
+      },
+      "pageUrl": "http://127.0.0.1:30143/?session=11111111-1111-4111-8111-111111111111",
+      "pageTitle": "workspace - omp-web",
+      "themeState": {
+        "modeAttr": "light",
+        "hasDarkClass": false,
+        "colorScheme": "light",
+        "paletteName": "light"
+      },
+      "tokens": {
+        "bgRaw": "#FFF9EE",
+        "accentRaw": "#6E5D0E",
+        "bgResolved": "rgb(255, 249, 238)",
+        "accentResolved": "rgb(110, 93, 14)",
+        "expectedBg": "#FFF9EE",
+        "expectedAccent": "#6E5D0E",
+        "expectedBgResolved": "rgb(255, 249, 238)",
+        "expectedAccentResolved": "rgb(110, 93, 14)",
+        "bgMatchesExpected": true,
+        "accentMatchesExpected": true
+      },
+      "documentOverflow": {
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "clientWidth": 390,
+        "documentScrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "rootWidth": 390,
+        "overflowPx": 0,
+        "hasHorizontalOverflow": false
+      },
+      "bodyFontFamily": "Inter, \"Adwaita Sans\", \"Noto Sans\", system-ui, sans-serif",
+      "bodyFontFirst": "Inter",
+      "bodyFontStartsWithInter": true,
+      "sidebar": {
+        "present": true,
+        "visible": true,
+        "containerClass": "sidebar-container sidebar-open",
+        "projectRows": [
+          "/home/steimerbyte/workspace",
+          "/home/steimerbyte/workspace/smart-hyprland-monitors"
+        ],
+        "sessionIds": [
+          "11111111-1111-4111-8111-111111111111",
+          "22222222-2222-4222-8222-222222222222",
+          "33333333-3333-4333-8333-333333333333",
+          "44444444-4444-4444-8444-444444444444",
+          "55555555-5555-4555-8555-555555555555",
+          "66666666-6666-4666-8666-666666666666"
+        ],
+        "hasWorkspace": true,
+        "hasSmhdLiteral": false,
+        "hasSmhdRepoName": true,
+        "hasSmhd": true,
+        "textSample": "workspace/home/steimerbyte/workspaceSuchenCtrl+KChatsDateienBots0Noch kein BotProjekte2workspace3Noctalia QA Walkthrough10:00Sidebar-Redesign Notizen21. Dez.Release-Checkliste Dezember20. Dez.smart-hyprland-monitors3Monitor-Profile prüfen09:30Daemon-Logs vom 21.12.21. Dez.Hotplug-Regression19. Dez.Ziehen · Doppelklick = 64 %Datei-Explorer0home/steimerbyte/workspacehexmetrolist-linux-steimerbyteminimax-mcp-rsomp-meta-orchestrationomp-plugin-sqlite-memoryomp-web-steimerbyteorca-openscale-themeorca"
+      },
+      "activeRow": {
+        "available": true,
+        "hasAccentBracket": false,
+        "hasAnyVisibleLeftBorder": false,
+        "project": {
+          "available": true,
+          "selectedHead": {
+            "tag": "div",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "solid",
+            "borderLeftColor": "rgb(30, 27, 19)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgb(250, 226, 135)",
+            "borderRadius": "12px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(30, 27, 19)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": 6,
+              "y": 333,
+              "width": 327,
+              "height": 44
+            }
+          },
+          "selectedButton": {
+            "tag": "button",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "none",
+            "borderLeftColor": "rgb(30, 27, 19)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(30, 27, 19)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": 50,
+              "y": 333,
+              "width": 178,
+              "height": 44
+            }
+          },
+          "section": {
+            "tag": "section",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "solid",
+            "borderLeftColor": "rgb(30, 27, 19)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(30, 27, 19)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": 6,
+              "y": 332,
+              "width": 327,
+              "height": 45
+            }
+          },
+          "hasAccentBracket": false,
+          "hasAnyVisibleLeftBorder": false
+        },
+        "session": {
+          "available": true,
+          "selectedRow": {
+            "tag": "div",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "solid",
+            "borderLeftColor": "rgb(30, 27, 19)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgb(250, 226, 135)",
+            "borderRadius": "12px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(30, 27, 19)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": 18,
+              "y": 386,
+              "width": 315,
+              "height": 44
+            }
+          },
+          "wrapper": {
+            "tag": "div",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "solid",
+            "borderLeftColor": "rgb(30, 27, 19)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(30, 27, 19)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": 6,
+              "y": 386,
+              "width": 327,
+              "height": 44
+            }
+          },
+          "hasAccentBracket": false,
+          "hasAnyVisibleLeftBorder": false
+        }
+      },
+      "activeRowHasAccentBracket": false,
+      "login": {
+        "isLoginView": false,
+        "pathname": "/",
+        "titleText": null,
+        "titleFontFamily": null,
+        "titleFirstFamily": null,
+        "titleUsesInter": null,
+        "passwordInputPresent": false
+      },
+      "loginTitleFontFamily": null,
+      "loginTitleFirstFamily": null,
+      "loginTitleUsesInter": null,
+      "calendar": {
+        "present": false,
+        "todayPresent": false,
+        "todayVisible": false,
+        "waferPresent": false,
+        "waferLayerPresent": false,
+        "waferState": null,
+        "waferVisible": false,
+        "mode": null,
+        "todayRect": null,
+        "waferRect": null,
+        "centerDelta": null,
+        "todayText": null,
+        "eventTitlesFound": []
+      },
+      "projectCards": {
+        "present": false,
+        "count": 0,
+        "names": []
+      },
+      "chat": {
+        "markdownPresent": true,
+        "markdownCount": 2,
+        "hasMarker": true,
+        "hasUserQuestion": true,
+        "hasTable": true,
+        "hasCodeBlock": true,
+        "hasHeading": true
+      },
+      "settings": {
+        "dialogPresent": false,
+        "dialogVisible": false,
+        "inViewport": false,
+        "rect": null,
+        "titleText": null,
+        "dialogOverflow": null
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": []
+    },
+    {
+      "key": "390-light-projects",
+      "view": "projects",
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "screenshot": "/tmp/omp-web-noctalia-theme/shots/390-light-projects.png",
+      "screenshotFile": "390-light-projects.png",
+      "actionInfo": null,
+      "pageUrl": "http://127.0.0.1:30143/?view=projects",
+      "pageTitle": "omp-web",
+      "themeState": {
+        "modeAttr": "light",
+        "hasDarkClass": false,
+        "colorScheme": "light",
+        "paletteName": "light"
+      },
+      "tokens": {
+        "bgRaw": "#FFF9EE",
+        "accentRaw": "#6E5D0E",
+        "bgResolved": "rgb(255, 249, 238)",
+        "accentResolved": "rgb(110, 93, 14)",
+        "expectedBg": "#FFF9EE",
+        "expectedAccent": "#6E5D0E",
+        "expectedBgResolved": "rgb(255, 249, 238)",
+        "expectedAccentResolved": "rgb(110, 93, 14)",
+        "bgMatchesExpected": true,
+        "accentMatchesExpected": true
+      },
+      "documentOverflow": {
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "clientWidth": 390,
+        "documentScrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "rootWidth": 390,
+        "overflowPx": 0,
+        "hasHorizontalOverflow": false
+      },
+      "bodyFontFamily": "Inter, \"Adwaita Sans\", \"Noto Sans\", system-ui, sans-serif",
+      "bodyFontFirst": "Inter",
+      "bodyFontStartsWithInter": true,
+      "sidebar": {
+        "present": true,
+        "visible": false,
+        "containerClass": "sidebar-container sidebar-closed",
+        "projectRows": [
+          "/home/steimerbyte/workspace",
+          "/home/steimerbyte/workspace/smart-hyprland-monitors"
+        ],
+        "sessionIds": [
+          "11111111-1111-4111-8111-111111111111",
+          "22222222-2222-4222-8222-222222222222",
+          "33333333-3333-4333-8333-333333333333",
+          "44444444-4444-4444-8444-444444444444",
+          "55555555-5555-4555-8555-555555555555",
+          "66666666-6666-4666-8666-666666666666"
+        ],
+        "hasWorkspace": true,
+        "hasSmhdLiteral": false,
+        "hasSmhdRepoName": true,
+        "hasSmhd": true,
+        "textSample": "workspace/home/steimerbyte/workspaceSuchenCtrl+KChatsDateienBots0Noch kein BotProjekte2workspace3Noctalia QA Walkthrough10:00Sidebar-Redesign Notizen21. Dez.Release-Checkliste Dezember20. Dez.smart-hyprland-monitors3Monitor-Profile prüfen09:30Daemon-Logs vom 21.12.21. Dez.Hotplug-Regression19. Dez.Ziehen · Doppelklick = 64 %Datei-Explorer0home/steimerbyte/workspacehexmetrolist-linux-steimerbyteminimax-mcp-rsomp-meta-orchestrationomp-plugin-sqlite-memoryomp-web-steimerbyteorca-openscale-themeorca"
+      },
+      "activeRow": {
+        "available": true,
+        "hasAccentBracket": false,
+        "hasAnyVisibleLeftBorder": false,
+        "project": {
+          "available": true,
+          "selectedHead": {
+            "tag": "div",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "solid",
+            "borderLeftColor": "rgb(30, 27, 19)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgb(250, 226, 135)",
+            "borderRadius": "12px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(30, 27, 19)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": -334,
+              "y": 333,
+              "width": 327,
+              "height": 44
+            }
+          },
+          "selectedButton": {
+            "tag": "button",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "none",
+            "borderLeftColor": "rgb(30, 27, 19)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(30, 27, 19)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": -290,
+              "y": 333,
+              "width": 178,
+              "height": 44
+            }
+          },
+          "section": {
+            "tag": "section",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "solid",
+            "borderLeftColor": "rgb(30, 27, 19)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(30, 27, 19)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": -334,
+              "y": 332,
+              "width": 327,
+              "height": 45
+            }
+          },
+          "hasAccentBracket": false,
+          "hasAnyVisibleLeftBorder": false
+        },
+        "session": {
+          "available": false,
+          "selectedRow": null,
+          "wrapper": null,
+          "hasAccentBracket": null,
+          "hasAnyVisibleLeftBorder": null
+        }
+      },
+      "activeRowHasAccentBracket": false,
+      "login": {
+        "isLoginView": false,
+        "pathname": "/",
+        "titleText": null,
+        "titleFontFamily": null,
+        "titleFirstFamily": null,
+        "titleUsesInter": null,
+        "passwordInputPresent": false
+      },
+      "loginTitleFontFamily": null,
+      "loginTitleFirstFamily": null,
+      "loginTitleUsesInter": null,
+      "calendar": {
+        "present": false,
+        "todayPresent": false,
+        "todayVisible": false,
+        "waferPresent": false,
+        "waferLayerPresent": false,
+        "waferState": null,
+        "waferVisible": false,
+        "mode": null,
+        "todayRect": null,
+        "waferRect": null,
+        "centerDelta": null,
+        "todayText": null,
+        "eventTitlesFound": []
+      },
+      "projectCards": {
+        "present": true,
+        "count": 2,
+        "names": [
+          "workspace",
+          "smart-hyprland-monitors"
+        ]
+      },
+      "chat": {
+        "markdownPresent": false,
+        "markdownCount": 0,
+        "hasMarker": false,
+        "hasUserQuestion": false,
+        "hasTable": false,
+        "hasCodeBlock": false,
+        "hasHeading": false
+      },
+      "settings": {
+        "dialogPresent": false,
+        "dialogVisible": false,
+        "inViewport": false,
+        "rect": null,
+        "titleText": null,
+        "dialogOverflow": null
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": []
+    },
+    {
+      "key": "390-light-chat",
+      "view": "chat",
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "screenshot": "/tmp/omp-web-noctalia-theme/shots/390-light-chat.png",
+      "screenshotFile": "390-light-chat.png",
+      "actionInfo": null,
+      "pageUrl": "http://127.0.0.1:30143/?session=11111111-1111-4111-8111-111111111111",
+      "pageTitle": "workspace - omp-web",
+      "themeState": {
+        "modeAttr": "light",
+        "hasDarkClass": false,
+        "colorScheme": "light",
+        "paletteName": "light"
+      },
+      "tokens": {
+        "bgRaw": "#FFF9EE",
+        "accentRaw": "#6E5D0E",
+        "bgResolved": "rgb(255, 249, 238)",
+        "accentResolved": "rgb(110, 93, 14)",
+        "expectedBg": "#FFF9EE",
+        "expectedAccent": "#6E5D0E",
+        "expectedBgResolved": "rgb(255, 249, 238)",
+        "expectedAccentResolved": "rgb(110, 93, 14)",
+        "bgMatchesExpected": true,
+        "accentMatchesExpected": true
+      },
+      "documentOverflow": {
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "clientWidth": 390,
+        "documentScrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "rootWidth": 390,
+        "overflowPx": 0,
+        "hasHorizontalOverflow": false
+      },
+      "bodyFontFamily": "Inter, \"Adwaita Sans\", \"Noto Sans\", system-ui, sans-serif",
+      "bodyFontFirst": "Inter",
+      "bodyFontStartsWithInter": true,
+      "sidebar": {
+        "present": true,
+        "visible": false,
+        "containerClass": "sidebar-container sidebar-closed",
+        "projectRows": [
+          "/home/steimerbyte/workspace",
+          "/home/steimerbyte/workspace/smart-hyprland-monitors"
+        ],
+        "sessionIds": [
+          "11111111-1111-4111-8111-111111111111",
+          "22222222-2222-4222-8222-222222222222",
+          "33333333-3333-4333-8333-333333333333",
+          "44444444-4444-4444-8444-444444444444",
+          "55555555-5555-4555-8555-555555555555",
+          "66666666-6666-4666-8666-666666666666"
+        ],
+        "hasWorkspace": true,
+        "hasSmhdLiteral": false,
+        "hasSmhdRepoName": true,
+        "hasSmhd": true,
+        "textSample": "workspace/home/steimerbyte/workspaceSuchenCtrl+KChatsDateienBots0Noch kein BotProjekte2workspace3Noctalia QA Walkthrough10:00Sidebar-Redesign Notizen21. Dez.Release-Checkliste Dezember20. Dez.smart-hyprland-monitors3Monitor-Profile prüfen09:30Daemon-Logs vom 21.12.21. Dez.Hotplug-Regression19. Dez.Ziehen · Doppelklick = 64 %Datei-Explorer0home/steimerbyte/workspacehexmetrolist-linux-steimerbyteminimax-mcp-rsomp-meta-orchestrationomp-plugin-sqlite-memoryomp-web-steimerbyteorca-openscale-themeorca"
+      },
+      "activeRow": {
+        "available": true,
+        "hasAccentBracket": false,
+        "hasAnyVisibleLeftBorder": false,
+        "project": {
+          "available": true,
+          "selectedHead": {
+            "tag": "div",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "solid",
+            "borderLeftColor": "rgb(30, 27, 19)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgb(250, 226, 135)",
+            "borderRadius": "12px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(30, 27, 19)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": -334,
+              "y": 333,
+              "width": 327,
+              "height": 44
+            }
+          },
+          "selectedButton": {
+            "tag": "button",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "none",
+            "borderLeftColor": "rgb(30, 27, 19)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(30, 27, 19)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": -290,
+              "y": 333,
+              "width": 178,
+              "height": 44
+            }
+          },
+          "section": {
+            "tag": "section",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "solid",
+            "borderLeftColor": "rgb(30, 27, 19)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(30, 27, 19)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": -334,
+              "y": 332,
+              "width": 327,
+              "height": 45
+            }
+          },
+          "hasAccentBracket": false,
+          "hasAnyVisibleLeftBorder": false
+        },
+        "session": {
+          "available": true,
+          "selectedRow": {
+            "tag": "div",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "solid",
+            "borderLeftColor": "rgb(30, 27, 19)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgb(250, 226, 135)",
+            "borderRadius": "12px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(30, 27, 19)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": -322,
+              "y": 386,
+              "width": 315,
+              "height": 44
+            }
+          },
+          "wrapper": {
+            "tag": "div",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "solid",
+            "borderLeftColor": "rgb(30, 27, 19)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(30, 27, 19)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": -334,
+              "y": 386,
+              "width": 327,
+              "height": 44
+            }
+          },
+          "hasAccentBracket": false,
+          "hasAnyVisibleLeftBorder": false
+        }
+      },
+      "activeRowHasAccentBracket": false,
+      "login": {
+        "isLoginView": false,
+        "pathname": "/",
+        "titleText": null,
+        "titleFontFamily": null,
+        "titleFirstFamily": null,
+        "titleUsesInter": null,
+        "passwordInputPresent": false
+      },
+      "loginTitleFontFamily": null,
+      "loginTitleFirstFamily": null,
+      "loginTitleUsesInter": null,
+      "calendar": {
+        "present": false,
+        "todayPresent": false,
+        "todayVisible": false,
+        "waferPresent": false,
+        "waferLayerPresent": false,
+        "waferState": null,
+        "waferVisible": false,
+        "mode": null,
+        "todayRect": null,
+        "waferRect": null,
+        "centerDelta": null,
+        "todayText": null,
+        "eventTitlesFound": []
+      },
+      "projectCards": {
+        "present": false,
+        "count": 0,
+        "names": []
+      },
+      "chat": {
+        "markdownPresent": true,
+        "markdownCount": 2,
+        "hasMarker": true,
+        "hasUserQuestion": true,
+        "hasTable": true,
+        "hasCodeBlock": true,
+        "hasHeading": true
+      },
+      "settings": {
+        "dialogPresent": false,
+        "dialogVisible": false,
+        "inViewport": false,
+        "rect": null,
+        "titleText": null,
+        "dialogOverflow": null
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": []
+    },
+    {
+      "key": "390-light-calendar",
+      "view": "calendar",
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "screenshot": "/tmp/omp-web-noctalia-theme/shots/390-light-calendar.png",
+      "screenshotFile": "390-light-calendar.png",
+      "actionInfo": {
+        "monthTabFound": true,
+        "monthTabLabel": "Monat",
+        "monthTabClicked": true
+      },
+      "pageUrl": "http://127.0.0.1:30143/?view=calendar",
+      "pageTitle": "omp-web",
+      "themeState": {
+        "modeAttr": "light",
+        "hasDarkClass": false,
+        "colorScheme": "light",
+        "paletteName": "light"
+      },
+      "tokens": {
+        "bgRaw": "#FFF9EE",
+        "accentRaw": "#6E5D0E",
+        "bgResolved": "rgb(255, 249, 238)",
+        "accentResolved": "rgb(110, 93, 14)",
+        "expectedBg": "#FFF9EE",
+        "expectedAccent": "#6E5D0E",
+        "expectedBgResolved": "rgb(255, 249, 238)",
+        "expectedAccentResolved": "rgb(110, 93, 14)",
+        "bgMatchesExpected": true,
+        "accentMatchesExpected": true
+      },
+      "documentOverflow": {
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "clientWidth": 390,
+        "documentScrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "rootWidth": 390,
+        "overflowPx": 0,
+        "hasHorizontalOverflow": false
+      },
+      "bodyFontFamily": "Inter, \"Adwaita Sans\", \"Noto Sans\", system-ui, sans-serif",
+      "bodyFontFirst": "Inter",
+      "bodyFontStartsWithInter": true,
+      "sidebar": {
+        "present": true,
+        "visible": false,
+        "containerClass": "sidebar-container sidebar-closed",
+        "projectRows": [
+          "/home/steimerbyte/workspace",
+          "/home/steimerbyte/workspace/smart-hyprland-monitors"
+        ],
+        "sessionIds": [
+          "11111111-1111-4111-8111-111111111111",
+          "22222222-2222-4222-8222-222222222222",
+          "33333333-3333-4333-8333-333333333333",
+          "44444444-4444-4444-8444-444444444444",
+          "55555555-5555-4555-8555-555555555555",
+          "66666666-6666-4666-8666-666666666666"
+        ],
+        "hasWorkspace": true,
+        "hasSmhdLiteral": false,
+        "hasSmhdRepoName": true,
+        "hasSmhd": true,
+        "textSample": "workspace/home/steimerbyte/workspaceSuchenCtrl+KChatsDateienBots0Noch kein BotProjekte2workspace3Noctalia QA Walkthrough10:00Sidebar-Redesign Notizen21. Dez.Release-Checkliste Dezember20. Dez.smart-hyprland-monitors3Monitor-Profile prüfen09:30Daemon-Logs vom 21.12.21. Dez.Hotplug-Regression19. Dez.Ziehen · Doppelklick = 64 %Datei-Explorer0home/steimerbyte/workspacehexmetrolist-linux-steimerbyteminimax-mcp-rsomp-meta-orchestrationomp-plugin-sqlite-memoryomp-web-steimerbyteorca-openscale-themeorca"
+      },
+      "activeRow": {
+        "available": true,
+        "hasAccentBracket": false,
+        "hasAnyVisibleLeftBorder": false,
+        "project": {
+          "available": true,
+          "selectedHead": {
+            "tag": "div",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "solid",
+            "borderLeftColor": "rgb(30, 27, 19)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgb(250, 226, 135)",
+            "borderRadius": "12px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(30, 27, 19)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": -334,
+              "y": 333,
+              "width": 327,
+              "height": 44
+            }
+          },
+          "selectedButton": {
+            "tag": "button",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "none",
+            "borderLeftColor": "rgb(30, 27, 19)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(30, 27, 19)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": -290,
+              "y": 333,
+              "width": 178,
+              "height": 44
+            }
+          },
+          "section": {
+            "tag": "section",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "solid",
+            "borderLeftColor": "rgb(30, 27, 19)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(30, 27, 19)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": -334,
+              "y": 332,
+              "width": 327,
+              "height": 45
+            }
+          },
+          "hasAccentBracket": false,
+          "hasAnyVisibleLeftBorder": false
+        },
+        "session": {
+          "available": false,
+          "selectedRow": null,
+          "wrapper": null,
+          "hasAccentBracket": null,
+          "hasAnyVisibleLeftBorder": null
+        }
+      },
+      "activeRowHasAccentBracket": false,
+      "login": {
+        "isLoginView": false,
+        "pathname": "/",
+        "titleText": null,
+        "titleFontFamily": null,
+        "titleFirstFamily": null,
+        "titleUsesInter": null,
+        "passwordInputPresent": false
+      },
+      "loginTitleFontFamily": null,
+      "loginTitleFirstFamily": null,
+      "loginTitleUsesInter": null,
+      "calendar": {
+        "present": true,
+        "todayPresent": true,
+        "todayVisible": true,
+        "todayText": "22Inventur & Release+1 weitere",
+        "todayRect": {
+          "x": 61,
+          "y": 660,
+          "top": 660,
+          "right": 115,
+          "bottom": 748,
+          "left": 61,
+          "width": 53,
+          "height": 88,
+          "display": "block",
+          "visibility": "visible",
+          "opacity": "1",
+          "inViewport": true
+        },
+        "waferPresent": true,
+        "waferLayerPresent": true,
+        "waferState": "visible",
+        "waferRect": {
+          "x": -131,
+          "y": 583,
+          "top": 583,
+          "right": 307,
+          "bottom": 825,
+          "left": -131,
+          "width": 439,
+          "height": 243,
+          "display": "block",
+          "visibility": "visible",
+          "opacity": "1",
+          "inViewport": true
+        },
+        "waferVisible": true,
+        "centerDelta": {
+          "dx": 1,
+          "dy": 1
+        },
+        "mode": "Monat",
+        "eventTitlesFound": [
+          "Inventur & Release",
+          "Design-Review",
+          "Winterpause",
+          "Monatsabschluss"
+        ],
+        "rootRect": {
+          "x": 0,
+          "y": 89,
+          "top": 89,
+          "right": 390,
+          "bottom": 844,
+          "left": 0,
+          "width": 390,
+          "height": 755,
+          "display": "flex",
+          "visibility": "visible",
+          "opacity": "1",
+          "inViewport": true
+        }
+      },
+      "projectCards": {
+        "present": false,
+        "count": 0,
+        "names": []
+      },
+      "chat": {
+        "markdownPresent": false,
+        "markdownCount": 0,
+        "hasMarker": false,
+        "hasUserQuestion": false,
+        "hasTable": false,
+        "hasCodeBlock": false,
+        "hasHeading": false
+      },
+      "settings": {
+        "dialogPresent": false,
+        "dialogVisible": false,
+        "inViewport": false,
+        "rect": null,
+        "titleText": null,
+        "dialogOverflow": null
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": []
+    },
+    {
+      "key": "390-light-settings",
+      "view": "settings",
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "screenshot": "/tmp/omp-web-noctalia-theme/shots/390-light-settings.png",
+      "screenshotFile": "390-light-settings.png",
+      "actionInfo": {
+        "via": "mobile-nav-grid",
+        "settingsCellLabel": "Einstellungen"
+      },
+      "pageUrl": "http://127.0.0.1:30143/?session=11111111-1111-4111-8111-111111111111",
+      "pageTitle": "workspace - omp-web",
+      "themeState": {
+        "modeAttr": "light",
+        "hasDarkClass": false,
+        "colorScheme": "light",
+        "paletteName": "light"
+      },
+      "tokens": {
+        "bgRaw": "#FFF9EE",
+        "accentRaw": "#6E5D0E",
+        "bgResolved": "rgb(255, 249, 238)",
+        "accentResolved": "rgb(110, 93, 14)",
+        "expectedBg": "#FFF9EE",
+        "expectedAccent": "#6E5D0E",
+        "expectedBgResolved": "rgb(255, 249, 238)",
+        "expectedAccentResolved": "rgb(110, 93, 14)",
+        "bgMatchesExpected": true,
+        "accentMatchesExpected": true
+      },
+      "documentOverflow": {
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "clientWidth": 390,
+        "documentScrollWidth": 390,
+        "bodyScrollWidth": 390,
+        "rootWidth": 390,
+        "overflowPx": 0,
+        "hasHorizontalOverflow": false
+      },
+      "bodyFontFamily": "Inter, \"Adwaita Sans\", \"Noto Sans\", system-ui, sans-serif",
+      "bodyFontFirst": "Inter",
+      "bodyFontStartsWithInter": true,
+      "sidebar": {
+        "present": true,
+        "visible": false,
+        "containerClass": "sidebar-container sidebar-closed",
+        "projectRows": [
+          "/home/steimerbyte/workspace",
+          "/home/steimerbyte/workspace/smart-hyprland-monitors"
+        ],
+        "sessionIds": [
+          "11111111-1111-4111-8111-111111111111",
+          "22222222-2222-4222-8222-222222222222",
+          "33333333-3333-4333-8333-333333333333",
+          "44444444-4444-4444-8444-444444444444",
+          "55555555-5555-4555-8555-555555555555",
+          "66666666-6666-4666-8666-666666666666"
+        ],
+        "hasWorkspace": true,
+        "hasSmhdLiteral": false,
+        "hasSmhdRepoName": true,
+        "hasSmhd": true,
+        "textSample": "workspace/home/steimerbyte/workspaceSuchenCtrl+KChatsDateienBots0Noch kein BotProjekte2workspace3Noctalia QA Walkthrough10:00Sidebar-Redesign Notizen21. Dez.Release-Checkliste Dezember20. Dez.smart-hyprland-monitors3Monitor-Profile prüfen09:30Daemon-Logs vom 21.12.21. Dez.Hotplug-Regression19. Dez.Ziehen · Doppelklick = 64 %Datei-Explorer0home/steimerbyte/workspacehexmetrolist-linux-steimerbyteminimax-mcp-rsomp-meta-orchestrationomp-plugin-sqlite-memoryomp-web-steimerbyteorca-openscale-themeorca"
+      },
+      "activeRow": {
+        "available": true,
+        "hasAccentBracket": false,
+        "hasAnyVisibleLeftBorder": false,
+        "project": {
+          "available": true,
+          "selectedHead": {
+            "tag": "div",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "solid",
+            "borderLeftColor": "rgb(30, 27, 19)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgb(250, 226, 135)",
+            "borderRadius": "12px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(30, 27, 19)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": -334,
+              "y": 333,
+              "width": 327,
+              "height": 44
+            }
+          },
+          "selectedButton": {
+            "tag": "button",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "none",
+            "borderLeftColor": "rgb(30, 27, 19)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(30, 27, 19)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": -290,
+              "y": 333,
+              "width": 178,
+              "height": 44
+            }
+          },
+          "section": {
+            "tag": "section",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "solid",
+            "borderLeftColor": "rgb(30, 27, 19)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(30, 27, 19)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": -334,
+              "y": 332,
+              "width": 327,
+              "height": 45
+            }
+          },
+          "hasAccentBracket": false,
+          "hasAnyVisibleLeftBorder": false
+        },
+        "session": {
+          "available": true,
+          "selectedRow": {
+            "tag": "div",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "solid",
+            "borderLeftColor": "rgb(30, 27, 19)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgb(250, 226, 135)",
+            "borderRadius": "12px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(30, 27, 19)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": -322,
+              "y": 386,
+              "width": 315,
+              "height": 44
+            }
+          },
+          "wrapper": {
+            "tag": "div",
+            "borderLeftWidth": "0px",
+            "borderLeftStyle": "solid",
+            "borderLeftColor": "rgb(30, 27, 19)",
+            "borderLeftColorIsAccent": false,
+            "backgroundColor": "rgba(0, 0, 0, 0)",
+            "borderRadius": "0px",
+            "boxShadow": "none",
+            "leftBorderVisible": false,
+            "leftBorderIsAccent": false,
+            "beforeContent": "none",
+            "beforeBorderLeftWidth": "0px",
+            "beforeBorderLeftColor": "rgb(30, 27, 19)",
+            "beforeLeftBorderVisible": false,
+            "beforeLeftBorderIsAccent": false,
+            "rect": {
+              "x": -334,
+              "y": 386,
+              "width": 327,
+              "height": 44
+            }
+          },
+          "hasAccentBracket": false,
+          "hasAnyVisibleLeftBorder": false
+        }
+      },
+      "activeRowHasAccentBracket": false,
+      "login": {
+        "isLoginView": false,
+        "pathname": "/",
+        "titleText": null,
+        "titleFontFamily": null,
+        "titleFirstFamily": null,
+        "titleUsesInter": null,
+        "passwordInputPresent": false
+      },
+      "loginTitleFontFamily": null,
+      "loginTitleFirstFamily": null,
+      "loginTitleUsesInter": null,
+      "calendar": {
+        "present": false,
+        "todayPresent": false,
+        "todayVisible": false,
+        "waferPresent": false,
+        "waferLayerPresent": false,
+        "waferState": null,
+        "waferVisible": false,
+        "mode": null,
+        "todayRect": null,
+        "waferRect": null,
+        "centerDelta": null,
+        "todayText": null,
+        "eventTitlesFound": []
+      },
+      "projectCards": {
+        "present": false,
+        "count": 0,
+        "names": []
+      },
+      "chat": {
+        "markdownPresent": true,
+        "markdownCount": 2,
+        "hasMarker": true,
+        "hasUserQuestion": true,
+        "hasTable": true,
+        "hasCodeBlock": true,
+        "hasHeading": true
+      },
+      "settings": {
+        "dialogPresent": true,
+        "dialogVisible": true,
+        "inViewport": true,
+        "rect": {
+          "x": 10,
+          "y": 21,
+          "width": 371,
+          "height": 802,
+          "right": 380,
+          "bottom": 823
+        },
+        "titleText": "Settings",
+        "dialogOverflow": {
+          "scrollWidth": 369,
+          "clientWidth": 369,
+          "scrollHeight": 800,
+          "clientHeight": 800
+        }
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "httpErrors": []
+    }
+  ],
+  "contextErrors": [],
+  "summary": {
+    "statesExpected": 24,
+    "statesRecorded": 24,
+    "statesWithoutError": 24,
+    "loginViewsAvailable": 4,
+    "loginTitlesUseInter": [
+      {
+        "key": "1440-dark-login",
+        "titleFontFamily": "Inter, \"Adwaita Sans\", \"Noto Sans\", system-ui, sans-serif",
+        "usesInter": true
+      },
+      {
+        "key": "1440-light-login",
+        "titleFontFamily": "Inter, \"Adwaita Sans\", \"Noto Sans\", system-ui, sans-serif",
+        "usesInter": true
+      },
+      {
+        "key": "390-dark-login",
+        "titleFontFamily": "Inter, \"Adwaita Sans\", \"Noto Sans\", system-ui, sans-serif",
+        "usesInter": true
+      },
+      {
+        "key": "390-light-login",
+        "titleFontFamily": "Inter, \"Adwaita Sans\", \"Noto Sans\", system-ui, sans-serif",
+        "usesInter": true
+      }
+    ],
+    "tokenMismatches": [],
+    "documentOverflows": [],
+    "bodyFontFailures": [],
+    "sidebarProjectFailures": [],
+    "activeRowsWithAccentBracket": [],
+    "activeRowsWithAnyLeftBorder": [],
+    "activeRowMissingInSidebarOrChat": [],
+    "calendarWaferFailures": [],
+    "consoleErrorStates": [],
+    "pageErrorStates": []
+  }
+}

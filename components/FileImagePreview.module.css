@@ -7,7 +7,7 @@
   position: fixed;
   inset: 0;
   /* OpenScale: `dot-field` steht auf `none`; der Schleier bleibt derselbe. */
-  background-color: rgba(0, 0, 0, 0.6);
+  background-color: var(--scrim);
 }
 
 .panel {
@@ -21,8 +21,7 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-panel);
   background: var(--bg-panel);
-  /* Popups duerfen als einzige Flaeche einen Schatten tragen (DESIGN.md). */
-  box-shadow: 0 12px 32px -12px #000c;
+  box-shadow: var(--shadow-2);
 }
 
 .panel:focus {
@@ -76,7 +75,7 @@
   height: 24px;
   padding: 0;
   border: none;
-  border-radius: 0;
+  border-radius: var(--radius-control);
   background: transparent;
   color: var(--text-muted);
   cursor: pointer;
@@ -179,7 +178,7 @@
 .retryButton {
   padding: 4px 12px;
   border: 1px solid var(--border);
-  border-radius: 0;
+  border-radius: var(--radius-control);
   background: transparent;
   color: var(--text-muted);
   cursor: pointer;
@@ -214,7 +213,7 @@
   height: 24px;
   padding: 0 8px;
   border: 1px solid transparent;
-  border-radius: 0;
+  border-radius: var(--radius-control);
   background: transparent;
   color: var(--text-muted);
   cursor: pointer;

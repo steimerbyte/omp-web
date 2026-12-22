@@ -553,7 +553,7 @@ export function FileBrowserDialog({
     >
       <ModalPanel
         ref={panelRef}
-        className={`${styles.panel} os-corner-ticks`}
+        className={styles.panel}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
@@ -812,18 +812,13 @@ export function FileBrowserDialog({
           </Pressable>
           <Pressable
             type="button"
-            className={`${styles.button} os-btn-primary`}
+            className={`${styles.button} ${styles.primaryButton} os-btn-primary`}
             onClick={() => onConfirm(currentPath)}
             disabled={!canConfirm}
             style={{
               height: 32,
               padding: "0 16px",
               border: 0,
-              // Inline, damit der Hover der Utility die weisse Platte nicht
-              // auf --bg-selected umstellt (Text wuerde sonst unlesbar).
-              background: "var(--text)",
-              color: "var(--bg)",
-              fontWeight: 500,
             }}
           >
             {confirmLabel}

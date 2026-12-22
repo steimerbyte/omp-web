@@ -103,7 +103,7 @@ function SkillDetail({
               letterSpacing: "0.4px",
               textTransform: "uppercase",
               padding: "1px 5px",
-              borderRadius: 0,
+              borderRadius: 999,
               flexShrink: 0,
               border:
                 label === "project"
@@ -228,7 +228,7 @@ function SkillDetail({
                 style={{
                   padding: "4px 9px",
                   border: "1px solid var(--border)",
-                  borderRadius: 0,
+                  borderRadius: "var(--radius-control)",
                   background: "none",
                   color: "var(--text-muted)",
                   cursor: checkingUpdate || updating ? "not-allowed" : "pointer",
@@ -277,14 +277,10 @@ function SkillDetail({
               <button
                 onClick={onUpdate}
                 disabled={updating || checkingUpdate}
+                className="os-btn-primary"
                 style={{
+                  height: "auto",
                   padding: "4px 10px",
-                  border: "1px solid var(--text)",
-                  borderRadius: 0,
-                  background: "var(--text)",
-                  color: "var(--bg)",
-                  cursor: updating || checkingUpdate ? "not-allowed" : "pointer",
-                  opacity: updating || checkingUpdate ? 0.5 : 1,
                   fontSize: 11,
                   fontWeight: 600,
                 }}
@@ -452,7 +448,7 @@ function AddSkillPanel({
               fontFamily: "var(--font-mono)", fontSize: 12,
               background: "var(--bg)",
               border: "1px solid var(--border)",
-              borderRadius: 0,
+              borderRadius: "var(--radius-control)",
               color: "var(--text)",
               outline: "none",
             }}
@@ -460,6 +456,7 @@ function AddSkillPanel({
           <button
             onClick={() => search(query)}
             disabled={searching || !query.trim()}
+            className="os-btn-primary"
             style={{
               height: 34,
               padding: "0 16px",
@@ -468,12 +465,6 @@ function AddSkillPanel({
               fontWeight: 500,
               letterSpacing: "0.5px",
               textTransform: "uppercase",
-              borderRadius: 0,
-              border: "1px solid var(--text)",
-              background: "var(--text)",
-              color: "var(--bg)",
-              cursor: searching || !query.trim() ? "not-allowed" : "pointer",
-              opacity: searching || !query.trim() ? 0.5 : 1,
               flexShrink: 0,
             }}
           >
@@ -486,7 +477,7 @@ function AddSkillPanel({
           <div
             style={{
               display: "flex",
-              borderRadius: 0,
+              borderRadius: "var(--radius-control)",
               border: "1px solid var(--border)",
               overflow: "hidden",
               height: 26,
@@ -637,7 +628,7 @@ function AddSkillPanel({
                     flexShrink: 0,
                     padding: "5px 14px",
                     fontFamily: "var(--font-mono)", fontSize: 10, fontWeight: 500, letterSpacing: "0.5px", textTransform: "uppercase",
-                    borderRadius: 0,
+                    borderRadius: "var(--radius-control)",
                     border: "1px solid var(--border)",
                     cursor:
                       isInstalled || isInstalling || installing !== null
@@ -893,7 +884,7 @@ export function SkillsConfig({
         width: "100%",
         height: "100%",
         zIndex: embedded ? undefined : 1000,
-        background: embedded ? "transparent" : "rgba(0,0,0,0.35)",
+        background: embedded ? "transparent" : "var(--scrim)",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
@@ -910,7 +901,7 @@ export function SkillsConfig({
           maxHeight: embedded ? "none" : "calc(100dvh - 16px)",
           background: embedded ? "transparent" : "var(--bg-panel)",
           border: embedded ? "none" : "1px solid var(--border)",
-          borderRadius: 0,
+          borderRadius: "var(--radius-panel)",
           display: "flex",
           flexDirection: "column",
           overflow: "hidden",
@@ -1100,11 +1091,10 @@ export function SkillsConfig({
                           alignItems: "center",
                           gap: 7,
                           padding: "8px 8px",
-                          borderRadius: 0,
+                          borderRadius: "var(--radius-control)",
                           cursor: "pointer",
-                          boxShadow: isSelected ? "inset 2px 0 0 var(--accent)" : "none",
                           background: isSelected
-                            ? "var(--bg-selected)"
+                            ? "var(--accent-soft)"
                             : "none",
                         }}
                         onMouseEnter={(e) => {
@@ -1136,7 +1126,9 @@ export function SkillsConfig({
                             fontWeight: isSelected ? 600 : 400,
                             color: disabled
                               ? "var(--text-dim)"
-                              : "var(--text)",
+                              : isSelected
+                                ? "var(--accent-text)"
+                                : "var(--text)",
                             fontFamily: "var(--font-mono)",
                             flex: 1,
                             overflow: "hidden",
@@ -1244,10 +1236,10 @@ export function SkillsConfig({
                   alignItems: "center",
                   gap: 6,
                   padding: "7px 8px",
-                  borderRadius: 0,
+                  borderRadius: "var(--radius-control)",
                   cursor: "pointer",
-                  background: addMode ? "var(--bg-selected)" : "none",
-                  color: addMode ? "var(--accent)" : "var(--text-dim)",
+                  background: addMode ? "var(--accent-soft)" : "none",
+                  color: addMode ? "var(--accent-text)" : "var(--text-dim)",
                   fontSize: 12,
                 }}
                 onMouseEnter={(e) => {
@@ -1369,7 +1361,7 @@ export function SkillsConfig({
                   height: 34,
                   background: "none",
                   border: "1px solid var(--border)",
-                  borderRadius: 0,
+                  borderRadius: "var(--radius-control)",
                   color: "var(--text-muted)",
                   cursor:
                     checkingAll || updatingSkill !== null
@@ -1406,7 +1398,7 @@ export function SkillsConfig({
               height: 34,
               background: "none",
               border: "1px solid var(--border)",
-              borderRadius: 0,
+              borderRadius: "var(--radius-control)",
               color: "var(--text-muted)",
               cursor: "pointer",
               fontSize: 13,

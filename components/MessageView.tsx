@@ -817,7 +817,7 @@ function BlockView({ block, toolResults, isStreaming, streamingDuration, toolCal
 }
 
 function TextBlock({ block, isStreaming, cwd, onOpenFile }: { block: TextContent; isStreaming?: boolean; cwd?: string; onOpenFile?: (filePath: string) => void }) {
-  return <SafeMarkdownBody className="markdown-answer [font-family:var(--font-serif)]" isStreaming={isStreaming} cwd={cwd} onOpenFile={onOpenFile}>{block.text}</SafeMarkdownBody>;
+  return <SafeMarkdownBody className="markdown-answer [font-family:var(--font-display)]" isStreaming={isStreaming} cwd={cwd} onOpenFile={onOpenFile}>{block.text}</SafeMarkdownBody>;
 }
 
 function ThinkingBlock({ block, duration, sessionId, entryId, blockIndex }: {
@@ -1884,13 +1884,6 @@ function PatchTextView({ text }: { text: string }) {
             style={{
               display: "flex",
               background: bg,
-              borderLeft: kind === "added"
-                ? "3px solid var(--success)"
-                : kind === "removed"
-                ? "3px solid var(--danger)"
-                : kind === "hunk"
-                ? "3px solid var(--border-strong)"
-                : "3px solid transparent",
             }}
           >
             <span
@@ -2006,7 +1999,7 @@ function CompactionMessageView({ message }: { message: CustomMessage }) {
         </div>
 
         <div style={{ padding: "12px 14px" }}>
-          <div style={{ fontFamily: "var(--font-display)", color: "var(--text)", fontSize: 18, fontWeight: 300, lineHeight: 1.25, letterSpacing: "-0.2px" }}>
+          <div style={{ fontFamily: "var(--font-display)", color: "var(--text)", fontSize: 18, fontWeight: 600, lineHeight: 1.25, letterSpacing: "-0.01em" }}>
              {t("i18n.conversationCompacted")}
           </div>
           <div style={{ marginTop: 4, marginBottom: 10, color: "var(--text-muted)", fontSize: 12.5, lineHeight: 1.5 }}>

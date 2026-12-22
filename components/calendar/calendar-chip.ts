@@ -4,7 +4,7 @@ import { isCalendarColorPreset, normalizeCalendarColor, type CalendarColorPreset
  * Die Farbrolle eines Termins als Paar aus Chip-Flaeche, lesbarer Schrift und
  * Farbkante.
  *
- * Die fuenf Presets kommen aus den Atelier-Chip-Tokens (`--chip-*`). Damit
+ * Die fuenf Presets kommen aus den Noctalia-Chip-Tokens (`--chip-*`). Damit
  * tragen alle Termine in jedem Theme garantierten AA-Kontrast, auch das
  * dunkle. Eine freie Hex-Farbe hat kein Token; fuer sie bleibt die Mischung
  * aus Terminfarbe und Panel-Flaeche mit `var(--text)` als Schrift.

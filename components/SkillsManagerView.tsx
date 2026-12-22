@@ -227,12 +227,11 @@ export function SkillsManagerView({
           width: "100%",
           minHeight: isMobile ? 44 : undefined,
           padding: "9px 8px 9px 10px",
-          borderRadius: 0,
+          borderRadius: "var(--radius-control)",
           border: "none",
-          borderLeft: active ? "2px solid var(--accent)" : "2px solid transparent",
           textAlign: "left",
           cursor: "pointer",
-          background: active ? "var(--bg-selected)" : "none",
+          background: active ? "var(--accent-soft)" : "none",
           color: "var(--text)",
           fontFamily: "inherit",
         }}
@@ -250,7 +249,7 @@ export function SkillsManagerView({
             marginTop: 6,
             width: 6,
             height: 6,
-            borderRadius: 0,
+            borderRadius: "50%",
             background: badge > 0 ? "var(--warning)" : "var(--accent)",
           }}
         />
@@ -341,12 +340,12 @@ export function SkillsManagerView({
         }}
       >
         <div style={{ minWidth: 0, flex: "1 1 180px" }}>
-          <div className="atelier-kicker" style={{ marginBottom: 2 }}>{t("skills.directory")}</div>
+          <div className="omp-kicker" style={{ marginBottom: 2 }}>{t("skills.directory")}</div>
           <div style={{ display: "flex", alignItems: "baseline", gap: 10, minWidth: 0, flexWrap: "wrap" }}>
-            <h1 className="atelier-page-title">{t("skills.title")}</h1>
+            <h1 className="omp-page-title">{t("skills.title")}</h1>
             {data && (
               <code
-                className="atelier-meta"
+                className="omp-meta"
                 title={data.directory}
                 style={{
                   maxWidth: isMobile ? 170 : 320,
@@ -390,8 +389,8 @@ export function SkillsManagerView({
               padding: "0 14px",
               borderRadius: "var(--radius-control)",
               border: canStartChat ? "1px solid transparent" : "1px solid var(--border)",
-              background: canStartChat ? "var(--accent)" : "none",
-              color: canStartChat ? "var(--accent-fg)" : "var(--text-dim)",
+              background: canStartChat ? "var(--plate)" : "none",
+              color: canStartChat ? "var(--plate-ink)" : "var(--text-dim)",
               cursor: canStartChat ? "pointer" : "not-allowed",
               fontSize: 12.5,
               fontWeight: 500,
@@ -441,7 +440,7 @@ export function SkillsManagerView({
                 data-skills-state="loading"
                 style={{ padding: "10px 8px", display: "flex", flexDirection: "column", gap: 8 }}
               >
-                <span className="atelier-meta">{t("i18n.loading")}</span>
+                <span className="omp-meta">{t("i18n.loading")}</span>
                 <Skeleton height={42} radius={6} />
                 <Skeleton height={42} radius={6} />
                 <Skeleton height={42} radius={6} />
@@ -519,7 +518,7 @@ export function SkillsManagerView({
               data-skills-state="detail-loading"
               style={{ display: "flex", flexDirection: "column", gap: 12 }}
             >
-              <span className="atelier-meta">{t("i18n.loading")}</span>
+              <span className="omp-meta">{t("i18n.loading")}</span>
               <Skeleton width="45%" height={22} radius={6} />
               <Skeleton height={isMobile ? 240 : 360} radius={12} />
             </div>
@@ -527,7 +526,7 @@ export function SkillsManagerView({
             <div
               role="alert"
               data-skills-state="error"
-              className="atelier-card"
+              className="omp-card"
               style={{
                 padding: isMobile ? 14 : 18,
                 display: "flex",
@@ -537,8 +536,8 @@ export function SkillsManagerView({
                 borderColor: "color-mix(in srgb, var(--danger) 45%, var(--border))",
               }}
             >
-              <div className="atelier-eyebrow">{t("skills.directory")}</div>
-              <h2 className="atelier-page-title" style={{ fontSize: 22 }}>{t("skills.loadFailed")}</h2>
+              <div className="omp-eyebrow">{t("skills.directory")}</div>
+              <h2 className="omp-page-title" style={{ fontSize: 22 }}>{t("skills.loadFailed")}</h2>
               <p style={{ margin: 0, fontSize: 13, lineHeight: 1.5, color: "var(--text-muted)" }}>
                 {loadError}
               </p>
@@ -552,7 +551,7 @@ export function SkillsManagerView({
             </div>
           ) : !loading && skills.length === 0 && !detailError && !loadError ? (
             <div
-              className="atelier-card"
+              className="omp-card"
               data-skills-state="empty"
               style={{
                 maxWidth: 560,
@@ -564,8 +563,8 @@ export function SkillsManagerView({
                 gap: 12,
               }}
             >
-              <div className="atelier-eyebrow">{t("skills.directory")}</div>
-              <h2 className="atelier-page-title" style={{ fontSize: 24 }}>{t("skills.emptyTitle")}</h2>
+              <div className="omp-eyebrow">{t("skills.directory")}</div>
+              <h2 className="omp-page-title" style={{ fontSize: 24 }}>{t("skills.emptyTitle")}</h2>
               <p style={{ margin: 0, fontSize: 13.5, lineHeight: 1.6, color: "var(--text-muted)" }}>
                 {t("skills.emptyBody")}
               </p>
@@ -579,8 +578,8 @@ export function SkillsManagerView({
                   padding: "0 16px",
                   borderRadius: "var(--radius-control)",
                   border: "1px solid transparent",
-                  background: canStartChat ? "var(--accent)" : "var(--bg-subtle)",
-                  color: canStartChat ? "var(--accent-fg)" : "var(--text-dim)",
+                  background: canStartChat ? "var(--plate)" : "var(--bg-subtle)",
+                  color: canStartChat ? "var(--plate-ink)" : "var(--text-dim)",
                   cursor: canStartChat ? "pointer" : "not-allowed",
                   fontSize: 13,
                   fontWeight: 500,
@@ -588,14 +587,14 @@ export function SkillsManagerView({
               >
                 + {t("skills.new")}
               </button>
-              <p className="atelier-meta" style={{ margin: 0, lineHeight: 1.55 }}>
+              <p className="omp-meta" style={{ margin: 0, lineHeight: 1.55 }}>
                 {t("skills.emptyHint")} {t("skills.reloadHint")}
               </p>
             </div>
           ) : detailError ? (
             <div
               role="alert"
-              className="atelier-card"
+              className="omp-card"
               style={{
                 padding: isMobile ? 14 : 18,
                 display: "flex",
@@ -624,7 +623,7 @@ export function SkillsManagerView({
               data-skills-state="detail-loading"
               style={{ display: "flex", flexDirection: "column", gap: 12 }}
             >
-              <span className="atelier-meta">{t("i18n.loading")}</span>
+              <span className="omp-meta">{t("i18n.loading")}</span>
               <Skeleton width="45%" height={22} radius={6} />
               <Skeleton height={isMobile ? 240 : 360} radius={12} />
             </div>
@@ -645,7 +644,7 @@ export function SkillsManagerView({
                     {detail.skill.name}
                   </h2>
                   <div
-                    className="atelier-meta"
+                    className="omp-meta"
                     style={{
                       display: "flex",
                       flexWrap: "wrap",
@@ -774,7 +773,7 @@ export function SkillsManagerView({
               {savedNotice && (
                 <div
                   role="status"
-                  className="atelier-meta"
+                  className="omp-meta"
                   style={{ display: "flex", alignItems: "center", gap: 6, textTransform: "uppercase", color: "var(--success)" }}
                 >
                   <span aria-hidden="true" className="os-live-dot" />
@@ -859,7 +858,7 @@ export function SkillsManagerView({
               gap: 12,
             }}
           >
-            <h3 style={{ margin: 0, fontFamily: "var(--font-serif)", fontSize: 20, fontWeight: 400, color: "var(--text)" }}>
+            <h3 style={{ margin: 0, fontFamily: "var(--font-display)", fontSize: 20, fontWeight: 600, letterSpacing: "-0.01em", color: "var(--text)" }}>
               {t("skills.deleteTitle", { name: detail.skill.name })}
             </h3>
             <p style={{ margin: 0, fontSize: 13, lineHeight: 1.55, color: "var(--text-muted)" }}>
@@ -917,14 +916,14 @@ const smallButton: CSSProperties = {
   fontSize: 12,
 };
 
-/** Die Primaerplatte: Terrakotta, helle Schrift, Kontrollradius. */
+/** Die Primaerplatte: Noctalia-Akzentfläche, helle Schrift, Kontrollradius. */
 const primaryButton: CSSProperties = {
   height: 32,
   padding: "0 16px",
   borderRadius: "var(--radius-control)",
   border: "1px solid transparent",
-  background: "var(--accent)",
-  color: "var(--accent-fg)",
+  background: "var(--plate)",
+  color: "var(--plate-ink)",
   cursor: "pointer",
   fontSize: 12.5,
   fontWeight: 500,

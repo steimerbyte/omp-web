@@ -392,10 +392,6 @@ export function SettingsConfig({ cwd, sessionId, initialSection = "models", onCl
         className={`${styles.window} ${styles.withRail}`}
         data-has-providers={showProviders ? "true" : undefined}
       >
-        <span className={`${styles.corner} ${styles.cornerTl}`} aria-hidden="true" />
-        <span className={`${styles.corner} ${styles.cornerTr}`} aria-hidden="true" />
-        <span className={`${styles.corner} ${styles.cornerBl}`} aria-hidden="true" />
-        <span className={`${styles.corner} ${styles.cornerBr}`} aria-hidden="true" />
         <aside className={styles.sidebar}>
           <div className={styles.brand}><div className={styles.eyebrow}>omp /settings</div><h1 className={styles.title}>Settings</h1><code className={styles.context} title={cwd ?? "Global configuration"}>{cwd ?? "Global configuration"}</code></div>
           <div className={styles.searchWrap}><svg className={styles.searchIcon} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input className={styles.search} value={query} placeholder="Search /settings" onChange={(event) => setQuery(event.target.value)} /></div>

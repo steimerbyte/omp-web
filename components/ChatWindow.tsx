@@ -554,7 +554,7 @@ export function ChatWindow({ session, newSessionCwd, onAgentEnd, onAttentionNeed
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: DURATION_ENTER, ease: EASE_STANDARD }}
         >
-          <div className="os-corner-ticks pointer-events-none flex flex-col items-center justify-center gap-2" style={{ width: 280, height: 160, border: "1px solid var(--border-strong)", background: "color-mix(in srgb, var(--bg-panel) 92%, transparent)" }}>
+          <div className="pointer-events-none flex flex-col items-center justify-center gap-2" style={{ width: 280, height: 160, border: "1px solid var(--border-strong)", background: "color-mix(in srgb, var(--bg-panel) 92%, transparent)" }}>
             <svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="var(--text-muted)" strokeWidth="1.2" aria-hidden="true">
               <rect x="3" y="3" width="22" height="22" />
               <path d="M14 8v12M8 14h12" />
@@ -1184,9 +1184,8 @@ function NoticeShelf({ notices, floating = false, align = "left" }: { notices: N
                 flexShrink: 0,
                 marginBottom: index === notices.length - 1 ? 0 : 6,
                 overflow: "hidden",
-                borderRadius: 0,
+                borderRadius: "var(--radius-control)",
                 border: "1px solid color-mix(in srgb, var(--border) 70%, transparent)",
-                borderLeft: `2px solid ${color}`,
                 background: "var(--bg-panel)",
                 color: "var(--text-muted)",
                 width: "fit-content",
@@ -1201,6 +1200,7 @@ function NoticeShelf({ notices, floating = false, align = "left" }: { notices: N
                 style={{
                   width: 6,
                   height: 6,
+                  borderRadius: "50%",
                   background: color,
                   flexShrink: 0,
                 }}
@@ -1310,7 +1310,7 @@ function ExtensionDialog({
           alignItems: "center",
           justifyContent: "center",
           padding: 16,
-          background: "color-mix(in srgb, #000 26%, transparent)",
+          background: "var(--scrim)",
         }}
       >
         <div
@@ -1406,10 +1406,9 @@ function ExtensionDialog({
                               minHeight: isMobile ? 44 : undefined,
                               padding: "9px 10px",
                               border: `1px solid ${checked ? "color-mix(in srgb, var(--accent) 55%, var(--border))" : "var(--border)"}`,
-                              borderLeft: checked ? "2px solid var(--accent)" : "1px solid var(--border)",
                               borderRadius: "var(--radius-control)",
-                              background: checked ? "var(--bg-selected)" : "var(--bg)",
-                              color: "var(--text)",
+                              background: checked ? "var(--accent-soft)" : "var(--bg)",
+                              color: checked ? "var(--accent-text)" : "var(--text)",
                               cursor: "pointer",
                               textAlign: "left",
                             }}
@@ -1446,7 +1445,7 @@ function ExtensionDialog({
                                 </span>
                               )}
                               {checked && option.preview && (
-                                <span style={{ display: "block", marginTop: 8, padding: "7px 8px", borderLeft: "2px solid var(--accent)", background: "var(--bg-subtle)", color: "var(--text-muted)", fontSize: 11, lineHeight: 1.5, whiteSpace: "pre-wrap" }}>
+                                <span style={{ display: "block", marginTop: 8, padding: "7px 8px", borderRadius: "var(--radius-control)", background: "var(--bg-subtle)", color: "var(--text-muted)", fontSize: 11, lineHeight: 1.5, whiteSpace: "pre-wrap" }}>
                                   {option.preview}
                                 </span>
                               )}
@@ -1534,7 +1533,7 @@ function ExtensionDialog({
           alignItems: "center",
           justifyContent: "center",
           padding: 16,
-          background: "color-mix(in srgb, #000 30%, transparent)",
+          background: "var(--scrim)",
         }}
       >
         <div
@@ -1556,7 +1555,7 @@ function ExtensionDialog({
             <div style={{ color: "var(--text-dim)", fontFamily: "var(--font-mono)", fontSize: 11, fontWeight: 500, letterSpacing: "0.8px", textTransform: "uppercase" }}>
               {t("chat.planApproval")}
             </div>
-            <div id={`plan-review-${request.id}`} style={{ marginTop: 2, color: "var(--text)", fontFamily: "var(--font-display)", fontSize: 20, fontWeight: 300, letterSpacing: "-0.2px" }}>
+            <div id={`plan-review-${request.id}`} style={{ marginTop: 2, color: "var(--text)", fontFamily: "var(--font-display)", fontSize: 20, fontWeight: 600, letterSpacing: "-0.01em" }}>
               {request.title}
             </div>
             <div style={{ marginTop: 5, color: "var(--text-dim)", fontFamily: "var(--font-mono)", fontSize: 11, overflowWrap: "anywhere" }}>
@@ -1625,7 +1624,7 @@ function ExtensionDialog({
         alignItems: "center",
         justifyContent: "center",
         padding: 20,
-        background: "color-mix(in srgb, #000 18%, transparent)",
+        background: "var(--scrim)",
       }}
     >
       <div
@@ -1801,7 +1800,7 @@ function ExtensionCustomPanel({
         alignItems: "center",
         justifyContent: "center",
         padding: 20,
-        background: "color-mix(in srgb, #000 18%, transparent)",
+        background: "var(--scrim)",
       }}
     >
       <div

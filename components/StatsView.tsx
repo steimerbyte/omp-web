@@ -105,7 +105,7 @@ const numericCell: CSSProperties = {
 function Kpi({ label, value }: { label: string; value: string }) {
   return (
     <div
-      className="atelier-card"
+      className="omp-card"
       data-kpi
       style={{
         padding: "13px 15px 15px",
@@ -113,7 +113,7 @@ function Kpi({ label, value }: { label: string; value: string }) {
       }}
     >
       <div
-        className="atelier-eyebrow"
+        className="omp-eyebrow"
         style={{
           overflow: "hidden",
           textOverflow: "ellipsis",
@@ -123,7 +123,7 @@ function Kpi({ label, value }: { label: string; value: string }) {
         {label}
       </div>
       <div
-        className="atelier-num"
+        className="omp-num"
         style={{
           marginTop: 7,
           fontSize: 26,
@@ -145,9 +145,9 @@ function Kpi({ label, value }: { label: string; value: string }) {
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section style={{ marginTop: 16, minWidth: 0 }}>
-      <div className="atelier-card" style={{ display: "flex", flexDirection: "column", overflow: "hidden" }}>
+      <div className="omp-card" style={{ display: "flex", flexDirection: "column", overflow: "hidden" }}>
         <h2
-          className="atelier-kicker"
+          className="omp-kicker"
           style={{
             margin: 0,
             padding: "10px 14px",
@@ -298,11 +298,11 @@ function TimeSeriesChart({
         }}
       >
         <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
-          <span aria-hidden style={{ width: 7, height: 7, borderRadius: 0, background: "var(--accent)" }} />
+          <span aria-hidden style={{ width: 7, height: 7, borderRadius: "50%", background: "var(--accent)" }} />
           {t("stats.chartTokens")}
         </span>
         <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
-          <span aria-hidden style={{ width: 7, height: 7, borderRadius: 0, background: "var(--text-dim)" }} />
+          <span aria-hidden style={{ width: 7, height: 7, borderRadius: "50%", background: "var(--text-dim)" }} />
           {t("stats.chartCost")}
         </span>
         <span style={{ marginLeft: "auto", fontFamily: "var(--font-mono)" }}>
@@ -328,7 +328,7 @@ function CenteredState({
     <div
       role="status"
       data-state={state}
-      className="atelier-card"
+      className="omp-card"
       style={{
         flex: 1,
         display: "flex",
@@ -341,7 +341,7 @@ function CenteredState({
         minHeight: 220,
       }}
     >
-      <div className={state === "loading" ? "atelier-eyebrow" : "atelier-page-title"}>{title}</div>
+      <div className={state === "loading" ? "omp-eyebrow" : "omp-page-title"}>{title}</div>
       {state === "loading" ? (
         <div
           aria-hidden
@@ -410,6 +410,7 @@ export function StatsView() {
       aria-label={t("stats.rangeLabel")}
       style={{
         display: "inline-flex",
+        gap: 2,
         border: "1px solid var(--border)",
         borderRadius: "var(--radius-control)",
         background: "var(--bg-panel)",
@@ -438,7 +439,7 @@ export function StatsView() {
               letterSpacing: "0.4px",
               textTransform: "uppercase",
               border: "none",
-              borderLeft: option === STATS_RANGE_OPTIONS[0] ? "none" : "1px solid var(--border)",
+              borderRadius: "var(--radius-control)",
               cursor: "pointer",
               background: active ? "var(--accent-soft)" : "transparent",
               color: active ? "var(--accent-text)" : "var(--text-muted)",
@@ -642,13 +643,13 @@ export function StatsView() {
         }}
       >
         <div style={{ minWidth: 0, flex: "1 1 220px" }}>
-          <h1 className="atelier-page-title">{t("stats.title")}</h1>
-          <div className="atelier-kicker" style={{ marginTop: 4 }}>{t("stats.subtitle")}</div>
+          <h1 className="omp-page-title">{t("stats.title")}</h1>
+          <div className="omp-kicker" style={{ marginTop: 4 }}>{t("stats.subtitle")}</div>
         </div>
         {syncing ? (
           <span
             role="status"
-            className="atelier-meta"
+            className="omp-meta"
             style={{
               display: "inline-flex",
               alignItems: "center",
@@ -659,7 +660,7 @@ export function StatsView() {
           >
             <span
               aria-hidden
-              style={{ width: 6, height: 6, borderRadius: 0, background: "var(--warning)" }}
+              style={{ width: 6, height: 6, borderRadius: "50%", background: "var(--warning)" }}
             />
             {t("stats.syncing")}
           </span>

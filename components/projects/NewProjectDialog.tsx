@@ -87,9 +87,10 @@ export function NewProjectDialog({
           <h2
             style={{
               margin: 0,
-              fontFamily: "var(--font-serif)",
+              fontFamily: "var(--font-display)",
               fontSize: 20,
-              fontWeight: 500,
+              fontWeight: 600,
+              letterSpacing: "-0.01em",
               lineHeight: 1.2,
               color: "var(--text)",
             }}
@@ -117,7 +118,7 @@ export function NewProjectDialog({
                 color: "var(--text)",
                 background: "var(--bg-subtle)",
                 padding: "1px 5px",
-                borderRadius: 4,
+                borderRadius: "var(--radius-control)",
                 overflowWrap: "anywhere",
               }}
             >
@@ -282,9 +283,9 @@ export function NewProjectDialog({
                 fontWeight: 600,
                 borderRadius: "var(--radius-control)",
                 cursor: canSubmit ? "pointer" : "default",
-                border: "1px solid var(--accent)",
-                background: "var(--accent)",
-                color: "var(--accent-fg)",
+                border: "1px solid var(--plate)",
+                background: "var(--plate)",
+                color: "var(--plate-ink)",
                 fontFamily: "var(--font-body)",
                 opacity: canSubmit ? 1 : 0.5,
               }}

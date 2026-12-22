@@ -66,7 +66,7 @@ export function DashboardTopbar({
       }}
     >
       <div style={{ minWidth: 0 }}>
-        <h1 className="atelier-page-title">{t("projects.title")}</h1>
+        <h1 className="omp-page-title">{t("projects.title")}</h1>
         {loading ? (
           // Wrapped in an inline-flex span on purpose: a bare block-level
           // placeholder collapses the line box and the header loses height, so
@@ -83,7 +83,7 @@ export function DashboardTopbar({
           </span>
         ) : (
           <span
-            className="atelier-kicker os-num"
+            className="omp-kicker os-num"
             style={{ display: "inline-block", marginTop: 4 }}
           >
             {t("projects.subtitle", { count: projectCount, chats: chatCount })}
@@ -139,9 +139,9 @@ export function DashboardTopbar({
               letterSpacing: "0.01em",
               flexShrink: 0,
               whiteSpace: "nowrap",
-              border: "1px solid var(--accent)",
-              background: "var(--accent)",
-              color: "var(--accent-fg)",
+              border: "1px solid var(--plate)",
+              background: "var(--plate)",
+              color: "var(--plate-ink)",
               borderRadius: "var(--radius-control)",
               cursor: "pointer",
             }}

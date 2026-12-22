@@ -114,3 +114,28 @@ test("Werkhalle S7: OmpUpdateIndicator 32px im Sidebar-Footer, nicht mehr in App
   assert.match(source, /<OmpUpdateIndicator \/>/);
   assert.match(globalsCss, /\.sidebar-footer-stack\s*\{[^}]*flex-shrink: 0/s);
 });
+
+test("Noctalia-Selektion: Projekt- und Sitzungszeilen tragen keine linke Akzentkante", () => {
+  const blockFor = (selector) => {
+    const start = globalsCss.indexOf(selector);
+    assert.notEqual(start, -1, `${selector} fehlt in globals.css`);
+    const open = globalsCss.indexOf("{", start);
+    const close = globalsCss.indexOf("}", open);
+    assert.notEqual(open, -1, `${selector} hat keinen Regelblock`);
+    return globalsCss.slice(open + 1, close);
+  };
+
+  for (const selector of [
+    ".c-project-head.is-selected",
+    '.p-row[aria-selected="true"]',
+    '.p-content-row[aria-selected="true"]',
+  ]) {
+    const body = blockFor(selector);
+    assert.doesNotMatch(
+      body,
+      /border-left(?:-color)?\s*:/,
+      `${selector} traegt noch eine linke Akzentkante`,
+    );
+    assert.match(body, /background:\s*var\(--accent-soft\)/, `${selector} nutzt die tonale Akzentflaeche`);
+  }
+});

@@ -394,7 +394,7 @@ export function FileImagePreview({
         aria-labelledby={titleId}
         overlayClassName={styles.backdrop}
         onEscapeKeyDown={onEscapeKeyDown}
-        className={`${styles.panel} os-corner-ticks`}
+        className={styles.panel}
       >
         <div className={styles.header}>
           <span id={titleId} className={styles.title} title={filePath}>{title}</span>
