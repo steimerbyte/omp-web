@@ -24,9 +24,9 @@ export const PROJECT_CARD_HEIGHT = 232;
  * name, branch, three metrics, path and footer.
  *
  * Priority and status stay two separate signals. Priority names the category
- * in a chip with its colour edge; status is the dot (pulsing while the project
- * is running/green, amber or red otherwise). Neither is ever a card tint: a
- * row of tinted cards reads as noise.
+ * in a chip with a colour dot at its start; status is the dot on the right
+ * (pulsing while the project is running/green, amber or red otherwise).
+ * Neither is ever a card tint: a row of tinted cards reads as noise.
  */
 export function ProjectCard({
   project,
@@ -108,15 +108,16 @@ export function ProjectCard({
     >
       <div style={{ display: "flex", alignItems: "center", gap: 8, minHeight: 22, minWidth: 0 }}>
         <span
+          data-project-priority-pill="true"
           title={priorityName}
           style={{
             display: "inline-flex",
             alignItems: "center",
+            gap: 5,
             maxWidth: "65%",
             minWidth: 0,
-            padding: "2px 8px 2px 6px",
+            padding: "2px 8px 2px 7px",
             border: "1px solid var(--border-strong)",
-            borderLeft: `3px solid ${priorityColor}`,
             borderRadius: "var(--radius-control)",
             background: "var(--bg-subtle)",
             fontFamily: "var(--font-mono)",
@@ -126,11 +127,25 @@ export function ProjectCard({
             textTransform: "uppercase",
             color: "var(--text-muted)",
             overflow: "hidden",
-            textOverflow: "ellipsis",
             whiteSpace: "nowrap",
           }}
         >
-          {priorityName}
+          <span
+            data-project-priority-dot="true"
+            aria-hidden="true"
+            style={{
+              width: 7,
+              height: 7,
+              boxSizing: "border-box",
+              borderRadius: "50%",
+              background: priorityColor,
+              border: "1px solid var(--text-dim)",
+              flexShrink: 0,
+            }}
+          />
+          <span style={{ minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+            {priorityName}
+          </span>
         </span>
         <span style={{ flex: 1 }} />
         <span style={{ display: "inline-flex", alignItems: "center", gap: 6, minWidth: 0 }}>

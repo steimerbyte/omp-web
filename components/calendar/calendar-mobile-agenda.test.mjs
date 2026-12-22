@@ -224,20 +224,83 @@ test("agendaCreateDate waehlt heute oder den ersten Tag der Woche", () => {
   assert.equal(agendaCreateDate([], "2026-03-22"), "2026-03-22");
 });
 
+test("gesetzte Terminfarben bleiben in Agenda, Monat und Tagesuebersicht als Farbscheibe sichtbar", async () => {
+  const colored = [
+    { ...EVENTS[0], color: "#000000" },
+    { ...EVENTS[1], color: "#f0f8ff" },
+  ];
+  const colorById = Object.fromEntries(colored.map((event) => [event.id, event.color]));
+  serverEvents = colored;
+  try {
+    await withMobile(async () => {
+      const { root } = await mount();
+      try {
+        const agendaRows = [...win.document.querySelectorAll("[data-cal-agenda-event]")];
+        assert.deepEqual(
+          agendaRows.map((row) => row.getAttribute("data-cal-agenda-event")),
+          ["all-1", "timed-1"],
+        );
+        for (const row of agendaRows) {
+          assert.equal(row.style.borderLeft, "", "die Agenda-Zeile traegt keine linke Klammer mehr");
+          const dot = row.querySelector('[data-cal-color-dot="true"]');
+          assert.ok(dot, "die Farbscheibe der Agenda-Zeile fehlt");
+          const expected = colorById[row.getAttribute("data-cal-agenda-event")];
+          assert.match(dot.getAttribute("style") ?? "", new RegExp(`background:\\s*${expected}`, "i"));
+          assert.match(dot.getAttribute("style") ?? "", /border:\s*1px solid var\(--text-dim\)/);
+        }
+
+        await showMode("calendar.month");
+        const monthChips = [...win.document.querySelectorAll('[data-cal-chip="true"]')];
+        assert.ok(monthChips.length > 0, "die Monats-Chips fehlen");
+        for (const chip of monthChips) {
+          assert.equal(chip.style.borderLeft, "", "der Monats-Chip traegt keine linke Klammer mehr");
+          const dot = chip.querySelector('[data-cal-color-dot="true"]');
+          assert.ok(dot, "die Farbscheibe des Monats-Chips fehlt");
+          assert.match(dot.getAttribute("style") ?? "", /background:\s*#(f0f8ff|000000)/i);
+          assert.match(
+            chip.getAttribute("style") ?? "",
+            /background:\s*color-mix\(in srgb, #(f0f8ff|000000) 14%, var\(--bg-panel\)\)/i,
+          );
+        }
+
+        const cell = win.document.querySelector(`[data-cal-cell][data-cal-date="${EVENT_DAY}"]`);
+        await click(cell.querySelector("[data-cal-open-day]"));
+        const sheetRows = [...sheet().querySelectorAll("[data-cal-sheet-row]")];
+        assert.deepEqual(
+          sheetRows.map((row) => row.getAttribute("data-cal-sheet-row")),
+          ["all-1", "timed-1"],
+        );
+        for (const row of sheetRows) {
+          assert.equal(row.style.borderLeft, "", "die Tagesuebersicht traegt keine linke Klammer mehr");
+          const dot = row.querySelector('[data-cal-color-dot="true"]');
+          assert.ok(dot, "die Farbscheibe der Tagesuebersicht fehlt");
+          const expected = colorById[row.getAttribute("data-cal-sheet-row")];
+          assert.match(dot.getAttribute("style") ?? "", new RegExp(`background:\\s*${expected}`, "i"));
+        }
+      } finally {
+        await act(async () => { root.unmount(); });
+      }
+    });
+  } finally {
+    serverEvents = EVENTS;
+  }
+});
+
 test("eventChipPalette nutzt die Chip-Tokens der Presets und mischt nur freie Hex-Farben", () => {
   assert.deepEqual(eventChipPalette({}), {
     background: "var(--chip-accent-bg)",
     ink: "var(--chip-accent-ink)",
-    bar: "var(--chip-accent-bar)",
+    marker: "var(--chip-accent-bar)",
   });
   assert.equal(eventChipPalette({ color: "success" }).background, "var(--chip-sage-bg)");
-  assert.equal(eventChipPalette({ color: "warning" }).bar, "var(--chip-amber-bar)");
+  assert.equal(eventChipPalette({ color: "warning" }).marker, "var(--chip-amber-bar)");
   assert.equal(eventChipPalette({ color: "violet" }).ink, "var(--chip-indigo-ink)");
   assert.equal(eventChipPalette({ color: "danger" }).background, "var(--chip-red-bg)");
   const custom = eventChipPalette({ color: "#ff00aa" });
-  assert.equal(custom.bar, "#ff00aa");
+  assert.equal(custom.marker, "#ff00aa");
   assert.match(custom.background, /^color-mix\(in srgb, #ff00aa 14%, var\(--bg-panel\)\)$/);
   assert.equal(custom.ink, "var(--text)");
+  assert.equal(custom.marker, "#ff00aa", "die Marke traegt den gespeicherten Hex-Wert woertlich");
 });
 
 test("das 22-px-Raster: 15 Minuten sind 22 Pixel und eine Stunde 88", () => {
@@ -554,7 +617,10 @@ test("mobil: 15-Minuten-Termine sind 22 px hoch, das Raster 2112 px, der Wochenk
         assert.equal(shortBlock.style.height, "22px");
         assert.equal(shortBlock.style.top, "792px");
         assert.equal(shortBlock.style.background, "var(--chip-accent-bg)");
-        assert.equal(shortBlock.style.borderLeft, "3px solid var(--chip-accent-bar)");
+        assert.equal(shortBlock.style.borderLeft, "", "der Zeitblock traegt keine linke Klammer mehr");
+        const shortDot = shortBlock.querySelector('[data-cal-color-dot="true"]');
+        assert.ok(shortDot, "die Farbscheibe des Zeitblocks fehlt");
+        assert.equal(shortDot.style.background, "var(--chip-accent-bar)");
 
         const longBlock = [...win.document.querySelectorAll("[title]")]
           .find((element) => element.getAttribute("title") === "Teammeeting · 15:00–16:30");

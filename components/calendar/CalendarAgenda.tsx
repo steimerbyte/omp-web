@@ -3,7 +3,7 @@
 import { Plus } from "lucide-react";
 import { formatGermanLongDate, type CalendarEvent } from "@/lib/calendar";
 import { agendaCreateDate, buildAgendaGroups } from "./agenda-model";
-import { eventChipPalette } from "./calendar-chip";
+import { eventChipPalette, eventColorMarkerStyle } from "./calendar-chip";
 import { todayDateString } from "./calendar-model";
 import { useCalendarText } from "./useCalendarText";
 
@@ -169,18 +169,22 @@ export function CalendarAgenda({
                       width: "100%",
                       minHeight: 52,
                       boxSizing: "border-box",
-                      padding: "8px 12px 8px 11px",
+                      padding: "8px 12px",
                       textAlign: "left",
                       fontFamily: "inherit",
                       cursor: "pointer",
                       border: "none",
                       borderTop: index === 0 ? "none" : "1px solid var(--border)",
-                      borderLeft: `3px solid ${palette.bar}`,
                       borderRadius: "var(--radius-control)",
                       background: "transparent",
                       color: "var(--text)",
                     }}
                   >
+                    <span
+                      data-cal-color-dot="true"
+                      aria-hidden="true"
+                      style={eventColorMarkerStyle(palette, 8)}
+                    />
                     <span
                       className="os-num"
                       style={{

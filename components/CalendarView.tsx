@@ -36,7 +36,7 @@ import { CalendarAgenda } from "./calendar/CalendarAgenda";
 import { CalendarEventDialog } from "./calendar/CalendarEventDialog";
 import { CalendarImportButton } from "./calendar/CalendarImport";
 import { DayEventsSheet } from "./calendar/DayEventsSheet";
-import { eventChipPalette } from "./calendar/calendar-chip";
+import { eventChipPalette, eventColorMarkerStyle } from "./calendar/calendar-chip";
 import { useCalendarText } from "./calendar/useCalendarText";
 import styles from "./calendar/calendar.module.css";
 
@@ -1918,12 +1918,11 @@ function TimeGrid({
                     boxSizing: "border-box",
                     left: 2,
                     right: 2,
-                    display: short ? "flex" : "block",
-                    flexDirection: short ? "row" : undefined,
+                    display: "flex",
+                    flexDirection: short ? "row" : "column",
                     alignItems: short ? "center" : undefined,
-                    gap: short ? 4 : undefined,
+                    gap: short ? 4 : 2,
                     border: "1px solid var(--border)",
-                    borderLeft: `3px solid ${palette.bar}`,
                     borderRadius: "var(--radius-control)",
                     background: palette.background,
                     color: palette.ink,
@@ -1936,15 +1935,29 @@ function TimeGrid({
                 >
                   <div
                     style={{
-                      flex: short ? "1 1 auto" : undefined,
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 4,
+                      flex: short ? "1 1 auto" : "0 0 auto",
                       minWidth: 0,
-                      fontWeight: 500,
-                      overflow: "hidden",
-                      textOverflow: "ellipsis",
-                      whiteSpace: "nowrap",
                     }}
                   >
-                    {event.title}
+                    <span
+                      data-cal-color-dot="true"
+                      aria-hidden="true"
+                      style={eventColorMarkerStyle(palette, 7)}
+                    />
+                    <div
+                      style={{
+                        minWidth: 0,
+                        fontWeight: 500,
+                        overflow: "hidden",
+                        textOverflow: "ellipsis",
+                        whiteSpace: "nowrap",
+                      }}
+                    >
+                      {event.title}
+                    </div>
                   </div>
                   <div
                     className="os-num"
@@ -2037,8 +2050,8 @@ function EventChip({
         position: "relative",
         zIndex: 1,
         display: "flex",
-        alignItems: "baseline",
-        gap: compact ? 0 : 4,
+        alignItems: "center",
+        gap: compact ? 3 : 4,
         marginTop: 2,
         padding: compact ? "0 3px" : "1px 5px",
         // Dokumentierte MD5-Ausnahme: Monats-Chips sind 19–20 px hoch und
@@ -2048,7 +2061,6 @@ function EventChip({
         minWidth: compact ? 0 : undefined,
         maxWidth: compact ? "100%" : undefined,
         border: "1px solid var(--border)",
-        borderLeft: `3px solid ${palette.bar}`,
         borderRadius: "var(--radius-control)",
         background: palette.background,
         color: palette.ink,
@@ -2059,6 +2071,11 @@ function EventChip({
         cursor: "grab",
       }}
     >
+      <span
+        data-cal-color-dot="true"
+        aria-hidden="true"
+        style={eventColorMarkerStyle(palette, compact ? 7 : 8)}
+      />
       {event.allDay || compact ? null : (
         <span
           className="os-num"
