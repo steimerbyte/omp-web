@@ -13,8 +13,8 @@ vorhanden, übrige Mobil-Fixes noch offen), `after/` (finaler Build 4).
 (`/home/steimerbyte/.cache/ms-playwright/chromium-1255/chrome-linux64/chrome`),
 Playwright aus `node_modules/playwright-core`.
 **Artefakte:** `before/` 39 Dateien (35 PNG, 1 JSON, 3 Textlogs), `after/`
-82 Dateien (80 PNG, 1 JSON, 1 Textlog), `gates/` 5 Logs; Pack gesamt 128
-Dateien.
+82 Dateien (80 PNG, 1 JSON, 1 Textlog), `gates/` 5 Logs; Pack gesamt 129
+Dateien (inkl. `README.md`, `AUDIT.md`, `DEPLOY.md`).
 
 ## Gates
 
@@ -109,8 +109,9 @@ berührt:
   `main` @ `d798254`; der Sidebar-Toggle war dort bereits als erstes Control
   vorhanden. Die übrigen Mobil-Fixes sind gegen diesen Stand gemessen.
 - **Live-Deploy:** LXC 101 Deploy und Verifikation von
-  `https://omp.steimercloud.xyz` erfolgen nach Commit/Push und werden im
-  Abschlussbericht (SHA, `BUILD_ID`, Healthcheck, TLS/Redirect) belegt.
+  `https://omp.steimercloud.xyz` sind in `DEPLOY.md` belegt (PR #7, Merge-SHA
+  `1e0dab53`, Prod-`BUILD_ID N9hQE_fzllOWaNSOL3XFk`, Healthcheck
+  `status=0/SUCCESS`, TLS/Redirect, Asset-Hash-Gleichheit mit Container).
 - **Keine Zugangsdaten** in diesem Pack; QA-Zugangsdaten lagen nur in einer
   temporären 0600-Datei unter `/tmp` und wurden nicht kopiert (die Datei wird
   mit dem temporären QA-Ordner gelöscht).

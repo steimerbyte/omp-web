@@ -161,9 +161,9 @@ und maximal 2 Jobs.
   und 4 Detail-Dialog-PNGs `360-dialog-*.png`).
 - **`gates/` — 5 Dateien (156 KB):** `typecheck.log`, `lint.log`,
   `test-gate.log`, `test-gate-8x-parallel.log`, `build.log`.
-- **Pack gesamt:** 128 Dateien (`README.md`, `AUDIT.md`, `before/`, `after/`,
-  `gates/`); Verzeichnisse 755, Dateien 644. Keine anderen Repo-Dateien durch
-  diesen Evidenz-Pack geändert.
+- **Pack gesamt:** 129 Dateien (`README.md`, `AUDIT.md`, `DEPLOY.md`,
+  `before/`, `after/`, `gates/`); Verzeichnisse 755, Dateien 644. Keine
+  anderen Repo-Dateien durch diesen Evidenz-Pack geändert.
 
 ## Reproduktion
 
