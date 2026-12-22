@@ -57,7 +57,7 @@ test("rendert ein input mit data-slot und type", () => {
 test("ohne type bleibt das Aussehen des Textfeldes", () => {
   const html = renderToStaticMarkup(React.createElement(Input, null));
   assert.match(html, /data-slot="input"/);
-  assert.match(html, /h-8/);
+  assert.match(html, /os-input/);
   assert.doesNotMatch(html, /type="hidden"/);
 });
 

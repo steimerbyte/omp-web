@@ -1,0 +1,380 @@
+$ eslint .
+
+/home/steimerbyte/workspace/omp-web-steimerbyte/app/api/calendar/events/route.unit.test.mjs
+  88:70  warning  't' is defined but never used  @typescript-eslint/no-unused-vars
+
+/home/steimerbyte/workspace/omp-web-steimerbyte/app/api/files/upload-limits.test.mjs
+  41:9  warning  'segments' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/home/steimerbyte/workspace/omp-web-steimerbyte/app/api/skills/search/route.unit.test.mjs
+  2:21  warning  'mkdirSync' is defined but never used  @typescript-eslint/no-unused-vars
+
+/home/steimerbyte/workspace/omp-web-steimerbyte/app/api/terminal/[id]/route.unit.test.mjs
+  18:29  warning  'TerminalUnavailableError' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/home/steimerbyte/workspace/omp-web-steimerbyte/app/api/terminal/route.unit.test.mjs
+   83:59  warning  't' is defined but never used  @typescript-eslint/no-unused-vars
+   97:44  warning  't' is defined but never used  @typescript-eslint/no-unused-vars
+  109:82  warning  't' is defined but never used  @typescript-eslint/no-unused-vars
+
+/home/steimerbyte/workspace/omp-web-steimerbyte/app/api/theme/route.unit.test.mjs
+  25:7  warning  'TENANT' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/home/steimerbyte/workspace/omp-web-steimerbyte/app/page.unit.test.mjs
+  21:7  warning  'INSTALLED' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/home/steimerbyte/workspace/omp-web-steimerbyte/app/upload/[token]/route.test.mjs
+  2:10  warning  'mkdirSync' is defined but never used  @typescript-eslint/no-unused-vars
+
+/home/steimerbyte/workspace/omp-web-steimerbyte/bin/omp-web.unit.test.mjs
+  69:9  warning  'exits' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/home/steimerbyte/workspace/omp-web-steimerbyte/components/AppShell.tsx
+   21:35  warning  'SessionAction' is defined but never used                    @typescript-eslint/no-unused-vars
+   38:10  warning  'Spin' is defined but never used                             @typescript-eslint/no-unused-vars
+  767:10  warning  'branchTree' is assigned a value but never used              @typescript-eslint/no-unused-vars
+  768:10  warning  'branchActiveLeafId' is assigned a value but never used      @typescript-eslint/no-unused-vars
+  777:9   warning  'handleBranchLeafChange' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/home/steimerbyte/workspace/omp-web-steimerbyte/components/CalendarView.tsx
+  361:9  warning  The 'allEvents' logical expression could make the dependencies of useMemo Hook (at line 390) change on every render. To fix this, wrap the initialization of 'allEvents' in its own useMemo() Hook  react-hooks/exhaustive-deps
+
+/home/steimerbyte/workspace/omp-web-steimerbyte/components/ChatInput.unit.test.mjs
+  26:7  warning  'ORIGINALS' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/home/steimerbyte/workspace/omp-web-steimerbyte/components/DirectoryPicker.unit.test.mjs
+  158:7  warning  'ok' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/home/steimerbyte/workspace/omp-web-steimerbyte/components/FileBrowserDialog.unit.test.mjs
+  346:35  warning  'events' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  426:28  warning  'calls' is assigned a value but never used   @typescript-eslint/no-unused-vars
+  566:29  warning  'url' is defined but never used              @typescript-eslint/no-unused-vars
+
+/home/steimerbyte/workspace/omp-web-steimerbyte/components/FileContextMenu.unit.test.mjs
+  672:7  warning  'cancels' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/home/steimerbyte/workspace/omp-web-steimerbyte/components/FileExplorer.unit.test.mjs
+  245:10  warning  'invokeRowClick' is defined but never used      @typescript-eslint/no-unused-vars
+  295:9   warning  'container' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  453:11  warning  'container' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  473:9   warning  'notes' is assigned a value but never used      @typescript-eslint/no-unused-vars
+
+/home/steimerbyte/workspace/omp-web-steimerbyte/components/MobileNavGrid.tsx
+  82:9  warning  'calendarText' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/home/steimerbyte/workspace/omp-web-steimerbyte/components/ModelsConfig.unit.test.mjs
+  836:22  warning  'calls' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/home/steimerbyte/workspace/omp-web-steimerbyte/components/PluginsConfig.unit.test.mjs
+  423:22  warning  'calls' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/home/steimerbyte/workspace/omp-web-steimerbyte/components/QuickPhrasesConfig.unit.test.mjs
+  179:31  warning  'unmount' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/home/steimerbyte/workspace/omp-web-steimerbyte/components/SessionActionsMenu.tsx
+  30:7  warning  'ICON_PROPS' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/home/steimerbyte/workspace/omp-web-steimerbyte/components/SettingsConfig.unit.test.mjs
+  396:16  warning  'c' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/home/steimerbyte/workspace/omp-web-steimerbyte/components/calendar/TimePickerDialog.tsx
+  156:23  warning  '_activeField' is defined but never used  @typescript-eslint/no-unused-vars
+
+/home/steimerbyte/workspace/omp-web-steimerbyte/components/calendar/calendar-mobile-agenda.test.mjs
+  134:32  warning  'init' is defined but never used  @typescript-eslint/no-unused-vars
+
+/home/steimerbyte/workspace/omp-web-steimerbyte/docs/design/2026-12-full-reset/concepts/atelier-original-mosaik/app.js
+  1133:12  warning  'thinkingOptions' is defined but never used        @typescript-eslint/no-unused-vars
+  1332:12  warning  'closeDaySheetForEvent' is defined but never used  @typescript-eslint/no-unused-vars
+  1454:57  warning  'err' is defined but never used                    @typescript-eslint/no-unused-vars
+
+/home/steimerbyte/workspace/omp-web-steimerbyte/docs/design/2026-12-full-reset/concepts/atelier-original-mosaik/render.mjs
+  132:14   warning  'e' is defined but never used  @typescript-eslint/no-unused-vars
+  233:99   warning  'e' is defined but never used  @typescript-eslint/no-unused-vars
+  234:158  warning  'e' is defined but never used  @typescript-eslint/no-unused-vars
+
+/home/steimerbyte/workspace/omp-web-steimerbyte/docs/design/2026-12-full-reset/concepts/atelier-original-mosaik/verify.mjs
+    72:7    warning  'pct' is assigned a value but never used                  @typescript-eslint/no-unused-vars
+    94:16   warning  'e' is defined but never used                             @typescript-eslint/no-unused-vars
+   163:105  warning  'e' is defined but never used                             @typescript-eslint/no-unused-vars
+   219:18   warning  'e' is defined but never used                             @typescript-eslint/no-unused-vars
+   338:11   warning  'colWidths' is assigned a value but never used            @typescript-eslint/no-unused-vars
+   461:66   warning  'e' is defined but never used                             @typescript-eslint/no-unused-vars
+   932:7    warning  'consoleOut' is assigned a value but never used           @typescript-eslint/no-unused-vars
+  1007:81   warning  'e' is defined but never used                             @typescript-eslint/no-unused-vars
+  1151:17   warning  'page' is assigned a value but never used                 @typescript-eslint/no-unused-vars
+  1394:9    warning  'visibleIn' is assigned a value but never used            @typescript-eslint/no-unused-vars
+  1408:19   warning  'context' is assigned a value but never used              @typescript-eslint/no-unused-vars
+  1419:19   warning  'context' is assigned a value but never used              @typescript-eslint/no-unused-vars
+  1450:19   warning  'context' is assigned a value but never used              @typescript-eslint/no-unused-vars
+  1484:19   warning  'context' is assigned a value but never used              @typescript-eslint/no-unused-vars
+  1558:19   warning  'context' is assigned a value but never used              @typescript-eslint/no-unused-vars
+  1606:5    warning  'scheduledBentoProbe' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  1628:19   warning  'context' is assigned a value but never used              @typescript-eslint/no-unused-vars
+  1674:5    warning  'projectsBentoProbe' is assigned a value but never used   @typescript-eslint/no-unused-vars
+  1695:19   warning  'context' is assigned a value but never used              @typescript-eslint/no-unused-vars
+  1725:5    warning  'statsBentoProbe' is assigned a value but never used      @typescript-eslint/no-unused-vars
+  1753:19   warning  'context' is assigned a value but never used              @typescript-eslint/no-unused-vars
+  1796:21   warning  'context' is assigned a value but never used              @typescript-eslint/no-unused-vars
+  1812:19   warning  'context' is assigned a value but never used              @typescript-eslint/no-unused-vars
+  1834:19   warning  'context' is assigned a value but never used              @typescript-eslint/no-unused-vars
+  1861:19   warning  'context' is assigned a value but never used              @typescript-eslint/no-unused-vars
+  1890:21   warning  'context' is assigned a value but never used              @typescript-eslint/no-unused-vars
+  1938:106  warning  'e' is defined but never used                             @typescript-eslint/no-unused-vars
+  1942:21   warning  'context' is assigned a value but never used              @typescript-eslint/no-unused-vars
+  1948:19   warning  'context' is assigned a value but never used              @typescript-eslint/no-unused-vars
+  1989:87   warning  'e' is defined but never used                             @typescript-eslint/no-unused-vars
+  2005:25   warning  'context' is assigned a value but never used              @typescript-eslint/no-unused-vars
+
+/home/steimerbyte/workspace/omp-web-steimerbyte/docs/design/2026-12-full-reset/concepts/atelier-v2/app.js
+  1133:12  warning  'thinkingOptions' is defined but never used        @typescript-eslint/no-unused-vars
+  1332:12  warning  'closeDaySheetForEvent' is defined but never used  @typescript-eslint/no-unused-vars
+  1454:57  warning  'err' is defined but never used                    @typescript-eslint/no-unused-vars
+
+/home/steimerbyte/workspace/omp-web-steimerbyte/docs/design/2026-12-full-reset/concepts/atelier-v2/render.mjs
+  162:14  warning  'err' is defined but never used  @typescript-eslint/no-unused-vars
+
+/home/steimerbyte/workspace/omp-web-steimerbyte/docs/design/2026-12-full-reset/concepts/atelier-v2/verify.mjs
+  176:11   warning  'cs' is assigned a value but never used    @typescript-eslint/no-unused-vars
+  292:12   warning  'e' is defined but never used              @typescript-eslint/no-unused-vars
+  560:101  warning  'kids' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/home/steimerbyte/workspace/omp-web-steimerbyte/docs/design/2026-12-full-reset/concepts/atelier/app.js
+  102:14  warning  'err' is defined but never used  @typescript-eslint/no-unused-vars
+  469:75  warning  'err' is defined but never used  @typescript-eslint/no-unused-vars
+
+/home/steimerbyte/workspace/omp-web-steimerbyte/docs/design/2026-12-full-reset/concepts/atelier/verify.mjs
+  429:7  warning  'wait' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/home/steimerbyte/workspace/omp-web-steimerbyte/docs/design/2026-12-full-reset/concepts/broadsheet/app.js
+  265:12  warning  'dayLabelFor' is defined but never used  @typescript-eslint/no-unused-vars
+
+/home/steimerbyte/workspace/omp-web-steimerbyte/docs/design/2026-12-full-reset/concepts/broadsheet/capture.mjs
+  14:7  warning  'ICON' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/home/steimerbyte/workspace/omp-web-steimerbyte/docs/design/2026-12-full-reset/concepts/broadsheet/verify.mjs
+   26:7   warning  'browserErrors' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  118:43  warning  'isInput' is defined but never used                 @typescript-eslint/no-unused-vars
+
+/home/steimerbyte/workspace/omp-web-steimerbyte/docs/design/2026-12-full-reset/concepts/kairos/kairos.js
+   32:7   warning  'dlgClose' is assigned a value but never used       @typescript-eslint/no-unused-vars
+   40:7   warning  'currentSetTab' is assigned a value but never used  @typescript-eslint/no-unused-vars
+   41:7   warning  'currentRegTab' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  119:14  warning  'e' is defined but never used                       @typescript-eslint/no-unused-vars
+  180:63  warning  'e' is defined but never used                       @typescript-eslint/no-unused-vars
+  199:61  warning  'e' is defined but never used                       @typescript-eslint/no-unused-vars
+  256:55  warning  'e' is defined but never used                       @typescript-eslint/no-unused-vars
+
+/home/steimerbyte/workspace/omp-web-steimerbyte/docs/design/2026-12-full-reset/concepts/kairos/verify.mjs
+  217:49  warning  'e' is defined but never used  @typescript-eslint/no-unused-vars
+
+/home/steimerbyte/workspace/omp-web-steimerbyte/docs/design/2026-12-full-reset/concepts/kommandobruecke/app.js
+     9:9    warning  'motionReduced' is assigned a value but never used      @typescript-eslint/no-unused-vars
+   163:14   warning  '_' is defined but never used                           @typescript-eslint/no-unused-vars
+   245:73   warning  '_' is defined but never used                           @typescript-eslint/no-unused-vars
+   250:65   warning  '_' is defined but never used                           @typescript-eslint/no-unused-vars
+   260:70   warning  '_' is defined but never used                           @typescript-eslint/no-unused-vars
+   301:11   warning  'isMac' is assigned a value but never used              @typescript-eslint/no-unused-vars
+   395:115  warning  '_' is defined but never used                           @typescript-eslint/no-unused-vars
+   396:104  warning  '_' is defined but never used                           @typescript-eslint/no-unused-vars
+   617:7    warning  'currentDetail' is assigned a value but never used      @typescript-eslint/no-unused-vars
+   702:9    warning  'anyVisibleInGroup' is assigned a value but never used  @typescript-eslint/no-unused-vars
+   768:9    warning  'shortDay' is assigned a value but never used           @typescript-eslint/no-unused-vars
+  1185:9    warning  'screenSettings' is assigned a value but never used     @typescript-eslint/no-unused-vars
+  1244:14   warning  '_' is defined but never used                           @typescript-eslint/no-unused-vars
+  1350:75   warning  '_' is defined but never used                           @typescript-eslint/no-unused-vars
+  1493:75   warning  '_' is defined but never used                           @typescript-eslint/no-unused-vars
+
+/home/steimerbyte/workspace/omp-web-steimerbyte/docs/design/2026-12-full-reset/concepts/mosaik/app.js
+  53:14  warning  '_' is defined but never used  @typescript-eslint/no-unused-vars
+
+/home/steimerbyte/workspace/omp-web-steimerbyte/docs/design/2026-12-full-reset/concepts/mosaik/render.mjs
+  106:7   warning  'browserVersion' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  110:12  warning  '_' is defined but never used                        @typescript-eslint/no-unused-vars
+
+/home/steimerbyte/workspace/omp-web-steimerbyte/docs/design/2026-12-full-reset/concepts/mosaik/verify.mjs
+  201:83  warning  '_' is defined but never used  @typescript-eslint/no-unused-vars
+
+/home/steimerbyte/workspace/omp-web-steimerbyte/docs/design/2026-12-full-reset/concepts/studio-noir/studio-noir.js
+  52:14  warning  '_' is defined but never used  @typescript-eslint/no-unused-vars
+
+/home/steimerbyte/workspace/omp-web-steimerbyte/docs/design/2026-12-full-reset/concepts/studio-noir/verify.mjs
+  754:7  warning  'contrastFailStates' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/home/steimerbyte/workspace/omp-web-steimerbyte/docs/design/2026-12-full-reset/evidence/gallery/gallery-check.mjs
+   60:7  warning  'EXPECTED_DESKTOP_SHOTS' is assigned a value but never used  @typescript-eslint/no-unused-vars
+   61:7  warning  'EXPECTED_MOBILE_SHOTS' is assigned a value but never used   @typescript-eslint/no-unused-vars
+  577:7  warning  'extraScenarioLogs' is assigned a value but never used       @typescript-eslint/no-unused-vars
+
+/home/steimerbyte/workspace/omp-web-steimerbyte/docs/design/2026-12-full-reset/evidence/ist/measure-extra.mjs
+  107:11  warning  'dayhead' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/home/steimerbyte/workspace/omp-web-steimerbyte/docs/design/2026-12-full-reset/evidence/prod-verify/verify.mjs
+   477:35  warning  'i' is defined but never used           @typescript-eslint/no-unused-vars
+  1264:11  warning  'r' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/home/steimerbyte/workspace/omp-web-steimerbyte/docs/design/2026-12-full-reset/evidence/qa/atelier-v2/png-stats.mjs
+  16:10  warning  'e' is defined but never used                  @typescript-eslint/no-unused-vars
+  68:9   warning  'prevRowL' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/home/steimerbyte/workspace/omp-web-steimerbyte/docs/design/2026-12-full-reset/evidence/qa/atelier-v2/qa.mjs
+    59:7    warning  'sleep' is assigned a value but never used                  @typescript-eslint/no-unused-vars
+    99:7    warning  'CONTRACT_SCREEN_TO_V2' is assigned a value but never used  @typescript-eslint/no-unused-vars
+   172:14   warning  'e' is defined but never used                               @typescript-eslint/no-unused-vars
+   451:18   warning  'e' is defined but never used                               @typescript-eslint/no-unused-vars
+   512:59   warning  'e' is defined but never used                               @typescript-eslint/no-unused-vars
+   790:41   warning  'worstBlend' is assigned a value but never used             @typescript-eslint/no-unused-vars
+   790:61   warning  'worstBg' is assigned a value but never used                @typescript-eslint/no-unused-vars
+   791:43   warning  'bestBlend' is assigned a value but never used              @typescript-eslint/no-unused-vars
+   791:62   warning  'bestBg' is assigned a value but never used                 @typescript-eslint/no-unused-vars
+   791:76   warning  'bestHexFg' is assigned a value but never used              @typescript-eslint/no-unused-vars
+   791:102  warning  'bestHexBg' is assigned a value but never used              @typescript-eslint/no-unused-vars
+   884:66   warning  'e' is defined but never used                               @typescript-eslint/no-unused-vars
+  1108:61   warning  'e' is defined but never used                               @typescript-eslint/no-unused-vars
+  1203:11   warning  'mr' is assigned a value but never used                     @typescript-eslint/no-unused-vars
+  1281:92   warning  'e' is defined but never used                               @typescript-eslint/no-unused-vars
+  1291:81   warning  'e' is defined but never used                               @typescript-eslint/no-unused-vars
+  1343:12   warning  'e' is defined but never used                               @typescript-eslint/no-unused-vars
+  1391:7    warning  'cells' is assigned a value but never used                  @typescript-eslint/no-unused-vars
+  1405:13   warning  'am' is assigned a value but never used                     @typescript-eslint/no-unused-vars
+  1435:15   warning  'parent' is assigned a value but never used                 @typescript-eslint/no-unused-vars
+  1810:77   warning  'e' is defined but never used                               @typescript-eslint/no-unused-vars
+  1825:14   warning  'e' is defined but never used                               @typescript-eslint/no-unused-vars
+  1880:78   warning  'e' is defined but never used                               @typescript-eslint/no-unused-vars
+  1915:42   warning  'label' is defined but never used                           @typescript-eslint/no-unused-vars
+  1958:16   warning  'ensureNoOverlay' is defined but never used                 @typescript-eslint/no-unused-vars
+  2046:13   warning  'cs0' is assigned a value but never used                    @typescript-eslint/no-unused-vars
+  2068:97   warning  'e' is defined but never used                               @typescript-eslint/no-unused-vars
+  2230:60   warning  'regionKey' is defined but never used                       @typescript-eslint/no-unused-vars
+  2238:9    warning  'seq' is assigned a value but never used                    @typescript-eslint/no-unused-vars
+  2370:32   warning  'staticInfo' is defined but never used                      @typescript-eslint/no-unused-vars
+  2405:13   warning  'theme' is assigned a value but never used                  @typescript-eslint/no-unused-vars
+  2409:99   warning  'e' is defined but never used                               @typescript-eslint/no-unused-vars
+  2410:163  warning  'e' is defined but never used                               @typescript-eslint/no-unused-vars
+  2430:20   warning  'l' is assigned a value but never used                      @typescript-eslint/no-unused-vars
+  2484:118  warning  'e' is defined but never used                               @typescript-eslint/no-unused-vars
+  2520:15   warning  'key' is assigned a value but never used                    @typescript-eslint/no-unused-vars
+  2728:155  warning  'e' is defined but never used                               @typescript-eslint/no-unused-vars
+  2729:14   warning  'e' is defined but never used                               @typescript-eslint/no-unused-vars
+  2770:95   warning  'e' is defined but never used                               @typescript-eslint/no-unused-vars
+  2771:102  warning  'e' is defined but never used                               @typescript-eslint/no-unused-vars
+  2806:45   warning  'e' is defined but never used                               @typescript-eslint/no-unused-vars
+  2929:9    warning  'required' is assigned a value but never used               @typescript-eslint/no-unused-vars
+  3056:88   warning  'e' is defined but never used                               @typescript-eslint/no-unused-vars
+  3057:164  warning  'e' is defined but never used                               @typescript-eslint/no-unused-vars
+  3073:16   warning  'e' is defined but never used                               @typescript-eslint/no-unused-vars
+  3175:94   warning  'e' is defined but never used                               @typescript-eslint/no-unused-vars
+  3176:173  warning  'e' is defined but never used                               @typescript-eslint/no-unused-vars
+  3267:90   warning  'e' is defined but never used                               @typescript-eslint/no-unused-vars
+  3268:192  warning  'e' is defined but never used                               @typescript-eslint/no-unused-vars
+  3277:13   warning  'vpObj' is assigned a value but never used                  @typescript-eslint/no-unused-vars
+  3301:15   warning  'opened' is assigned a value but never used                 @typescript-eslint/no-unused-vars
+  3435:19   warning  'before' is assigned a value but never used                 @typescript-eslint/no-unused-vars
+  3451:111  warning  'txt' is assigned a value but never used                    @typescript-eslint/no-unused-vars
+  3562:17   warning  'layoutBefore' is assigned a value but never used           @typescript-eslint/no-unused-vars
+  3703:15   warning  'base' is assigned a value but never used                   @typescript-eslint/no-unused-vars
+  4016:46   warning  'screens' is defined but never used                         @typescript-eslint/no-unused-vars
+  4021:9    warning  'has' is assigned a value but never used                    @typescript-eslint/no-unused-vars
+  4058:11   warning  'stM' is assigned a value but never used                    @typescript-eslint/no-unused-vars
+
+/home/steimerbyte/workspace/omp-web-steimerbyte/docs/design/2026-12-full-reset/evidence/qa/atelier-v2/report.mjs
+  134:11  warning  'bad' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/home/steimerbyte/workspace/omp-web-steimerbyte/docs/design/2026-12-full-reset/evidence/qa/png-stats.mjs
+  15:10  warning  'e' is defined but never used                  @typescript-eslint/no-unused-vars
+  67:9   warning  'prevRowL' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/home/steimerbyte/workspace/omp-web-steimerbyte/docs/design/2026-12-full-reset/evidence/qa/qa.mjs
+    94:14   warning  'e' is defined but never used                    @typescript-eslint/no-unused-vars
+   157:18   warning  'e' is defined but never used                    @typescript-eslint/no-unused-vars
+   464:41   warning  'worstBlend' is assigned a value but never used  @typescript-eslint/no-unused-vars
+   464:61   warning  'worstBg' is assigned a value but never used     @typescript-eslint/no-unused-vars
+   465:43   warning  'bestBlend' is assigned a value but never used   @typescript-eslint/no-unused-vars
+   465:62   warning  'bestBg' is assigned a value but never used      @typescript-eslint/no-unused-vars
+   465:76   warning  'bestHexFg' is assigned a value but never used   @typescript-eslint/no-unused-vars
+   465:102  warning  'bestHexBg' is assigned a value but never used   @typescript-eslint/no-unused-vars
+   553:66   warning  'e' is defined but never used                    @typescript-eslint/no-unused-vars
+   749:18   warning  'e' is defined but never used                    @typescript-eslint/no-unused-vars
+   760:42   warning  'e' is defined but never used                    @typescript-eslint/no-unused-vars
+   778:18   warning  'e' is defined but never used                    @typescript-eslint/no-unused-vars
+   782:46   warning  'e' is defined but never used                    @typescript-eslint/no-unused-vars
+   981:12   warning  'e' is defined but never used                    @typescript-eslint/no-unused-vars
+  1023:97   warning  'e' is defined but never used                    @typescript-eslint/no-unused-vars
+  1105:17   warning  'k' is assigned a value but never used           @typescript-eslint/no-unused-vars
+  1392:52   warning  'e' is defined but never used                    @typescript-eslint/no-unused-vars
+  1395:66   warning  'e' is defined but never used                    @typescript-eslint/no-unused-vars
+  1428:87   warning  'e' is defined but never used                    @typescript-eslint/no-unused-vars
+  1444:24   warning  'e' is defined but never used                    @typescript-eslint/no-unused-vars
+  1503:12   warning  'e' is defined but never used                    @typescript-eslint/no-unused-vars
+  1506:35   warning  'conceptDir' is defined but never used           @typescript-eslint/no-unused-vars
+  1642:160  warning  'v' is defined but never used                    @typescript-eslint/no-unused-vars
+  1936:102  warning  'e' is defined but never used                    @typescript-eslint/no-unused-vars
+  1937:171  warning  'e' is defined but never used                    @typescript-eslint/no-unused-vars
+  1949:111  warning  'e' is defined but never used                    @typescript-eslint/no-unused-vars
+  1968:20   warning  'e' is defined but never used                    @typescript-eslint/no-unused-vars
+  2039:15   warning  'key' is assigned a value but never used         @typescript-eslint/no-unused-vars
+
+/home/steimerbyte/workspace/omp-web-steimerbyte/docs/design/2026-12-full-reset/evidence/qa/report.mjs
+   56:10  warning  'lumOf' is defined but never used               @typescript-eslint/no-unused-vars
+  262:9   warning  'missing' is assigned a value but never used    @typescript-eslint/no-unused-vars
+  302:11  warning  'ovEntries' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/home/steimerbyte/workspace/omp-web-steimerbyte/docs/design/2026-12-sidebars/preview/mock.js
+   140:14  warning  '_e' is defined but never used  @typescript-eslint/no-unused-vars
+   722:70  warning  '_e' is defined but never used  @typescript-eslint/no-unused-vars
+   752:59  warning  '_e' is defined but never used  @typescript-eslint/no-unused-vars
+   770:77  warning  '_e' is defined but never used  @typescript-eslint/no-unused-vars
+   828:66  warning  '_e' is defined but never used  @typescript-eslint/no-unused-vars
+   834:65  warning  '_e' is defined but never used  @typescript-eslint/no-unused-vars
+   889:59  warning  '_e' is defined but never used  @typescript-eslint/no-unused-vars
+   930:64  warning  '_e' is defined but never used  @typescript-eslint/no-unused-vars
+   983:73  warning  '_e' is defined but never used  @typescript-eslint/no-unused-vars
+  1188:14  warning  '_e' is defined but never used  @typescript-eslint/no-unused-vars
+
+/home/steimerbyte/workspace/omp-web-steimerbyte/hooks/useAgentSession.events.test.mjs
+  190:9   warning  'notices' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  193:42  warning  'seen' is assigned a value but never used     @typescript-eslint/no-unused-vars
+
+/home/steimerbyte/workspace/omp-web-steimerbyte/hooks/useAgentSession.flow.test.mjs
+  103:24  warning  'body' is defined but never used  @typescript-eslint/no-unused-vars
+
+/home/steimerbyte/workspace/omp-web-steimerbyte/instrumentation.test.mjs
+  5:10  warning  'appendFileSync' is defined but never used  @typescript-eslint/no-unused-vars
+
+/home/steimerbyte/workspace/omp-web-steimerbyte/lib/calendar-reminders.test.mjs
+  14:3  warning  'REMINDER_GRACE_MS' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/home/steimerbyte/workspace/omp-web-steimerbyte/lib/history-collapse.test.mjs
+  70:11  warning  'planHistoryCollapse' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/home/steimerbyte/workspace/omp-web-steimerbyte/lib/model-roles.unit.test.mjs
+  2:10  warning  'mkdtempSync' is defined but never used  @typescript-eslint/no-unused-vars
+  2:23  warning  'rmSync' is defined but never used       @typescript-eslint/no-unused-vars
+  3:10  warning  'tmpdir' is defined but never used       @typescript-eslint/no-unused-vars
+  4:10  warning  'join' is defined but never used         @typescript-eslint/no-unused-vars
+
+/home/steimerbyte/workspace/omp-web-steimerbyte/lib/rpc-manager.unit.test.mjs
+  404:7  warning  'doneCallback' is assigned a value but never used  @typescript-eslint/no-unused-vars
+  445:9  warning  'events' is assigned a value but never used        @typescript-eslint/no-unused-vars
+
+/home/steimerbyte/workspace/omp-web-steimerbyte/lib/session-title.unit.test.mjs
+  2:10  warning  'mkdtempSync' is defined but never used    @typescript-eslint/no-unused-vars
+  2:23  warning  'writeFileSync' is defined but never used  @typescript-eslint/no-unused-vars
+  3:10  warning  'tmpdir' is defined but never used         @typescript-eslint/no-unused-vars
+  4:10  warning  'join' is defined but never used           @typescript-eslint/no-unused-vars
+
+/home/steimerbyte/workspace/omp-web-steimerbyte/lib/tenant-worker-config.test.mjs
+  2:34  warning  'readFileSync' is defined but never used  @typescript-eslint/no-unused-vars
+
+/home/steimerbyte/workspace/omp-web-steimerbyte/lib/tenant-worker.test.mjs
+  2:10  warning  'chmodSync' is defined but never used   @typescript-eslint/no-unused-vars
+  2:21  warning  'existsSync' is defined but never used  @typescript-eslint/no-unused-vars
+
+/home/steimerbyte/workspace/omp-web-steimerbyte/lib/worktree.unit.test.mjs
+  88:5  warning  'added' is assigned a value but never used  @typescript-eslint/no-unused-vars
+
+/home/steimerbyte/workspace/omp-web-steimerbyte/scripts/build-updater-json.unit.test.mjs
+  5:34  warning  'mkdirSync' is defined but never used  @typescript-eslint/no-unused-vars
+
+✖ 246 problems (0 errors, 246 warnings)
+

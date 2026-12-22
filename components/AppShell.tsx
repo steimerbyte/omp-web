@@ -89,26 +89,6 @@ const MOBILE_TOP_BAR_ICON_BUTTON_SIZE = 44;
 const LANGUAGE_MENU_WIDTH = 176;
 
 /**
- * Der Takt der Hover- und Zustandswechsel an den inline gestylten Knöpfen.
- *
- * Die Zustände dieser Knöpfe werden per `style` gesetzt (`onMouseEnter` schreibt
- * direkt in `style`), also kann keine Klasse den Übergang tragen. Die Zeiten
- * und die Kurve kommen deshalb als CSS-Tokens — genau die, die auch die
- * Stylesheets lesen. Vorher standen hier dreizehn eigene Zahlen, vier davon
- * bei 0.1 s statt der 120 ms des Hover-Tokens.
- *
- * `background-color`/`border-color`, nicht `background`/`border`: die Kurzform
- * deckt auch `background-image` ab, und ein Knopf, der beim Hover sein Bild
- * verliert, wäre ein anderer Fehler. `opacity` steht mit in der Liste, weil
- * die Zeilen der Seitenleiste ihre Deckkraft im selben Zustandswechsel ändern.
- */
-const HOVER_TRANSITION =
-  "background-color var(--duration-hover) var(--ease-standard), " +
-  "color var(--duration-hover) var(--ease-standard), " +
-  "border-color var(--duration-hover) var(--ease-standard), " +
-  "opacity var(--duration-hover) var(--ease-standard)";
-
-/**
  * Breakpoint at which the file panel joins the split layout. Below it the panel
  * is a fixed overlay (app/globals.css, `@media (max-width: 959px)`) and must
  * not take room from the chat — the layout below reacts to it, the library must
@@ -1826,21 +1806,17 @@ export function AppShell() {
             <Pressable
                ref={mobileNavTriggerRef}
                type="button"
-               tint
                onClick={() => setMobileNavOpen((open) => !open)}
                title={mobileNavOpen ? translate("mobileNav.close") : translate("mobileNav.open")}
                aria-label={mobileNavOpen ? translate("mobileNav.close") : translate("mobileNav.open")}
                aria-expanded={mobileNavOpen}
                data-mobile-nav-trigger="true"
                data-topbar-control="nav"
+               className={`os-btn os-btn-ghost os-btn-icon-lg${mobileNavOpen ? " is-active" : ""}`}
               style={{
-                display: "flex", alignItems: "center", justifyContent: "center",
                 width: MOBILE_TOP_BAR_ICON_BUTTON_SIZE, height: MOBILE_TOP_BAR_ICON_BUTTON_SIZE, padding: 0,
-                background: "none", border: "none",
-                color: "var(--text-muted)", cursor: "pointer", flexShrink: 0, transition: HOVER_TRANSITION,
+                flexShrink: 0,
               }}
-              onMouseEnter={(e) => { e.currentTarget.style.color = "var(--text)"; }}
-              onMouseLeave={(e) => { e.currentTarget.style.color = "var(--text-muted)"; }}
             >
               {/* 3×3-Punkte-Raster: das Grid-Oeffnen-Symbol (Draft). */}
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
@@ -1861,7 +1837,6 @@ export function AppShell() {
           {isMobile && (
             <Pressable
                type="button"
-               tint
                onClick={() => setMobileSidebarOpen(true)}
                title={translate("mobileNav.showSidebar")}
                aria-label={translate("mobileNav.showSidebar")}
@@ -1869,14 +1844,11 @@ export function AppShell() {
                aria-expanded={mobileSidebarOpen}
                data-mobile-sidebar-trigger="true"
                data-topbar-control="sidebar"
+               className={`os-btn os-btn-ghost os-btn-icon-lg${mobileSidebarOpen ? " is-active" : ""}`}
               style={{
-                display: "flex", alignItems: "center", justifyContent: "center",
                 width: MOBILE_TOP_BAR_ICON_BUTTON_SIZE, height: MOBILE_TOP_BAR_ICON_BUTTON_SIZE, padding: 0,
-                background: "none", border: "none",
-                color: "var(--text-muted)", cursor: "pointer", flexShrink: 0, transition: HOVER_TRANSITION,
+                flexShrink: 0,
               }}
-              onMouseEnter={(e) => { e.currentTarget.style.color = "var(--text)"; }}
-              onMouseLeave={(e) => { e.currentTarget.style.color = "var(--text-muted)"; }}
             >
               {/* Panel-Icon: Rahmen mit linker Spalte (Sidebar-Andeutung). */}
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
@@ -1945,14 +1917,11 @@ export function AppShell() {
             }}
             title={translate(themeLabelKey)}
             aria-label={translate(themeLabelKey)}
+            className="os-btn os-btn-ghost os-btn-icon"
             style={{
-              display: "flex", alignItems: "center", justifyContent: "center",
               width: topBarIconButtonSize, height: topBarIconButtonSize, padding: 0,
-              background: "none", border: "none",
-              color: "var(--text-muted)", cursor: "pointer", flexShrink: 0, transition: HOVER_TRANSITION,
+              flexShrink: 0,
             }}
-            onMouseEnter={(e) => { e.currentTarget.style.color = "var(--text)"; }}
-            onMouseLeave={(e) => { e.currentTarget.style.color = "var(--text-muted)"; }}
           >
             {preference === "light" ? (
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -1984,17 +1953,10 @@ export function AppShell() {
              aria-haspopup="menu"
              aria-expanded={activeTopPanel === "language"}
              aria-pressed={activeTopPanel === "language"}
+             className={`os-btn os-btn-ghost os-btn-icon${activeTopPanel === "language" ? " is-active" : ""}`}
              style={{
-               display: "flex", alignItems: "center", justifyContent: "center",
                width: topBarIconButtonSize, height: topBarIconButtonSize, padding: 0,
-               background: activeTopPanel === "language" ? "var(--accent-soft)" : "none",
-               border: "none",
-               color: activeTopPanel === "language" ? "var(--accent-text)" : "var(--text-muted)",
-               cursor: "pointer", flexShrink: 0, transition: HOVER_TRANSITION,
-             }}
-             onMouseEnter={(e) => { e.currentTarget.style.color = activeTopPanel === "language" ? "var(--accent-text)" : "var(--text)"; }}
-             onMouseLeave={(e) => {
-               e.currentTarget.style.color = activeTopPanel === "language" ? "var(--accent-text)" : "var(--text-muted)";
+               flexShrink: 0,
              }}
            >
              <svg
@@ -2169,6 +2131,7 @@ export function AppShell() {
                title={tooltip || translate("session.title")}
                  aria-label={translate("session.title")}
                 aria-pressed={activeTopPanel === "session"}
+                className={`os-btn os-btn-ghost${activeTopPanel === "session" ? " is-active" : ""}`}
                 style={{
                   marginLeft: "auto",
                   display: "flex",
@@ -2177,7 +2140,7 @@ export function AppShell() {
                   // seitlich ueberlaeuft.
                   flexDirection: isMobile ? "row" : isCompactTopbar ? "column" : "row",
                   alignItems: isMobile ? "center" : isCompactTopbar ? "flex-end" : "center",
-                  justifyContent: isCompactTopbar && !isMobile ? "center" : undefined,
+                  justifyContent: isCompactTopbar && !isMobile ? "center" : "flex-start",
                   gap: isMobile ? 0 : isCompactTopbar ? 0 : 10,
                   paddingLeft: isMobile ? 6 : isCompactTopbar ? 8 : 12,
                   // Der feste Panel-Knopf liegt jetzt hinter dem Freiraum am
@@ -2188,16 +2151,9 @@ export function AppShell() {
                   minWidth: isMobile ? MOBILE_TOP_BAR_ICON_BUTTON_SIZE : undefined,
                   order: isMobile ? 11 : 0,
                   flexShrink: 0,
-                  background: activeTopPanel === "session" ? "var(--accent-soft)" : "none",
-                  border: "none",
-                  fontFamily: "var(--font-mono)", fontSize: 10.5,
-                  color: activeTopPanel === "session" ? "var(--accent-text)" : "var(--text-muted)", letterSpacing: "0.3px",
-                  whiteSpace: "nowrap", cursor: "pointer",
+                  whiteSpace: "nowrap",
                   fontVariantNumeric: "tabular-nums",
-                  transition: HOVER_TRANSITION,
                 }}
-                onMouseEnter={(e) => { e.currentTarget.style.color = activeTopPanel === "session" ? "var(--accent-text)" : "var(--text)"; }}
-                onMouseLeave={(e) => { e.currentTarget.style.color = activeTopPanel === "session" ? "var(--accent-text)" : "var(--text-muted)"; }}
               >
                 {!isMobile && (
                   <span
@@ -2291,19 +2247,11 @@ export function AppShell() {
                       }}
                       role="menuitemradio"
                       aria-checked={locale === plugin.id}
+                      className={`os-btn os-btn-ghost${locale === plugin.id ? " is-selected" : ""}`}
                       style={{
-                        display: "flex", alignItems: "center",
-                        width: "100%", height: isMobile ? 44 : 34, padding: "0 10px",
-                        border: "none", borderRadius: "var(--radius-control)",
-                        background: locale === plugin.id ? "var(--accent-soft)" : "transparent",
-                        color: locale === plugin.id ? "var(--accent-text)" : "var(--text)", cursor: "pointer", textAlign: "left", fontSize: 12,
-                        transition: HOVER_TRANSITION,
-                      }}
-                      onMouseEnter={(e) => {
-                        if (locale !== plugin.id) e.currentTarget.style.background = "var(--bg-hover)";
-                      }}
-                      onMouseLeave={(e) => {
-                        if (locale !== plugin.id) e.currentTarget.style.background = "transparent";
+                        justifyContent: "flex-start",
+                        width: "100%", height: isMobile ? 44 : 34, minHeight: 0, padding: "0 10px",
+                        textAlign: "left",
                       }}
                     >
                       <span>{plugin.label}</span>
@@ -2425,31 +2373,15 @@ export function AppShell() {
                           type="button"
                            title={copied ? translate("session.copied") : translate(field === "file" ? "session.copyFile" : "session.copyId")}
                           onClick={() => handleCopySessionField(field, value)}
+                          className={`os-btn os-btn-ghost${copied ? " is-active" : ""}`}
                           style={{
                             alignSelf: "start",
-                            display: "inline-flex",
-                            alignItems: "center",
-                            justifyContent: "center",
                             width: isMobile ? 44 : 22,
                             height: isMobile ? 44 : 22,
+                            minHeight: 0,
                             marginTop: isMobile ? -8 : -2,
-                            color: copied ? "var(--accent-text)" : "var(--text-dim)",
-                            background: "transparent",
-                            border: "1px solid var(--border)",
-                            borderRadius: "var(--radius-control)",
-                            cursor: "pointer",
                             flex: "0 0 auto",
-                            transition: HOVER_TRANSITION,
-                          }}
-                          onMouseEnter={(e) => {
-                            e.currentTarget.style.color = "var(--accent-text)";
-                            e.currentTarget.style.borderColor = "var(--accent)";
-                            e.currentTarget.style.background = "var(--bg-hover)";
-                          }}
-                          onMouseLeave={(e) => {
-                            e.currentTarget.style.color = copied ? "var(--accent-text)" : "var(--text-dim)";
-                            e.currentTarget.style.borderColor = "var(--border)";
-                            e.currentTarget.style.background = "transparent";
+                            padding: 0,
                           }}
                         >
                           {copied ? (
@@ -2525,18 +2457,18 @@ export function AppShell() {
             }}
             title={translate("trust.resourcesNotLoaded")}
             aria-label={translate("trust.resourcesNotLoaded")}
+            className="os-btn os-btn-ghost"
             style={{
-              display: "flex",
-              alignItems: "center",
+              justifyContent: "flex-start",
               gap: 8,
               width: "100%",
               height: isMobile ? 44 : 26,
+              minHeight: 0,
               padding: isMobile ? "0 14px" : "0 20px",
-              background: "color-mix(in srgb, var(--warning) 5%, transparent)",
-              border: "none",
+              "--btn-bg": "color-mix(in srgb, var(--warning) 5%, transparent)",
+              "--btn-pressed-bg": "color-mix(in srgb, var(--warning) 12%, transparent)",
+              "--btn-label": "var(--warning)",
               borderBottom: "1px solid color-mix(in srgb, var(--warning) 16%, transparent)",
-              color: "var(--warning)",
-              cursor: "pointer",
               flexShrink: 0,
               fontFamily: "var(--font-mono)",
               fontSize: 10,
@@ -2546,7 +2478,7 @@ export function AppShell() {
               textAlign: "left",
               whiteSpace: "nowrap",
               overflow: "hidden",
-            }}
+            } as React.CSSProperties}
           >
             <span aria-hidden="true">⚠</span>
             <span style={{ overflow: "hidden", textOverflow: "ellipsis" }}>
@@ -2827,8 +2759,6 @@ export function AppShell() {
           setActiveTopPanel(null);
         }
       }}
-      tint
-
        type="button"
        data-topbar-control="panel"
        inert={mobileNavOpen || undefined}
@@ -2837,16 +2767,12 @@ export function AppShell() {
        aria-expanded={rightPanelOpen}
        title={rightPanelOpen ? translate("files.hidePanel") : translate("files.showPanel")}
        aria-label={rightPanelOpen ? translate("files.hidePanel") : translate("files.showPanel")}
+      className={`os-btn os-btn-outline os-btn-icon${rightPanelOpen ? " is-active" : ""}`}
       style={{
         position: "fixed", top: "env(safe-area-inset-top)", right: "env(safe-area-inset-right)", zIndex: 300,
-        display: "flex", alignItems: "center", justifyContent: "center",
         width: topBarIconButtonSize, height: topBarIconButtonSize, padding: 0,
-        background: "var(--bg-panel)", border: "none", boxShadow: "var(--shadow-1)",
-        color: rightPanelOpen ? "var(--text)" : "var(--text-muted)",
-        cursor: "pointer", transition: HOVER_TRANSITION,
+        boxShadow: "var(--shadow-1)",
       }}
-      onMouseEnter={(e) => { e.currentTarget.style.color = "var(--text)"; }}
-      onMouseLeave={(e) => { e.currentTarget.style.color = rightPanelOpen ? "var(--text)" : "var(--text-muted)"; }}
     >
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
         <rect x="3" y="3" width="18" height="18" rx="2" /><line x1="15" y1="3" x2="15" y2="21" />

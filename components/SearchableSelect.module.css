@@ -12,32 +12,35 @@
   width: 100%;
   min-width: 0;
   height: 34px;
+  min-height: 34px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
   padding: 0 9px 0 10px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-control);
-  background: var(--bg);
-  color: var(--text);
+  border: 1px solid var(--nt-outline-variant);
+  border-radius: var(--nt-radius-md);
+  background: var(--nt-surface);
+  color: var(--nt-on-surface);
   cursor: pointer;
-  font: inherit;
-  font-size: 12px;
   text-align: left;
   box-sizing: border-box;
-  transition: border-color var(--duration-hover) var(--ease-standard);
+  transition:
+    background-color var(--nt-duration-fast) var(--nt-ease-out-cubic),
+    border-color var(--nt-duration-fast) var(--nt-ease-out-cubic),
+    color var(--nt-duration-fast) var(--nt-ease-out-cubic);
 }
 
 .trigger:hover:not(:disabled) {
-  border-color: var(--border-strong);
-  background: var(--bg-hover);
+  border-color: transparent;
+  background: var(--nt-hover);
+  color: var(--nt-on-hover);
 }
 
 .trigger:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 2px;
-  border-color: var(--border-strong);
+  outline: none;
+  border-color: var(--nt-secondary);
+  box-shadow: inset 0 0 0 1px var(--nt-secondary);
 }
 
 .trigger:disabled {
@@ -54,7 +57,7 @@
 }
 
 .placeholder {
-  color: var(--text-dim);
+  color: var(--nt-on-surface-variant);
 }
 
 .chevron {
@@ -62,7 +65,7 @@
   height: 12px;
   flex: 0 0 auto;
   fill: none;
-  stroke: var(--text-dim);
+  stroke: var(--nt-on-surface-variant);
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-width: 1.4;
@@ -76,17 +79,17 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-panel);
-  background: var(--bg-panel);
-  box-shadow: var(--shadow-2);
+  border: 1px solid var(--nt-outline-variant);
+  border-radius: var(--nt-radius-xl);
+  background: var(--nt-surface-container);
+  box-shadow: var(--nt-popup-shadow);
 }
 
 .searchWrap {
   position: relative;
   flex: 0 0 auto;
   padding: 7px;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--nt-outline-variant);
 }
 
 .searchIcon {
@@ -97,7 +100,7 @@
   height: 13px;
   transform: translateY(-50%);
   fill: none;
-  stroke: var(--text-dim);
+  stroke: var(--nt-on-surface-variant);
   stroke-linecap: round;
   stroke-width: 1.3;
   pointer-events: none;
@@ -106,24 +109,33 @@
 .search {
   width: 100%;
   height: 31px;
+  min-height: 31px;
   padding: 0 9px 0 29px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-control);
+  border: 1px solid var(--nt-outline-variant);
+  border-radius: var(--nt-radius-md);
   outline: none;
-  background: var(--bg);
-  color: var(--text);
+  background: var(--nt-surface-container);
+  color: var(--nt-on-surface);
   font: 11px var(--font-mono);
   box-sizing: border-box;
+  transition:
+    border-color var(--nt-duration-fast) var(--nt-ease-out-cubic),
+    background-color var(--nt-duration-fast) var(--nt-ease-out-cubic);
+}
+
+.search:hover:not(:disabled) {
+  border-color: var(--nt-hover);
 }
 
 .search:focus {
-  border-color: var(--border-strong);
-  outline: 2px solid var(--focus);
-  outline-offset: 1px;
+  border-color: var(--nt-secondary);
+  outline: none;
+  box-shadow: inset 0 0 0 1px var(--nt-secondary);
+  background: var(--nt-surface);
 }
 
 .search::placeholder {
-  color: var(--text-dim);
+  color: var(--nt-on-surface-variant);
 }
 
 .options {
@@ -142,28 +154,42 @@
   justify-content: space-between;
   gap: 12px;
   padding: 6px 8px;
-  border: 0;
-  border-radius: var(--radius-control);
+  border: 1px solid transparent;
+  border-radius: var(--nt-radius-md);
   background: transparent;
-  color: var(--text-muted);
+  color: var(--nt-on-surface);
   cursor: pointer;
-  font: 12px/1.3 var(--font-mono);
   text-align: left;
   box-sizing: border-box;
+  transition:
+    background-color var(--nt-duration-fast) var(--nt-ease-out-cubic),
+    border-color var(--nt-duration-fast) var(--nt-ease-out-cubic),
+    color var(--nt-duration-fast) var(--nt-ease-out-cubic);
 }
 
+.option:hover:not(:disabled),
 .option[data-active="true"] {
-  background: var(--accent-soft);
-  color: var(--accent-text);
+  background: var(--nt-hover);
+  color: var(--nt-on-hover);
 }
 
-.option[data-selected="true"] {
-  color: var(--accent-text);
+.option[data-selected="true"],
+.option[data-selected="true"]:hover,
+.option[data-selected="true"][data-active="true"] {
+  background: var(--nt-primary);
+  border-color: transparent;
+  color: var(--nt-on-primary);
+}
+
+.option:focus-visible {
+  outline: none;
+  border-color: var(--nt-secondary);
+  box-shadow: inset 0 0 0 1px var(--nt-secondary);
 }
 
 .option:disabled {
   cursor: not-allowed;
-  opacity: 0.45;
+  opacity: 0.55;
 }
 
 .optionCopy {
@@ -181,8 +207,14 @@
 }
 
 .optionDescription {
-  color: var(--text-dim);
+  color: var(--nt-on-surface-variant);
+  font-family: var(--font-mono);
   font-size: 10px;
+}
+
+.option[data-selected="true"] .optionDescription {
+  color: inherit;
+  opacity: 0.85;
 }
 
 .check {
@@ -198,7 +230,7 @@
 
 .empty {
   padding: 18px 12px;
-  color: var(--text-dim);
+  color: var(--nt-on-surface-variant);
   font: 10px var(--font-mono);
   text-align: center;
 }

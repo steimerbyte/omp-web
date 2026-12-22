@@ -174,8 +174,8 @@ test("lists both scopes and opens the first package's detail", async () => {
 
 test("a disabled project package is marked and shows no resolved resources", async () => {
   const { container, unmount } = await mount();
-  const projectRow = [...container.querySelectorAll("div")]
-    .filter((node) => (node.getAttribute("style") ?? "").includes("cursor:pointer") && (node.textContent ?? "").includes("github:user/repo"))
+  const projectRow = [...container.querySelectorAll("button")]
+    .filter((node) => /\bos-btn-tab\b/.test(node.className) && (node.textContent ?? "").includes("github:user/repo"))
     .at(-1);
   assert.ok(projectRow, "die Projektzeile fehlt");
   await act(async () => { projectRow.click(); });
@@ -351,26 +351,12 @@ test("diagnostics replace the totals line with their count", async () => {
   await unmount();
 });
 
-async function exercisePointerHandlers(container) {
-  let invoked = 0;
-  await act(async () => {
-    for (const node of container.querySelectorAll("*")) {
-      const props = reactProps(node);
-      if (!props) continue;
-      for (const name of ["onMouseEnter", "onMouseLeave"]) {
-        if (typeof props[name] !== "function") continue;
-        props[name]({ currentTarget: node, target: node, preventDefault() {}, stopPropagation() {} });
-        invoked += 1;
-      }
-    }
-  });
-  return invoked;
-}
-
-test("row and sidebar hover handlers respond to the pointer", async () => {
+test("package rows use Noctalia tab classes and carry no inline hover painters", async () => {
   const { container, unmount } = await mount();
-  await act(async () => { button(container, "Add plugin").click(); });
-  assert.ok(await exercisePointerHandlers(container) > 2);
+  const rows = [...container.querySelectorAll("button")].filter((node) => /\bos-btn-tab\b/.test(node.className));
+  assert.ok(rows.length >= 2, "die Paketzeilen fehlen");
+  assert.equal(rows.some((node) => (node.getAttribute("style") ?? "").includes("background")), false);
+  assert.equal(rows.some((node) => reactProps(node)?.onMouseEnter || reactProps(node)?.onMouseLeave), false);
   await unmount();
 });
 
@@ -385,14 +371,13 @@ test("error and filtered statuses get their own badges and colours", async () =>
   assert.match(container.textContent, /broken/);
   assert.match(container.textContent, /error/);
   assert.equal([...container.querySelectorAll("span")].some((node) => node.textContent === "filtered"), false);
-  const filteredRow = [...container.querySelectorAll("div")]
-    .filter((node) => (node.getAttribute("style") ?? "").includes("cursor:pointer") && (node.textContent ?? "").trim().startsWith("npm:filtered-one"))
+  const filteredRow = [...container.querySelectorAll("button")]
+    .filter((node) => /\bos-btn-tab\b/.test(node.className) && (node.textContent ?? "").trim().startsWith("npm:filtered-one"))
     .at(-1);
   assert.ok(filteredRow, "die gefilterte Zeile fehlt");
   await act(async () => { filteredRow.click(); });
   assert.equal([...container.querySelectorAll("span")].some((node) => node.textContent === "filtered"), true);
   assert.match(container.textContent, /Disabled/);
-  await exercisePointerHandlers(container);
   await unmount();
 });
 

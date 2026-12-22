@@ -249,21 +249,24 @@ test("mobil bleiben Stapelung, 44-px-Ziele und umbrechende Quick-Phrases erhalte
   const phraseButtons = [...phrases.querySelectorAll("button")];
   assert.ok(phraseButtons.length > 0, "Quick-Phrase-Knoepfe fehlen");
   for (const button of phraseButtons) {
-    assert.equal(button.style.minHeight, "44px");
+    assert.equal(button.style.minHeight, "", "Höhe kommt aus .os-btn-sm und dem Touch-Fallback");
+    assert.equal(button.style.padding, "", "Padding kommt aus der Noctalia-Größe");
     assert.ok(button.className.includes("max-[900px]:min-h-[44px]"), "Fallback unter 900 px bleibt erhalten");
+    assert.ok(button.classList.contains("os-btn"), "Quick-Phrase nutzt die Noctalia-Button-Basis");
+    assert.ok(button.classList.contains("os-btn-outline"), "Quick-Phrase ist ein Outline-Button");
+    assert.ok(button.classList.contains("os-btn-sm"), "Quick-Phrase ist ein kleiner Button");
+    assert.equal(button.style.fontFamily, "", "keine Inline-Typografie");
+    assert.equal(button.style.fontSize, "", "keine Inline-Typografie");
+    assert.equal(button.style.fontWeight, "", "keine Inline-Typografie");
+    assert.equal(button.style.letterSpacing, "", "keine Inline-Typografie");
+    assert.equal(button.style.lineHeight, "", "keine Inline-Typografie");
+    assert.equal(button.style.textTransform, "", "keine Inline-Typografie");
+    assert.equal(button.style.background, "", "kein Inline-Hover-Hintergrund");
+    assert.equal(button.style.borderColor, "", "kein Inline-Hover-Rahmen");
     const handlers = reactProps(button);
-    assert.ok(handlers?.onMouseEnter && handlers?.onMouseLeave && handlers?.onClick, "Quick-Phrase-Knopf reagiert auf Zeiger und Klick");
-    await act(async () => {
-      handlers.onMouseEnter({ currentTarget: button });
-    });
-    assert.equal(button.style.background, "var(--bg-hover)");
-    assert.equal(button.style.borderColor, "var(--border-strong)");
-    assert.equal(button.style.color, "var(--text)");
-    await act(async () => {
-      handlers.onMouseLeave({ currentTarget: button });
-    });
-    assert.equal(button.style.background, "var(--bg-subtle)");
-    assert.equal(button.style.borderColor, "var(--border)");
+    assert.equal(handlers?.onMouseEnter, undefined, "Hover kommt aus den Noctalia-Klassen");
+    assert.equal(handlers?.onMouseLeave, undefined);
+    assert.ok(handlers?.onClick, "Quick-Phrase-Knopf reagiert auf Klick");
     await act(async () => {
       handlers.onClick({ currentTarget: button });
     });

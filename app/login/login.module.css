@@ -82,7 +82,7 @@
   font-size: 11px;
   letter-spacing: 0.06em;
 }
-.hero .eyebrow { color: var(--accent-text); }
+.hero .eyebrow { color: var(--nt-primary); }
 
 /* Die Platte clippt ihre Scanline (`overflow: hidden`); der Rahmen traegt
    keine Eck-Klammern mehr. */
@@ -413,20 +413,25 @@
   display: flex;
   align-items: stretch;
   height: 44px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-control);
-  background: var(--bg);
+  border: 1px solid var(--nt-outline-variant);
+  border-radius: var(--nt-radius-md);
+  background: var(--nt-surface-container);
   overflow: hidden;
-  transition: border-color var(--duration-hover) var(--ease-standard);
+  transition:
+    border-color var(--nt-duration-fast) var(--nt-ease-out-cubic),
+    background-color var(--nt-duration-fast) var(--nt-ease-out-cubic);
 }
 
-/* Sichtbarer Fokusring ueber --focus (AA) mit weichem Halo, kein Glow. */
+.control:hover,
+.fieldGroup:hover { border-color: var(--nt-hover); }
+
+/* Noctalia Input focus: Surface fill, Secondary 2 px frame (1 px border +
+   1 px inset), no outer halo. */
 .control:focus-within,
 .fieldGroup:focus-within {
-  border-color: var(--focus);
-  outline: 2px solid var(--focus);
-  outline-offset: 2px;
-  box-shadow: 0 0 0 4px var(--focus-soft);
+  border-color: var(--nt-secondary);
+  background: var(--nt-surface);
+  box-shadow: inset 0 0 0 1px var(--nt-secondary);
 }
 
 .input {
@@ -436,13 +441,13 @@
   padding: 0 12px;
   border: 0;
   background: transparent;
-  color: var(--text);
-  font: 14px var(--font-mono);
+  color: var(--nt-on-surface);
+  font: 400 14px var(--font-button);
 }
 
 .input:focus { outline: none; }
-.input:disabled { opacity: .6; }
-.input::placeholder { color: var(--text-dim); }
+.input:disabled { opacity: .55; }
+.input::placeholder { color: var(--nt-on-surface-variant); }
 
 .reveal {
   flex: none;
@@ -453,57 +458,65 @@
   min-height: 44px;
   padding: 0 12px;
   border: 0;
-  border-left: 1px solid var(--border);
+  border-left: 1px solid var(--nt-outline-variant);
   background: transparent;
-  color: var(--text-muted);
+  color: var(--nt-on-surface);
   cursor: pointer;
-  font: 500 11px var(--font-mono);
-  letter-spacing: .06em;
-  text-transform: uppercase;
-  transition: color var(--duration-hover) var(--ease-standard);
+  font: 400 14px var(--font-button);
+  letter-spacing: 0;
+  text-transform: none;
+  transition:
+    background-color var(--nt-duration-fast) var(--nt-ease-out-cubic),
+    color var(--nt-duration-fast) var(--nt-ease-out-cubic);
 }
 
-.reveal:hover { color: var(--text); }
+.reveal:hover {
+  background: var(--nt-hover);
+  color: var(--nt-on-hover);
+}
+.reveal:active { background: var(--nt-surface-container); color: var(--nt-on-surface); }
 .reveal:focus-visible {
-  outline: 2px solid var(--focus);
+  outline: 2px solid var(--nt-secondary);
   outline-offset: -2px;
   box-shadow: none;
 }
 
-/* Noctalia-Primaerplatte: Akzentfläche, 44-px-Ziel. */
+/* Noctalia Primary: Primary/OnPrimary, 44-px touch target, radius 6. */
 .primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 100%;
   height: 44px;
-  padding: 0 20px;
-  border: 1px solid var(--plate);
-  border-radius: var(--radius-control);
-  background: var(--plate);
-  color: var(--plate-ink);
+  padding: 8px 12px;
+  border: 0;
+  border-radius: var(--nt-radius-md);
+  background: var(--nt-primary);
+  color: var(--nt-on-primary);
   cursor: pointer;
-  font: 600 14px var(--font-body);
-  letter-spacing: -0.01em;
+  font: 400 14px var(--font-button);
   text-decoration: none;
   transition:
-    background-color var(--duration-hover) var(--ease-standard),
-    border-color var(--duration-hover) var(--ease-standard);
+    background-color var(--nt-duration-fast) var(--nt-ease-out-cubic),
+    color var(--nt-duration-fast) var(--nt-ease-out-cubic);
 }
 
 .primary:hover {
-  border-color: var(--plate-hover);
-  background: var(--plate-hover);
+  background: var(--nt-hover);
+  color: var(--nt-on-hover);
 }
 
-/* Ein deaktivierter Knopf ist eine gedaempfte Flaeche, kein halbtransparenter
- * Primaer-Knopf. Die Palette-Mitglieder sind --bg-hover (Flaeche), --border
- * (Rahmen) und --text-dim (Schrift). */
+.primary:active {
+  background: var(--nt-primary);
+  color: var(--nt-on-primary);
+}
+
+/* Disabled: Primary at 55 % fill, OnPrimary label at full strength, no
+   `opacity` (which would also dim the label). */
 .primary:disabled {
   cursor: not-allowed;
-  border-color: var(--border);
-  background: var(--bg-hover);
-  color: var(--text-dim);
+  background: color-mix(in srgb, var(--nt-primary) 55%, transparent);
+  color: var(--nt-on-primary);
 }
 
 /* A rejected attempt recoils; the key on the button in page.tsx remounts the
@@ -552,7 +565,7 @@
   align-items: center;
   min-height: 44px;
   padding: 0 8px;
-  border-radius: var(--radius-control);
+  border-radius: var(--nt-radius-md);
   color: var(--text-muted);
   text-decoration: none;
 }

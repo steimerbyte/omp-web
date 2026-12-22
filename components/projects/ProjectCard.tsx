@@ -4,6 +4,7 @@ import { Pressable } from "@/components/motion/Pressable";
 import { useI18n } from "@/hooks/useI18n";
 import type { TranslationParams } from "@/lib/i18n/types";
 import { TodoStepper } from "./TodoStepper";
+import projectControls from "./ProjectControls.module.css";
 import { SIZE_TTL_MS, type PriorityColorValue, type ProjectView } from "@/lib/projects-schema";
 
 /** The translator `useI18n()` hands out, for helpers that format outside JSX. */
@@ -65,10 +66,10 @@ export function ProjectCard({
   // Status names a condition, not a colour; the mapping is explicit.
   const statusColor =
     project.status === "red"
-      ? "var(--danger)"
+      ? "var(--nt-error)"
       : project.status === "yellow"
-        ? "var(--warning)"
-        : "var(--success)";
+        ? "var(--nt-tertiary)"
+        : "var(--nt-primary)";
 
   const statusLabel =
     project.status === "red"
@@ -166,7 +167,7 @@ export function ProjectCard({
             style={{
               fontFamily: "var(--font-mono)",
               fontSize: 11,
-              color: "var(--text-muted)",
+              color: "var(--nt-on-surface-variant)",
               whiteSpace: "nowrap",
               overflow: "hidden",
               textOverflow: "ellipsis",
@@ -181,25 +182,16 @@ export function ProjectCard({
         type="button"
         onClick={() => onOpen(project)}
         title={project.name}
-        className="max-sm:min-h-[44px]"
+        className={`os-btn os-btn-ghost ${projectControls.compact}`}
         style={{
           margin: 0,
           padding: 0,
-          border: 0,
-          background: "none",
           display: "flex",
           alignItems: "center",
           width: "100%",
           minWidth: 0,
           maxWidth: "100%",
           textAlign: "left",
-          fontFamily: "var(--font-display)",
-          fontSize: 21,
-          fontWeight: 600,
-          lineHeight: 1.2,
-          letterSpacing: "-0.01em",
-          color: "var(--text)",
-          cursor: "pointer",
         }}
       >
         <span style={{ overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", minWidth: 0 }}>
@@ -214,7 +206,7 @@ export function ProjectCard({
           fontWeight: 500,
           letterSpacing: "0.05em",
           textTransform: "uppercase",
-          color: "var(--text-muted)",
+          color: "var(--nt-on-surface-variant)",
           overflow: "hidden",
           textOverflow: "ellipsis",
           whiteSpace: "nowrap",
@@ -232,7 +224,7 @@ export function ProjectCard({
           gap: "8px 14px",
           minWidth: 0,
           padding: "8px 0 2px",
-          borderTop: "1px solid var(--border)",
+          borderTop: "1px solid var(--nt-outline-variant)",
         }}
       >
         <Metric label={t("projects.metric.todos")}>
@@ -252,8 +244,8 @@ export function ProjectCard({
             style={{
               color:
                 project.sizeBytes === null || project.sizeBytes === undefined
-                  ? "var(--text-dim)"
-                  : "var(--text)",
+                  ? "var(--nt-on-surface-variant)"
+                  : "var(--nt-on-surface)",
             }}
             title={sizeTitle}
           >
@@ -283,7 +275,7 @@ export function ProjectCard({
         style={{
           fontFamily: "var(--font-mono)",
           fontSize: 11.5,
-          color: "var(--text-muted)",
+          color: "var(--nt-on-surface-variant)",
           overflow: "hidden",
           textOverflow: "ellipsis",
           whiteSpace: "nowrap",
@@ -306,7 +298,7 @@ export function ProjectCard({
           gap: 8,
           marginTop: "auto",
           paddingTop: 8,
-          borderTop: "1px solid var(--border)",
+          borderTop: "1px solid var(--nt-outline-variant)",
           minWidth: 0,
         }}
       >
@@ -318,7 +310,7 @@ export function ProjectCard({
             minWidth: 0,
             fontFamily: "var(--font-mono)",
             fontSize: 11,
-            color: "var(--text-muted)",
+            color: "var(--nt-on-surface-variant)",
           }}
         >
           <span
@@ -357,20 +349,12 @@ export function ProjectCard({
             onClick={() => onOpen(project)}
             title={t("projects.open")}
             aria-label={`${t("projects.open")}: ${project.name}`}
-            className="max-sm:min-h-[44px]"
+            className={`os-btn os-btn-ghost os-btn-sm ${projectControls.compact}`}
             style={{
               display: "inline-flex",
               alignItems: "center",
               height: 28,
               padding: "0 6px",
-              border: "1px solid transparent",
-              borderRadius: "var(--radius-control)",
-              background: "transparent",
-              fontFamily: "var(--font-body)",
-              fontSize: 12.5,
-              fontWeight: 500,
-              color: "var(--text)",
-              cursor: "pointer",
               whiteSpace: "nowrap",
             }}
           >
@@ -397,7 +381,7 @@ function Metric({ label, children }: { label: string; children: React.ReactNode 
           fontWeight: 600,
           letterSpacing: "0.06em",
           textTransform: "uppercase",
-          color: "var(--text-muted)",
+          color: "var(--nt-on-surface-variant)",
           whiteSpace: "nowrap",
           overflow: "hidden",
           textOverflow: "ellipsis",
@@ -410,7 +394,7 @@ function Metric({ label, children }: { label: string; children: React.ReactNode 
           fontFamily: "var(--font-mono)",
           fontSize: 13,
           fontWeight: 500,
-          color: "var(--text)",
+          color: "var(--nt-on-surface)",
           whiteSpace: "nowrap",
           display: "flex",
           alignItems: "center",
@@ -429,18 +413,13 @@ function CardAction({ label, onClick }: { label: string; onClick: () => void }) 
       onClick={onClick}
       title={label}
       aria-label={label}
-      className="max-sm:min-w-[44px] max-sm:min-h-[44px]"
+      className={`os-btn os-btn-ghost os-btn-icon ${projectControls.compactIcon}`}
       style={{
         width: 28,
         height: 28,
         display: "inline-flex",
         alignItems: "center",
         justifyContent: "center",
-        borderRadius: "var(--radius-control)",
-        border: "1px solid var(--border-strong)",
-        background: "var(--bg-panel)",
-        color: "var(--text-muted)",
-        cursor: "pointer",
         flexShrink: 0,
       }}
     >

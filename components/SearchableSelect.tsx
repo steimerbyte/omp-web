@@ -246,7 +246,7 @@ export function SearchableSelect({
       <Pressable
         tint
         type="button"
-        className={styles.trigger}
+        className={`${styles.trigger} os-btn os-btn-outline`}
         disabled={disabled}
         aria-label={ariaLabel}
         aria-haspopup="listbox"
@@ -286,7 +286,7 @@ export function SearchableSelect({
             </svg>
             <input
               ref={inputRef}
-              className={styles.search}
+              className={`${styles.search} os-input`}
               value={query}
               placeholder={searchPlaceholder}
               aria-label={searchPlaceholder}
@@ -318,7 +318,7 @@ export function SearchableSelect({
                 role="option"
                 aria-selected={option.value === value}
                 key={option.value}
-                className={styles.option}
+                className={`${styles.option} os-btn os-btn-ghost`}
                 data-active={index === activeIndex}
                 data-selected={option.value === value}
                 disabled={option.disabled}

@@ -142,31 +142,14 @@ export function ModelRolesPanel({ cwd, onRolesChanged }: Props) {
 
       <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
         <span style={{ ...monoLabel, color: "var(--text-muted)", fontSize: 11 }}>{t("roles.scope")}</span>
-        <div style={{ display: "inline-flex", border: "1px solid var(--border-strong)", borderRadius: "var(--radius-control)", background: "var(--bg-panel)", overflow: "hidden" }}>
+        <div style={{ display: "inline-flex", borderRadius: "var(--nt-radius-md)", background: "var(--nt-surface-container)", overflow: "hidden" }}>
           {SCOPES.map((option) => (
             <button
               key={option}
+              type="button"
+              aria-pressed={scope === option}
               onClick={() => setScope(option)}
-              className="max-[900px]:min-h-[44px]"
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                justifyContent: "center",
-                minWidth: 44,
-                height: isMobile ? 44 : 30,
-                padding: "0 10px",
-                border: "none",
-                borderRight: option === "global" ? "1px solid var(--border)" : "none",
-                borderRadius: "var(--radius-control)",
-                background: scope === option ? "var(--accent-soft)" : "transparent",
-                color: scope === option ? "var(--accent-text)" : "var(--text-muted)",
-                cursor: "pointer",
-                fontFamily: "var(--font-mono)",
-                fontSize: 11,
-                fontWeight: scope === option ? 600 : 500,
-                letterSpacing: "0.05em",
-                textTransform: "uppercase",
-              }}
+              className="os-btn os-btn-tab os-btn-sm max-[900px]:min-h-[44px]"
             >
               {option === "global" ? t("roles.scopeGlobal") : t("roles.scopeProject")}
             </button>
@@ -313,24 +296,7 @@ export function ModelRolesPanel({ cwd, onRolesChanged }: Props) {
                               if (active) return;
                               void assign(role.role, formatModelRoleSelector(current, level));
                             }}
-                            className="max-[900px]:min-h-[44px]"
-                            style={{
-                              display: "inline-flex",
-                              alignItems: "center",
-                              justifyContent: "center",
-                              minWidth: isMobile ? 44 : undefined,
-                              padding: isMobile ? "8px 9px" : "3px 8px",
-                              border: `1px solid ${active ? "var(--accent)" : "var(--border)"}`,
-                              borderRadius: "var(--radius-control)",
-                              background: active ? "var(--accent-soft)" : "transparent",
-                              color: active ? "var(--accent-text)" : "var(--text-muted)",
-                              cursor: pendingRole === role.role ? "not-allowed" : "pointer",
-                              fontFamily: "var(--font-mono)",
-                              fontSize: 11,
-                              fontWeight: active ? 600 : 400,
-                              lineHeight: 1.2,
-                              opacity: pendingRole === role.role ? 0.55 : 1,
-                            }}
+                            className="os-btn os-btn-tab os-btn-sm max-[900px]:min-h-[44px]"
                           >
                             {level}
                           </button>

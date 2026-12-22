@@ -120,7 +120,7 @@ function TextSetting({ field, busy, onSave }: { field: SettingsField; busy: bool
   const persisted = field.type === "secret" ? "" : String(field.value ?? "");
   return (
     <input
-      className={styles.textInput}
+      className={`${styles.textInput} os-input`}
       type={field.type === "secret" ? "password" : "text"}
       value={value}
       disabled={busy}
@@ -140,7 +140,7 @@ function ProviderLimitsSetting({ field, busy, onSave }: { field: SettingsField; 
   return (
     <div style={{ width: "100%" }}>
       <textarea
-        className={styles.jsonEditor}
+        className={`${styles.jsonEditor} os-input`}
         style={{ minHeight: 92 }}
         value={value}
         disabled={busy}
@@ -175,7 +175,7 @@ function MultiSelectSetting({ field, busy, onSave }: { field: SettingsField; bus
       {field.options?.map((option) => {
         const index = selected.indexOf(option.value);
         return (
-          <span key={option.value} className={styles.choice} data-selected={index >= 0} title={option.description}>
+          <span key={option.value} className={`${styles.choice} os-btn os-btn-ghost os-btn-sm`} data-selected={index >= 0} title={option.description}>
             <button type="button" className={styles.choiceToggle} disabled={busy} onClick={() => toggle(option.value)}>{option.label}</button>
             {field.ordered && index >= 0 && <span className={styles.reorder}><button type="button" disabled={busy || index === 0} onClick={() => move(index, -1)}>←</button><button type="button" disabled={busy || index === selected.length - 1} onClick={() => move(index, 1)}>→</button></span>}
           </span>
@@ -342,7 +342,7 @@ export function SettingsConfig({ cwd, sessionId, initialSection = "models", onCl
           <div className={styles.themeGrid}>{(["dark", "light"] as const).map((mode) => {
             const field = settings.fields.find((item) => item.path === `theme.${mode}`)!;
             const palette = settings.theme.palettes[mode];
-            return <div className={styles.themeCard} key={mode}><ThemePreview palette={palette} /><div className={styles.themeCardBody}><div className={styles.themeCardHeader}><span className={styles.themeSlot}>{mode} mapping</span>{theme === mode && <span className={styles.themeActive}>Active on web</span>}</div><SearchableSelect value={String(field.value)} disabled={saving.has(field.path)} ariaLabel={`${mode} theme`} options={(field.options ?? []).map((option) => ({ value: option.value, label: option.label, description: option.description }))} onChange={(value) => void saveSetting(field, value)} />{theme !== mode && <button type="button" className={styles.closeButton} style={{ marginTop: 8 }} onClick={() => toggleTheme()}>Preview {mode}</button>}</div></div>;
+            return <div className={styles.themeCard} key={mode}><ThemePreview palette={palette} /><div className={styles.themeCardBody}><div className={styles.themeCardHeader}><span className={styles.themeSlot}>{mode} mapping</span>{theme === mode && <span className={styles.themeActive}>Active on web</span>}</div><SearchableSelect value={String(field.value)} disabled={saving.has(field.path)} ariaLabel={`${mode} theme`} options={(field.options ?? []).map((option) => ({ value: option.value, label: option.label, description: option.description }))} onChange={(value) => void saveSetting(field, value)} />{theme !== mode && <button type="button" className={`${styles.closeButton} os-btn os-btn-outline`} style={{ marginTop: 8 }} onClick={() => toggleTheme()}>Preview {mode}</button>}</div></div>;
           })}</div>
           {renderFields(settings.fields.filter((field) => field.tab === "appearance" && field.group === "Theme" && !field.path.startsWith("theme.")), ["Theme"])}
         </div>
@@ -365,7 +365,7 @@ export function SettingsConfig({ cwd, sessionId, initialSection = "models", onCl
           {needsReload && sessionId && (
             <div className={styles.reloadNotice}>
               <span>Saved. Reload the active session to apply runtime settings.</span>
-              <button type="button" onClick={() => void reloadActiveSession()} disabled={reloading}>
+              <button type="button" className="os-btn os-btn-primary os-btn-sm" onClick={() => void reloadActiveSession()} disabled={reloading}>
                 {reloading ? "Reloading…" : "Reload session"}
               </button>
             </div>
@@ -394,14 +394,14 @@ export function SettingsConfig({ cwd, sessionId, initialSection = "models", onCl
       >
         <aside className={styles.sidebar}>
           <div className={styles.brand}><div className={styles.eyebrow}>omp /settings</div><h1 className={styles.title}>Settings</h1><code className={styles.context} title={cwd ?? "Global configuration"}>{cwd ?? "Global configuration"}</code></div>
-          <div className={styles.searchWrap}><svg className={styles.searchIcon} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input className={styles.search} value={query} placeholder="Search /settings" onChange={(event) => setQuery(event.target.value)} /></div>
+          <div className={styles.searchWrap}><svg className={styles.searchIcon} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input className={`${styles.search} os-input`} value={query} placeholder="Search /settings" onChange={(event) => setQuery(event.target.value)} /></div>
           <nav className={styles.nav}>
             <div className={styles.navLabel}>Configuration</div>
-            {visibleSections.map((item) => <button key={item.id} type="button" className={styles.navButton} data-active={!query && section === item.id} disabled={item.requiresCwd && !cwd} title={item.requiresCwd && !cwd ? `${item.label} requires a project` : item.label} onClick={() => { setQuery(""); setSection(item.id); }}><SettingsIcon kind={item.icon}/><span>{item.label}</span></button>)}
+            {visibleSections.map((item) => <button key={item.id} type="button" className={`${styles.navButton} os-btn os-btn-ghost`} data-active={!query && section === item.id} disabled={item.requiresCwd && !cwd} title={item.requiresCwd && !cwd ? `${item.label} requires a project` : item.label} onClick={() => { setQuery(""); setSection(item.id); }}><SettingsIcon kind={item.icon}/><span>{item.label}</span></button>)}
             <div className={styles.navLabel}>OMP settings</div>
-            {settings?.tabs.map((tab) => <button key={tab.id} type="button" className={styles.navButton} data-active={!query && activeTab === tab.id} onClick={() => { setQuery(""); setSection(`settings:${tab.id}`); }}><SettingsIcon kind={tab.id}/><span>{tab.label}</span></button>)}
+            {settings?.tabs.map((tab) => <button key={tab.id} type="button" className={`${styles.navButton} os-btn os-btn-ghost`} data-active={!query && activeTab === tab.id} onClick={() => { setQuery(""); setSection(`settings:${tab.id}`); }}><SettingsIcon kind={tab.id}/><span>{tab.label}</span></button>)}
           </nav>
-          <div className={styles.closeRail}><button type="button" className={styles.closeButton} onClick={close}><span>Close settings</span><span aria-hidden="true">×</span></button></div>
+          <div className={styles.closeRail}><button type="button" className={`${styles.closeButton} os-btn os-btn-outline`} onClick={close}><span>Close settings</span><span aria-hidden="true">×</span></button></div>
         </aside>
         {showProviders ? (
           <ModelsSettingsTab cwd={cwd} onClose={close} onModelsChanged={onModelsChanged} />
@@ -607,8 +607,8 @@ function McpSettings({ cwd, sessionId, onReloaded }: { cwd?: string | null; sess
           <div className={styles.mcpLayout}>
             <aside className={styles.mcpList}>
               <div className={styles.scopeTabs}>
-                <button type="button" className={styles.scopeButton} data-active={scope === "user"} onClick={() => { setScope("user"); setSelected(0); }}>User · {data.user.servers.length}</button>
-                <button type="button" className={styles.scopeButton} data-active={scope === "project"} disabled={!data.project} onClick={() => { setScope("project"); setSelected(0); }}>Project · {data.project?.servers.length ?? 0}</button>
+                <button type="button" className={`${styles.scopeButton} os-btn os-btn-ghost`} data-active={scope === "user"} onClick={() => { setScope("user"); setSelected(0); }}>User · {data.user.servers.length}</button>
+                <button type="button" className={`${styles.scopeButton} os-btn os-btn-ghost`} data-active={scope === "project"} disabled={!data.project} onClick={() => { setScope("project"); setSelected(0); }}>Project · {data.project?.servers.length ?? 0}</button>
               </div>
               {currentScope?.error ? <div className={styles.error} style={{ padding: 12 }}>{currentScope.error}</div> : (
                 <div className={styles.serverRows}>
@@ -616,7 +616,7 @@ function McpSettings({ cwd, sessionId, onReloaded }: { cwd?: string | null; sess
                     const toggleKey = `${scope}:${item.name}`;
                     return (
                       <div key={`${item.name}-${item.source?.path ?? index}`} className={styles.serverRow} data-active={selected === index}>
-                        <button type="button" className={styles.serverSelect} title={item.source?.path} onClick={() => setSelected(index)}>
+                        <button type="button" className={`${styles.serverSelect} os-btn os-btn-ghost`} title={item.source?.path} onClick={() => setSelected(index)}>
                           <span className={styles.statusDot} data-off={!item.enabled} />
                           <span className={styles.serverName}>{item.name}</span>
                           {item.editable === false && (
@@ -627,7 +627,7 @@ function McpSettings({ cwd, sessionId, onReloaded }: { cwd?: string | null; sess
                         </button>
                         <button
                           type="button"
-                          className={styles.serverToggle}
+                          className={`${styles.serverToggle} os-btn os-btn-ghost`}
                           data-on={item.enabled}
                           disabled={toggling === toggleKey}
                           aria-pressed={item.enabled}
@@ -642,23 +642,23 @@ function McpSettings({ cwd, sessionId, onReloaded }: { cwd?: string | null; sess
                   }) : <div className={styles.serverListEmpty}>No servers in this scope.</div>}
                 </div>
               )}
-              <button type="button" className={styles.addServer} disabled={Boolean(currentScope?.error)} onClick={addServer}>+ Add OMP server</button>
+              <button type="button" className={`${styles.addServer} os-btn os-btn-outline`} disabled={Boolean(currentScope?.error)} onClick={addServer}>+ Add OMP server</button>
             </aside>
             <section className={styles.mcpEditor}>
               {server ? (
                 <>
                   <div className={styles.editorHeader}>
-                    <input className={styles.textInput} value={name} readOnly={server.editable === false} onChange={(event) => setName(event.target.value)} placeholder="server-name" />
-                    {server.editable !== false && <button type="button" className={styles.dangerButton} onClick={removeServer}>Delete</button>}
+                    <input className={`${styles.textInput} os-input`} value={name} readOnly={server.editable === false} onChange={(event) => setName(event.target.value)} placeholder="server-name" />
+                    {server.editable !== false && <button type="button" className={`${styles.dangerButton} os-btn os-btn-destructive`} onClick={removeServer}>Delete</button>}
                   </div>
                   {server.editable === false && <div className={styles.readOnlyNotice}>Configuration read-only · managed by {server.source?.provider ?? "an external provider"}. Status can be changed from the server list.</div>}
-                  <textarea className={styles.jsonEditor} value={json} readOnly={server.editable === false} spellCheck={false} onChange={(event) => setJson(event.target.value)} />
+                  <textarea className={`${styles.jsonEditor} os-input`} value={json} readOnly={server.editable === false} spellCheck={false} onChange={(event) => setJson(event.target.value)} />
                   <div className={styles.editorActions}>
                     <div>
                       {error && <div className={styles.error}>{error}</div>}
                       <div className={styles.saveState}>{server.source?.path ?? currentScope?.path}</div>
                     </div>
-                    {server.editable !== false && <button type="button" className="os-btn-primary" disabled={saving} onClick={() => void save()}>{saving ? "Saving…" : "Save MCP"}</button>}
+                    {server.editable !== false && <button type="button" className="os-btn os-btn-primary os-btn-sm" disabled={saving} onClick={() => void save()}>{saving ? "Saving…" : "Save MCP"}</button>}
                   </div>
                 </>
               ) : <div className={styles.empty}>Add or select an MCP server.</div>}

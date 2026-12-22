@@ -1,0 +1,286 @@
+{
+  "login": [
+    {
+      "input": {
+        "tag": "input",
+        "cls": "login_input__Y4JR4",
+        "x": 38,
+        "y": 384.3,
+        "width": 314,
+        "height": 42
+      },
+      "wrapper": {
+        "tag": "div",
+        "cls": "login_fieldGroup__rJYRs",
+        "x": 37,
+        "y": 383.3,
+        "width": 316,
+        "height": 44
+      },
+      "label": {
+        "tag": "label",
+        "cls": "login_field__07CUi",
+        "x": 37,
+        "y": 360.8,
+        "width": 316,
+        "height": 66.5
+      },
+      "bottomEdgeHit": {
+        "tag": "input",
+        "isInput": true,
+        "inLabel": true
+      }
+    },
+    {
+      "input": {
+        "tag": "input",
+        "cls": "login_input__Y4JR4",
+        "x": 38,
+        "y": 466.8,
+        "width": 227,
+        "height": 42
+      },
+      "wrapper": {
+        "tag": "div",
+        "cls": "login_control__NQI7S",
+        "x": 37,
+        "y": 465.8,
+        "width": 316,
+        "height": 44
+      },
+      "label": {
+        "tag": "label",
+        "cls": "login_field__07CUi",
+        "x": 37,
+        "y": 443.3,
+        "width": 316,
+        "height": 66.5
+      },
+      "bottomEdgeHit": {
+        "tag": "input",
+        "isInput": true,
+        "inLabel": true
+      }
+    }
+  ],
+  "chat": {
+    "fixChip": {
+      "raw": {
+        "x": 144.8,
+        "y": 616,
+        "width": 44,
+        "height": 44
+      },
+      "computed": {
+        "minWidth": "44px",
+        "minHeight": "44px",
+        "width": "44px",
+        "height": "44px"
+      }
+    },
+    "codeCopy": {
+      "raw": {
+        "x": 280.4,
+        "y": 358.4,
+        "width": 72.6,
+        "height": 44
+      },
+      "pseudoAfter": {
+        "content": "none",
+        "position": "static",
+        "top": "auto",
+        "right": "auto",
+        "bottom": "auto",
+        "left": "auto",
+        "width": "auto",
+        "height": "auto",
+        "inset": "auto"
+      },
+      "parent": {
+        "cls": "markdown-code-actions",
+        "rect": {
+          "x": 280.4,
+          "y": 358.4,
+          "width": 72.6,
+          "height": 44
+        }
+      },
+      "hit": {
+        "aboveTag": "DIV",
+        "aboveCls": "markdown-code-block",
+        "insideIsButton": true
+      }
+    }
+  },
+  "sidebar": {
+    "wsName": {
+      "label": "Projekt wechseln …",
+      "cls": "ws-name-btn",
+      "parentCls": "ws-main",
+      "raw": {
+        "x": 12,
+        "y": 84.8,
+        "width": 229,
+        "height": 44
+      },
+      "pseudoAfter": {
+        "content": "none",
+        "position": "static",
+        "top": "auto",
+        "right": "auto",
+        "bottom": "auto",
+        "left": "auto",
+        "width": "auto",
+        "height": "auto",
+        "inset": "auto"
+      },
+      "hitTestTopMinus8": {
+        "tag": "BUTTON",
+        "cls": "os-btn os-btn-ghost os-btn-sm",
+        "hitsButton": false
+      },
+      "hitTestBottomPlus8": {
+        "tag": "HEADER",
+        "cls": "sidebar-ws-head",
+        "hitsButton": false
+      }
+    },
+    "botCreate": {
+      "label": "Bot anlegen",
+      "cls": "sidebar-icon-button os-btn os-btn-ghost os-btn-icon",
+      "parentCls": "sidebar-plate-strip",
+      "raw": {
+        "x": 289,
+        "y": 258,
+        "width": 44,
+        "height": 44
+      },
+      "pseudoAfter": {
+        "content": "none",
+        "position": "static",
+        "top": "auto",
+        "right": "auto",
+        "bottom": "auto",
+        "left": "auto",
+        "width": "auto",
+        "height": "auto",
+        "inset": "auto"
+      },
+      "hitTestTopMinus8": {
+        "tag": "BUTTON",
+        "cls": "",
+        "hitsButton": false
+      },
+      "hitTestBottomPlus8": {
+        "tag": "DIV",
+        "cls": "",
+        "hitsButton": false
+      }
+    },
+    "refresh": {
+      "label": "Aktualisieren",
+      "cls": "sidebar-icon-button sidebar-plate-action os-btn os-btn-ghost",
+      "parentCls": "sidebar-plate-strip",
+      "raw": {
+        "x": 239,
+        "y": 312,
+        "width": 44,
+        "height": 44
+      },
+      "pseudoAfter": {
+        "content": "none",
+        "position": "static",
+        "top": "auto",
+        "right": "auto",
+        "bottom": "auto",
+        "left": "auto",
+        "width": "auto",
+        "height": "auto",
+        "inset": "auto"
+      },
+      "hitTestTopMinus8": {
+        "tag": "DIV",
+        "cls": "",
+        "hitsButton": false
+      },
+      "hitTestBottomPlus8": {
+        "tag": "BUTTON",
+        "cls": "sidebar-row-action os-btn os-btn-ghost",
+        "hitsButton": false
+      }
+    },
+    "addProjectPath": {
+      "label": "Eigenen Projektpfad hinzufügen",
+      "cls": "sidebar-icon-button sidebar-plate-action os-btn os-btn-ghost",
+      "parentCls": "sidebar-plate-strip",
+      "raw": {
+        "x": 289,
+        "y": 312,
+        "width": 44,
+        "height": 44
+      },
+      "pseudoAfter": {
+        "content": "none",
+        "position": "static",
+        "top": "auto",
+        "right": "auto",
+        "bottom": "auto",
+        "left": "auto",
+        "width": "auto",
+        "height": "auto",
+        "inset": "auto"
+      },
+      "hitTestTopMinus8": {
+        "tag": "DIV",
+        "cls": "",
+        "hitsButton": false
+      },
+      "hitTestBottomPlus8": {
+        "tag": "BUTTON",
+        "cls": "sidebar-row-action os-btn os-btn-ghost",
+        "hitsButton": false
+      }
+    }
+  },
+  "calendarIcs": {
+    "input": {
+      "width": 0,
+      "height": 0,
+      "cls": ""
+    },
+    "label": null,
+    "hiddenOrTriggered": true
+  },
+  "watermark": {
+    "1440-light": {
+      "dataView": "chat",
+      "beforeContent": "none",
+      "beforeBackgroundImage": "none",
+      "beforeDisplay": "inline",
+      "beforeWidth": "auto",
+      "beforeOpacity": "1",
+      "afterContent": "none",
+      "afterBackgroundImage": "none"
+    },
+    "1440-dark": {
+      "dataView": "chat",
+      "beforeContent": "none",
+      "beforeBackgroundImage": "none",
+      "beforeDisplay": "inline",
+      "beforeWidth": "auto",
+      "beforeOpacity": "1",
+      "afterContent": "none",
+      "afterBackgroundImage": "none"
+    },
+    "390-dark": {
+      "dataView": "chat",
+      "beforeContent": "none",
+      "beforeBackgroundImage": "none",
+      "beforeDisplay": "inline",
+      "beforeWidth": "auto",
+      "beforeOpacity": "1",
+      "afterContent": "none",
+      "afterBackgroundImage": "none"
+    }
+  }
+}

@@ -59,9 +59,9 @@ export function CalendarAgenda({
             alignItems: "center",
             gap: 10,
             padding: "24px 18px",
-            border: "1px solid var(--border)",
-            borderRadius: "var(--radius-panel)",
-            background: "var(--bg-panel)",
+            border: "1px solid var(--nt-outline-variant)",
+            borderRadius: "var(--nt-radius-xl)",
+            background: "var(--nt-surface-container)",
             textAlign: "center",
           }}
         >
@@ -72,19 +72,19 @@ export function CalendarAgenda({
               fontSize: 22,
               fontWeight: 600,
               letterSpacing: "-0.01em",
-              color: "var(--text)",
+              color: "var(--nt-on-surface)",
             }}
           >
             {t("calendar.agendaEmptyTitle")}
           </h2>
-          <p style={{ margin: 0, fontSize: 13, lineHeight: 1.5, color: "var(--text-muted)" }}>
+          <p style={{ margin: 0, fontSize: 13, lineHeight: 1.5, color: "var(--nt-on-surface-variant)" }}>
             {t("calendar.agendaEmptyHint")}
           </p>
           <button
             type="button"
             data-cal-agenda-add="true"
             onClick={(clickEvent) => onCreate(createDate, null, clickEvent.currentTarget)}
-            className="os-btn-primary"
+            className="os-btn os-btn-primary"
             style={{
               display: "inline-flex",
               alignItems: "center",
@@ -95,10 +95,6 @@ export function CalendarAgenda({
               width: "100%",
               maxWidth: 320,
               padding: "0 16px",
-              fontSize: 13,
-              fontWeight: 500,
-              fontFamily: "inherit",
-              cursor: "pointer",
             }}
           >
             <Plus size={15} strokeWidth={2.4} aria-hidden="true" />
@@ -120,7 +116,7 @@ export function CalendarAgenda({
                   fontSize: 20,
                   fontWeight: 600,
                   letterSpacing: "-0.01em",
-                  color: "var(--text)",
+                  color: "var(--nt-on-surface)",
                 }}
               >
                 {formatGermanLongDate(group.date)}
@@ -133,7 +129,7 @@ export function CalendarAgenda({
                   fontWeight: 500,
                   letterSpacing: "0.6px",
                   textTransform: "uppercase",
-                  color: "var(--text-muted)",
+                  color: "var(--nt-on-surface-variant)",
                   flexShrink: 0,
                 }}
               >
@@ -148,9 +144,9 @@ export function CalendarAgenda({
               style={{
                 display: "flex",
                 flexDirection: "column",
-                border: "1px solid var(--border)",
-                borderRadius: "var(--radius-panel)",
-                background: "var(--bg-panel)",
+                border: "1px solid var(--nt-outline-variant)",
+                borderRadius: "var(--nt-radius-xl)",
+                background: "var(--nt-surface-container)",
                 overflow: "hidden",
               }}
             >
@@ -162,6 +158,7 @@ export function CalendarAgenda({
                     type="button"
                     data-cal-agenda-event={event.id}
                     onClick={(clickEvent) => onSelect(event, clickEvent.currentTarget)}
+                    className="os-btn os-btn-ghost"
                     style={{
                       display: "flex",
                       alignItems: "center",
@@ -171,13 +168,9 @@ export function CalendarAgenda({
                       boxSizing: "border-box",
                       padding: "8px 12px",
                       textAlign: "left",
-                      fontFamily: "inherit",
-                      cursor: "pointer",
                       border: "none",
-                      borderTop: index === 0 ? "none" : "1px solid var(--border)",
-                      borderRadius: "var(--radius-control)",
-                      background: "transparent",
-                      color: "var(--text)",
+                      borderTop: index === 0 ? "none" : "1px solid var(--nt-outline-variant)",
+                      borderRadius: "var(--nt-radius-md)",
                     }}
                   >
                     <span
@@ -207,9 +200,6 @@ export function CalendarAgenda({
                           overflow: "hidden",
                           textOverflow: "ellipsis",
                           whiteSpace: "nowrap",
-                          fontSize: 14,
-                          fontWeight: 500,
-                          color: "var(--text)",
                         }}
                       >
                         {event.title}
@@ -221,7 +211,7 @@ export function CalendarAgenda({
                             textOverflow: "ellipsis",
                             whiteSpace: "nowrap",
                             fontSize: 11,
-                            color: "var(--text-muted)",
+                            opacity: 0.78,
                           }}
                         >
                           {event.location}
@@ -241,7 +231,7 @@ export function CalendarAgenda({
           type="button"
           data-cal-agenda-add="true"
           onClick={(clickEvent) => onCreate(createDate, null, clickEvent.currentTarget)}
-          className="os-btn-primary"
+          className="os-btn os-btn-primary"
           style={{
             display: "inline-flex",
             alignItems: "center",
@@ -250,10 +240,6 @@ export function CalendarAgenda({
             minHeight: 48,
             width: "100%",
             padding: "0 16px",
-            fontSize: 13,
-            fontWeight: 500,
-            fontFamily: "inherit",
-            cursor: "pointer",
           }}
         >
           <Plus size={15} strokeWidth={2.4} aria-hidden="true" />

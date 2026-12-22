@@ -172,6 +172,7 @@ function ValueButton({ kind, which, value, label, disabled = false, onClick }: {
       aria-haspopup="dialog"
       data-picker-open={kind}
       data-picker-for={which}
+      className="os-btn os-btn-outline"
       style={{
         display: "flex",
         alignItems: "center",
@@ -179,17 +180,9 @@ function ValueButton({ kind, which, value, label, disabled = false, onClick }: {
         // 44 px ist die kleinste Flaeche, die ein Finger sicher trifft.
         minHeight: 44,
         padding: "6px 8px",
-        fontSize: 12,
-        fontFamily: "var(--font-mono)",
         fontVariantNumeric: "tabular-nums",
         textAlign: "left",
-        color: "var(--text)",
-        background: "var(--bg)",
-        border: "1px solid var(--border)",
-        borderRadius: "var(--radius-control)",
         boxSizing: "border-box",
-        cursor: disabled ? "not-allowed" : "pointer",
-        opacity: disabled ? 0.45 : 1,
       }}
     >
       {value}
@@ -567,10 +560,6 @@ export function CalendarEventDialog({
     padding: "6px 8px",
     fontSize: 12,
     fontFamily: "var(--font-mono)",
-    color: "var(--text)",
-    background: "var(--bg)",
-    border: "1px solid var(--border)",
-    borderRadius: "var(--radius-control)",
     boxSizing: "border-box" as const,
   };
 
@@ -581,14 +570,14 @@ export function CalendarEventDialog({
     fontWeight: 500,
     letterSpacing: "0.6px",
     textTransform: "uppercase" as const,
-    color: "var(--text-muted)",
+    color: "var(--nt-on-surface-variant)",
     marginBottom: 6,
   };
 
   const errorStyle = {
     display: "block",
     fontSize: 11,
-    color: "var(--danger)",
+    color: "var(--nt-error)",
     marginTop: 4,
   };
 
@@ -641,10 +630,10 @@ export function CalendarEventDialog({
         aria-modal="true"
         data-cal-event-dialog="true"
         style={{
-          background: "var(--bg-panel)",
-          border: "1px solid var(--border-strong)",
-          borderRadius: "var(--radius-panel)",
-          color: "var(--text)",
+          background: "var(--nt-surface-container)",
+          border: "1px solid var(--nt-outline-variant)",
+          borderRadius: "var(--nt-radius-xl)",
+          color: "var(--nt-on-surface)",
           maxWidth: 420,
           // `100%` statt `100vw`: `vw` enthaelt die Breite des
           // Bildlaufleisten-Bereichs, `100%` nicht. Sonst ragt der Dialog auf
@@ -659,7 +648,7 @@ export function CalendarEventDialog({
           flexDirection: "column",
           // Der Inhalt scrollt *innerhalb* des Dialogs; der Fuss bleibt stehen.
           overflow: "hidden",
-          boxShadow: "var(--shadow-2)",
+          boxShadow: "var(--nt-popup-shadow)",
         }}
         onCloseAutoFocus={(event) => {
           const target = returnFocus?.current;
@@ -688,8 +677,8 @@ export function CalendarEventDialog({
               flexShrink: 0,
               margin: "-16px -16px 2px",
               padding: "10px 16px 11px",
-              background: "var(--bg-subtle)",
-              borderBottom: "1px solid var(--border)",
+              background: "var(--nt-surface-container-low)",
+              borderBottom: "1px solid var(--nt-outline-variant)",
               gap: 3,
             }}
           >
@@ -699,12 +688,12 @@ export function CalendarEventDialog({
                 fontSize: isMobile ? 22 : 20,
                 fontWeight: 600,
                 letterSpacing: "-0.01em",
-                color: "var(--text)",
+                color: "var(--nt-on-surface)",
               }}
             >
               {event ? t("calendar.editEvent") : t("calendar.newEvent")}
             </DialogTitle>
-            <DialogDescription style={{ fontSize: 11, color: "var(--text-muted)" }}>
+            <DialogDescription style={{ fontSize: 11, color: "var(--nt-on-surface-variant)" }}>
               {t("calendar.eventTitlePlaceholder")}
             </DialogDescription>
           </DialogHeader>
@@ -736,6 +725,7 @@ export function CalendarEventDialog({
                 value={title}
                 onChange={(inputEvent) => setTitle(inputEvent.target.value)}
                 placeholder={t("calendar.eventTitlePlaceholder")}
+                className="os-input"
                 style={inputStyle}
               />
             </div>
@@ -752,7 +742,7 @@ export function CalendarEventDialog({
                 fontWeight: 500,
                 letterSpacing: "0.5px",
                 textTransform: "uppercase",
-                color: "var(--text-muted)",
+                color: "var(--nt-on-surface-variant)",
                 cursor: "pointer",
               }}
             >
@@ -761,7 +751,7 @@ export function CalendarEventDialog({
                 checked={allDay}
                 onChange={(checkEvent) => setAllDay(checkEvent.target.checked)}
                 style={{
-                  accentColor: "var(--accent)",
+                  accentColor: "var(--nt-primary)",
                   width: isMobile ? 20 : undefined,
                   height: isMobile ? 20 : undefined,
                   margin: isMobile ? 0 : undefined,
@@ -839,6 +829,7 @@ export function CalendarEventDialog({
                 value={location}
                 onChange={(inputEvent) => setLocation(inputEvent.target.value)}
                 placeholder={t("calendar.eventLocationPlaceholder")}
+                className="os-input"
                 style={inputStyle}
               />
             </div>
@@ -876,7 +867,7 @@ export function CalendarEventDialog({
                         // dem Quelltext — sonst waere die Farbe in einem
                         // importierten Theme die alte.
                         background: CALENDAR_COLOR_VARIABLES[preset],
-                        border: selected ? "2px solid var(--text)" : "1px solid var(--border)",
+                        border: selected ? "2px solid var(--nt-on-surface)" : "1px solid var(--nt-outline-variant)",
                         cursor: "pointer",
                         padding: 0,
                       }}
@@ -888,23 +879,15 @@ export function CalendarEventDialog({
                   aria-pressed={customSelected}
                   aria-expanded={customOpen}
                   onClick={() => setCustomOpen((open) => !open)}
+                  className="os-btn os-btn-outline os-btn-sm"
                   style={{
                     minHeight: isMobile ? 44 : undefined,
                     boxSizing: isMobile ? "border-box" : undefined,
                     padding: isMobile ? "0 12px" : "4px 9px",
-                    fontSize: 10,
-                    fontFamily: "var(--font-mono)",
-                    letterSpacing: "0.5px",
-                    textTransform: "uppercase",
-                    cursor: "pointer",
                     // Der Knopf bricht nicht um, sondern die *Reihe* bricht um.
                     // Ohne das schrumpft er zu einem unlesbaren Rest.
                     flexShrink: 0,
                     whiteSpace: "nowrap",
-                    border: customSelected ? "2px solid var(--text)" : "1px solid var(--border)",
-                    background: "none",
-                    color: "var(--text-muted)",
-                    borderRadius: 999,
                   }}
                 >
                   {t("calendar.customColor")}
@@ -930,9 +913,9 @@ export function CalendarEventDialog({
                         boxSizing: isMobile ? "border-box" : undefined,
                         flexShrink: 0,
                         padding: 2,
-                        border: "1px solid var(--border)",
-                        borderRadius: "var(--radius-control)",
-                        background: "var(--bg)",
+                        border: "1px solid var(--nt-outline-variant)",
+                        borderRadius: "var(--nt-radius-md)",
+                        background: "var(--nt-surface-container)",
                         cursor: "pointer",
                       }}
                     />
@@ -947,6 +930,7 @@ export function CalendarEventDialog({
                       onBlur={() => handleHexBlur()}
                       aria-label={t("calendar.colorHex")}
                       placeholder={t("calendar.colorHexPlaceholder")}
+                      className="os-input"
                       style={{ ...inputStyle, flex: "1 1 110px", width: "auto", minWidth: 0 }}
                     />
                   </div>
@@ -963,6 +947,7 @@ export function CalendarEventDialog({
                 onChange={(inputEvent) => setDescription(inputEvent.target.value)}
                 placeholder={t("calendar.eventDescriptionPlaceholder")}
                 rows={3}
+                className="os-input"
                 style={{ ...inputStyle, resize: "vertical" }}
               />
             </div>
@@ -987,10 +972,10 @@ export function CalendarEventDialog({
                 marginTop: 12,
                 padding: "8px 10px",
                 fontSize: 12,
-                color: "var(--danger)",
-                background: "color-mix(in srgb, var(--danger) 8%, transparent)",
-                border: "1px solid color-mix(in srgb, var(--danger) 45%, transparent)",
-                borderRadius: "var(--radius-control)",
+                color: "var(--nt-error)",
+                background: "color-mix(in srgb, var(--nt-error) 8%, transparent)",
+                border: "1px solid color-mix(in srgb, var(--nt-error) 45%, transparent)",
+                borderRadius: "var(--nt-radius-md)",
               }}
             >
               {error}
@@ -1033,10 +1018,10 @@ export function CalendarEventDialog({
               // gerade etwas anderes tut als sonst.
               ...(confirmingDelete
                 ? {
-                  background: "color-mix(in srgb, var(--danger) 9%, transparent)",
-                  borderTop: "1px solid color-mix(in srgb, var(--danger) 45%, transparent)",
-                  borderBottomLeftRadius: "var(--radius-panel)",
-                  borderBottomRightRadius: "var(--radius-panel)",
+                  background: "color-mix(in srgb, var(--nt-error) 9%, transparent)",
+                  borderTop: "1px solid color-mix(in srgb, var(--nt-error) 45%, transparent)",
+                  borderBottomLeftRadius: "var(--nt-radius-xl)",
+                  borderBottomRightRadius: "var(--nt-radius-xl)",
                 }
                 : {}),
             }}
@@ -1054,7 +1039,7 @@ export function CalendarEventDialog({
                     fontWeight: 500,
                     letterSpacing: "0.5px",
                     textTransform: "uppercase",
-                    color: "var(--danger)",
+                    color: "var(--nt-error)",
                   }}
                 >
                   {t("calendar.deleteConfirm", { title: event?.title?.trim() || t("calendar.unnamed") })}
@@ -1073,20 +1058,13 @@ export function CalendarEventDialog({
                     type="button"
                     onClick={handleDeleteCancel}
                     disabled={busy}
+                    className="os-btn os-btn-outline os-btn-sm"
                     style={{
                       height: isMobile ? 44 : 32,
+                      minHeight: isMobile ? 44 : 32,
                       flex: isMobile ? "1 1 0" : undefined,
                       minWidth: isMobile ? 0 : undefined,
                       padding: "0 12px",
-                      fontSize: 10,
-                      letterSpacing: "0.5px",
-                      textTransform: "uppercase",
-                      fontFamily: "var(--font-mono)",
-                      cursor: busy ? "not-allowed" : "pointer",
-                      border: "1px solid var(--border)",
-                      background: "var(--bg-subtle)",
-                      color: "var(--text-muted)",
-                      borderRadius: "var(--radius-control)",
                     }}
                   >
                     {t("calendar.cancel")}
@@ -1096,24 +1074,13 @@ export function CalendarEventDialog({
                     type="button"
                     onClick={handleDeleteConfirm}
                     disabled={busy}
+                    className="os-btn os-btn-destructive os-btn-sm"
                     style={{
                       height: isMobile ? 44 : 32,
+                      minHeight: isMobile ? 44 : 32,
                       flex: isMobile ? "1 1 0" : undefined,
                       minWidth: isMobile ? 0 : undefined,
                       padding: "0 12px",
-                      fontSize: 10,
-                      fontWeight: 500,
-                      letterSpacing: "0.5px",
-                      textTransform: "uppercase",
-                      fontFamily: "var(--font-mono)",
-                      cursor: busy ? "not-allowed" : "pointer",
-                      // Fehler ist eine 12-%-Flaeche mit Kante, nie eine
-                      // solide rote Platte.
-                      border: "1px solid var(--danger)",
-                      background: "color-mix(in srgb, var(--danger) 12%, transparent)",
-                      color: "var(--danger)",
-                      borderRadius: "var(--radius-control)",
-                      opacity: busy ? 0.6 : 1,
                     }}
                   >
                     {t("calendar.deleteEvent")}
@@ -1127,20 +1094,13 @@ export function CalendarEventDialog({
                     type="button"
                     onClick={handleDelete}
                     disabled={busy}
+                    className="os-btn os-btn-destructive os-btn-sm"
                     style={{
                       flexShrink: 0,
                       height: isMobile ? 44 : 32,
+                      minHeight: isMobile ? 44 : 32,
                       width: isMobile ? "100%" : undefined,
                       padding: "0 12px",
-                      fontSize: 10,
-                      letterSpacing: "0.5px",
-                      textTransform: "uppercase",
-                      fontFamily: "var(--font-mono)",
-                      cursor: busy ? "not-allowed" : "pointer",
-                      border: "1px solid var(--danger)",
-                      background: "color-mix(in srgb, var(--danger) 8%, transparent)",
-                      color: "var(--danger)",
-                      borderRadius: "var(--radius-control)",
                     }}
                   >
                     {t("calendar.delete")}
@@ -1162,20 +1122,13 @@ export function CalendarEventDialog({
                   <button
                     type="button"
                     onClick={onCancel}
+                    className="os-btn os-btn-outline os-btn-sm"
                     style={{
                       height: isMobile ? 44 : 32,
+                      minHeight: isMobile ? 44 : 32,
                       flex: isMobile ? "1 1 0" : undefined,
                       minWidth: isMobile ? 0 : undefined,
                       padding: "0 12px",
-                      fontSize: 10,
-                      letterSpacing: "0.5px",
-                      textTransform: "uppercase",
-                      fontFamily: "var(--font-mono)",
-                      cursor: "pointer",
-                      border: "1px solid var(--border-strong)",
-                      background: "var(--bg-panel)",
-                      color: "var(--text-muted)",
-                      borderRadius: "var(--radius-control)",
                     }}
                   >
                     {t("calendar.cancel")}
@@ -1184,14 +1137,13 @@ export function CalendarEventDialog({
                   <button
                     type="submit"
                     disabled={busy || !title.trim() || timeInvalid || dateInvalid || hexInvalid}
-                    className="os-btn-primary"
+                    className="os-btn os-btn-primary os-btn-sm"
                     style={{
                       height: isMobile ? 44 : 34,
+                      minHeight: isMobile ? 44 : 34,
                       flex: isMobile ? "1 1 0" : undefined,
                       minWidth: isMobile ? 0 : undefined,
                       padding: isMobile ? "0 10px" : "0 16px",
-                      fontSize: isMobile ? 12 : 13,
-                      cursor: busy || !title.trim() ? "not-allowed" : "pointer",
                     }}
                   >
                     {busy ? t("calendar.saving") : t("calendar.save")}

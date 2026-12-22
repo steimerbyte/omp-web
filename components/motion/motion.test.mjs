@@ -185,12 +185,12 @@ test("Skeleton setzt die Flaeche über backgroundColor, nicht über den backgrou
   assert.match(source, /backgroundColor:\s*"var\(--bg-hover\)"/);
 });
 
-test("Pressable und Spin prüfen den Modus selbst, weil reducedMotion Gesten nicht erfasst", () => {
+test("Enter (Spin) prüft den Modus selbst, weil reducedMotion Schleifen nicht erfasst", () => {
   // motion evaluates shouldReduceMotion only when resolving an `animate`
-  // target and for layout animations; a gesture runs straight through
-  // animateSingleValue and never sees it. Measured: with the setting on "Off"
-  // a whileTap still scaled the button.
-  for (const file of ["Pressable.tsx", "Enter.tsx"]) {
+  // target and for layout animations; the spinner rotates through its own
+  // loop and checks the preference explicitly. Pressable needs no check any
+  // more: without a gesture animation there is no press motion to suppress.
+  for (const file of ["Enter.tsx"]) {
     const source = readFileSync(new URL(`./${file}`, import.meta.url), "utf8");
     assert.match(source, /useAnimationPreference\(\)/, file);
     assert.match(source, /mode === "off"/, file);
@@ -1014,9 +1014,10 @@ test("Kein Primitive tippt seine Dauer ab, statt das Token zu importieren", () =
     assert.doesNotMatch(source, /\bduration:\s*0?\.\d+/, `${file}: feste Dauer`);
     assert.doesNotMatch(source, /\bease:\s*"/, `${file}: Kurve als String statt Token`);
   }
-  // Der Druck ist eine Feder, kein 120-ms-Tween.
+  // Der Druck ist ein 100-ms-Farbwechsel im CSS: keine Feder, kein Scale,
+  // kein Tint — Pressable setzt weder whileTap noch eine eigene Transition.
   const pressable = stripComments(readFileSync(new URL("./Pressable.tsx", import.meta.url), "utf8"));
-  assert.match(pressable, /SPRING_PRESS/);
+  assert.doesNotMatch(pressable, /whileTap|SPRING_PRESS|TAP_SCALE|TAP_TINT|scale:/);
   // Und der Dialog-Hintergrund darf sich keine eigene Kurve mehr nehmen.
   const enter = stripComments(readFileSync(new URL("./Enter.tsx", import.meta.url), "utf8"));
   assert.equal((enter.match(/EASE_/g) ?? []).length >= 2, true, "Enter: Kurven kommen nicht aus dem Token");
@@ -1024,11 +1025,9 @@ test("Kein Primitive tippt seine Dauer ab, statt das Token zu importieren", () =
 
 test("Keine Komponente tippt eine Uebergangszeit ab", () => {
   // Die Tokens sind nur dann die eine Quelle, wenn keine .tsx-Datei daneben
-  // wieder eine eigene Zahl schreibt. Vorher standen 13 Stellen in
-  // `AppShell.tsx`, 8 in `MessageView.tsx` und je eine in sieben weiteren
-  // Dateien — vier davon bei 0.1 s, also unter der 120-ms-Schwelle des
-  // Hover-Tokens. Geprueft wird nur die Dauer im inline `transition:`; Namen
-  // wie `transition: none` und `var(--duration-*)` bleiben erlaubt.
+  // wieder eine eigene Zahl schreibt. Geprueft wird nur die Dauer im inline
+  // `transition:`; Namen wie `transition: none` und `var(--duration-*)` /
+  // `var(--nt-*)` bleiben erlaubt.
   const roots = ["../../components", "../../app"];
   for (const root of roots) {
     const files = readdirSync(new URL(root, import.meta.url), { recursive: true })

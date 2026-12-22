@@ -407,7 +407,7 @@ export function FileImagePreview({
             {onPrev && (
               <Pressable
                 type="button"
-                className={styles.iconButton}
+                className={`${styles.iconButton} os-btn os-btn-ghost os-btn-icon`}
                 onClick={onPrev}
                 title={t("fileImagePreview.previousImage")}
                 aria-label={t("fileImagePreview.previousImage")}
@@ -420,7 +420,7 @@ export function FileImagePreview({
             {onNext && (
               <Pressable
                 type="button"
-                className={styles.iconButton}
+                className={`${styles.iconButton} os-btn os-btn-ghost os-btn-icon`}
                 onClick={onNext}
                 title={t("fileImagePreview.nextImage")}
                 aria-label={t("fileImagePreview.nextImage")}
@@ -432,7 +432,7 @@ export function FileImagePreview({
             )}
             <Pressable
               type="button"
-              className={styles.iconButton}
+              className={`${styles.iconButton} os-btn os-btn-ghost os-btn-icon`}
               onClick={onClose}
               title={t("i18n.close")}
               aria-label={t("i18n.close")}
@@ -502,7 +502,7 @@ export function FileImagePreview({
               <span>{t("fileImagePreview.loadFailed")}</span>
               <Pressable
                 type="button"
-                className={styles.retryButton}
+                className={`${styles.retryButton} os-btn os-btn-outline os-btn-sm`}
                 onClick={() => setReloadKey((key) => key + 1)}
               >
                 {t("i18n.refresh")}
@@ -514,7 +514,7 @@ export function FileImagePreview({
         <div className={styles.footer}>
           <Pressable
             type="button"
-            className={styles.toolButton}
+            className={`${styles.toolButton} os-btn os-btn-ghost os-btn-icon`}
             onClick={() => applyZoom(1 / ZOOM_STEP)}
             disabled={transform.scale <= scaleMin}
             title={t("fileImagePreview.zoomOut")}
@@ -527,7 +527,7 @@ export function FileImagePreview({
           </span>
           <Pressable
             type="button"
-            className={styles.toolButton}
+            className={`${styles.toolButton} os-btn os-btn-ghost os-btn-icon`}
             onClick={() => applyZoom(ZOOM_STEP)}
             disabled={transform.scale >= scaleMax}
             title={t("fileImagePreview.zoomIn")}
@@ -537,7 +537,7 @@ export function FileImagePreview({
           </Pressable>
           <Pressable
             type="button"
-            className={styles.toolButton}
+            className={`${styles.toolButton} os-btn os-btn-ghost os-btn-sm`}
             onClick={fitToWindow}
             disabled={transform.scale === 1 && transform.offsetX === 0 && transform.offsetY === 0}
             title={t("fileImagePreview.zoomFit")}
@@ -546,7 +546,7 @@ export function FileImagePreview({
           </Pressable>
           <Pressable
             type="button"
-            className={styles.toolButton}
+            className={`${styles.toolButton} os-btn os-btn-ghost os-btn-sm`}
             onClick={toggleNativeSize}
             title={t("fileImagePreview.zoomActual")}
           >

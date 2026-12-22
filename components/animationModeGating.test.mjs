@@ -14,8 +14,10 @@ import { createJiti } from "jiti";
  * `AnimationState.startAnimation` → `animateSingleValue` and never sees the
  * flag, and `repeat: Infinity` is not a layout animation either. So a spinner
  * or a pulse keeps moving with the setting on "Off" unless the component asks
- * for the mode itself — which is what `Pressable.tsx` and `Spin` do, and what
- * these four files now do.
+ * for the mode itself — which is what `Enter.tsx` (Spin), `SubagentPanel`,
+ * `TerminalDropdown` and `MessageView` do. `Pressable` no longer animates a
+ * press at all (Noctalia buttons are CSS colour transitions), so its test
+ * asserts silence in both modes instead of a motion counter-check.
  *
  * Every case is therefore measured twice: with the mode on `off` and with it on
  * `full`. The `full` run is the counter-check. Without it, "nothing moved" would
@@ -24,17 +26,11 @@ import { createJiti } from "jiti";
  *
  * **Motion is observed, not sampled.** The measurement used to read
  * `getAttribute("style")` every 25 ms and count the distinct strings it saw.
- * That is a race, and it lost: the ModelsConfig save button failed in roughly
- * a third of all runs with "skaliert auch im Modus full nicht". Instrumenting
- * the writes showed why — the press animation was `DURATION_FAST` (120 ms; heute
- * `SPRING_PRESS`, 160 ms), and it is *written* within about 1 ms of the press,
- * landing on two values
- * (`transform: scale(0.999…)` then `transform: scale(0.96)`). Whether the 25 ms
- * poll caught the intermediate value or only the settled one was decided by
- * where the sampler happened to land: measured `distinct` was 2 when the poll
- * split the two writes and 1 when it did not, and the assertion `full > 1` then
- * failed although motion had demonstrably animated. Nothing about the app
- * varied between those runs.
+ * That is a race: motion writes the first animated value within about 1 ms
+ * (a movement lands on intermediate values before settling), and whether the
+ * 25 ms poll caught an intermediate value or only the settled one decided
+ * whether the assertion on the number of distinct values passed. Nothing
+ * about the app varied between those runs.
  *
  * So `recordWrites` intercepts the assignments themselves and `waitForMotion`
  * returns on the first one, with a timeout as the ceiling rather than as the
@@ -305,20 +301,17 @@ test(`TerminalDropdown: der Status-Punkt ${OFF_STANDS_STILL}`, async () => {
   assert.ok(full > 0, "der Status-Punkt pulsiert auch im Modus full nicht");
 });
 
-test(`TerminalDropdown: die Zeile ${OFF_STANDS_STILL}`, async () => {
-  const { TerminalDropdown } = await jiti.import("./TerminalDropdown.tsx");
-  const render = () => React.createElement(TerminalDropdown, { onOpenTerminal: () => {} });
-  const selectRow = async (container) => {
-    const trigger = container.querySelector("button");
-    await act(async () => { trigger.dispatchEvent(new dom.window.Event("click", { bubbles: true })); });
-    await act(async () => { await new Promise((r) => setTimeout(r, 150)); });
-    return [...container.querySelectorAll('[role="menuitem"]')].find((row) => row.tagName === "DIV");
-  };
+test("Pressable: der Tastendruck steht in beiden Modi still", async () => {
+  // Noctalia: pressed is a CSS colour state (100 ms EaseOutCubic), never a
+  // scale or spring. The old whileTap counter-check no longer has a subject.
+  const { Pressable } = await jiti.import("./motion/Pressable.tsx");
+  const render = () => React.createElement(Pressable, { type: "button", tint: true }, "Neu");
+  const selectButton = (container) => container.querySelector("button");
 
-  const off = await measure("off", render, selectRow, { press: true });
-  const full = await measure("full", render, selectRow, { press: true });
-  assert.equal(off, 0, "die Zeile skaliert im Modus off beim Druck weiter");
-  assert.ok(full > 0, "die Zeile skaliert auch im Modus full nicht");
+  const off = await measure("off", render, selectButton, { press: true });
+  const full = await measure("full", render, selectButton, { press: true });
+  assert.equal(off, 0, "Pressable skaliert im Modus off beim Druck");
+  assert.equal(full, 0, "Pressable skaliert im Modus full beim Druck");
 });
 
 test(`MessageView: der Command-Cursor ${OFF_STANDS_STILL}`, async () => {
@@ -337,23 +330,4 @@ test(`MessageView: der Command-Cursor ${OFF_STANDS_STILL}`, async () => {
   const full = await measure("full", render, selectCursor);
   assert.equal(off, 0, "der Cursor pulsiert im Modus off weiter");
   assert.ok(full > 0, "der Cursor pulsiert auch im Modus full nicht");
-});
-
-test(`ModelsConfig: der Speichern-Knopf ${OFF_STANDS_STILL}`, async () => {
-  const { ModelsConfig } = await jiti.import("./ModelsConfig.tsx");
-  const render = () => React.createElement(ModelsConfig, { onClose: () => {} });
-  const selectSave = async (container) => {
-    for (let attempt = 0; attempt < 20; attempt += 1) {
-      const button = [...container.querySelectorAll("button")]
-        .find((el) => (el.textContent ?? "").trim().toLowerCase() === "save");
-      if (button) return button;
-      await act(async () => { await new Promise((r) => setTimeout(r, 50)); });
-    }
-    return undefined;
-  };
-
-  const off = await measure("off", render, selectSave, { press: true });
-  const full = await measure("full", render, selectSave, { press: true });
-  assert.equal(off, 0, "der Knopf skaliert im Modus off beim Druck weiter");
-  assert.ok(full > 0, "der Knopf skaliert auch im Modus full nicht");
 });

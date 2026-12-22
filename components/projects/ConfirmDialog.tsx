@@ -3,6 +3,7 @@
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { Pressable } from "@/components/motion/Pressable";
 import { useI18n } from "@/hooks/useI18n";
+import projectControls from "./ProjectControls.module.css";
 import type { ProjectView } from "@/lib/projects-schema";
 
 /**
@@ -46,20 +47,20 @@ export function ConfirmDialog({
         aria-modal="true"
         aria-label={t("projects.delete.title")}
         overlayClassName="supports-backdrop-filter:backdrop-blur-none"
-        overlayStyle={{ background: "color-mix(in srgb, var(--bg) 78%, transparent)" }}
+        overlayStyle={{ background: "var(--nt-scrim)" }}
         style={{
           width: "100%",
           maxWidth: 440,
           maxHeight: "calc(100dvh - 32px)",
-          borderRadius: "var(--radius-panel)",
-          border: "1px solid var(--border-strong)",
-          background: "var(--bg-panel)",
-          color: "var(--text)",
+          borderRadius: "var(--nt-radius-xl)",
+          border: "1px solid var(--nt-outline-variant)",
+          background: "var(--nt-surface-container)",
+          color: "var(--nt-on-surface)",
           padding: 0,
           display: "flex",
           flexDirection: "column",
           overflow: "hidden",
-          boxShadow: "var(--shadow-2)",
+          boxShadow: "var(--nt-popup-shadow)",
         }}
       >
         <div style={{ padding: "20px 20px 0", flexShrink: 0 }}>
@@ -71,7 +72,7 @@ export function ConfirmDialog({
               fontWeight: 600,
               letterSpacing: "-0.01em",
               lineHeight: 1.2,
-              color: "var(--text)",
+              color: "var(--nt-on-surface)",
             }}
           >
             {t("projects.delete.title")}
@@ -88,7 +89,7 @@ export function ConfirmDialog({
             overflowY: "auto",
           }}
         >
-          <div style={{ fontSize: 13.5, color: "var(--text-muted)", lineHeight: 1.6 }}>
+          <div style={{ fontSize: 13.5, color: "var(--nt-on-surface-variant)", lineHeight: 1.6 }}>
             {/* A protected folder gets the reason instead of the warning: the
                 warning would describe a deletion that cannot happen, and the
                 confirm button below is disabled to match. */}
@@ -104,10 +105,10 @@ export function ConfirmDialog({
             style={{
               fontFamily: "var(--font-mono)",
               fontSize: 11.5,
-              color: "var(--text-muted)",
-              background: "var(--bg-subtle)",
-              border: "1px solid var(--border)",
-              borderRadius: "var(--radius-control)",
+              color: "var(--nt-on-surface-variant)",
+              background: "var(--nt-surface-container-low)",
+              border: "1px solid var(--nt-outline-variant)",
+              borderRadius: "var(--nt-radius-md)",
               padding: "8px 10px",
               overflow: "hidden",
               textOverflow: "ellipsis",
@@ -121,22 +122,13 @@ export function ConfirmDialog({
             <Pressable
               onClick={onCancel}
               disabled={busy}
-              className="max-sm:min-h-[44px]"
+              className={`os-btn os-btn-outline os-btn-sm ${projectControls.compact}`}
               style={{
                 display: "inline-flex",
                 alignItems: "center",
                 justifyContent: "center",
                 height: 34,
                 padding: "0 14px",
-                fontSize: 12.5,
-                fontWeight: 500,
-                borderRadius: "var(--radius-control)",
-                cursor: busy ? "default" : "pointer",
-                border: "1px solid var(--border-strong)",
-                background: "var(--bg-panel)",
-                color: "var(--text-muted)",
-                fontFamily: "var(--font-body)",
-                opacity: busy ? 0.6 : 1,
               }}
             >
               {t("common.cancel")}
@@ -150,22 +142,13 @@ export function ConfirmDialog({
               // It is a courtesy, not the protection: `ProjectsDashboard`
               // still surfaces the `code: "protected"` refusal.
               disabled={busy || project.isProtected === true}
-              className="max-sm:min-h-[44px]"
+              className={`os-btn os-btn-destructive os-btn-sm ${projectControls.compact}`}
               style={{
                 display: "inline-flex",
                 alignItems: "center",
                 justifyContent: "center",
                 height: 34,
                 padding: "0 14px",
-                fontSize: 12.5,
-                fontWeight: 600,
-                borderRadius: "var(--radius-control)",
-                cursor: busy || project.isProtected ? "default" : "pointer",
-                border: "1px solid color-mix(in srgb, var(--danger) 45%, transparent)",
-                background: "color-mix(in srgb, var(--danger) 12%, transparent)",
-                color: "var(--danger)",
-                fontFamily: "var(--font-body)",
-                opacity: busy || project.isProtected ? 0.5 : 1,
               }}
             >
               {busy ? t("projects.delete.working") : t("projects.delete.confirm")}

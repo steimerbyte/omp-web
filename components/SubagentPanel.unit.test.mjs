@@ -279,7 +279,10 @@ test("the button counts live work and opens one dialog with the list", async () 
   // 40x40 mit eigener Form: ein Knopf, keine Pille.
   assert.equal(button.style.width, "40px");
   assert.equal(button.style.height, "40px");
-  assert.equal(button.style.borderRadius, "var(--radius-control)");
+  assert.ok(button.className.includes("os-btn"), "der Knopf nutzt die Noctalia-Button-Basis");
+  assert.ok(button.className.includes("os-btn-outline"), "der Knopf ist ein Outline-Button");
+  assert.ok(button.className.includes("os-btn-icon-md"), "der Knopf ist ein quadratischer Icon-Button");
+  assert.equal(button.style.borderRadius, "");
 
   await act(async () => { reactProps(button).onClick(); });
   await act(async () => { await new Promise((resolve) => setTimeout(resolve, 10)); });

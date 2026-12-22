@@ -139,7 +139,7 @@ const CELL_PADDING_SMALL = "3px 3px";
  * Flaeche. Der Wert kommt aus dem Theme, damit das helle Noctalia-Light
  * dieselbe Rolle anders einfaerben kann.
  */
-const WEEKEND_BG = "var(--bg-subtle)";
+const WEEKEND_BG = "var(--nt-surface-container-low)";
 
 /**
  * Wohin ein Termin gezogen wurde.
@@ -552,8 +552,8 @@ export function CalendarView() {
         gap: isMobile ? 8 : 12,
         rowGap: isMobile ? 8 : 10,
         padding: isMobile ? "10px 12px" : "14px 20px 12px",
-        borderBottom: "1px solid var(--border)",
-        background: "var(--bg-panel)",
+        borderBottom: "1px solid var(--nt-outline-variant)",
+        background: "var(--nt-surface-container)",
         flexShrink: 0,
       }}
     >
@@ -603,7 +603,7 @@ export function CalendarView() {
             fontWeight: 600,
             letterSpacing: "-0.01em",
             lineHeight: 1.18,
-            color: "var(--text)",
+            color: "var(--nt-on-surface)",
             // Die Wochenueberschrift („KW 52 · 21.12.2026 – 27.12.2026")
             // bricht um, statt am Rand abgeschnitten zu werden.
             whiteSpace: "normal",
@@ -621,7 +621,7 @@ export function CalendarView() {
             fontWeight: 500,
             letterSpacing: "0.6px",
             textTransform: "uppercase",
-            color: "var(--text-muted)",
+            color: "var(--nt-on-surface-variant)",
             whiteSpace: "normal",
             overflowWrap: "anywhere",
           }}
@@ -664,36 +664,34 @@ export function CalendarView() {
           style={{
             display: "inline-flex",
             width: isMobile ? "100%" : undefined,
-            border: "1px solid var(--border-strong)",
-            borderRadius: "var(--radius-control)",
+            border: "1px solid var(--nt-outline-variant)",
+            borderRadius: "var(--nt-radius-md)",
             overflow: "hidden",
             flexShrink: 0,
-            background: "var(--bg-panel)",
+            background: "var(--nt-surface-container)",
           }}
         >
-          {modes.map((entry) => (
+          {modes.map((entry, index) => (
             <button
               key={entry}
               type="button"
               role="tab"
               aria-selected={mode === entry}
               onClick={() => setChosenMode(entry)}
+              className="os-btn os-btn-tab"
               style={{
-                height: isMobile ? 44 : 28,
+                height: isMobile ? 44 : 32,
+                minHeight: isMobile ? 44 : 32,
                 flex: isMobile ? "1 1 0" : undefined,
                 padding: isMobile ? "0 8px" : "0 12px",
-                fontSize: 11,
-                fontFamily: "var(--font-mono)",
-                letterSpacing: "0.4px",
-                textTransform: "uppercase",
-                cursor: "pointer",
                 border: "none",
-                borderRight: entry === "day" ? "none" : "1px solid var(--border)",
-                background: mode === entry ? "var(--accent)" : "transparent",
-                color: mode === entry ? "var(--accent-fg)" : "var(--text-muted)",
-                fontWeight: mode === entry ? 600 : 500,
+                borderRight: index === modes.length - 1 ? "none" : "1px solid var(--nt-outline-variant)",
+                borderRadius: index === 0
+                  ? "var(--nt-radius-md) 0 0 var(--nt-radius-md)"
+                  : index === modes.length - 1
+                    ? "0 var(--nt-radius-md) var(--nt-radius-md) 0"
+                    : 0,
                 whiteSpace: "nowrap",
-                transition: "background-color var(--duration-hover) var(--ease-standard)",
               }}
             >
               {t(`calendar.${entry}`)}
@@ -759,23 +757,15 @@ export function CalendarView() {
               type="button"
               onClick={reminders.requestPermission}
               title={t("calendar.reminders.hint")}
+              className="os-btn os-btn-outline os-btn-sm"
               style={{
                 display: "inline-flex",
                 alignItems: "center",
                 gap: 6,
                 height: isMobile ? 44 : 32,
+                minHeight: isMobile ? 44 : 32,
                 flex: isMobile ? "1 1 auto" : undefined,
                 padding: "0 12px",
-                fontSize: 10,
-                fontWeight: 500,
-                letterSpacing: "0.5px",
-                textTransform: "uppercase",
-                fontFamily: "var(--font-mono)",
-                borderRadius: "var(--radius-control)",
-                cursor: "pointer",
-                border: "1px solid var(--border-strong)",
-                background: "var(--bg-panel)",
-                color: "var(--text-muted)",
                 whiteSpace: "nowrap",
                 flexShrink: isMobile ? 1 : 0,
               }}
@@ -788,13 +778,13 @@ export function CalendarView() {
           <button
             type="button"
             onClick={(clickEvent) => openCreate(anchor.slice(0, 10), null, clickEvent.currentTarget)}
-            className="os-btn-primary"
+            className="os-btn os-btn-primary os-btn-sm"
             style={{
               gap: 6,
               height: isMobile ? 44 : 34,
+              minHeight: isMobile ? 44 : 34,
               flex: isMobile ? "1 1 auto" : undefined,
               padding: "0 14px",
-              fontSize: 13,
               whiteSpace: "nowrap",
               flexShrink: isMobile ? 1 : 0,
             }}
@@ -824,7 +814,7 @@ export function CalendarView() {
         // als das Fenster.
         minWidth: 0,
         overflow: "hidden",
-        color: "var(--text)",
+        color: "var(--nt-on-surface)",
         position: "relative",
         // Eigener Stacking-Kontext: der Wafer liegt auf Ebene 0 ueber den
         // Zellflaechen, aber unter allen Inhalten (z-index 1+) und unter der
@@ -848,9 +838,9 @@ export function CalendarView() {
             fontWeight: 500,
             letterSpacing: "0.6px",
             textTransform: "uppercase",
-            color: "var(--text-muted)",
-            background: "var(--bg-subtle)",
-            borderBottom: "1px solid var(--border)",
+            color: "var(--nt-on-surface-variant)",
+            background: "var(--nt-surface-container-low)",
+            borderBottom: "1px solid var(--nt-outline-variant)",
             flexShrink: 0,
           }}
         >
@@ -866,7 +856,7 @@ export function CalendarView() {
             alignItems: "center",
             justifyContent: "center",
             height: "100%",
-            color: "var(--danger)",
+            color: "var(--nt-error)",
             fontSize: 13,
           }}
         >
@@ -1012,24 +1002,16 @@ function IconButton({
       onClick={onClick}
       title={label}
       aria-label={label}
+      className="os-btn os-btn-outline"
       style={{
         display: "inline-flex",
         alignItems: "center",
         justifyContent: "center",
         gap: 5,
         height: compact ? 44 : 28,
+        minHeight: compact ? 44 : 28,
         minWidth: compact ? 44 : 28,
         padding: text ? (compact ? "0 12px" : "0 10px") : 0,
-        borderRadius: "var(--radius-control)",
-        cursor: "pointer",
-        border: "1px solid var(--border-strong)",
-        background: "var(--bg-panel)",
-        color: "var(--text)",
-        fontSize: 10,
-        fontWeight: 500,
-        letterSpacing: "0.5px",
-        textTransform: "uppercase",
-        fontFamily: "var(--font-mono)",
         whiteSpace: "nowrap",
       }}
     >
@@ -1271,10 +1253,10 @@ function MonthGrid({
               // und `auto` ist die Mindestbreite des Inhalts — die Wochentage
               // wuerden die Kopfzeile ueber die Panelbreite hinaustreiben.
               gridTemplateColumns: "repeat(7, minmax(0, 1fr))",
-              borderBottom: "1px solid var(--border)",
-              background: "var(--bg-subtle)",
-              borderTopLeftRadius: "var(--radius-panel)",
-              borderTopRightRadius: "var(--radius-panel)",
+              borderBottom: "1px solid var(--nt-outline-variant)",
+              background: "var(--nt-surface-container-low)",
+              borderTopLeftRadius: "var(--nt-radius-xl)",
+              borderTopRightRadius: "var(--nt-radius-xl)",
               flexShrink: 0,
             }}
           >
@@ -1297,10 +1279,10 @@ function MonthGrid({
                     fontWeight: 500,
                     letterSpacing: "0.6px",
                     textTransform: "uppercase",
-                    color: "var(--text-muted)",
-                    background: "var(--bg-subtle)",
+                    color: "var(--nt-on-surface-variant)",
+                    background: "var(--nt-surface-container-low)",
                     textAlign: "center",
-                    borderRight: index === 6 ? "none" : "1px solid var(--border)",
+                    borderRight: index === 6 ? "none" : "1px solid var(--nt-outline-variant)",
                     overflow: "hidden",
                   }}
                 >
@@ -1320,7 +1302,7 @@ function MonthGrid({
               gridTemplateRows: compact
                 ? `repeat(6, minmax(${MONTH_CELL_MIN_HEIGHT_MOBILE}px, 1fr))`
                 : "repeat(6, 1fr)",
-              background: "var(--bg-panel)",
+              background: "var(--nt-surface)",
             }}
           >
         {days.map((date) => {
@@ -1407,8 +1389,8 @@ function MonthGrid({
               }}
               style={{
                 position: "relative",
-                borderRight: "1px solid var(--border)",
-                borderBottom: "1px solid var(--border)",
+                borderRight: "1px solid var(--nt-outline-variant)",
+                borderBottom: "1px solid var(--nt-outline-variant)",
                 padding: compact ? CELL_PADDING_SMALL : CELL_PADDING,
                 minHeight: compact ? MONTH_CELL_MIN_HEIGHT_MOBILE : 0,
                 boxSizing: "border-box",
@@ -1417,14 +1399,14 @@ function MonthGrid({
                 // ohne Seitenkante. Wochenenden bleiben ruhig in der
                 // zweiten Panel-Flaeche.
                 background: isToday
-                  ? "var(--accent-softer)"
+                  ? "var(--nt-primary-container)"
                   : weekend
                     ? WEEKEND_BG
                     : outside
-                      ? "color-mix(in srgb, var(--bg) 60%, var(--bg-panel))"
+                      ? "color-mix(in srgb, var(--nt-surface) 60%, var(--nt-surface-container-low))"
                       : "none",
                 cursor: "pointer",
-                transition: "background-color var(--duration-hover) var(--ease-standard)",
+                transition: "background-color var(--nt-duration-fast) var(--nt-ease-out-cubic)",
               }}
             >
               {/* Der Tag selbst ist ein Knopf: er liegt flach unter allem
@@ -1466,17 +1448,17 @@ function MonthGrid({
                     minWidth: isToday ? 20 : undefined,
                     height: isToday ? 20 : undefined,
                     padding: isToday ? "0 4px" : 0,
-                    borderRadius: isToday ? 999 : "var(--radius-control)",
-                    background: isToday ? "var(--accent)" : "transparent",
+                    borderRadius: "var(--nt-radius-md)",
+                    background: isToday ? "var(--nt-primary)" : "transparent",
                     fontFamily: "var(--font-mono)",
                     fontSize: 12,
                     fontWeight: isToday ? 600 : 400,
                     letterSpacing: "0.2px",
                     color: isToday
-                      ? "var(--accent-fg)"
+                      ? "var(--nt-on-primary)"
                       : outside
-                        ? "var(--text-dim)"
-                        : "var(--text-muted)",
+                        ? "var(--nt-outline)"
+                        : "var(--nt-on-surface-variant)",
                   }}
                 >
                   {Number(date.slice(8, 10))}
@@ -1486,7 +1468,7 @@ function MonthGrid({
                     title={holiday}
                     style={{
                       fontSize: 10,
-                      color: "var(--accent-text)",
+                      color: "var(--nt-primary)",
                       overflow: "hidden",
                       textOverflow: "ellipsis",
                       whiteSpace: "nowrap",
@@ -1507,7 +1489,7 @@ function MonthGrid({
                   data-cal-add={date}
                   aria-label={t("calendar.addEventOn", { date: formatGermanDate(date) })}
                   title={t("calendar.addEventOn", { date: formatGermanDate(date) })}
-                  className={styles.add}
+                  className={`${styles.add} os-btn os-btn-outline`}
                   onClick={(clickEvent) => {
                     clickEvent.stopPropagation();
                     onCreate(date, null, clickEvent.currentTarget);
@@ -1519,15 +1501,12 @@ function MonthGrid({
                     zIndex: 2,
                     width: 24,
                     height: 24,
+                    minWidth: 24,
+                    minHeight: 24,
                     display: "inline-flex",
                     alignItems: "center",
                     justifyContent: "center",
                     padding: 0,
-                    border: "1px solid var(--border-strong)",
-                    borderRadius: "var(--radius-control)",
-                    background: "var(--bg-panel)",
-                    color: "var(--accent-text)",
-                    cursor: "pointer",
                   }}
                 >
                   <Plus size={14} strokeWidth={2.4} aria-hidden="true" />
@@ -1564,7 +1543,7 @@ function MonthGrid({
                     // Form wie in der Vorlage). Schmal 10 px Monoschrift,
                     // damit der Hinweis in die ~50 px breite Zelle passt.
                     padding: compact ? "1px 0" : "0 5px",
-                    color: "var(--text-muted)",
+                    color: "var(--nt-on-surface-variant)",
                     fontFamily: "var(--font-mono)",
                     fontSize: compact ? 10 : 10,
                     fontWeight: 500,
@@ -1588,7 +1567,7 @@ function MonthGrid({
                     fontFamily: "var(--font-mono)",
                     fontSize: 9,
                     letterSpacing: "0.4px",
-                    color: "var(--text-dim)",
+                    color: "var(--nt-outline)",
                   }}
                 >
                   {t("calendar.noEvents")}
@@ -1706,7 +1685,7 @@ function TimeGrid({
               // nicht unter ihre Mindestbreite — sonst ist ein Tag so breit
               // wie ein Pixel und ein Termin unlesbar.
               gridTemplateColumns: `${axisWidth}px repeat(${days.length}, ${columnTemplate})`,
-              borderBottom: "1px solid var(--border)",
+              borderBottom: "1px solid var(--nt-outline-variant)",
               flexShrink: 0,
               // Die Datumszeile bleibt beim Scrollen stehen: bei 20 Uhr ist
               // sie sonst laengst aus dem Bild, und die Spalte darunter
@@ -1715,7 +1694,7 @@ function TimeGrid({
               position: "sticky",
               top: 0,
               zIndex: 2,
-              background: "var(--bg-panel)",
+              background: "var(--nt-surface-container)",
             }}
           >
             <div />
@@ -1744,12 +1723,12 @@ function TimeGrid({
                     // innerhalb der 44 px, statt sie obendrauf zu legen.
                     minHeight: compact ? 44 : undefined,
                     boxSizing: compact ? "border-box" : undefined,
-                    borderRight: "1px solid var(--border)",
+                    borderRight: "1px solid var(--nt-outline-variant)",
                     background: date === todayDate
-                      ? "var(--accent-softer)"
+                      ? "var(--nt-primary-container)"
                       : weekend
                         ? WEEKEND_BG
-                        : "var(--bg-panel)",
+                        : "var(--nt-surface-container)",
                   }}
                 >
                   {/* Dieselbe Tagesuebersicht wie in der Monatszelle: die
@@ -1782,14 +1761,14 @@ function TimeGrid({
                       fontSize: 11,
                       fontWeight: 500,
                       letterSpacing: "0.2px",
-                      color: date === todayDate ? "var(--accent-text)" : "var(--text-muted)",
+                      color: date === todayDate ? "var(--nt-primary)" : "var(--nt-on-surface-variant)",
                     }}
                   >
                     {Number(date.slice(8, 10))}.
                   </div>
                   {holidays.get(date) ? (
                     <div
-                      style={{ position: "relative", zIndex: 1, pointerEvents: "none", fontSize: 10, color: "var(--accent-text)" }}
+                      style={{ position: "relative", zIndex: 1, pointerEvents: "none", fontSize: 10, color: "var(--nt-primary)" }}
                     >
                       {holidays.get(date)}
                     </div>
@@ -1825,7 +1804,7 @@ function TimeGrid({
                 fontFamily: "var(--font-mono)",
                 fontSize: 10,
                 letterSpacing: "0.4px",
-                color: "var(--text-dim)",
+                color: "var(--nt-on-surface-variant)",
                 textAlign: "right",
                 paddingRight: 6,
               }}
@@ -1842,7 +1821,7 @@ function TimeGrid({
             key={date}
             data-cal-weekend={weekdayIndex(date) >= 5 ? "true" : undefined}
             style={{
-              borderRight: "1px solid var(--border)",
+              borderRight: "1px solid var(--nt-outline-variant)",
               position: "relative",
               zIndex: 1,
               background: weekdayIndex(date) >= 5 ? WEEKEND_BG : "none",
@@ -1875,7 +1854,7 @@ function TimeGrid({
                 }}
                 style={{
                   height: HOUR_HEIGHT,
-                  borderBottom: "1px solid var(--border)",
+                  borderBottom: "1px solid var(--nt-outline-variant)",
                   cursor: "pointer",
                 }}
               />
@@ -1987,7 +1966,7 @@ function TimeGrid({
             zIndex: 1,
             padding: "24px",
             textAlign: "center",
-            color: "var(--text-dim)",
+            color: "var(--nt-on-surface-variant)",
             fontSize: 11,
             fontFamily: "var(--font-mono)",
             letterSpacing: "0.4px",

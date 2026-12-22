@@ -75,7 +75,7 @@ export function ScheduledTasksSettings() {
         disabled={busy}
       />
       <div style={{ display: "flex", alignItems: "center", gap: 10, marginTop: 12 }}>
-        <button type="button" className={styles.addPhrase} disabled={busy || !hydrated} onClick={() => void handleSave()}>
+        <button type="button" className="os-btn os-btn-primary os-btn-sm" disabled={busy || !hydrated} onClick={() => void handleSave()}>
           {busy ? t("settings.scheduledSaving") : t("settings.scheduledSave")}
         </button>
         {message ? <span style={{ fontSize: 12, color: "var(--text-muted)" }} role="status">{message}</span> : null}

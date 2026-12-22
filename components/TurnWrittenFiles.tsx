@@ -28,23 +28,7 @@ export function TurnWrittenFiles({ files, onOpenFile }: {
             title={filePath}
             aria-label={t("chat.openWrittenFile", { name })}
             onClick={() => onOpenFile?.(filePath)}
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 4,
-              padding: "2px 8px",
-              fontSize: 10,
-              letterSpacing: "0.6px",
-              textTransform: "uppercase",
-              fontFamily: "var(--font-mono)",
-              color: "var(--text-muted)",
-              background: "transparent",
-              border: "1px solid var(--border)",
-              borderRadius: 999,
-              cursor: "pointer",
-            }}
-            onMouseEnter={(event) => { event.currentTarget.style.borderColor = "var(--border-strong)"; event.currentTarget.style.color = "var(--text)"; }}
-            onMouseLeave={(event) => { event.currentTarget.style.borderColor = "var(--border)"; event.currentTarget.style.color = "var(--text-muted)"; }}
+            className="os-btn os-btn-ghost os-btn-sm"
           >
             {getFileIcon(name, 12)}
             <span>{name}</span>

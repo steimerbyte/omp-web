@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useI18n } from "@/hooks/useI18n";
 import { useIsMobile } from "@/hooks/useIsMobile";
 import {
@@ -105,19 +105,6 @@ function parseTopics(text: string): string[] {
   return [...seen];
 }
 
-const inputStyle = {
-  width: "100%",
-  minWidth: 0,
-  padding: "8px 10px",
-  fontSize: 13,
-  fontFamily: "var(--font-mono)",
-  color: "var(--text)",
-  background: "var(--bg)",
-  border: "1px solid var(--border)",
-  borderRadius: "var(--radius-control)",
-  boxSizing: "border-box" as const,
-};
-
 /**
  * Die Vorbelegung, wenn es keinen lesbaren Ausdruck gibt.
  *
@@ -136,44 +123,9 @@ const labelStyle = {
   marginBottom: 4,
 };
 
-const secondaryButton = {
-  height: 30,
-  padding: "0 12px",
-  fontSize: 12,
-  fontFamily: "var(--font-body, inherit)",
-  cursor: "pointer",
-  border: "1px solid var(--border)",
-  background: "var(--bg-panel)",
-  color: "var(--text-muted)",
-  borderRadius: "var(--radius-control)",
-} as const;
-
-/** Der eine Primaerknopf der Ansicht: Noctalia-Akzentfläche. */
-const primaryButton = {
-  height: 32,
-  padding: "0 14px",
-  fontSize: 12.5,
-  fontWeight: 500,
-  fontFamily: "var(--font-body, inherit)",
-  cursor: "pointer",
-  border: "1px solid transparent",
-  background: "var(--plate)",
-  color: "var(--plate-ink)",
-  borderRadius: "var(--radius-control)",
-} as const;
-
-/** Loeschen als Fehlerflaeche, nicht als solide rote Platte. */
-const dangerButton = {
-  ...secondaryButton,
-  color: "var(--danger)",
-  border: "1px solid color-mix(in srgb, var(--danger) 45%, transparent)",
-  background: "color-mix(in srgb, var(--danger) 12%, transparent)",
-} as const;
-
 export function NewsletterView() {
   const { t, locale } = useI18n();
   const isMobile = useIsMobile();
-  const touchTarget: CSSProperties = isMobile ? { minHeight: 44 } : {};
   const { newsletters, loading, error, refresh, create, update, remove, runNow } = useNewsletters();
   /**
    * Der Standardordner und die waehlbaren Ordner des Kontos — dieselbe Quelle
@@ -246,7 +198,7 @@ export function NewsletterView() {
   const runCwdLabel = runCwd === "" ? "" : shortenHome(runCwd, cwdSettings?.home ?? "");
 
   const retryButton = (
-    <button type="button" onClick={() => void refresh()} style={{ ...secondaryButton, ...touchTarget }}>
+    <button type="button" onClick={() => void refresh()} className="os-btn os-btn-outline os-btn-sm">
       {t("newsletters.retry")}
     </button>
   );
@@ -289,10 +241,10 @@ export function NewsletterView() {
                   lineHeight: 1.35,
                   letterSpacing: "0.4px",
                   textTransform: "uppercase",
-                  color: "var(--text-muted)",
-                  background: "var(--bg-panel)",
-                  border: "1px solid var(--border)",
-                  borderRadius: "var(--radius-control)",
+                  color: "var(--nt-on-surface-variant)",
+                  background: "var(--nt-surface-container)",
+                  border: "1px solid var(--nt-outline-variant)",
+                  borderRadius: "var(--nt-radius-md)",
                 }}
               >
                 {topic}
@@ -307,7 +259,7 @@ export function NewsletterView() {
               setActionError(null);
               setDialog({ mode: "create" });
             }}
-            style={{ ...primaryButton, ...touchTarget }}
+            className="os-btn os-btn-primary os-btn-sm"
           >
             {t("newsletters.new")}
           </button>
@@ -317,21 +269,21 @@ export function NewsletterView() {
                 type="button"
                 onClick={() => void handleRunNow(selected)}
                 disabled={running}
-                style={{ ...secondaryButton, ...touchTarget, cursor: running ? "not-allowed" : "pointer", opacity: running ? 0.6 : 1 }}
+                className="os-btn os-btn-outline os-btn-sm"
               >
                 {running ? t("newsletters.running") : t("newsletters.runNow")}
               </button>
               <button
                 type="button"
                 onClick={() => { setActionError(null); setDialog({ mode: "edit", newsletter: selected }); }}
-                style={{ ...secondaryButton, ...touchTarget }}
+                className="os-btn os-btn-outline os-btn-sm"
               >
                 {t("newsletters.edit")}
               </button>
               <button
                 type="button"
                 onClick={() => { setActionError(null); setDialog({ mode: "edit", newsletter: selected, confirmingDelete: true }); }}
-                style={{ ...dangerButton, ...touchTarget }}
+                className="os-btn os-btn-destructive os-btn-sm"
               >
                 {t("newsletters.delete")}
               </button>
@@ -373,17 +325,7 @@ export function NewsletterView() {
                 type="button"
                 onClick={() => { setSelectedId(entry.id); setIssueId(null); }}
                 aria-pressed={entry.id === selected?.id}
-                style={{
-                  ...secondaryButton,
-                  ...touchTarget,
-                  fontFamily: "var(--font-mono)",
-                  fontSize: 11,
-                  letterSpacing: "0.4px",
-                  textTransform: "uppercase",
-                  color: entry.id === selected?.id ? "var(--accent-text)" : "var(--text-muted)",
-                  background: entry.id === selected?.id ? "var(--accent-soft)" : "var(--bg-panel)",
-                  borderColor: entry.id === selected?.id ? "color-mix(in srgb, var(--accent) 40%, var(--border))" : "var(--border)",
-                }}
+                className="os-btn os-btn-tab os-btn-sm"
               >
                 {entry.name}
               </button>
@@ -441,7 +383,7 @@ export function NewsletterView() {
             <button
               type="button"
               onClick={() => { setActionError(null); setDialog({ mode: "create" }); }}
-              style={{ ...primaryButton, ...touchTarget }}
+              className="os-btn os-btn-primary"
             >
               {t("newsletters.new")}
             </button>
@@ -492,12 +434,7 @@ export function NewsletterView() {
                     type="button"
                     onClick={() => setIssueId(null)}
                     aria-pressed={issue === selected.issues[0]}
-                    style={{
-                      ...secondaryButton,
-                      ...touchTarget,
-                      background: issue === selected.issues[0] ? "var(--accent-soft)" : "var(--bg-panel)",
-                      color: issue === selected.issues[0] ? "var(--accent-text)" : "var(--text-muted)",
-                    }}
+                    className="os-btn os-btn-tab os-btn-sm"
                   >
                     {t("newsletters.newest")}
                   </button>
@@ -509,12 +446,7 @@ export function NewsletterView() {
                         type="button"
                         onClick={() => setIssueId(entry.id)}
                         aria-pressed={issue?.id === entry.id}
-                        style={{
-                          ...secondaryButton,
-                          ...touchTarget,
-                          background: issue?.id === entry.id ? "var(--accent-soft)" : "var(--bg-panel)",
-                          color: issue?.id === entry.id ? "var(--accent-text)" : "var(--text-muted)",
-                        }}
+                        className="os-btn os-btn-tab os-btn-sm"
                       >
                         {Number.isNaN(day) ? entry.generatedAt : absoluteTime(day).slice(0, 10)}
                       </button>
@@ -616,7 +548,7 @@ function IssueCard({ issue, nowMs }: { issue: NewsletterIssue; nowMs: number }) 
             gap: 1,
             background: "var(--border)",
             border: "1px solid var(--border)",
-            borderRadius: "var(--radius-control)",
+            borderRadius: "var(--nt-radius-md)",
             overflow: "hidden",
           }}
         >
@@ -656,10 +588,10 @@ function IssueCard({ issue, nowMs }: { issue: NewsletterIssue; nowMs: number }) 
                           alignItems: "center",
                           minHeight: isMobile ? 44 : undefined,
                           fontSize: 12,
-                          color: "var(--accent-text)",
+                          color: "var(--nt-primary)",
                           textDecoration: "underline",
                           textUnderlineOffset: 3,
-                          textDecorationColor: "var(--accent)",
+                          textDecorationColor: "var(--nt-primary)",
                         }}
                       >
                         {t("newsletters.source")}
@@ -692,8 +624,6 @@ function NewsletterDialog({ newsletter, startConfirmingDelete, busy, error, home
   onDelete: (id: string) => void | Promise<void>;
 }) {
   const { t } = useI18n();
-  const isMobile = useIsMobile();
-  const touchTarget: CSSProperties = isMobile ? { minHeight: 44 } : {};
   const [name, setName] = useState(newsletter?.name ?? "");
   const [topicsText, setTopicsText] = useState(newsletter?.topics.join("\n") ?? "");
   /**
@@ -829,7 +759,7 @@ function NewsletterDialog({ newsletter, startConfirmingDelete, busy, error, home
                 value={name}
                 onChange={(event) => setName(event.target.value)}
                 placeholder={t("newsletters.namePlaceholder")}
-                style={{ ...inputStyle, ...touchTarget }}
+                className="os-input"
               />
             </div>
 
@@ -842,7 +772,8 @@ function NewsletterDialog({ newsletter, startConfirmingDelete, busy, error, home
                 onChange={(event) => setTopicsText(event.target.value)}
                 placeholder={t("newsletters.topicsPlaceholder")}
                 aria-describedby="newsletter-topics-help"
-                style={{ ...inputStyle, ...touchTarget, resize: "vertical", lineHeight: 1.5 }}
+                className="os-input"
+                style={{ resize: "vertical", lineHeight: 1.5 }}
               />
               <p id="newsletter-topics-help" style={{ margin: "4px 0 0", fontSize: 11, lineHeight: 1.45, color: "var(--text-muted)" }}>
                 {t("newsletters.topicsHint")}
@@ -861,7 +792,7 @@ function NewsletterDialog({ newsletter, startConfirmingDelete, busy, error, home
                     max={59}
                     value={minute}
                     onChange={(event) => applyEditor({ minute: event.target.value, hour, weekday })}
-                    style={{ ...inputStyle, ...touchTarget }}
+                    className="os-input"
                   />
                 </div>
                 <div style={{ width: 64 }}>
@@ -873,7 +804,7 @@ function NewsletterDialog({ newsletter, startConfirmingDelete, busy, error, home
                     max={23}
                     value={hour}
                     onChange={(event) => applyEditor({ minute, hour: event.target.value, weekday })}
-                    style={{ ...inputStyle, ...touchTarget }}
+                    className="os-input"
                   />
                 </div>
                 <div style={{ minWidth: 120 }}>
@@ -882,7 +813,7 @@ function NewsletterDialog({ newsletter, startConfirmingDelete, busy, error, home
                     id="newsletter-weekday"
                     value={weekday}
                     onChange={(event) => applyEditor({ minute, hour, weekday: event.target.value })}
-                    style={{ ...inputStyle, ...touchTarget }}
+                    className="os-input"
                   >
                     {WEEKDAY_VALUES.map((value) => (
                       <option key={value} value={value}>{t(weekdayLabelKey(value))}</option>
@@ -907,7 +838,8 @@ function NewsletterDialog({ newsletter, startConfirmingDelete, busy, error, home
                   }
                 }}
                 placeholder={t("scheduled.cronPlaceholder")}
-                style={{ ...inputStyle, ...touchTarget, fontFamily: "var(--font-mono, monospace)" }}
+                className="os-input"
+                style={{ fontFamily: "var(--font-mono, monospace)" }}
               />
               <p style={{ margin: "4px 0 0", fontSize: 11, lineHeight: 1.45, color: "var(--text-muted)" }}>
                 {t("scheduled.cronHint")}
@@ -942,7 +874,7 @@ function NewsletterDialog({ newsletter, startConfirmingDelete, busy, error, home
                   setProvider(nextProvider);
                   setModelId(nextModelId);
                 }}
-                style={{ ...inputStyle, ...touchTarget }}
+                className="os-input"
               >
                 <option value="">{t("newsletters.modelPlaceholder")}</option>
                 {(models ?? []).map((model) => (
@@ -996,7 +928,7 @@ function NewsletterDialog({ newsletter, startConfirmingDelete, busy, error, home
                     type="button"
                     onClick={() => setConfirmingDelete(false)}
                     disabled={busy}
-                    style={{ ...secondaryButton, ...touchTarget, color: "var(--text-muted)", cursor: busy ? "not-allowed" : "pointer" }}
+                    className="os-btn os-btn-outline os-btn-sm"
                   >
                     {t("common.cancel")}
                   </button>
@@ -1004,7 +936,7 @@ function NewsletterDialog({ newsletter, startConfirmingDelete, busy, error, home
                     type="button"
                     onClick={() => { setConfirmingDelete(false); if (newsletter) void onDelete(newsletter.id); }}
                     disabled={busy}
-                    style={{ ...dangerButton, ...touchTarget, cursor: busy ? "not-allowed" : "pointer", opacity: busy ? 0.6 : 1 }}
+                    className="os-btn os-btn-destructive os-btn-sm"
                   >
                     {t("newsletters.deleteNewsletter")}
                   </button>
@@ -1017,31 +949,20 @@ function NewsletterDialog({ newsletter, startConfirmingDelete, busy, error, home
                     type="button"
                     onClick={() => setConfirmingDelete(true)}
                     disabled={busy}
-                    style={{
-                      flexShrink: 0,
-                      ...dangerButton,
-                      ...touchTarget,
-                      background: "none",
-                      cursor: busy ? "not-allowed" : "pointer",
-                    }}
+                    className="os-btn os-btn-destructive os-btn-sm"
                   >
                     {t("newsletters.delete")}
                   </button>
                 ) : null}
 
                 <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginLeft: "auto", flexShrink: 0 }}>
-                  <button type="button" onClick={onCancel} style={{ ...secondaryButton, ...touchTarget, color: "var(--text-muted)" }}>
+                  <button type="button" onClick={onCancel} className="os-btn os-btn-outline os-btn-sm">
                     {t("common.cancel")}
                   </button>
                   <button
                     type="submit"
                     disabled={!canSave}
-                    style={{
-                      ...primaryButton,
-                      ...touchTarget,
-                      cursor: canSave ? "pointer" : "not-allowed",
-                      opacity: canSave ? 1 : 0.6,
-                    }}
+                    className="os-btn os-btn-primary os-btn-sm"
                   >
                     {busy ? t("newsletters.saving") : t("newsletters.save")}
                   </button>

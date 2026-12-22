@@ -149,9 +149,9 @@ test("ein verfuegbares Update rendert Version und Changelog und schliesst per Es
   assert.match(button.textContent, /v0\.23\.0/);
   assert.match(button.getAttribute("title"), /0\.23\.0/);
   assert.equal(button.getAttribute("aria-expanded"), "false");
-  assert.equal(button.style.minHeight, "32px");
-  assert.equal(button.style.height, "32px");
-  assert.equal(button.style.padding, "6px 10px");
+  assert.match(button.className, /\bos-btn\b/);
+  assert.match(button.className, /\bos-btn-outline\b/);
+  assert.match(button.className, /\bos-btn-sm\b/);
   assert.equal(container.querySelector('[role="dialog"]'), null);
   assert.equal(calls[0].url, "/api/updates");
   assert.equal(calls[0].options.cache, "no-store");

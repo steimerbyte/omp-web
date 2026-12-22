@@ -150,6 +150,9 @@ function button(container, text) {
 }
 
 function clickable(container, text) {
+  const buttons = [...container.querySelectorAll("button")]
+    .filter((node) => (node.textContent ?? "").trim().startsWith(text));
+  if (buttons.length > 0) return buttons.at(-1);
   return [...container.querySelectorAll("div")]
     .filter((node) => (node.getAttribute("style") ?? "").includes("cursor:pointer") && (node.textContent ?? "").trim().startsWith(text))
     .at(-1);
@@ -460,26 +463,26 @@ test("the close button is the caller's callback", async () => {
   await unmount();
 });
 
-test("selecting a path skill names the source and row hover paints only unselected rows", async () => {
+test("selecting a path skill names the source and marks only that row selected", async () => {
   const { container, unmount } = await mount();
   await act(async () => { clickable(container, "path-skill").click(); });
   assert.match(container.textContent, /Registered by path\./);
   assert.match(container.textContent, /Registered by path/);
-  const customRow = [...container.querySelectorAll("div")].find((node) =>
-    (node.getAttribute("style") ?? "").includes("cursor:pointer") && (node.textContent ?? "").trim().startsWith("custom-skill"));
+  const rows = [...container.querySelectorAll("button")].filter((node) =>
+    /\bos-btn-tab\b/.test(node.className) && /(path-skill|custom-skill)/.test(node.textContent ?? ""));
+  const pathRow = rows.find((node) => (node.textContent ?? "").includes("path-skill"));
+  const customRow = rows.find((node) => (node.textContent ?? "").includes("custom-skill"));
   assert.ok(customRow, "die Skill-Zeile fehlt");
-  await act(async () => { reactProps(customRow).onMouseEnter({ currentTarget: customRow }); });
-  assert.equal(customRow.style.background, "var(--bg-hover)");
-  await act(async () => { reactProps(customRow).onMouseLeave({ currentTarget: customRow }); });
-  assert.equal(customRow.style.background, "none");
-  // The "Add skill" entry paints on hover while the panel is closed.
-  const addEntry = [...container.querySelectorAll("div")].find((node) =>
-    (node.getAttribute("style") ?? "").includes("cursor:pointer") && (node.textContent ?? "").trim() === "Add skill");
+  assert.match(customRow.className, /\bos-btn\b/);
+  assert.match(customRow.className, /\bos-btn-tab\b/);
+  assert.doesNotMatch(customRow.className, /\bis-selected\b/);
+  assert.equal(customRow.getAttribute("aria-pressed"), "false");
+  assert.ok(pathRow, "die ausgewählte Zeile fehlt");
+  assert.match(pathRow.className, /\bis-selected\b/);
+  assert.equal(pathRow.getAttribute("aria-pressed"), "true");
+  const addEntry = button(container, "Add skill");
   assert.ok(addEntry, "der Add-skill-Eintrag fehlt");
-  await act(async () => { reactProps(addEntry).onMouseEnter({ currentTarget: addEntry }); });
-  assert.equal(addEntry.style.background, "var(--bg-hover)");
-  await act(async () => { reactProps(addEntry).onMouseLeave({ currentTarget: addEntry }); });
-  assert.equal(addEntry.style.background, "none");
+  assert.match(addEntry.className, /\bos-btn\b/);
   await unmount();
 });
 

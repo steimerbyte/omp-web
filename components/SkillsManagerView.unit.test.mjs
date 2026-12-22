@@ -450,21 +450,17 @@ test("discarding resets the editor to the saved content", async () => {
   await unmount();
 });
 
-test("hovering an inactive skill row paints and clears its background", async () => {
+test("skill rows use Noctalia tab classes and mark only the active row selected", async () => {
   const { container, unmount } = await mount();
   const betaRow = row(container, "beta");
-  await act(async () => {
-    reactProps(betaRow).onMouseEnter({ currentTarget: betaRow });
-  });
-  assert.equal(betaRow.style.background, "var(--bg-hover)");
-  await act(async () => {
-    reactProps(betaRow).onMouseLeave({ currentTarget: betaRow });
-  });
-  assert.equal(betaRow.style.background, "none");
-  // The selected row ignores the hover painters.
+  assert.match(betaRow.className, /\bos-btn\b/);
+  assert.match(betaRow.className, /\bos-btn-tab\b/);
+  assert.doesNotMatch(betaRow.className, /\bis-selected\b/);
+  assert.equal(betaRow.getAttribute("aria-pressed"), "false");
+  assert.equal(reactProps(betaRow)?.onMouseEnter, undefined);
   const alphaRow = row(container, "alpha");
-  await act(async () => { reactProps(alphaRow).onMouseEnter({ currentTarget: alphaRow }); });
-  assert.equal(alphaRow.style.background, "var(--accent-soft)");
+  assert.match(alphaRow.className, /\bis-selected\b/);
+  assert.equal(alphaRow.getAttribute("aria-pressed"), "true");
   await unmount();
 });
 

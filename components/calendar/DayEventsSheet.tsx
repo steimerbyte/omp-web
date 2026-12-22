@@ -101,11 +101,11 @@ export function DayEventsSheet({
             // Bottom-Sheet um 50 % nach links rutschen (D02).
             transform: "none",
             translate: "none",
-            background: "var(--bg-panel)",
-            border: "1px solid var(--border-strong)",
+            background: "var(--nt-surface-container)",
+            border: "1px solid var(--nt-outline-variant)",
             borderBottom: "none",
             borderRadius: "16px 16px 0 0",
-            color: "var(--text)",
+            color: "var(--nt-on-surface)",
             maxWidth: "none",
             width: "100%",
             maxHeight: "86dvh",
@@ -113,21 +113,21 @@ export function DayEventsSheet({
             display: "flex",
             flexDirection: "column",
             overflow: "hidden",
-            boxShadow: "var(--shadow-2)",
+            boxShadow: "var(--nt-popup-shadow)",
             gap: 12,
           }
           : {
-            background: "var(--bg-panel)",
-            border: "1px solid var(--border-strong)",
-            borderRadius: "var(--radius-panel)",
-            color: "var(--text)",
+            background: "var(--nt-surface-container)",
+            border: "1px solid var(--nt-outline-variant)",
+            borderRadius: "var(--nt-radius-xl)",
+            color: "var(--nt-on-surface)",
             maxWidth: 420,
             width: "calc(100% - 32px)",
             maxHeight: "calc(100dvh - 32px)",
             display: "flex",
             flexDirection: "column",
             overflow: "hidden",
-            boxShadow: "var(--shadow-2)",
+            boxShadow: "var(--nt-popup-shadow)",
             gap: 12,
           }}
         onCloseAutoFocus={(event) => {
@@ -145,8 +145,8 @@ export function DayEventsSheet({
             // Innenabstand: 34-px-Streifen, Mono-Label, Hairline darunter.
             margin: "-16px -16px 2px",
             padding: "10px 16px 11px",
-            background: "var(--bg-subtle)",
-            borderBottom: "1px solid var(--border)",
+            background: "var(--nt-surface-container-low)",
+            borderBottom: "1px solid var(--nt-outline-variant)",
             gap: 3,
           }}
         >
@@ -156,7 +156,7 @@ export function DayEventsSheet({
               fontSize: compact ? 22 : 20,
               fontWeight: 600,
               letterSpacing: "-0.01em",
-              color: "var(--text)",
+              color: "var(--nt-on-surface)",
             }}
           >
             {formatGermanLongDate(date)}
@@ -169,7 +169,7 @@ export function DayEventsSheet({
               fontWeight: 500,
               letterSpacing: "0.6px",
               textTransform: "uppercase",
-              color: "var(--text-muted)",
+              color: "var(--nt-on-surface-variant)",
             }}
           >
             {count === 0
@@ -192,9 +192,9 @@ export function DayEventsSheet({
             minHeight: 0,
             overflowY: "auto",
             overscrollBehavior: "contain",
-            border: "1px solid var(--border)",
-            borderRadius: "var(--radius-control)",
-            background: "var(--bg-panel)",
+            border: "1px solid var(--nt-outline-variant)",
+            borderRadius: "var(--nt-radius-md)",
+            background: "var(--nt-surface)",
           }}
         >
           {events.map((event, index) => {
@@ -204,7 +204,7 @@ export function DayEventsSheet({
               key={event.id}
               type="button"
               data-cal-sheet-row={event.id}
-              className={styles.sheetRow}
+              className={`${styles.sheetRow} os-btn os-btn-ghost`}
               onClick={() => onSelect(event)}
               // 44 Pixel ist die kleinste Flaeche, die ein Finger
               // zuverlaessig trifft; schmal sind die Zeilen 56 px hoch.
@@ -219,14 +219,9 @@ export function DayEventsSheet({
                 // Hairline-Trenner zwischen Zeilen, kein Kasten pro Zeile:
                 // die Liste ist eine Platte, nicht eine Reihe von Karten.
                 border: "none",
-                borderTop: index === 0 ? "none" : "1px solid var(--border)",
-                borderRadius: "var(--radius-control)",
-                background: "transparent",
-                color: "var(--text)",
-                fontFamily: "inherit",
-                cursor: "pointer",
+                borderTop: index === 0 ? "none" : "1px solid var(--nt-outline-variant)",
+                borderRadius: "var(--nt-radius-md)",
                 textAlign: "left",
-                transition: "background-color var(--duration-hover) var(--ease-standard)",
               }}
             >
               <span
@@ -234,7 +229,7 @@ export function DayEventsSheet({
                 aria-hidden="true"
                 style={eventColorMarkerStyle(palette, 8)}
               />
-              <span style={{ minWidth: 0, flex: "1 1 auto", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", fontSize: 14, fontWeight: 500 }}>
+              <span style={{ minWidth: 0, flex: "1 1 auto", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                 {event.title}
               </span>
               <span
@@ -244,7 +239,7 @@ export function DayEventsSheet({
                   fontFamily: "var(--font-mono)",
                   fontSize: 10,
                   letterSpacing: "0.4px",
-                  color: event.allDay ? "var(--text-muted)" : palette.ink,
+                  color: event.allDay ? "var(--nt-on-surface-variant)" : palette.ink,
                 }}
               >
                 {event.allDay
@@ -271,11 +266,9 @@ export function DayEventsSheet({
           <button
             type="button"
             onClick={onClose}
+            className="os-btn os-btn-outline os-btn-sm"
             style={{
-              padding: "0 12px", minHeight: 44, fontSize: 10, fontWeight: 500,
-              letterSpacing: "0.5px", textTransform: "uppercase", fontFamily: "var(--font-mono)",
-              borderRadius: "var(--radius-control)", cursor: "pointer",
-              border: "1px solid var(--border-strong)", background: "var(--bg-panel)", color: "var(--text-muted)",
+              padding: "0 12px", minHeight: 44,
             }}
           >
             {t("calendar.close")}
@@ -283,7 +276,7 @@ export function DayEventsSheet({
           <button
             type="button"
             onClick={() => onCreate(date)}
-            className="os-btn-primary"
+            className="os-btn os-btn-primary"
             style={{
               display: "flex", alignItems: "center", justifyContent: "center", gap: 8,
               flex: "1 1 auto", width: compact ? "100%" : undefined,
@@ -291,7 +284,6 @@ export function DayEventsSheet({
               // 48 Pixel: der Hauptweg dieses Bildschirms — groesser als die
               // 44-Pixel-Zeilen darueber, weil er das Ziel ist.
               minHeight: 48,
-              fontSize: 13, fontWeight: 500, cursor: "pointer", fontFamily: "inherit",
             }}
           >
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">

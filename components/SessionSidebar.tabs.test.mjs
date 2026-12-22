@@ -366,7 +366,10 @@ test("CSS: Desktop versteckt c-tabs, mobil ersetzen Tabs den Splitter", () => {
   assert.match(mobileCss, /@media \(max-width: 640px\)\s*\{/);
   assert.match(mobileCss, /\.c-tabs\s*\{[^}]*display:\s*flex;[^}]*flex:\s*0 0 46px;[^}]*height:\s*44px;[^}]*box-sizing:\s*content-box;/s);
   assert.match(mobileCss, /\.c-tabs \[role="tab"\]\s*\{[^}]*flex:\s*1 1 0;[^}]*height:\s*100%;/s);
-  assert.match(mobileCss, /\.c-tabs \[role="tab"\]\[aria-selected="true"\]\s*\{[^}]*border-bottom-color:\s*var\(--accent\);/s);
+  assert.match(mobileCss, /\.c-tabs \[role="tab"\]\s*\{[^}]*font-family:\s*var\(--font-button\);[^}]*font-size:\s*14px;[^}]*font-weight:\s*400;[^}]*letter-spacing:\s*0;[^}]*text-transform:\s*none;/s);
+  assert.match(mobileCss, /\.c-tabs \[role="tab"\]:hover\s*\{[^}]*background:\s*var\(--nt-hover\);[^}]*color:\s*var\(--nt-on-hover\);/s);
+  assert.match(mobileCss, /\.c-tabs \[role="tab"\]\[aria-selected="true"\]\s*\{[^}]*background:\s*var\(--nt-primary\);[^}]*color:\s*var\(--nt-on-primary\);[^}]*border-bottom-color:\s*transparent;/s);
+  assert.match(mobileCss, /\.c-tabs \[role="tab"\]:focus-visible\s*\{[^}]*outline:\s*none;[^}]*box-shadow:\s*inset 0 0 0 2px var\(--nt-secondary\);/s);
   assert.doesNotMatch(mobileCss, /\.c-tabs \[role="tab"\]::after/, "Tabs brauchen keine Pseudo-Trefferflaeche mehr");
   assert.match(mobileCss, /\.h-splitter\s*\{\s*display:\s*none;\s*\}/);
   assert.match(mobileCss, /\.c-panes\[data-tab="chats"\] \.explorer-c\s*\{\s*display:\s*none;\s*\}/);
@@ -378,7 +381,7 @@ test("Touch-Trefferflaechen: Palette-Esc, Mehr anzeigen, Chat-Ausgabe, Composer-
   const source = await readFile(new URL("../components/SessionSidebar.tsx", import.meta.url), "utf8");
   assert.match(globalsCss, /\.palette-esc\s*\{[^}]*height:\s*44px;[^}]*min-width:\s*44px;[^}]*box-sizing:\s*border-box;/s);
   assert.match(globalsCss, /\.sidebar-show-more\s*\{[^}]*min-height:\s*44px;[^}]*padding:\s*13px 8px !important;/s);
-  assert.match(source, /className="sidebar-show-more"/);
+  assert.match(source, /className="sidebar-show-more os-btn os-btn-ghost"/);
   assert.match(globalsCss, /\.chat-session-scroll button\[aria-controls\^="output-"\]\s*\{[^}]*min-height:\s*44px !important;/s);
   assert.match(globalsCss, /textarea\[role="combobox"\]\s*\{[^}]*min-height:\s*44px !important;/s);
 });

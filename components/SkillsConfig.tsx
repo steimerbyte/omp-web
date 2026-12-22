@@ -103,7 +103,7 @@ function SkillDetail({
               letterSpacing: "0.4px",
               textTransform: "uppercase",
               padding: "1px 5px",
-              borderRadius: 999,
+              borderRadius: "var(--nt-radius-sm)",
               flexShrink: 0,
               border:
                 label === "project"
@@ -178,7 +178,7 @@ function SkillDetail({
               gap: 8,
               width: "fit-content",
               maxWidth: "100%",
-              color: "var(--accent)",
+              color: "var(--nt-primary)",
               textDecoration: "none",
             }}
           >
@@ -223,18 +223,10 @@ function SkillDetail({
             </span>
             {skill.install.canCheckForUpdates && (
               <button
+                type="button"
                 onClick={onCheckUpdate}
                 disabled={checkingUpdate || updating}
-                style={{
-                  padding: "4px 9px",
-                  border: "1px solid var(--border)",
-                  borderRadius: "var(--radius-control)",
-                  background: "none",
-                  color: "var(--text-muted)",
-                  cursor: checkingUpdate || updating ? "not-allowed" : "pointer",
-                  opacity: checkingUpdate || updating ? 0.5 : 1,
-                  fontSize: 11,
-                }}
+                className="os-btn os-btn-outline os-btn-sm"
               >
                  {t("i18n.check")}
               </button>
@@ -256,7 +248,7 @@ function SkillDetail({
                 style={{
                   fontSize: 12,
                   color: checkingUpdate
-                    ? "var(--accent)"
+                    ? "var(--nt-primary)"
                     : updateStatus?.state === "up-to-date"
                       ? "var(--success)"
                       : updateStatus?.state === "error"
@@ -275,15 +267,10 @@ function SkillDetail({
             )}
             {updateStatus?.state === "update-available" && (
               <button
+                type="button"
                 onClick={onUpdate}
                 disabled={updating || checkingUpdate}
-                className="os-btn-primary"
-                style={{
-                  height: "auto",
-                  padding: "4px 10px",
-                  fontSize: 11,
-                  fontWeight: 600,
-                }}
+                className="os-btn os-btn-primary os-btn-sm"
               >
                  {updating ? t("i18n.updating") : t("i18n.update")}
               </button>
@@ -441,32 +428,16 @@ function AddSkillPanel({
             onKeyDown={(e) => {
               if (e.key === "Enter") search(query);
             }}
-             placeholder={t("i18n.skillSearchPlaceholder")}
-            style={{
-              flex: 1,
-              padding: "7px 10px",
-              fontFamily: "var(--font-mono)", fontSize: 12,
-              background: "var(--bg)",
-              border: "1px solid var(--border)",
-              borderRadius: "var(--radius-control)",
-              color: "var(--text)",
-              outline: "none",
-            }}
+            placeholder={t("i18n.skillSearchPlaceholder")}
+            className="os-input"
+            style={{ flex: 1, minWidth: 0 }}
           />
           <button
+            type="button"
             onClick={() => search(query)}
             disabled={searching || !query.trim()}
-            className="os-btn-primary"
-            style={{
-              height: 34,
-              padding: "0 16px",
-              fontFamily: "var(--font-mono)",
-              fontSize: 10,
-              fontWeight: 500,
-              letterSpacing: "0.5px",
-              textTransform: "uppercase",
-              flexShrink: 0,
-            }}
+            className="os-btn os-btn-primary"
+            style={{ flexShrink: 0 }}
           >
              {searching ? t("i18n.searching") : t("i18n.search")}
           </button>
@@ -476,39 +447,24 @@ function AddSkillPanel({
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
           <div
             style={{
-              display: "flex",
-              borderRadius: "var(--radius-control)",
-              border: "1px solid var(--border)",
+              display: "inline-flex",
+              borderRadius: "var(--nt-radius-md)",
+              background: "var(--nt-surface-container)",
               overflow: "hidden",
-              height: 26,
-              fontFamily: "var(--font-mono)",
-              fontSize: 9,
-              fontWeight: 500,
-              letterSpacing: "0.6px",
-              textTransform: "uppercase",
               flexShrink: 0,
             }}
           >
             {(["global", "project"] as const).map((s) => (
               <button
                 key={s}
+                type="button"
+                aria-pressed={scope === s}
                 onClick={() => {
                   if (s === "global" || projectResourcesLoaded) setScope(s);
                 }}
                 disabled={s === "project" && !projectResourcesLoaded}
                 title={s === "project" && !projectResourcesLoaded ? t("trust.projectScopeUnavailable") : undefined}
-                style={{
-                  padding: "0 10px",
-                  border: "none",
-                  height: 26,
-                  cursor: s === "project" && !projectResourcesLoaded ? "not-allowed" : "pointer",
-                  background: scope === s ? "var(--bg-selected)" : "none",
-                  color: scope === s ? "var(--text)" : "var(--text-dim)",
-                  fontWeight: scope === s ? 600 : 400,
-                  opacity: s === "project" && !projectResourcesLoaded ? 0.45 : 1,
-                  borderRight:
-                    s === "global" ? "1px solid var(--border)" : "none",
-                }}
+                className="os-btn os-btn-tab os-btn-sm"
               >
                 {s}
               </button>
@@ -610,7 +566,7 @@ function AddSkillPanel({
                         rel="noreferrer"
                         style={{
                           fontSize: 12,
-                          color: "var(--accent)",
+                          color: "var(--nt-primary)",
                           textDecoration: "none",
                         }}
                       >
@@ -620,28 +576,13 @@ function AddSkillPanel({
                   </div>
                 </div>
                 <button
+                  type="button"
                   onClick={() =>
                     !isInstalled && !isInstalling && install(r.package)
                   }
                   disabled={isInstalled || isInstalling || installing !== null}
-                  style={{
-                    flexShrink: 0,
-                    padding: "5px 14px",
-                    fontFamily: "var(--font-mono)", fontSize: 10, fontWeight: 500, letterSpacing: "0.5px", textTransform: "uppercase",
-                    borderRadius: "var(--radius-control)",
-                    border: "1px solid var(--border)",
-                    cursor:
-                      isInstalled || isInstalling || installing !== null
-                        ? "not-allowed"
-                        : "pointer",
-                    background: isInstalled ? "color-mix(in srgb, var(--success) 10%, transparent)" : "none",
-                    color: isInstalled
-                      ? "var(--success)"
-                      : isInstalling
-                        ? "var(--accent)"
-                        : "var(--text-muted)",
-                    transition: "color var(--duration-hover) var(--ease-standard)",
-                  }}
+                  className={`os-btn os-btn-sm ${isInstalled ? "os-btn-outline" : "os-btn-primary"}`}
+                  style={{ flexShrink: 0 }}
                 >
                   {isInstalled
                      ? `✓ ${t("i18n.installed")}`
@@ -664,7 +605,7 @@ function AddSkillPanel({
               href="https://skills.sh"
               target="_blank"
               rel="noreferrer"
-              style={{ color: "var(--accent)", textDecoration: "none" }}
+              style={{ color: "var(--nt-primary)", textDecoration: "none" }}
             >
               skills.sh
             </a>{" "}
@@ -941,16 +882,10 @@ export function SkillsConfig({
             </code>
           </div>
           <button
+            type="button"
             onClick={onClose}
-            style={{
-              background: "none",
-              border: "none",
-              color: "var(--text-muted)",
-              cursor: "pointer",
-              fontSize: 20,
-              lineHeight: 1,
-              padding: "2px 6px",
-            }}
+            className="os-btn os-btn-ghost os-btn-icon"
+            aria-label={t("i18n.close")}
           >
             ×
           </button>
@@ -1080,31 +1015,20 @@ export function SkillsConfig({
                       !addMode && selected === skill.filePath;
                     const disabled = skill.disableModelInvocation;
                     return (
-                      <div
+                      <button
                         key={skill.filePath}
+                        type="button"
+                        aria-pressed={isSelected}
                         onClick={() => {
                           setSelected(skill.filePath);
                           setAddMode(false);
                         }}
+                        className={`os-btn os-btn-tab${isSelected ? " is-selected" : ""}`}
                         style={{
-                          display: "flex",
-                          alignItems: "center",
+                          width: "100%",
+                          justifyContent: "flex-start",
                           gap: 7,
                           padding: "8px 8px",
-                          borderRadius: "var(--radius-control)",
-                          cursor: "pointer",
-                          background: isSelected
-                            ? "var(--accent-soft)"
-                            : "none",
-                        }}
-                        onMouseEnter={(e) => {
-                          if (!isSelected)
-                            e.currentTarget.style.background =
-                              "var(--bg-hover)";
-                        }}
-                        onMouseLeave={(e) => {
-                          if (!isSelected)
-                            e.currentTarget.style.background = "none";
                         }}
                       >
                         <span
@@ -1115,22 +1039,13 @@ export function SkillsConfig({
                             borderRadius: "50%",
                             background: disabled
                               ? "var(--border)"
-                              : "var(--accent)",
-                            transition:
-                              "background-color var(--duration-hover) var(--ease-standard)",
+                              : "var(--nt-primary)",
                           }}
                         />
                         <span
                           style={{
-                            fontSize: 12,
-                            fontWeight: isSelected ? 600 : 400,
-                            color: disabled
-                              ? "var(--text-dim)"
-                              : isSelected
-                                ? "var(--accent-text)"
-                                : "var(--text)",
-                            fontFamily: "var(--font-mono)",
                             flex: 1,
+                            minWidth: 0,
                             overflow: "hidden",
                             textOverflow: "ellipsis",
                             whiteSpace: "nowrap",
@@ -1147,7 +1062,6 @@ export function SkillsConfig({
                                title={t("i18n.updateAvailable")}
                               style={{
                                 color: "var(--warning)",
-                                fontSize: 13,
                                 lineHeight: 1,
                                 flexShrink: 0,
                               }}
@@ -1156,7 +1070,7 @@ export function SkillsConfig({
                             </span>
                           );
                         })()}
-                      </div>
+                      </button>
                     );
                   };
                   return groups.map(
@@ -1185,32 +1099,27 @@ export function SkillsConfig({
                           {activeSkills.map(renderSkillRow)}
                           {dormantSkills.length > 0 && (
                             <>
-                              <div
+                              <button
+                                type="button"
                                 onClick={() =>
                                   setDormantGroupsOpen((current) => ({
                                     ...current,
                                     [grpLabel]: !dormantOpen,
                                   }))
                                 }
+                                className="os-btn os-btn-ghost os-btn-sm"
                                 style={{
-                                  display: "flex",
-                                  alignItems: "center",
+                                  width: "100%",
+                                  justifyContent: "flex-start",
                                   gap: 5,
-                                  padding: "4px 8px 3px",
-                                  fontSize: 10,
-                                  fontWeight: 600,
-                                  color: "var(--text-dim)",
-                                  textTransform: "uppercase",
-                                  letterSpacing: "0.06em",
-                                  cursor: "pointer",
-                                  userSelect: "none",
+                                  padding: "4px 8px",
                                 }}
                               >
-                                <span style={{ fontSize: 8 }}>
+                                <span>
                                   {dormantOpen ? "▾" : "▸"}
                                 </span>
                                 {t("i18n.dormant")} ({dormantSkills.length})
-                              </div>
+                              </button>
                               {dormantOpen && dormantSkills.map(renderSkillRow)}
                             </>
                           )}
@@ -1229,25 +1138,14 @@ export function SkillsConfig({
                 flexShrink: 0,
               }}
             >
-              <div
+              <button
+                type="button"
                 onClick={() => setAddMode(true)}
+                className={`os-btn os-btn-ghost os-btn-sm${addMode ? " is-selected" : ""}`}
                 style={{
-                  display: "flex",
-                  alignItems: "center",
+                  width: "100%",
+                  justifyContent: "flex-start",
                   gap: 6,
-                  padding: "7px 8px",
-                  borderRadius: "var(--radius-control)",
-                  cursor: "pointer",
-                  background: addMode ? "var(--accent-soft)" : "none",
-                  color: addMode ? "var(--accent-text)" : "var(--text-dim)",
-                  fontSize: 12,
-                }}
-                onMouseEnter={(e) => {
-                  if (!addMode)
-                    e.currentTarget.style.background = "var(--bg-hover)";
-                }}
-                onMouseLeave={(e) => {
-                  if (!addMode) e.currentTarget.style.background = "none";
                 }}
               >
                 <svg
@@ -1264,7 +1162,7 @@ export function SkillsConfig({
                   <line x1="5" y1="12" x2="19" y2="12" />
                 </svg>
                  {t("i18n.addSkill")}
-              </div>
+              </button>
             </div>
           </div>
 
@@ -1354,22 +1252,10 @@ export function SkillsConfig({
           <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
             {skills.some((skill) => Boolean(skill.install)) && (
               <button
+                type="button"
                 onClick={() => void checkForUpdates()}
                 disabled={checkingAll || updatingSkill !== null}
-                style={{
-                  padding: "0 12px",
-                  height: 34,
-                  background: "none",
-                  border: "1px solid var(--border)",
-                  borderRadius: "var(--radius-control)",
-                  color: "var(--text-muted)",
-                  cursor:
-                    checkingAll || updatingSkill !== null
-                      ? "not-allowed"
-                      : "pointer",
-                  opacity: checkingAll || updatingSkill !== null ? 0.5 : 1,
-                  fontFamily: "var(--font-mono)", fontSize: 10, fontWeight: 500, letterSpacing: "0.5px", textTransform: "uppercase",
-                }}
+                className="os-btn os-btn-outline os-btn-sm"
               >
                  {checkingAll ? t("i18n.checking") : t("i18n.checkUpdates")}
               </button>
@@ -1392,17 +1278,9 @@ export function SkillsConfig({
             )}
           </div>
           <button
+            type="button"
             onClick={onClose}
-            style={{
-              padding: "0 14px",
-              height: 34,
-              background: "none",
-              border: "1px solid var(--border)",
-              borderRadius: "var(--radius-control)",
-              color: "var(--text-muted)",
-              cursor: "pointer",
-              fontSize: 13,
-            }}
+            className="os-btn os-btn-outline os-btn-sm"
           >
              {t("i18n.close")}
           </button>

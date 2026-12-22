@@ -4,7 +4,7 @@
 .cell .add {
   opacity: 0;
   pointer-events: none;
-  transition: opacity var(--duration-hover) var(--ease-standard);
+  transition: opacity var(--nt-duration-fast) var(--nt-ease-out-cubic);
 }
 
 .cell:hover .add,
@@ -15,8 +15,9 @@
 }
 
 .cell .add:hover {
-  background: var(--accent-soft);
-  border-color: var(--accent);
+  background: var(--nt-hover);
+  border-color: transparent;
+  color: var(--nt-on-hover);
 }
 
 @media (max-width: 640px) {
@@ -28,5 +29,6 @@
 /* Die Zeilen der Tagesuebersicht reagieren auf Hover, ohne ihre Flaeche im
    Ruhezustand zu faerben. */
 .sheetRow:hover {
-  background: var(--bg-hover);
+  background: var(--nt-hover);
+  color: var(--nt-on-hover);
 }

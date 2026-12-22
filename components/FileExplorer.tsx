@@ -511,10 +511,8 @@ function DismissButton({ onClick, title }: { onClick: () => void; title: string 
       onClick={onClick}
       title={title}
       aria-label={title}
-      className="max-sm:min-w-[44px] max-sm:min-h-[44px]"
-      style={{ width: 24, height: 24, padding: 0, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, border: "none", borderRadius: "var(--radius-control)", background: "none", color: "var(--text-dim)", cursor: "pointer" }}
-      onMouseEnter={(event) => { event.currentTarget.style.color = "var(--text-muted)"; event.currentTarget.style.background = "var(--bg-hover)"; }}
-      onMouseLeave={(event) => { event.currentTarget.style.color = "var(--text-dim)"; event.currentTarget.style.background = "none"; }}
+      className="os-btn os-btn-ghost os-btn-icon"
+      style={{ flexShrink: 0 }}
     >
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
         <path d="m6 6 12 12" />
@@ -551,7 +549,6 @@ interface FileMeta {
  * eigener `document`-Listener entfaellt damit.
  */
 function PropertiesDialog({ target, onClose, t }: { target: SelectionEntry; onClose: () => void; t: Translate }) {
-  const isMobile = useIsMobile();
   const [meta, setMeta] = useState<FileMeta | null>(null);
   const [itemCount, setItemCount] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -661,18 +658,8 @@ function PropertiesDialog({ target, onClose, t }: { target: SelectionEntry; onCl
         <div style={{ display: "flex", justifyContent: "flex-end" }}>
           <Pressable
             type="button"
+            className="os-btn os-btn-outline"
             onClick={onClose}
-            style={{
-              height: isMobile ? 44 : 24,
-              padding: "0 10px",
-              border: "1px solid var(--border)",
-              borderRadius: "var(--radius-control)",
-              background: "transparent",
-              color: "var(--text-muted)",
-              cursor: "pointer",
-              fontSize: 12,
-              fontWeight: 500,
-            }}
           >
             {t("files.cancel")}
           </Pressable>
@@ -752,34 +739,14 @@ function EmptyTabView({
           spellCheck={false}
           autoCorrect="off"
           autoCapitalize="off"
-          className={styles.emptyTabInput}
-          style={{
-            flex: 1,
-            minWidth: 0,
-            height: 28,
-            padding: "0 8px",
-            border: "1px solid var(--border)",
-            borderRadius: "var(--radius-control)",
-            background: "var(--tool-bg)",
-            color: "var(--text)",
-            fontFamily: "var(--font-mono)",
-            fontSize: 12,
-          }}
+          className={`${styles.emptyTabInput} os-input`}
+          style={{ flex: 1, minWidth: 0 }}
         />
         <Pressable
           type="submit"
           disabled={!path.trim()}
-          className={styles.emptyTabButton ? `os-btn-primary ${styles.emptyTabButton}` : "os-btn-primary"}
-          style={{
-            height: 28,
-            padding: "0 12px",
-            flexShrink: 0,
-            border: "none",
-            cursor: path.trim() ? "pointer" : "not-allowed",
-            opacity: path.trim() ? 1 : 0.45,
-            fontSize: 12,
-            fontWeight: 500,
-          }}
+          className={`os-btn os-btn-primary ${styles.emptyTabButton}`}
+          style={{ flexShrink: 0 }}
         >
           {t("files.explorerWindowOpenPath")}
         </Pressable>
@@ -1031,7 +998,7 @@ function FileExplorerWindow({
           </span>
           <Pressable
             type="button"
-            className={windowStyles.iconButton}
+            className={`${windowStyles.iconButton} os-btn os-btn-ghost os-btn-icon`}
             onClick={onClose}
             title={t("i18n.close")}
             aria-label={t("i18n.close")}
@@ -1060,7 +1027,7 @@ function FileExplorerWindow({
           </div>
           <button
             type="button"
-            className={windowStyles.newTabButton}
+            className={`${windowStyles.newTabButton} os-btn os-btn-ghost os-btn-icon`}
             onClick={handleNewTab}
             title={t("files.explorerWindowNewTab")}
             aria-label={t("files.explorerWindowNewTab")}
@@ -1076,7 +1043,7 @@ function FileExplorerWindow({
           {!showExplorer && (
             <button
               type="button"
-              className={windowStyles.newTabButton}
+              className={`${windowStyles.newTabButton} os-btn os-btn-ghost os-btn-icon`}
               onClick={() => setActiveTabId(EXPLORER_TAB_ID)}
               title={t("files.explorerWindowBackToTree")}
               aria-label={t("files.explorerWindowBackToTree")}
@@ -1173,13 +1140,11 @@ const TOOLBAR_BUTTON_STYLE: React.CSSProperties = {
   justifyContent: "center",
   width: 22,
   height: 22,
+  minWidth: 0,
+  minHeight: 0,
   padding: 0,
   flexShrink: 0,
-  border: "none",
   borderRadius: "var(--radius-control)",
-  background: "transparent",
-  color: "var(--text-muted)",
-  cursor: "pointer",
 };
 
 /**
@@ -1194,13 +1159,10 @@ const TOOLBAR_BUTTON_STYLE: React.CSSProperties = {
  * und ein schrumpfender Knopf wird unantiklickbar. Der Pfad daneben gibt
  * Fläche ab (`flex: 1`, `minWidth: 0`), nicht die Knöpfe.
  */
-function navButtonStyle(enabled: boolean, touch = false): React.CSSProperties {
+function navButtonStyle(touch = false): React.CSSProperties {
   return {
     ...TOOLBAR_BUTTON_STYLE,
     ...(touch ? { width: 44, height: 44 } : null),
-    color: enabled ? "var(--text-muted)" : "var(--text-dim)",
-    cursor: enabled ? "pointer" : "default",
-    opacity: enabled ? 1 : 0.45,
   };
 }
 
@@ -1256,8 +1218,8 @@ function ExplorerToolbar({
         minHeight: isMobile ? 44 : 32,
         padding: "2px 4px 2px 6px",
         borderRadius: "var(--radius-control)",
-        background: "var(--bg-panel)",
-        boxShadow: "inset 0 0 0 1px var(--border)",
+        background: "var(--nt-surface-container)",
+        boxShadow: "inset 0 0 0 1px var(--nt-outline-variant)",
       }}
     >
       {!draftOpen ? (
@@ -1265,10 +1227,9 @@ function ExplorerToolbar({
           type="button"
           title={t("files.toolbarNewFolder")}
           aria-label={t("files.toolbarNewFolder")}
+          className="os-btn os-btn-ghost"
           style={toolBtn}
           onClick={() => setDraftOpen(true)}
-          onMouseEnter={(event) => { event.currentTarget.style.background = "var(--bg-hover)"; }}
-          onMouseLeave={(event) => { event.currentTarget.style.background = "transparent"; }}
         >
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" />
@@ -1292,19 +1253,8 @@ function ExplorerToolbar({
             placeholder={t("files.newFolderName")}
             onKeyDown={(event) => { if (event.key === "Escape") { event.stopPropagation(); setDraftOpen(false); } }}
             onBlur={() => setDraftOpen(false)}
-            className={styles.newFolderInput}
-            style={{
-              width: 132,
-              height: 24,
-              padding: "0 6px",
-              boxSizing: "border-box",
-              background: "var(--tool-bg)",
-              border: "1px solid var(--border)",
-              borderRadius: "var(--radius-control)",
-              color: "var(--text)",
-              fontFamily: "var(--font-mono)",
-              fontSize: 12,
-            }}
+            className={`${styles.newFolderInput} os-input`}
+            style={{ width: 132, height: 28, padding: "0 8px" }}
           />
         </form>
       )}
@@ -1313,16 +1263,9 @@ function ExplorerToolbar({
         type="button"
         title={t("files.toolbarRefresh")}
         aria-label={t("files.toolbarRefresh")}
-        style={{
-          ...toolBtn,
-          color: refreshDone ? "var(--success)" : "var(--text-muted)",
-          background: refreshDone ? "color-mix(in srgb, var(--success) 18%, transparent)" : "transparent",
-        }}
+        className="os-btn os-btn-ghost"
+        style={toolBtn}
         onClick={onRefresh}
-        onMouseEnter={(event) => { if (!refreshDone) event.currentTarget.style.background = "var(--bg-hover)"; }}
-        onMouseLeave={(event) => {
-          event.currentTarget.style.background = refreshDone ? "color-mix(in srgb, var(--success) 18%, transparent)" : "transparent";
-        }}
       >
         {/* Der Haken ist die Bestaetigung fuer den Refresh. Ohne ihn sieht der
             Nutzer nicht, ob der Klick durch ist — der Baum tauscht sich im
@@ -1344,10 +1287,9 @@ function ExplorerToolbar({
         title={t("files.toolbarUpload")}
         aria-label={t("files.toolbarUpload")}
         disabled={uploadBusy}
-        style={{ ...toolBtn, color: uploadBusy ? "var(--text-dim)" : "var(--text-muted)", cursor: uploadBusy ? "default" : "pointer" }}
+        className="os-btn os-btn-ghost"
+        style={toolBtn}
         onClick={onUpload}
-        onMouseEnter={(event) => { if (!uploadBusy) event.currentTarget.style.background = "var(--bg-hover)"; }}
-        onMouseLeave={(event) => { event.currentTarget.style.background = "transparent"; }}
       >
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M12 16V4" />
@@ -1363,10 +1305,9 @@ function ExplorerToolbar({
           type="button"
           title={t("files.toolbarOpenWindow")}
           aria-label={t("files.toolbarOpenWindow")}
+          className="os-btn os-btn-ghost"
           style={toolBtn}
           onClick={onOpenPopup}
-          onMouseEnter={(event) => { event.currentTarget.style.background = "var(--bg-hover)"; }}
-          onMouseLeave={(event) => { event.currentTarget.style.background = "transparent"; }}
         >
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <rect x="3" y="4" width="18" height="16" rx="2" />
@@ -1378,7 +1319,7 @@ function ExplorerToolbar({
 
       {selection.length > 0 && (
         <>
-          <span aria-hidden="true" style={{ width: 1, height: 14, margin: "0 3px", background: "var(--border)", flexShrink: 0 }} />
+          <span aria-hidden="true" style={{ width: 1, height: 14, margin: "0 3px", background: "var(--nt-outline-variant)", flexShrink: 0 }} />
           <span style={{ fontFamily: "var(--font-mono)", fontSize: 11, letterSpacing: "0.06em", fontWeight: 600, textTransform: "uppercase", color: "var(--text-dim)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
             {t("files.selectionCount", { count: selection.length })}
           </span>
@@ -1387,10 +1328,9 @@ function ExplorerToolbar({
             type="button"
             title={t("files.toolbarCopyTo")}
             aria-label={t("files.toolbarCopyTo")}
+            className="os-btn os-btn-ghost"
             style={toolBtn}
             onClick={onCopyTo}
-            onMouseEnter={(event) => { event.currentTarget.style.background = "var(--bg-hover)"; }}
-            onMouseLeave={(event) => { event.currentTarget.style.background = "transparent"; }}
           >
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <rect x="9" y="3" width="11" height="12" rx="2" />
@@ -1402,10 +1342,9 @@ function ExplorerToolbar({
             type="button"
             title={t("files.toolbarMoveTo")}
             aria-label={t("files.toolbarMoveTo")}
+            className="os-btn os-btn-ghost"
             style={toolBtn}
             onClick={onMoveTo}
-            onMouseEnter={(event) => { event.currentTarget.style.background = "var(--bg-hover)"; }}
-            onMouseLeave={(event) => { event.currentTarget.style.background = "transparent"; }}
           >
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M5 12h13" />
@@ -1419,9 +1358,8 @@ function ExplorerToolbar({
               download
               title={t("files.toolbarDownload")}
               aria-label={t("files.toolbarDownload")}
+              className="os-btn os-btn-ghost"
               style={toolBtn}
-              onMouseEnter={(event) => { event.currentTarget.style.background = "var(--bg-hover)"; }}
-              onMouseLeave={(event) => { event.currentTarget.style.background = "transparent"; }}
             >
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
@@ -1435,10 +1373,9 @@ function ExplorerToolbar({
             type="button"
             title={t("files.toolbarProperties")}
             aria-label={t("files.toolbarProperties")}
+            className="os-btn os-btn-ghost"
             style={toolBtn}
             onClick={onProperties}
-            onMouseEnter={(event) => { event.currentTarget.style.background = "var(--bg-hover)"; }}
-            onMouseLeave={(event) => { event.currentTarget.style.background = "transparent"; }}
           >
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <circle cx="12" cy="12" r="9" />
@@ -1451,10 +1388,9 @@ function ExplorerToolbar({
             type="button"
             title={t("files.clearSelection")}
             aria-label={t("files.clearSelection")}
+            className="os-btn os-btn-ghost"
             style={toolBtn}
             onClick={onClearSelection}
-            onMouseEnter={(event) => { event.currentTarget.style.background = "var(--bg-hover)"; }}
-            onMouseLeave={(event) => { event.currentTarget.style.background = "transparent"; }}
           >
             <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
               <path d="m6 6 12 12" />
@@ -1709,7 +1645,7 @@ function FileTreeLabel({
           <button
             ref={menuButtonRef}
             type="button"
-            className="tree-row-action"
+            className="tree-row-action os-btn os-btn-ghost"
             title={ctx.t("files.rowActions")}
             aria-label={ctx.t("files.rowActions")}
             // Ohne den Halt oeffnet der Klick die Datei bzw. waehlt die Zeile
@@ -1718,10 +1654,8 @@ function FileTreeLabel({
             onMouseDown={(event) => event.preventDefault()}
             style={{
               display: "flex", alignItems: "center", justifyContent: "center",
-              width: 24, height: 24, padding: 0, flexShrink: 0,
-              background: "transparent", border: "none",
-              borderRadius: "var(--radius-control)", color: "var(--text-muted)",
-              cursor: "pointer",
+              width: 24, height: 24, minWidth: 0, minHeight: 0, padding: 0, flexShrink: 0,
+              borderRadius: "var(--radius-control)",
             }}
           >
             <MoreVertical size={13} strokeWidth={2} aria-hidden="true" />
@@ -1820,7 +1754,7 @@ function ExplorerRow({
         // markiert bleiben, wenn der Zeiger sie gerade nicht beruehrt.
         // Noctalia-Selektion ist tonal: --accent-soft plus Kontrollradius.
         background: node.isSelected ? "var(--accent-soft)" : hovered ? "var(--bg-hover)" : "transparent",
-        boxShadow: "inset 0 -1px 0 var(--border)",
+        boxShadow: "inset 0 -1px 0 var(--nt-outline-variant)",
         borderRadius: "var(--radius-control)",
         userSelect: "none",
       }}
@@ -2101,7 +2035,7 @@ function ExplorerTree({
   const renderCursor = useCallback(({ top, left, indent }: CursorProps) => (
     <div style={{ position: "absolute", pointerEvents: "none", top: top - 2, left, right: indent, display: "flex", alignItems: "center", zIndex: 1 }}>
       <span style={{ width: 3, height: 3, borderRadius: "50%", background: "var(--accent)", flexShrink: 0 }} />
-      <span style={{ flex: 1, height: 1, borderRadius: 999, background: "var(--accent)" }} />
+      <span style={{ flex: 1, height: 1, borderRadius: 2, background: "var(--accent)" }} />
     </div>
   ), []);
 
@@ -2126,9 +2060,9 @@ function ExplorerTree({
           height: 20,
           padding: "0 8px",
           borderRadius: "var(--radius-control)",
-          border: "1px solid var(--border)",
-          background: "var(--bg-panel)",
-          color: "var(--text)",
+          border: "1px solid var(--nt-outline-variant)",
+          background: "var(--nt-surface-container)",
+          color: "var(--nt-on-surface)",
           fontFamily: "var(--font-mono)",
           fontSize: 11,
           fontWeight: 500,
@@ -2267,9 +2201,8 @@ function Breadcrumb({
         disabled={!canGoBack}
         title={t("files.navBack")}
         aria-label={t("files.navBack")}
-        style={navButtonStyle(canGoBack, isMobile)}
-        onMouseEnter={(event) => { if (canGoBack) event.currentTarget.style.background = "var(--bg-hover)"; }}
-        onMouseLeave={(event) => { event.currentTarget.style.background = "transparent"; }}
+        className="os-btn os-btn-ghost"
+        style={navButtonStyle(isMobile)}
       >
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M19 12H5" />
@@ -2282,9 +2215,8 @@ function Breadcrumb({
         disabled={!canGoForward}
         title={t("files.navForward")}
         aria-label={t("files.navForward")}
-        style={navButtonStyle(canGoForward, isMobile)}
-        onMouseEnter={(event) => { if (canGoForward) event.currentTarget.style.background = "var(--bg-hover)"; }}
-        onMouseLeave={(event) => { event.currentTarget.style.background = "transparent"; }}
+        className="os-btn os-btn-ghost"
+        style={navButtonStyle(isMobile)}
       >
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="M5 12h14" />
@@ -2297,9 +2229,8 @@ function Breadcrumb({
         disabled={atHome}
         title={`${t("files.navHome")} (${homeDir})`}
         aria-label={`${t("files.navHome")} ${homeDir}`}
-        style={navButtonStyle(!atHome, isMobile)}
-        onMouseEnter={(event) => { if (!atHome) event.currentTarget.style.background = "var(--bg-hover)"; }}
-        onMouseLeave={(event) => { event.currentTarget.style.background = "transparent"; }}
+        className="os-btn os-btn-ghost"
+        style={navButtonStyle(isMobile)}
       >
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" />
@@ -2312,9 +2243,8 @@ function Breadcrumb({
         disabled={!canGoUp}
         title={t("files.navUp")}
         aria-label={t("files.navUp")}
-        style={navButtonStyle(canGoUp, isMobile)}
-        onMouseEnter={(event) => { if (canGoUp) event.currentTarget.style.background = "var(--bg-hover)"; }}
-        onMouseLeave={(event) => { event.currentTarget.style.background = "transparent"; }}
+        className="os-btn os-btn-ghost"
+        style={navButtonStyle(isMobile)}
       >
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <path d="m18 15-6-6-6 6" />
@@ -2340,26 +2270,22 @@ function Breadcrumb({
               {navigable ? (
                 <Pressable
                   type="button"
+                  className="os-btn os-btn-ghost"
                   onClick={() => onNavigate(segment.fullPath)}
                   title={segment.fullPath}
                   style={{
                     padding: "1px 5px",
-                    background: "transparent",
-                    border: "none",
-                    borderRadius: "var(--radius-control)",
-                    color: isLast ? "var(--text)" : "var(--text-muted)",
+                    minHeight: 0,
+                    minWidth: 0,
                     fontWeight: isLast ? 500 : 400,
                     fontSize: 12,
                     fontFamily: "var(--font-mono)",
-                    cursor: "pointer",
                     maxWidth: 180,
                     overflow: "hidden",
                     textOverflow: "ellipsis",
                     whiteSpace: "nowrap",
                     ...(isMobile ? { minHeight: 44, display: "inline-flex", alignItems: "center" } : null),
                   }}
-                  onMouseEnter={(event) => { event.currentTarget.style.background = "var(--bg-hover)"; }}
-                  onMouseLeave={(event) => { event.currentTarget.style.background = "transparent"; }}
                 >
                   <span style={{ minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                     {segment.name}
@@ -2371,7 +2297,7 @@ function Breadcrumb({
                   aria-disabled={!isLast ? true : undefined}
                   style={{
                     padding: "1px 5px",
-                    color: isLast ? "var(--text)" : "var(--text-dim)",
+                    color: isLast ? "var(--nt-on-surface)" : "var(--nt-on-surface-variant)",
                     fontWeight: isLast ? 500 : 400,
                     fontSize: 12,
                     fontFamily: "var(--font-mono)",
@@ -2427,7 +2353,7 @@ function ChangeRow({
         minHeight: 26,
         cursor: "pointer",
         background: hovered ? "var(--bg-hover)" : "transparent",
-        boxShadow: "inset 0 -1px 0 var(--border)",
+        boxShadow: "inset 0 -1px 0 var(--nt-outline-variant)",
         borderRadius: "var(--radius-control)",
         userSelect: "none",
       }}
@@ -3441,7 +3367,7 @@ export const FileExplorer = forwardRef<FileExplorerHandle, Props>(function FileE
               {uploadPhase === "uploading" && <span className="os-num" style={{ fontSize: 11 }}>{uploadProgress}%</span>}
             </div>
             {uploadPhase === "uploading" && (
-              <div style={{ height: 2, marginTop: 4, overflow: "hidden", borderRadius: 999, background: "var(--border)" }}>
+              <div style={{ height: 2, marginTop: 4, overflow: "hidden", borderRadius: 2, background: "var(--nt-outline-variant)" }}>
                 {/* `scaleX` statt `width`: der Fortschritt ist ein Zustand, kein
                     Layout. Die Spur ist immer 100 % breit und schneidet den
                     Balken; die angezeigte Prozentzahl bleibt dieselbe. */}
@@ -3452,7 +3378,7 @@ export const FileExplorer = forwardRef<FileExplorerHandle, Props>(function FileE
         )}
 
         {pendingConflict && (
-          <div role="alert" style={{ padding: 8, border: "1px solid color-mix(in srgb, var(--warning) 35%, var(--border))", borderRadius: "var(--radius-control)", background: "var(--bg-subtle)" }}>
+          <div role="alert" style={{ padding: 8, border: "1px solid color-mix(in srgb, var(--warning) 35%, var(--nt-outline-variant))", borderRadius: "var(--radius-control)", background: "var(--nt-surface-container-low)" }}>
             <div style={{ fontSize: 11, color: "var(--text)", lineHeight: 1.35, overflowWrap: "anywhere" }}>
               {t("files.conflictSummary", { count: pendingConflict.conflicts.length, countSuffix: pendingConflict.conflicts.length === 1 ? "" : "s", files: pendingConflict.conflicts.join(", ") })}
             </div>
@@ -3462,13 +3388,13 @@ export const FileExplorer = forwardRef<FileExplorerHandle, Props>(function FileE
               </div>
             )}
             <div style={{ display: "flex", flexWrap: "wrap", gap: 5, marginTop: 7 }}>
-              <button type="button" className="max-sm:min-h-[44px]" onClick={() => void performUpload(pendingConflict.directory, pendingConflict.files, "overwrite")} style={{ height: 22, padding: "0 7px", border: "1px solid var(--border)", borderColor: "var(--danger)", borderRadius: "var(--radius-control)", background: "transparent", color: "var(--danger)", cursor: "pointer", fontSize: 11 }}>
+              <button type="button" className="os-btn os-btn-destructive os-btn-sm max-sm:min-h-[44px]" onClick={() => void performUpload(pendingConflict.directory, pendingConflict.files, "overwrite")}>
                 {t("files.replace")}
               </button>
-              <button type="button" className="max-sm:min-h-[44px]" onClick={() => void performUpload(pendingConflict.directory, pendingConflict.files, "skip")} style={{ height: 22, padding: "0 7px", border: "1px solid var(--border)", borderRadius: "var(--radius-control)", background: "var(--bg-panel)", color: "var(--text)", cursor: "pointer", fontSize: 11 }}>
+              <button type="button" className="os-btn os-btn-outline os-btn-sm max-sm:min-h-[44px]" onClick={() => void performUpload(pendingConflict.directory, pendingConflict.files, "skip")}>
                 {t("files.skipExisting")}
               </button>
-              <button type="button" className="max-sm:min-h-[44px]" onClick={() => setPendingConflict(null)} style={{ height: 22, padding: "0 7px", border: "none", borderRadius: "var(--radius-control)", background: "transparent", color: "var(--text-muted)", cursor: "pointer", fontSize: 11 }}>
+              <button type="button" className="os-btn os-btn-ghost os-btn-sm max-sm:min-h-[44px]" onClick={() => setPendingConflict(null)}>
                 {t("files.cancel")}
               </button>
             </div>
@@ -3520,8 +3446,8 @@ export const FileExplorer = forwardRef<FileExplorerHandle, Props>(function FileE
                   onClick={addUploadedFilesToChat}
                   title={uploadSummary.uploaded.length === 1 ? t("files.addUploadedFile") : t("files.addAllUploadedFiles")}
                   aria-label={uploadSummary.uploaded.length === 1 ? t("files.addUploadedFile") : t("files.addAllUploadedFiles")}
-                  className="max-sm:min-h-[44px]"
-                  style={{ height: 22, padding: "0 7px", display: "flex", alignItems: "center", justifyContent: "center", gap: 4, flexShrink: 0, border: "1px solid var(--border)", borderRadius: "var(--radius-control)", background: "var(--bg-panel)", color: "var(--text)", cursor: "pointer", fontSize: 12, fontWeight: 500, whiteSpace: "nowrap" }}
+                  className="os-btn os-btn-outline os-btn-sm max-sm:min-h-[44px]"
+                  style={{ flexShrink: 0 }}
                 >
                   <MentionIcon />
                   {t("files.mention")}

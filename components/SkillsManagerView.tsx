@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Skeleton } from "@/components/motion/Skeleton";
 import { Dialog, DialogContent } from "@/components/ui/dialog";
 import { useI18n } from "@/hooks/useI18n";
@@ -218,28 +218,18 @@ export function SkillsManagerView({
       <button
         key={skill.name}
         type="button"
+        aria-pressed={active}
         onClick={() => selectSkill(skill.name)}
         title={skill.diagnostics.map((diagnostic) => diagnostic.message).join("\n") || undefined}
+        className={`os-btn os-btn-tab${active ? " is-selected" : ""}`}
         style={{
-          display: "flex",
           alignItems: "flex-start",
+          justifyContent: "flex-start",
           gap: 8,
           width: "100%",
           minHeight: isMobile ? 44 : undefined,
           padding: "9px 8px 9px 10px",
-          borderRadius: "var(--radius-control)",
-          border: "none",
           textAlign: "left",
-          cursor: "pointer",
-          background: active ? "var(--accent-soft)" : "none",
-          color: "var(--text)",
-          fontFamily: "inherit",
-        }}
-        onMouseEnter={(event) => {
-          if (!active) event.currentTarget.style.background = "var(--bg-hover)";
-        }}
-        onMouseLeave={(event) => {
-          if (!active) event.currentTarget.style.background = "none";
         }}
       >
         <span
@@ -250,7 +240,7 @@ export function SkillsManagerView({
             width: 6,
             height: 6,
             borderRadius: "50%",
-            background: badge > 0 ? "var(--warning)" : "var(--accent)",
+            background: badge > 0 ? "var(--warning)" : "var(--nt-primary)",
           }}
         />
         <span style={{ minWidth: 0, flex: 1 }}>
@@ -259,9 +249,6 @@ export function SkillsManagerView({
               display: "flex",
               alignItems: "center",
               gap: 5,
-              fontSize: 13,
-              fontWeight: 500,
-              fontFamily: "var(--font-mono)",
               overflow: "hidden",
               textOverflow: "ellipsis",
               whiteSpace: "nowrap",
@@ -271,7 +258,7 @@ export function SkillsManagerView({
             {badge > 0 && (
               <span
                 aria-label={`${t("skills.problem")}: ${badge}`}
-                style={{ color: "var(--warning)", fontSize: 11, flexShrink: 0 }}
+                style={{ color: active ? "var(--nt-on-primary)" : "var(--warning)", flexShrink: 0 }}
               >
                 ⚠
               </span>
@@ -280,9 +267,8 @@ export function SkillsManagerView({
           <span
             style={{
               marginTop: 2,
-              fontSize: 12,
               lineHeight: 1.45,
-              color: "var(--text-muted)",
+              color: active ? "var(--nt-on-primary)" : "var(--nt-on-surface-variant)",
               overflow: "hidden",
               display: "-webkit-box",
               WebkitLineClamp: 2,
@@ -298,21 +284,17 @@ export function SkillsManagerView({
               flexWrap: "wrap",
               gap: 4,
               marginTop: 5,
-              fontFamily: "var(--font-mono)",
-              fontSize: 11,
               lineHeight: 1.35,
-              letterSpacing: "0.4px",
-              textTransform: "uppercase",
-              color: "var(--text-muted)",
+              color: active ? "var(--nt-on-primary)" : "var(--nt-on-surface-variant)",
             }}
           >
             <span
               style={{
                 padding: "1px 5px",
-                border: skill.source === "native:user" ? "1px solid color-mix(in srgb, var(--accent) 40%, transparent)" : "1px solid var(--border)",
-                borderRadius: "var(--radius-control)",
-                background: skill.source === "native:user" ? "var(--chip-accent-bg)" : "var(--bg-subtle)",
-                color: skill.source === "native:user" ? "var(--chip-accent-ink)" : "var(--text-muted)",
+                border: "1px solid var(--nt-outline-variant)",
+                borderRadius: "var(--nt-radius-sm)",
+                background: skill.source === "native:user" ? "var(--nt-secondary-container)" : "var(--nt-surface-container)",
+                color: skill.source === "native:user" ? "var(--nt-on-secondary-container)" : "var(--nt-on-surface-variant)",
               }}
             >
               {skill.source === "native:user" ? "user" : "custom"}
@@ -365,17 +347,7 @@ export function SkillsManagerView({
             onClick={() => setDetailKey((key) => key + 1)}
             title={dirty ? t("skills.dirty") : t("skills.reload")}
             aria-label={t("skills.reload")}
-            style={{
-              width: isMobile ? 44 : 30,
-              height: isMobile ? 44 : 30,
-              fontFamily: "var(--font-mono)",
-              borderRadius: "var(--radius-control)",
-              border: "1px solid var(--border)",
-              background: "var(--bg-panel)",
-              color: "var(--text-muted)",
-              cursor: "pointer",
-              fontSize: 14,
-            }}
+            className="os-btn os-btn-outline os-btn-icon"
           >
             ↻
           </button>
@@ -384,17 +356,7 @@ export function SkillsManagerView({
             onClick={() => onNewSkill(newSkillPrompt)}
             disabled={!data || !canStartChat}
             title={canStartChat ? t("skills.new") : t("skills.needProject")}
-            style={{
-              minHeight: isMobile ? 44 : 32,
-              padding: "0 14px",
-              borderRadius: "var(--radius-control)",
-              border: canStartChat ? "1px solid transparent" : "1px solid var(--border)",
-              background: canStartChat ? "var(--plate)" : "none",
-              color: canStartChat ? "var(--plate-ink)" : "var(--text-dim)",
-              cursor: canStartChat ? "pointer" : "not-allowed",
-              fontSize: 12.5,
-              fontWeight: 500,
-            }}
+            className="os-btn os-btn-primary"
           >
             + {t("skills.new")}
           </button>
@@ -463,12 +425,8 @@ export function SkillsManagerView({
                 <button
                   type="button"
                   onClick={() => void loadList()}
-                  style={{
-                    ...smallButton,
-                    alignSelf: "flex-start",
-                    minHeight: isMobile ? 44 : undefined,
-                    color: "var(--text)",
-                  }}
+                  className="os-btn os-btn-outline os-btn-sm"
+                  style={{ alignSelf: "flex-start" }}
                 >
                   {t("skills.reload")}
                 </button>
@@ -494,7 +452,7 @@ export function SkillsManagerView({
                 gap: 10,
                 marginBottom: 14,
                 padding: "10px 12px",
-                borderRadius: "var(--radius-control)",
+                borderRadius: "var(--nt-radius-md)",
                 border: "1px solid color-mix(in srgb, var(--warning) 50%, var(--border))",
                 background: "color-mix(in srgb, var(--warning) 8%, var(--bg-panel))",
                 fontSize: 12.5,
@@ -502,10 +460,10 @@ export function SkillsManagerView({
               }}
             >
               <span style={{ flex: 1 }}>{t("skills.discardSwitch")}</span>
-              <button type="button" onClick={confirmSwitch} style={{ ...smallButton, minHeight: isMobile ? 44 : undefined }}>
+              <button type="button" onClick={confirmSwitch} className="os-btn os-btn-primary os-btn-sm">
                 {t("skills.switchConfirm")}
               </button>
-              <button type="button" onClick={() => setPendingName(null)} style={{ ...smallButton, minHeight: isMobile ? 44 : undefined }}>
+              <button type="button" onClick={() => setPendingName(null)} className="os-btn os-btn-outline os-btn-sm">
                 {t("common.cancel")}
               </button>
             </div>
@@ -544,7 +502,7 @@ export function SkillsManagerView({
               <button
                 type="button"
                 onClick={() => void loadList()}
-                style={{ ...primaryButton, minHeight: isMobile ? 44 : undefined }}
+                className="os-btn os-btn-primary"
               >
                 {t("skills.reload")}
               </button>
@@ -573,17 +531,7 @@ export function SkillsManagerView({
                 onClick={() => onNewSkill(newSkillPrompt)}
                 disabled={!data || !canStartChat}
                 title={canStartChat ? t("skills.new") : t("skills.needProject")}
-                style={{
-                  minHeight: isMobile ? 44 : 36,
-                  padding: "0 16px",
-                  borderRadius: "var(--radius-control)",
-                  border: "1px solid transparent",
-                  background: canStartChat ? "var(--plate)" : "var(--bg-subtle)",
-                  color: canStartChat ? "var(--plate-ink)" : "var(--text-dim)",
-                  cursor: canStartChat ? "pointer" : "not-allowed",
-                  fontSize: 13,
-                  fontWeight: 500,
-                }}
+                className="os-btn os-btn-primary"
               >
                 + {t("skills.new")}
               </button>
@@ -611,7 +559,7 @@ export function SkillsManagerView({
               <button
                 type="button"
                 onClick={() => setDetailKey((key) => key + 1)}
-                style={{ ...smallButton, minHeight: isMobile ? 44 : undefined, color: "var(--text)" }}
+                className="os-btn os-btn-outline os-btn-sm"
               >
                 {t("skills.reload")}
               </button>
@@ -667,15 +615,7 @@ export function SkillsManagerView({
                     onClick={() => onEditWithAi(buildSkillEditPrompt(locale, detail.skill.filePath))}
                     disabled={!canStartChat}
                     title={canStartChat ? t("skills.editWithAi") : t("skills.needProject")}
-                    style={{
-                      ...smallButton,
-                      minHeight: isMobile ? 44 : undefined,
-                      color: canStartChat ? "var(--text)" : "var(--text-dim)",
-                      textDecoration: canStartChat ? "underline" : "none",
-                      textUnderlineOffset: 3,
-                      textDecorationColor: "var(--border-strong)",
-                      cursor: canStartChat ? "pointer" : "not-allowed",
-                    }}
+                    className="os-btn os-btn-ghost os-btn-sm"
                   >
                     {t("skills.editWithAi")}
                   </button>
@@ -685,12 +625,7 @@ export function SkillsManagerView({
                       setDeleteError(null);
                       setDeleteOpen(true);
                     }}
-                    style={{
-                      ...smallButton,
-                      minHeight: isMobile ? 44 : undefined,
-                      color: "var(--danger)",
-                      borderColor: "color-mix(in srgb, var(--danger) 40%, var(--border))",
-                    }}
+                    className="os-btn os-btn-destructive os-btn-sm"
                   >
                     {t("skills.delete")}
                   </button>
@@ -702,7 +637,7 @@ export function SkillsManagerView({
                   role="status"
                   style={{
                     padding: "10px 12px",
-                    borderRadius: "var(--radius-control)",
+                    borderRadius: "var(--nt-radius-md)",
                     border: "1px solid color-mix(in srgb, var(--warning) 45%, var(--border))",
                     background: "color-mix(in srgb, var(--warning) 8%, var(--bg-panel))",
                     fontSize: 12.5,
@@ -726,15 +661,9 @@ export function SkillsManagerView({
                 }}
                 spellCheck={false}
                 aria-label="SKILL.md"
+                className="os-input"
                 style={{
-                  width: "100%",
                   minHeight: isMobile ? 280 : 420,
-                  resize: "vertical",
-                  padding: 12,
-                  borderRadius: "var(--radius-control)",
-                  border: "1px solid var(--border)",
-                  background: "var(--bg-panel)",
-                  color: "var(--text)",
                   fontFamily: "var(--font-mono)",
                   fontSize: 12.5,
                   lineHeight: 1.6,
@@ -750,7 +679,7 @@ export function SkillsManagerView({
                     flexWrap: "wrap",
                     gap: 6,
                     padding: "9px 12px",
-                    borderRadius: "var(--radius-control)",
+                    borderRadius: "var(--nt-radius-md)",
                     border: "1px solid color-mix(in srgb, var(--danger) 40%, var(--border))",
                     background: "color-mix(in srgb, var(--danger) 8%, var(--bg-panel))",
                     fontSize: 12.5,
@@ -763,7 +692,7 @@ export function SkillsManagerView({
                     <button
                       type="button"
                       onClick={() => setDetailKey((key) => key + 1)}
-                      style={{ ...linkButton, minHeight: isMobile ? 44 : undefined }}
+                      className="os-btn os-btn-ghost os-btn-sm"
                     >
                       {t("skills.reload")}
                     </button>
@@ -786,12 +715,7 @@ export function SkillsManagerView({
                   type="button"
                   onClick={() => void save()}
                   disabled={!dirty || saving}
-                  style={{
-                    ...primaryButton,
-                    minHeight: isMobile ? 44 : undefined,
-                    opacity: !dirty || saving ? 0.5 : 1,
-                    cursor: !dirty || saving ? "not-allowed" : "pointer",
-                  }}
+                  className="os-btn os-btn-primary"
                 >
                   {saving ? t("skills.saving") : t("skills.save")}
                 </button>
@@ -803,12 +727,7 @@ export function SkillsManagerView({
                     setSavedNotice(false);
                   }}
                   disabled={!dirty || saving}
-                  style={{
-                    ...smallButton,
-                    minHeight: isMobile ? 44 : undefined,
-                    opacity: !dirty || saving ? 0.5 : 1,
-                    cursor: !dirty || saving ? "not-allowed" : "pointer",
-                  }}
+                  className="os-btn os-btn-outline"
                 >
                   {t("skills.discard")}
                 </button>
@@ -875,7 +794,7 @@ export function SkillsManagerView({
                 autoFocus
                 onClick={() => setDeleteOpen(false)}
                 disabled={deleting}
-                style={{ ...smallButton, minHeight: isMobile ? 44 : undefined }}
+                className="os-btn os-btn-outline"
               >
                 {t("common.cancel")}
               </button>
@@ -883,17 +802,7 @@ export function SkillsManagerView({
                 type="button"
                 onClick={() => void confirmDelete()}
                 disabled={deleting}
-                style={{
-                  minHeight: isMobile ? 44 : 32,
-                  padding: "0 14px",
-                  borderRadius: "var(--radius-control)",
-                  border: "1px solid color-mix(in srgb, var(--danger) 45%, transparent)",
-                  background: "color-mix(in srgb, var(--danger) 12%, transparent)",
-                  color: "var(--danger)",
-                  cursor: deleting ? "wait" : "pointer",
-                  fontSize: 12.5,
-                  fontWeight: 500,
-                }}
+                className="os-btn os-btn-destructive"
               >
                 {deleting ? t("skills.deleting") : t("skills.delete")}
               </button>
@@ -904,42 +813,3 @@ export function SkillsManagerView({
     </div>
   );
 }
-
-const smallButton: CSSProperties = {
-  height: 30,
-  padding: "0 12px",
-  borderRadius: "var(--radius-control)",
-  border: "1px solid var(--border)",
-  background: "var(--bg-panel)",
-  color: "var(--text-muted)",
-  cursor: "pointer",
-  fontSize: 12,
-};
-
-/** Die Primaerplatte: Noctalia-Akzentfläche, helle Schrift, Kontrollradius. */
-const primaryButton: CSSProperties = {
-  height: 32,
-  padding: "0 16px",
-  borderRadius: "var(--radius-control)",
-  border: "1px solid transparent",
-  background: "var(--plate)",
-  color: "var(--plate-ink)",
-  cursor: "pointer",
-  fontSize: 12.5,
-  fontWeight: 500,
-};
-
-const linkButton: CSSProperties = {
-  display: "inline-flex",
-  alignItems: "center",
-  padding: 0,
-  border: "none",
-  background: "none",
-  color: "var(--text)",
-  cursor: "pointer",
-  fontFamily: "inherit",
-  fontSize: 12,
-  textDecoration: "underline",
-  textUnderlineOffset: 3,
-  textDecorationColor: "var(--border-strong)",
-};

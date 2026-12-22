@@ -126,19 +126,6 @@ function absoluteTime(ms: number): string {
   return `${pad(date.getDate())}.${pad(date.getMonth() + 1)}.${date.getFullYear()} ${pad(date.getHours())}:${pad(date.getMinutes())}`;
 }
 
-const inputStyle = {
-  width: "100%",
-  minWidth: 0,
-  padding: "8px 10px",
-  fontSize: 12.5,
-  fontFamily: "var(--font-body, inherit)",
-  color: "var(--text)",
-  background: "var(--bg)",
-  border: "1px solid var(--border-strong)",
-  borderRadius: "var(--radius-control)",
-  boxSizing: "border-box" as const,
-};
-
 const labelStyle = {
   display: "block",
   fontSize: 11,
@@ -149,71 +136,6 @@ const labelStyle = {
   color: "var(--text-muted)",
   marginBottom: 5,
 };
-
-/** Ein Handlungsknopf der Zeile oder des Dialogs: Haarlinie, Inter 500. */
-const ghostButton = {
-  display: "inline-flex",
-  alignItems: "center",
-  justifyContent: "center",
-  gap: 6,
-  height: 32,
-  padding: "0 12px",
-  fontSize: 12.5,
-  fontWeight: 500,
-  fontFamily: "var(--font-body, inherit)",
-  cursor: "pointer",
-  border: "1px solid var(--border-strong)",
-  background: "var(--bg-panel)",
-  color: "var(--text)",
-  borderRadius: "var(--radius-control)",
-  whiteSpace: "nowrap" as const,
-} as const;
-
-/** Der Primaerknopf: Akzentplatte mit Tastenkontrast, Kontrollradius. */
-const primaryPlate = {
-  display: "inline-flex",
-  alignItems: "center",
-  justifyContent: "center",
-  gap: 6,
-  height: 34,
-  padding: "0 14px",
-  fontSize: 12.5,
-  fontWeight: 600,
-  fontFamily: "var(--font-body, inherit)",
-  cursor: "pointer",
-  border: "1px solid var(--plate)",
-  background: "var(--plate)",
-  color: "var(--plate-ink)",
-  borderRadius: "var(--radius-control)",
-  whiteSpace: "nowrap" as const,
-} as const;
-
-/** Loeschen ist eine Fehlerflaeche (12 % Rot + Haarlinie), keine rote Platte. */
-const dangerPlate = {
-  ...ghostButton,
-  color: "var(--danger)",
-  border: "1px solid color-mix(in srgb, var(--danger) 45%, transparent)",
-  background: "color-mix(in srgb, var(--danger) 12%, transparent)",
-} as const;
-
-/** Ein Eintrag im Kebab-Menue der Aufgabenkarte. */
-const menuItemStyle = {
-  display: "flex",
-  alignItems: "center",
-  width: "100%",
-  height: 34,
-  padding: "0 8px",
-  border: "none",
-  background: "none",
-  color: "var(--text)",
-  fontFamily: "var(--font-body, inherit)",
-  fontSize: 12.5,
-  fontWeight: 500,
-  textAlign: "left" as const,
-  cursor: "pointer",
-  borderRadius: "var(--radius-control)",
-  whiteSpace: "nowrap" as const,
-} as const;
 
 export function ScheduledTasksView({ onOpenSession }: {
   /**
@@ -364,11 +286,8 @@ export function ScheduledTasksView({ onOpenSession }: {
         <button
           type="button"
           onClick={() => { setActionError(null); setDialog({ mode: "create" }); }}
-          className="max-sm:min-h-[44px]"
-          style={{
-            marginLeft: "auto",
-            ...primaryPlate,
-          }}
+          className="os-btn os-btn-primary"
+          style={{ marginLeft: "auto" }}
         >
           <Plus size={14} strokeWidth={2.5} aria-hidden="true" />
           {t("scheduled.newTask")}
@@ -390,8 +309,7 @@ export function ScheduledTasksView({ onOpenSession }: {
             <button
               type="button"
               onClick={() => void reload()}
-              className="max-sm:min-h-[44px]"
-              style={ghostButton}
+              className="os-btn os-btn-outline os-btn-sm"
             >
               {t("scheduled.retry")}
             </button>
@@ -526,7 +444,7 @@ function TaskRow({ task, nowMs, onToggle, onEdit, onRunNow, onDelete, running, r
           gap: 10,
           minWidth: 0,
           padding: "14px 16px 12px",
-          background: task.enabled ? "var(--bg-panel)" : "var(--bg-hover)",
+          background: task.enabled ? "var(--bg-panel)" : "var(--nt-surface-container)",
           borderStyle: task.enabled ? "solid" : "dashed",
         }}
       >
@@ -542,9 +460,9 @@ function TaskRow({ task, nowMs, onToggle, onEdit, onRunNow, onDelete, running, r
                 fontWeight: 500,
                 textTransform: "uppercase",
                 letterSpacing: "0.06em",
-                color: "var(--text-muted)",
-                border: "1px solid var(--border-strong)",
-                borderRadius: 999,
+                color: "var(--nt-on-surface-variant)",
+                border: "1px solid var(--nt-outline-variant)",
+                borderRadius: "var(--nt-radius-sm)",
                 padding: "2px 8px",
               }}
             >
@@ -594,55 +512,24 @@ function TaskRow({ task, nowMs, onToggle, onEdit, onRunNow, onDelete, running, r
         </div>
 
         <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap", marginTop: 2 }}>
-          {/* Der Schalter: Pill, Mono-Label, Akzent nur im aktiven Zustand. */}
+          {/* Der Schalter: Noctalia-Track (40×24) mit Mono-Label im selben Knopf. */}
           <button
             type="button"
             role="switch"
             aria-checked={task.enabled}
             aria-label={`${t("scheduled.enabled")}: ${task.name}`}
             onClick={onToggle}
-            className="max-sm:min-h-[44px]"
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 8,
-              height: 30,
-              padding: "0 10px",
-              fontSize: 11,
-              fontWeight: 500,
-              fontFamily: "var(--font-mono)",
-              letterSpacing: "0.06em",
-              textTransform: "uppercase",
-              cursor: "pointer",
-              border: `1px solid ${task.enabled ? "var(--accent)" : "var(--border-strong)"}`,
-              background: task.enabled ? "var(--accent-soft)" : "var(--bg-panel)",
-              color: task.enabled ? "var(--accent-text)" : "var(--text-muted)",
-              borderRadius: 999,
-              whiteSpace: "nowrap",
-            }}
+            className="os-btn os-btn-ghost os-btn-sm"
           >
             <span
+              className="os-toggle"
               aria-hidden="true"
-              style={{
-                position: "relative",
-                width: 28,
-                height: 16,
-                borderRadius: 999,
-                background: task.enabled ? "var(--accent)" : "var(--border-strong)",
-                flexShrink: 0,
-              }}
+              aria-pressed={task.enabled}
+              style={{ width: 40, height: 24 }}
             >
               <span
-                style={{
-                  position: "absolute",
-                  top: 2,
-                  left: 2,
-                  width: 12,
-                  height: 12,
-                  borderRadius: "50%",
-                  background: "var(--bg-panel)",
-                  transform: task.enabled ? "translateX(12px)" : "none",
-                }}
+                className="os-toggle-thumb"
+                style={{ transform: task.enabled ? "translateX(16px)" : "none" }}
               />
             </span>
             {task.enabled ? t("scheduled.enabled") : t("scheduled.enable")}
@@ -651,8 +538,7 @@ function TaskRow({ task, nowMs, onToggle, onEdit, onRunNow, onDelete, running, r
           <button
             type="button"
             onClick={onEdit}
-            className="max-sm:min-h-[44px]"
-            style={ghostButton}
+            className="os-btn os-btn-outline os-btn-sm"
           >
             {t("scheduled.edit")}
           </button>
@@ -664,13 +550,7 @@ function TaskRow({ task, nowMs, onToggle, onEdit, onRunNow, onDelete, running, r
             onClick={onRunNow}
             disabled={running}
             aria-busy={running}
-            className="max-sm:min-h-[44px]"
-            style={{
-              ...ghostButton,
-              cursor: running ? "default" : "pointer",
-              color: running ? "var(--text-dim)" : "var(--text)",
-              opacity: running ? 0.7 : 1,
-            }}
+            className="os-btn os-btn-outline os-btn-sm"
           >
             {running ? <span aria-hidden="true" className="os-live-dot" /> : null}
             {running ? t("scheduled.running") : t("scheduled.runNow")}
@@ -684,20 +564,7 @@ function TaskRow({ task, nowMs, onToggle, onEdit, onRunNow, onDelete, running, r
               aria-label={t("files.contextLabel", { name: task.name })}
               title={t("files.contextLabel", { name: task.name })}
               onClick={() => { setConfirmingDelete(false); setMenuOpen((open) => !open); }}
-              className="max-sm:min-h-[44px] max-sm:min-w-[44px]"
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                justifyContent: "center",
-                width: 32,
-                height: 32,
-                padding: 0,
-                cursor: "pointer",
-                border: "1px solid var(--border-strong)",
-                background: "var(--bg-panel)",
-                color: "var(--text-muted)",
-                borderRadius: "var(--radius-control)",
-              }}
+              className="os-btn os-btn-ghost os-btn-icon"
             >
               <MoreVertical size={15} strokeWidth={2} aria-hidden="true" />
             </button>
@@ -718,7 +585,7 @@ function TaskRow({ task, nowMs, onToggle, onEdit, onRunNow, onDelete, running, r
                   padding: 6,
                   background: "var(--bg-panel)",
                   border: "1px solid var(--border-strong)",
-                  borderRadius: "var(--radius-control)",
+                  borderRadius: "var(--nt-radius-md)",
                   boxShadow: "var(--shadow-2)",
                 }}
               >
@@ -732,8 +599,7 @@ function TaskRow({ task, nowMs, onToggle, onEdit, onRunNow, onDelete, running, r
                         type="button"
                         role="menuitem"
                         onClick={() => { setConfirmingDelete(false); setMenuOpen(false); }}
-                        className="max-sm:min-h-[44px]"
-                        style={{ ...ghostButton, height: 30, padding: "0 10px", fontSize: 11.5 }}
+                        className="os-btn os-btn-outline os-btn-sm"
                       >
                         {t("scheduled.cancel")}
                       </button>
@@ -741,8 +607,7 @@ function TaskRow({ task, nowMs, onToggle, onEdit, onRunNow, onDelete, running, r
                         type="button"
                         role="menuitem"
                         onClick={() => { setMenuOpen(false); setConfirmingDelete(false); onDelete(); }}
-                        className="max-sm:min-h-[44px]"
-                        style={{ ...dangerPlate, height: 30, padding: "0 10px", fontSize: 11.5 }}
+                        className="os-btn os-btn-destructive os-btn-sm"
                       >
                         {t("scheduled.deleteTask")}
                       </button>
@@ -755,8 +620,8 @@ function TaskRow({ task, nowMs, onToggle, onEdit, onRunNow, onDelete, running, r
                         type="button"
                         role="menuitem"
                         onClick={() => { setMenuOpen(false); onOpenSession(task.lastRunSessionId!); }}
-                        className="max-sm:min-h-[44px]"
-                        style={menuItemStyle}
+                        className="os-btn os-btn-ghost os-btn-sm"
+                        style={{ width: "100%", justifyContent: "flex-start" }}
                       >
                         {t("scheduled.openLastRun")}
                       </button>
@@ -765,8 +630,8 @@ function TaskRow({ task, nowMs, onToggle, onEdit, onRunNow, onDelete, running, r
                       type="button"
                       role="menuitem"
                       onClick={() => setConfirmingDelete(true)}
-                      className="max-sm:min-h-[44px]"
-                      style={{ ...menuItemStyle, color: "var(--danger)" }}
+                      className="os-btn os-btn-ghost os-btn-sm"
+                      style={{ width: "100%", justifyContent: "flex-start", color: "var(--nt-error)" }}
                     >
                       {t("scheduled.deleteTask")}
                     </button>
@@ -1040,8 +905,7 @@ function TaskDialog({ task, busy, error, onCancel, onSave, onDelete, home, folde
                 maxLength={MAX_TASK_NAME_LENGTH}
                 onChange={(event) => setName(event.target.value)}
                 placeholder={t("scheduled.namePlaceholder")}
-                className="max-sm:min-h-[44px]"
-                style={inputStyle}
+                className="os-input"
               />
             </div>
 
@@ -1057,21 +921,7 @@ function TaskDialog({ task, busy, error, onCancel, onSave, onDelete, home, folde
                     type="button"
                     onClick={() => applyPreset(preset.cron)}
                     aria-pressed={cron.trim() === preset.cron}
-                    className="max-sm:min-h-[44px]"
-                    style={{
-                      height: 30,
-                      padding: "0 10px",
-                      fontSize: 11,
-                      fontWeight: cron.trim() === preset.cron ? 600 : 500,
-                      fontFamily: "var(--font-mono)",
-                      letterSpacing: "0.03em",
-                      cursor: "pointer",
-                      border: `1px solid ${cron.trim() === preset.cron ? "var(--accent)" : "var(--border-strong)"}`,
-                      background: cron.trim() === preset.cron ? "var(--accent-soft)" : "var(--bg-panel)",
-                      color: cron.trim() === preset.cron ? "var(--accent-text)" : "var(--text-muted)",
-                      borderRadius: 999,
-                      whiteSpace: "nowrap",
-                    }}
+                    className="os-btn os-btn-tab os-btn-sm"
                   >
                     {t(`scheduled.${preset.labelKey}`)}
                   </button>
@@ -1096,8 +946,7 @@ function TaskDialog({ task, busy, error, onCancel, onSave, onDelete, home, folde
                         setEditor(next);
                         setCron(toCron(next));
                       }}
-                      className="max-sm:min-h-[44px]"
-                      style={inputStyle}
+                      className="os-input"
                     />
                   </div>
                   <div style={{ width: 64 }}>
@@ -1113,8 +962,7 @@ function TaskDialog({ task, busy, error, onCancel, onSave, onDelete, home, folde
                         setEditor(next);
                         setCron(toCron(next));
                       }}
-                      className="max-sm:min-h-[44px]"
-                      style={inputStyle}
+                      className="os-input"
                     />
                   </div>
                   <div style={{ minWidth: 120 }}>
@@ -1127,8 +975,7 @@ function TaskDialog({ task, busy, error, onCancel, onSave, onDelete, home, folde
                         setEditor(next);
                         setCron(toCron(next));
                       }}
-                      className="max-sm:min-h-[44px]"
-                      style={inputStyle}
+                      className="os-input"
                     >
                       {WEEKDAY_VALUES.map((value) => (
                         <option key={value} value={value}>{t(weekdayLabelKey(value))}</option>
@@ -1151,12 +998,8 @@ function TaskDialog({ task, busy, error, onCancel, onSave, onDelete, home, folde
                 placeholder={t("scheduled.cronPlaceholder")}
                 aria-invalid={!parsed.ok}
                 aria-describedby="scheduled-cron-help"
-                className="max-sm:min-h-[44px]"
-                style={{
-                  ...inputStyle,
-                  fontFamily: "var(--font-mono, monospace)",
-                  borderColor: parsed.ok ? "var(--border-strong)" : "var(--danger)",
-                }}
+                className="os-input"
+                style={{ fontFamily: "var(--font-mono, monospace)" }}
               />
               <p
                 id="scheduled-cron-help"
@@ -1187,8 +1030,7 @@ function TaskDialog({ task, busy, error, onCancel, onSave, onDelete, home, folde
                   setProvider(nextProvider);
                   setModelId(nextModelId);
                 }}
-                className="max-sm:min-h-[44px]"
-                style={inputStyle}
+                className="os-input"
               >
                 <option value="">{t("scheduled.modelPlaceholder")}</option>
                 {(models ?? []).map((model) => (
@@ -1222,8 +1064,8 @@ function TaskDialog({ task, busy, error, onCancel, onSave, onDelete, home, folde
                 maxLength={MAX_TASK_PROMPT_LENGTH}
                 onChange={(event) => setPrompt(event.target.value)}
                 placeholder={t("scheduled.promptPlaceholder")}
-                className="max-sm:min-h-[44px]"
-                style={{ ...inputStyle, resize: "vertical", lineHeight: 1.5 }}
+                className="os-input"
+                style={{ resize: "vertical", lineHeight: 1.5 }}
               />
             </div>
 
@@ -1254,7 +1096,7 @@ function TaskDialog({ task, busy, error, onCancel, onSave, onDelete, home, folde
                 checked={enabled}
                 onChange={(event) => setEnabled(event.target.checked)}
                 className="max-sm:h-5 max-sm:w-5"
-                style={{ accentColor: "var(--accent)" }}
+                style={{ accentColor: "var(--nt-primary)" }}
               />
               {t("scheduled.enabled")}
             </label>
@@ -1294,8 +1136,7 @@ function TaskDialog({ task, busy, error, onCancel, onSave, onDelete, home, folde
                     type="button"
                     onClick={() => setConfirmingDelete(false)}
                     disabled={busy}
-                    className="max-sm:min-h-[44px]"
-                    style={{ ...ghostButton, cursor: busy ? "not-allowed" : "pointer" }}
+                    className="os-btn os-btn-outline os-btn-sm"
                   >
                     {t("scheduled.cancel")}
                   </button>
@@ -1303,8 +1144,7 @@ function TaskDialog({ task, busy, error, onCancel, onSave, onDelete, home, folde
                     type="button"
                     onClick={() => { setConfirmingDelete(false); if (task) void onDelete(task.id); }}
                     disabled={busy}
-                    className="max-sm:min-h-[44px]"
-                    style={{ ...dangerPlate, cursor: busy ? "not-allowed" : "pointer", opacity: busy ? 0.6 : 1 }}
+                    className="os-btn os-btn-destructive os-btn-sm"
                   >
                     {t("scheduled.deleteTask")}
                   </button>
@@ -1317,8 +1157,7 @@ function TaskDialog({ task, busy, error, onCancel, onSave, onDelete, home, folde
                     type="button"
                     onClick={() => setConfirmingDelete(true)}
                     disabled={busy}
-                    className="max-sm:min-h-[44px]"
-                    style={{ ...dangerPlate, flexShrink: 0, background: "none", cursor: busy ? "not-allowed" : "pointer" }}
+                    className="os-btn os-btn-destructive os-btn-sm"
                   >
                     {t("scheduled.deleteTask")}
                   </button>
@@ -1328,16 +1167,14 @@ function TaskDialog({ task, busy, error, onCancel, onSave, onDelete, home, folde
                   <button
                     type="button"
                     onClick={onCancel}
-                    className="max-sm:min-h-[44px]"
-                    style={ghostButton}
+                    className="os-btn os-btn-outline os-btn-sm"
                   >
                     {t("scheduled.cancel")}
                   </button>
                   <button
                     type="submit"
                     disabled={!canSave}
-                    className="max-sm:min-h-[44px]"
-                    style={{ ...primaryPlate, cursor: canSave ? "pointer" : "not-allowed", opacity: canSave ? 1 : 0.6 }}
+                    className="os-btn os-btn-primary os-btn-sm"
                   >
                     {busy ? t("scheduled.saving") : t("scheduled.save")}
                   </button>

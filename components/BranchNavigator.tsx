@@ -195,10 +195,10 @@ function TreeNodeView({ node, activePathIds, depth, isLast, parentLines, onSelec
           <span style={{
             fontSize: 9,
             fontFamily: "var(--font-mono)",
-            color: role === "user" ? "var(--accent)" : "var(--text-dim)",
-            background: role === "user" ? "var(--bg-selected)" : "var(--bg-hover)",
-            border: "1px solid var(--border)",
-            borderRadius: 999,
+            color: role === "user" ? "var(--nt-on-primary-container)" : "var(--nt-on-surface-variant)",
+            background: role === "user" ? "var(--nt-primary-container)" : "var(--nt-surface-container)",
+            border: "1px solid var(--nt-outline-variant)",
+            borderRadius: "var(--nt-radius-sm)",
             padding: "0 4px",
             marginRight: 5,
             flexShrink: 0,
@@ -307,28 +307,16 @@ export function BranchNavigator({ tree, activeLeafId, onLeafChange, inline, cont
       <div style={{ height: "100%", display: "flex", alignItems: "stretch" }}>
         <button
           ref={btnRef}
+          type="button"
           onClick={() => onToggle ? onToggle() : setOpenInternal((v) => !v)}
+          className={`os-btn os-btn-tab${open ? " is-active" : ""}`}
           style={{
-            display: "flex",
-            alignItems: "center",
             gap: 6,
             height: "100%",
             padding: "0 12px",
-            background: open ? "var(--bg-selected)" : "none",
-            border: "none",
-            borderTop: open ? "2px solid var(--accent)" : "2px solid transparent",
-            borderRight: "1px solid var(--border)",
-            cursor: "pointer",
-            color: open ? "var(--text)" : "var(--text-muted)",
-            fontFamily: "var(--font-mono)",
-            fontSize: 10,
-            letterSpacing: "0.4px",
-            textTransform: "uppercase",
+            borderRight: "1px solid var(--nt-outline-variant)",
             whiteSpace: "nowrap",
-            transition: "color var(--duration-hover) var(--ease-standard), background-color var(--duration-hover) var(--ease-standard)",
           }}
-          onMouseEnter={(e) => { e.currentTarget.style.color = "var(--text)"; }}
-          onMouseLeave={(e) => { e.currentTarget.style.color = open ? "var(--text)" : "var(--text-muted)"; }}
            title={t("i18n.branches")}
            aria-label={t("i18n.branches")}
           aria-pressed={open}
@@ -380,27 +368,19 @@ export function BranchNavigator({ tree, activeLeafId, onLeafChange, inline, cont
     <div style={{ borderBottom: "1px solid var(--border)", background: "var(--bg)", flexShrink: 0, position: "relative" }}>
       {/* Header toggle */}
       <button
+        type="button"
         onClick={() => setOpenInternal((v) => !v)}
+        className="os-btn os-btn-ghost"
         style={{
-          display: "flex",
-          alignItems: "center",
+          justifyContent: "flex-start",
           gap: 6,
           width: "100%",
           padding: "5px 12px",
-          background: "none",
-          border: "none",
-          cursor: "pointer",
-          color: "var(--text-muted)",
-          fontFamily: "var(--font-mono)",
-          fontSize: 10,
-          fontWeight: 500,
-          letterSpacing: "0.6px",
-          textTransform: "uppercase",
           textAlign: "left",
         }}
       >
         {branchIcon}
-         <span style={{ color: "var(--text-muted)" }}>{t("i18n.branches")}</span>
+         <span>{t("i18n.branches")}</span>
         {chevron}
       </button>
 

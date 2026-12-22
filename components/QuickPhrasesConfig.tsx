@@ -149,7 +149,7 @@ export function QuickPhrasesConfig() {
                   <label className={styles.phraseField}>
                     <span className={styles.phraseFieldLabel}>{t("settings.quickPhrasesLabel")}</span>
                     <input
-                      className={styles.textInput}
+                      className="os-input"
                       value={phrase.label}
                       placeholder={quickPhraseCaption({ label: "", text: phrase.text })}
                       onChange={(event) => edit(index, { label: event.target.value })}
@@ -159,7 +159,7 @@ export function QuickPhrasesConfig() {
                   <label className={styles.phraseFieldWide}>
                     <span className={styles.phraseFieldLabel}>{t("settings.quickPhrasesText")}</span>
                     <textarea
-                      className={styles.phraseText}
+                      className="os-input"
                       value={phrase.text}
                       rows={2}
                       onChange={(event) => edit(index, { text: event.target.value })}
@@ -169,7 +169,7 @@ export function QuickPhrasesConfig() {
                 </div>
                 <button
                   type="button"
-                  className={styles.dangerButton}
+                  className="os-btn os-btn-destructive os-btn-icon"
                   title={t("settings.quickPhrasesDelete")}
                   aria-label={t("settings.quickPhrasesDelete")}
                   onClick={() => remove(index)}
@@ -183,7 +183,7 @@ export function QuickPhrasesConfig() {
 
         <button
           type="button"
-          className={styles.addPhrase}
+          className="os-btn os-btn-outline os-btn-sm"
           onClick={() => apply([...rows, { label: "", text: "" }], false)}
         >
           {t("settings.quickPhrasesAdd")}

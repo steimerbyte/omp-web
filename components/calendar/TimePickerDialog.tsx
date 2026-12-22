@@ -153,24 +153,13 @@ export function TimePickerDialog({
     onConfirm(`${pad2(hour)}:${pad2(minute)}`);
   };
 
-  const fieldStyle = (activeField: boolean): React.CSSProperties => ({
+  const fieldStyle = (_activeField: boolean): React.CSSProperties => ({
     width: PICKER_WIDTH * PICKER_RATIO.fieldWidth,
     height: PICKER_WIDTH * PICKER_RATIO.fieldHeight,
     display: "grid",
     placeItems: "center",
-    fontFamily: "var(--font-mono)",
-    fontSize: PICKER_WIDTH * PICKER_RATIO.fieldHeight * 0.55,
-    lineHeight: 1,
+    padding: 0,
     fontVariantNumeric: "tabular-nums",
-    color: "var(--text)",
-    // Ein eigenes Feld hebt sich in JEDEM Theme ab: `--bg-subtle` und
-    // `--bg-selected` koennen im selben Palette den gleichen Wert tragen
-    // (gemessen: gruvbox setzt beide auf #282828), dann verschwindet das
-    // Zifferblatt im Feld. Der Rand traegt den Rest.
-    background: activeField ? "var(--bg-selected)" : "var(--bg)",
-    border: activeField ? "1px solid var(--border-strong)" : "1px solid var(--border)",
-    borderRadius: "var(--radius-control)",
-    cursor: "pointer",
   });
 
   return (
@@ -183,13 +172,13 @@ export function TimePickerDialog({
         aria-modal="true"
         data-time-picker="true"
         style={{
-          background: "var(--bg-panel)",
-          border: "1px solid var(--border-strong)",
-          borderRadius: "var(--radius-panel)",
-          color: "var(--text)",
+          background: "var(--nt-surface-container)",
+          border: "1px solid var(--nt-outline-variant)",
+          borderRadius: "var(--nt-radius-xl)",
+          color: "var(--nt-on-surface)",
           maxWidth: "calc(100vw - 16px)",
           overflow: "hidden",
-          boxShadow: "var(--shadow-2)",
+          boxShadow: "var(--nt-popup-shadow)",
         }}
       >
         <form
@@ -211,7 +200,7 @@ export function TimePickerDialog({
               fontWeight: 500,
               letterSpacing: "0.6px",
               textTransform: "uppercase",
-              color: "var(--text-muted)",
+              color: "var(--nt-on-surface-variant)",
             }}
           >
             {t("calendar.timePicker.title")}
@@ -227,6 +216,7 @@ export function TimePickerDialog({
               aria-label={t("calendar.picker.hour")}
               aria-pressed={face === "hour"}
               data-picker-field="hour"
+              className="os-btn os-btn-outline"
               style={fieldStyle(face === "hour")}
             >
               {pad2(hour)}
@@ -238,7 +228,7 @@ export function TimePickerDialog({
                 textAlign: "center",
                 fontFamily: "var(--font-mono)",
                 fontSize: PICKER_WIDTH * PICKER_RATIO.fieldHeight * 0.42,
-                color: "var(--text-muted)",
+                color: "var(--nt-on-surface-variant)",
               }}
             >
               :
@@ -249,6 +239,7 @@ export function TimePickerDialog({
               aria-label={t("calendar.picker.minute")}
               aria-pressed={face === "minute"}
               data-picker-field="minute"
+              className="os-btn os-btn-outline"
               style={fieldStyle(face === "minute")}
             >
               {pad2(minute)}
@@ -271,6 +262,7 @@ export function TimePickerDialog({
                 aria-invalid={draftInvalid || undefined}
                 placeholder="16:30"
                 data-picker-text="true"
+                className="os-input"
                 style={{
                   width: "100%",
                   boxSizing: "border-box",
@@ -278,16 +270,12 @@ export function TimePickerDialog({
                   fontSize: 20,
                   fontFamily: "var(--font-mono)",
                   fontVariantNumeric: "tabular-nums",
-                  color: "var(--text)",
-                  background: "var(--bg)",
-                  border: `1px solid ${draftInvalid ? "var(--danger)" : "var(--border)"}`,
-                  borderRadius: "var(--radius-control)",
                   minHeight: isMobile ? 44 : undefined,
                 }}
               />
               {draftInvalid
-                ? <span style={{ fontSize: 11, color: "var(--danger)" }}>{t("calendar.invalidTime")}</span>
-                : <span style={{ fontSize: 10, color: "var(--text-dim)" }}>{t("calendar.timeFormatHint")}</span>}
+                ? <span style={{ fontSize: 11, color: "var(--nt-error)" }}>{t("calendar.invalidTime")}</span>
+                : <span style={{ fontSize: 10, color: "var(--nt-on-surface-variant)" }}>{t("calendar.timeFormatHint")}</span>}
             </div>
           ) : (
             <div
@@ -309,11 +297,8 @@ export function TimePickerDialog({
                 aspectRatio: "1",
                 alignSelf: "center",
                 borderRadius: "50%",
-                // Eigene Flaeche statt `--bg-subtle`: der gewaehlte Kreis
-                // traegt `--bg-selected`, und in manchen Paletten ist das
-                // derselbe Farbwert — der Kreis waere unsichtbar.
-                background: "var(--bg)",
-                border: "1px solid var(--border)",
+                background: "var(--nt-surface-container-low)",
+                border: "1px solid var(--nt-outline-variant)",
                 touchAction: "none",
                 userSelect: "none",
               }}
@@ -331,11 +316,11 @@ export function TimePickerDialog({
                   y1={0}
                   x2={mark.dx}
                   y2={mark.dy}
-                  stroke="var(--text-muted)"
+                  stroke="var(--nt-on-surface-variant)"
                   strokeWidth={0.012}
                   data-picker-hand="true"
                 />
-                <circle cx={0} cy={0} r={0.033} fill="var(--text-muted)" />
+                <circle cx={0} cy={0} r={0.033} fill="var(--nt-on-surface-variant)" />
               </svg>
 
               {/* Der gewaehlte Kreis liegt unter der Zahl, die er traegt. */}
@@ -353,10 +338,9 @@ export function TimePickerDialog({
                   top: `${50 + mark.dy * 50}%`,
                   width: `${PICKER_RATIO.bubble * 100}%`,
                   aspectRatio: "1",
-                  // Tonale Auswahlzelle mit --radius-control, kein Kreis.
-                  borderRadius: "var(--radius-control)",
-                  border: "1px solid var(--border-strong)",
-                  background: "var(--bg-selected)",
+                  borderRadius: "var(--nt-radius-md)",
+                  border: "1px solid var(--nt-primary)",
+                  background: "var(--nt-primary)",
                   transform: "translate(-50%, -50%)",
                   pointerEvents: "none",
                 }}
@@ -384,7 +368,7 @@ export function TimePickerDialog({
                     fontSize: dial * PICKER_RATIO.dialNumber,
                     lineHeight: 1,
                     fontVariantNumeric: "tabular-nums",
-                    color: "var(--text)",
+                    color: position.value === active ? "var(--nt-on-primary)" : "var(--nt-on-surface)",
                     background: "transparent",
                     border: "none",
                     borderRadius: "50%",
@@ -409,16 +393,15 @@ export function TimePickerDialog({
               aria-label={t("calendar.picker.keyboard")}
               aria-pressed={typing}
               data-picker-text-toggle="true"
+              className="os-btn os-btn-outline"
               style={{
                 display: "grid",
                 placeItems: "center",
                 width: toggleSize,
                 height: toggleSize,
-                color: "var(--text-muted)",
-                background: "var(--bg-panel)",
-                border: "1px solid var(--border-strong)",
-                borderRadius: "var(--radius-control)",
-                cursor: "pointer",
+                minWidth: toggleSize,
+                minHeight: toggleSize,
+                padding: 0,
               }}
             >
               <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -429,14 +412,15 @@ export function TimePickerDialog({
               <button
                 type="button"
                 onClick={onCancel}
-                style={isMobile ? { ...footerButtonStyle, height: 44 } : footerButtonStyle}
+                className="os-btn os-btn-outline os-btn-sm"
+                style={isMobile ? { ...footerButtonStyle, height: 44, minHeight: 44 } : footerButtonStyle}
               >
                 {t("common.cancel")}
               </button>
               <button
                 type="submit"
-                className="os-btn-primary"
-                style={{ height: isMobile ? 44 : 32, minWidth: isMobile ? 44 : undefined, padding: "0 14px", fontSize: 13 }}
+                className="os-btn os-btn-primary os-btn-sm"
+                style={{ height: isMobile ? 44 : 32, minHeight: isMobile ? 44 : 32, minWidth: isMobile ? 44 : undefined, padding: "0 14px" }}
               >
                 {t("common.ok")}
               </button>
@@ -452,14 +436,5 @@ export function TimePickerDialog({
 const footerButtonStyle: React.CSSProperties = {
   padding: "0 12px",
   height: 32,
-  fontSize: 10,
-  fontFamily: "var(--font-mono)",
-  fontWeight: 500,
-  letterSpacing: "0.5px",
-  textTransform: "uppercase",
-  color: "var(--text-muted)",
-  background: "var(--bg-panel)",
-  border: "1px solid var(--border-strong)",
-  borderRadius: "var(--radius-control)",
-  cursor: "pointer",
+  minHeight: 32,
 };

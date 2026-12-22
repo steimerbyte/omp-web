@@ -35,22 +35,15 @@ export function CollapsibleMessage({ id, open, onToggle, label, preview, meta = 
         aria-controls={id}
         onClick={onToggle}
         title={open ? t("chat.collapseOutput") : t("chat.expandOutput")}
+        className="os-btn os-btn-ghost os-btn-sm"
         style={{
           display: "flex",
           alignItems: "center",
+          justifyContent: "flex-start",
           gap: 8,
           width: "100%",
           minWidth: 0,
-          minHeight: 30,
-          padding: "4px 10px",
-          border: "1px solid var(--border)",
-          borderRadius: "var(--radius-control)",
-          background: "var(--bg-subtle)",
-          color: "var(--text-muted)",
-          cursor: "pointer",
-          fontSize: 11,
           textAlign: "left",
-          fontFamily: "var(--font-mono)",
         }}
       >
         <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, transform: open ? "rotate(90deg)" : "none" }}>

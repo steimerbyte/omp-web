@@ -76,8 +76,7 @@ export function MermaidBlock({ code, isStreaming, defaultPreview = false }: Merm
       onClick={() => setShowPreview((v) => !v)}
       disabled={isStreaming}
       title={isStreaming ? t("i18n.previewAfterStreaming") : (previewVisible ? t("i18n.showMermaidSource") : t("i18n.previewMermaid"))}
-      className={["markdown-code-action", previewVisible ? "is-active" : ""].filter(Boolean).join(" ")}
-      style={{ borderRadius: "var(--radius-control)", fontFamily: "var(--font-mono)", fontSize: 9.5, letterSpacing: "0.6px", textTransform: "uppercase", padding: "2px 7px", background: "transparent" }}
+      className={["os-btn os-btn-ghost os-btn-sm markdown-code-action", previewVisible ? "is-selected" : ""].filter(Boolean).join(" ")}
     >
       {previewVisible ? t("i18n.source") : t("i18n.preview")}
     </button>
@@ -108,10 +107,10 @@ export function MermaidBlock({ code, isStreaming, defaultPreview = false }: Merm
     );
 
   return (
-    <div className="markdown-code-block" style={{ borderRadius: "var(--radius-panel)", borderColor: "var(--border)", background: "var(--tool-bg)", boxShadow: "none", margin: "8px 0" }}>
+    <div className="markdown-code-block" style={{ borderRadius: "var(--radius-panel)", borderColor: "var(--nt-outline-variant)", background: "var(--nt-surface-container)", boxShadow: "none", margin: "8px 0" }}>
       <div
         className="markdown-code-header"
-        style={{ background: "var(--bg-subtle)", borderBottomColor: "var(--border)", padding: "5px 10px", height: 26 }}
+        style={{ background: "var(--nt-surface-container-low)", borderBottomColor: "var(--nt-outline-variant)", padding: "3px 10px", height: "auto", minHeight: 32 }}
       >
         <span
           className="markdown-code-lang"
@@ -164,9 +163,11 @@ function MermaidZoomDialog({ svg, onClose }: { svg: string; onClose: () => void 
         <div className="mermaid-zoom-toolbar">
           <span className="mermaid-zoom-title">{t("i18n.mermaidDiagram")}</span>
           <div className="mermaid-zoom-actions">
-            <div className="mermaid-zoom-stepper">
+            <div className="mermaid-zoom-stepper" style={{ borderRadius: "var(--radius-control)" }}>
               <button
                 type="button"
+                className="os-btn os-btn-ghost"
+                style={{ width: 24, height: 22, flexShrink: 0, minWidth: 0, minHeight: 0, padding: 0, border: "1px solid transparent", borderRadius: 0 }}
                 onClick={() => setZoom((value) => Math.max(ZOOM_MIN, value - ZOOM_STEP))}
                 disabled={zoom <= ZOOM_MIN}
                 title={t("i18n.zoomOut")}
@@ -179,6 +180,8 @@ function MermaidZoomDialog({ svg, onClose }: { svg: string; onClose: () => void 
               <span className="mermaid-zoom-value">{Math.round(zoom * 100)}%</span>
               <button
                 type="button"
+                className="os-btn os-btn-ghost"
+                style={{ width: 24, height: 22, flexShrink: 0, minWidth: 0, minHeight: 0, padding: 0, border: "1px solid transparent", borderRadius: 0 }}
                 onClick={() => setZoom((value) => Math.min(ZOOM_MAX, value + ZOOM_STEP))}
                 disabled={zoom >= ZOOM_MAX}
                 title={t("i18n.zoomIn")}
@@ -189,7 +192,8 @@ function MermaidZoomDialog({ svg, onClose }: { svg: string; onClose: () => void 
             </div>
             <button
               type="button"
-              className="mermaid-zoom-icon-button"
+              className="os-btn os-btn-ghost mermaid-zoom-icon-button"
+              style={{ width: 24, height: 24, flexShrink: 0, minWidth: 0, minHeight: 0, padding: 0 }}
               onClick={() => setZoom(1)}
               title={t("i18n.fitToWidth")}
               aria-label={t("i18n.fitToWidth")}
@@ -200,7 +204,8 @@ function MermaidZoomDialog({ svg, onClose }: { svg: string; onClose: () => void 
             </button>
             <button
               type="button"
-              className="mermaid-zoom-icon-button"
+              className="os-btn os-btn-ghost mermaid-zoom-icon-button"
+              style={{ width: 24, height: 24, flexShrink: 0, minWidth: 0, minHeight: 0, padding: 0 }}
               onClick={onClose}
               title={t("i18n.close")}
               aria-label={t("i18n.close")}
@@ -258,10 +263,10 @@ export const CodeBlock = memo(function CodeBlock({ code, lang, headerAction, isS
   };
 
   return (
-    <div className="markdown-code-block" style={{ borderRadius: "var(--radius-panel)", borderColor: "var(--border)", background: "var(--tool-bg)", boxShadow: "none", margin: "8px 0" }}>
+    <div className="markdown-code-block" style={{ borderRadius: "var(--radius-panel)", borderColor: "var(--nt-outline-variant)", background: "var(--nt-surface-container)", boxShadow: "none", margin: "8px 0" }}>
       <div
         className="markdown-code-header"
-        style={{ background: "var(--bg-subtle)", borderBottomColor: "var(--border)", padding: "5px 10px", height: 26 }}
+        style={{ background: "var(--nt-surface-container-low)", borderBottomColor: "var(--nt-outline-variant)", padding: "3px 10px", height: "auto", minHeight: 32 }}
       >
         <span
           className="markdown-code-lang"
@@ -272,9 +277,9 @@ export const CodeBlock = memo(function CodeBlock({ code, lang, headerAction, isS
         <div className="markdown-code-actions">
           {headerAction}
           <button
+            type="button"
             onClick={copy}
-            className="markdown-code-action"
-            style={{ borderRadius: "var(--radius-control)", fontFamily: "var(--font-mono)", fontSize: 9.5, letterSpacing: "0.6px", textTransform: "uppercase", padding: "2px 7px", background: "transparent" }}
+            className="os-btn os-btn-ghost os-btn-sm markdown-code-action"
           >
             {copied ? t("i18n.copied") : t("i18n.copy")}
           </button>

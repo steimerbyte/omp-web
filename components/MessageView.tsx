@@ -121,7 +121,6 @@ function formatMessageBytes(n: number): string {
  */
 function SafeMarkdownBody({ children, className, ...props }: React.ComponentProps<typeof MarkdownBody>) {
   const { t } = useI18n();
-  const isMobile = useIsMobile();
   const [showRaw, setShowRaw] = useState(false);
 
   if (children.length <= MAX_MARKDOWN_CHARS) {
@@ -130,21 +129,16 @@ function SafeMarkdownBody({ children, className, ...props }: React.ComponentProp
   if (!showRaw) {
     return (
       <button
+        type="button"
         onClick={() => setShowRaw(true)}
+        className="os-btn os-btn-outline os-btn-sm max-sm:min-h-[44px]"
         style={{
           display: "block",
           width: "100%",
-          minHeight: isMobile ? 44 : undefined,
           margin: "4px 0",
-          padding: "7px 10px",
-          border: "1px solid var(--border)",
-          borderRadius: "var(--radius-control)",
-          background: "var(--bg-subtle)",
-          color: "var(--text-muted)",
-          cursor: "pointer",
+          textAlign: "left",
           fontFamily: "var(--font-mono)",
           fontSize: 11,
-          textAlign: "left",
         }}
       >
         ⚠ {t("i18n.largeMessageReveal", { size: formatMessageBytes(children.length) })}
@@ -410,25 +404,10 @@ function UserMessageView({ message, cwd, onOpenFile, entryId, onFork, forking, o
       }}>
         <div style={{ display: "flex", flexWrap: "wrap", gap: isMobile ? 4 : 3, marginRight: "auto" }}>
           <button
+            type="button"
             onClick={copyContent}
-             title={t("i18n.copyMessage")}
-            style={{
-              display: "flex", alignItems: "center", justifyContent: "center", gap: 5,
-              padding: isMobile ? "0 10px" : "0 8px",
-              height: isMobile ? 44 : 28,
-              minWidth: isMobile ? 44 : undefined,
-              background: "none", border: "none",
-              borderRadius: "var(--radius-control)",
-              color: copied ? "var(--accent)" : "var(--text-dim)",
-              cursor: "pointer",
-              fontFamily: "var(--font-mono)",
-              fontSize: 11, fontWeight: 500, letterSpacing: "0.5px",
-              textTransform: "uppercase",
-              whiteSpace: "nowrap",
-              transition: HOVER_TRANSITION,
-            }}
-            onMouseEnter={(e) => { if (!copied) e.currentTarget.style.color = "var(--text)"; }}
-            onMouseLeave={(e) => { if (!copied) e.currentTarget.style.color = "var(--text-dim)"; }}
+            title={t("i18n.copyMessage")}
+            className={`os-btn os-btn-ghost os-btn-sm max-sm:min-h-[44px]${copied ? " is-selected" : ""}`}
           >
             {copied ? (
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
@@ -444,25 +423,10 @@ function UserMessageView({ message, cwd, onOpenFile, entryId, onFork, forking, o
           </button>
           {canNavigate && (
             <button
+              type="button"
               onClick={() => { onNavigate!(prevAssistantEntryId!); onEditContent?.(message); }}
-               title={t("i18n.editFromHereTitle")}
-              style={{
-                display: "flex", alignItems: "center", justifyContent: "center", gap: 5,
-                padding: isMobile ? "0 10px" : "0 8px",
-                height: isMobile ? 44 : 28,
-                minWidth: isMobile ? 44 : undefined,
-                background: "none", border: "none",
-                borderRadius: "var(--radius-control)",
-                color: "var(--text-dim)",
-                cursor: "pointer",
-                fontFamily: "var(--font-mono)",
-                fontSize: 11, fontWeight: 500, letterSpacing: "0.5px",
-                textTransform: "uppercase",
-                whiteSpace: "nowrap",
-                transition: HOVER_TRANSITION,
-              }}
-              onMouseEnter={(e) => { e.currentTarget.style.color = "var(--text)"; }}
-              onMouseLeave={(e) => { e.currentTarget.style.color = "var(--text-dim)"; }}
+              title={t("i18n.editFromHereTitle")}
+              className="os-btn os-btn-ghost os-btn-sm max-sm:min-h-[44px]"
             >
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                 <polyline points="15 10 20 15 15 20" />
@@ -473,26 +437,11 @@ function UserMessageView({ message, cwd, onOpenFile, entryId, onFork, forking, o
           )}
           {canFork && (
             <button
+              type="button"
               onClick={() => { onFork!(entryId!); }}
               disabled={forking}
-               title={forking ? t("i18n.creatingSession") : t("i18n.newSessionTitle")}
-              style={{
-                display: "flex", alignItems: "center", justifyContent: "center", gap: 5,
-                padding: isMobile ? "0 10px" : "0 8px",
-                height: isMobile ? 44 : 28,
-                minWidth: isMobile ? 44 : undefined,
-                background: "none", border: "none",
-                borderRadius: "var(--radius-control)",
-                color: forking ? "var(--accent)" : "var(--text-dim)",
-                cursor: forking ? "not-allowed" : "pointer",
-                fontFamily: "var(--font-mono)",
-                fontSize: 11, fontWeight: 500, letterSpacing: "0.5px",
-                textTransform: "uppercase",
-                whiteSpace: "nowrap",
-                transition: HOVER_TRANSITION,
-              }}
-              onMouseEnter={(e) => { if (!forking) e.currentTarget.style.color = "var(--text)"; }}
-              onMouseLeave={(e) => { if (!forking) e.currentTarget.style.color = "var(--text-dim)"; }}
+              title={forking ? t("i18n.creatingSession") : t("i18n.newSessionTitle")}
+              className="os-btn os-btn-ghost os-btn-sm max-sm:min-h-[44px]"
             >
               <GitBranch size={12} strokeWidth={1.8} />
                {forking ? t("i18n.creating") : t("i18n.newSession")}
@@ -760,27 +709,15 @@ function AssistantMessageView({
         )}
         {textContent && !isStreaming && (
           <button
+            type="button"
             onClick={copyContent}
-             title={t("i18n.copyMessage")}
+            title={t("i18n.copyMessage")}
+            className={`os-btn os-btn-ghost os-btn-sm max-sm:min-h-[44px]${copied ? " is-selected" : ""}`}
             style={{
-              display: "flex", alignItems: "center", justifyContent: "center", gap: 5,
-              padding: isMobile ? "0 10px" : "0 8px",
-              height: isMobile ? 44 : 28,
-              minWidth: isMobile ? 44 : undefined,
-              background: "none", border: "none",
-              borderRadius: "var(--radius-control)",
-              color: copied ? "var(--accent)" : "var(--text-dim)",
-              cursor: "pointer",
-              fontFamily: "var(--font-mono)",
-              fontSize: 11, fontWeight: 500, letterSpacing: "0.5px",
-              textTransform: "uppercase",
-              whiteSpace: "nowrap",
               opacity: isMobile || hovered ? 1 : 0,
               pointerEvents: isMobile || hovered ? "auto" : "none",
               transition: HOVER_TRANSITION,
             }}
-            onMouseEnter={(e) => { if (!copied) e.currentTarget.style.color = "var(--text)"; }}
-            onMouseLeave={(e) => { if (!copied) e.currentTarget.style.color = "var(--text-dim)"; }}
           >
             {copied ? (
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
@@ -960,7 +897,6 @@ function VibeScreenWall({ screens }: { screens: VibeScreenRow[] }) {
 }
 
 function VibeToolCard({ block, result, duration }: { block: ToolCallContent; result?: ToolResultMessage; duration?: number }) {
-  const isMobile = useIsMobile();
   const [expanded, setExpanded] = useState(false);
   const isError = result?.isError ?? false;
   const details = isRecord(result?.details) ? result.details : null;
@@ -993,17 +929,14 @@ function VibeToolCard({ block, result, duration }: { block: ToolCallContent; res
         type="button"
         onClick={() => setExpanded((v) => !v)}
         aria-expanded={expanded}
+        className="os-btn os-btn-ghost"
         style={{
           display: "flex",
           alignItems: "center",
+          justifyContent: "flex-start",
           gap: 8,
           width: "100%",
-          minHeight: isMobile ? 44 : undefined,
           padding: "5px 10px",
-          background: "none",
-          border: "none",
-          color: "var(--text-muted)",
-          cursor: "pointer",
           fontSize: 11.5,
           textAlign: "left",
           minWidth: 0,
@@ -1107,7 +1040,6 @@ function readTaskItems(input: unknown): { name: string; agent: string; task: str
 }
 
 function ToolCallBlock({ block, result, duration }: { block: ToolCallContent; result?: ToolResultMessage; duration?: number }) {
-  const isMobile = useIsMobile();
   const normalizedToolName = block.toolName.toLowerCase();
   const isVibeTool = VIBE_TOOL_NAMES.some((name) => normalizedToolName === name || normalizedToolName.endsWith(`.${name}`));
   const taskItems = normalizedToolName === "task" || normalizedToolName.endsWith(".task")
@@ -1193,19 +1125,17 @@ function ToolCallBlock({ block, result, duration }: { block: ToolCallContent; re
     >
 
       <button
+        type="button"
         onClick={() => setExpanded((v) => !v)}
         aria-expanded={expanded}
+        className="os-btn os-btn-ghost"
         style={{
           display: "flex",
           alignItems: "center",
+          justifyContent: "flex-start",
           gap: 8,
           width: "100%",
-          minHeight: isMobile ? 44 : undefined,
           padding: "5px 10px",
-          background: "none",
-          border: "none",
-          color: "var(--text-muted)",
-          cursor: "pointer",
           fontSize: 11.5,
           textAlign: "left",
           minWidth: 0,
@@ -2140,7 +2070,6 @@ function BackgroundResultView({ message, cwd, onOpenFile }: { message: CustomMes
 
 function CustomMessageView({ message, cwd, onOpenFile }: { message: CustomMessage; cwd?: string; onOpenFile?: (filePath: string) => void }) {
   const { t } = useI18n();
-  const isMobile = useIsMobile();
   const isHiddenDisplay = message.display === false;
   const [contentExpanded, setContentExpanded] = useState(!isHiddenDisplay);
   const [detailsExpanded, setDetailsExpanded] = useState(false);
@@ -2198,17 +2127,15 @@ function CustomMessageView({ message, cwd, onOpenFile }: { message: CustomMessag
           </div>
         ) : (
           <button
+            type="button"
             onClick={() => setContentExpanded(true)}
+            className="os-btn os-btn-ghost max-sm:min-h-[44px]"
             style={{
               display: "flex",
               alignItems: "center",
+              justifyContent: "flex-start",
               width: "100%",
-              minHeight: isMobile ? 44 : undefined,
               padding: "8px 10px",
-              border: "none",
-              background: "transparent",
-              color: "var(--text-dim)",
-              cursor: "pointer",
               fontSize: 12,
               textAlign: "left",
             }}
@@ -2229,42 +2156,22 @@ function CustomMessageView({ message, cwd, onOpenFile }: { message: CustomMessag
         >
           {text || detailsText ? (
             <button
+              type="button"
               onClick={copyContent}
-              style={{
-                minHeight: isMobile ? 44 : undefined,
-                padding: isMobile ? "0 8px" : "3px 7px",
-                border: "none",
-                background: "none",
-                color: copied ? "var(--accent)" : "var(--text-dim)",
-                cursor: "pointer",
-                fontFamily: "var(--font-mono)",
-                fontSize: 11,
-                letterSpacing: "0.6px",
-                textTransform: "uppercase",
-              }}
+              className={`os-btn os-btn-ghost os-btn-sm max-sm:min-h-[44px]${copied ? " is-selected" : ""}`}
             >
                {copied ? t("i18n.copied") : t("i18n.copy")}
             </button>
           ) : null}
           {(hasDetails || isHiddenDisplay) && (
             <button
+              type="button"
               onClick={() => {
                 if (isHiddenDisplay) setContentExpanded((v) => !v);
                 else setDetailsExpanded((v) => !v);
               }}
-              style={{
-                marginLeft: "auto",
-                minHeight: isMobile ? 44 : undefined,
-                padding: isMobile ? "0 8px" : "3px 7px",
-                border: "none",
-                background: "none",
-                color: "var(--text-dim)",
-                cursor: "pointer",
-                fontFamily: "var(--font-mono)",
-                fontSize: 11,
-                letterSpacing: "0.6px",
-                textTransform: "uppercase",
-              }}
+              className="os-btn os-btn-ghost os-btn-sm max-sm:min-h-[44px]"
+              style={{ marginLeft: "auto" }}
             >
               {isHiddenDisplay
                  ? (contentExpanded ? t("i18n.collapse") : t("i18n.expand"))
@@ -2433,7 +2340,6 @@ function formatUsage(usage: {
 }
 
 function BashExecutionView({ message, sessionId }: { message: BashExecutionMessage; sessionId?: string }) {
-  const isMobile = useIsMobile();
   const [fullOutput, setFullOutput] = useState<string | null>(null);
   const [loadingFull, setLoadingFull] = useState(false);
   const [fullError, setFullError] = useState<string | null>(null);
@@ -2492,16 +2398,19 @@ function BashExecutionView({ message, sessionId }: { message: BashExecutionMessa
         <div style={{ padding: "4px 10px", fontSize: 11, marginTop: -1, display: "flex", alignItems: "center", gap: 10 }}>
           {showFullButton && (
             <button
+              type="button"
               onClick={loadFullOutput}
               disabled={loadingFull}
-              style={{ display: "inline-flex", alignItems: "center", minHeight: isMobile ? 44 : undefined, background: "none", border: "none", color: "var(--text-muted)", cursor: loadingFull ? "default" : "pointer", fontFamily: "var(--font-mono)", fontSize: 11, letterSpacing: "0.6px", textTransform: "uppercase", padding: 0, textDecoration: "underline", textUnderlineOffset: 3 }}
+              className="os-btn os-btn-ghost os-btn-sm max-sm:min-h-[44px]"
+              style={{ textDecoration: "underline", textUnderlineOffset: 3 }}
             >
               {loadingFull ? "loading…" : "view full output"}
             </button>
           )}
           <a
             href={`${fullOutputUrl}&download=1`}
-            style={{ display: "inline-flex", alignItems: "center", minHeight: isMobile ? 44 : undefined, marginLeft: showFullButton ? 10 : 0, color: "var(--text-muted)", fontFamily: "var(--font-mono)", fontSize: 11, letterSpacing: "0.6px", textTransform: "uppercase", textDecoration: "underline", textUnderlineOffset: 3 }}
+            className="os-btn os-btn-ghost os-btn-sm max-sm:min-h-[44px]"
+            style={{ marginLeft: showFullButton ? 10 : 0, textDecoration: "underline", textUnderlineOffset: 3 }}
           >
             download full output
           </a>

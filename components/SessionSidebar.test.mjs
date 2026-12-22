@@ -107,8 +107,8 @@ test("Werkhalle S5: BotsSection ohne Hoehenkaps und ohne eigenen Scroll", () => 
 });
 
 test("Werkhalle S7: OmpUpdateIndicator 32px im Sidebar-Footer, nicht mehr in AppShell", () => {
-  assert.match(updateSource, /minHeight: 32/);
-  assert.match(updateSource, /height: 32/);
+  assert.match(updateSource, /className="os-btn os-btn-outline os-btn-sm"/);
+  assert.match(updateSource, /width: "100%"/);
   assert.doesNotMatch(appShellSource, /OmpUpdateIndicator/);
   assert.match(source, /sidebar-footer-stack/);
   assert.match(source, /<OmpUpdateIndicator \/>/);
@@ -136,6 +136,6 @@ test("Noctalia-Selektion: Projekt- und Sitzungszeilen tragen keine linke Akzentk
       /border-left(?:-color)?\s*:/,
       `${selector} traegt noch eine linke Akzentkante`,
     );
-    assert.match(body, /background:\s*var\(--accent-soft\)/, `${selector} nutzt die tonale Akzentflaeche`);
+    assert.match(body, /background:\s*var\(--nt-primary-container\)/, `${selector} nutzt die tonale Akzentflaeche`);
   }
 });

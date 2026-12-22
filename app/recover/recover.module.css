@@ -74,7 +74,7 @@
   font-size: 11px;
   letter-spacing: 0.06em;
 }
-.hero .eyebrow { color: var(--accent-text); }
+.hero .eyebrow { color: var(--nt-primary); }
 
 /* Die Platte ist die Flaeche; der Rahmen traegt keine Eck-Klammern mehr. */
 .plateFrame {
@@ -104,7 +104,7 @@
 
 .lead { color: var(--text-muted); }
 .aside { color: var(--text-muted); font-size: 13px; }
-.notice { color: var(--accent-text); font-family: var(--font-mono); font-size: 12px; line-height: 1.5; }
+.notice { color: var(--nt-primary); font-family: var(--font-mono); font-size: 12px; line-height: 1.5; }
 .error { color: var(--danger); font-family: var(--font-mono); font-size: 12px; line-height: 1.5; }
 
 .lead code, .aside code {
@@ -138,59 +138,66 @@
   width: 100%;
   height: 44px;
   padding: 0 12px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-control);
-  background: var(--bg);
-  color: var(--text);
-  font: 14px var(--font-mono);
-  transition: border-color var(--duration-hover) var(--ease-standard);
+  border: 1px solid var(--nt-outline-variant);
+  border-radius: var(--nt-radius-md);
+  background: var(--nt-surface-container);
+  color: var(--nt-on-surface);
+  font: 400 14px var(--font-button);
+  transition:
+    border-color var(--nt-duration-fast) var(--nt-ease-out-cubic),
+    background-color var(--nt-duration-fast) var(--nt-ease-out-cubic);
 }
 
-/* Fokus ist ein sichtbarer 2-px-Ring ueber --focus mit 1 px Abstand. */
+/* Noctalia Input focus: Surface fill, Secondary 2 px frame (1 px border +
+   1 px inset), no halo. */
+.input:hover { border-color: var(--nt-hover); }
 .input:focus {
-  border-color: var(--focus);
-  outline: 2px solid var(--focus);
-  outline-offset: 1px;
-  box-shadow: none;
+  border-color: var(--nt-secondary);
+  background: var(--nt-surface);
+  outline: none;
+  box-shadow: inset 0 0 0 1px var(--nt-secondary);
 }
 
-.input:disabled { opacity: .6; }
-.input::placeholder { color: var(--text-dim); }
+.input:disabled { opacity: .55; }
+.input::placeholder { color: var(--nt-on-surface-variant); }
 
-/* Noctalia-Primaerplatte: Akzentfläche, 44-px-Ziel. */
+/* Noctalia Primary: Primary/OnPrimary, 44-px touch target, radius 6. */
 .primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 100%;
   height: 44px;
-  padding: 0 20px;
-  border: 1px solid var(--plate);
-  border-radius: var(--radius-control);
-  background: var(--plate);
-  color: var(--plate-ink);
+  padding: 8px 12px;
+  border: 0;
+  border-radius: var(--nt-radius-md);
+  background: var(--nt-primary);
+  color: var(--nt-on-primary);
   cursor: pointer;
-  font: 600 14px var(--font-body);
-  letter-spacing: -0.01em;
+  font: 400 14px var(--font-button);
   text-decoration: none;
   transition:
-    background-color var(--duration-hover) var(--ease-standard),
-    border-color var(--duration-hover) var(--ease-standard);
+    background-color var(--nt-duration-fast) var(--nt-ease-out-cubic),
+    color var(--nt-duration-fast) var(--nt-ease-out-cubic);
 }
 
 .primary:hover {
-  border-color: var(--plate-hover);
-  background: var(--plate-hover);
+  background: var(--nt-hover);
+  color: var(--nt-on-hover);
+}
+
+.primary:active {
+  background: var(--nt-primary);
+  color: var(--nt-on-primary);
 }
 
 .primary:disabled {
   cursor: not-allowed;
-  border-color: var(--border);
-  background: var(--bg-hover);
-  color: var(--text-dim);
+  background: color-mix(in srgb, var(--nt-primary) 55%, transparent);
+  color: var(--nt-on-primary);
 }
 
-/* Sekundaer ist eine Platte, kein Geist: 1 px Hairline und Flaeche. */
+/* Noctalia Secondary: SecondaryContainer/OnSecondaryContainer/OutlineVariant. */
 .secondary {
   display: flex;
   align-items: center;
@@ -198,23 +205,36 @@
   width: 100%;
   height: 44px;
   margin-bottom: 16px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-control);
-  background: var(--bg-hover);
-  color: var(--text);
+  padding: 8px 12px;
+  border: 1px solid var(--nt-outline-variant);
+  border-radius: var(--nt-radius-md);
+  background: var(--nt-secondary-container);
+  color: var(--nt-on-secondary-container);
   cursor: pointer;
-  font: 500 14px var(--font-body);
-  letter-spacing: -0.01em;
+  font: 400 14px var(--font-button);
   transition:
-    border-color var(--duration-hover) var(--ease-standard),
-    background-color var(--duration-hover) var(--ease-standard);
+    border-color var(--nt-duration-fast) var(--nt-ease-out-cubic),
+    background-color var(--nt-duration-fast) var(--nt-ease-out-cubic),
+    color var(--nt-duration-fast) var(--nt-ease-out-cubic);
 }
 
-.secondary:hover { border-color: var(--border-strong); }
+.secondary:hover {
+  border-color: transparent;
+  background: var(--nt-hover);
+  color: var(--nt-on-hover);
+}
+
+.secondary:active {
+  border-color: var(--nt-primary);
+  background: var(--nt-primary);
+  color: var(--nt-on-primary);
+}
+
 .secondary:disabled {
   cursor: not-allowed;
-  background: var(--bg-hover);
-  color: var(--text-dim);
+  border-color: color-mix(in srgb, var(--nt-outline-variant) 50%, transparent);
+  background: color-mix(in srgb, var(--nt-secondary-container) 55%, transparent);
+  color: var(--nt-on-secondary-container);
 }
 
 .foot {

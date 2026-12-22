@@ -236,32 +236,26 @@ export function SystemStatsBadge({ sessionStats, compact = false }: { sessionSta
         aria-haspopup="dialog"
         aria-label="System resource usage, click for history"
         title={tooltip}
+        className="os-btn os-btn-ghost os-btn-sm"
         style={{
           display: "flex",
           alignItems: "center",
           gap: isMobile ? 8 : compact ? 8 : 12,
           padding: isMobile ? "0 8px" : compact ? "0 8px" : "0 12px",
           height: "100%",
-          background: open ? "var(--bg-selected)" : "none",
-          border: "none",
+          minHeight: 0,
+          background: open ? "var(--nt-surface-container)" : undefined,
           borderRight: "1px solid var(--border)",
-          color: "var(--text-muted)",
-          cursor: "pointer",
-          fontSize: 10,
-          fontFamily: "var(--font-mono)",
-          letterSpacing: "0.4px",
           flexShrink: 0,
           whiteSpace: "nowrap",
         }}
-        onMouseEnter={(event) => { event.currentTarget.style.color = "var(--text)"; }}
-        onMouseLeave={(event) => { event.currentTarget.style.color = "var(--text-muted)"; }}
       >
         <span style={{ display: "flex", alignItems: "center", gap: 4 }} title={stats ? `CPU across ${stats.cpuCores} cores` : undefined}>
           {!isMobile && (
             <span aria-hidden="true" style={{ width: 6, height: 6, borderRadius: "50%", background: colorFor(cpuPct), flexShrink: 0 }} />
           )}
           <span style={{ color: "var(--text-dim)" }}>CPU</span>
-          <span className="os-num" style={{ color: "var(--text)", fontWeight: 500 }}>
+          <span className="os-num" style={{ color: "var(--text)" }}>
             {cpuPct === null ? "—" : `${cpuPct.toFixed(0)}%`}
           </span>
           {/* Die absolute Zahl ist der Wert, den man gegen `nproc` haelt, also
@@ -280,7 +274,7 @@ export function SystemStatsBadge({ sessionStats, compact = false }: { sessionSta
             <span aria-hidden="true" style={{ width: 6, height: 6, borderRadius: "50%", background: colorFor(memPct), flexShrink: 0 }} />
           )}
           <span style={{ color: "var(--text-dim)" }}>RAM</span>
-          <span className="os-num" style={{ color: "var(--text)", fontWeight: 500 }}>
+          <span className="os-num" style={{ color: "var(--text)" }}>
             {memPct === null ? "—" : `${memPct.toFixed(0)}%`}
           </span>
           {!compactView && (
@@ -298,7 +292,7 @@ export function SystemStatsBadge({ sessionStats, compact = false }: { sessionSta
           <span style={{ display: "flex", alignItems: "center", gap: 4 }} title={stats ? gpuLabel : undefined}>
             <span aria-hidden="true" style={{ width: 6, height: 6, borderRadius: "50%", background: colorFor(gpuPct), flexShrink: 0 }} />
             <span style={{ color: "var(--text-dim)" }}>GPU</span>
-            <span className="os-num" style={{ color: "var(--text)", fontWeight: 500 }}>
+            <span className="os-num" style={{ color: "var(--text)" }}>
               {gpuPct === null ? "—" : `${gpuPct.toFixed(0)}%`}
             </span>
             {!compact && (
@@ -343,20 +337,7 @@ export function SystemStatsBadge({ sessionStats, compact = false }: { sessionSta
               onClick={() => setOpen(false)}
               aria-label="Close"
               title="Close"
-              style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                width: isMobile ? 44 : 18,
-                height: isMobile ? 44 : 18,
-                padding: 0,
-                background: "transparent",
-                border: "1px solid var(--border)",
-                borderRadius: "var(--radius-control)",
-                color: "var(--text-muted)",
-                cursor: "pointer",
-                fontSize: 11,
-              }}
+              className="os-btn os-btn-ghost os-btn-icon"
             >
               ×
             </button>

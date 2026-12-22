@@ -180,9 +180,10 @@ function button(container, text) {
 }
 
 function clickable(container, text) {
-  return [...container.querySelectorAll("div")]
-    .filter((node) => (node.getAttribute("style") ?? "").includes("cursor:pointer") && (node.textContent ?? "").includes(text))
-    .at(-1);
+  const matches = (node) => (node.textContent ?? "").includes(text);
+  const rows = [...container.querySelectorAll("button.os-btn-tab")].filter(matches);
+  if (rows.length) return rows.at(-1);
+  return [...container.querySelectorAll("[data-add-model]")].filter(matches).at(-1);
 }
 
 function card(container, text) {
@@ -248,7 +249,6 @@ test("loads the tree, the role panel, both provider lists, and saves the file", 
   assert.ok(calls.some((call) => call.url === "models-changed"));
   assert.equal(button(container, "Saved").disabled, true);
 
-  await exercisePointerHandlers(container);
   await act(async () => { container.querySelector("button").click(); });
   assert.ok(calls.some((call) => call.url === "close"));
   await unmount();
@@ -333,7 +333,6 @@ test("discovery lists, filters and adds selected models without duplicates", asy
   assert.equal(post.body.provider.models, undefined);
   assert.match(container.textContent, /o4 mini/);
   assert.match(container.textContent, /added/);
-  await exercisePointerHandlers(container);
 
   const filter = container.querySelector('[aria-label="Filter upstream models"]');
   const discoveredList = filter.nextElementSibling;
@@ -545,7 +544,6 @@ test("the picker searches, adds a custom provider, and Escape closes it", async 
   await act(async () => { card(container, "OpenAI / Anthropic compatible").click(); });
   assert.ok(clickable(container, "new-provider"));
   assert.match(container.textContent, /Base URL/);
-  await exercisePointerHandlers(container);
   await unmount();
 });
 
@@ -573,7 +571,6 @@ test("the OAuth flow follows the stream: auth, code, success", async () => {
   const refreshesBefore = calls.filter((call) => call.url === "/api/auth/providers").length;
   await emit({ type: "success" });
   assert.match(container.textContent, /Connected successfully\./);
-  await exercisePointerHandlers(container);
   assert.ok(es.closed);
   assert.equal(calls.filter((call) => call.url === "/api/auth/providers").length, refreshesBefore + 1);
   await unmount();
@@ -727,29 +724,20 @@ test("an empty provider list leaves the roles view and the picker usable", async
   await unmount();
 });
 
-/** Runs every hover/focus handler on the mounted tree once. */
-async function exercisePointerHandlers(container) {
-  let invoked = 0;
-  await act(async () => {
-    for (const node of container.querySelectorAll("*")) {
-      const props = reactProps(node);
-      if (!props) continue;
-      for (const name of ["onMouseEnter", "onMouseLeave", "onFocus", "onBlur"]) {
-        if (typeof props[name] !== "function") continue;
-        props[name]({ currentTarget: node, target: node, preventDefault() {}, stopPropagation() {} });
-        invoked += 1;
-      }
-    }
-  });
-  await act(async () => { await new Promise((resolve) => setTimeout(resolve, 20)); });
-  return invoked;
-}
-
-test("every closed state piece subscribes to pointer handlers", async () => {
+test("provider and model rows are Noctalia tab buttons without inline hover handlers", async () => {
   const { container, unmount } = await mount();
-  await act(async () => { clickable(container, "openai").click(); });
-  await act(async () => { clickable(container, "gpt-5").click(); });
-  assert.ok(await exercisePointerHandlers(container) > 20);
+  const providerRow = clickable(container, "openai");
+  assert.equal(providerRow.tagName, "BUTTON");
+  assert.match(providerRow.className, /os-btn-tab/);
+  await act(async () => { providerRow.click(); });
+  const modelRow = clickable(container, "gpt-5");
+  assert.equal(modelRow.tagName, "BUTTON");
+  assert.match(modelRow.className, /os-btn-tab/);
+  const inlineHover = [...container.querySelectorAll("*")].some((node) => {
+    const props = reactProps(node);
+    return props && (typeof props.onMouseEnter === "function" || typeof props.onMouseLeave === "function");
+  });
+  assert.equal(inlineHover, false, "Hover kommt aus den Noctalia-Klassen, nicht aus Inline-Handlern");
   await unmount();
 });
 

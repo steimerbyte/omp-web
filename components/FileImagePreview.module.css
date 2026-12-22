@@ -18,10 +18,10 @@
   height: 88dvh;
   max-height: calc(100dvh - 32px);
   overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-panel);
-  background: var(--bg-panel);
-  box-shadow: var(--shadow-2);
+  border: 1px solid var(--nt-outline-variant);
+  border-radius: var(--nt-radius-xl);
+  background: var(--nt-surface-container);
+  box-shadow: var(--nt-popup-shadow);
 }
 
 .panel:focus {
@@ -37,8 +37,8 @@
   flex-shrink: 0;
   height: 34px;
   padding: 0 8px 0 16px;
-  border-bottom: 1px solid var(--border);
-  background: var(--bg-subtle);
+  border-bottom: 1px solid var(--nt-outline-variant);
+  background: var(--nt-surface-container-low);
 }
 
 .title {
@@ -68,28 +68,7 @@
 }
 
 .iconButton {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 24px;
-  padding: 0;
-  border: none;
-  border-radius: var(--radius-control);
-  background: transparent;
-  color: var(--text-muted);
-  cursor: pointer;
-}
-
-.iconButton:hover {
-  background: var(--bg-hover);
-  color: var(--text);
-}
-
-.iconButton:focus-visible {
-  outline: none;
-  background: var(--bg-hover);
-  color: var(--accent);
+  flex-shrink: 0;
 }
 
 .glyph {
@@ -109,7 +88,7 @@
   flex: 1;
   min-height: 0;
   overflow: hidden;
-  background: var(--bg-panel);
+  background: var(--nt-surface-container);
   /* Karo-Muster wie im DateiViewer: zeigt sofort, wo Transparenz beginnt. */
   background-image:
     linear-gradient(45deg, var(--bg) 25%, transparent 25%),
@@ -176,24 +155,7 @@
 }
 
 .retryButton {
-  padding: 4px 12px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-control);
-  background: transparent;
-  color: var(--text-muted);
-  cursor: pointer;
-  font: 12px inherit;
-}
-
-.retryButton:hover {
-  background: var(--bg-hover);
-  color: var(--text);
-}
-
-.retryButton:focus-visible {
-  outline: none;
-  border-color: var(--accent);
-  color: var(--text);
+  flex-shrink: 0;
 }
 
 /* ---- Fusszeile mit Zoomwerkzeug ---- */
@@ -205,35 +167,11 @@
   gap: 4px;
   flex-shrink: 0;
   padding: 7px 12px;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--nt-outline-variant);
 }
 
 .toolButton {
-  min-width: 28px;
-  height: 24px;
-  padding: 0 8px;
-  border: 1px solid transparent;
-  border-radius: var(--radius-control);
-  background: transparent;
-  color: var(--text-muted);
-  cursor: pointer;
-  font: 11px var(--font-mono);
-}
-
-.toolButton:hover:not(:disabled) {
-  background: var(--bg-hover);
-  color: var(--text);
-}
-
-.toolButton:focus-visible {
-  outline: none;
-  border-color: var(--accent);
-  color: var(--text);
-}
-
-.toolButton:disabled {
-  cursor: default;
-  opacity: 0.45;
+  flex-shrink: 0;
 }
 
 .zoomReadout {
@@ -254,23 +192,9 @@
     padding: 0 6px 0 12px;
   }
 
-  .iconButton {
-    width: 44px;
-    height: 44px;
-  }
-
-  .retryButton {
-    min-height: 44px;
-  }
-
   .footer {
     flex-wrap: wrap;
     gap: 2px;
     padding: 6px 8px;
-  }
-
-  .toolButton {
-    min-width: 44px;
-    height: 44px;
   }
 }

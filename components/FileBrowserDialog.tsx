@@ -249,9 +249,8 @@ function GridTile({
   const position = { left, top, width };
   const className = [
     styles.tile,
-    isDirectory ? styles.tileDirectory : styles.tileFile,
-    selected ? styles.tileSelected : "",
-    active ? styles.tileActive : "",
+    "os-btn os-btn-ghost",
+    selected ? "is-selected" : "",
   ].filter(Boolean).join(" ");
 
   if (isDirectory) {
@@ -261,7 +260,6 @@ function GridTile({
         className={className}
         style={position}
         data-active={active}
-       
         onClick={() => onOpen(fullPath)}
         title={entry.name}
       >
@@ -275,11 +273,10 @@ function GridTile({
     // nicht bedienbar; der Nutzer soll sehen, dass sie da ist.
     return (
       <div
-        className={className}
+        className={`${styles.tile} ${styles.tileDisabled}`}
         style={position}
         aria-disabled="true"
         title={entry.name}
-       
       >
         {content}
       </div>
@@ -292,7 +289,6 @@ function GridTile({
       className={className}
       style={position}
       data-active={active}
-     
       onClick={() => onSelect(fullPath)}
       title={entry.name}
     >
@@ -564,7 +560,7 @@ export function FileBrowserDialog({
           <span id={titleId} className={styles.title}>{title}</span>
           <Pressable
             type="button"
-            className={styles.iconButton}
+            className={`${styles.iconButton} os-btn os-btn-ghost os-btn-icon`}
             onClick={onCancel}
             disabled={busy}
             title={t("i18n.close")}
@@ -580,7 +576,7 @@ export function FileBrowserDialog({
           {canGoUp && (
             <Pressable
               type="button"
-              className={`${styles.crumb} ${styles.upButton}`}
+              className={`${styles.crumb} ${styles.upButton} os-btn os-btn-ghost os-btn-icon`}
               onClick={() => parentPath && navigateTo(parentPath)}
               title={t("fileBrowser.upOneLevel")}
               aria-label={t("fileBrowser.upOneLevel")}
@@ -602,7 +598,7 @@ export function FileBrowserDialog({
                 {navigable ? (
                   <Pressable
                     type="button"
-                    className={styles.crumb}
+                    className={`${styles.crumb} os-btn os-btn-ghost os-btn-sm`}
                     onClick={() => navigateTo(crumb.fullPath)}
                     title={crumb.fullPath}
                   >
@@ -610,7 +606,7 @@ export function FileBrowserDialog({
                   </Pressable>
                 ) : (
                   <span
-                    className={`${styles.crumb} ${isLast ? styles.crumbCurrent : ""}`}
+                    className={`${styles.crumbText} ${isLast ? styles.crumbCurrent : ""}`}
                     title={crumb.fullPath}
                     aria-disabled={!isLast ? true : undefined}
                   >
@@ -626,10 +622,9 @@ export function FileBrowserDialog({
         <div className={styles.toolbar}>
           <Pressable
             type="button"
-            className={styles.sortButton}
+            className={`${styles.sortButton} os-btn os-btn-ghost os-btn-sm`}
             onClick={() => setSortDirection((previous) => previous === "asc" ? "desc" : "asc")}
             title={t("fileBrowser.sortByName")}
-           
             aria-label={t("fileBrowser.sortByName")}
           >
             {t("fileBrowser.name")}
@@ -645,28 +640,24 @@ export function FileBrowserDialog({
           {onViewChange && (
             <div className={styles.viewToggle} role="group" aria-label={t("fileBrowser.viewMode")}>
               <Pressable
-                tint
                 type="button"
-                className={`${styles.viewButton} ${activeView === "list" ? styles.viewButtonActive : ""}`}
+                className={`${styles.viewButton} os-btn os-btn-tab os-btn-icon`}
                 onClick={() => activeView !== "list" && toggleView()}
                 disabled={activeView === "list"}
                 title={t("fileBrowser.viewList")}
                 aria-pressed={activeView === "list"}
-               
               >
                 <svg className={styles.iconGlyph} viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M4 6h16M4 12h16M4 18h16" />
                 </svg>
               </Pressable>
               <Pressable
-                tint
                 type="button"
-                className={`${styles.viewButton} ${activeView === "grid" ? styles.viewButtonActive : ""}`}
+                className={`${styles.viewButton} os-btn os-btn-tab os-btn-icon`}
                 onClick={() => activeView !== "grid" && toggleView()}
                 disabled={activeView === "grid"}
                 title={t("fileBrowser.viewGrid")}
                 aria-pressed={activeView === "grid"}
-               
               >
                 <svg className={styles.iconGlyph} viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" />
@@ -698,12 +689,11 @@ export function FileBrowserDialog({
                     <Pressable
                       key={entry.name}
                       type="button"
-                      className={`${styles.entry} ${styles.fileRow} ${selectedFile === fullPath ? styles.entrySelected : ""}`}
+                      className={`${styles.entry} os-btn os-btn-ghost os-btn-sm${selectedFile === fullPath ? " is-selected" : ""}`}
                       data-active={navigableIndex === activeIndex}
                       onClick={() => onSelectFile?.(fullPath)}
                       onMouseEnter={() => setActiveIndex(navigableIndex)}
                       title={entry.name}
-                     
                     >
                       {getFileIcon(entry.name, 13)}
                       <span className={styles.entryName}>{entry.name}</span>
@@ -714,12 +704,11 @@ export function FileBrowserDialog({
                   <Pressable
                     key={entry.name}
                     type="button"
-                    className={styles.entry}
+                    className={`${styles.entry} os-btn os-btn-ghost os-btn-sm`}
                     data-active={navigableIndex === activeIndex}
                     onClick={() => navigateTo(fullPath)}
                     onMouseEnter={() => setActiveIndex(navigableIndex)}
                     title={entry.name}
-                   
                   >
                     <FolderIcon size={13} />
                     <span className={styles.entryName}>{entry.name}</span>
@@ -736,7 +725,6 @@ export function FileBrowserDialog({
             ref={gridRef}
             className={styles.grid}
             aria-label={t("fileBrowser.currentFolder")}
-           
             onScroll={(event) => setGridScrollTop(event.currentTarget.scrollTop)}
           >
             {loading ? (
@@ -747,7 +735,6 @@ export function FileBrowserDialog({
               <div
                 className={styles.gridCanvas}
                 style={{ ...canvasStyle, height: canvasHeight }}
-               
               >
                 {visibleRows.map(({ entry, navigableIndex }, offset) => {
                   const index = firstIndex + offset;
@@ -780,7 +767,7 @@ export function FileBrowserDialog({
             <span className={styles.errorText}>{visibleError}</span>
             <Pressable
               type="button"
-              className={styles.errorRetry}
+              className={`${styles.errorRetry} os-btn os-btn-outline os-btn-sm`}
               onClick={() => navigateTo(currentPath)}
               disabled={loading}
             >
@@ -788,7 +775,7 @@ export function FileBrowserDialog({
             </Pressable>
             <Pressable
               type="button"
-              className={styles.errorRetry}
+              className={`${styles.errorRetry} os-btn os-btn-ghost os-btn-sm`}
               onClick={() => setDismissedError(loadError)}
               title={t("fileBrowser.dismiss")}
               aria-label={t("fileBrowser.dismiss")}
@@ -804,7 +791,7 @@ export function FileBrowserDialog({
           </span>
           <Pressable
             type="button"
-            className={styles.button}
+            className="os-btn os-btn-outline"
             onClick={onCancel}
             disabled={busy}
           >
@@ -812,14 +799,9 @@ export function FileBrowserDialog({
           </Pressable>
           <Pressable
             type="button"
-            className={`${styles.button} ${styles.primaryButton} os-btn-primary`}
+            className="os-btn os-btn-primary"
             onClick={() => onConfirm(currentPath)}
             disabled={!canConfirm}
-            style={{
-              height: 32,
-              padding: "0 16px",
-              border: 0,
-            }}
           >
             {confirmLabel}
           </Pressable>

@@ -21,11 +21,12 @@
    -------------------------------------------------------------------------- */
 
 /**
- * Die Standardkurve der Noctalia-Shell (`cubic-bezier(0.2, 0, 0, 1)`): klarer
- * Beginn, ruhiges Ausrollen, kein Überschwinger. Text, Symbole, Hover und
- * Zustandswechsel fahren mit ihr.
+ * Die Standardkurve der Noctalia-Shell: EaseOutCubic `(t-1)^3 + 1`, als
+ * Bézier `cubic-bezier(0.333333, 1, 0.666667, 1)` (lib/ui/animation.cpp).
+ * Schneller Antritt, sanftes Ausrollen, kein Überschwinger. Text, Symbole,
+ * Hover und Zustandswechsel fahren mit ihr.
  */
-export const EASE_STANDARD = [0.2, 0, 0, 1] as const;
+export const EASE_STANDARD = [0.333333, 1, 0.666667, 1] as const;
 
 /**
  * Die betonte Kurve für Flächen, die weit fahren: Panels, Dialoge, Karten,
@@ -42,19 +43,19 @@ export const EASE_EMPHASIZED = [0.16, 1, 0.3, 1] as const;
 export const EASE_EXIT = [0.4, 0, 1, 1] as const;
 
 /**
- * Die Instrumentenkurve der Sidebar (`cubic-bezier(0.16, 1, 0.3, 1)`):
- * dieselbe schnelle Anfahrt und lange Bremse wie die betonte Kurve, nur
- * knackiger. Sie trägt alle Bewegungen der Shell — Hover, Ein- und
- * Ausblenden von Overlay, Drawer und Palette.
+ * Die Instrumentenkurve der Sidebar ist die Noctalia EaseOutCubic
+ * (`cubic-bezier(0.333333, 1, 0.666667, 1)`, lib/ui/animation.cpp): dieselbe
+ * Kurve wie `EASE_STANDARD`. Sie trägt alle Bewegungen der Shell — Hover,
+ * Ein- und Ausblenden von Overlay, Drawer und Palette.
  */
-export const EASE_INSTRUMENT = [0.16, 1, 0.3, 1] as const;
+export const EASE_INSTRUMENT = [0.333333, 1, 0.666667, 1] as const;
 
 /* --------------------------------------------------------------------------
    Dauern
    -------------------------------------------------------------------------- */
 
-/** Hover und Zustandswechsel: 120 ms (reagieren). */
-export const DURATION_HOVER = 0.12;
+/** Hover und Zustandswechsel: 100 ms (Noctalia animation::fast). */
+export const DURATION_HOVER = 0.1;
 
 /**
  * Kleine Flächen, die auftreten: Menüs, Popover, Backdrops. 180 ms — sofort
@@ -82,10 +83,10 @@ export const DURATION_EXIT = 0.14;
 export const DURATION_ALERT = 0.22;
 
 /**
- * Hover und Zustandswechsel in Rail, Sidebar und Palette: 120 ms, dieselbe
- * Reaktionsstufe wie der Rest der Shell.
+ * Hover und Zustandswechsel in Rail, Sidebar und Palette: 100 ms, dieselbe
+ * EaseOutCubic-Reaktionsstufe wie der Rest der Shell.
  */
-export const DURATION_SIDEBAR_HOVER = 0.12;
+export const DURATION_SIDEBAR_HOVER = 0.1;
 
 /**
  * Overlay, Drawer und Palette treten ein: 220 ms — dieselbe ruhige Ankunft
@@ -98,17 +99,6 @@ export const DURATION_SIDEBAR_ENTER = 0.22;
  * Auftritt, er soll nur nicht schneiden.
  */
 export const DURATION_SIDEBAR_EXIT = 0.14;
-
-/* --------------------------------------------------------------------------
-   Federn
-   -------------------------------------------------------------------------- */
-
-/**
- * Der Tastendruck (`whileTap`). `visualDuration` statt Stiffness/Damping:
- * die Feder ist nach 160 ms sichtbar zur Ruhe, `bounce: 0.22` gibt ihr genau
- * einen kleinen Überschwinger — ein Knopf soll federn, nicht oszillieren.
- */
-export const SPRING_PRESS = { type: "spring", visualDuration: 0.16, bounce: 0.22 } as const;
 
 /* --------------------------------------------------------------------------
    Schleifen und Warte-Bewegungen

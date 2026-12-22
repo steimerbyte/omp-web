@@ -53,19 +53,19 @@ test("Standard-Button ist ein button mit Variante und Groesse default", () => {
   assert.match(html, /data-variant="default"/);
   assert.match(html, /data-size="default"/);
   assert.match(html, />Speichern</);
-  assert.match(html, /bg-primary/);
+  assert.match(html, /os-btn-default/);
 });
 
 test("size icon setzt die quadratische Groesse", () => {
   const html = renderToStaticMarkup(React.createElement(Button, { size: "icon" }, "×"));
   assert.match(html, /data-size="icon"/);
-  assert.match(html, /size-8/);
+  assert.match(html, /os-btn-icon/);
 });
 
 test("variant destructive traegt die Fehlerfarbe", () => {
   const html = renderToStaticMarkup(React.createElement(Button, { variant: "destructive" }, "Löschen"));
   assert.match(html, /data-variant="destructive"/);
-  assert.match(html, /text-destructive/);
+  assert.match(html, /os-btn-destructive/);
 });
 
 test("asChild rendert das Kind (a) und haengt die Button-Klassen daran", () => {
@@ -77,7 +77,7 @@ test("asChild rendert das Kind (a) und haengt die Button-Klassen daran", () => {
   assert.match(html, /data-slot="button"/);
   // Die Klassen des Buttons landen auf dem Anker — sonst saehe der Link aus
   // wie ein Link und nicht wie der Knopf, den er ersetzt.
-  assert.match(html, /inline-flex/);
+  assert.match(html, /os-btn/);
 });
 
 test("eine eigene Klasse wird zusammengefuehrt", () => {

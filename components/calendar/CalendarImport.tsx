@@ -350,7 +350,7 @@ export function CalendarImportButton({
         style={{
           position: "fixed",
           inset: 0,
-          background: "color-mix(in srgb, var(--bg-panel) 74%, transparent)",
+          background: "var(--nt-scrim)",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
@@ -373,10 +373,11 @@ export function CalendarImportButton({
             maxWidth: 520,
             maxHeight: "80vh",
             overflowY: "auto",
-            borderRadius: "var(--radius-panel)",
-            border: "1px solid var(--border-strong)",
-            background: "var(--bg-panel)",
-            boxShadow: "var(--shadow-2)",
+            borderRadius: "var(--nt-radius-xl)",
+            border: "1px solid var(--nt-outline-variant)",
+            background: "var(--nt-surface-container)",
+            color: "var(--nt-on-surface)",
+            boxShadow: "var(--nt-popup-shadow)",
             padding: "16px 18px",
             display: "flex",
             flexDirection: "column",
@@ -390,7 +391,7 @@ export function CalendarImportButton({
               fontSize: 20,
               fontWeight: 600,
               letterSpacing: "-0.01em",
-              color: "var(--text)",
+              color: "var(--nt-on-surface)",
             }}
           >
             {t("calendar.import.title")}
@@ -413,16 +414,16 @@ export function CalendarImportButton({
                 flexDirection: "column",
                 gap: 4,
                 padding: "9px 11px",
-                borderRadius: "var(--radius-control)",
-                border: "1px solid color-mix(in srgb, var(--danger) 55%, transparent)",
-                background: "color-mix(in srgb, var(--danger) 10%, transparent)",
+                borderRadius: "var(--nt-radius-md)",
+                border: "1px solid color-mix(in srgb, var(--nt-error) 55%, transparent)",
+                background: "color-mix(in srgb, var(--nt-error) 10%, transparent)",
               }}
             >
-              <span style={{ fontSize: 13, fontWeight: 500, color: "var(--danger)" }}>
+              <span style={{ fontSize: 13, fontWeight: 500, color: "var(--nt-error)" }}>
                 {error.headline}
               </span>
               {error.detail ? (
-                <span style={{ fontSize: 11, color: "var(--text-muted)", wordBreak: "break-word" }}>
+                <span style={{ fontSize: 11, color: "var(--nt-on-surface-variant)", wordBreak: "break-word" }}>
                   {error.detail}
                 </span>
               ) : null}
@@ -430,20 +431,20 @@ export function CalendarImportButton({
           ) : null}
 
           {phase === "loading" ? (
-            <div style={{ fontSize: 13, color: "var(--text-muted)" }}>
+            <div style={{ fontSize: 13, color: "var(--nt-on-surface-variant)" }}>
               {t("calendar.import.busyReading")}
             </div>
           ) : null}
 
           {phase === "applying" ? (
-            <div style={{ fontSize: 13, color: "var(--text-muted)" }}>
+            <div style={{ fontSize: 13, color: "var(--nt-on-surface-variant)" }}>
               {t("calendar.import.busyApplying")}
             </div>
           ) : null}
 
           {preview && phase === "preview" ? (
             <>
-              <div className="os-num" style={{ fontSize: 13, color: "var(--text)" }}>
+              <div className="os-num" style={{ fontSize: 13, color: "var(--nt-on-surface)" }}>
                 {previewCount > 0
                   ? t("calendar.import.previewCount", { count: previewCount, countSuffix: pluralSuffix(previewCount) })
                   : t("calendar.import.noEvents")}
@@ -451,13 +452,13 @@ export function CalendarImportButton({
 
               {preview.skipped.length > 0 ? (
                 <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-                  <div style={{ fontFamily: "var(--font-mono)", fontSize: 10, fontWeight: 500, letterSpacing: "0.6px", textTransform: "uppercase", color: "var(--text-muted)" }}>
+                  <div style={{ fontFamily: "var(--font-mono)", fontSize: 10, fontWeight: 500, letterSpacing: "0.6px", textTransform: "uppercase", color: "var(--nt-on-surface-variant)" }}>
                     {t("calendar.import.skippedTitle", { count: preview.skipped.length, countSuffix: pluralSuffix(preview.skipped.length) })}
                   </div>
                   <ul style={{ margin: 0, paddingLeft: 18, display: "flex", flexDirection: "column", gap: 4 }}>
                     {preview.skipped.map((entry, index) => (
-                      <li key={index} style={{ fontSize: 12, color: "var(--text-muted)", lineHeight: 1.45 }}>
-                        <span style={{ color: "var(--text)" }}>
+                      <li key={index} style={{ fontSize: 12, color: "var(--nt-on-surface-variant)", lineHeight: 1.45 }}>
+                        <span style={{ color: "var(--nt-on-surface)" }}>
                           {t(SKIP_REASON_LABELS[entry.reason] ?? "calendar.import.reasonUnknown")}
                         </span>
                         {entry.detail ? ` — ${entry.detail}` : null}
@@ -469,12 +470,12 @@ export function CalendarImportButton({
 
               {preview.warnings.length > 0 ? (
                 <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-                  <div style={{ fontFamily: "var(--font-mono)", fontSize: 10, fontWeight: 500, letterSpacing: "0.6px", textTransform: "uppercase", color: "var(--text-muted)" }}>
+                  <div style={{ fontFamily: "var(--font-mono)", fontSize: 10, fontWeight: 500, letterSpacing: "0.6px", textTransform: "uppercase", color: "var(--nt-on-surface-variant)" }}>
                     {t("calendar.import.warningsTitle")}
                   </div>
                   <ul style={{ margin: 0, paddingLeft: 18, display: "flex", flexDirection: "column", gap: 4 }}>
                     {preview.warnings.map((warning, index) => (
-                      <li key={index} style={{ fontSize: 12, color: "var(--text-muted)", lineHeight: 1.45 }}>
+                      <li key={index} style={{ fontSize: 12, color: "var(--nt-on-surface-variant)", lineHeight: 1.45 }}>
                         {warning}
                       </li>
                     ))}
@@ -483,19 +484,19 @@ export function CalendarImportButton({
               ) : null}
 
               {preview.unexpandedRecurrences > 0 ? (
-                <div style={{ fontSize: 12, color: "var(--text-muted)" }}>
+                <div style={{ fontSize: 12, color: "var(--nt-on-surface-variant)" }}>
                   {t("calendar.import.unexpandedCount", { count: preview.unexpandedRecurrences, countSuffix: pluralSuffix(preview.unexpandedRecurrences) })}
                 </div>
               ) : null}
 
               {ignoredEntries.length > 0 ? (
                 <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-                  <div style={{ fontFamily: "var(--font-mono)", fontSize: 10, fontWeight: 500, letterSpacing: "0.6px", textTransform: "uppercase", color: "var(--text-muted)" }}>
+                  <div style={{ fontFamily: "var(--font-mono)", fontSize: 10, fontWeight: 500, letterSpacing: "0.6px", textTransform: "uppercase", color: "var(--nt-on-surface-variant)" }}>
                     {t("calendar.import.ignoredTitle")}
                   </div>
                   <ul style={{ margin: 0, paddingLeft: 18, display: "flex", flexDirection: "column", gap: 3 }}>
                     {ignoredEntries.map(([key, count]) => (
-                      <li key={key} style={{ fontSize: 12, color: "var(--text-muted)" }}>
+                      <li key={key} style={{ fontSize: 12, color: "var(--nt-on-surface-variant)" }}>
                         {IGNORED_LABELS[key] ? t(IGNORED_LABELS[key]) : key}
                         {`: ${count}`}
                       </li>
@@ -508,7 +509,7 @@ export function CalendarImportButton({
 
           {applied && phase === "done" ? (
             <>
-              <div style={{ fontSize: 13, color: "var(--text)" }}>
+              <div style={{ fontSize: 13, color: "var(--nt-on-surface)" }}>
                 {applied.imported > 0
                   ? t("calendar.import.doneCount", { count: applied.imported, countSuffix: pluralSuffix(applied.imported) })
                   : t("calendar.import.doneNone")}
@@ -516,12 +517,12 @@ export function CalendarImportButton({
 
               {applied.warnings.length > 0 ? (
                 <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-                  <div style={{ fontFamily: "var(--font-mono)", fontSize: 10, fontWeight: 500, letterSpacing: "0.6px", textTransform: "uppercase", color: "var(--text-muted)" }}>
+                  <div style={{ fontFamily: "var(--font-mono)", fontSize: 10, fontWeight: 500, letterSpacing: "0.6px", textTransform: "uppercase", color: "var(--nt-on-surface-variant)" }}>
                     {t("calendar.import.warningsTitle")}
                   </div>
                   <ul style={{ margin: 0, paddingLeft: 18, display: "flex", flexDirection: "column", gap: 4 }}>
                     {applied.warnings.map((warning, index) => (
-                      <li key={index} style={{ fontSize: 12, color: "var(--text-muted)", lineHeight: 1.45 }}>
+                      <li key={index} style={{ fontSize: 12, color: "var(--nt-on-surface-variant)", lineHeight: 1.45 }}>
                         {warning}
                       </li>
                     ))}
@@ -531,13 +532,13 @@ export function CalendarImportButton({
 
               {applied.skipped.length > 0 ? (
                 <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
-                  <div style={{ fontFamily: "var(--font-mono)", fontSize: 10, fontWeight: 500, letterSpacing: "0.6px", textTransform: "uppercase", color: "var(--text-muted)" }}>
+                  <div style={{ fontFamily: "var(--font-mono)", fontSize: 10, fontWeight: 500, letterSpacing: "0.6px", textTransform: "uppercase", color: "var(--nt-on-surface-variant)" }}>
                     {t("calendar.import.skippedTitle", { count: applied.skipped.length, countSuffix: pluralSuffix(applied.skipped.length) })}
                   </div>
                   <ul style={{ margin: 0, paddingLeft: 18, display: "flex", flexDirection: "column", gap: 4 }}>
                     {applied.skipped.map((entry, index) => (
-                      <li key={index} style={{ fontSize: 12, color: "var(--text-muted)", lineHeight: 1.45 }}>
-                        <span style={{ color: "var(--text)" }}>
+                      <li key={index} style={{ fontSize: 12, color: "var(--nt-on-surface-variant)", lineHeight: 1.45 }}>
+                        <span style={{ color: "var(--nt-on-surface)" }}>
                           {t(SKIP_REASON_LABELS[entry.reason] ?? "calendar.import.reasonUnknown")}
                         </span>
                         {entry.detail ? ` — ${entry.detail}` : null}
@@ -554,18 +555,10 @@ export function CalendarImportButton({
               <button
                 type="button"
                 onClick={handleCancel}
+                className="os-btn os-btn-outline os-btn-sm"
                 style={{
                   padding: "0 12px",
                   height: 32,
-                  fontSize: 10,
-                  letterSpacing: "0.5px",
-                  textTransform: "uppercase",
-                  fontFamily: "var(--font-mono)",
-                  cursor: "pointer",
-                  border: "1px solid var(--border)",
-                  background: "var(--bg-subtle)",
-                  color: "var(--text-muted)",
-                  borderRadius: "var(--radius-control)",
                 }}
               >
                 {t("calendar.import.close")}
@@ -576,19 +569,10 @@ export function CalendarImportButton({
                   type="button"
                   onClick={handleCancel}
                   disabled={busy}
+                  className="os-btn os-btn-outline os-btn-sm"
                   style={{
                     padding: "0 12px",
                     height: 32,
-                    fontSize: 10,
-                    letterSpacing: "0.5px",
-                    textTransform: "uppercase",
-                    fontFamily: "var(--font-mono)",
-                    cursor: busy ? "default" : "pointer",
-                    border: "1px solid var(--border)",
-                    background: "var(--bg-subtle)",
-                    color: "var(--text-muted)",
-                    borderRadius: "var(--radius-control)",
-                    opacity: busy ? 0.6 : 1,
                   }}
                 >
                   {t("calendar.import.cancel")}
@@ -608,12 +592,10 @@ export function CalendarImportButton({
                     type="button"
                     onClick={() => { void handleApply(); }}
                     disabled={busy || previewCount === 0}
-                    className="os-btn-primary"
+                    className="os-btn os-btn-primary os-btn-sm"
                     style={{
                       padding: "0 14px",
                       height: 32,
-                      fontSize: 13,
-                      cursor: busy || previewCount === 0 ? "not-allowed" : "pointer",
                     }}
                   >
                     {phase === "applying" ? t("calendar.import.busyApplying") : t("calendar.import.apply")}
@@ -633,23 +615,15 @@ export function CalendarImportButton({
       <button
         type="button"
         onClick={() => fileInputRef.current?.click()}
+        className="os-btn os-btn-outline os-btn-sm"
         style={{
           display: "inline-flex",
           alignItems: "center",
           gap: 6,
           height: compact ? 44 : 32,
+          minHeight: compact ? 44 : 32,
           flex: compact ? "1 1 auto" : undefined,
           padding: "0 12px",
-          fontSize: 10,
-          fontWeight: 500,
-          letterSpacing: "0.5px",
-          textTransform: "uppercase",
-          fontFamily: "var(--font-mono)",
-          borderRadius: "var(--radius-control)",
-          cursor: "pointer",
-          border: "1px solid var(--border-strong)",
-          background: "var(--bg-panel)",
-          color: "var(--text-muted)",
           whiteSpace: "nowrap",
           flexShrink: compact ? 1 : 0,
         }}

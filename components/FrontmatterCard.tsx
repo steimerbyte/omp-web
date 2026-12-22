@@ -55,7 +55,7 @@ export function FrontmatterCard({ data }: FrontmatterCardProps) {
             <span
               className="markdown-frontmatter-tag"
               key={`${tag}-${index}`}
-              style={{ borderRadius: 999, padding: "1px 7px", fontFamily: "var(--font-mono)", fontSize: 9.5, letterSpacing: "0.6px", textTransform: "uppercase", lineHeight: 1.5 }}
+              style={{ borderRadius: "var(--nt-radius-sm)", padding: "1px 7px", fontFamily: "var(--font-mono)", fontSize: 9.5, letterSpacing: "0.6px", textTransform: "uppercase", lineHeight: 1.5 }}
             >
               {tag}
             </span>

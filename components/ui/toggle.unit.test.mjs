@@ -24,6 +24,8 @@ test("ist ein type=button und traegt Zustand plus Beschriftung", () => {
   assert.match(html, /aria-label="Disable package"/);
   assert.match(html, /title="Disable package"/);
   assert.match(html, /width:40px/);
+  assert.match(html, /height:24px/);
+  assert.match(html, /os-toggle/);
 });
 
 test("disabled sperrt den Knopf und meldet den aus-Zustand", () => {
@@ -38,5 +40,5 @@ test("eine eigene Klasse bleibt erhalten", () => {
   const html = renderToStaticMarkup(
     React.createElement(Toggle, { checked: true, onChange() {}, label: "x", className: "ml-2" })
   );
-  assert.match(html, /class="ml-2"/);
+  assert.match(html, /class="os-toggle ml-2"/);
 });

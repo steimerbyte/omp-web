@@ -250,8 +250,7 @@ function DownloadLink({ filePath, sourceSessionId }: { filePath: string; sourceS
       download={getFileName(filePath)}
       title={t("i18n.downloadFile")}
       aria-label={t("i18n.downloadFile")}
-      className="file-viewer-icon-button"
-      style={{ borderRadius: "var(--radius-control)" }}
+      className="os-btn os-btn-ghost os-btn-icon"
     >
       <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
@@ -958,7 +957,7 @@ function TextFileViewer({ filePath, cwd, sourceSessionId, onOpenFile, onMentionL
 
         <div className="file-viewer-controls">
           {displayModes.length > 1 && (
-            <div className="file-viewer-mode-switch" aria-label={t("i18n.fileViewMode")} style={{ borderRadius: "var(--radius-control)" }}>
+            <div className="file-viewer-mode-switch" aria-label={t("i18n.fileViewMode")} style={{ height: "auto", minHeight: 32, overflow: "hidden" }}>
               {displayModes.map((mode) => {
                 const active = effectiveDisplayMode === mode;
                 return (
@@ -968,13 +967,7 @@ function TextFileViewer({ filePath, cwd, sourceSessionId, onOpenFile, onMentionL
                     onClick={() => setDisplayMode(mode)}
                     title={mode === "diff" ? t("i18n.compareHead") : undefined}
                     aria-pressed={active}
-                    className="file-viewer-mode-button"
-                    style={{
-                      borderRadius: "var(--radius-control)",
-                      background: active ? "var(--accent-soft)" : "transparent",
-                      color: active ? "var(--accent-text)" : "var(--text-muted)",
-                      fontWeight: active ? 600 : 500,
-                    }}
+                    className="os-btn os-btn-tab os-btn-sm file-viewer-mode-button"
                   >
                     {DISPLAY_MODE_LABELS[mode]}
                   </button>
@@ -1005,8 +998,7 @@ function TextFileViewer({ filePath, cwd, sourceSessionId, onOpenFile, onMentionL
                 }
                 aria-label={t("files.mention")}
                 disabled={!onAtMention && !onMentionLines}
-                className="file-viewer-icon-button"
-                style={{ borderRadius: "var(--radius-control)" }}
+                className="os-btn os-btn-ghost os-btn-icon"
               >
                 <MentionIcon />
               </button>
@@ -1019,12 +1011,7 @@ function TextFileViewer({ filePath, cwd, sourceSessionId, onOpenFile, onMentionL
                   title={wrapLines ? t("i18n.disableWrap") : t("i18n.enableWrap")}
                   aria-label={wrapLines ? t("i18n.disableWrap") : t("i18n.enableWrap")}
                   aria-pressed={wrapLines}
-                  className="file-viewer-icon-button"
-                  style={{
-                    borderRadius: "var(--radius-control)",
-                    background: wrapLines ? "var(--accent-soft)" : "transparent",
-                    color: wrapLines ? "var(--accent-text)" : "var(--text-muted)",
-                  }}
+                  className="os-btn os-btn-ghost os-btn-icon"
                 >
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d="M3 6h18" />
@@ -1060,10 +1047,9 @@ function TextFileViewer({ filePath, cwd, sourceSessionId, onOpenFile, onMentionL
                   disabled={!editDirty || editSaving}
                   title="Discard changes"
                   aria-label="Discard changes"
-                  className="file-viewer-icon-button"
-                  style={{ borderRadius: "var(--radius-control)" }}
+                  className="os-btn os-btn-ghost os-btn-icon"
                 >
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
                     <path d="M3 12a9 9 0 1 0 3-6.7" />
                     <path d="M3 4v5h5" />
                   </svg>
@@ -1074,16 +1060,7 @@ function TextFileViewer({ filePath, cwd, sourceSessionId, onOpenFile, onMentionL
                   disabled={!editCanSave}
                   title={editSaving ? "Saving…" : "Save (Ctrl+S)"}
                   aria-label="Save"
-                  className="file-viewer-icon-button"
-                  style={{
-                    borderRadius: "var(--radius-control)",
-                    width: "auto",
-                    flex: "0 0 auto",
-                    padding: "0 9px",
-                    background: editDirty ? "var(--accent)" : "transparent",
-                    color: editDirty ? "var(--accent-fg, var(--bg))" : "var(--text-muted)",
-                    fontWeight: 500,
-                  }}
+                  className="os-btn os-btn-primary os-btn-sm"
                 >
                   {editSaving ? "…" : "Save"}
                 </button>
@@ -1179,7 +1156,7 @@ function TextFileViewer({ filePath, cwd, sourceSessionId, onOpenFile, onMentionL
                 role="alert"
                 style={{
                   padding: "8px 16px",
-                  borderBottom: "1px solid var(--border)",
+                  borderBottom: "1px solid var(--nt-outline-variant)",
                   background: "color-mix(in srgb, var(--danger) 10%, transparent)",
                   color: "var(--danger)",
                   fontSize: 12,
@@ -1199,8 +1176,8 @@ function TextFileViewer({ filePath, cwd, sourceSessionId, onOpenFile, onMentionL
                       setEditConflict(null);
                       setEditError(null);
                     }}
-                    className="max-sm:min-h-[44px]"
-                    style={{ padding: "4px 10px", height: 22, fontSize: 12, borderRadius: "var(--radius-control)", flex: "0 0 auto", border: "1px solid var(--border-strong)", background: "var(--bg-panel)", color: "var(--text)", cursor: "pointer", whiteSpace: "nowrap" }}
+                    className="os-btn os-btn-outline os-btn-sm max-sm:min-h-[44px]"
+                    style={{ flexShrink: 0 }}
                   >
                     Reload from disk
                   </button>

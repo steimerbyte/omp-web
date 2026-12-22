@@ -4,6 +4,7 @@ import { Pressable } from "@/components/motion/Pressable";
 import { Skeleton } from "@/components/motion/Skeleton";
 import { useI18n } from "@/hooks/useI18n";
 import styles from "./PriorityFilterBar.module.css";
+import projectControls from "./ProjectControls.module.css";
 import { DEFAULT_PRIORITIES, PRIORITY_IDS, type PriorityDef } from "@/lib/projects-schema";
 
 /**
@@ -115,7 +116,7 @@ function Count({
         fontSize: 11,
         fontWeight: 500,
         letterSpacing: "0.02em",
-        color: active ? "var(--accent-text)" : "var(--text-muted)",
+        color: active ? "var(--nt-on-primary)" : "var(--nt-on-surface-variant)",
       }}
     >
       {loading ? <Skeleton width={COUNT_SLOT} height={10} radius={4} /> : value}
@@ -124,8 +125,8 @@ function Count({
 }
 
 /**
- * One Noctalia pill: body face, hairline, tabular count. The active chip uses
- * the accent surface and becomes semibold instead of a raised plate.
+ * One Noctalia tab: body face, tabular count. The selected chip gets the
+ * global tab palette via `aria-pressed` instead of a raised plate.
  */
 function Chip({
   active,
@@ -139,7 +140,8 @@ function Chip({
   return (
     <Pressable
       onClick={onClick}
-      className="max-sm:min-h-[44px]"
+      aria-pressed={active}
+      className={`os-btn os-btn-tab os-btn-sm ${projectControls.compact}`}
       style={{
         display: "inline-flex",
         alignItems: "center",
@@ -149,15 +151,6 @@ function Chip({
         flexShrink: 0,
         whiteSpace: "nowrap",
         padding: "0 12px",
-        fontSize: 12.5,
-        fontFamily: "var(--font-body)",
-        fontWeight: active ? 600 : 500,
-        letterSpacing: "0.01em",
-        borderRadius: 999,
-        cursor: "pointer",
-        border: `1px solid ${active ? "var(--accent)" : "var(--border-strong)"}`,
-        background: active ? "var(--accent-soft)" : "var(--bg-panel)",
-        color: active ? "var(--accent-text)" : "var(--text-muted)",
       }}
     >
       {children}

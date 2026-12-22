@@ -195,23 +195,15 @@ function ProcessDetailsGroup({ collapsed, onToggle, messageCount, toolCallCount,
         type="button"
         aria-expanded={expanded}
         onClick={onToggle}
+        className="os-btn os-btn-outline"
         style={{
           display: "flex",
           alignItems: "center",
+          justifyContent: "flex-start",
           gap: 8,
           width: "auto",
           minHeight: isMobile ? 44 : 30,
           padding: isMobile ? "0 10px" : "4px 10px",
-          border: "1px solid var(--border)",
-          borderRadius: "var(--radius-control)",
-          background: "var(--bg-subtle)",
-          color: "var(--text-muted)",
-          cursor: "pointer",
-          fontFamily: "var(--font-mono)",
-          fontSize: 11,
-          fontWeight: 500,
-          letterSpacing: "0.6px",
-          textTransform: "uppercase",
           textAlign: "left",
         }}
         title={expanded ? t("chat.collapseProcess") : t("chat.expandProcess")}
@@ -843,13 +835,11 @@ export function ChatWindow({ session, newSessionCwd, onAgentEnd, onAttentionNeed
                         aria-expanded={historyOpen}
                         aria-controls="chat-history"
                         onClick={() => setHistoryOpen((open) => !open)}
+                        className="os-btn os-btn-outline"
                         style={{
-                          display: "flex", alignItems: "center", gap: 8, width: "100%",
+                          display: "flex", alignItems: "center", justifyContent: "flex-start", gap: 8, width: "100%",
                           minHeight: isMobile ? 44 : 36, padding: "0 10px",
-                          background: "var(--bg-panel)", border: "1px solid var(--border)",
-                          borderRadius: "var(--radius-control)", color: "var(--text-muted)",
-                          fontFamily: "var(--font-mono)", fontSize: 11, letterSpacing: "0.06em",
-                          cursor: "pointer", textAlign: "left",
+                          textAlign: "left",
                         }}
                       >
                         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flexShrink: 0, transform: historyOpen ? "rotate(180deg)" : undefined }}>
@@ -868,7 +858,7 @@ export function ChatWindow({ session, newSessionCwd, onAgentEnd, onAttentionNeed
                     const firstOfFileRun = item.presentsFiles && (offset === 0 || !windowRows[offset - 1].presentsFiles);
                     const fileNote = offset < historyPlan.cut && firstOfFileRun ? (
                       <div style={{ display: "flex", justifyContent: "flex-end", marginBottom: 4 }}>
-                        <span style={{ fontFamily: "var(--font-mono)", fontSize: 11, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--success)", border: "1px solid color-mix(in srgb, var(--success) 35%, transparent)", borderRadius: "var(--radius-control)", padding: "2px 6px" }}>
+                        <span style={{ fontFamily: "var(--font-mono)", fontSize: 11, letterSpacing: "0.08em", textTransform: "uppercase", color: "var(--success)", border: "1px solid color-mix(in srgb, var(--success) 35%, transparent)", borderRadius: "var(--nt-radius-sm)", padding: "2px 6px" }}>
                           {t("chat.fileMessage")}
                         </span>
                       </div>
@@ -963,27 +953,16 @@ export function ChatWindow({ session, newSessionCwd, onAgentEnd, onAttentionNeed
             onClick={resumeAutoFollow}
             aria-label={t("chat.jumpToBottom")}
             title={t("chat.jumpToBottom")}
+            className="os-btn os-btn-outline"
             style={{
               position: "absolute",
               bottom: 16,
               left: "50%",
               transform: "translateX(-50%)",
               zIndex: 40,
-              display: "flex",
-              alignItems: "center",
               gap: 6,
               minHeight: isMobile ? 44 : 32,
               padding: isMobile ? "0 14px" : "6px 12px",
-              borderRadius: "var(--radius-control)",
-              border: "1px solid var(--border-strong)",
-              background: "var(--bg-panel)",
-              color: "var(--text-muted)",
-              fontSize: 11,
-              fontWeight: 500,
-              letterSpacing: "0.6px",
-              textTransform: "uppercase",
-              fontFamily: "var(--font-mono)",
-              cursor: "pointer",
             }}
           >
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -1397,6 +1376,7 @@ function ExtensionDialog({
                             role={question.multi ? "checkbox" : "radio"}
                             aria-checked={checked}
                             onClick={() => toggleOption(question.id, optionIndex, question.multi ?? false)}
+                            className={`os-btn os-btn-outline${checked ? " is-selected" : ""}`}
                             style={{
                               display: "grid",
                               gridTemplateColumns: "18px minmax(0, 1fr) auto",
@@ -1405,11 +1385,6 @@ function ExtensionDialog({
                               width: "100%",
                               minHeight: isMobile ? 44 : undefined,
                               padding: "9px 10px",
-                              border: `1px solid ${checked ? "color-mix(in srgb, var(--accent) 55%, var(--border))" : "var(--border)"}`,
-                              borderRadius: "var(--radius-control)",
-                              background: checked ? "var(--accent-soft)" : "var(--bg)",
-                              color: checked ? "var(--accent-text)" : "var(--text)",
-                              cursor: "pointer",
                               textAlign: "left",
                             }}
                           >
@@ -1421,10 +1396,10 @@ function ExtensionDialog({
                                 width: 16,
                                 height: 16,
                                 marginTop: 1,
-                                border: `1px solid ${checked ? "var(--accent)" : "var(--text-dim)"}`,
-                                borderRadius: "var(--radius-control)",
-                                background: checked ? "var(--accent)" : "transparent",
-                                color: "var(--accent-fg, var(--bg))",
+                                border: `1px solid ${checked ? "var(--nt-primary)" : "var(--nt-outline-variant)"}`,
+                                borderRadius: "var(--nt-radius-sm)",
+                                background: checked ? "var(--nt-primary)" : "transparent",
+                                color: "var(--nt-on-primary)",
                                 fontSize: 11,
                                 lineHeight: 1,
                               }}
@@ -1434,7 +1409,7 @@ function ExtensionDialog({
                                   <polyline points="2 5.2 4.1 7.2 8 2.8" />
                                 </svg>
                               ) : (
-                                <span style={{ width: 5, height: 5, borderRadius: "var(--radius-control)", background: "currentColor" }} />
+                                <span style={{ width: 5, height: 5, borderRadius: "50%", background: "currentColor" }} />
                               ))}
                             </span>
                             <span style={{ minWidth: 0 }}>
@@ -1490,14 +1465,16 @@ function ExtensionDialog({
             <button
               type="button"
               onClick={() => onRespond(request, { cancelled: true })}
-              style={{ minHeight: isMobile ? 44 : 28, padding: "0 12px", border: "1px solid var(--border-strong)", borderRadius: "var(--radius-control)", background: "transparent", color: "var(--text-muted)", cursor: "pointer", fontFamily: "var(--font-mono)", fontSize: 11, fontWeight: 500, letterSpacing: "0.6px", textTransform: "uppercase" }}
+              className="os-btn os-btn-outline"
+              style={{ minHeight: isMobile ? 44 : 28, padding: "0 12px" }}
             >
               {t("chat.cancel")}
             </button>
             <button
               type="button"
               onClick={() => onRespond(request, { value: JSON.stringify({ kind: "chat" }) })}
-              style={{ minHeight: isMobile ? 44 : 28, padding: "0 12px", border: "1px solid var(--border-strong)", borderRadius: "var(--radius-control)", background: "transparent", color: "var(--text)", cursor: "pointer", fontFamily: "var(--font-mono)", fontSize: 11, fontWeight: 500, letterSpacing: "0.6px", textTransform: "uppercase" }}
+              className="os-btn os-btn-outline"
+              style={{ minHeight: isMobile ? 44 : 28, padding: "0 12px" }}
             >
               {t("chat.chatAboutThis")}
             </button>
@@ -1505,13 +1482,10 @@ function ExtensionDialog({
               type="button"
               disabled={!canSubmit}
               onClick={submitAnswers}
-              className="os-btn-primary"
+              className="os-btn os-btn-primary"
               style={{
                 minHeight: isMobile ? 44 : 28,
                 padding: "0 12px",
-                fontSize: 12,
-                cursor: canSubmit ? "pointer" : "not-allowed",
-                opacity: canSubmit ? 1 : 0.45,
               }}
             >
               {t("chat.submitAnswer")}
@@ -1594,15 +1568,16 @@ function ExtensionDialog({
                 onClick={() => onRespond(request, {
                   value: JSON.stringify({ action: "refine", feedback: planFeedback.trim() }),
                 })}
-                style={{ minHeight: isMobile ? 44 : 28, padding: "0 12px", border: "1px solid var(--border-strong)", borderRadius: "var(--radius-control)", background: "transparent", color: "var(--text)", cursor: "pointer", fontFamily: "var(--font-mono)", fontSize: 11, fontWeight: 500, letterSpacing: "0.6px", textTransform: "uppercase" }}
+                className="os-btn os-btn-outline"
+                style={{ minHeight: isMobile ? 44 : 28, padding: "0 12px" }}
               >
                 {t("chat.refinePlan")}
               </button>
               <button
                 type="button"
                 onClick={() => onRespond(request, { value: JSON.stringify({ action: "approve" }) })}
-                className="os-btn-primary"
-                style={{ minHeight: isMobile ? 44 : 28, padding: "0 12px", fontSize: 12, cursor: "pointer" }}
+                className="os-btn os-btn-primary"
+                style={{ minHeight: isMobile ? 44 : 28, padding: "0 12px" }}
               >
                 {t("chat.approvePlan")}
               </button>
@@ -1653,18 +1628,15 @@ function ExtensionDialog({
               {request.options.map((option) => (
                 <button
                   key={option}
+                  type="button"
                   onClick={() => onRespond(request, { value: option })}
+                  className="os-btn os-btn-outline"
                   style={{
+                    justifyContent: "flex-start",
                     width: "100%",
                     minHeight: isMobile ? 44 : undefined,
                     padding: "9px 10px",
-                    borderRadius: "var(--radius-control)",
-                    border: "1px solid var(--border)",
-                    background: "var(--bg-panel)",
-                    color: "var(--text)",
-                    cursor: "pointer",
                     textAlign: "left",
-                    fontSize: 13,
                   }}
                 >
                   {option}
@@ -1722,37 +1694,31 @@ function ExtensionDialog({
 
         <div style={{ display: "flex", justifyContent: "flex-end", gap: 8, padding: "10px 14px", borderTop: "1px solid var(--border)", background: "var(--bg-panel)" }}>
           <button
+            type="button"
             onClick={() => onRespond(request, { cancelled: true })}
+            className="os-btn os-btn-outline"
             style={{
               minHeight: isMobile ? 44 : 28,
               padding: "0 12px",
-              borderRadius: "var(--radius-control)",
-              border: "1px solid var(--border-strong)",
-              background: "transparent",
-              color: "var(--text-muted)",
-              cursor: "pointer",
-              fontFamily: "var(--font-mono)",
-              fontSize: 11,
-              fontWeight: 500,
-              letterSpacing: "0.6px",
-              textTransform: "uppercase",
             }}
           >
              {t("chat.cancel")}
           </button>
           {request.method === "confirm" ? (
             <button
+              type="button"
               onClick={submitValue}
-              className="os-btn-primary"
-              style={{ minHeight: isMobile ? 44 : 28, padding: "0 12px", fontSize: 12, cursor: "pointer" }}
+              className="os-btn os-btn-primary"
+              style={{ minHeight: isMobile ? 44 : 28, padding: "0 12px" }}
             >
                {t("chat.confirm")}
             </button>
           ) : request.method !== "select" ? (
             <button
+              type="button"
               onClick={submitValue}
-              className="os-btn-primary"
-              style={{ minHeight: isMobile ? 44 : 28, padding: "0 12px", fontSize: 12, cursor: "pointer" }}
+              className="os-btn os-btn-primary"
+              style={{ minHeight: isMobile ? 44 : 28, padding: "0 12px" }}
             >
                {t("chat.submit")}
             </button>
@@ -1871,20 +1837,12 @@ function ExtensionCustomPanel({
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, padding: "5px 10px", borderBottom: "1px solid var(--border)", background: "var(--bg-subtle)" }}>
            <div style={{ color: "var(--text)", fontFamily: "var(--font-mono)", fontSize: 11, fontWeight: 500, letterSpacing: "0.8px", textTransform: "uppercase" }}>{t("chat.extensionPanel")}</div>
           <button
+            type="button"
             onClick={() => onInput(request, "\x03")}
+            className="os-btn os-btn-outline"
             style={{
               minHeight: isMobile ? 44 : 28,
               padding: isMobile ? "0 12px" : "3px 9px",
-              borderRadius: "var(--radius-control)",
-              border: "1px solid var(--border-strong)",
-              background: "transparent",
-              color: "var(--text-muted)",
-              cursor: "pointer",
-              fontFamily: "var(--font-mono)",
-              fontSize: 11,
-              fontWeight: 500,
-              letterSpacing: "0.6px",
-              textTransform: "uppercase",
             }}
           >
              {t("chat.close")}

@@ -473,14 +473,14 @@ test("a preset lock closes the menu and unlocking does not bring it back", async
 
   await act(async () => { reactOnClick(presetTrigger(container))({}); });
   assert.equal(presetMenuRows(container), 1, "ein Klick oeffnet das Menue");
-  assert.match(presetTrigger(container).getAttribute("style") ?? "", /--bg-hover/);
+  assert.ok(presetTrigger(container).classList.contains("is-active"), "der offene Ausloeser ist aktiv markiert");
 
   await act(async () => { render(true); });
   assert.equal(presetMenuRows(container), 0, "die Sperre schliesst das Menue");
   assert.notEqual(presetTrigger(container).getAttribute("disabled"), null, "der Ausloeser ist gesperrt");
-  assert.doesNotMatch(presetTrigger(container).getAttribute("style") ?? "", /--bg-hover/);
+  assert.ok(!presetTrigger(container).classList.contains("is-active"), "der gesperrte Ausloeser ist nicht aktiv");
 
   await act(async () => { render(false); });
   assert.equal(presetMenuRows(container), 0, "nach dem Entsperren bleibt das Menue zu");
-  assert.doesNotMatch(presetTrigger(container).getAttribute("style") ?? "", /--bg-hover/);
+  assert.ok(!presetTrigger(container).classList.contains("is-active"), "der geschlossene Ausloeser ist nicht aktiv");
 });

@@ -54,13 +54,13 @@ test("Standard-Badge ist ein span mit Variante default", () => {
   assert.match(html, /data-variant="default"/);
   assert.match(html, />Neu</);
   // Die Variante traegt die Primaerfarbe; ohne sie waere das Badge unsichtbar.
-  assert.match(html, /bg-primary/);
+  assert.match(html, /bg-\[var\(--nt-primary\)\]/);
 });
 
 test("variant waehlt die Farbklasse und setzt data-variant", () => {
   const html = renderToStaticMarkup(React.createElement(Badge, { variant: "destructive" }, "Fehler"));
   assert.match(html, /data-variant="destructive"/);
-  assert.match(html, /text-destructive/);
+  assert.match(html, /text-\[var\(--nt-on-error\)\]/);
 });
 
 test("asChild gibt das Attribut an das Kind weiter statt einen span zu bauen", () => {

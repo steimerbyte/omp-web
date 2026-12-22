@@ -157,36 +157,13 @@ export function OmpUpdateIndicator() {
         aria-haspopup="dialog"
         onClick={() => setOpen((value) => !value)}
         title={t("updates.availableTitle", { version: displayVersion(release.version) })}
+        className="os-btn os-btn-outline os-btn-sm"
         style={{
           width: "100%",
-          minHeight: 32,
-          height: 32,
-          display: "flex",
-          alignItems: "center",
           justifyContent: "flex-start",
           gap: 8,
-          padding: "6px 10px",
-          border: "none",
-          borderTop: "1px solid var(--border)",
-          borderRadius: "var(--radius-control)",
-          background: "var(--bg-subtle)",
-          color: "var(--text-muted)",
-          cursor: "pointer",
-          fontSize: 10,
-          letterSpacing: "0.6px",
-          textTransform: "uppercase",
-          fontFamily: "var(--font-mono)",
-          whiteSpace: "nowrap",
+          borderTop: "1px solid var(--nt-outline-variant)",
           overflow: "hidden",
-          transition: "background-color var(--duration-hover) var(--ease-standard), color var(--duration-hover) var(--ease-standard)",
-        }}
-        onMouseEnter={(event) => {
-          event.currentTarget.style.background = "var(--bg-hover)";
-          event.currentTarget.style.color = "var(--text)";
-        }}
-        onMouseLeave={(event) => {
-          event.currentTarget.style.background = "var(--bg-subtle)";
-          event.currentTarget.style.color = "var(--text-muted)";
         }}
       >
         <span aria-hidden="true" style={{ width: 6, height: 6, borderRadius: "50%", background: "var(--warning)" }} />
@@ -242,7 +219,7 @@ export function OmpUpdateIndicator() {
                 href={release.htmlUrl}
                 target="_blank"
                 rel="noreferrer"
-                style={{ color: "var(--text)", fontSize: 11, textDecoration: "underline", textUnderlineOffset: 3 }}
+                className="os-btn os-btn-ghost os-btn-sm"
               >
                 {t("updates.viewRelease")}
               </a>

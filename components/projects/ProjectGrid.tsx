@@ -108,12 +108,12 @@ export function ProjectGrid({
             fontWeight: 600,
             letterSpacing: "-0.01em",
             lineHeight: 1.2,
-            color: "var(--text)",
+            color: "var(--nt-on-surface)",
           }}
         >
           {t("projects.empty")}
         </div>
-        <div style={{ fontSize: 13.5, lineHeight: 1.6, color: "var(--text-muted)", maxWidth: "56ch" }}>
+        <div style={{ fontSize: 13.5, lineHeight: 1.6, color: "var(--nt-on-surface-variant)", maxWidth: "56ch" }}>
           {t("projects.emptyHint")}
         </div>
       </div>
@@ -145,18 +145,18 @@ export function ProjectGrid({
                   fontWeight: 600,
                   letterSpacing: "0.07em",
                   textTransform: "uppercase",
-                  color: "var(--text-muted)",
+                  color: "var(--nt-on-surface-variant)",
                 }}
               >
                 {priority?.name ?? id}
               </h2>
               <span
                 className="os-num"
-                style={{ fontFamily: "var(--font-mono)", fontSize: 11, color: "var(--text-muted)" }}
+                style={{ fontFamily: "var(--font-mono)", fontSize: 11, color: "var(--nt-on-surface-variant)" }}
               >
                 {group.length}
               </span>
-              <span style={{ flex: 1, height: 1, background: "var(--border)" }} />
+              <span style={{ flex: 1, height: 1, background: "var(--nt-outline-variant)" }} />
             </div>
 
             <div
@@ -170,7 +170,7 @@ export function ProjectGrid({
                 <ProjectCard
                   key={project.root}
                   project={project}
-                  priorityColor={(priority?.colorValue ?? "var(--text-dim)") as PriorityColorValue}
+                  priorityColor={(priority?.colorValue ?? "var(--nt-on-surface-variant)") as PriorityColorValue}
                   priorityName={priority?.name ?? id}
                   sizeError={sizeError}
                   onTodosChange={onTodosChange}

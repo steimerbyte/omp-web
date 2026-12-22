@@ -5,7 +5,7 @@ import { motion } from "motion/react";
 import { Enter } from "./motion/Enter";
 import { Pressable } from "./motion/Pressable";
 import { Shimmer } from "./motion/Shimmer";
-import { PULSE_TRANSITION, SPRING_PRESS } from "./motion/animations";
+import { PULSE_TRANSITION } from "./motion/animations";
 import { useAnimationMode } from "./motion/hooks";
 import { useFixedPopover } from "@/hooks/useFixedPopover";
 
@@ -169,6 +169,8 @@ export function TerminalDropdown({ cwd, onOpenTerminal }: Props) {
       <Pressable
         ref={triggerRef}
         tint
+        className="os-btn os-btn-ghost"
+        data-active={open || undefined}
         type="button"
         onClick={() => setOpen((v) => !v)}
         title="Terminal"
@@ -181,24 +183,14 @@ export function TerminalDropdown({ cwd, onOpenTerminal }: Props) {
           alignItems: "center",
           gap: 6,
           height: "100%",
+          minHeight: 0,
           padding: "0 12px",
-          background: open ? "var(--bg-selected)" : "none",
           border: "none",
-          borderRight: "1px solid var(--border)",
-          // Offen: Mint-Kante unten, wie der aktive Tab im Mock.
-          boxShadow: open ? "inset 0 -2px 0 var(--accent)" : "inset 0 -2px 0 transparent",
-          color: open ? "var(--text)" : "var(--text-muted)",
+          borderRight: "1px solid var(--nt-outline-variant)",
+          borderRadius: 0,
           cursor: "pointer",
-          fontFamily: "var(--font-mono)",
-          fontSize: 10,
-          fontWeight: 500,
-          letterSpacing: "0.6px",
-          textTransform: "uppercase",
           whiteSpace: "nowrap",
-          transition: "color var(--duration-hover) var(--ease-standard), background-color var(--duration-hover) var(--ease-standard), box-shadow var(--duration-hover) var(--ease-standard)",
         }}
-        onMouseEnter={(e) => { e.currentTarget.style.color = "var(--text)"; }}
-        onMouseLeave={(e) => { e.currentTarget.style.color = open ? "var(--text)" : "var(--text-muted)"; }}
       >
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flexShrink: 0 }}>
           <polyline points="4 17 10 11 4 5" />
@@ -216,10 +208,10 @@ export function TerminalDropdown({ cwd, onOpenTerminal }: Props) {
               minWidth: 18,
               height: 16,
               padding: "0 4px",
-              borderRadius: 999,
-              background: "color-mix(in srgb, var(--accent) 12%, transparent)",
-              border: "1px solid color-mix(in srgb, var(--accent) 30%, transparent)",
-              color: "var(--accent)",
+              borderRadius: 3,
+              background: "var(--nt-secondary-container)",
+              border: "1px solid var(--nt-outline-variant)",
+              color: "var(--nt-on-secondary-container)",
               fontSize: 10,
               fontWeight: 500,
             }}
@@ -241,23 +233,24 @@ export function TerminalDropdown({ cwd, onOpenTerminal }: Props) {
             // Nur senkrecht rollen; waagerecht bleibt der Rahmen schnittig.
             overflow: "hidden auto",
             marginTop: 0,
-            background: "var(--bg-panel)",
-            border: "1px solid var(--border-strong)",
-            borderRadius: "var(--radius-panel)",
-            boxShadow: "var(--shadow-2)",
+            background: "var(--nt-surface-container)",
+            color: "var(--nt-on-surface)",
+            border: "1px solid var(--nt-outline-variant)",
+            borderRadius: "var(--nt-radius-xl)",
+            boxShadow: "var(--nt-popup-shadow)",
             zIndex: 250,
           }}
         >
-          <div className="os-plate-strip" style={{ height: 30, position: "sticky", top: 0, zIndex: 1, justifyContent: "space-between" }}>
+          <div className="os-plate-strip" style={{ height: 30, position: "sticky", top: 0, zIndex: 1, justifyContent: "space-between", background: "var(--nt-surface-container-high)", color: "var(--nt-on-surface-variant)", borderBottom: "1px solid var(--nt-outline-variant)" }}>
             <span>Terminals</span>
-            <span className="os-num" style={{ color: runningCount > 0 ? "var(--accent)" : "var(--text-dim)" }}>
+            <span className="os-num" style={{ color: runningCount > 0 ? "var(--nt-primary)" : "var(--nt-on-surface-variant)" }}>
               {runningCount}/{terminals.length}
             </span>
           </div>
-          {/* Die einzige Primaerplatte im Menue: --plate mit --plate-ink. */}
-          <div style={{ padding: 8, borderBottom: "1px solid var(--border)" }}>
+          {/* Die einzige Primaerplatte im Menue: Noctalia Primary/OnPrimary. */}
+          <div style={{ padding: 8, borderBottom: "1px solid var(--nt-outline-variant)" }}>
             <Pressable
-              className="os-btn-primary"
+              className="os-btn os-btn-primary"
               type="button"
               role="menuitem"
               onClick={() => void handleNew()}
@@ -269,11 +262,7 @@ export function TerminalDropdown({ cwd, onOpenTerminal }: Props) {
                 justifyContent: "flex-start",
                 gap: 8,
                 width: "100%",
-                height: 36,
-                padding: "0 12px",
                 textAlign: "left",
-                borderRadius: 999,
-                cursor: busy ? "not-allowed" : "pointer",
               }}
             >
               <span aria-hidden="true" style={{ fontSize: 14, lineHeight: 1, flexShrink: 0 }}>+</span>
@@ -285,7 +274,7 @@ export function TerminalDropdown({ cwd, onOpenTerminal }: Props) {
                   doing, in the same wash every other loading surface in the app
                   uses. */}
               {busy ? (
-                <Shimmer radius={999} style={{ flex: 1, padding: "1px 0", whiteSpace: "nowrap" }}>Starting…</Shimmer>
+                <Shimmer radius={6} style={{ flex: 1, padding: "1px 0", whiteSpace: "nowrap" }}>Starting…</Shimmer>
               ) : (
                 // Eine Zeile pro Eintrag: der Name bleibt ganz, der Pfad daneben
                 // gibt nach und kuerzt sich. Mit `flex: 1` am Namen bekam er nur
@@ -293,49 +282,46 @@ export function TerminalDropdown({ cwd, onOpenTerminal }: Props) {
                 <span style={{ flexShrink: 0, whiteSpace: "nowrap" }}>New terminal</span>
               )}
               {cwd && (
-                <span title={cwd} style={{ fontSize: 10, color: "var(--text-dim)", fontFamily: "var(--font-mono)", flex: "0 1 auto", minWidth: 0, maxWidth: 140, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                <span title={cwd} style={{ fontSize: 10, color: "var(--nt-on-surface-variant)", fontFamily: "var(--font-mono)", flex: "0 1 auto", minWidth: 0, maxWidth: 140, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                   {cwd}
                 </span>
               )}
             </Pressable>
           </div>
           {error && (
-            <div style={{ padding: "8px 12px", color: "var(--danger)", fontSize: 10, fontFamily: "var(--font-mono)", letterSpacing: "0.4px", background: "color-mix(in srgb, var(--danger) 8%, transparent)", borderBottom: "1px solid var(--border)" }}>
+            <div style={{ padding: "8px 12px", color: "var(--nt-error)", fontSize: 10, fontFamily: "var(--font-mono)", letterSpacing: "0.4px", background: "color-mix(in srgb, var(--nt-error) 10%, transparent)", borderBottom: "1px solid var(--nt-outline-variant)" }}>
               {error}
             </div>
           )}
           <div style={{ maxHeight: 320, overflow: "auto" }}>
             {terminals.length === 0 && (
-              <div style={{ padding: 12, color: "var(--text-dim)", fontSize: 10, fontFamily: "var(--font-mono)", letterSpacing: "0.6px", textTransform: "uppercase", textAlign: "center" }}>
+              <div style={{ padding: 12, color: "var(--nt-on-surface-variant)", fontSize: 10, fontFamily: "var(--font-mono)", letterSpacing: "0.6px", textTransform: "uppercase", textAlign: "center" }}>
                 No terminals yet
               </div>
             )}
             {terminals.map((t) => (
-              <motion.div
+              <div
                 key={t.id}
                 role="menuitem"
-                whileTap={mode === "off" ? undefined : t.status === "running"
-                  ? { scale: 0.96, backgroundColor: "var(--accent-hover, var(--accent))" }
-                  : undefined}
-                transition={SPRING_PRESS}
+                className={t.status === "running" ? "os-btn os-btn-ghost" : undefined}
                 style={{
                   display: "flex",
                   alignItems: "center",
+                  justifyContent: "flex-start",
                   gap: 8,
+                  width: "100%",
                   padding: "7px 12px",
                   cursor: t.status === "running" ? "pointer" : "default",
                   opacity: t.status === "running" ? 1 : 0.55,
-                  borderBottom: "1px solid var(--border)",
+                  border: "none",
+                  borderBottom: "1px solid var(--nt-outline-variant)",
+                  borderRadius: 0,
                 }}
                 onClick={() => {
                   if (t.status !== "running") return;
                   onOpenTerminal(t.id);
                   setOpen(false);
                 }}
-                onMouseEnter={(e) => {
-                  if (t.status === "running") e.currentTarget.style.background = "var(--bg-hover)";
-                }}
-                onMouseLeave={(e) => { e.currentTarget.style.background = "transparent"; }}
               >
                 <motion.span
                   aria-label={t.status}
@@ -345,7 +331,7 @@ export function TerminalDropdown({ cwd, onOpenTerminal }: Props) {
                     width: 6,
                     height: 6,
                     borderRadius: "50%",
-                    background: t.status === "running" ? "var(--accent)" : "var(--text-dim)",
+                    background: t.status === "running" ? "var(--nt-primary)" : "var(--nt-outline)",
                     flexShrink: 0,
                   }}
                 />
@@ -353,40 +339,27 @@ export function TerminalDropdown({ cwd, onOpenTerminal }: Props) {
                   {/* Der Pfad wird gekuerzt, ist aber der einzige Unterschied
                       zwischen zwei Terminals im selben Projekt: der volle Pfad
                       steht deshalb im Tooltip. */}
-                  <div title={t.cwd} style={{ fontSize: 12, color: "var(--text)", fontFamily: "var(--font-mono)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+                  <div title={t.cwd} style={{ fontSize: 12, color: "inherit", fontFamily: "var(--font-mono)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                     {t.cwd}
                   </div>
-                  <div className="os-num" style={{ fontSize: 10, color: "var(--text-dim)", fontFamily: "var(--font-mono)", letterSpacing: "0.4px" }}>
+                  <div className="os-num" style={{ fontSize: 10, color: "inherit", opacity: 0.75, fontFamily: "var(--font-mono)", letterSpacing: "0.4px" }}>
                     {t.shell} · pid {t.pid}
                   </div>
                 </div>
                 <Pressable
                   type="button"
+                  className="os-btn os-btn-ghost os-btn-icon"
                   onClick={(event) => {
                     event.stopPropagation();
                     void handleKill(t.id);
                   }}
                   title="Kill terminal"
                   aria-label={`Kill terminal in ${t.cwd}`}
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    width: 22,
-                    height: 22,
-                    padding: 0,
-                    background: "transparent",
-                    border: "1px solid var(--border)",
-                    borderRadius: "var(--radius-control)",
-                    color: "var(--text-muted)",
-                    cursor: "pointer",
-                    fontSize: 11,
-                    flexShrink: 0,
-                  }}
+                  style={{ flexShrink: 0 }}
                 >
                   ×
                 </Pressable>
-              </motion.div>
+              </div>
             ))}
           </div>
         </Enter>

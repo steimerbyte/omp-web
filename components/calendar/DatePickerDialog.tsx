@@ -57,8 +57,8 @@ export function DatePickerDialog({
 }) {
   const t = useCalendarText();
   const isMobile = useIsMobile();
-  const chevron = isMobile ? { ...chevronStyle, width: 44, height: 44 } : chevronStyle;
-  const footerButton = isMobile ? { ...footerButtonStyle, height: 44 } : footerButtonStyle;
+  const chevron = isMobile ? { ...chevronStyle, width: 44, height: 44, minWidth: 44, minHeight: 44 } : chevronStyle;
+  const footerButton = isMobile ? { ...footerButtonStyle, height: 44, minHeight: 44 } : footerButtonStyle;
   const today = todayDateString();
   const [selected, setSelected] = useState(value ?? today);
   /**
@@ -147,13 +147,13 @@ export function DatePickerDialog({
         aria-modal="true"
         data-date-picker="true"
         style={{
-          background: "var(--bg-panel)",
-          border: "1px solid var(--border-strong)",
-          borderRadius: "var(--radius-panel)",
-          color: "var(--text)",
+          background: "var(--nt-surface-container)",
+          border: "1px solid var(--nt-outline-variant)",
+          borderRadius: "var(--nt-radius-xl)",
+          color: "var(--nt-on-surface)",
           maxWidth: "calc(100vw - 16px)",
           overflow: "hidden",
-          boxShadow: "var(--shadow-2)",
+          boxShadow: "var(--nt-popup-shadow)",
         }}
       >
         <form
@@ -172,8 +172,8 @@ export function DatePickerDialog({
             data-picker-header="true"
             style={{
               padding: `${PICKER_WIDTH * 0.06}px ${PICKER_WIDTH * 0.07}px`,
-              background: "var(--bg-subtle)",
-              borderBottom: "1px solid var(--border)",
+              background: "var(--nt-surface-container-low)",
+              borderBottom: "1px solid var(--nt-outline-variant)",
               display: "flex",
               flexDirection: "column",
               gap: 2,
@@ -188,7 +188,7 @@ export function DatePickerDialog({
                 letterSpacing: "0.6px",
                 textTransform: "uppercase",
                 lineHeight: 1.4,
-                color: "var(--text-muted)",
+                color: "var(--nt-on-surface-variant)",
               }}
             >
               {/* Das Jahr ist die Ueberschrift, die man sieht; der Name des
@@ -203,7 +203,7 @@ export function DatePickerDialog({
                 lineHeight: 1.1,
                 fontWeight: 600,
                 letterSpacing: "-0.01em",
-                color: "var(--text)",
+                color: "var(--nt-on-surface)",
               }}
             >
               {header.weekday}, {header.dayMonth}
@@ -218,6 +218,7 @@ export function DatePickerDialog({
                 onClick={() => setMonth(shiftPickerMonth(month, -1))}
                 aria-label={t("calendar.picker.previousMonth")}
                 data-picker-previous="true"
+                className="os-btn os-btn-outline"
                 style={chevron}
               >
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -234,7 +235,7 @@ export function DatePickerDialog({
                   fontWeight: 500,
                   letterSpacing: "0.6px",
                   textTransform: "uppercase",
-                  color: "var(--text)",
+                  color: "var(--nt-on-surface)",
                 }}
                 aria-live="polite"
               >
@@ -245,6 +246,7 @@ export function DatePickerDialog({
                 onClick={() => setMonth(shiftPickerMonth(month, 1))}
                 aria-label={t("calendar.picker.nextMonth")}
                 data-picker-next="true"
+                className="os-btn os-btn-outline"
                 style={chevron}
               >
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -261,7 +263,7 @@ export function DatePickerDialog({
                 fontFamily: "var(--font-mono)",
                 letterSpacing: "0.4px",
                 textTransform: "uppercase",
-                color: "var(--text-muted)",
+                color: "var(--nt-on-surface-variant)",
               }}
             >
               {PICKER_WEEKDAY_INITIALS.map((initial, column) => (
@@ -342,6 +344,7 @@ export function DatePickerDialog({
                     aria-invalid={draftInvalid || undefined}
                     placeholder="18.11.2026"
                     data-picker-text="true"
+                    className="os-input"
                     style={{
                       width: "100%",
                       boxSizing: "border-box",
@@ -349,16 +352,12 @@ export function DatePickerDialog({
                       fontSize: 13,
                       fontFamily: "var(--font-mono)",
                       fontVariantNumeric: "tabular-nums",
-                      color: "var(--text)",
-                      background: "var(--bg)",
-                      border: `1px solid ${draftInvalid ? "var(--danger)" : "var(--border)"}`,
-                      borderRadius: "var(--radius-control)",
                       minHeight: isMobile ? 44 : undefined,
                     }}
                   />
                   {draftInvalid
-                    ? <span style={{ fontSize: 11, color: "var(--danger)" }}>{t("calendar.invalidDate")}</span>
-                    : <span style={{ fontSize: 10, color: "var(--text-dim)" }}>{t("calendar.dateFormatHint")}</span>}
+                    ? <span style={{ fontSize: 11, color: "var(--nt-error)" }}>{t("calendar.invalidDate")}</span>
+                    : <span style={{ fontSize: 10, color: "var(--nt-on-surface-variant)" }}>{t("calendar.dateFormatHint")}</span>}
                 </div>
               )
               : null}
@@ -375,6 +374,7 @@ export function DatePickerDialog({
               aria-label={t("calendar.picker.keyboard")}
               aria-pressed={typing}
               data-picker-text-toggle="true"
+              className="os-btn os-btn-outline"
               style={chevron}
             >
               <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -382,13 +382,13 @@ export function DatePickerDialog({
               </svg>
             </button>
             <div style={{ marginLeft: "auto", display: "flex", gap: 6 }}>
-              <button type="button" onClick={onCancel} style={footerButton}>
+              <button type="button" onClick={onCancel} className="os-btn os-btn-outline os-btn-sm" style={footerButton}>
                 {t("common.cancel")}
               </button>
               <button
                 type="submit"
-                className="os-btn-primary"
-                style={{ height: isMobile ? 44 : 32, minWidth: isMobile ? 44 : undefined, padding: "0 14px", fontSize: 13 }}
+                className="os-btn os-btn-primary os-btn-sm"
+                style={{ height: isMobile ? 44 : 32, minHeight: isMobile ? 44 : 32, minWidth: isMobile ? 44 : undefined, padding: "0 14px" }}
               >
                 {t("common.ok")}
               </button>
@@ -411,7 +411,7 @@ const dayStyle: React.CSSProperties = {
   color: "var(--text)",
   background: "transparent",
   border: "1px solid transparent",
-  borderRadius: "var(--radius-control)",
+  borderRadius: "var(--nt-radius-md)",
   cursor: "pointer",
 };
 
@@ -421,25 +421,14 @@ const chevronStyle: React.CSSProperties = {
   placeItems: "center",
   width: 32,
   height: 32,
-  color: "var(--text-muted)",
-  background: "var(--bg-panel)",
-  border: "1px solid var(--border-strong)",
-  borderRadius: "var(--radius-control)",
-  cursor: "pointer",
+  minWidth: 32,
+  minHeight: 32,
+  padding: 0,
 };
 
 /** „Abbrechen" — die ruhige Platte neben dem weissen OK. */
 const footerButtonStyle: React.CSSProperties = {
   padding: "0 12px",
   height: 32,
-  fontSize: 10,
-  fontFamily: "var(--font-mono)",
-  fontWeight: 500,
-  letterSpacing: "0.5px",
-  textTransform: "uppercase",
-  color: "var(--text-muted)",
-  background: "var(--bg-panel)",
-  border: "1px solid var(--border-strong)",
-  borderRadius: "var(--radius-control)",
-  cursor: "pointer",
+  minHeight: 32,
 };

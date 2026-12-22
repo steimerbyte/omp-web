@@ -64,13 +64,13 @@ function PresentItemCard({ item, t }: { item: PresentItem; t: Translate }) {
     <div
       data-present-item={item.abs}
       style={{
-        border: "1px solid var(--border)",
-        borderRadius: "var(--radius-panel)",
+        border: "1px solid var(--nt-outline-variant)",
+        borderRadius: "var(--nt-radius-xl)",
         overflow: "hidden",
-        background: "var(--bg-panel)",
+        background: "var(--nt-surface-container)",
       }}
     >
-      <div style={{ padding: "7px 10px", display: "flex", alignItems: "baseline", gap: 8, borderBottom: "1px solid var(--border)" }}>
+      <div style={{ padding: "7px 10px", display: "flex", alignItems: "baseline", gap: 8, borderBottom: "1px solid var(--nt-outline-variant)" }}>
         <span
           style={{
             fontFamily: "var(--font-mono)",
@@ -159,19 +159,20 @@ function PresentItemCard({ item, t }: { item: PresentItem; t: Translate }) {
             href={previewUrl(item)}
             target="_blank"
             rel="noreferrer"
-            style={linkStyle}
+            className="os-btn os-btn-ghost os-btn-sm"
           >
             {t("i18n.presentFilesOpenPreview")}
           </a>
         )}
-        <a href={downloadUrl(item)} style={linkStyle}>
+        <a href={downloadUrl(item)} className="os-btn os-btn-ghost os-btn-sm">
           {t("i18n.presentFilesDownload")}
         </a>
         <button
           type="button"
           onClick={() => void navigator.clipboard?.writeText(item.abs)}
-          style={buttonStyle}
+          style={{ flexShrink: 0 }}
           title={item.abs}
+          className="os-btn os-btn-ghost os-btn-sm"
         >
           {t("i18n.presentFilesCopyPath")}
         </button>
@@ -179,22 +180,6 @@ function PresentItemCard({ item, t }: { item: PresentItem; t: Translate }) {
     </div>
   );
 }
-
-const linkStyle: React.CSSProperties = {
-  fontSize: 10,
-  letterSpacing: "0.6px",
-  textTransform: "uppercase",
-  fontFamily: "var(--font-mono)",
-  padding: "2px 8px",
-  borderRadius: "var(--radius-control)",
-  border: "1px solid var(--border)",
-  color: "var(--text-muted)",
-  textDecoration: "none",
-  background: "transparent",
-  cursor: "pointer",
-};
-
-const buttonStyle: React.CSSProperties = { ...linkStyle, font: "inherit", fontFamily: "var(--font-mono)", fontSize: 10 };
 
 export function PresentFiles({ details }: { details: PresentFilesDetails }) {
   const { t } = useI18n();

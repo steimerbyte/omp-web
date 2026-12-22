@@ -330,8 +330,8 @@ test("Noctalia-Rail: tonale Aktivflaeche, Mono-Label, Trefferflaeche >= 44 px, T
 
   const activeRule = /\.app-rail-button\.is-active[^{]*\{([^}]*)\}/.exec(css);
   assert.ok(activeRule, "die Aktiv-Regel der Rail fehlt");
-  assert.match(activeRule[1], /background(?:-color)?:\s*var\(--accent-soft\)/, "tonale Akzentflaeche");
-  assert.match(activeRule[1], /color:\s*var\(--accent-text\)/);
+  assert.match(activeRule[1], /background(?:-color)?:\s*var\(--nt-primary\)/, "Noctalia Primary");
+  assert.match(activeRule[1], /color:\s*var\(--nt-on-primary\)/);
   assert.doesNotMatch(activeRule[1], /box-shadow:\s*inset 3px/, "keine Aktivkante mehr");
   assert.doesNotMatch(activeRule[1], /border-left/, "keine linke Akzentkante mehr");
 

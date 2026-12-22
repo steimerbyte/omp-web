@@ -238,8 +238,8 @@ for (const proto of [window.HTMLInputElement?.prototype, window.HTMLTextAreaElem
   if (!proto) continue;
   let selectionStart = 0;
   let selectionEnd = 0;
-  Object.defineProperty(proto, "selectionStart", { get: () => selectionStart, configurable: true });
-  Object.defineProperty(proto, "selectionEnd", { get: () => selectionEnd, configurable: true });
+  Object.defineProperty(proto, "selectionStart", { get: () => selectionStart, set: (value) => { selectionStart = value; }, configurable: true });
+  Object.defineProperty(proto, "selectionEnd", { get: () => selectionEnd, set: (value) => { selectionEnd = value; }, configurable: true });
   proto.setSelectionRange = function setSelectionRange(start, end) {
     const max = String(this.value ?? "").length;
     selectionStart = Math.min(Math.max(0, start), max);
@@ -1396,8 +1396,11 @@ test("Footer-Stack: Update-Streifen 32px ueber dem Running-Footer 28px, ausserha
     const updateButton = stack.children[0].querySelector("button");
     assert.ok(updateButton, "der Update-Streifen fehlt");
     assert.match(updateButton.textContent, /1\.2\.0/);
-    assert.equal(updateButton.style.minHeight, "32px");
-    assert.equal(updateButton.style.height, "32px");
+    assert.ok(updateButton.classList.contains("os-btn"), "der Update-Streifen nutzt die Noctalia-Button-Basis");
+    assert.ok(updateButton.classList.contains("os-btn-outline"));
+    assert.ok(updateButton.classList.contains("os-btn-sm"), "die 32-px-Hoehe kommt aus .os-btn-sm");
+    assert.equal(updateButton.style.minHeight, "");
+    assert.equal(updateButton.style.height, "");
     const running = stack.children[1];
     assert.equal(running.getAttribute("aria-label"), "Agent running…");
     assert.equal(running.style.height, "28px");

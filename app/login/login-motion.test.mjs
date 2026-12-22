@@ -241,12 +241,16 @@ test("Die Fahrt faehrt nicht heller als die Ruhe", () => {
       `opacity ${value} im Keyframe liest ueber dem Panel als Platte; hoechstens 0.22`,
     );
   }
-  // Und der deaktivierte Knopf ist eine gedaempfte Flaeche, kein halb
-  // durchsichtiger Accent: `opacity: .5` ergab rgb(128,128,128), dasselbe
-  // Grau wie das Band.
+  // Und der deaktivierte Knopf ist eine gedaempfte Noctalia-Primary-Flaeche
+  // (Primary @ 55 %, OnPrimary voll), kein halb durchsichtiger Knopf ueber
+  // `opacity` — das wuerde auch das Label daempfen.
   const disabled = ruleBody(".primary:disabled");
   assert.doesNotMatch(disabled, /\bopacity\b/, "der deaktivierte Knopf wird wieder halbtransparent");
-  assert.match(disabled, /background:\s*var\(--bg-hover\)/);
+  assert.match(disabled, /background:\s*color-mix\(in srgb,\s*var\(--nt-primary\) 55%,\s*transparent\)/);
+  assert.match(disabled, /color:\s*var\(--nt-on-primary\)/);
+  const hover = ruleBody(".primary:hover");
+  assert.match(hover, /background:\s*var\(--nt-hover\)/);
+  assert.match(hover, /color:\s*var\(--nt-on-hover\)/);
 });
 
 test("Der Kommentar nennt die Kollision und nicht das Gegenteil", () => {

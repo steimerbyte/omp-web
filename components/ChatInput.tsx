@@ -497,18 +497,12 @@ export function ModelSwitchErrorBanner({
         type="button"
         onClick={onDismiss}
         title={t("chat.dismiss")}
-        className="max-sm:min-w-[44px] max-sm:min-h-[44px]"
+        className="os-btn os-btn-ghost os-btn-icon max-sm:min-w-[44px] max-sm:min-h-[44px]"
         style={{
           flexShrink: 0,
           width: 22,
           height: 22,
           padding: 0,
-          border: "none",
-          borderRadius: "var(--radius-control)",
-          background: "transparent",
-          color: "var(--text-muted)",
-          cursor: "pointer",
-          lineHeight: 1,
         }}
       >
         ×
@@ -1826,30 +1820,15 @@ export const ChatInput = forwardRef<ChatInputHandle, Props>(function ChatInput({
               </span>
               {onRecallQueue && (
                 <button
+                  type="button"
                   onClick={onRecallQueue}
                    title={t("chat.recallTitle")}
+                  className="os-btn os-btn-outline os-btn-sm"
                   style={{
-                    display: "flex",
-                    alignItems: "center",
                     gap: 6,
                     minHeight: isMobile ? 44 : undefined,
                     padding: isMobile ? "0 12px" : "4px 12px",
-                    fontSize: 12,
-                    color: "var(--text)",
-                    background: "transparent",
-                    border: "1px solid var(--border)",
-                    borderRadius: "var(--radius-control)",
-                    cursor: "pointer",
-                    transition: "background var(--duration-hover), border-color var(--duration-hover)",
                     whiteSpace: "nowrap",
-                  }}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.background = "var(--bg-hover)";
-                    e.currentTarget.style.borderColor = "color-mix(in srgb, var(--accent) 45%, var(--border))";
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.background = "transparent";
-                    e.currentTarget.style.borderColor = "var(--border)";
                   }}
                 >
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -1952,18 +1931,17 @@ export const ChatInput = forwardRef<ChatInputHandle, Props>(function ChatInput({
                   style={{ width: 56, height: 56, objectFit: "cover", borderRadius: "var(--radius-control)", border: "1px solid var(--border)", display: "block" }}
                 />
                 <button
+                  type="button"
                   onClick={() => removeImage(i)}
+                  className="os-btn os-btn-ghost os-btn-icon"
                   style={{
                     position: "absolute", top: -14, right: -14,
-                    width: 44, height: 44, borderRadius: "var(--radius-control)",
-                    background: "transparent", border: "none",
-                    display: "flex", alignItems: "center", justifyContent: "center",
-                    cursor: "pointer", padding: 0, color: "var(--text-muted)",
+                    width: 44, height: 44, padding: 0,
                   }}
                 >
                   <span aria-hidden="true" style={{
-                    width: 16, height: 16, borderRadius: "var(--radius-control)",
-                    background: "var(--bg-panel)", border: "1px solid var(--border)",
+                    width: 16, height: 16, borderRadius: "var(--nt-radius-sm)",
+                    background: "var(--nt-surface-container-high)", border: "1px solid var(--nt-outline-variant)",
                     display: "flex", alignItems: "center", justifyContent: "center",
                   }}>
                     <svg width="8" height="8" viewBox="0 0 8 8" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
@@ -2000,13 +1978,9 @@ export const ChatInput = forwardRef<ChatInputHandle, Props>(function ChatInput({
                       type="button"
                       aria-label={`${t("chat.removeFile")}: ${file.name}`}
                       onClick={() => removeUploadedFile(index)}
-                      className="max-sm:min-w-[44px] max-sm:min-h-[44px]"
+                      className="os-btn os-btn-ghost os-btn-icon max-sm:min-w-[44px] max-sm:min-h-[44px]"
                       style={{
-                        width: 16, height: 16, borderRadius: "var(--radius-control)",
-                        background: "var(--bg-panel)", border: "1px solid var(--border)",
-                        display: "flex", alignItems: "center", justifyContent: "center",
-                        cursor: "pointer", padding: 0, color: "var(--text-muted)",
-                        flexShrink: 0,
+                        width: 16, height: 16, padding: 0, flexShrink: 0,
                       }}
                     >
                       <svg width="8" height="8" viewBox="0 0 8 8" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
@@ -2043,37 +2017,11 @@ export const ChatInput = forwardRef<ChatInputHandle, Props>(function ChatInput({
                 type="button"
                 title={phrase.text}
                 onClick={() => insertTextAtCursor(phrase.text)}
-                className="max-[900px]:min-h-[44px]"
+                className="os-btn os-btn-outline os-btn-sm max-[900px]:min-h-[44px]"
                 style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  justifyContent: "center",
                   flex: "0 1 auto",
                   maxWidth: "100%",
-                  minHeight: isMobile ? 44 : 30,
                   minWidth: 44,
-                  padding: "0 10px",
-                  border: "1px solid var(--border)",
-                  borderRadius: "var(--radius-control)",
-                  background: "var(--bg-subtle)",
-                  color: "var(--text-muted)",
-                  cursor: "pointer",
-                  fontFamily: "var(--font-mono)",
-                  fontSize: 11,
-                  fontWeight: 500,
-                  letterSpacing: "0.5px",
-                  lineHeight: 1.3,
-                  textTransform: "uppercase",
-                }}
-                onMouseEnter={(event) => {
-                  event.currentTarget.style.background = "var(--bg-hover)";
-                  event.currentTarget.style.borderColor = "var(--border-strong)";
-                  event.currentTarget.style.color = "var(--text)";
-                }}
-                onMouseLeave={(event) => {
-                  event.currentTarget.style.background = "var(--bg-subtle)";
-                  event.currentTarget.style.borderColor = "var(--border)";
-                  event.currentTarget.style.color = "var(--text-muted)";
                 }}
               >
                 {quickPhraseCaption(phrase)}
@@ -2157,21 +2105,17 @@ export const ChatInput = forwardRef<ChatInputHandle, Props>(function ChatInput({
                         applyHistoryInput(item);
                       }}
                       onMouseEnter={() => setHistoryActiveIndex(index)}
+                      className={`os-btn os-btn-ghost os-btn-sm${active ? " is-selected" : ""}`}
                       style={{
                         width: "100%",
                         display: "flex",
                         alignItems: "flex-start",
+                        justifyContent: "flex-start",
                         gap: 8,
                         minHeight: isMobile ? 44 : undefined,
                         padding: "7px 8px",
-                        border: "none",
-                        borderRadius: "var(--radius-control)",
-                        background: active ? "var(--bg-selected)" : "none",
-                        color: "var(--text)",
-                        cursor: "pointer",
                         textAlign: "left",
-                        fontSize: 12.5,
-                        lineHeight: 1.45,
+                        whiteSpace: "normal",
                       }}
                     >
                       <span style={{ flexShrink: 0, fontFamily: "var(--font-mono)", fontSize: 11, color: "var(--text-dim)", paddingTop: 1 }}>
@@ -2284,22 +2228,19 @@ export const ChatInput = forwardRef<ChatInputHandle, Props>(function ChatInput({
                                 applySlashCommand(command);
                               }}
                               onMouseEnter={() => setSlashActiveIndex(index)}
+                              className={`os-btn os-btn-outline os-btn-sm${active ? " is-selected" : ""}`}
                               style={{
                                 width: "100%",
                                 minWidth: 0,
                                 minHeight: 58,
                                 display: "flex",
                                 flexDirection: "column",
+                                alignItems: "flex-start",
                                 gap: 4,
                                 justifyContent: "center",
                                 padding: "9px 10px",
-                                border: "1px solid var(--border)",
-                                borderRadius: "var(--radius-control)",
-                                background: active ? "var(--accent-soft)" : "var(--bg-panel)",
-                                color: active ? "var(--accent-text)" : "var(--text)",
-                                cursor: "pointer",
                                 textAlign: "left",
-                                boxShadow: "none",
+                                whiteSpace: "normal",
                               }}
                             >
                               <span style={{
@@ -2420,21 +2361,14 @@ export const ChatInput = forwardRef<ChatInputHandle, Props>(function ChatInput({
                             applyAtCompletion(entry);
                           }}
                           onMouseEnter={() => setAtActiveIndex(index)}
+                          className={`os-btn os-btn-ghost os-btn-sm${active ? " is-selected" : ""}`}
                           style={{
                             width: "100%",
-                            display: "flex",
-                            alignItems: "center",
+                            justifyContent: "flex-start",
                             gap: 8,
                             minHeight: isMobile ? 44 : undefined,
                             padding: "6px 8px",
-                            border: "none",
-                            borderRadius: "var(--radius-control)",
-                            background: active ? "var(--bg-selected)" : "none",
-                            color: "var(--text)",
-                            cursor: "pointer",
                             textAlign: "left",
-                            fontSize: 12.5,
-                            fontFamily: "var(--font-mono)",
                           }}
                         >
                           <span style={{ flexShrink: 0, display: "flex", alignItems: "center" }}>
@@ -2536,20 +2470,15 @@ export const ChatInput = forwardRef<ChatInputHandle, Props>(function ChatInput({
             <div style={{ display: "flex", alignItems: "center", gap: 6, flexShrink: 0, alignSelf: "flex-end" }}>
               {onSteer && (
                 <button
+                  type="button"
                   onClick={() => sendQueued("steer")}
                   disabled={!canQueueStreamingMessage}
                   title={attachedImages.length ? t("chat.queueBlockedImages") : t("chat.steerHint")}
+                  className="os-btn os-btn-outline os-btn-sm"
                   style={{
-                    display: "flex", alignItems: "center", gap: 5,
+                    gap: 5,
                     padding: "0 10px",
                     height: isMobile ? 44 : 28,
-                    background: canQueueStreamingMessage ? "color-mix(in srgb, var(--warning) 10%, transparent)" : "none",
-                    border: "1px solid color-mix(in srgb, var(--warning) 35%, var(--border))",
-                    borderRadius: "var(--radius-control)",
-                    color: canQueueStreamingMessage ? "var(--warning)" : "var(--text-dim)",
-                    cursor: canQueueStreamingMessage ? "pointer" : "not-allowed",
-                    fontFamily: "var(--font-mono)", fontSize: 11, fontWeight: 500, letterSpacing: "0.6px", textTransform: "uppercase",
-                    transition: "background var(--duration-hover)",
                   }}
                 >
                   <svg width="12" height="12" viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
@@ -2560,20 +2489,15 @@ export const ChatInput = forwardRef<ChatInputHandle, Props>(function ChatInput({
               )}
               {onFollowUp && (
                 <button
+                  type="button"
                   onClick={() => sendQueued("followup")}
                   disabled={!canQueueStreamingMessage}
                   title={attachedImages.length ? t("chat.queueBlockedImages") : t("chat.queueFollowUpHint")}
+                  className="os-btn os-btn-outline os-btn-sm"
                   style={{
-                    display: "flex", alignItems: "center", gap: 5,
+                    gap: 5,
                     padding: "0 10px",
                     height: isMobile ? 44 : 28,
-                    background: canQueueStreamingMessage ? "var(--bg-subtle)" : "none",
-                    border: "1px solid var(--border-strong)",
-                    borderRadius: "var(--radius-control)",
-                    color: canQueueStreamingMessage ? "var(--text)" : "var(--text-dim)",
-                    cursor: canQueueStreamingMessage ? "pointer" : "not-allowed",
-                    fontFamily: "var(--font-mono)", fontSize: 11, fontWeight: 500, letterSpacing: "0.6px", textTransform: "uppercase",
-                    transition: "background var(--duration-hover)",
                   }}
                 >
                   <svg width="12" height="12" viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
@@ -2586,16 +2510,16 @@ export const ChatInput = forwardRef<ChatInputHandle, Props>(function ChatInput({
             </div>
           ) : (
             <button
+              type="button"
               onClick={handleSend}
               disabled={!value.trim() && !attachedImages.length && !uploadedFiles.length}
-              className="os-btn-primary"
+              className="os-btn os-btn-primary"
               style={{
                 flexShrink: 0,
                 alignSelf: "flex-end",
-                display: "flex", alignItems: "center", gap: 6,
+                gap: 6,
                 height: isMobile ? 44 : 28,
                 padding: "0 12px",
-                fontSize: 12.5,
               }}
             >
               <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -2654,24 +2578,10 @@ export const ChatInput = forwardRef<ChatInputHandle, Props>(function ChatInput({
               onClick={() => fileInputRef.current?.click()}
               title={t("chat.attachImage")}
               aria-label={t("chat.attachImage")}
-              className="composer-attach-button"
+              className={`composer-attach-button os-btn os-btn-ghost os-btn-icon${attachedImages.length ? " is-active" : ""}`}
               style={{
-                flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center",
+                flexShrink: 0,
                 width: 40, height: 40, padding: 0,
-                background: "none", border: "none",
-                borderRadius: "var(--radius-control)",
-                color: attachedImages.length ? "var(--accent)" : "var(--text-muted)",
-                cursor: "pointer",
-                opacity: 1,
-                transition: "background var(--duration-hover), color var(--duration-hover)",
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.background = "var(--bg-hover)";
-                e.currentTarget.style.color = attachedImages.length ? "var(--accent)" : "var(--text)";
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.background = "none";
-                e.currentTarget.style.color = attachedImages.length ? "var(--accent)" : "var(--text-muted)";
               }}
             >
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -2693,27 +2603,11 @@ export const ChatInput = forwardRef<ChatInputHandle, Props>(function ChatInput({
               disabled={!cwd}
               aria-label={t("chat.attachFile")}
               title={cwd ? t("chat.attachFile") : t("chat.attachFileNoCwd")}
-              className="composer-attach-button"
+              className={`composer-attach-button os-btn os-btn-ghost os-btn-icon${uploadedFiles.length ? " is-active" : ""}`}
               data-testid="composer-attach-file"
               style={{
-                flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center",
+                flexShrink: 0,
                 width: 40, height: 40, padding: 0,
-                background: "none", border: "none",
-                borderRadius: "var(--radius-control)",
-                color: uploadedFiles.length ? "var(--accent)" : "var(--text-muted)",
-                cursor: cwd ? "pointer" : "not-allowed",
-                opacity: cwd ? 1 : 0.45,
-                transition: "background var(--duration-hover), color var(--duration-hover)",
-              }}
-              onMouseEnter={(e) => {
-                if (!cwd) return;
-                e.currentTarget.style.background = "var(--bg-hover)";
-                e.currentTarget.style.color = uploadedFiles.length ? "var(--accent)" : "var(--text)";
-              }}
-              onMouseLeave={(e) => {
-                if (!cwd) return;
-                e.currentTarget.style.background = "none";
-                e.currentTarget.style.color = uploadedFiles.length ? "var(--accent)" : "var(--text-muted)";
               }}
             >
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -2733,9 +2627,10 @@ export const ChatInput = forwardRef<ChatInputHandle, Props>(function ChatInput({
                     // Vor der ersten Modellliste haelt ein Platzhalter die
                     // 32-px-Zeile der unteren Leiste: sonst springt sie, sobald
                     // der Waehler geliefert wird.
-                    <Skeleton width={isMobile ? "100%" : 160} height={40} radius={10} />
+                    <Skeleton width={isMobile ? "100%" : 160} height={40} radius={6} />
                   ) : (
                   <button
+                    type="button"
                     onClick={(e) => {
                       const rect = (e.currentTarget as HTMLElement).getBoundingClientRect();
                       setModelDropdownRect({ top: rect.top, bottom: rect.bottom, left: rect.left, width: rect.width });
@@ -2747,34 +2642,16 @@ export const ChatInput = forwardRef<ChatInputHandle, Props>(function ChatInput({
                     aria-busy={modelSwitching || undefined}
                     aria-haspopup="listbox"
                     aria-expanded={modelDropdownOpen}
+                    className={`os-btn os-btn-ghost${modelDropdownOpen ? " is-active" : ""}`}
                     style={{
-                      display: "flex", alignItems: "center", gap: 6,
-                      justifyContent: isMobile ? "flex-start" : undefined,
+                      justifyContent: "flex-start",
+                      gap: 6,
                       padding: isMobile ? "6px 8px" : "6px 10px",
-                      height: isMobile ? 44 : 28,
+                      height: isMobile ? 44 : 40,
                       width: isMobile ? "100%" : undefined,
                       minWidth: 0,
-                      maxWidth: isMobile ? "100%" : 260,
+                      maxWidth: isMobile ? "100%" : 240,
                       overflow: "hidden",
-                      background: modelDropdownOpen ? "var(--bg-selected)" : "var(--bg-subtle)",
-                      border: "1px solid var(--border-strong)",
-                      borderRadius: "var(--radius-control)",
-                      color: "var(--text)",
-                      cursor: "pointer",
-                      fontFamily: "var(--font-mono)",
-                      fontSize: 11,
-                      fontWeight: 500,
-                      letterSpacing: "0.6px",
-                      textTransform: "uppercase",
-                      transition: "background var(--duration-hover), color var(--duration-hover)",
-                    }}
-                    onMouseEnter={(e) => {
-                      e.currentTarget.style.background = "var(--bg-selected)";
-                      e.currentTarget.style.color = "var(--text)";
-                    }}
-                    onMouseLeave={(e) => {
-                      e.currentTarget.style.background = modelDropdownOpen ? "var(--bg-selected)" : "var(--bg-subtle)";
-                      e.currentTarget.style.color = "var(--text)";
                     }}
                     title={`${currentName ? `${currentName} — ` : ""}${modelSwitching ? t("chat.modelSwitching") : modelOptions.length > 0 ? t("chat.changeModel") : t("chat.noModels")}`}
                   >
@@ -2884,6 +2761,7 @@ export const ChatInput = forwardRef<ChatInputHandle, Props>(function ChatInput({
                               return (
                                 <button
                                   key={role.role}
+                                  type="button"
                                   role="option"
                                   aria-selected={isActive}
                                   onClick={() => {
@@ -2892,30 +2770,25 @@ export const ChatInput = forwardRef<ChatInputHandle, Props>(function ChatInput({
                                     onRoleModelChange(role.role);
                                   }}
                                   title={role.selector ?? resolvedName}
+                                  className={`os-btn os-btn-ghost os-btn-sm${isActive ? " is-selected" : ""}`}
                                   style={{
-                                    display: "flex", alignItems: "center", gap: 8,
+                                    display: "flex", alignItems: "center", justifyContent: "flex-start", gap: 8,
                                     width: "100%", padding: "7px 12px", minHeight: isMobile ? 44 : undefined,
-                                    background: isActive ? "var(--accent-soft)" : "none",
-                                    border: "none",
-                                    borderRadius: "var(--radius-control)",
-                                    color: isActive ? "var(--accent-text)" : "var(--text-muted)",
-                                    cursor: "pointer", fontSize: 12, textAlign: "left",
+                                    textAlign: "left",
                                     whiteSpace: "nowrap",
                                   }}
-                                  onMouseEnter={(e) => { if (!isActive) e.currentTarget.style.background = "var(--bg-hover)"; }}
-                                  onMouseLeave={(e) => { if (!isActive) e.currentTarget.style.background = "none"; }}
                                 >
                                   {isActive
-                                    ? <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}><polyline points="1.5 5 4 7.5 8.5 2.5" /></svg>
+                                    ? <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}><polyline points="1.5 5 4 7.5 8.5 2.5" /></svg>
                                     : <span style={{ width: 10, flexShrink: 0 }} />}
                                   <span style={{
                                     flexShrink: 0,
                                     minWidth: 58,
                                     padding: "1px 6px",
-                                    borderRadius: "var(--radius-control)",
-                                    border: "1px solid var(--border)",
-                                    background: "var(--bg-subtle)",
-                                    color: isActive ? "var(--accent)" : "var(--text-dim)",
+                                    borderRadius: "var(--nt-radius-sm)",
+                                    border: `1px solid ${isActive ? "transparent" : "var(--border)"}`,
+                                    background: isActive ? "transparent" : "var(--bg-subtle)",
+                                    color: isActive ? "var(--nt-on-primary)" : "var(--text-dim)",
                                     fontFamily: "var(--font-mono)",
                                     fontSize: 11,
                                     fontWeight: 500,
@@ -2972,6 +2845,7 @@ export const ChatInput = forwardRef<ChatInputHandle, Props>(function ChatInput({
                               return (
                                 <button
                                   key={`${opt.provider}:${opt.modelId}`}
+                                  type="button"
                                   role="option"
                                   aria-selected={isActive}
                                   onClick={() => {
@@ -2979,22 +2853,16 @@ export const ChatInput = forwardRef<ChatInputHandle, Props>(function ChatInput({
                                     setModelFilter("");
                                     if (!isActive || isAutoModelSelection) onModelChange(opt.provider, opt.modelId);
                                   }}
+                                  className={`os-btn os-btn-ghost os-btn-sm${isActive ? " is-selected" : ""}`}
                                   style={{
-                                    display: "flex", alignItems: "center", gap: 8,
+                                    display: "flex", alignItems: "center", justifyContent: "flex-start", gap: 8,
                                     width: "100%", padding: "7px 12px", minHeight: isMobile ? 44 : undefined,
-                                    background: isActive ? "var(--accent-soft)" : "none",
-                                    border: "none",
-                                    borderRadius: "var(--radius-control)",
-                                    color: isActive ? "var(--accent-text)" : "var(--text-muted)",
-                                    cursor: "pointer", fontSize: 12, textAlign: "left",
-                                    fontWeight: isActive ? 600 : 400,
+                                    textAlign: "left",
                                     whiteSpace: "nowrap",
                                   }}
-                                  onMouseEnter={(e) => { if (!isActive) e.currentTarget.style.background = "var(--bg-hover)"; }}
-                                  onMouseLeave={(e) => { if (!isActive) e.currentTarget.style.background = "none"; }}
                                 >
                                   {isActive
-                                    ? <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}><polyline points="1.5 5 4 7.5 8.5 2.5" /></svg>
+                                    ? <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}><polyline points="1.5 5 4 7.5 8.5 2.5" /></svg>
                                     : <span style={{ width: 10, flexShrink: 0 }} />}
                                   {opt.name}
                                 </button>
@@ -3036,31 +2904,13 @@ export const ChatInput = forwardRef<ChatInputHandle, Props>(function ChatInput({
                   setModelFilter("");
                   setControlsMenuOpen(true);
                 }}
+                className="os-btn os-btn-outline os-btn-icon-lg"
                 style={{
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
                   width: 44,
                   height: 44,
                   padding: 0,
-                  background: "var(--bg-subtle)",
-                  border: "1px solid var(--border)",
-                  borderRadius: "var(--radius-control)",
-                  color: "var(--text-muted)",
-                  cursor: controlsMenuOpen ? "default" : "pointer",
                   visibility: controlsMenuOpen ? "hidden" : "visible",
                   pointerEvents: controlsMenuOpen ? "none" : "auto",
-                  transition: "background var(--duration-hover), color var(--duration-hover)",
-                }}
-                onMouseEnter={(e) => {
-                  if (controlsMenuOpen) return;
-                  e.currentTarget.style.background = "var(--bg-hover)";
-                  e.currentTarget.style.color = "var(--text)";
-                }}
-                onMouseLeave={(e) => {
-                  if (controlsMenuOpen) return;
-                  e.currentTarget.style.background = "var(--bg-subtle)";
-                  e.currentTarget.style.color = "var(--text-muted)";
                 }}
               >
                 {/* Ein Symbol statt des deutschen Wortes: "Weitere
@@ -3099,36 +2949,17 @@ export const ChatInput = forwardRef<ChatInputHandle, Props>(function ChatInput({
             {!isStreaming && onThinkingLevelChange && (
               <div ref={thinkingDropdownRef} style={{ position: "relative" }}>
                 <button
+                  type="button"
                   onClick={() => !isStreaming && setThinkingDropdownOpen((v) => !v)}
                   disabled={isStreaming}
                    title={t("chat.changeReasoning", { level: thinkingDisplayLabel })}
                    aria-label={t("chat.changeReasoningLabel")}
+                  className={`os-btn os-btn-ghost os-btn-sm${thinkingDropdownOpen ? " is-active" : ""}`}
                   style={{
-                    display: "flex", alignItems: "center", justifyContent: "center", gap: 5,
+                    gap: 5,
                     padding: isMobile ? "0 6px" : "0 9px",
                     width: isMobile ? "auto" : undefined,
                     height: isMobile ? 44 : 28,
-                    background: thinkingDropdownOpen ? "var(--bg-hover)" : "var(--bg-subtle)",
-                    border: "1px solid var(--border)",
-                    borderRadius: "var(--radius-control)",
-                    color: "var(--text-muted)",
-                    cursor: isStreaming ? "not-allowed" : "pointer",
-                    fontFamily: "var(--font-mono)",
-                    fontSize: 11,
-                    fontWeight: 500,
-                    letterSpacing: "0.6px",
-                    textTransform: "uppercase",
-                    opacity: isStreaming ? 0.5 : 1,
-                    transition: "background var(--duration-hover), color var(--duration-hover)",
-                  }}
-                  onMouseEnter={(e) => {
-                    if (isStreaming) return;
-                    e.currentTarget.style.background = "var(--bg-hover)";
-                    e.currentTarget.style.color = "var(--text)";
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.background = thinkingDropdownOpen ? "var(--bg-hover)" : "var(--bg-subtle)";
-                    e.currentTarget.style.color = "var(--text-muted)";
                   }}
                 >
                   <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -3159,22 +2990,18 @@ export const ChatInput = forwardRef<ChatInputHandle, Props>(function ChatInput({
                       return (
                         <button
                           key={lvl}
+                          type="button"
                           onClick={() => { setThinkingDropdownOpen(false); onThinkingLevelChange(lvl); }}
+                          className={`os-btn os-btn-ghost os-btn-sm${isActive ? " is-selected" : ""}`}
                           style={{
-                            display: "flex", alignItems: "center", gap: 8,
+                            display: "flex", alignItems: "center", justifyContent: "flex-start", gap: 8,
                             width: "100%", padding: "7px 12px", minHeight: isMobile ? 44 : undefined,
-                            background: isActive ? "var(--bg-selected)" : "none",
-                            border: "none",
-                            color: isActive ? "var(--text)" : "var(--text-muted)",
-                            cursor: "pointer", fontSize: 12, textAlign: "left",
-                            fontWeight: isActive ? 600 : 400,
+                            textAlign: "left",
                             whiteSpace: "nowrap",
                           }}
-                          onMouseEnter={(e) => { if (!isActive) e.currentTarget.style.background = "var(--bg-hover)"; }}
-                          onMouseLeave={(e) => { if (!isActive) e.currentTarget.style.background = "none"; }}
                         >
                           {isActive
-                            ? <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}><polyline points="1.5 5 4 7.5 8.5 2.5" /></svg>
+                            ? <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}><polyline points="1.5 5 4 7.5 8.5 2.5" /></svg>
                             : <span style={{ width: 10, flexShrink: 0 }} />}
                           <span style={{ flex: 1 }}>
                             {displayLabel}
@@ -3191,36 +3018,17 @@ export const ChatInput = forwardRef<ChatInputHandle, Props>(function ChatInput({
             {!isStreaming && onToolPresetChange && (
               <div ref={toolDropdownRef} style={{ position: "relative" }}>
                 <button
+                  type="button"
                   onClick={() => !toolPresetLocked && !isStreaming && setToolDropdownOpen((v) => !v)}
                   disabled={isStreaming || toolPresetLocked}
                    title={toolPresetLocked ? t("chat.vibeReadOnly") : `${t("chat.changeToolPreset")}: ${toolPresetLabel}`}
                    aria-label={toolPresetLocked ? t("chat.vibeLabel") : t("chat.changeToolPreset")}
+                  className={`os-btn os-btn-ghost os-btn-sm${toolDropdownOpen ? " is-active" : ""}`}
                   style={{
-                    display: "flex", alignItems: "center", justifyContent: "center", gap: 5,
+                    gap: 5,
                     padding: isMobile ? "0 6px" : "0 9px",
                     width: isMobile ? "auto" : undefined,
                     height: isMobile ? 44 : 28,
-                    background: toolDropdownOpen ? "var(--bg-hover)" : "var(--bg-subtle)",
-                    border: "1px solid var(--border)",
-                    borderRadius: "var(--radius-control)",
-                    color: "var(--text-muted)",
-                    cursor: isStreaming || toolPresetLocked ? "not-allowed" : "pointer",
-                    fontFamily: "var(--font-mono)",
-                    fontSize: 11,
-                    fontWeight: 500,
-                    letterSpacing: "0.6px",
-                    textTransform: "uppercase",
-                    opacity: isStreaming || toolPresetLocked ? 0.5 : 1,
-                    transition: "background var(--duration-hover), color var(--duration-hover)",
-                  }}
-                  onMouseEnter={(e) => {
-                    if (isStreaming || toolPresetLocked) return;
-                    e.currentTarget.style.background = "var(--bg-hover)";
-                    e.currentTarget.style.color = "var(--text)";
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.background = toolDropdownOpen ? "var(--bg-hover)" : "var(--bg-subtle)";
-                    e.currentTarget.style.color = "var(--text-muted)";
                   }}
                 >
                   <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -3249,22 +3057,18 @@ export const ChatInput = forwardRef<ChatInputHandle, Props>(function ChatInput({
                       return (
                         <button
                           key={lvl}
+                          type="button"
                           onClick={() => { setToolDropdownOpen(false); if (!isActive) onToolPresetChange(preset); }}
+                          className={`os-btn os-btn-ghost os-btn-sm${isActive ? " is-selected" : ""}`}
                           style={{
-                            display: "flex", alignItems: "center", gap: 8,
+                            display: "flex", alignItems: "center", justifyContent: "flex-start", gap: 8,
                             width: "100%", padding: "7px 12px", minHeight: isMobile ? 44 : undefined,
-                            background: isActive ? "var(--bg-selected)" : "none",
-                            border: "none",
-                            color: isActive ? "var(--text)" : "var(--text-muted)",
-                            cursor: "pointer", fontSize: 12, textAlign: "left",
-                            fontWeight: isActive ? 600 : 400,
+                            textAlign: "left",
                             whiteSpace: "nowrap",
                           }}
-                          onMouseEnter={(e) => { if (!isActive) e.currentTarget.style.background = "var(--bg-hover)"; }}
-                          onMouseLeave={(e) => { if (!isActive) e.currentTarget.style.background = "none"; }}
                         >
                           {isActive
-                            ? <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="var(--accent)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}><polyline points="1.5 5 4 7.5 8.5 2.5" /></svg>
+                            ? <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}><polyline points="1.5 5 4 7.5 8.5 2.5" /></svg>
                             : <span style={{ width: 10, flexShrink: 0 }} />}
                           <span style={{ flex: 1 }}>{lvl}</span>
                           <span style={{ fontSize: 11, color: "var(--text-dim)", marginLeft: 8 }}>{desc}</span>
@@ -3279,31 +3083,15 @@ export const ChatInput = forwardRef<ChatInputHandle, Props>(function ChatInput({
             {!isStreaming && onCompact && (
               <div>
                 <button
+                  type="button"
                   onClick={isCompacting ? onAbortCompaction : onCompact}
                   disabled={isStreaming && !isCompacting}
+                  className={`os-btn ${isCompacting ? "os-btn-destructive" : "os-btn-ghost"} os-btn-sm`}
                   style={{
-                    display: "flex", alignItems: "center", justifyContent: "center", gap: 5,
+                    gap: 5,
                     padding: isMobile ? "0 6px" : "0 9px",
                     width: isMobile ? "auto" : undefined,
                     height: isMobile ? 44 : 28,
-                    background: isCompacting ? "color-mix(in srgb, var(--danger) 8%, transparent)" : "var(--bg-subtle)",
-                    border: "1px solid var(--border)",
-                    borderRadius: "var(--radius-control)",
-                    color: isCompacting ? "var(--danger)" : "var(--text-muted)",
-                    cursor: (isStreaming && !isCompacting) ? "not-allowed" : "pointer",
-                    fontFamily: "var(--font-mono)",
-                    fontSize: 11, fontWeight: 500, letterSpacing: "0.6px", textTransform: "uppercase",
-                    opacity: (isStreaming && !isCompacting) ? 0.5 : 1,
-                    transition: "background var(--duration-hover), color var(--duration-hover)",
-                  }}
-                  onMouseEnter={(e) => {
-                    if (isStreaming && !isCompacting) return;
-                    e.currentTarget.style.background = isCompacting ? "color-mix(in srgb, var(--danger) 16%, transparent)" : "var(--bg-hover)";
-                    e.currentTarget.style.color = isCompacting ? "var(--danger)" : "var(--text)";
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.background = isCompacting ? "color-mix(in srgb, var(--danger) 8%, transparent)" : "var(--bg-subtle)";
-                    e.currentTarget.style.color = isCompacting ? "var(--danger)" : "var(--text-muted)";
                   }}
                    title={isCompacting ? t("chat.stopCompaction") : t("chat.compactContext")}
                    aria-label={isCompacting ? t("chat.stopCompaction") : t("chat.compactContext")}
@@ -3322,23 +3110,16 @@ export const ChatInput = forwardRef<ChatInputHandle, Props>(function ChatInput({
 
             {isStreaming && (
               <button
+                type="button"
                 onClick={onAbort}
                  title={t("chat.stopAgent")}
+                className="os-btn os-btn-destructive os-btn-sm"
                 style={{
-                  display: "flex", alignItems: "center", gap: 6,
+                  gap: 6,
                   padding: "0 12px",
                   height: isMobile ? 44 : 28,
-                  background: "color-mix(in srgb, var(--danger) 8%, transparent)",
-                  border: "1px solid color-mix(in srgb, var(--danger) 30%, transparent)",
-                  borderRadius: "var(--radius-control)",
-                  color: "var(--danger)",
-                  cursor: "pointer",
-                  fontFamily: "var(--font-mono)", fontSize: 11, fontWeight: 500,
-                  whiteSpace: "nowrap", letterSpacing: "0.6px", textTransform: "uppercase",
-                  transition: "background var(--duration-hover)",
+                  whiteSpace: "nowrap",
                 }}
-                onMouseEnter={(e) => { e.currentTarget.style.background = "color-mix(in srgb, var(--danger) 16%, transparent)"; }}
-                onMouseLeave={(e) => { e.currentTarget.style.background = "color-mix(in srgb, var(--danger) 8%, transparent)"; }}
               >
                 <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
                   <rect x="1.5" y="1.5" width="7" height="7" rx="1.5" fill="currentColor" />
@@ -3349,31 +3130,16 @@ export const ChatInput = forwardRef<ChatInputHandle, Props>(function ChatInput({
 
             {onSoundToggle !== undefined && (
               <button
+                type="button"
                 onClick={onSoundToggle}
                  title={soundEnabled ? t("chat.disableSound") : t("chat.enableSound")}
                  aria-label={soundEnabled ? t("chat.disableSound") : t("chat.enableSound")}
+                aria-pressed={soundEnabled}
+                className="os-btn os-btn-ghost os-btn-icon"
                 style={{
-                  display: "flex", alignItems: "center", justifyContent: "center", gap: 5,
                   width: isMobile ? 44 : 28,
                   height: isMobile ? 44 : 28,
                   padding: 0,
-                  background: "var(--bg-subtle)",
-                  border: "1px solid var(--border)",
-                  borderRadius: "var(--radius-control)",
-                  color: soundEnabled ? "var(--text-muted)" : "var(--text-dim)",
-                  cursor: "pointer",
-                  opacity: soundEnabled ? 1 : 0.55,
-                  transition: "background var(--duration-hover), color var(--duration-hover), opacity var(--duration-hover)",
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.background = "var(--bg-hover)";
-                  e.currentTarget.style.color = "var(--text)";
-                  e.currentTarget.style.opacity = "1";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.background = "var(--bg-subtle)";
-                  e.currentTarget.style.color = soundEnabled ? "var(--text-muted)" : "var(--text-dim)";
-                  e.currentTarget.style.opacity = soundEnabled ? "1" : "0.55";
                 }}
               >
                 {soundEnabled ? (
@@ -3402,27 +3168,8 @@ export const ChatInput = forwardRef<ChatInputHandle, Props>(function ChatInput({
                   setThinkingDropdownOpen(false);
                   setControlsMenuOpen(false);
                 }}
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  width: 44,
-                  height: 44,
-                  padding: 0,
-                  marginLeft: 0,
-                  background: "var(--bg-subtle)",
-                  border: "1px solid var(--border)",
-                  borderRadius: "var(--radius-control)",
-                  color: "var(--text)",
-                  cursor: "pointer",
-                  transition: "background var(--duration-hover), color var(--duration-hover)",
-                }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.background = "var(--bg-selected)";
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.background = "var(--bg-subtle)";
-                }}
+                className="os-btn os-btn-outline os-btn-icon-lg"
+                style={{ width: 44, height: 44, padding: 0, marginLeft: 0 }}
               >
                 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
                   <line x1="18" y1="6" x2="6" y2="18" />

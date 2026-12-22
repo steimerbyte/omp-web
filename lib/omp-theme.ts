@@ -109,6 +109,14 @@ const DEFAULT_THEME_PALETTE_FIXES: Record<string, Record<string, string>> = {
 /**
  * Noctalia Shell palettes (m3-tonal-spot, light + dark).
  *
+ * The `--nt-*` roles are the exact Noctalia palette roles (lib/ui/palette.h)
+ * and the source of truth for the new button/control surfaces. Every legacy
+ * omp token below is a flat alias of one of them, except `--text-dim`,
+ * `--accent-hover`, `--accent-softer`, `--violet` and the `--chip-*` palette,
+ * which keep their existing legacy values. `--accent-hover` is a legacy omp
+ * token only — it is not the Noctalia button hover (`--nt-hover` /
+ * `--nt-on-hover` are).
+ *
  * `titanium` and `light` are the defaults (`getWebThemeConfig`) and carry the
  * Noctalia values; `noctalia`/`noctalia-light` stay selectable aliases with
  * the same values so an existing setting keeps the new look. `app/globals.css`
@@ -116,23 +124,55 @@ const DEFAULT_THEME_PALETTE_FIXES: Record<string, Record<string, string>> = {
  * `lib/omp-theme.unit.test.mjs` compares every key/value pair.
  */
 const NOCTALIA_DARK_VARIABLES: Record<string, string> = {
+  /* 28 Noctalia palette roles — exact source values, never var() aliases. */
+  "--nt-primary": "#DCC66E",
+  "--nt-on-primary": "#3A3000",
+  "--nt-primary-container": "#544600",
+  "--nt-on-primary-container": "#FAE287",
+  "--nt-secondary": "#D2C6A1",
+  "--nt-on-secondary": "#373016",
+  "--nt-secondary-container": "#4E462A",
+  "--nt-on-secondary-container": "#EFE2BC",
+  "--nt-tertiary": "#AAD0B2",
+  "--nt-on-tertiary": "#153722",
+  "--nt-tertiary-container": "#2C4E37",
+  "--nt-on-tertiary-container": "#C5ECCD",
+  "--nt-error": "#FFB4AB",
+  "--nt-on-error": "#690005",
+  "--nt-error-container": "#93000A",
+  "--nt-on-error-container": "#FFDAD6",
+  "--nt-surface": "#16130B",
+  "--nt-on-surface": "#E9E2D4",
+  "--nt-on-surface-variant": "#CDC6B4",
+  "--nt-surface-container-low": "#1E1B13",
+  "--nt-surface-container": "#221F17",
+  "--nt-surface-container-high": "#2D2A21",
+  "--nt-surface-container-highest": "#38352B",
+  "--nt-outline-variant": "#4B4739",
+  "--nt-outline": "#969080",
+  "--nt-shadow": "#000000",
+  "--nt-scrim": "#000000",
+  "--nt-hover": "#2C4E37",
+  "--nt-on-hover": "#C5ECCD",
+  /* Legacy omp aliases (flat hex mirrors app/globals.css). */
   "--bg": "#16130B",
   "--bg-panel": "#221F17",
   "--bg-hover": "#2D2A21",
   "--bg-selected": "#38352B",
-  "--border": "#433F32",
-  "--border-strong": "#4B4739",
+  "--border": "#4B4739",
+  "--border-strong": "#969080",
   "--text": "#E9E2D4",
   "--text-muted": "#CDC6B4",
   "--text-dim": "#A8A290",
   "--accent": "#DCC66E",
   "--accent-fg": "#3A3000",
+  /* Legacy only: never used by .os-btn* hover (Noctalia uses --nt-hover). */
   "--accent-hover": "#F4D657",
-  "--accent-text": "#DCC66E",
+  "--accent-text": "#FAE287",
   "--accent-soft": "#544600",
   "--accent-softer": "#2F2911",
-  "--focus": "#F4D657",
-  "--focus-soft": "#3B330C",
+  "--focus": "#D2C6A1",
+  "--focus-soft": "#4E462A",
   "--user-bg": "#2D2A21",
   "--assistant-bg": "#16130B",
   "--tool-bg": "#221F17",
@@ -142,20 +182,20 @@ const NOCTALIA_DARK_VARIABLES: Record<string, string> = {
   "--danger-text": "#FFB4AB",
   "--on-error": "#690005",
   "--warning": "#D2C6A1",
-  "--git-modified": "#E6D7A3",
+  "--git-modified": "#D2C6A1",
   "--git-added": "#AAD0B2",
   "--git-deleted": "#FFB4AB",
   "--git-renamed": "#CDC6B4",
   "--violet": "#C9B8F0",
-  "--omp-md-heading": "#F4D657",
+  "--omp-md-heading": "#DCC66E",
   "--omp-md-link": "#DCC66E",
-  "--omp-md-code": "#E6D7A3",
+  "--omp-md-code": "#D2C6A1",
   "--mark-ink": "#4B4739",
   "--mark-cross": "var(--mark-ink)",
   "--mark-tick": "var(--mark-ink)",
-  "--plate": "var(--accent)",
-  "--plate-ink": "var(--accent-fg)",
-  "--plate-hover": "var(--accent-hover)",
+  "--plate": "var(--nt-primary)",
+  "--plate-ink": "var(--nt-on-primary)",
+  "--plate-hover": "var(--nt-hover)",
   "--chip-accent-bg": "#544600",
   "--chip-accent-ink": "#FAE287",
   "--chip-accent-bar": "#DCC66E",
@@ -174,23 +214,55 @@ const NOCTALIA_DARK_VARIABLES: Record<string, string> = {
 };
 
 const NOCTALIA_LIGHT_VARIABLES: Record<string, string> = {
+  /* 28 Noctalia palette roles — exact source values, never var() aliases. */
+  "--nt-primary": "#6E5D0E",
+  "--nt-on-primary": "#FFFFFF",
+  "--nt-primary-container": "#FAE287",
+  "--nt-on-primary-container": "#544600",
+  "--nt-secondary": "#675E40",
+  "--nt-on-secondary": "#FFFFFF",
+  "--nt-secondary-container": "#EFE2BC",
+  "--nt-on-secondary-container": "#4E462A",
+  "--nt-tertiary": "#44664E",
+  "--nt-on-tertiary": "#FFFFFF",
+  "--nt-tertiary-container": "#C5ECCD",
+  "--nt-on-tertiary-container": "#2C4E37",
+  "--nt-error": "#BA1A1A",
+  "--nt-on-error": "#FFFFFF",
+  "--nt-error-container": "#FFDAD6",
+  "--nt-on-error-container": "#93000A",
+  "--nt-surface": "#FFF9EE",
+  "--nt-on-surface": "#1E1B13",
+  "--nt-on-surface-variant": "#4B4739",
+  "--nt-surface-container-low": "#FAF3E5",
+  "--nt-surface-container": "#F4EDDF",
+  "--nt-surface-container-high": "#EEE7DA",
+  "--nt-surface-container-highest": "#E9E2D4",
+  "--nt-outline-variant": "#CDC6B4",
+  "--nt-outline": "#7C7767",
+  "--nt-shadow": "#000000",
+  "--nt-scrim": "#000000",
+  "--nt-hover": "#C5ECCD",
+  "--nt-on-hover": "#2C4E37",
+  /* Legacy omp aliases (flat hex mirrors app/globals.css). */
   "--bg": "#FFF9EE",
   "--bg-panel": "#F4EDDF",
   "--bg-hover": "#EEE7DA",
   "--bg-selected": "#E9E2D4",
-  "--border": "#D9D2C1",
-  "--border-strong": "#CDC6B4",
+  "--border": "#CDC6B4",
+  "--border-strong": "#7C7767",
   "--text": "#1E1B13",
   "--text-muted": "#4B4739",
   "--text-dim": "#625C4C",
   "--accent": "#6E5D0E",
   "--accent-fg": "#FFFFFF",
+  /* Legacy only: never used by .os-btn* hover (Noctalia uses --nt-hover). */
   "--accent-hover": "#544600",
   "--accent-text": "#544600",
   "--accent-soft": "#FAE287",
   "--accent-softer": "#FDF1CA",
-  "--focus": "#544600",
-  "--focus-soft": "#FAE287",
+  "--focus": "#675E40",
+  "--focus-soft": "#EFE2BC",
   "--user-bg": "#EEE7DA",
   "--assistant-bg": "#FFF9EE",
   "--tool-bg": "#F4EDDF",
@@ -203,17 +275,17 @@ const NOCTALIA_LIGHT_VARIABLES: Record<string, string> = {
   "--git-modified": "#675E40",
   "--git-added": "#44664E",
   "--git-deleted": "#BA1A1A",
-  "--git-renamed": "#625C4C",
+  "--git-renamed": "#4B4739",
   "--violet": "#5A4A78",
-  "--omp-md-heading": "#544600",
+  "--omp-md-heading": "#6E5D0E",
   "--omp-md-link": "#6E5D0E",
   "--omp-md-code": "#675E40",
   "--mark-ink": "#CDC6B4",
   "--mark-cross": "var(--mark-ink)",
   "--mark-tick": "var(--mark-ink)",
-  "--plate": "var(--accent)",
-  "--plate-ink": "var(--accent-fg)",
-  "--plate-hover": "var(--accent-hover)",
+  "--plate": "var(--nt-primary)",
+  "--plate-ink": "var(--nt-on-primary)",
+  "--plate-hover": "var(--nt-hover)",
   "--chip-accent-bg": "#FAE287",
   "--chip-accent-ink": "#544600",
   "--chip-accent-bar": "#6E5D0E",
@@ -230,6 +302,76 @@ const NOCTALIA_LIGHT_VARIABLES: Record<string, string> = {
   "--chip-red-ink": "#93000A",
   "--chip-red-bar": "#BA1A1A",
 };
+
+function pickOnColor(background: string, colorScheme: "dark" | "light"): string {
+  const white = contrastRatio("#FFFFFF", background);
+  const black = contrastRatio("#000000", background);
+  if (white === null || black === null) return colorScheme === "light" ? "#FFFFFF" : "#111111";
+  return white >= black ? "#FFFFFF" : "#000000";
+}
+
+/**
+ * Derive the 28 Noctalia role tokens for an imported omp palette. The legacy
+ * omp variables are its only source of truth (`pageBg`, `panelBg`, `text`,
+ * `accent`, `danger`, `success`, `warning`, …); deriving the roles here keeps
+ * `.os-btn*` / `.os-input` on the imported palette instead of falling back to
+ * the Noctalia gold. Every ink/container pair is contrast-repaired.
+ */
+function deriveNoctaliaRoles(
+  variables: Record<string, string>,
+  colorScheme: "dark" | "light",
+): Record<string, string> {
+  const surface = variables["--bg"];
+  const surfaceLow = variables["--bg-subtle"];
+  const surfaceContainer = variables["--bg-panel"];
+  const surfaceHigh = variables["--bg-hover"];
+  const surfaceHighest = variables["--bg-selected"];
+  const onSurface = variables["--text"];
+  const onSurfaceVariant = variables["--text-muted"];
+  const primary = variables["--accent"];
+  const secondary = variables["--warning"];
+  const tertiary = variables["--success"];
+  const error = variables["--danger"];
+  const outlineVariant = variables["--border"];
+  const outline = ensureContrast(outlineVariant, onSurfaceVariant, [surface, surfaceContainer], 3);
+  const primaryContainer = mixHex(primary, surfaceContainer, 0.78);
+  const secondaryContainer = mixHex(secondary, surfaceContainer, 0.78);
+  const tertiaryContainer = mixHex(tertiary, surfaceContainer, 0.78);
+  const errorContainer = mixHex(error, surfaceContainer, 0.85);
+  const hover = surfaceHighest;
+  const hoverInk = colorScheme === "light" ? "#000000" : "#FFFFFF";
+  return {
+    "--nt-primary": primary,
+    "--nt-on-primary": pickOnColor(primary, colorScheme),
+    "--nt-primary-container": primaryContainer,
+    "--nt-on-primary-container": ensureContrast(primary, onSurface, [primaryContainer], 4.5),
+    "--nt-secondary": secondary,
+    "--nt-on-secondary": pickOnColor(secondary, colorScheme),
+    "--nt-secondary-container": secondaryContainer,
+    "--nt-on-secondary-container": ensureContrast(secondary, onSurface, [secondaryContainer], 4.5),
+    "--nt-tertiary": tertiary,
+    "--nt-on-tertiary": pickOnColor(tertiary, colorScheme),
+    "--nt-tertiary-container": tertiaryContainer,
+    "--nt-on-tertiary-container": ensureContrast(tertiary, onSurface, [tertiaryContainer], 4.5),
+    "--nt-error": error,
+    "--nt-on-error": pickOnColor(error, colorScheme),
+    "--nt-error-container": errorContainer,
+    "--nt-on-error-container": ensureContrast(error, onSurface, [errorContainer], 4.5),
+    "--nt-surface": surface,
+    "--nt-on-surface": onSurface,
+    "--nt-on-surface-variant": onSurfaceVariant,
+    "--nt-surface-container-low": surfaceLow,
+    "--nt-surface-container": surfaceContainer,
+    "--nt-surface-container-high": surfaceHigh,
+    "--nt-surface-container-highest": surfaceHighest,
+    "--nt-outline-variant": outlineVariant,
+    "--nt-outline": outline,
+    "--nt-shadow": "#000000",
+    "--nt-scrim": "#000000",
+    "--nt-hover": hover,
+    "--nt-on-hover": ensureContrast(onSurface, hoverInk, [hover], 4.5),
+  };
+}
 
 const APP_THEMES: Record<string, WebThemePalette> = {
   titanium: {
@@ -302,6 +444,7 @@ export async function getWebThemePalette(name: string): Promise<WebThemePalette>
       variables["--accent-hover"] = mixHex(fixes["--accent"], variables["--text"], 0.16);
     }
   }
+  Object.assign(variables, deriveNoctaliaRoles(variables, colorScheme));
 
   return { name, colorScheme, variables };
 }

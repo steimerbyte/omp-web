@@ -239,13 +239,13 @@ function TimeSeriesChart({
               ...series.map((point, index) => `${index * slot + barWidth / 2},${baseline - (point.tokens / maxTokens) * plot}`),
               `${(series.length - 1) * slot + slot / 2},${baseline}`,
             ].join(" ")}
-            fill="var(--accent)"
+            fill="var(--nt-primary)"
             opacity={0.1}
           />
           <polyline
             points={series.map((point, index) => `${index * slot + barWidth / 2},${baseline - (point.tokens / maxTokens) * plot}`).join(" ")}
             fill="none"
-            stroke="var(--accent)"
+            stroke="var(--nt-primary)"
             strokeWidth={1}
             opacity={0.5}
           />
@@ -262,7 +262,7 @@ function TimeSeriesChart({
                   width={barWidth}
                   height={tokenHeight}
                   rx={0}
-                  fill="var(--accent)"
+                  fill="var(--nt-primary)"
                 >
                   <title>{`${bucket} · ${t("stats.chartTokens")}: ${point.tokens.toLocaleString(locale)}`}</title>
                 </rect>
@@ -298,7 +298,7 @@ function TimeSeriesChart({
         }}
       >
         <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
-          <span aria-hidden style={{ width: 7, height: 7, borderRadius: "50%", background: "var(--accent)" }} />
+          <span aria-hidden style={{ width: 7, height: 7, borderRadius: "50%", background: "var(--nt-primary)" }} />
           {t("stats.chartTokens")}
         </span>
         <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
@@ -385,20 +385,8 @@ export function StatsView() {
     <button
       type="button"
       onClick={refresh}
-      style={{
-        marginTop: 4,
-        minHeight: 44,
-        minWidth: 44,
-        padding: "0 14px",
-        fontSize: 13,
-        fontFamily: "inherit",
-        fontWeight: 500,
-        color: "var(--text)",
-        background: "var(--bg-panel)",
-        border: "1px solid var(--border-strong)",
-        borderRadius: "var(--radius-control)",
-        cursor: "pointer",
-      }}
+      className="os-btn os-btn-outline"
+      style={{ marginTop: 4 }}
     >
       {t("stats.retry")}
     </button>
@@ -410,10 +398,9 @@ export function StatsView() {
       aria-label={t("stats.rangeLabel")}
       style={{
         display: "inline-flex",
-        gap: 2,
-        border: "1px solid var(--border)",
-        borderRadius: "var(--radius-control)",
-        background: "var(--bg-panel)",
+        gap: 0,
+        borderRadius: "var(--nt-radius-md)",
+        background: "var(--nt-surface-container)",
         overflow: "hidden",
         flexShrink: 0,
       }}
@@ -427,23 +414,7 @@ export function StatsView() {
             data-range={option}
             aria-pressed={active}
             onClick={() => setRange(option)}
-            className="max-[900px]:min-h-[44px]"
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              justifyContent: "center",
-              minHeight: isMobile ? 44 : 32,
-              padding: "6px 12px",
-              fontFamily: "var(--font-mono)",
-              fontSize: 11,
-              letterSpacing: "0.4px",
-              textTransform: "uppercase",
-              border: "none",
-              borderRadius: "var(--radius-control)",
-              cursor: "pointer",
-              background: active ? "var(--accent-soft)" : "transparent",
-              color: active ? "var(--accent-text)" : "var(--text-muted)",
-            }}
+            className="os-btn os-btn-tab os-btn-sm max-[900px]:min-h-[44px]"
           >
             {t(RANGE_LABEL_KEYS[option])}
           </button>
@@ -679,7 +650,7 @@ export function StatsView() {
             lineHeight: 1.45,
             color: "var(--danger)",
             border: "1px solid color-mix(in srgb, var(--danger) 45%, var(--border))",
-            borderRadius: "var(--radius-control)",
+            borderRadius: "var(--nt-radius-md)",
             background: "color-mix(in srgb, var(--danger) 8%, var(--bg-panel))",
           }}
         >

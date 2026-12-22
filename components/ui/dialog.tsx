@@ -125,7 +125,7 @@ function DialogContent({
         }
         className={cn(
           !bare &&
-            "fixed top-1/2 left-1/2 z-50 grid w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-4 rounded-[var(--radius-panel)] border border-[var(--border-strong)] bg-popover p-4 text-sm text-popover-foreground shadow-[var(--shadow-2)] duration-100 outline-none sm:max-w-sm data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95",
+            "fixed top-1/2 left-1/2 z-50 grid w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-4 rounded-[var(--radius-panel)] border border-[var(--nt-outline-variant)] bg-popover p-4 text-sm text-popover-foreground shadow-[var(--shadow-2)] duration-100 outline-none sm:max-w-sm data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95 data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95",
           className
         )}
         {...props}
@@ -135,7 +135,7 @@ function DialogContent({
           <DialogPrimitive.Close data-slot="dialog-close" asChild>
             <Button
               variant="ghost"
-              className="absolute top-2 right-2 max-sm:size-[44px]"
+              className="absolute top-2 right-2"
               size="icon-sm"
             >
               <XIcon
@@ -171,7 +171,7 @@ function DialogFooter({
     <div
       data-slot="dialog-footer"
       className={cn(
-        "-mx-4 -mb-4 flex flex-col-reverse gap-2 rounded-b-[var(--radius-panel)] border-t border-[var(--border)] bg-muted/50 p-4 sm:flex-row sm:justify-end",
+        "-mx-4 -mb-4 flex flex-col-reverse gap-2 rounded-b-[var(--radius-panel)] border-t border-[var(--nt-outline-variant)] bg-[var(--nt-surface-container)] p-4 sm:flex-row sm:justify-end",
         className
       )}
       {...props}

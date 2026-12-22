@@ -2,6 +2,7 @@
 
 import { Pressable } from "@/components/motion/Pressable";
 import { useI18n } from "@/hooks/useI18n";
+import projectControls from "./ProjectControls.module.css";
 
 /**
  * The open-todo counter: a number with − and + beside it.
@@ -30,7 +31,7 @@ export function TodoStepper({
           fontFamily: "var(--font-mono)",
           fontSize: 13,
           fontWeight: 500,
-          color: "var(--text)",
+          color: "var(--nt-on-surface)",
         }}
       >
         {value}
@@ -63,22 +64,14 @@ function StepButton({
       onClick={onClick}
       disabled={disabled}
       aria-label={ariaLabel}
-      className="max-sm:min-w-[44px] max-sm:min-h-[44px]"
+      className={`os-btn os-btn-outline ${projectControls.compactIcon}`}
       style={{
         width: 22,
         height: 22,
         display: "inline-flex",
         alignItems: "center",
         justifyContent: "center",
-        borderRadius: "var(--radius-control)",
-        border: "1px solid var(--border-strong)",
-        background: "var(--bg-panel)",
-        color: disabled ? "var(--text-dim)" : "var(--text-muted)",
-        fontFamily: "var(--font-mono)",
-        fontSize: 12,
-        lineHeight: 1,
-        cursor: disabled ? "default" : "pointer",
-        opacity: disabled ? 0.5 : 1,
+        padding: 0,
       }}
     >
       {label}

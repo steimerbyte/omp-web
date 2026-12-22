@@ -10,7 +10,6 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { useI18n } from "@/hooks/useI18n";
-import { useIsMobile } from "@/hooks/useIsMobile";
 
 /**
  * Der Dialog lag vorher als `position: fixed`-Ebene bei 1100 im Baum von
@@ -69,7 +68,6 @@ export function ProjectTrustDialog({
   onConfirm: () => void;
 }) {
   const { t } = useI18n();
-  const isMobile = useIsMobile();
 
   // Wohin der Fokus zurueckgeht, wenn der Dialog schliesst. Radix gibt ihn im
   // `onCloseAutoFocus` an seinen `DialogTrigger` zurueck; einen gibt es hier
@@ -199,7 +197,7 @@ export function ProjectTrustDialog({
                   marginTop: 10,
                   padding: "8px 10px",
                   border: "1px solid var(--border)",
-                  borderRadius: "var(--radius-control)",
+                  borderRadius: "var(--nt-radius-md)",
                   background: "var(--tool-bg)",
                   color: "var(--text)",
                   fontFamily: "var(--font-mono)",
@@ -229,16 +227,7 @@ export function ProjectTrustDialog({
               type="button"
               onClick={onCancel}
               disabled={busy}
-              style={{
-                minHeight: isMobile ? 44 : 32,
-                padding: "0 12px",
-                border: "1px solid var(--border)",
-                borderRadius: "var(--radius-control)",
-                background: "transparent",
-                color: "var(--text-muted)",
-                cursor: busy ? "not-allowed" : "pointer",
-                fontSize: 12,
-              }}
+              className="os-btn os-btn-outline os-btn-sm"
             >
               {t("trust.cancel")}
             </button>
@@ -246,17 +235,7 @@ export function ProjectTrustDialog({
               type="button"
               onClick={onConfirm}
               disabled={busy}
-              className="os-btn-primary"
-              style={{
-                minHeight: isMobile ? 44 : 32,
-                padding: "0 16px",
-                border: "none",
-                borderRadius: 999,
-                cursor: busy ? "wait" : "pointer",
-                opacity: busy ? 0.7 : 1,
-                fontSize: 12,
-                fontWeight: 500,
-              }}
+              className="os-btn os-btn-primary os-btn-sm"
             >
               {busy ? t("trust.trusting") : t("trust.trustProject")}
             </button>

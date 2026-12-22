@@ -1,0 +1,21 @@
+/**
+ * Compact project controls keep their inline board geometry on desktop while
+ * the global Noctalia button rules still own colour, border, hover, selected
+ * and focus states. On phones and coarse pointers the 44 px touch floor wins.
+ */
+.compact:global(.os-btn),
+.compactIcon:global(.os-btn) {
+  min-height: 0 !important;
+  min-width: 0 !important;
+}
+
+@media (max-width: 640px), (hover: none) {
+  .compact:global(.os-btn) {
+    min-height: 44px !important;
+  }
+
+  .compactIcon:global(.os-btn) {
+    min-width: 44px !important;
+    min-height: 44px !important;
+  }
+}

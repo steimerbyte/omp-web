@@ -63,6 +63,7 @@ export function AnimationsConfig() {
                   aria-label={option.label}
                   checked={mode === option.mode}
                   onChange={() => setAnimationMode(option.mode)}
+                  style={{ accentColor: "var(--nt-primary)" }}
                 />
               </div>
             </div>

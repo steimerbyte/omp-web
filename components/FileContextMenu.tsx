@@ -579,7 +579,7 @@ export function FileContextMenu({ target, onClose, onMutated, onNotify, onOpenIm
             zIndex: MENU_Z_INDEX,
             maxWidth: `min(${MENU_MAX_WIDTH}px, calc(100vw - ${MENU_MARGIN * 2}px))`,
           }}
-          className="rounded-[var(--radius-panel)] border border-border bg-popover p-1.5 text-popover-foreground shadow-[var(--shadow-2)] outline-none"
+          className="rounded-[var(--radius-panel)] border border-[var(--nt-outline-variant)] bg-[var(--nt-surface-container)] p-1 text-popover-foreground shadow-[var(--nt-popup-shadow)] outline-none"
         >
           {(phase === "rename" || phase === "new-folder") && (
             <form
@@ -600,7 +600,7 @@ export function FileContextMenu({ target, onClose, onMutated, onNotify, onOpenIm
                 onChange={(event) => setDraft(event.target.value)}
                 aria-label={panelLabel}
                 placeholder={phase === "new-folder" ? t("files.newFolderName") : undefined}
-                className="h-6 max-sm:h-[44px] font-mono text-xs"
+                className="max-sm:min-h-[44px] font-mono text-xs"
                 // Kein `autoFocus`: im Portal-Mount greift es nicht
                 // (`inp.autofocus === false` gemessen), der Fokus laeuft ueber
                 // den `requestAnimationFrame` im Effekt weiter oben.
@@ -609,7 +609,7 @@ export function FileContextMenu({ target, onClose, onMutated, onNotify, onOpenIm
                 <Button ref={cancelRef} type="button" variant="outline" size="xs" className="max-sm:min-h-[44px]" onClick={() => setPhase("root")}>
                   {t("files.cancel")}
                 </Button>
-                <Button type="submit" size="xs" className="max-sm:min-h-[44px]">
+                <Button type="submit" size="xs" className="os-btn-primary max-sm:min-h-[44px]">
                   {phase === "rename" ? t("files.actionRename") : t("files.actionCreate")}
                 </Button>
               </div>
@@ -693,21 +693,22 @@ export function FileActionToast({ notice, onDismiss }: { notice: FileActionNotic
         gap: 6,
         maxWidth: "min(360px, calc(100vw - 32px))",
         padding: "7px 8px",
-        background: "var(--bg-panel)",
-        border: `1px solid color-mix(in srgb, ${isError ? "var(--danger)" : "var(--accent)"} 40%, var(--border))`,
-        borderRadius: "var(--radius-control)",
-        boxShadow: "var(--shadow-1)",
+        background: "var(--nt-surface-container)",
+        border: `1px solid color-mix(in srgb, ${isError ? "var(--nt-error)" : "var(--nt-primary)"} 40%, var(--nt-outline-variant))`,
+        borderRadius: "var(--nt-radius-xl)",
+        boxShadow: "var(--nt-popup-shadow)",
       }}
     >
-      <span style={{ minWidth: 0, flex: 1, fontSize: 11, lineHeight: 1.35, color: isError ? "var(--danger)" : "var(--text)", overflowWrap: "anywhere" }}>
+      <span style={{ minWidth: 0, flex: 1, fontSize: 11, lineHeight: 1.35, color: isError ? "var(--nt-error)" : "var(--nt-on-surface)", overflowWrap: "anywhere" }}>
         {notice.text}
       </span>
       <Pressable
         type="button"
+        className="os-btn os-btn-ghost"
         onClick={onDismiss}
         title={t("files.dismissError")}
         aria-label={t("files.dismissError")}
-        style={{ width: isMobile ? 44 : 24, height: isMobile ? 44 : 24, padding: 0, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, border: "none", borderRadius: "var(--radius-control)", background: "transparent", color: "var(--text-dim)", cursor: "pointer" }}
+        style={{ width: isMobile ? 44 : 24, height: isMobile ? 44 : 24, minWidth: 0, minHeight: 0, padding: 0, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0, borderRadius: "var(--radius-control)" }}
       >
         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
           <path d="m6 6 12 12" />

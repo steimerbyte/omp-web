@@ -3,9 +3,12 @@
 import * as React from "react"
 import { cn } from "cn"
 
-/** Der 40x22-Schalter der Einstellungs-Panels. Inline-Styles, weil die beiden
- *  Farben die Laufzeit-Palette sind (`--accent` / `--text-muted`) und kein
- *  Theme-Klasse-Vertrag existiert. */
+/** Der 40×24-Schalter der Einstellungs-Panels (Noctalia Shell toggle.cpp):
+ *  1 px OutlineVariant, Unchecked = OutlineVariant, Checked = Primary,
+ *  18×18 OnPrimary-Thumb mit 3 px Inset und 16 px Fahrt, 100 ms EaseOutCubic.
+ *  Zustände (Hover, Fokus, Disabled) stehen in `.os-toggle` in globals.css;
+ *  nur die Geometrie und die Thumb-Fahrt bleiben inline, damit der Unit-Test
+ *  die 40 px Breite im Markup sieht. */
 function Toggle({
   checked,
   onChange,
@@ -28,37 +31,16 @@ function Toggle({
       title={label}
       aria-label={label}
       aria-pressed={checked}
-      className={cn(className)}
+      className={cn("os-toggle", className)}
       style={{
-        flexShrink: 0,
         width: 40,
-        height: 22,
-        borderRadius: 999,
-        border: "none",
-        padding: 0,
-        cursor: disabled ? "wait" : "pointer",
-        background: checked ? "var(--accent)" : "var(--text-muted)",
-        position: "relative",
-        transition: "background-color var(--duration-hover) var(--ease-standard)",
-        opacity: disabled ? 0.65 : 1,
+        height: 24,
       }}
     >
-      {/* Der Knopf fährt `transform`, nie `left`. Eine linke Kante ist eine
-          Layout-Eigenschaft: jeder Frame hätte das Element neu gesetzt. Die
-          18 px sind die Strecke, die `left: 3 -> 21` vorher zurückgelegt hat
-          (40 - 2 * 3 - 16), damit der Knopf an derselben Stelle sitzt. */}
       <span
+        className="os-toggle-thumb"
         style={{
-          position: "absolute",
-          top: 3,
-          left: 3,
-          width: 16,
-          height: 16,
-          borderRadius: "50%",
-          background: "var(--bg-panel)",
-          transform: checked ? "translateX(18px)" : "none",
-          transition:
-            "transform var(--duration-hover) var(--ease-standard), background-color var(--duration-hover) var(--ease-standard)",
+          transform: checked ? "translateX(16px)" : "none",
         }}
       />
     </button>

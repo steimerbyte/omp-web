@@ -103,16 +103,12 @@ export function SessionActionsMenu({
       aria-expanded={open}
       aria-haspopup="menu"
       data-topbar-control="session"
-      className="session-actions-trigger"
+      className={`session-actions-trigger os-btn os-btn-ghost os-btn-icon-md${open ? " is-active" : ""}`}
       style={{
-        display: "flex", alignItems: "center", justifyContent: "center",
         width: isMobile ? 44 : compact ? 34 : 36,
         height: isMobile ? 44 : compact ? 34 : 36,
         padding: 0,
-        background: open ? "var(--bg-selected)" : "none",
-        border: "none", borderTop: open ? "2px solid var(--accent)" : "2px solid transparent",
-        color: open ? "var(--text)" : "var(--text-muted)",
-        cursor: "pointer", flexShrink: 0,
+        flexShrink: 0,
       }}
     >
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
@@ -132,16 +128,10 @@ export function SessionActionsMenu({
           role="menuitem"
           disabled={action.disabled}
           onClick={() => { action.onClick(); setOpen(false); }}
-          className="session-actions-row"
+          className="os-btn os-btn-ghost"
           style={{
-            display: "flex", alignItems: "center", gap: 10,
+            display: "flex", alignItems: "center", justifyContent: "flex-start", gap: 10,
             width: "100%", padding: "0 14px", height: 44,
-            background: "none", border: "none",
-            borderBottom: "1px solid var(--border)",
-            color: action.disabled ? "var(--text-dim)" : action.active ? "var(--accent)" : "var(--text-muted)",
-            cursor: action.disabled ? "not-allowed" : "pointer",
-            opacity: action.disabled ? 0.45 : 1,
-            fontFamily: "var(--font-sans)", fontSize: 13,
             textAlign: "left", whiteSpace: "nowrap",
           }}
         >

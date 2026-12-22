@@ -786,7 +786,7 @@ test("breit: die Kopfzeile behaelt ihr einzeiliges Desktop-Layout", async () => 
     assert.equal(previous.style.height, "28px");
     assert.equal(previous.style.minWidth, "28px");
     const tab = header.querySelector('[role="tab"]');
-    assert.equal(tab.style.height, "28px");
+    assert.equal(tab.style.height, "32px");
     assert.equal(tab.style.flex, "");
     const tablist = header.querySelector('[role="tablist"]');
     assert.equal(tablist.style.width, "");

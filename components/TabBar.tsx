@@ -90,29 +90,17 @@ interface DragVisual {
   width: number;
 }
 
-/* Die Kachel traegt Rahmen, Hintergrund und Schrift; radix' eigene Optik
- * (Pille, `bg-muted`, Hover-Wechsel, `dark:`-Zweifarben) wird zurueckgedreht.
- * `min-w-0` auf dem Trigger ist Pflicht, sonst waehlt der Trigger seine
- * Mindestbreite aus dem Text und `truncate` greift nie.
- *
- * Die Auswahl ist ueberall dieselbe Flaeche (`--bg-selected`) plus eine
- * Akzentkante — hier unten statt links, weil die Tabs nebeneinander stehen.
- * Die 2 px liegen in der Kachel (der Trigger hat `border-0`), und die
- * transparente Kante steht auch am inaktiven Tab, damit die Hoehe `h-9`
- * bleibt und beim Wechsel nichts huepft. */
+/* Die Kachel ist nur noch der Zug- und Layoutrahmen (Trennlinie, Breite,
+ * Hoehe); Optik und Zustaende tragen die Noctalia-Button-Klassen am Trigger
+ * (`os-btn os-btn-tab` + `.is-active` = Primary/OnPrimary). `min-w-0` auf dem
+ * Trigger ist Pflicht, sonst waehlt er seine Mindestbreite aus dem Text und
+ * `truncate` greift nie. */
 const TAB_CLASS =
-  "flex shrink-0 items-stretch border-r border-border border-b-2 border-b-transparent bg-bg-panel font-mono text-[11px] tracking-[0.3px] font-normal text-muted-foreground " +
-  "data-active:border-b-brand data-active:bg-bg-selected data-active:text-foreground data-active:font-medium " +
+  "flex shrink-0 items-stretch border-r border-border bg-bg-panel " +
   "max-w-45 min-w-20 cursor-pointer scroll-m-1";
 
-/* `text-current` und `bg-transparent` machen den Trigger farbneutral: Farbe und
- * Hintergrund kommen von der Kachel (`TAB_CLASS`), damit Aktivzustand und
- * Ziehanimation an einem Element haengen. `dark:text-muted-foreground` und
- * `dark:hover:text-foreground` sind die einzigen radix-Regeln, die ohne
- * `data-active` wirklich treffen, also werden sie hier ueberschrieben. */
 const TRIGGER_CLASS =
-  "h-full min-w-0 flex-1 justify-start gap-1.5 rounded-none border-0 bg-transparent px-3 py-0 text-[12px] " +
-  "font-normal data-[state=active]:font-semibold text-current after:hidden hover:text-current dark:text-current dark:hover:text-current";
+  "os-btn os-btn-tab h-full min-w-0 flex-1 justify-start gap-1.5 px-3 py-0 after:hidden";
 
 export function TabBar({ tabs, activeTabId, onSelectTab, onCloseTab, onReorder }: Props) {
   const { t } = useI18n();
@@ -307,7 +295,7 @@ export function TabBar({ tabs, activeTabId, onSelectTab, onCloseTab, onReorder }
             >
               <TabsTrigger
                 value={tab.id}
-                className={TRIGGER_CLASS}
+                className={TRIGGER_CLASS + (isActive ? " is-active" : "")}
                 onMouseDown={(event) => {
                   // radix' `composeEventHandlers` laesst seine eigene
                   // Auswahl genau dann aus, wenn der eigene Handler
@@ -346,8 +334,7 @@ export function TabBar({ tabs, activeTabId, onSelectTab, onCloseTab, onReorder }
                 // weist ihn ohnehin zurueck, und ein Knopf, der dann nichts
                 // tut, waere schlechter als keiner.
                 className={
-                  "mr-1.5 my-auto flex size-6 max-sm:size-[44px] max-sm:min-h-[44px] max-sm:min-w-[44px] shrink-0 items-center justify-center rounded-none border-0 bg-transparent p-0 " +
-                  "text-text-dim transition-colors hover:bg-bg-hover hover:text-foreground " +
+                  "os-btn os-btn-ghost os-btn-icon-sm mr-1.5 my-auto shrink-0 max-sm:size-[44px] max-sm:min-h-[44px] max-sm:min-w-[44px] " +
                   (tab.kind === "explorer" ? "hidden" : "")
                 }
                 title={t("i18n.close")}

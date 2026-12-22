@@ -31,8 +31,7 @@ type AppView = InitialNavigation["requestedView"];
  * Animationen (Spec in `docs/design/2026-12-nav/mobile-top-grid.svg`):
  * - Öffnen: Stagger 40 ms pro Zelle, opacity 0→1 + translateY 8→0, 220 ms.
  * - Schliessen: umgekehrter Stagger, 160 ms, kein translateY.
- * - Hover/Press: kommt aus `Pressable` (scale 0.96) — hier nicht doppelt.
- * - Aktiv: 3 px Mint-Kante links + Mint-soft-Fläche.
+ * - Hover/Selected: Noctalia Hover/OnHover bzw. Primary/OnPrimary (globals.css).
  * - `prefers-reduced-motion`: kein Stagger, Grid erscheint sofort.
  */
 
@@ -292,7 +291,7 @@ export function MobileNavGrid({
         title={t("mobileNav.close")}
         aria-label={t("mobileNav.close")}
         data-mobile-nav-close="true"
-        className="mobile-nav-close"
+        className="mobile-nav-close os-btn os-btn-outline os-btn-icon-lg"
         style={{
           position: "absolute",
           top: 6,
@@ -300,16 +299,6 @@ export function MobileNavGrid({
           zIndex: 2,
           width: 44,
           height: 44,
-          display: "inline-flex",
-          alignItems: "center",
-          justifyContent: "center",
-          padding: 0,
-          border: "1px solid var(--border-strong)",
-          borderRadius: 999,
-          background: "var(--bg-panel)",
-          color: "var(--text)",
-          boxShadow: "var(--shadow-1)",
-          cursor: "pointer",
         }}
       >
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">

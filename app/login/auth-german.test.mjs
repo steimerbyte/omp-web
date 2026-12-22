@@ -262,13 +262,15 @@ test("Auth-CSS haelt 44-px-Ziele, 16-px-Eingaben mobil, Fokus ueber --focus und 
   const loginPrimary = ruleBody(loginCss, "\\.primary");
   assert.match(loginPrimary, /height:\s*44px/);
   const loginFocus = ruleBody(loginCss, "\\.control:focus-within,\\s*\\.fieldGroup:focus-within");
-  assert.match(loginFocus, /var\(--focus\)/);
-  assert.match(ruleBody(loginCss, "\\.primary:disabled"), /background:\s*var\(--bg-hover\)/);
-  assert.doesNotMatch(ruleBody(loginCss, "\\.primary:disabled"), /\bopacity\b/);
+  assert.match(loginFocus, /var\(--nt-secondary\)/);
+  assert.match(loginFocus, /var\(--nt-surface\)/);
+  const loginDisabled = ruleBody(loginCss, "\\.primary:disabled");
+  assert.match(loginDisabled, /background:\s*color-mix\(in srgb,\s*var\(--nt-primary\) 55%,\s*transparent\)/);
+  assert.doesNotMatch(loginDisabled, /\bopacity\b/);
 
   const recoverInput = ruleBody(recoverCss, "\\.input");
   assert.match(recoverInput, /height:\s*44px/);
   assert.match(ruleBody(recoverCss, "\\.primary"), /height:\s*44px/);
   assert.match(ruleBody(recoverCss, "\\.secondary"), /height:\s*44px/);
-  assert.match(ruleBody(recoverCss, "\\.input:focus"), /var\(--focus\)/);
+  assert.match(ruleBody(recoverCss, "\\.input:focus"), /var\(--nt-secondary\)/);
 });

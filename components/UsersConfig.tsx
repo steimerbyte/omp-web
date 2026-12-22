@@ -199,7 +199,7 @@ export function UsersConfig() {
                 {passwordFor === account.username && (
                   <div className={styles.settingControl}>
                     <input
-                      className={styles.textInput}
+                      className={`${styles.textInput} os-input`}
                       type="password"
                       autoComplete="new-password"
                       placeholder="New password"
@@ -208,7 +208,7 @@ export function UsersConfig() {
                       onChange={(event) => setPassword(event.target.value)}
                     />
                     <input
-                      className={styles.textInput}
+                      className={`${styles.textInput} os-input`}
                       type="password"
                       autoComplete="new-password"
                       placeholder="Repeat"
@@ -223,7 +223,7 @@ export function UsersConfig() {
               <div className={styles.settingControl}>
                 <button
                   type="button"
-                  className={styles.linkButton}
+                  className={`${styles.linkButton} os-btn os-btn-outline`}
                   disabled={busy}
                   onClick={() => {
                     setNotice(null);
@@ -241,7 +241,7 @@ export function UsersConfig() {
                 </button>
                 <button
                   type="button"
-                  className={styles.linkButton}
+                  className={`${styles.linkButton} os-btn os-btn-outline`}
                   disabled={busy}
                   onClick={() => {
                     setNotice(null);
@@ -253,7 +253,7 @@ export function UsersConfig() {
                 </button>
                 <button
                   type="button"
-                  className={styles.dangerButton}
+                  className={`${styles.dangerButton} os-btn os-btn-destructive`}
                   disabled={busy}
                   onClick={() => setPending({ kind: account.enabled ? "disable" : "enable", username: account.username })}
                 >
@@ -280,7 +280,7 @@ export function UsersConfig() {
             </div>
             <div className={styles.settingControl}>
               <input
-                className={styles.textInput}
+                className={`${styles.textInput} os-input`}
                 type="text"
                 autoCapitalize="off"
                 autoCorrect="off"
@@ -302,7 +302,7 @@ export function UsersConfig() {
             </div>
             <div className={styles.settingControl}>
               <input
-                className={styles.textInput}
+                className={`${styles.textInput} os-input`}
                 type="password"
                 autoComplete="new-password"
                 value={password}
@@ -310,7 +310,7 @@ export function UsersConfig() {
                 onChange={(event) => setPassword(event.target.value)}
               />
               <input
-                className={styles.textInput}
+                className={`${styles.textInput} os-input`}
                 type="password"
                 autoComplete="new-password"
                 placeholder="Repeat"
@@ -326,7 +326,7 @@ export function UsersConfig() {
             </span>
             <button
               type="button"
-              className="os-btn-primary" style={{ height: 34 }}
+              className="os-btn os-btn-primary os-btn-sm"
               disabled={!canCreate}
               onClick={() => {
                 void (async () => {
@@ -380,10 +380,10 @@ export function UsersConfig() {
                 </p>
               </header>
               <div className={styles.editorActions}>
-                <button type="button" className={styles.dangerButton} disabled={busy} onClick={() => setPending(null)}>Cancel</button>
+                <button type="button" className={`${styles.linkButton} os-btn os-btn-outline`} disabled={busy} onClick={() => setPending(null)}>Cancel</button>
                 <button
                   type="button"
-                  className="os-btn-primary" style={{ height: 34 }}
+                  className="os-btn os-btn-primary os-btn-sm"
                   disabled={busy}
                   onClick={() => {
                     const target = pending;

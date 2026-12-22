@@ -20,7 +20,7 @@ const SERVER_SNAPSHOT: ThemeState = { preference: "auto", theme: "light" };
 const THEME_MODE_KEY = "omp-theme";
 const THEME_CONFIG_KEY = "omp-theme-config";
 /** Bump together with the version check in app/layout.tsx's SSR script. */
-const THEME_CONFIG_VERSION = 3;
+const THEME_CONFIG_VERSION = 4;
 type CachedThemeConfig = WebThemeConfig & { version?: number };
 let themeConfig: WebThemeConfig | null = null;
 let themeRequestId = 0;
@@ -93,7 +93,7 @@ function ensureState(): ThemeState {
       const cached = localStorage.getItem(THEME_CONFIG_KEY);
       if (cached) {
         const parsed = JSON.parse(cached) as CachedThemeConfig;
-        // Stale caches from before Noctalia Shell (version 3) may carry the
+        // Stale caches from before Noctalia Shell v4 may carry the
         // old default palette; ignore them so the stylesheet's values win.
         if (parsed.version === THEME_CONFIG_VERSION && parsed.palettes) themeConfig = parsed;
       }

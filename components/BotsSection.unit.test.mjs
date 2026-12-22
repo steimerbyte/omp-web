@@ -194,13 +194,15 @@ test("Werkhalle S5: Plate-Strip-Kopf, kein Hoehen-Cap/Scroll und 44px-Zeilen", a
   }
 });
 
-test("CSS: Bot-Plus bekommt die 44-px-Trefferflaeche ueber ::after", () => {
+test("CSS: Plate-Strip waechst mobil auf 44 px statt ::after", () => {
   const css = fs.readFileSync(new URL("../app/globals.css", import.meta.url), "utf8");
   assert.match(
     css,
-    /\.sidebar-plate-strip \.sidebar-icon-button::after,\s*\.sidebar-plate-strip \.sidebar-plate-action::after \{[^}]*inset:\s*-10px;/s,
-    "24-px-Kasten + 2x10 px = 44-px-Trefferflaeche",
+    /\.sidebar-plate-strip \{\s*flex-basis:\s*44px;\s*height:\s*44px;/s,
+    "der Strip waechst auf die 44-px-Trefferflaeche der Knoepfe",
   );
+  assert.doesNotMatch(css, /\.sidebar-plate-strip \.sidebar-icon-button::after/);
+  assert.doesNotMatch(css, /\.sidebar-plate-strip \.sidebar-plate-action::after/);
   assert.doesNotMatch(css, /\.os-corner-ticks/);
 });
 

@@ -32,9 +32,8 @@ test("one entry point above the composer instead of a column and a phone pill", 
 test("the mock is a 40px robot button with a dialog", () => {
   assert.match(source, /width: 40,/);
   assert.match(source, /height: 40,/);
-  assert.match(source, /borderRadius: "var\(--radius-control\)",/);
-  assert.match(source, /border: `1px solid \$\{active \? "var\(--accent\)" : "var\(--border\)"\}`/);
-  assert.match(source, /background: "var\(--bg-hover\)"/);
+  assert.match(source, /os-btn os-btn-outline os-btn-icon-md\$\{active \? " is-active" : ""\}/);
+  assert.match(source, /borderRadius: "var\(--nt-radius-lg\)"/);
   assert.match(source, /aria-haspopup="dialog"/);
   assert.match(source, /aria-label=\{t\("subagents\.open", \{ count \}\)\}/);
   // The robot head is drawn here: no icon dependency.

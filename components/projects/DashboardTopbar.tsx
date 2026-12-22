@@ -4,6 +4,7 @@ import { Pressable } from "@/components/motion/Pressable";
 import { Plus } from "lucide-react";
 import { Skeleton } from "@/components/motion/Skeleton";
 import { useI18n } from "@/hooks/useI18n";
+import projectControls from "./ProjectControls.module.css";
 
 /**
  * The dashboard header band: display title, mono count line, search well and
@@ -59,8 +60,8 @@ export function DashboardTopbar({
         gap: 14,
         rowGap: 10,
         padding: "16px 20px 12px",
-        borderBottom: "1px solid var(--border)",
-        background: "var(--bg-panel)",
+        borderBottom: "1px solid var(--nt-outline-variant)",
+        background: "var(--nt-surface-container-low)",
         flexWrap: "wrap",
         flexShrink: 0,
       }}
@@ -106,26 +107,18 @@ export function DashboardTopbar({
           onChange={(event) => onQueryChange(event.target.value)}
           placeholder={t("projects.search")}
           aria-label={t("projects.search")}
-          className="max-sm:min-h-[44px]"
+          className="os-input"
           style={{
             flex: "0 1 220px",
             minWidth: 150,
             maxWidth: "100%",
-            height: 34,
-            padding: "0 10px",
-            fontSize: 13,
-            fontFamily: "var(--font-body)",
-            color: "var(--text)",
-            background: "var(--bg)",
-            border: "1px solid var(--border-strong)",
-            borderRadius: "var(--radius-control)",
           }}
         />
 
         {canCreate ? (
           <Pressable
             onClick={onNewProject}
-            className="max-sm:min-h-[44px]"
+            className={`os-btn os-btn-primary os-btn-sm ${projectControls.compact}`}
             style={{
               display: "inline-flex",
               alignItems: "center",
@@ -133,17 +126,8 @@ export function DashboardTopbar({
               height: 34,
               padding: "0 14px",
               gap: 6,
-              fontSize: 12.5,
-              fontWeight: 600,
-              fontFamily: "var(--font-body)",
-              letterSpacing: "0.01em",
               flexShrink: 0,
               whiteSpace: "nowrap",
-              border: "1px solid var(--plate)",
-              background: "var(--plate)",
-              color: "var(--plate-ink)",
-              borderRadius: "var(--radius-control)",
-              cursor: "pointer",
             }}
           >
             <Plus size={14} strokeWidth={2.5} aria-hidden="true" />

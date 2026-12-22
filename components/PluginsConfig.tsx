@@ -61,7 +61,7 @@ function findInstalledPackage(
 }
 
 function statusColor(status: PluginPackageInfo["status"]): string {
-  if (status === "loaded") return "var(--accent)";
+  if (status === "loaded") return "var(--nt-primary)";
   if (status === "installed") return "var(--warning)";
   if (status === "disabled") return "var(--text-dim)";
   return "var(--danger)";
@@ -162,30 +162,16 @@ function ScopeTag({ scope }: { scope: PluginScope }) {
       style={{
         fontFamily: "var(--font-mono)", fontSize: 9, fontWeight: 500, letterSpacing: "0.4px", textTransform: "uppercase",
         padding: "1px 5px",
-        borderRadius: 999,
+        borderRadius: "var(--nt-radius-sm)",
         flexShrink: 0,
-        border: "1px solid " + (scope === "project" ? "var(--border-strong)" : "transparent"),
-        background: scope === "project" ? "transparent" : "var(--bg-subtle)",
-        color: scope === "project" ? "var(--text-muted)" : "var(--text-dim)",
+        border: "1px solid var(--nt-outline-variant)",
+        background: scope === "project" ? "transparent" : "var(--nt-surface-container)",
+        color: scope === "project" ? "var(--nt-on-surface)" : "var(--nt-on-surface-variant)",
       }}
     >
       {scope}
     </span>
   );
-}
-
-function buttonStyle(disabled?: boolean, danger?: boolean): React.CSSProperties {
-  return {
-    padding: "6px 12px",
-    background: danger ? "color-mix(in srgb, var(--danger) 8%, transparent)" : "none",
-    border: "1px solid var(--border)",
-    borderRadius: "var(--radius-control)",
-    height: 28,
-    color: danger ? "var(--danger)" : "var(--text-muted)",
-    cursor: disabled ? "not-allowed" : "pointer",
-    fontFamily: "var(--font-mono)", fontSize: 10, fontWeight: 500, letterSpacing: "0.5px", textTransform: "uppercase",
-    opacity: disabled ? 0.5 : 1,
-  };
 }
 
 function SegmentedScope({
@@ -202,10 +188,9 @@ function SegmentedScope({
     <div
       style={{
         display: "inline-flex",
-        border: "1px solid var(--border)",
-        borderRadius: "var(--radius-control)",
+        borderRadius: "var(--nt-radius-md)",
+        background: "var(--nt-surface-container)",
         overflow: "hidden",
-        height: 26,
       }}
     >
       {(["global", "project"] as PluginScope[]).map((scope) => {
@@ -214,21 +199,15 @@ function SegmentedScope({
         return (
           <button
             key={scope}
+            type="button"
+            aria-pressed={active}
             onClick={() => {
               if (!disabled) onChange(scope);
             }}
             disabled={disabled}
             title={disabled ? t("trust.projectScopeUnavailable") : undefined}
-            style={{
-              width: 76,
-              border: "none",
-              borderRight: scope === "global" ? "1px solid var(--border)" : "none",
-              background: active ? "var(--bg-selected)" : "none",
-              color: active ? "var(--text)" : "var(--text-muted)",
-              cursor: disabled ? "not-allowed" : "pointer",
-              opacity: disabled ? 0.45 : 1,
-              fontFamily: "var(--font-mono)", fontSize: 9, fontWeight: 500, letterSpacing: "0.6px", textTransform: "uppercase",
-            }}
+            className="os-btn os-btn-tab os-btn-sm"
+            style={{ width: 76 }}
           >
             {scope}
           </button>
@@ -282,7 +261,7 @@ function AddPluginPanel({
               display: "inline-flex",
               alignItems: "center",
               gap: 5,
-              color: "var(--accent)",
+              color: "var(--nt-primary)",
               fontSize: 12,
               textDecoration: "none",
               whiteSpace: "nowrap",
@@ -322,19 +301,7 @@ function AddPluginPanel({
           }}
           onBlur={(e) => onSourceChange(normalizePluginSourceInput(e.currentTarget.value))}
           placeholder="@scope/package or github:user/repo"
-          style={{
-            width: "100%",
-            height: 36,
-            padding: "0 11px",
-            border: "1px solid var(--border)",
-            borderRadius: "var(--radius-control)",
-            background: "var(--bg)",
-            boxShadow: "inset 0 1px 2px color-mix(in srgb, var(--text) 6%, transparent)",
-            color: "var(--text)",
-            fontFamily: "var(--font-mono)",
-            fontSize: 12,
-            outline: "none",
-          }}
+          className="os-input"
           onKeyDown={(e) => {
             if (e.key === "Enter" && source.trim() && !busy) onInstall();
           }}
@@ -351,15 +318,7 @@ function AddPluginPanel({
           type="button"
           onClick={onInstall}
           disabled={busy || !source.trim()}
-          onMouseEnter={(event) => { event.currentTarget.style.background = "var(--plate-hover)"; }}
-          onMouseLeave={(event) => { event.currentTarget.style.background = "var(--plate)"; }}
-          style={{
-            ...buttonStyle(busy || !source.trim()),
-            background: "var(--plate)",
-            color: "var(--plate-ink)",
-            borderColor: "var(--plate)",
-            borderRadius: 999,
-          }}
+          className="os-btn os-btn-primary os-btn-sm"
         >
           {busy ? t("i18n.installing") : t("i18n.install")}
         </button>
@@ -375,27 +334,8 @@ function AddPluginPanel({
               key={example}
               type="button"
               onClick={() => onSourceChange(example)}
-              style={{
-                width: "100%",
-                minHeight: 30,
-                textAlign: "left",
-                padding: "6px 9px",
-                border: "1px solid var(--border)",
-                borderRadius: "var(--radius-control)",
-                background: "var(--bg)",
-                color: "var(--text-dim)",
-                cursor: "pointer",
-                fontFamily: "var(--font-mono)",
-                fontSize: 11,
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.background = "var(--bg-hover)";
-                e.currentTarget.style.color = "var(--text-muted)";
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.background = "var(--bg)";
-                e.currentTarget.style.color = "var(--text-dim)";
-              }}
+              className="os-btn os-btn-outline os-btn-sm"
+              style={{ width: "100%", justifyContent: "flex-start" }}
             >
               {example}
             </button>
@@ -453,9 +393,9 @@ function PackageDetail({
               style={{
                 fontSize: 10,
                 padding: "1px 5px",
-                borderRadius: 999,
-                background: "var(--bg-subtle)",
-                color: "var(--text-dim)",
+                borderRadius: "var(--nt-radius-sm)",
+                background: "var(--nt-surface-container)",
+                color: "var(--nt-on-surface-variant)",
               }}
             >
               {t("i18n.disabled")}
@@ -465,7 +405,7 @@ function PackageDetail({
               style={{
                 fontSize: 10,
                 padding: "1px 5px",
-                borderRadius: 999,
+                borderRadius: "var(--nt-radius-sm)",
                 background: "color-mix(in srgb, var(--warning) 12%, transparent)",
                 color: "var(--warning)",
               }}
@@ -489,24 +429,27 @@ function PackageDetail({
 
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
           <button
+            type="button"
             onClick={() => onAction("update", pkg)}
             disabled={busy || reloadBusy}
-            style={buttonStyle(busy || reloadBusy)}
+            className="os-btn os-btn-outline os-btn-sm"
           >
              {busyKey === `update:${key}` ? t("i18n.updating") : t("i18n.update")}
           </button>
           <button
+            type="button"
             onClick={onReloadSession}
             disabled={!sessionId || reloadBusy || busy}
-            style={buttonStyle(!sessionId || reloadBusy || busy)}
+            className="os-btn os-btn-outline os-btn-sm"
              title={sessionId ? t("i18n.reloadSession") : t("i18n.openSessionToReload")}
           >
              {reloadBusy ? t("i18n.reloading") : t("i18n.reloadSession")}
           </button>
           <button
+            type="button"
             onClick={() => onAction("remove", pkg)}
             disabled={busy || reloadBusy}
-            style={buttonStyle(busy || reloadBusy, true)}
+            className="os-btn os-btn-destructive os-btn-sm"
           >
              {busyKey === `remove:${key}` ? t("i18n.removing") : t("i18n.remove")}
           </button>
@@ -772,16 +715,10 @@ export function PluginsConfig({
             </code>
           </div>
           <button
+            type="button"
             onClick={onClose}
-            style={{
-              background: "none",
-              border: "none",
-              color: "var(--text-muted)",
-              cursor: "pointer",
-              fontSize: 16,
-              lineHeight: 1,
-              padding: "2px 4px",
-            }}
+            className="os-btn os-btn-ghost os-btn-icon"
+            aria-label={t("i18n.close")}
           >
             ×
           </button>
@@ -848,28 +785,24 @@ export function PluginsConfig({
                       const key = packageKey(pkg);
                       const isSelected = !addMode && selected === key;
                       return (
-                        <div
+                        <button
                           key={key}
+                          type="button"
+                          aria-pressed={isSelected}
                           onClick={() => {
                             setSelected(key);
                             setAddMode(false);
                             setActionError(null);
                             setActionMessage(null);
                           }}
+                          className={`os-btn os-btn-tab${isSelected ? " is-selected" : ""}`}
                           style={{
-                            display: "flex",
+                            width: "100%",
+                            justifyContent: "flex-start",
                             alignItems: "center",
                             gap: 7,
                             padding: "8px 8px",
-                            borderRadius: "var(--radius-control)",
-                            cursor: "pointer",
-                            background: isSelected ? "var(--accent-soft)" : "none",
-                          }}
-                          onMouseEnter={(e) => {
-                            if (!isSelected) e.currentTarget.style.background = "var(--bg-hover)";
-                          }}
-                          onMouseLeave={(e) => {
-                            if (!isSelected) e.currentTarget.style.background = "none";
+                            textAlign: "left",
                           }}
                         >
                           <span
@@ -881,24 +814,21 @@ export function PluginsConfig({
                               background: statusColor(pkg.status),
                             }}
                           />
-                          <div style={{ minWidth: 0, flex: 1 }}>
-                            <div
+                          <span style={{ minWidth: 0, flex: 1 }}>
+                            <span
                               style={{
-                                fontSize: 12,
-                                fontWeight: isSelected ? 600 : 400,
-                                color: isSelected ? "var(--accent-text)" : "var(--text)",
-                                fontFamily: "var(--font-mono)",
+                                display: "block",
                                 overflow: "hidden",
                                 textOverflow: "ellipsis",
                                 whiteSpace: "nowrap",
                               }}
                             >
                               {pkg.source}
-                            </div>
-                            <div
+                            </span>
+                            <span
                               style={{
-                                fontSize: 10,
-                                color: "var(--text-dim)",
+                                display: "block",
+                                color: isSelected ? "var(--nt-on-primary)" : "var(--nt-on-surface-variant)",
                                 overflow: "hidden",
                                 textOverflow: "ellipsis",
                                 whiteSpace: "nowrap",
@@ -906,12 +836,12 @@ export function PluginsConfig({
                               }}
                             >
                               {resourceSummary(pkg, t)}
-                            </div>
+                            </span>
                             {(pkg.version || pkg.configuredVersion) && (
-                              <div
+                              <span
                                 style={{
-                                  fontSize: 10,
-                                  color: "var(--text-dim)",
+                                  display: "block",
+                                  color: isSelected ? "var(--nt-on-primary)" : "var(--nt-on-surface-variant)",
                                   overflow: "hidden",
                                   textOverflow: "ellipsis",
                                   whiteSpace: "nowrap",
@@ -919,10 +849,10 @@ export function PluginsConfig({
                                 }}
                               >
                                  {versionSummary(pkg, t)}
-                              </div>
+                              </span>
                             )}
-                          </div>
-                        </div>
+                          </span>
+                        </button>
                       );
                     })}
                   </div>
@@ -937,24 +867,11 @@ export function PluginsConfig({
                   setActionError(null);
                   setActionMessage(null);
                 }}
+                className={`os-btn os-btn-ghost os-btn-sm${addMode ? " is-selected" : ""}`}
                 style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 6,
-                  padding: "7px 8px",
-                  borderRadius: "var(--radius-control)",
-                  border: "none",
                   width: "100%",
-                  cursor: "pointer",
-                  background: addMode ? "var(--accent-soft)" : "none",
-                  color: addMode ? "var(--accent-text)" : "var(--text-dim)",
-                  fontSize: 12,
-                }}
-                onMouseEnter={(e) => {
-                  if (!addMode) e.currentTarget.style.background = "var(--bg-hover)";
-                }}
-                onMouseLeave={(e) => {
-                  if (!addMode) e.currentTarget.style.background = "none";
+                  justifyContent: "flex-start",
+                  gap: 6,
                 }}
               >
                 <svg
@@ -1052,10 +969,19 @@ export function PluginsConfig({
               </span>
             )}
           </div>
-          <button onClick={() => void loadPlugins()} disabled={loading || busyKey !== null} style={buttonStyle(loading || busyKey !== null)}>
+          <button
+            type="button"
+            onClick={() => void loadPlugins()}
+            disabled={loading || busyKey !== null}
+            className="os-btn os-btn-outline os-btn-sm"
+          >
              {t("i18n.refresh")}
           </button>
-          <button onClick={onClose} style={buttonStyle(false)}>
+          <button
+            type="button"
+            onClick={onClose}
+            className="os-btn os-btn-outline os-btn-sm"
+          >
              {t("i18n.close")}
           </button>
         </div>

@@ -83,13 +83,47 @@
    values inline. */
 :root {
   color-scheme: light;
-  /* Noctalia m3-tonal-spot (light): cream paper, sand panels, gold accent. */
+  /* Noctalia Shell palette roles (lib/ui/palette.h): the source of truth for
+     buttons, inputs and new controls. Exact values mirror lib/omp-theme.ts. */
+  --nt-primary: #6E5D0E;
+  --nt-on-primary: #FFFFFF;
+  --nt-primary-container: #FAE287;
+  --nt-on-primary-container: #544600;
+  --nt-secondary: #675E40;
+  --nt-on-secondary: #FFFFFF;
+  --nt-secondary-container: #EFE2BC;
+  --nt-on-secondary-container: #4E462A;
+  --nt-tertiary: #44664E;
+  --nt-on-tertiary: #FFFFFF;
+  --nt-tertiary-container: #C5ECCD;
+  --nt-on-tertiary-container: #2C4E37;
+  --nt-error: #BA1A1A;
+  --nt-on-error: #FFFFFF;
+  --nt-error-container: #FFDAD6;
+  --nt-on-error-container: #93000A;
+  --nt-surface: #FFF9EE;
+  --nt-on-surface: #1E1B13;
+  --nt-on-surface-variant: #4B4739;
+  --nt-surface-container-low: #FAF3E5;
+  --nt-surface-container: #F4EDDF;
+  --nt-surface-container-high: #EEE7DA;
+  --nt-surface-container-highest: #E9E2D4;
+  --nt-outline-variant: #CDC6B4;
+  --nt-outline: #7C7767;
+  --nt-shadow: #000000;
+  --nt-scrim: #000000;
+  --nt-hover: #C5ECCD;
+  --nt-on-hover: #2C4E37;
+
+  /* Legacy omp aliases of the roles above. `--text-dim`, `--accent-hover`,
+     `--accent-softer`, `--violet` and `--chip-*` keep their legacy values;
+     `--accent-hover` is never the Noctalia button hover (that is --nt-hover). */
   --bg: #FFF9EE;
   --bg-panel: #F4EDDF;
   --bg-hover: #EEE7DA;
   --bg-selected: #E9E2D4;
-  --border: #D9D2C1;
-  --border-strong: #CDC6B4;
+  --border: #CDC6B4;
+  --border-strong: #7C7767;
   --text: #1E1B13;
   --text-muted: #4B4739;
   --text-dim: #625C4C;
@@ -99,8 +133,8 @@
   --accent-text: #544600;
   --accent-soft: #FAE287;
   --accent-softer: #FDF1CA;
-  --focus: #544600;
-  --focus-soft: #FAE287;
+  --focus: #675E40;
+  --focus-soft: #EFE2BC;
   --user-bg: #EEE7DA;
   --assistant-bg: #FFF9EE;
   --tool-bg: #F4EDDF;
@@ -113,17 +147,17 @@
   --git-modified: #675E40;
   --git-added: #44664E;
   --git-deleted: #BA1A1A;
-  --git-renamed: #625C4C;
+  --git-renamed: #4B4739;
   --violet: #5A4A78;
-  --omp-md-heading: #544600;
+  --omp-md-heading: #6E5D0E;
   --omp-md-link: #6E5D0E;
   --omp-md-code: #675E40;
   --mark-ink: #CDC6B4;
   --mark-cross: var(--mark-ink);
   --mark-tick: var(--mark-ink);
-  --plate: var(--accent);
-  --plate-ink: var(--accent-fg);
-  --plate-hover: var(--accent-hover);
+  --plate: var(--nt-primary);
+  --plate-ink: var(--nt-on-primary);
+  --plate-hover: var(--nt-hover);
   /* Chip fills and their readable ink; the bar is the solid dot/edge. */
   --chip-accent-bg: #FAE287;
   --chip-accent-ink: #544600;
@@ -140,61 +174,112 @@
   --chip-red-bg: #FFDAD6;
   --chip-red-ink: #93000A;
   --chip-red-bar: #BA1A1A;
-  /* Geometry, declared in both blocks: 12 px controls, 16 px panels, 120 ms
-     hover. Exceptions stay numbers in the components (pills 999, round dots
-     50%, 44-px touch targets). */
-  --radius-control: 12px;
-  --radius-panel: 16px;
-  --duration-hover: 120ms;
+  /* Geometry, declared in both blocks: Noctalia radiusMd controls 6 px,
+     radiusXl panels 12 px, 100 ms hover (lib/ui/style.h). Exceptions stay
+     numbers in the components (round dots 50%, 44-px touch targets, bottom
+     sheets 20 px top). */
+  --radius-control: 6px;
+  --radius-panel: 12px;
+  --duration-hover: 100ms;
+  /* Root-only Noctalia tokens (lib/ui/style.h): radii, timings, control
+     heights and the button label font ("Adwaita Sans" on the host). */
+  --nt-radius-sm: 3px;
+  --nt-radius-md: 6px;
+  --nt-radius-lg: 9px;
+  --nt-radius-xl: 12px;
+  --nt-duration-fast: 100ms;
+  --nt-duration-normal: 200ms;
+  --nt-duration-slow: 400ms;
+  --nt-ease-out-cubic: cubic-bezier(0.333333, 1, 0.666667, 1);
+  --control-sm: 32px;
+  --control-height: 38px;
+  --control-lg: 44px;
+  --font-button: "Adwaita Sans", "Inter", "Noto Sans", system-ui, sans-serif;
+  --nt-popup-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
   /* Shell geometry; scrim/shadows are per theme and the dark block below
-     overrides them on html.dark. */
+     overrides them on html.dark. `--shadow-2`/`--nt-popup-shadow` are the
+     exact Noctalia surface_shadow (source: Libadwaita surface_shadow Down
+     offset 0 2px, blur 12, tint #000000, alpha .55 — same in dark and light). */
   --rail-w: 72px;
   --sidebar-plate-h: 32px;
   --mobile-topbar-height: 89px;
   --scrim: rgba(30, 27, 19, 0.42);
   --shadow-1: 0 1px 2px rgba(30, 27, 19, 0.06), 0 1px 1px rgba(30, 27, 19, 0.04);
-  --shadow-2: 0 4px 12px rgba(30, 27, 19, 0.22), 0 1px 2px rgba(30, 27, 19, 0.08);
+  --shadow-2: 0 2px 12px rgba(0, 0, 0, 0.55);
   --sidebar-scrim: var(--scrim);
   --sidebar-popover-shadow: var(--shadow-2);
 
   /* Motion timings, mirrored from components/motion/animations.ts. They live
      only here; html.dark inherits them because it is the same element.
-     Noctalia: 120 ms to react, 180 ms to appear, 220 ms for a large surface,
-     140 ms to leave; standard and emphasized curves are distinct. */
+     Noctalia source: 100 ms EaseOutCubic `(t-1)^3+1` for state changes,
+     100/200/400 ms, no springs or bounces. App-shell enter/exit keep their
+     own roles (180/220/140 ms, emphasized/instrument curves). */
   --duration-enter: 180ms;
   --duration-enter-panel: 220ms;
   --duration-exit: 140ms;
   --duration-alert: 220ms;
-  --duration-sidebar-hover: 120ms;
+  --duration-sidebar-hover: 100ms;
   --duration-sidebar-enter: 220ms;
   --duration-sidebar-exit: 140ms;
   --duration-sidebar-instant: 0s;
-  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-standard: cubic-bezier(0.333333, 1, 0.666667, 1);
   --ease-emphasized: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-exit: cubic-bezier(0.4, 0, 1, 1);
-  --ease-instrument: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-instrument: cubic-bezier(0.333333, 1, 0.666667, 1);
 }
 
 html.dark {
   color-scheme: dark;
-  /* Noctalia m3-tonal-spot (dark): warm ink, brown-black panels, gold accent. */
+  /* Noctalia Shell palette roles (lib/ui/palette.h): exact values mirror
+     lib/omp-theme.ts. */
+  --nt-primary: #DCC66E;
+  --nt-on-primary: #3A3000;
+  --nt-primary-container: #544600;
+  --nt-on-primary-container: #FAE287;
+  --nt-secondary: #D2C6A1;
+  --nt-on-secondary: #373016;
+  --nt-secondary-container: #4E462A;
+  --nt-on-secondary-container: #EFE2BC;
+  --nt-tertiary: #AAD0B2;
+  --nt-on-tertiary: #153722;
+  --nt-tertiary-container: #2C4E37;
+  --nt-on-tertiary-container: #C5ECCD;
+  --nt-error: #FFB4AB;
+  --nt-on-error: #690005;
+  --nt-error-container: #93000A;
+  --nt-on-error-container: #FFDAD6;
+  --nt-surface: #16130B;
+  --nt-on-surface: #E9E2D4;
+  --nt-on-surface-variant: #CDC6B4;
+  --nt-surface-container-low: #1E1B13;
+  --nt-surface-container: #221F17;
+  --nt-surface-container-high: #2D2A21;
+  --nt-surface-container-highest: #38352B;
+  --nt-outline-variant: #4B4739;
+  --nt-outline: #969080;
+  --nt-shadow: #000000;
+  --nt-scrim: #000000;
+  --nt-hover: #2C4E37;
+  --nt-on-hover: #C5ECCD;
+
+  /* Legacy omp aliases of the roles above. */
   --bg: #16130B;
   --bg-panel: #221F17;
   --bg-hover: #2D2A21;
   --bg-selected: #38352B;
-  --border: #433F32;
-  --border-strong: #4B4739;
+  --border: #4B4739;
+  --border-strong: #969080;
   --text: #E9E2D4;
   --text-muted: #CDC6B4;
   --text-dim: #A8A290;
   --accent: #DCC66E;
   --accent-fg: #3A3000;
   --accent-hover: #F4D657;
-  --accent-text: #DCC66E;
+  --accent-text: #FAE287;
   --accent-soft: #544600;
   --accent-softer: #2F2911;
-  --focus: #F4D657;
-  --focus-soft: #3B330C;
+  --focus: #D2C6A1;
+  --focus-soft: #4E462A;
   --user-bg: #2D2A21;
   --assistant-bg: #16130B;
   --tool-bg: #221F17;
@@ -204,20 +289,20 @@ html.dark {
   --danger-text: #FFB4AB;
   --on-error: #690005;
   --warning: #D2C6A1;
-  --git-modified: #E6D7A3;
+  --git-modified: #D2C6A1;
   --git-added: #AAD0B2;
   --git-deleted: #FFB4AB;
   --git-renamed: #CDC6B4;
   --violet: #C9B8F0;
-  --omp-md-heading: #F4D657;
+  --omp-md-heading: #DCC66E;
   --omp-md-link: #DCC66E;
-  --omp-md-code: #E6D7A3;
+  --omp-md-code: #D2C6A1;
   --mark-ink: #4B4739;
   --mark-cross: var(--mark-ink);
   --mark-tick: var(--mark-ink);
-  --plate: var(--accent);
-  --plate-ink: var(--accent-fg);
-  --plate-hover: var(--accent-hover);
+  --plate: var(--nt-primary);
+  --plate-ink: var(--nt-on-primary);
+  --plate-hover: var(--nt-hover);
   --chip-accent-bg: #544600;
   --chip-accent-ink: #FAE287;
   --chip-accent-bar: #DCC66E;
@@ -235,13 +320,13 @@ html.dark {
   --chip-red-bar: #FFB4AB;
   --scrim: rgba(0, 0, 0, 0.66);
   --shadow-1: 0 1px 2px rgba(0, 0, 0, 0.35), 0 1px 1px rgba(0, 0, 0, 0.25);
-  --shadow-2: 0 4px 12px rgba(0, 0, 0, 0.55), 0 1px 2px rgba(0, 0, 0, 0.35);
-  --radius-control: 12px;
-  --radius-panel: 16px;
-  --duration-hover: 120ms;
+  --shadow-2: 0 2px 12px rgba(0, 0, 0, 0.55);
+  --radius-control: 6px;
+  --radius-panel: 12px;
+  --duration-hover: 100ms;
 }
 
-/* Noctalia focus: one gold ring with a focus-soft halo on every control.
+/* Noctalia focus: a single 2 px Secondary outline (--focus) with no glow.
    Kept in the base layer so components that intentionally suppress the
    outline on a programmatic panel (`outline-none` on DialogContent) still
    win in the utilities layer, while plain buttons/links/inputs inherit it. */
@@ -249,7 +334,6 @@ html.dark {
   :focus-visible {
     outline: 2px solid var(--focus);
     outline-offset: 2px;
-    box-shadow: 0 0 0 4px var(--focus-soft);
   }
   input:focus-visible,
   select:focus-visible,
@@ -732,30 +816,6 @@ pre, code {
   align-items: center;
   gap: 6px;
 }
-.markdown-code-action {
-  border: 1px solid var(--border);
-  border-radius: var(--radius-control);
-  padding: 2px 7px;
-  background: var(--bg);
-  color: var(--text-muted);
-  cursor: pointer;
-  font: inherit;
-  font-size: 11px;
-  line-height: 1.25;
-}
-.markdown-code-action:hover:not(:disabled) {
-  color: var(--text);
-  border-color: color-mix(in srgb, var(--border) 70%, var(--text-muted));
-}
-.markdown-code-action:disabled {
-  color: var(--text-dim);
-  cursor: not-allowed;
-  opacity: 0.75;
-}
-.markdown-code-action.is-active {
-  background: var(--bg-selected);
-  color: var(--text);
-}
 .markdown-thinking {
   display: flex;
   align-items: baseline;
@@ -850,7 +910,7 @@ pre, code {
   flex: 0 0 auto;
   margin-top: 2px;
   border: 1px solid color-mix(in srgb, var(--warning) 45%, var(--border));
-  border-radius: 999px;
+  border-radius: var(--radius-control);
   padding: 1px 5px;
   color: var(--warning);
   font-size: 10px;
@@ -1070,11 +1130,12 @@ pre, code {
   text-align: left;
 }
 .mermaid-preview-button:hover {
-  opacity: 0.85;
+  background: var(--nt-hover);
+  color: var(--nt-on-hover);
 }
 .mermaid-preview-button:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: -2px;
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--nt-secondary);
 }
 
 .mermaid-zoom-dialog {
@@ -1125,50 +1186,18 @@ pre, code {
   display: flex;
   align-items: center;
   height: 24px;
-  overflow: hidden;
   border: 1px solid var(--border);
-  border-radius: 999px;
+  border-radius: var(--radius-control);
   background: var(--bg);
+}
+.mermaid-zoom-stepper button:focus-visible {
+  outline: none;
+  border-color: var(--nt-secondary) !important;
+  box-shadow: inset 0 0 0 1px var(--nt-secondary);
 }
 .mermaid-zoom-stepper button,
 .mermaid-zoom-icon-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 24px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  color: var(--text-muted);
-  cursor: pointer;
   touch-action: manipulation;
-}
-.mermaid-zoom-stepper button {
-  height: 22px;
-}
-.mermaid-zoom-stepper button + .mermaid-zoom-value,
-.mermaid-zoom-value + button {
-  border-left: 0;
-}
-.mermaid-zoom-icon-button {
-  flex: 0 0 24px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-control);
-}
-.mermaid-zoom-stepper button:hover:not(:disabled),
-.mermaid-zoom-icon-button:hover {
-  background: var(--bg-hover);
-  color: var(--text);
-}
-.mermaid-zoom-stepper button:disabled {
-  opacity: 0.35;
-  cursor: default;
-}
-.mermaid-zoom-stepper button:focus-visible,
-.mermaid-zoom-icon-button:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: -2px;
 }
 .mermaid-zoom-value {
   min-width: 48px;
@@ -1268,10 +1297,9 @@ pre, code {
 
 .file-viewer-mode-switch {
   display: flex;
-  height: 24px;
   overflow: hidden;
   border: 1px solid var(--border);
-  border-radius: 999px;
+  border-radius: var(--radius-control);
 }
 
 .file-viewer-mode-button {
@@ -1286,52 +1314,15 @@ pre, code {
   white-space: nowrap;
 }
 
-.file-viewer-mode-button:hover {
-  filter: brightness(1.08);
-}
-
-.file-viewer-icon-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 24px;
-  padding: 0;
-  box-sizing: border-box;
-  flex: 0 0 24px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-control);
-  background: transparent;
-  color: var(--text-muted);
-  cursor: pointer;
-  text-decoration: none;
-}
-
-.file-viewer-icon-button:hover {
-  background: var(--bg-hover) !important;
-  color: var(--text);
-}
-
-.file-viewer-icon-button:disabled {
-  color: var(--text-dim);
-  cursor: not-allowed;
-  opacity: 0.55;
-}
-
-.file-viewer-icon-button:disabled:hover {
-  background: transparent !important;
-  color: var(--text-dim);
-}
-
-.file-viewer-mode-button:focus-visible,
-.file-viewer-icon-button:focus-visible {
+.file-viewer-mode-button:focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: -2px;
 }
 
 .directory-picker-path:focus-visible {
-  border-color: var(--focus) !important;
-  box-shadow: 0 0 0 3px var(--focus-soft);
+  outline: none;
+  border-color: var(--nt-secondary) !important;
+  box-shadow: inset 0 0 0 1px var(--nt-secondary);
 }
 
 @media (max-width: 640px) {
@@ -1347,11 +1338,6 @@ pre, code {
   .file-viewer-mode-switch,
   .file-viewer-mode-button {
     height: 44px;
-  }
-  .file-viewer-icon-button {
-    width: 44px;
-    height: 44px;
-    flex: 0 0 44px;
   }
 }
 
@@ -1419,7 +1405,7 @@ pre, code {
   color: var(--text-muted);
   background: var(--bg-subtle);
   border: 1px solid var(--border);
-  border-radius: 999px;
+  border-radius: var(--nt-radius-sm);
   padding: 0 10px;
 }
 .markdown-frontmatter-rows {
@@ -1768,14 +1754,15 @@ span.linenumber {
   min-height: 64px;
   flex: 0 0 auto;
   padding: 6px 0 4px;
-  border: 0;
-  border-radius: var(--radius-control);
+  border: 1px solid transparent;
+  border-radius: var(--nt-radius-md);
   background: transparent;
-  color: var(--text-muted);
+  color: var(--nt-on-surface);
   cursor: pointer;
   transition:
-    background-color var(--duration-sidebar-hover) var(--ease-instrument),
-    color var(--duration-sidebar-hover) var(--ease-instrument);
+    background-color var(--nt-duration-fast) var(--nt-ease-out-cubic),
+    border-color var(--nt-duration-fast) var(--nt-ease-out-cubic),
+    color var(--nt-duration-fast) var(--nt-ease-out-cubic);
 }
 .app-rail-icon {
   display: flex;
@@ -1794,47 +1781,64 @@ span.linenumber {
   text-transform: none;
 }
 .app-rail-button:hover {
-  background-color: var(--bg-hover);
-  color: var(--text);
+  background-color: var(--nt-hover);
+  border-color: transparent;
+  color: var(--nt-on-hover);
+}
+.app-rail-button:active {
+  background-color: var(--nt-surface-container);
+  border-color: transparent;
+  color: var(--nt-on-surface);
 }
 .app-rail-button.is-active,
-.app-rail-button.is-active:hover {
-  border-radius: var(--radius-panel);
-  background-color: var(--accent-soft);
-  color: var(--accent-text);
+.app-rail-button.is-active:hover,
+.app-rail-button.is-active:active {
+  border-radius: var(--nt-radius-md);
+  background-color: var(--nt-primary);
+  border-color: transparent;
+  color: var(--nt-on-primary);
 }
 .app-rail-button:disabled {
   color: var(--text-dim);
   cursor: not-allowed;
 }
 .app-rail-button:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: -2px;
+  outline: none;
+  border-color: var(--nt-secondary);
+  box-shadow: inset 0 0 0 1px var(--nt-secondary);
 }
-/* Die „Neu“-Platte: 64×64, tonale Platte (Flaeche --plate, Schrift/Icon
- * --plate-ink) mit Panel-Radius. */
+.app-rail-button.is-active:focus-visible {
+  background-color: var(--nt-secondary);
+  border-color: var(--nt-secondary);
+  color: var(--nt-on-secondary);
+  box-shadow: none;
+}
+/* Die „Neu“-Platte: 64×64, Noctalia Primary (Flaeche --nt-primary, Schrift/
+ * Icon --nt-on-primary) mit radiusMd 6. */
 .app-rail-button.app-rail-new {
   width: 64px;
   height: 64px;
   min-height: 64px;
   margin-top: 2px;
-  border-radius: var(--radius-panel);
-  background-color: var(--plate);
-  color: var(--plate-ink);
+  border-radius: var(--nt-radius-md);
+  border-color: transparent;
+  background-color: var(--nt-primary);
+  color: var(--nt-on-primary);
 }
 .app-rail-button.app-rail-new svg {
   width: 18px;
   height: 18px;
 }
 .app-rail-button.app-rail-new:hover {
-  background-color: var(--plate-hover);
-  color: var(--plate-ink);
+  background-color: var(--nt-hover);
+  border-color: transparent;
+  color: var(--nt-on-hover);
 }
 .app-rail-button.app-rail-new:disabled,
 .app-rail-button.app-rail-new:disabled:hover {
-  background-color: var(--plate);
-  color: var(--plate-ink);
-  opacity: 0.45;
+  background-color: color-mix(in srgb, var(--nt-primary) 55%, transparent);
+  border-color: transparent;
+  color: var(--nt-on-primary);
   cursor: not-allowed;
 }
 @media (max-width: 640px) {
@@ -1858,22 +1862,28 @@ span.linenumber {
   width: 100%;
   min-height: 34px;
   padding: 0 10px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--nt-outline-variant);
   border-radius: var(--radius-control);
-  background: var(--bg-hover);
-  color: var(--text-muted);
+  background: transparent;
+  color: var(--nt-on-surface);
   font-family: inherit;
   font-size: 12px;
   font-weight: 500;
   cursor: pointer;
+  transition:
+    background-color var(--nt-duration-fast) var(--nt-ease-out-cubic),
+    border-color var(--nt-duration-fast) var(--nt-ease-out-cubic),
+    color var(--nt-duration-fast) var(--nt-ease-out-cubic);
 }
 .sidebar-text-button:hover {
-  background: var(--bg-selected);
-  color: var(--text);
+  background: var(--nt-hover);
+  border-color: transparent;
+  color: var(--nt-on-hover);
 }
 .sidebar-text-button:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 2px;
+  outline: none;
+  border-color: var(--nt-secondary);
+  box-shadow: inset 0 0 0 1px var(--nt-secondary);
 }
 
 /* Das Suchfeld der Leiste war das einzige Eingabefeld ohne Fokusring
@@ -1898,22 +1908,13 @@ span.linenumber {
     opacity: 1 !important;
     pointer-events: auto !important;
   }
-  /* In den 32-px-Plate-Strips bleibt das sichtbare Kaestchen 24 px; die
-     44-px-Trefferflaeche liefert das Pseudo-Element. Sonst ragt der Knopf mit
-     Rahmen und Eckwinkeln in Tab-Leiste und erste Zeile (Screenshot 360). */
+  /* Die Plate-Strips wachsen auf dem Finger auf die 44-px-Trefferflaeche der
+     Knoepfe (Refresh, Projekt hinzufuegen, Bot-Plus); kein 24-px-Kaestchen
+     mit Pseudo-Flaeche mehr, das oben von der Tab-Leiste ueberdeckt wurde.
+     Hoehe/Flex-Basis stehen im spaeteren Mobile-Block nach der Basisregel. */
   .sidebar-plate-strip .sidebar-icon-button,
   .sidebar-plate-strip .sidebar-plate-action {
-    position: relative;
-    width: 24px !important;
-    height: 24px !important;
-  }
-  /* Alle Knoepfe der Plate-Strips holen sich die 44-px-Trefferflaeche
-     ueber ::after (24-px-Kasten + 2x10 px). */
-  .sidebar-plate-strip .sidebar-icon-button::after,
-  .sidebar-plate-strip .sidebar-plate-action::after {
-    content: "";
-    position: absolute;
-    inset: -10px;
+    box-sizing: border-box !important;
   }
   /* Die Bot-Zeile und ihre Chat-Zeilen tragen auf dem Finger 44px; die
    * Desktop-Hoehe kommt aus dem Innenabstand. */
@@ -2495,7 +2496,7 @@ html[data-omp-animations="off"] .omp-thinking-dot.is-live {
   --sidebar-accent-foreground: var(--text);
   --sidebar-border: var(--border);
   --sidebar-ring: var(--focus);
-  --radius: 0.375rem;
+  --radius: var(--nt-radius-md);
   --font-sans: var(--font-body);
 }
 
@@ -2524,13 +2525,15 @@ html[data-omp-animations="off"] .omp-thinking-dot.is-live {
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-accent-foreground: var(--accent-foreground);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
+  /* Noctalia-Geometrie in px: der Tailwind-Root ist 14 px, rem-Faktoren
+     wuerden die Radien still verkleinern (Shadcn-Radius-Falle). */
+  --radius-sm: var(--nt-radius-sm);
+  --radius-md: var(--nt-radius-md);
+  --radius-lg: var(--nt-radius-lg);
+  --radius-xl: var(--nt-radius-xl);
+  --radius-2xl: var(--nt-radius-xl);
+  --radius-3xl: var(--nt-radius-xl);
+  --radius-4xl: var(--nt-radius-xl);
 }
 
 /* ---------------------------------------------------------------------------
@@ -2704,26 +2707,529 @@ html[data-omp-animations="off"] .omp-thinking-dot.is-live {
     opacity var(--duration-enter) var(--ease-standard);
 }
 
-.os-btn-primary {
-  position: relative;
+/* ---------------------------------------------------------------------------
+   Noctalia Shell buttons — 1:1 source port
+   ---------------------------------------------------------------------------
+   Source: lib/ui/style.h (radiusSm 3 / radiusMd 6 / radiusLg 9 / radiusXl 12;
+   controlHeightSm 32 / controlHeight 38 / controlHeightLg 44; disabled alpha
+   0.55, outline alpha 0.5; durations 100/200/400 ms), lib/ui/controls/button.cpp
+   (variant palettes 28-182, constructor defaults 188-200, label/glyph metrics
+   574-587, focus/state priority 691-749, square glyph-only 862-868) and
+   lib/ui/controls/segmented.cpp (Segment = ButtonVariant::Tab, outer radius 6,
+   inner dividers, compact 32 px). Labels are 14 px / 400 in Adwaita Sans,
+   gap 4 px, glyph 14 px. Focus is a 2 px Secondary ring drawn as border +
+   1 px inset shadow (no layout shift, no glow); selected buttons switch to
+   Secondary/OnSecondary on focus, selected tabs keep a transparent border.
+   Pressed never translates, scales or ripples. `.os-btn-primary` is 38 px /
+   radius 6 like the other text buttons (not a capsule); the legacy
+   `--accent-hover`/`--plate-hover` tokens are not hover colours here. */
+.os-btn,
+.os-btn-default,
+.os-btn-primary,
+.os-btn-secondary,
+.os-btn-destructive,
+.os-btn-outline,
+.os-btn-ghost,
+.os-btn-tab {
+  --btn-bg: transparent;
+  --btn-border: transparent;
+  --btn-label: var(--nt-on-surface);
+  --btn-pressed-bg: var(--nt-surface-container);
+  --btn-pressed-border: transparent;
+  --btn-pressed-label: var(--nt-on-surface);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 40px;
-  padding: 0 20px;
-  border: none;
-  border-radius: 999px;
-  background: var(--plate);
-  color: var(--plate-ink);
-  font-family: var(--font-body);
+  gap: 4px;
+  min-height: 38px;
+  padding: 8px 12px;
+  border: 1px solid transparent;
+  border-radius: var(--nt-radius-md);
+  background-color: var(--btn-bg);
+  border-color: var(--btn-border);
+  color: var(--btn-label);
+  font-family: var(--font-button);
   font-size: 14px;
-  font-weight: 500;
-  letter-spacing: -0.16px;
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
+  box-sizing: border-box;
   cursor: pointer;
-  transition: background-color var(--duration-hover) var(--ease-standard);
+  user-select: none;
+  text-decoration: none;
+  box-shadow: none;
+  transform: none;
+  transition:
+    background-color var(--nt-duration-fast) var(--nt-ease-out-cubic),
+    border-color var(--nt-duration-fast) var(--nt-ease-out-cubic),
+    color var(--nt-duration-fast) var(--nt-ease-out-cubic);
+  -webkit-tap-highlight-color: transparent;
 }
-.os-btn-primary:hover { background: var(--plate-hover); color: var(--plate-ink); }
-.os-btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+.os-btn-default {
+  --btn-bg: var(--nt-surface-container);
+  --btn-border: var(--nt-outline-variant);
+  --btn-label: var(--nt-on-surface);
+  --btn-pressed-bg: var(--nt-primary);
+  --btn-pressed-border: var(--nt-primary);
+  --btn-pressed-label: var(--nt-on-primary);
+}
+.os-btn-primary {
+  --btn-bg: var(--nt-primary);
+  --btn-border: transparent;
+  --btn-label: var(--nt-on-primary);
+  --btn-pressed-bg: var(--nt-primary);
+  --btn-pressed-border: transparent;
+  --btn-pressed-label: var(--nt-on-primary);
+}
+.os-btn-secondary {
+  --btn-bg: var(--nt-secondary-container);
+  --btn-border: var(--nt-outline-variant);
+  --btn-label: var(--nt-on-secondary-container);
+  --btn-pressed-bg: var(--nt-primary);
+  --btn-pressed-border: var(--nt-primary);
+  --btn-pressed-label: var(--nt-on-primary);
+}
+.os-btn-destructive {
+  --btn-bg: var(--nt-error);
+  --btn-border: var(--nt-outline-variant);
+  --btn-label: var(--nt-on-error);
+  --btn-pressed-bg: var(--nt-error);
+  --btn-pressed-border: var(--nt-error);
+  --btn-pressed-label: var(--nt-on-error);
+}
+.os-btn-outline {
+  --btn-bg: var(--nt-surface);
+  --btn-border: var(--nt-outline-variant);
+  --btn-label: var(--nt-on-surface);
+  --btn-pressed-bg: var(--nt-primary);
+  --btn-pressed-border: var(--nt-primary);
+  --btn-pressed-label: var(--nt-on-primary);
+}
+.os-btn-ghost,
+.os-btn-tab {
+  --btn-bg: transparent;
+  --btn-border: transparent;
+  --btn-label: var(--nt-on-surface);
+  --btn-pressed-bg: var(--nt-surface-container);
+  --btn-pressed-border: transparent;
+  --btn-pressed-label: var(--nt-on-surface);
+}
+/* Hover is Hover/OnHover for every variant (source table). */
+:is(.os-btn, .os-btn-default, .os-btn-primary, .os-btn-secondary, .os-btn-destructive, .os-btn-outline, .os-btn-ghost, .os-btn-tab):hover {
+  background-color: var(--nt-hover);
+  border-color: transparent;
+  color: var(--nt-on-hover);
+}
+/* Selected: Primary/Primary/OnPrimary (Tab/Ghost/Primary border stays clear). */
+:is(.os-btn, .os-btn-default, .os-btn-primary, .os-btn-secondary, .os-btn-destructive, .os-btn-outline, .os-btn-ghost, .os-btn-tab).is-selected,
+:is(.os-btn, .os-btn-default, .os-btn-primary, .os-btn-secondary, .os-btn-destructive, .os-btn-outline, .os-btn-ghost, .os-btn-tab).is-active,
+:is(.os-btn, .os-btn-default, .os-btn-primary, .os-btn-secondary, .os-btn-destructive, .os-btn-outline, .os-btn-ghost, .os-btn-tab)[aria-pressed="true"],
+:is(.os-btn, .os-btn-default, .os-btn-primary, .os-btn-secondary, .os-btn-destructive, .os-btn-outline, .os-btn-ghost, .os-btn-tab)[aria-selected="true"],
+:is(.os-btn, .os-btn-default, .os-btn-primary, .os-btn-secondary, .os-btn-destructive, .os-btn-outline, .os-btn-ghost, .os-btn-tab)[data-active="true"],
+:is(.os-btn, .os-btn-default, .os-btn-primary, .os-btn-secondary, .os-btn-destructive, .os-btn-outline, .os-btn-ghost, .os-btn-tab)[data-selected="true"] {
+  background-color: var(--nt-primary);
+  border-color: var(--nt-primary);
+  color: var(--nt-on-primary);
+}
+:is(.os-btn-primary, .os-btn-ghost, .os-btn-tab).is-selected,
+:is(.os-btn-primary, .os-btn-ghost, .os-btn-tab).is-active,
+:is(.os-btn-primary, .os-btn-ghost, .os-btn-tab)[aria-pressed="true"],
+:is(.os-btn-primary, .os-btn-ghost, .os-btn-tab)[aria-selected="true"],
+:is(.os-btn-primary, .os-btn-ghost, .os-btn-tab)[data-active="true"],
+:is(.os-btn-primary, .os-btn-ghost, .os-btn-tab)[data-selected="true"] {
+  border-color: transparent;
+}
+/* Pressed overrides Selected>Hover for every non-Tab button (priority table). */
+:is(.os-btn, .os-btn-default, .os-btn-primary, .os-btn-secondary, .os-btn-destructive, .os-btn-outline, .os-btn-ghost, .os-btn-tab):active {
+  background-color: var(--btn-pressed-bg);
+  border-color: var(--btn-pressed-border);
+  color: var(--btn-pressed-label);
+}
+/* A selected Tab keeps selectedTabPalette (Primary/clear/OnPrimary) in all states. */
+:is(.os-btn-tab).is-selected:active,
+:is(.os-btn-tab).is-active:active,
+:is(.os-btn-tab)[aria-pressed="true"]:active,
+:is(.os-btn-tab)[aria-selected="true"]:active,
+:is(.os-btn-tab)[data-active="true"]:active,
+:is(.os-btn-tab)[data-selected="true"]:active {
+  background-color: var(--nt-primary);
+  border-color: transparent;
+  color: var(--nt-on-primary);
+}
+/* Keyboard focus: 2 px Secondary ring, no glow, background keeps its state. */
+:is(.os-btn, .os-btn-default, .os-btn-primary, .os-btn-secondary, .os-btn-destructive, .os-btn-outline, .os-btn-ghost, .os-btn-tab):not(:disabled):not([aria-disabled="true"]):focus-visible {
+  border-color: var(--nt-secondary);
+  box-shadow: inset 0 0 0 1px var(--nt-secondary);
+  outline: none;
+}
+:is(.os-btn, .os-btn-default, .os-btn-primary, .os-btn-secondary, .os-btn-destructive, .os-btn-outline, .os-btn-ghost, .os-btn-tab).is-selected:not(:disabled):not([aria-disabled="true"]):focus-visible,
+:is(.os-btn, .os-btn-default, .os-btn-primary, .os-btn-secondary, .os-btn-destructive, .os-btn-outline, .os-btn-ghost, .os-btn-tab).is-active:not(:disabled):not([aria-disabled="true"]):focus-visible,
+:is(.os-btn, .os-btn-default, .os-btn-primary, .os-btn-secondary, .os-btn-destructive, .os-btn-outline, .os-btn-ghost, .os-btn-tab)[aria-pressed="true"]:not(:disabled):not([aria-disabled="true"]):focus-visible,
+:is(.os-btn, .os-btn-default, .os-btn-primary, .os-btn-secondary, .os-btn-destructive, .os-btn-outline, .os-btn-ghost, .os-btn-tab)[aria-selected="true"]:not(:disabled):not([aria-disabled="true"]):focus-visible,
+:is(.os-btn, .os-btn-default, .os-btn-primary, .os-btn-secondary, .os-btn-destructive, .os-btn-outline, .os-btn-ghost, .os-btn-tab)[data-active="true"]:not(:disabled):not([aria-disabled="true"]):focus-visible,
+:is(.os-btn, .os-btn-default, .os-btn-primary, .os-btn-secondary, .os-btn-destructive, .os-btn-outline, .os-btn-ghost, .os-btn-tab)[data-selected="true"]:not(:disabled):not([aria-disabled="true"]):focus-visible {
+  background-color: var(--nt-secondary);
+  border-color: var(--nt-secondary);
+  color: var(--nt-on-secondary);
+  box-shadow: none;
+  outline: none;
+}
+:is(.os-btn-tab).is-selected:not(:disabled):not([aria-disabled="true"]):focus-visible,
+:is(.os-btn-tab).is-active:not(:disabled):not([aria-disabled="true"]):focus-visible,
+:is(.os-btn-tab)[aria-pressed="true"]:not(:disabled):not([aria-disabled="true"]):focus-visible,
+:is(.os-btn-tab)[aria-selected="true"]:not(:disabled):not([aria-disabled="true"]):focus-visible,
+:is(.os-btn-tab)[data-active="true"]:not(:disabled):not([aria-disabled="true"]):focus-visible,
+:is(.os-btn-tab)[data-selected="true"]:not(:disabled):not([aria-disabled="true"]):focus-visible {
+  border-color: transparent;
+  box-shadow: none;
+}
+/* Disabled: alpha only on the fills/outlines (source 0.55 / 0.5), never a
+   blanket opacity on the button; labels stay full for Primary/Secondary/
+   Destructive and full-strength unselected Tabs. */
+:is(.os-btn, .os-btn-default, .os-btn-primary, .os-btn-secondary, .os-btn-destructive, .os-btn-outline, .os-btn-ghost, .os-btn-tab):disabled,
+:is(.os-btn, .os-btn-default, .os-btn-primary, .os-btn-secondary, .os-btn-destructive, .os-btn-outline, .os-btn-ghost, .os-btn-tab)[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+.os-btn:disabled,
+.os-btn[aria-disabled="true"],
+.os-btn-ghost:disabled,
+.os-btn-ghost[aria-disabled="true"] {
+  background-color: transparent;
+  border-color: transparent;
+  color: color-mix(in srgb, var(--nt-on-surface) 55%, transparent);
+}
+.os-btn-tab:disabled,
+.os-btn-tab[aria-disabled="true"] {
+  background-color: transparent;
+  border-color: transparent;
+  color: var(--nt-on-surface);
+}
+.os-btn-default:disabled,
+.os-btn-default[aria-disabled="true"] {
+  background-color: color-mix(in srgb, var(--nt-surface-container) 55%, transparent);
+  border-color: color-mix(in srgb, var(--nt-outline-variant) 50%, transparent);
+  color: color-mix(in srgb, var(--nt-on-surface) 55%, transparent);
+}
+.os-btn-primary:disabled,
+.os-btn-primary[aria-disabled="true"] {
+  background-color: color-mix(in srgb, var(--nt-primary) 55%, transparent);
+  border-color: transparent;
+  color: var(--nt-on-primary);
+}
+.os-btn-secondary:disabled,
+.os-btn-secondary[aria-disabled="true"] {
+  background-color: color-mix(in srgb, var(--nt-secondary-container) 55%, transparent);
+  border-color: color-mix(in srgb, var(--nt-outline-variant) 50%, transparent);
+  color: var(--nt-on-secondary-container);
+}
+.os-btn-destructive:disabled,
+.os-btn-destructive[aria-disabled="true"] {
+  background-color: color-mix(in srgb, var(--nt-error) 55%, transparent);
+  border-color: color-mix(in srgb, var(--nt-outline-variant) 50%, transparent);
+  color: var(--nt-on-error);
+}
+.os-btn-outline:disabled,
+.os-btn-outline[aria-disabled="true"] {
+  background-color: color-mix(in srgb, var(--nt-surface) 55%, transparent);
+  border-color: color-mix(in srgb, var(--nt-outline-variant) 50%, transparent);
+  color: color-mix(in srgb, var(--nt-on-surface) 55%, transparent);
+}
+.os-btn-tab.is-selected:disabled,
+.os-btn-tab.is-selected[aria-disabled="true"],
+.os-btn-tab.is-active:disabled,
+.os-btn-tab.is-active[aria-disabled="true"],
+.os-btn-tab[aria-pressed="true"]:disabled,
+.os-btn-tab[aria-pressed="true"][aria-disabled="true"],
+.os-btn-tab[aria-selected="true"]:disabled,
+.os-btn-tab[aria-selected="true"][aria-disabled="true"],
+.os-btn-tab[data-active="true"]:disabled,
+.os-btn-tab[data-active="true"][aria-disabled="true"],
+.os-btn-tab[data-selected="true"]:disabled,
+.os-btn-tab[data-selected="true"][aria-disabled="true"] {
+  background-color: color-mix(in srgb, var(--nt-primary) 55%, transparent);
+  border-color: transparent;
+  color: var(--nt-on-primary);
+}
+/* Sizes: compact 32 px tier (confirm/compact buttons, style.h controlHeightSm),
+   large 44 px (controlHeightLg), square glyph-only 32/38/44 with 14 px glyph. */
+:is(.os-btn, .os-btn-default, .os-btn-primary, .os-btn-secondary, .os-btn-destructive, .os-btn-outline, .os-btn-ghost, .os-btn-tab).os-btn-sm {
+  min-height: 32px;
+  padding: 4px 8px;
+  font-size: 13px;
+}
+:is(.os-btn, .os-btn-default, .os-btn-primary, .os-btn-secondary, .os-btn-destructive, .os-btn-outline, .os-btn-ghost, .os-btn-tab).os-btn-lg {
+  min-height: 44px;
+  padding: 8px 12px;
+}
+:is(.os-btn, .os-btn-default, .os-btn-primary, .os-btn-secondary, .os-btn-destructive, .os-btn-outline, .os-btn-ghost, .os-btn-tab).os-btn-icon,
+:is(.os-btn, .os-btn-default, .os-btn-primary, .os-btn-secondary, .os-btn-destructive, .os-btn-outline, .os-btn-ghost, .os-btn-tab).os-btn-icon-sm {
+  min-width: 32px;
+  min-height: 32px;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+}
+:is(.os-btn, .os-btn-default, .os-btn-primary, .os-btn-secondary, .os-btn-destructive, .os-btn-outline, .os-btn-ghost, .os-btn-tab).os-btn-icon-md {
+  min-width: 38px;
+  min-height: 38px;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+}
+:is(.os-btn, .os-btn-default, .os-btn-primary, .os-btn-secondary, .os-btn-destructive, .os-btn-outline, .os-btn-ghost, .os-btn-tab).os-btn-icon-lg {
+  min-width: 44px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+}
+:is(.os-btn, .os-btn-default, .os-btn-primary, .os-btn-secondary, .os-btn-destructive, .os-btn-outline, .os-btn-ghost, .os-btn-tab) svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+/* Touch targets: 44 px on phones/coarse pointers (Noctalia ui_scale 1.2 ≈ 45.6 px). */
+@media (max-width: 640px), (hover: none) {
+  :is(.os-btn, .os-btn-default, .os-btn-primary, .os-btn-secondary, .os-btn-destructive, .os-btn-outline, .os-btn-ghost, .os-btn-tab) {
+    min-height: 44px;
+  }
+  :is(.os-btn, .os-btn-default, .os-btn-primary, .os-btn-secondary, .os-btn-destructive, .os-btn-outline, .os-btn-ghost, .os-btn-tab).os-btn-sm {
+    min-height: 44px;
+  }
+  :is(.os-btn, .os-btn-default, .os-btn-primary, .os-btn-secondary, .os-btn-destructive, .os-btn-outline, .os-btn-ghost, .os-btn-tab):is(.os-btn-icon, .os-btn-icon-sm, .os-btn-icon-md, .os-btn-icon-lg) {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Noctalia Shell input (lib/ui/controls/input.cpp:71-72,146-190,1788-1830)
+   ---------------------------------------------------------------------------
+   SurfaceContainer fill, OutlineVariant 1 px frame, radius 6, 38 px height,
+   8/12 padding, 14 px Adwaita Sans. Focus swaps to Surface + 2 px Secondary
+   border; invalid = Error border; unfocused hover = Hover border; disabled
+   alpha 0.55. Usable on raw <input>, <select> and <textarea>. */
+.os-input {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 38px;
+  padding: 8px 12px;
+  border: 1px solid var(--nt-outline-variant);
+  border-radius: var(--nt-radius-md);
+  background-color: var(--nt-surface-container);
+  color: var(--nt-on-surface);
+  font-family: var(--font-button);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.25;
+  transition:
+    border-color var(--nt-duration-fast) var(--nt-ease-out-cubic),
+    background-color var(--nt-duration-fast) var(--nt-ease-out-cubic);
+}
+.os-input::placeholder {
+  color: var(--nt-on-surface-variant);
+}
+.os-input:hover:not(:disabled) {
+  border-color: var(--nt-hover);
+}
+.os-input:focus,
+.os-input:focus-visible {
+  outline: none;
+  background-color: var(--nt-surface);
+  border-color: var(--nt-secondary);
+  box-shadow: inset 0 0 0 1px var(--nt-secondary);
+}
+.os-input[aria-invalid="true"] {
+  border-color: var(--nt-error);
+}
+.os-input:disabled {
+  color: color-mix(in srgb, var(--nt-on-surface) 55%, transparent);
+  border-color: color-mix(in srgb, var(--nt-outline-variant) 50%, transparent);
+  background-color: color-mix(in srgb, var(--nt-surface-container) 55%, transparent);
+  cursor: not-allowed;
+}
+textarea.os-input {
+  min-height: 76px;
+  height: auto;
+  resize: vertical;
+}
+@media (max-width: 640px), (hover: none) {
+  .os-input {
+    min-height: 44px;
+  }
+  textarea.os-input {
+    min-height: 76px;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Noctalia Shell switch (lib/ui/controls/toggle.cpp, lib/ui/style.h)
+   ---------------------------------------------------------------------------
+   40×24 compact track (controlHeightSm * 0.75), pill radius 999 (round-dot
+   exception), 1 px OutlineVariant frame; unchecked track = OutlineVariant,
+   checked = Primary with Primary frame; 18×18 OnPrimary thumb inset 3 px,
+   16 px travel, 100 ms EaseOutCubic. Focus: 2 px Secondary on unchecked,
+   1 px Secondary on checked; hover border Hover; disabled alpha 0.55. */
+.os-toggle {
+  position: relative;
+  flex-shrink: 0;
+  padding: 0;
+  box-sizing: border-box;
+  border: 1px solid var(--nt-outline-variant);
+  border-radius: 999px;
+  background-color: var(--nt-outline-variant);
+  cursor: pointer;
+  transition:
+    background-color var(--nt-duration-fast) var(--nt-ease-out-cubic),
+    border-color var(--nt-duration-fast) var(--nt-ease-out-cubic);
+}
+.os-toggle:not([aria-pressed="true"]):hover:not(:disabled):not(:focus-visible) {
+  border-color: var(--nt-hover);
+}
+.os-toggle[aria-pressed="true"] {
+  background-color: var(--nt-primary);
+  border-color: var(--nt-primary);
+}
+.os-toggle:focus-visible {
+  outline: none;
+  border-color: var(--nt-secondary);
+  box-shadow: inset 0 0 0 1px var(--nt-secondary);
+}
+.os-toggle[aria-pressed="true"]:focus-visible {
+  background-color: var(--nt-secondary);
+  border-color: var(--nt-secondary);
+  box-shadow: none;
+}
+.os-toggle[aria-pressed="true"]:focus-visible .os-toggle-thumb {
+  background-color: var(--nt-on-secondary);
+}
+.os-toggle:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.os-toggle-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background-color: var(--nt-on-primary);
+  transition:
+    transform var(--nt-duration-fast) var(--nt-ease-out-cubic),
+    background-color var(--nt-duration-fast) var(--nt-ease-out-cubic);
+}
+
+/* ---------------------------------------------------------------------------
+   Noctalia Shell segmented tabs (lib/ui/controls/segmented.cpp)
+   ---------------------------------------------------------------------------
+   A radius-6 SurfaceContainer shell whose segments are compact 32 px Tab
+   buttons separated by 1 px OutlineVariant dividers; selected = Primary /
+   OnPrimary. The `line` variant removes the shell and marks the selected
+   segment with a 2 px Primary underline instead. */
+.os-tabs-list {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  gap: 0;
+  padding: 0;
+  border-radius: var(--nt-radius-md);
+  background-color: var(--nt-surface-container);
+}
+.os-tabs-list[data-variant="line"] {
+  gap: 1px;
+  border-radius: 0;
+  background-color: transparent;
+}
+.os-tabs-trigger {
+  position: relative;
+  flex: 1 1 0%;
+  border-radius: 0;
+  border-left: 1px solid var(--nt-outline-variant);
+  border-top: 0;
+  border-right: 0;
+  border-bottom: 0;
+}
+.os-tabs-trigger:first-child {
+  border-left: 0;
+  border-top-left-radius: var(--nt-radius-md);
+  border-bottom-left-radius: var(--nt-radius-md);
+}
+.os-tabs-trigger:last-child {
+  border-top-right-radius: var(--nt-radius-md);
+  border-bottom-right-radius: var(--nt-radius-md);
+}
+.os-tabs-trigger:only-child {
+  border-radius: var(--nt-radius-md);
+}
+.os-tabs-list[data-orientation="vertical"] {
+  flex-direction: column;
+  align-items: stretch;
+}
+.os-tabs-list[data-orientation="vertical"] .os-tabs-trigger {
+  width: 100%;
+  justify-content: flex-start;
+  border-left: 0;
+  border-top: 1px solid var(--nt-outline-variant);
+}
+.os-tabs-list[data-orientation="vertical"] .os-tabs-trigger:first-child {
+  border-top: 0;
+  border-top-left-radius: var(--nt-radius-md);
+  border-top-right-radius: var(--nt-radius-md);
+  border-bottom-left-radius: 0;
+}
+.os-tabs-list[data-orientation="vertical"] .os-tabs-trigger:last-child {
+  border-top-right-radius: 0;
+  border-bottom-left-radius: var(--nt-radius-md);
+  border-bottom-right-radius: var(--nt-radius-md);
+}
+.os-tabs-list[data-variant="line"] .os-tabs-trigger,
+.os-tabs-list[data-variant="line"] .os-tabs-trigger:first-child,
+.os-tabs-list[data-variant="line"] .os-tabs-trigger:last-child {
+  border: 0;
+  border-radius: 0;
+  background-color: transparent;
+}
+.os-tabs-list[data-variant="line"] .os-tabs-trigger:hover,
+.os-tabs-list[data-variant="line"] .os-tabs-trigger:active {
+  background-color: transparent;
+  border-color: transparent;
+  color: var(--nt-primary);
+}
+.os-tabs-list[data-variant="line"] .os-tabs-trigger[aria-selected="true"],
+.os-tabs-list[data-variant="line"] .os-tabs-trigger[aria-selected="true"]:hover,
+.os-tabs-list[data-variant="line"] .os-tabs-trigger[aria-selected="true"]:active {
+  background-color: transparent;
+  border-color: transparent;
+  color: var(--nt-primary);
+}
+.os-tabs-list[data-variant="line"] .os-tabs-trigger:focus-visible {
+  border-color: transparent;
+  box-shadow: inset 0 0 0 2px var(--nt-secondary);
+}
+.os-tabs-list[data-variant="line"] .os-tabs-trigger::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -5px;
+  height: 2px;
+  background-color: var(--nt-primary);
+  opacity: 0;
+  transition: opacity var(--nt-duration-fast) var(--nt-ease-out-cubic);
+}
+.os-tabs-list[data-variant="line"] .os-tabs-trigger[aria-selected="true"]::after {
+  opacity: 1;
+}
+.os-tabs-list[data-variant="line"][data-orientation="vertical"] .os-tabs-trigger::after {
+  left: auto;
+  right: -1px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  height: auto;
+}
 
 .os-live-dot {
   display: inline-block;
@@ -2780,24 +3286,50 @@ html[data-omp-animations="off"] .omp-thinking-dot.is-live {
     gap: 6px;
     min-height: 76px;
     padding: 8px 4px;
-    background: var(--bg);
-    border: 1px solid var(--border);
+    background: transparent;
+    border: 1px solid var(--nt-outline-variant);
     border-radius: var(--radius-panel);
-    color: var(--text-muted);
+    color: var(--nt-on-surface);
     cursor: pointer;
     position: relative;
     /* Stagger beim Oeffnen:jede Zelle erscheint 40 ms spaeter. */
     opacity: 0;
     transform: translateY(8px);
     animation: mobile-nav-cell-in var(--duration-enter, 0.2s) var(--ease-standard, ease) forwards;
+    transition:
+      background-color var(--nt-duration-fast) var(--nt-ease-out-cubic),
+      border-color var(--nt-duration-fast) var(--nt-ease-out-cubic),
+      color var(--nt-duration-fast) var(--nt-ease-out-cubic);
   }
-  .mobile-nav-cell.is-active {
-    background: var(--accent-soft);
+  .mobile-nav-cell:hover:not(:disabled):not(.is-active) {
+    background: var(--nt-hover);
     border-color: transparent;
-    color: var(--accent-text);
+    color: var(--nt-on-hover);
+  }
+  .mobile-nav-cell:active:not(:disabled):not(.is-active) {
+    background: var(--nt-surface-container);
+    border-color: transparent;
+    color: var(--nt-on-surface);
+  }
+  .mobile-nav-cell.is-active,
+  .mobile-nav-cell.is-active:hover {
+    background: var(--nt-primary);
+    border-color: transparent;
+    color: var(--nt-on-primary);
+  }
+  .mobile-nav-cell:focus-visible {
+    outline: none;
+    border-color: var(--nt-secondary);
+    box-shadow: inset 0 0 0 1px var(--nt-secondary);
+  }
+  .mobile-nav-cell.is-active:focus-visible {
+    background: var(--nt-secondary);
+    border-color: var(--nt-secondary);
+    color: var(--nt-on-secondary);
+    box-shadow: none;
   }
   .mobile-nav-cell:disabled {
-    opacity: 0.4;
+    opacity: 0.55;
     cursor: not-allowed;
   }
   .mobile-nav-cell-icon {
@@ -2842,11 +3374,6 @@ html[data-omp-animations="off"] .omp-thinking-dot.is-live {
 
 .session-actions-popover {
   border-radius: var(--radius-panel);
-}
-
-.session-actions-row:hover:not(:disabled) {
-  background: var(--bg-hover);
-  color: var(--text);
 }
 
 .session-actions-scrim {
@@ -3003,7 +3530,7 @@ html[data-omp-animations="off"] .omp-thinking-dot.is-live {
   max-width: 110px;
   padding: 0 6px;
   border: 1px solid var(--border);
-  border-radius: 999px;
+  border-radius: var(--nt-radius-sm);
   background: var(--bg-subtle);
   color: var(--text-muted);
   font-family: var(--font-mono);
@@ -3031,27 +3558,28 @@ html[data-omp-animations="off"] .omp-thinking-dot.is-live {
   width: 28px;
   height: 28px;
   padding: 0;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-control);
-  background: var(--bg-subtle);
-  color: var(--text-muted);
+  border: 1px solid transparent;
+  border-radius: var(--nt-radius-md);
+  background: transparent;
+  color: var(--nt-on-surface);
   cursor: pointer;
   flex-shrink: 0;
   transition:
-    background-color var(--duration-sidebar-hover) var(--ease-instrument),
-    color var(--duration-sidebar-hover) var(--ease-instrument),
-    border-color var(--duration-sidebar-hover) var(--ease-instrument);
+    background-color var(--nt-duration-fast) var(--nt-ease-out-cubic),
+    color var(--nt-duration-fast) var(--nt-ease-out-cubic),
+    border-color var(--nt-duration-fast) var(--nt-ease-out-cubic);
 }
 
 .sidebar-ws-head .ws-icon-btn:hover:not(:disabled) {
-  background: var(--bg-hover);
-  border-color: var(--border-strong);
-  color: var(--text);
+  background: var(--nt-hover);
+  border-color: transparent;
+  color: var(--nt-on-hover);
 }
 
 .sidebar-ws-head .ws-icon-btn:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 2px;
+  outline: none;
+  border-color: var(--nt-secondary);
+  box-shadow: inset 0 0 0 1px var(--nt-secondary);
 }
 
 .sidebar-ws-head .ws-icon-btn:disabled {
@@ -3076,30 +3604,31 @@ html[data-omp-animations="off"] .omp-thinking-dot.is-live {
   width: 100%;
   height: 36px;
   padding: 0 8px 0 10px;
-  background: var(--user-bg);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-control);
-  color: var(--text-muted);
+  background: var(--nt-surface-container);
+  border: 1px solid var(--nt-outline-variant);
+  border-radius: var(--nt-radius-md);
+  color: var(--nt-on-surface-variant);
   font-family: var(--font-mono);
   font-size: 11px;
   text-align: left;
   cursor: pointer;
   box-sizing: border-box;
   transition:
-    background-color var(--duration-sidebar-hover) var(--ease-instrument),
-    color var(--duration-sidebar-hover) var(--ease-instrument),
-    border-color var(--duration-sidebar-hover) var(--ease-instrument);
+    background-color var(--nt-duration-fast) var(--nt-ease-out-cubic),
+    color var(--nt-duration-fast) var(--nt-ease-out-cubic),
+    border-color var(--nt-duration-fast) var(--nt-ease-out-cubic);
 }
 
 .sidebar-search-btn:hover {
-  background: var(--bg-hover);
-  color: var(--text);
-  border-color: var(--border-strong);
+  background: var(--nt-hover);
+  color: var(--nt-on-hover);
+  border-color: transparent;
 }
 
 .sidebar-search-btn:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 1px;
+  outline: none;
+  border-color: var(--nt-secondary);
+  box-shadow: inset 0 0 0 1px var(--nt-secondary);
 }
 
 .sidebar-search-btn kbd,
@@ -3340,22 +3869,27 @@ html[data-omp-animations="off"] .omp-thinking-dot.is-live {
 }
 
 .sidebar-plate-action:hover {
-  background: var(--bg-hover);
-  color: var(--text);
+  background: var(--nt-hover);
+  color: var(--nt-on-hover);
 }
 
 .c-project-head {
   background: transparent;
   border-radius: var(--radius-control);
-  transition: background-color var(--duration-sidebar-hover) var(--ease-instrument);
+  transition:
+    background-color var(--nt-duration-fast) var(--nt-ease-out-cubic),
+    color var(--nt-duration-fast) var(--nt-ease-out-cubic);
 }
 
 .c-project-head:hover {
-  background: var(--bg-hover);
+  background: var(--nt-hover);
+  color: var(--nt-on-hover);
 }
 
-.c-project-head.is-selected {
-  background: var(--accent-soft);
+.c-project-head.is-selected,
+.c-project-head.is-selected:hover {
+  background: var(--nt-primary-container);
+  color: var(--nt-on-primary-container);
 }
 
 .c-project-head [data-project-row]:focus-visible,
@@ -3428,21 +3962,22 @@ html[data-omp-animations="off"] .omp-thinking-dot.is-live {
   justify-content: center;
   height: 24px;
   padding: 0 6px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-control);
-  background: var(--bg-subtle);
-  color: var(--text-muted);
+  border: 1px solid var(--nt-outline-variant);
+  border-radius: var(--nt-radius-md);
+  background: transparent;
+  color: var(--nt-on-surface-variant);
   cursor: pointer;
   flex-shrink: 0;
 }
 
 .palette-esc:hover {
-  background: var(--bg-hover);
-  color: var(--text);
+  background: var(--nt-hover);
+  border-color: transparent;
+  color: var(--nt-on-hover);
 }
 
 .palette-esc:focus-visible {
-  outline: 2px solid var(--focus);
+  outline: 2px solid var(--nt-secondary);
   outline-offset: 1px;
 }
 
@@ -3483,28 +4018,33 @@ html[data-omp-animations="off"] .omp-thinking-dot.is-live {
   border: none;
   border-radius: var(--radius-control);
   background: transparent;
-  color: var(--text);
+  color: var(--nt-on-surface);
   font-family: inherit;
   text-align: left;
   cursor: pointer;
   box-sizing: border-box;
-  transition: background-color var(--duration-sidebar-hover) var(--ease-instrument);
+  transition:
+    background-color var(--nt-duration-fast) var(--nt-ease-out-cubic),
+    color var(--nt-duration-fast) var(--nt-ease-out-cubic);
 }
 
 .p-row:hover,
 .p-content-row:hover {
-  background: var(--bg-hover);
+  background: var(--nt-hover);
+  color: var(--nt-on-hover);
 }
 
 .p-row[aria-selected="true"],
-.p-content-row[aria-selected="true"] {
-  background: var(--accent-soft);
-  color: var(--text);
+.p-content-row[aria-selected="true"],
+.p-row[aria-selected="true"]:hover,
+.p-content-row[aria-selected="true"]:hover {
+  background: var(--nt-primary-container);
+  color: var(--nt-on-primary-container);
 }
 
 .p-row:focus-visible,
 .p-content-row:focus-visible {
-  outline: 2px solid var(--focus);
+  outline: 2px solid var(--nt-secondary);
   outline-offset: -2px;
 }
 
@@ -3641,30 +4181,30 @@ html[data-omp-animations="off"] .omp-thinking-dot.is-live {
   height: 36px;
   padding: 0 8px;
   border: none;
-  border-radius: var(--radius-control);
+  border-radius: var(--nt-radius-md);
   background: transparent;
-  color: var(--text-muted);
+  color: var(--nt-on-surface);
   font-family: inherit;
   font-size: 12.5px;
   text-align: left;
   cursor: pointer;
   transition:
-    background-color var(--duration-sidebar-hover) var(--ease-instrument),
-    color var(--duration-sidebar-hover) var(--ease-instrument);
+    background-color var(--nt-duration-fast) var(--nt-ease-out-cubic),
+    color var(--nt-duration-fast) var(--nt-ease-out-cubic);
 }
 
 .ws-menu-c .menu-row:hover:not(:disabled) {
-  background: var(--bg-hover);
-  color: var(--text);
+  background: var(--nt-hover);
+  color: var(--nt-on-hover);
 }
 
 .ws-menu-c .menu-row:focus-visible {
-  outline: 2px solid var(--focus);
+  outline: 2px solid var(--nt-secondary);
   outline-offset: -2px;
 }
 
 .ws-menu-c .menu-row:disabled {
-  opacity: 0.45;
+  color: color-mix(in srgb, var(--nt-on-surface) 55%, transparent);
   cursor: not-allowed;
 }
 
@@ -3720,6 +4260,11 @@ html.dark .ws-menu-c .menu-row-danger {
     font-size: 12px;
   }
 
+  .sidebar-plate-strip {
+    flex-basis: 44px;
+    height: 44px;
+  }
+
   .sidebar-ws-head {
     padding: 0 6px 0 12px;
     gap: 6px;
@@ -3734,24 +4279,17 @@ html.dark .ws-menu-c .menu-row-danger {
     gap: 2px;
   }
 
-  /* Der 22-px-Workspace-Knopf bleibt visuell flach; die Trefferflaeche waechst
-     per Pseudo-Element auf 44 px. `overflow: visible` am Textblock, weil
-     dessen Name/Pfad ihre Ellipse selbst schneiden. */
+  /* Der 22-px-Workspace-Knopf bleibt optisch zentriert, ist auf dem Finger
+     aber selbst 44 px hoch; negative Margins halten die Kopfzeile flach.
+     `overflow: visible` am Textblock, weil Name/Pfad ihre Ellipse selbst
+     schneiden und die Trefferflaeche oben/unten nicht abgeschnitten werden darf. */
   .ws-main {
     overflow: visible;
   }
 
   .ws-name-btn {
-    position: relative;
-  }
-
-  .ws-name-btn::after {
-    content: "";
-    position: absolute;
-    left: -4px;
-    right: -4px;
-    top: -11px;
-    bottom: -11px;
+    height: 44px;
+    margin-block: -11px;
   }
 
   .branch-chip {
@@ -3912,31 +4450,33 @@ html.dark .ws-menu-c .menu-row-danger {
     border: none;
     border-bottom: 2px solid transparent;
     background: transparent;
-    color: var(--text-muted);
-    font-family: var(--font-mono);
-    font-size: 10px;
-    letter-spacing: 0.6px;
-    text-transform: uppercase;
+    color: var(--nt-on-surface);
+    font-family: var(--font-button);
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
     cursor: pointer;
     box-sizing: border-box;
     transition:
-      color var(--duration-hover) var(--ease-emphasized),
-      background-color var(--duration-hover) var(--ease-emphasized);
+      color var(--nt-duration-fast) var(--nt-ease-out-cubic),
+      background-color var(--nt-duration-fast) var(--nt-ease-out-cubic);
   }
 
   .c-tabs [role="tab"]:hover {
-    background: var(--bg-hover);
-    color: var(--text);
+    background: var(--nt-hover);
+    color: var(--nt-on-hover);
   }
 
   .c-tabs [role="tab"][aria-selected="true"] {
-    color: var(--text);
-    border-bottom-color: var(--accent);
+    background: var(--nt-primary);
+    color: var(--nt-on-primary);
+    border-bottom-color: transparent;
   }
 
   .c-tabs [role="tab"]:focus-visible {
-    outline: 2px solid var(--focus);
-    outline-offset: -2px;
+    outline: none;
+    box-shadow: inset 0 0 0 2px var(--nt-secondary);
   }
 
   .explorer-c .explorer-head {
@@ -4050,7 +4590,7 @@ html.dark .ws-menu-c .menu-row-danger {
   align-items: center;
   min-height: 44px;
   padding: 0 16px;
-  border-radius: 999px;
+  border-radius: var(--nt-radius-md);
   background-color: var(--accent);
   color: var(--accent-fg);
   font-family: var(--font-body);

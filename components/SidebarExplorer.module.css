@@ -34,18 +34,20 @@
 }
 
 .sidebarScope :global(.branch-chip) {
-  border-radius: var(--radius-control);
-  background: var(--bg);
+  border-radius: var(--nt-radius-sm);
+  border-color: var(--nt-outline-variant);
+  background: var(--nt-surface-container);
   font-size: 11px;
 }
 
 .sidebarScope :global(.sidebar-ws-head .ws-icon-btn) {
-  border-radius: var(--radius-control);
-  background: var(--bg);
+  border-radius: var(--nt-radius-md);
+  background: transparent;
 }
 
 .sidebarScope :global(.sidebar-ws-head .ws-icon-btn:hover:not(:disabled)) {
-  background: var(--bg-hover);
+  background: var(--nt-hover);
+  color: var(--nt-on-hover);
 }
 
 .sidebarScope :global(.search-wrap) {
@@ -53,38 +55,45 @@
 }
 
 .sidebarScope :global(.sidebar-search-btn) {
-  border-radius: var(--radius-control);
+  border-radius: var(--nt-radius-md);
   font-family: var(--font-body);
   font-size: 13px;
-  background: var(--bg-hover);
 }
 
 .sidebarScope :global(.sidebar-search-btn kbd) {
   padding: 1px 5px;
-  border-color: var(--border-strong);
-  border-radius: var(--radius-control);
-  background: var(--bg-panel);
+  border-color: var(--nt-outline-variant);
+  border-radius: var(--nt-radius-sm);
+  background: var(--nt-surface-container-low);
   font-size: 11px;
 }
 
-/* Mobile drawer tabs: 11-px mono capitals, active face in the accent tint. */
+/* Mobile drawer tabs use the same Noctalia tab face as app/globals.css. */
 @media (max-width: 640px) {
   .sidebarScope :global(.c-tabs [role="tab"]) {
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
+    font-family: var(--font-button);
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .sidebarScope :global(.c-tabs [role="tab"]:hover) {
+    background: var(--nt-hover);
+    color: var(--nt-on-hover);
   }
 
   .sidebarScope :global(.c-tabs [role="tab"][aria-selected="true"]) {
-    background: var(--accent-soft);
-    color: var(--accent-text);
+    background: var(--nt-primary);
+    border-bottom-color: transparent;
+    color: var(--nt-on-primary);
   }
 }
 
 /* ── Section strips and explorer head ──────────────────────────────── */
 
 .sidebarScope :global(.sidebar-plate-strip) {
-  background: var(--bg-hover);
+  background: var(--nt-surface-container);
 }
 
 .sidebarScope :global(.sidebar-plate-strip .os-eyebrow) {
@@ -105,8 +114,8 @@
   min-width: 20px;
   height: 20px;
   padding: 0 6px;
-  border-radius: 999px;
-  background: var(--bg-panel);
+  border-radius: var(--nt-radius-sm);
+  background: var(--nt-surface-container-high);
   font-size: 11px;
   letter-spacing: 0;
 }
@@ -161,26 +170,29 @@
 /* ── Bots dialogs: touch targets at 44 px ──────────────────────────── */
 
 .botInput {
-  border-radius: var(--radius-control);
+  border-radius: var(--nt-radius-md);
 }
 
 .botDialogBtn {
-  border-radius: var(--radius-control);
+  border-radius: var(--nt-radius-md);
 }
 
 .botDialogBtn:focus-visible {
-  outline: 2px solid var(--focus);
+  outline: 2px solid var(--nt-secondary);
   outline-offset: 2px;
 }
 
 .botPrimaryBtn {
-  background: var(--plate);
-  color: var(--plate-ink);
+  background: var(--nt-primary);
+  color: var(--nt-on-primary);
+  transition:
+    background-color var(--nt-duration-fast) var(--nt-ease-out-cubic),
+    color var(--nt-duration-fast) var(--nt-ease-out-cubic);
 }
 
 .botPrimaryBtn:hover:not(:disabled) {
-  background: var(--plate-hover);
-  color: var(--plate-ink);
+  background: var(--nt-hover);
+  color: var(--nt-on-hover);
 }
 
 @media (max-width: 640px), (hover: none) {
@@ -293,24 +305,55 @@
 /* The workspace menu renders through a portal under `<body>`, outside the
    sidebar root, so it carries its own local scope class. */
 .wsMenu.wsMenu {
-  border-radius: var(--radius-panel);
+  border-radius: var(--nt-radius-xl);
 }
 
 .wsMenu.wsMenu :global(.menu-row) {
-  border-radius: var(--radius-control);
+  border-radius: var(--nt-radius-md);
   font-size: 13.5px;
 }
 
 .sidebarScope :global(.palette-esc) {
-  border-radius: var(--radius-control);
+  border-radius: var(--nt-radius-md);
   font-size: 11px;
 }
 
 .sidebarScope :global(.p-row[aria-selected="true"]),
 .sidebarScope :global(.p-content-row[aria-selected="true"]) {
-  background: var(--accent-soft);
+  background: var(--nt-primary-container);
+  color: var(--nt-on-primary-container);
 }
 
 .sidebarScope :global(.c-project-head.is-selected) {
-  background: var(--accent-soft);
+  background: var(--nt-primary-container);
+  color: var(--nt-on-primary-container);
+}
+
+/* Sitzungszeilen: Hover/Fokus/Auswahl kommen aus Noctalia-Tokens statt aus
+   einem React-Hover-State mit Inline-Farben. */
+.sidebarScope :global(.session-row) {
+  border-radius: var(--nt-radius-md);
+  transition:
+    background-color var(--nt-duration-fast) var(--nt-ease-out-cubic),
+    color var(--nt-duration-fast) var(--nt-ease-out-cubic);
+}
+
+.sidebarScope :global(.session-row:hover:not(.is-selected):not(.is-confirming)) {
+  background: var(--nt-hover);
+  color: var(--nt-on-hover);
+}
+
+.sidebarScope :global(.session-row.is-selected),
+.sidebarScope :global(.session-row.is-selected:hover) {
+  background: var(--nt-primary-container);
+  color: var(--nt-on-primary-container);
+}
+
+.sidebarScope :global(.session-row.is-confirming) {
+  background: color-mix(in srgb, var(--nt-error) 12%, var(--bg-panel));
+}
+
+.sidebarScope :global(.session-row:focus-visible) {
+  outline: 2px solid var(--nt-secondary);
+  outline-offset: -2px;
 }

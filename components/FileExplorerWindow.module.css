@@ -66,17 +66,17 @@
   max-width: 100%;
   max-height: 100%;
   overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-panel);
-  background: var(--bg-panel);
+  border: 1px solid var(--nt-outline-variant);
+  border-radius: var(--nt-radius-xl);
+  background: var(--nt-surface-container);
   /* Popups duerfen als einzige Flaeche einen Schatten tragen (DESIGN.md). */
-  box-shadow: var(--shadow-2);
+  box-shadow: var(--nt-popup-shadow);
 }
 
 /* Kein eigenes `outline: none`: die globale :focus-visible-Regel darf den
    Fokusring zeigen, wenn das Fenster per Tastatur geoeffnet wurde. */
 .panel:focus-visible {
-  outline: 2px solid var(--focus);
+  outline: 2px solid var(--nt-secondary);
   outline-offset: -2px;
 }
 
@@ -89,8 +89,8 @@
   flex-shrink: 0;
   height: 36px;
   padding: 0 6px 0 12px;
-  border-bottom: 1px solid var(--border);
-  background: var(--bg-hover);
+  border-bottom: 1px solid var(--nt-outline-variant);
+  background: var(--nt-surface-container-high);
 }
 
 .title {
@@ -99,7 +99,7 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  color: var(--text-muted);
+  color: var(--nt-on-surface-variant);
   font-family: var(--font-mono);
   font-size: 11px;
   font-weight: 500;
@@ -107,28 +107,7 @@
 }
 
 .iconButton {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 28px;
-  height: 28px;
-  padding: 0;
   flex-shrink: 0;
-  border: none;
-  border-radius: var(--radius-control);
-  background: transparent;
-  color: var(--text-muted);
-  cursor: pointer;
-}
-
-.iconButton:hover {
-  background: var(--bg-selected);
-  color: var(--text);
-}
-
-.iconButton:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 1px;
 }
 
 .glyph {
@@ -163,7 +142,7 @@
   align-items: stretch;
   flex-shrink: 0;
   min-width: 0;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--nt-outline-variant);
 }
 
 /* Der scrollende Teil der Leiste. Kein `display: flex` hier: `TabBar` setzt
@@ -183,27 +162,8 @@
  * dreissig. `flex-shrink: 0`, weil ein Knopf, den der Tabstrom wegdruecken
  * darf, kein Knopf ist. */
 .newTabButton {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 30px;
-  padding: 0;
   flex-shrink: 0;
-  border: none;
-  border-left: 1px solid var(--border);
-  background: var(--bg-hover);
-  color: var(--text-muted);
-  cursor: pointer;
-}
-
-.newTabButton:hover {
-  background: var(--bg-selected);
-  color: var(--text);
-}
-
-.newTabButton:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: -2px;
+  align-self: center;
 }
 
 /* Die Leiste selbst bekommt bewusst KEIN `touch-action`. `none` gehoert auf
@@ -301,7 +261,7 @@
   min-width: 0;
   min-height: 0;
   overflow: hidden;
-  background: var(--bg-panel);
+  background: var(--nt-surface-container);
 }
 
 /* Leerzustand: lesbarer Hinweis statt leerem Rechteck, und in der zweiten
@@ -317,7 +277,7 @@
   min-height: 0;
   padding: 24px 16px;
   text-align: center;
-  color: var(--text-muted);
+  color: var(--nt-on-surface-variant);
   font-size: 13px;
   line-height: 1.5;
 }
@@ -364,6 +324,21 @@
  * trennt. */
 .treeToggle {
   position: relative;
+  border-radius: var(--radius-control);
+  transition: background-color var(--nt-duration-fast) var(--nt-ease-out-cubic);
+}
+
+.treeToggle:hover {
+  background-color: var(--nt-hover);
+}
+
+.treeToggle:hover svg {
+  stroke: var(--nt-on-hover);
+}
+
+.treeToggle:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 1px var(--nt-secondary);
 }
 
 @media (max-width: 640px), (hover: none) {
@@ -379,15 +354,6 @@
     height: auto;
     min-height: 44px;
     padding: 0 4px 0 12px;
-  }
-
-  .iconButton {
-    width: 44px;
-    height: 44px;
-  }
-
-  .newTabButton {
-    width: 44px;
   }
 
   .workspace {

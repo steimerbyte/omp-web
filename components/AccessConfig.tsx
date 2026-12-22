@@ -193,13 +193,19 @@ export function AccessConfig() {
             <div className={styles.settingControl}>
               <button
                 type="button"
-                className={styles.switch}
-                data-on={status.enabled}
+                className="os-toggle"
                 aria-pressed={status.enabled}
                 aria-label="Require a password"
                 disabled={busy || readOnly || (!status.enabled && !status.stored)}
                 onClick={() => void toggleEnabled()}
-              />
+                style={{ width: 40, height: 24 }}
+              >
+                <span
+                  className="os-toggle-thumb"
+                  aria-hidden="true"
+                  style={{ transform: status.enabled ? "translateX(16px)" : "none" }}
+                />
+              </button>
             </div>
           </div>
         </section>
@@ -215,7 +221,7 @@ export function AccessConfig() {
             </div>
             <div className={styles.settingControl}>
               <input
-                className={styles.textInput}
+                className="os-input"
                 type="text"
                 autoComplete="username"
                 placeholder="omp"
@@ -238,7 +244,7 @@ export function AccessConfig() {
             <div style={{ display: "flex", gap: 8 }}>
               <button
                 type="button"
-                className="os-btn-primary" style={{ height: 34 }}
+                className="os-btn os-btn-primary os-btn-sm"
                 disabled={!canSaveUsername}
                 onClick={() => void saveUsername()}
               >
@@ -259,7 +265,7 @@ export function AccessConfig() {
             </div>
             <div className={styles.settingControl}>
               <input
-                className={styles.textInput}
+                className="os-input"
                 type="password"
                 autoComplete="new-password"
                 value={password}
@@ -275,7 +281,7 @@ export function AccessConfig() {
             </div>
             <div className={styles.settingControl}>
               <input
-                className={styles.textInput}
+                className="os-input"
                 type="password"
                 autoComplete="new-password"
                 value={confirmation}
@@ -295,11 +301,11 @@ export function AccessConfig() {
             </div>
             <div style={{ display: "flex", gap: 8 }}>
               {status.stored && !readOnly && (
-                <button type="button" className={styles.dangerButton} disabled={busy} onClick={() => void clearPassword()}>
+                <button type="button" className="os-btn os-btn-destructive os-btn-sm" disabled={busy} onClick={() => void clearPassword()}>
                   Remove password
                 </button>
               )}
-              <button type="button" className="os-btn-primary" style={{ height: 34 }} disabled={!canSavePassword} onClick={() => void savePassword()}>
+              <button type="button" className="os-btn os-btn-primary os-btn-sm" disabled={!canSavePassword} onClick={() => void savePassword()}>
                 {busy ? "Saving…" : "Save password"}
               </button>
             </div>
@@ -318,7 +324,7 @@ export function AccessConfig() {
               </div>
             </div>
             <div className={styles.settingControl}>
-              <a className={styles.linkButton} href="/recover" target="_blank" rel="noreferrer">Open /recover</a>
+              <a className="os-btn os-btn-outline os-btn-sm" href="/recover" target="_blank" rel="noreferrer">Open /recover</a>
             </div>
           </div>
           <div className={styles.settingRow}>
