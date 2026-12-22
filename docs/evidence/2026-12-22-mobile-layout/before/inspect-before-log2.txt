@@ -1,0 +1,542 @@
+PROJECTS {
+  "root": {
+    "scrollWidth": 424,
+    "clientWidth": 360,
+    "overflowX": "auto",
+    "overflowY": "auto"
+  },
+  "wide": [
+    {
+      "tag": "div",
+      "cls": "os-wafer",
+      "left": -143.6,
+      "right": 423.6,
+      "width": 567.3,
+      "pos": "absolute",
+      "pe": "none"
+    },
+    {
+      "tag": "button",
+      "cls": "os-btn os-btn-tab os-btn-sm ProjectControls_compact__KlVKB",
+      "left": 292.7,
+      "right": 418.3,
+      "width": 125.6,
+      "pos": "static",
+      "pe": "auto"
+    },
+    {
+      "tag": "span",
+      "cls": "os-num",
+      "left": 389.3,
+      "right": 405.3,
+      "width": 16,
+      "pos": "static",
+      "pe": "auto"
+    }
+  ],
+  "strip": {
+    "scrollWidth": 398,
+    "clientWidth": 320,
+    "attrs": [
+      "class=PriorityFilterBar_strip__yjS3M",
+      "style=display: flex; align-items: center; gap: 6px;"
+    ],
+    "parentStyle": "display: flex; align-items: center; gap: 8px; flex-wrap: nowrap;"
+  },
+  "nameBtn": {
+    "justify": "center",
+    "width": 286,
+    "height": 44
+  }
+}
+SETTINGS Models {
+  "dialog": {
+    "left": 9,
+    "right": 351,
+    "width": 342
+  },
+  "content": {
+    "rect": {
+      "left": 106,
+      "right": 350,
+      "width": 244
+    },
+    "cls": "SettingsConfig_content__n_a5Z SettingsConfig_conte",
+    "scrollWidth": 244,
+    "clientWidth": 244
+  },
+  "overflowers": [],
+  "scrollers": [],
+  "choices": [],
+  "tabs": [
+    {
+      "text": "Global (systemweit)",
+      "left": 120,
+      "right": 260.5,
+      "width": 140.5,
+      "parentWidth": 216,
+      "parentLeft": 120,
+      "parentRight": 336
+    },
+    {
+      "text": "Dieses Projekt",
+      "left": 260.5,
+      "right": 366.5,
+      "width": 106,
+      "parentWidth": 216,
+      "parentLeft": 120,
+      "parentRight": 336
+    }
+  ]
+}
+SETTINGS Skills {
+  "dialog": {
+    "left": 9,
+    "right": 351,
+    "width": 342
+  },
+  "content": {
+    "rect": {
+      "left": 106,
+      "right": 350,
+      "width": 244
+    },
+    "cls": "SettingsConfig_content__n_a5Z",
+    "scrollWidth": 336,
+    "clientWidth": 244
+  },
+  "overflowers": [],
+  "scrollers": [],
+  "choices": [],
+  "tabs": []
+}
+SETTINGS Plugins {
+  "dialog": {
+    "left": 9,
+    "right": 351,
+    "width": 342
+  },
+  "content": {
+    "rect": {
+      "left": 106,
+      "right": 350,
+      "width": 244
+    },
+    "cls": "SettingsConfig_content__n_a5Z",
+    "scrollWidth": 337,
+    "clientWidth": 244
+  },
+  "overflowers": [],
+  "scrollers": [],
+  "choices": [],
+  "tabs": []
+}
+SETTINGS MCP {
+  "dialog": {
+    "left": 9,
+    "right": 351,
+    "width": 342
+  },
+  "content": {
+    "rect": {
+      "left": 106,
+      "right": 350,
+      "width": 244
+    },
+    "cls": "SettingsConfig_content__n_a5Z",
+    "scrollWidth": 339,
+    "clientWidth": 244
+  },
+  "overflowers": [],
+  "scrollers": [],
+  "choices": [],
+  "tabs": []
+}
+SETTINGS Model {
+  "dialog": {
+    "left": 9,
+    "right": 351,
+    "width": 342
+  },
+  "content": {
+    "rect": {
+      "left": 106,
+      "right": 350,
+      "width": 244
+    },
+    "cls": "SettingsConfig_content__n_a5Z",
+    "scrollWidth": 340,
+    "clientWidth": 244
+  },
+  "overflowers": [],
+  "scrollers": [
+    {
+      "tag": "div",
+      "cls": "SettingsConfig_scrollContent__03BsO",
+      "scrollWidth": 272,
+      "clientWidth": 244,
+      "overflowX": "auto",
+      "text": "Model Canonical omp /settings values. Changes are saved imme"
+    }
+  ],
+  "choices": [
+    {
+      "cls": "SettingsConfig_choice__Os8WR os-btn os-btn-ghost o",
+      "left": 122,
+      "right": 175.4,
+      "width": 53.4,
+      "h": 54,
+      "text": "Imgur"
+    },
+    {
+      "cls": "SettingsConfig_choiceToggle__lyl75",
+      "left": 131,
+      "right": 166.4,
+      "width": 35.4,
+      "h": 44,
+      "text": "Imgur"
+    },
+    {
+      "cls": "SettingsConfig_choice__Os8WR os-btn os-btn-ghost o",
+      "left": 180.4,
+      "right": 274.1,
+      "width": 93.6,
+      "h": 54,
+      "text": "ImageShack"
+    },
+    {
+      "cls": "SettingsConfig_choiceToggle__lyl75",
+      "left": 189.4,
+      "right": 265.1,
+      "width": 75.6,
+      "h": 44,
+      "text": "ImageShack"
+    },
+    {
+      "cls": "SettingsConfig_choice__Os8WR os-btn os-btn-ghost o",
+      "left": 279.1,
+      "right": 330.9,
+      "width": 51.9,
+      "h": 54,
+      "text": "Flickr"
+    },
+    {
+      "cls": "SettingsConfig_choiceToggle__lyl75",
+      "left": 288.1,
+      "right": 321.9,
+      "width": 33.9,
+      "h": 44,
+      "text": "Flickr"
+    },
+    {
+      "cls": "SettingsConfig_choice__Os8WR os-btn os-btn-ghost o",
+      "left": 122,
+      "right": 203.3,
+      "width": 81.3,
+      "h": 54,
+      "text": "Chevereto"
+    },
+    {
+      "cls": "SettingsConfig_choiceToggle__lyl75",
+      "left": 131,
+      "right": 194.3,
+      "width": 63.3,
+      "h": 44,
+      "text": "Chevereto"
+    },
+    {
+      "cls": "SettingsConfig_choice__Os8WR os-btn os-btn-ghost o",
+      "left": 208.3,
+      "right": 270.8,
+      "width": 62.5,
+      "h": 54,
+      "text": "vgy.me"
+    },
+    {
+      "cls": "SettingsConfig_choiceToggle__lyl75",
+      "left": 217.3,
+      "right": 261.8,
+      "width": 44.5,
+      "h": 44,
+      "text": "vgy.me"
+    },
+    {
+      "cls": "SettingsConfig_choice__Os8WR os-btn os-btn-ghost o",
+      "left": 122,
+      "right": 192.4,
+      "width": 70.4,
+      "h": 54,
+      "text": "Dropbox"
+    },
+    {
+      "cls": "SettingsConfig_choiceToggle__lyl75",
+      "left": 131,
+      "right": 183.4,
+      "width": 52.4,
+      "h": 44,
+      "text": "Dropbox"
+    },
+    {
+      "cls": "SettingsConfig_choice__Os8WR os-btn os-btn-ghost o",
+      "left": 197.4,
+      "right": 329.2,
+      "width": 131.8,
+      "h": 54,
+      "text": "FTP / FTPS / SFTP"
+    },
+    {
+      "cls": "SettingsConfig_choiceToggle__lyl75",
+      "left": 206.4,
+      "right": 320.2,
+      "width": 113.8,
+      "h": 44,
+      "text": "FTP / FTPS / SFTP"
+    },
+    {
+      "cls": "SettingsConfig_choice__Os8WR os-btn os-btn-ghost o",
+      "left": 122,
+      "right": 197.4,
+      "width": 75.4,
+      "h": 54,
+      "text": "OneDrive"
+    },
+    {
+      "cls": "SettingsConfig_choiceToggle__lyl75",
+      "left": 131,
+      "right": 188.4,
+      "width": 57.4,
+      "h": 44,
+      "text": "OneDrive"
+    },
+    {
+      "cls": "SettingsConfig_choice__Os8WR os-btn os-btn-ghost o",
+      "left": 202.4,
+      "right": 300.5,
+      "width": 98.1,
+      "h": 54,
+      "text": "Google Drive"
+    },
+    {
+      "cls": "SettingsConfig_choiceToggle__lyl75",
+      "left": 211.4,
+      "right": 291.5,
+      "width": 80.1,
+      "h": 44,
+      "text": "Google Drive"
+    },
+    {
+      "cls": "SettingsConfig_choice__Os8WR os-btn os-btn-ghost o",
+      "left": 122,
+      "right": 309.9,
+      "width": 187.9,
+      "h": 54,
+      "text": "puush-compatible endpoint"
+    },
+    {
+      "cls": "SettingsConfig_choiceToggle__lyl75",
+      "left": 131,
+      "right": 300.9,
+      "width": 169.9,
+      "h": 44,
+      "text": "puush-compatible endpoint"
+    }
+  ],
+  "tabs": [
+    {
+      "text": "Global",
+      "left": 122,
+      "right": 334,
+      "width": 212,
+      "parentWidth": 212,
+      "parentLeft": 122,
+      "parentRight": 334
+    }
+  ]
+}
+SETTINGS Context {
+  "dialog": {
+    "left": 9,
+    "right": 351,
+    "width": 342
+  },
+  "content": {
+    "rect": {
+      "left": 106,
+      "right": 350,
+      "width": 244
+    },
+    "cls": "SettingsConfig_content__n_a5Z",
+    "scrollWidth": 341,
+    "clientWidth": 244
+  },
+  "overflowers": [],
+  "scrollers": [
+    {
+      "tag": "div",
+      "cls": "SettingsConfig_scrollContent__03BsO",
+      "scrollWidth": 246,
+      "clientWidth": 244,
+      "overflowX": "auto",
+      "text": "Context Canonical omp /settings values. Changes are saved im"
+    }
+  ],
+  "choices": [
+    {
+      "cls": "SettingsConfig_choice__Os8WR os-btn os-btn-ghost o",
+      "left": 122,
+      "right": 351.5,
+      "width": 229.5,
+      "h": 54,
+      "text": "Server compaction ← →"
+    },
+    {
+      "cls": "SettingsConfig_choiceToggle__lyl75",
+      "left": 131,
+      "right": 247.5,
+      "width": 116.5,
+      "h": 44,
+      "text": "Server compaction"
+    },
+    {
+      "cls": "SettingsConfig_choice__Os8WR os-btn os-btn-ghost o",
+      "left": 122,
+      "right": 320,
+      "width": 198,
+      "h": 54,
+      "text": "Snapcompact ← →"
+    },
+    {
+      "cls": "SettingsConfig_choiceToggle__lyl75",
+      "left": 131,
+      "right": 216,
+      "width": 85,
+      "h": 44,
+      "text": "Snapcompact"
+    },
+    {
+      "cls": "SettingsConfig_choice__Os8WR os-btn os-btn-ghost o",
+      "left": 122,
+      "right": 284.5,
+      "width": 162.5,
+      "h": 54,
+      "text": "Handoff ← →"
+    },
+    {
+      "cls": "SettingsConfig_choiceToggle__lyl75",
+      "left": 131,
+      "right": 180.5,
+      "width": 49.5,
+      "h": 44,
+      "text": "Handoff"
+    },
+    {
+      "cls": "SettingsConfig_choice__Os8WR os-btn os-btn-ghost o",
+      "left": 122,
+      "right": 335.7,
+      "width": 213.7,
+      "h": 54,
+      "text": "Soft compaction ← →"
+    },
+    {
+      "cls": "SettingsConfig_choiceToggle__lyl75",
+      "left": 131,
+      "right": 231.7,
+      "width": 100.7,
+      "h": 44,
+      "text": "Soft compaction"
+    },
+    {
+      "cls": "SettingsConfig_choice__Os8WR os-btn os-btn-ghost o",
+      "left": 122,
+      "right": 272.8,
+      "width": 150.8,
+      "h": 54,
+      "text": "Shake ← →"
+    },
+    {
+      "cls": "SettingsConfig_choiceToggle__lyl75",
+      "left": 131,
+      "right": 168.8,
+      "width": 37.8,
+      "h": 44,
+      "text": "Shake"
+    }
+  ],
+  "tabs": []
+}
+CAL INITIAL TABS ["","","Agenda","Monat","Woche","Tag"]
+CAL MONTH {
+  "root": {
+    "left": 0,
+    "right": 360,
+    "width": 360,
+    "scrollWidth": 360,
+    "clientWidth": 360
+  },
+  "today": {
+    "x": 57.140625,
+    "y": 659.953125,
+    "width": 49.140625,
+    "height": 88,
+    "top": 659.953125,
+    "right": 106.28125,
+    "bottom": 747.953125,
+    "left": 57.140625
+  },
+  "tabs": [
+    {
+      "text": "",
+      "selected": "true"
+    },
+    {
+      "text": "",
+      "selected": "false"
+    },
+    {
+      "text": "Agenda",
+      "selected": "false"
+    },
+    {
+      "text": "Monat",
+      "selected": "true"
+    },
+    {
+      "text": "Woche",
+      "selected": "false"
+    },
+    {
+      "text": "Tag",
+      "selected": "false"
+    }
+  ],
+  "docW": 360
+}
+SHEET has add button: true
+CAL DIALOG [
+  {
+    "label": "Seitenleiste",
+    "rect": {
+      "left": -316.8,
+      "right": -1,
+      "top": 89,
+      "bottom": 800,
+      "width": 315.8,
+      "height": 711
+    },
+    "scrollWidth": 316,
+    "clientWidth": 316
+  },
+  {
+    "label": null,
+    "rect": {
+      "left": 16,
+      "right": 344,
+      "top": 16,
+      "bottom": 784,
+      "width": 328,
+      "height": 768
+    },
+    "scrollWidth": 328,
+    "clientWidth": 326
+  }
+]

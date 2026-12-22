@@ -142,7 +142,7 @@ export function ModelRolesPanel({ cwd, onRolesChanged }: Props) {
 
       <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
         <span style={{ ...monoLabel, color: "var(--text-muted)", fontSize: 11 }}>{t("roles.scope")}</span>
-        <div style={{ display: "inline-flex", borderRadius: "var(--nt-radius-md)", background: "var(--nt-surface-container)", overflow: "hidden" }}>
+        <div style={{ display: "inline-flex", flexWrap: "wrap", maxWidth: "100%", borderRadius: "var(--nt-radius-md)", background: "var(--nt-surface-container)", overflow: "hidden" }}>
           {SCOPES.map((option) => (
             <button
               key={option}

@@ -41,7 +41,7 @@ test("the mock is a 40px robot button with a dialog", () => {
   assert.match(source, /<circle cx="9" cy="12\.5" r="1\.1" fill="currentColor" stroke="none" \/>/);
   assert.match(source, /<circle cx="15" cy="12\.5" r="1\.1" fill="currentColor" stroke="none" \/>/);
   // Centered dialog with the numeric layer and the agreed size.
-  assert.match(source, /<DialogContent\n\s+bare\n\s+layer=\{120\}/);
+  assert.match(source, /<DialogContent\n\s+bare\n\s+layer=\{260\}/);
   assert.match(source, /width: "min\(780px, 92vw\)"/);
   assert.match(source, /height: "min\(72dvh, 640px\)"/);
   assert.match(source, /<SubagentPanel sessionId=\{sessionId\} cwd=\{cwd\} subagents=\{subagents\} collapsible=\{false\} \/>/);

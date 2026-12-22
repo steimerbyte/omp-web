@@ -454,7 +454,7 @@ export function SubagentAgentButton({ sessionId, cwd, subagents, vibeWorkers = 0
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent
           bare
-          layer={120}
+          layer={260}
           showCloseButton={false}
           // Kein Trigger am Primitiv (der Dialog wird von hier geoeffnet), also
           // nimmt der Aufrufer den Fokus selbst mit zurueck.

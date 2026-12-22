@@ -198,6 +198,8 @@ class FakeEventSource {
     this.onerror = null;
     FakeEventSource.instances.push(this);
   }
+  addEventListener() {}
+  removeEventListener() {}
   close() { this.readyState = 2; }
 }
 
@@ -393,9 +395,10 @@ test("mobil 390: 89-px-Topbar, zwei Zeilen, sechs Controls in Original-Reihenfol
       .filter((node) => node.getAttribute("data-topbar-control") !== "stats");
     assert.deepEqual(
       controls.map((node) => node.getAttribute("data-topbar-control")),
-      ["nav", "sidebar", "theme", "language", "session", "panel"],
-      "alle sechs Controls stehen in Original-Reihenfolge",
+      ["sidebar", "nav", "theme", "language", "session", "panel"],
+      "der Sidebar-Toggle steht als erstes Control oben links, danach Nav-Grid und Werkzeuge",
     );
+    assert.equal(bar.firstElementChild, controls[0], "der Sidebar-Button ist das erste Element der Topbar");
     for (const control of controls) {
       const name = control.getAttribute("data-topbar-control");
       assert.equal(control.style.width, "44px", `${name} ist mobil 44 px breit`);
@@ -403,7 +406,7 @@ test("mobil 390: 89-px-Topbar, zwei Zeilen, sechs Controls in Original-Reihenfol
     }
 
     // Zeile 1: 5 Controls + 44-px-Freiraum fuer den festen Panel-Knopf = 264 px,
-    // der Titel bekommt den Rest (126 px) ohne Ueberlauf.
+    // der Titel bekommt den Rest (126 px bei 390, 96 px bei 360) ohne Ueberlauf.
     const clearance = view.container.querySelector('[data-testid="topbar-clearance"]');
     assert.ok(clearance);
     assert.equal(clearance.style.width, "44px");
@@ -534,6 +537,65 @@ test("1440: Desktop-Topbar bleibt unveraendert (48 px, 36 px Buttons, Titel 380 
     assert.equal(stats.querySelectorAll('[data-topbar-stats-line]').length, 2);
   } finally {
     await view.unmount();
+  }
+});
+
+test("mobil 390 und 360: Sidebar-Toggle oben links, 44x44, oeffnet und schliesst die Sidebar", async () => {
+  FakeEventSource.instances = [];
+  FakeNotification.instances = [];
+  for (const width of [390, 360]) {
+    const view = await mountShell({ width, height: width === 390 ? 844 : 800 });
+    try {
+      const bar = view.container.querySelector('[data-testid="topbar-scroll"]');
+      const trigger = bar.firstElementChild;
+      assert.equal(trigger.getAttribute("data-topbar-control"), "sidebar", `${width}: Sidebar-Toggle ist das erste Control`);
+      assert.equal(trigger.getAttribute("data-mobile-sidebar-trigger"), "true");
+      assert.equal(trigger.getAttribute("aria-controls"), "session-sidebar");
+      assert.equal(trigger.getAttribute("aria-expanded"), "false");
+      assert.equal(trigger.getAttribute("aria-label"), "Show sidebar");
+      assert.equal(trigger.style.width, "44px", `${width}: 44 px breit`);
+      assert.equal(trigger.style.height, "44px", `${width}: 44 px hoch`);
+      const nav = bar.children[1];
+      assert.equal(nav.getAttribute("data-topbar-control"), "nav", `${width}: Nav-Grid folgt direkt daneben`);
+
+      await act(async () => { trigger.click(); });
+      await settle(60);
+      assert.ok(view.container.querySelector(".sidebar-container.sidebar-open"), `${width}: Sidebar oeffnet`);
+      assert.equal(trigger.getAttribute("aria-expanded"), "true");
+      assert.equal(trigger.getAttribute("aria-label"), "Hide sidebar");
+
+      // Der Topbar-Schalter schliesst den Drawer auch wieder (Tippen/Wischen
+      // auf denselben Knopf, nicht nur der X-Knopf im Drawer).
+      await act(async () => { trigger.click(); });
+      await settle(60);
+      assert.ok(view.container.querySelector(".sidebar-container.sidebar-closed"), `${width}: Sidebar schliesst wieder`);
+      assert.equal(trigger.getAttribute("aria-expanded"), "false");
+      assert.equal(trigger.getAttribute("aria-label"), "Show sidebar");
+    } finally {
+      await view.unmount();
+    }
+  }
+});
+
+test("mobil: Sidebar-Toggle funktioniert auch in Projekte-, Kalender-, Aufgaben- und Newsletter-Ansicht", async () => {
+  FakeEventSource.instances = [];
+  FakeNotification.instances = [];
+  for (const view_ of ["projects", "calendar", "scheduled", "newsletters"]) {
+    const view = await mountShell({ width: 390, height: 844, search: `?view=${view_}` });
+    try {
+      const trigger = view.container.querySelector('[data-testid="topbar-scroll"]').firstElementChild;
+      assert.equal(trigger.getAttribute("data-topbar-control"), "sidebar", `${view_}: Sidebar-Toggle fehlt oben links`);
+      assert.equal(trigger.style.width, "44px");
+      assert.equal(trigger.style.height, "44px");
+      await act(async () => { trigger.click(); });
+      await settle(60);
+      assert.equal(trigger.getAttribute("aria-expanded"), "true", `${view_}: Sidebar oeffnet`);
+      await act(async () => { trigger.click(); });
+      await settle(60);
+      assert.equal(trigger.getAttribute("aria-expanded"), "false", `${view_}: Sidebar schliesst`);
+    } finally {
+      await view.unmount();
+    }
   }
 });
 
@@ -681,5 +743,9 @@ test("Drawer-Offset und mobile Trefferflaechen folgen der 89-px-Topbar-Variable"
 
   assert.match(css, /\.mobile-nav-grid \{[\s\S]*?grid-template-columns:\s*repeat\(3,\s*1fr\);/);
   assert.match(css, /\.mobile-nav-cell \{[\s\S]*?min-height:\s*76px;/, "Nav-Kacheln >= 44x44");
+  assert.ok(
+    appShell.indexOf('data-topbar-control="sidebar"') < appShell.indexOf('data-topbar-control="nav"'),
+    "Sidebar-Toggle steht im Quelltext vor dem Nav-Grid-Trigger",
+  );
   assert.match(css, /\.app-rail-button \{[\s\S]*?min-height:\s*64px;/, "Rail-Treffer >= 44x44");
 });

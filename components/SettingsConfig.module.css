@@ -450,11 +450,12 @@
 .switch[data-on="true"]:focus-visible::after { background: var(--nt-on-secondary); }
 .switch:disabled { cursor: wait; opacity: .55; }
 
-.multiSelect { width: 100%; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 5px; }
+.multiSelect { width: 100%; min-width: 0; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 5px; }
 .choice {
   display: inline-flex;
   align-items: center;
   gap: 5px;
+  max-width: 100%;
   min-height: 0 !important;
   padding: 4px 6px;
   border: 1px solid transparent;
@@ -471,12 +472,16 @@
   align-self: stretch;
   display: inline-flex;
   align-items: center;
+  min-width: 0;
   padding: 0;
   border: 0;
   background: transparent;
   color: inherit;
   cursor: pointer;
   font: inherit;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 .choice[data-selected="true"] {
   border-color: transparent;
@@ -821,6 +826,11 @@
   }
 
   .choiceToggle {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .content a[data-plugin-docs="true"] {
     min-height: 44px;
   }
 

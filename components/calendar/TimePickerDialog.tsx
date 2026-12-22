@@ -57,7 +57,7 @@ export function TimePickerDialog({
   value,
   onCancel,
   onConfirm,
-  layer = 60,
+  layer = 270,
 }: {
   /** Die Uhrzeit, mit der das Zifferblatt aufgeht (`HH:MM`). */
   value: string | null;

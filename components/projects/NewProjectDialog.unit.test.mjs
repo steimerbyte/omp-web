@@ -271,6 +271,7 @@ test("Abbrechen und der Klick daneben schliessen, der Klick im Panel nicht", asy
   const { root } = await mount({ onCancel: () => calls.push("cancel") });
   const panel = dialog();
   assert.ok(panel);
+  assert.equal(panel.style.zIndex, "260", "der Dialog muss ueber der mobilen Topbar (210) liegen");
   await act(async () => { panel.querySelector("h2").dispatchEvent(pointerDownOutside()); });
   assert.deepEqual(calls, []);
   await act(async () => { win.document.body.dispatchEvent(pointerDownOutside()); });

@@ -976,7 +976,6 @@ export const enLocale: LocalePlugin = {
     "mobileNav.stats": "Stats",
     "mobileNav.settings": "Settings",
     "mobileNav.new": "New",
-    "mobileNav.showSidebar": "Show sidebar",
     "sessionActions.label": "Session tools",
     "sessionActions.terminal": "Terminal",
     "bots.title": "Bots",

@@ -491,3 +491,45 @@ test("the chip strip cannot wrap, so the bar cannot change height", async () => 
   );
   assert.ok(loadingChips.length >= 1, "the loading bar rendered no chips at all");
 });
+
+test("the chip strip fades the hidden edges and follows the scroll position", async () => {
+  const jiti = await loader();
+  const { PriorityFilterBar } = await jiti.import("./PriorityFilterBar.tsx");
+  const { root, container } = await mount(
+    React.createElement(PriorityFilterBar, {
+      priorities: PRIORITIES_ALL,
+      activeId: null,
+      onActiveChange() {},
+      counts: new Map([["now", 1], ["important", 2], ["later", 3], ["done", 4]]),
+    }),
+  );
+  const chips = container.querySelectorAll("button");
+  const strip = chips[0]?.parentElement;
+  const wrap = strip?.parentElement;
+  assert.ok(strip && wrap, "die Chip-Leiste fehlt");
+  assert.equal(wrap.getAttribute("data-priority-fade"), "none", "ohne Ueberlauf darf keine Abdunklung stehen");
+
+  Object.defineProperty(strip, "scrollWidth", { value: 398, configurable: true });
+  Object.defineProperty(strip, "clientWidth", { value: 320, configurable: true });
+  let scrollLeft = 0;
+  Object.defineProperty(strip, "scrollLeft", {
+    get: () => scrollLeft,
+    set: (value) => { scrollLeft = value; },
+    configurable: true,
+  });
+
+  await act(async () => { window.dispatchEvent(new Event("resize")); });
+  assert.equal(wrap.getAttribute("data-priority-fade"), "right");
+  const fades = wrap.querySelectorAll("[data-visible]");
+  assert.equal(fades.length, 2);
+  assert.equal(fades[0].getAttribute("data-visible"), "false");
+  assert.equal(fades[1].getAttribute("data-visible"), "true");
+
+  await act(async () => { scrollLeft = 40; strip.dispatchEvent(new Event("scroll")); });
+  assert.equal(wrap.getAttribute("data-priority-fade"), "both");
+
+  await act(async () => { scrollLeft = 78; strip.dispatchEvent(new Event("scroll")); });
+  assert.equal(wrap.getAttribute("data-priority-fade"), "left");
+
+  await act(async () => { root.unmount(); });
+});

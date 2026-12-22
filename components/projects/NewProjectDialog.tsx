@@ -63,7 +63,7 @@ export function NewProjectDialog({
     <Dialog open onOpenChange={(next) => { if (!next && !busy) onCancel(); }}>
       <DialogContent
         bare
-        layer={200}
+        layer={260}
         showCloseButton={false}
         aria-modal="true"
         aria-label={t("projects.new")}

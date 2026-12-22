@@ -302,6 +302,7 @@ test("the dialog's preset fills the simple fields and the cron", async () => {
   const { container, unmount } = await mount();
   await act(async () => { button(container, "New scheduled task").click(); });
   assert.ok(dialog());
+  assert.equal(dialog().style.zIndex, "260", "der Dialog muss ueber der mobilen Topbar (210) liegen");
   assert.match(dialog().textContent, /New scheduled task/);
   const cron = el("#scheduled-cron");
   assert.equal(reactProps(cron)?.value, "0 8 * * *");

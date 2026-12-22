@@ -401,7 +401,7 @@ export function SettingsConfig({ cwd, sessionId, initialSection = "models", onCl
             <div className={styles.navLabel}>OMP settings</div>
             {settings?.tabs.map((tab) => <button key={tab.id} type="button" className={`${styles.navButton} os-btn os-btn-ghost`} data-active={!query && activeTab === tab.id} onClick={() => { setQuery(""); setSection(`settings:${tab.id}`); }}><SettingsIcon kind={tab.id}/><span>{tab.label}</span></button>)}
           </nav>
-          <div className={styles.closeRail}><button type="button" className={`${styles.closeButton} os-btn os-btn-outline`} onClick={close}><span>Close settings</span><span aria-hidden="true">×</span></button></div>
+          <div className={styles.closeRail}><button type="button" className={`${styles.closeButton} os-btn os-btn-outline`} aria-label="Close settings" onClick={close}><span>Close settings</span><span aria-hidden="true">×</span></button></div>
         </aside>
         {showProviders ? (
           <ModelsSettingsTab cwd={cwd} onClose={close} onModelsChanged={onModelsChanged} />

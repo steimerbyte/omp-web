@@ -1,0 +1,128 @@
+DIALOG project-new {
+  "topbarBottom": 89,
+  "topbarZ": "210",
+  "dialogs": [
+    {
+      "slot": "dialog-content",
+      "cls": "",
+      "left": 0,
+      "top": 121.7,
+      "right": 360,
+      "bottom": 678.3,
+      "width": 360,
+      "height": 556.7,
+      "z": "200",
+      "overlapsTopbar": false,
+      "text": "Neues Projekt Wird als Ordner angelegt unter //workspace/ BEZEICHNUNG Kleinbuchs"
+    }
+  ],
+  "overlays": [
+    {
+      "z": "200"
+    }
+  ]
+}
+SMALL project-new [
+  {
+    "tag": "input",
+    "label": "",
+    "w": 20,
+    "h": 20
+  }
+]
+DIALOG scheduled-new {
+  "topbarBottom": 89,
+  "topbarZ": "210",
+  "dialogs": [
+    {
+      "slot": "dialog-content",
+      "cls": "fixed top-1/2 left-1/2 z-50 grid w-full max-w-[cal",
+      "left": 16,
+      "top": 16,
+      "right": 344,
+      "bottom": 784,
+      "width": 328,
+      "height": 768,
+      "z": "50",
+      "overlapsTopbar": true,
+      "text": "Neue geplante Aufgabe Lege eine Aufgabe mit Zeitplan, Modell und Prompt an. Wenn"
+    }
+  ],
+  "overlays": [
+    {
+      "z": "50"
+    }
+  ]
+}
+SMALL scheduled-new [
+  {
+    "tag": "input",
+    "label": "",
+    "w": 17.5,
+    "h": 17.5
+  }
+]
+DIALOG newsletter-new {
+  "topbarBottom": 89,
+  "topbarZ": "210",
+  "dialogs": [
+    {
+      "slot": "dialog-content",
+      "cls": "fixed top-1/2 left-1/2 z-50 grid w-full max-w-[cal",
+      "left": 16,
+      "top": 16,
+      "right": 344,
+      "bottom": 784,
+      "width": 328,
+      "height": 768,
+      "z": "50",
+      "overlapsTopbar": true,
+      "text": "Neuer Newsletter Themen wählen und einen Zeitplan festlegen. Bei jedem fälligen "
+    }
+  ],
+  "overlays": [
+    {
+      "z": "50"
+    }
+  ]
+}
+SMALL newsletter-new [
+  {
+    "tag": "select",
+    "label": "Konto-Home (Standard) / /tmp/o",
+    "w": 298,
+    "h": 37
+  }
+]
+DIALOG calendar-event {
+  "topbarBottom": 89,
+  "topbarZ": "210",
+  "dialogs": [
+    {
+      "slot": "dialog-content",
+      "cls": "fixed top-1/2 left-1/2 z-50 grid w-full max-w-[cal",
+      "left": 16,
+      "top": 16,
+      "right": 344,
+      "bottom": 784,
+      "width": 328,
+      "height": 768,
+      "z": "50",
+      "overlapsTopbar": true,
+      "text": "Neuer Termin Worum geht es? TITEL GANZTÄGIG BEGINN 22.12.2026 09:00 ENDE 22.12.2"
+    }
+  ],
+  "overlays": [
+    {
+      "z": "50"
+    }
+  ]
+}
+SMALL calendar-event [
+  {
+    "tag": "input",
+    "label": "",
+    "w": 20,
+    "h": 20
+  }
+]

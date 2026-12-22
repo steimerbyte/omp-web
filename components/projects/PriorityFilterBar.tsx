@@ -1,5 +1,6 @@
 "use client";
 
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Pressable } from "@/components/motion/Pressable";
 import { Skeleton } from "@/components/motion/Skeleton";
 import { useI18n } from "@/hooks/useI18n";
@@ -52,6 +53,28 @@ export function PriorityFilterBar({
 }) {
   const { t } = useI18n();
   const total = [...counts.values()].reduce((sum, value) => sum + value, 0);
+  const stripRef = useRef<HTMLDivElement>(null);
+  const [fade, setFade] = useState({ left: false, right: false });
+  const syncFade = useCallback(() => {
+    const strip = stripRef.current;
+    if (!strip) return;
+    const max = strip.scrollWidth - strip.clientWidth;
+    const left = strip.scrollLeft > 0;
+    const right = max > 1 && strip.scrollLeft < max - 1;
+    setFade((current) => (current.left === left && current.right === right ? current : { left, right }));
+  }, []);
+  // Content width changes with the counts; border-box ResizeObserver misses that.
+  useEffect(() => { syncFade(); });
+  useEffect(() => {
+    const strip = stripRef.current;
+    if (!strip) return;
+    strip.addEventListener("scroll", syncFade, { passive: true });
+    window.addEventListener("resize", syncFade);
+    return () => {
+      strip.removeEventListener("scroll", syncFade);
+      window.removeEventListener("resize", syncFade);
+    };
+  }, [syncFade]);
 
   return (
     <div
@@ -65,26 +88,33 @@ export function PriorityFilterBar({
         flexWrap: "nowrap",
       }}
     >
-      <div className={styles.strip} style={{ display: "flex", alignItems: "center", gap: 6 }}>
-        <Chip active={activeId === null} onClick={() => onActiveChange(null)}>
-          {t("projects.filter.all")} <Count loading={loading} value={total} active={activeId === null} />
-        </Chip>
+      <div
+        className={styles.stripWrap}
+        data-priority-fade={fade.left && fade.right ? "both" : fade.left ? "left" : fade.right ? "right" : "none"}
+      >
+        <div ref={stripRef} className={styles.strip} style={{ display: "flex", alignItems: "center", gap: 6 }}>
+          <Chip active={activeId === null} onClick={() => onActiveChange(null)}>
+            {t("projects.filter.all")} <Count loading={loading} value={total} active={activeId === null} />
+          </Chip>
 
-        {PRIORITY_IDS.map((id) => {
-          const priority = priorities.find((entry) => entry.id === id);
-          const count = counts.get(id) ?? 0;
-          /* A category with no projects is not rendered at all. That used to
-             change the row count — the defect this strip removes — and it no
-             longer can, because the strip is one line and scrolls. Reserving
-             a slot for it instead would trade the jump for a permanent gap. */
-          if (count === 0 && !loading) return null;
-          const def = priority ?? DEFAULT_PRIORITIES.find((entry) => entry.id === id);
-          return (
-            <Chip key={id} active={activeId === id} onClick={() => onActiveChange(id)}>
-              {def?.name ?? id} <Count loading={loading} value={count} active={activeId === id} />
-            </Chip>
-          );
-        })}
+          {PRIORITY_IDS.map((id) => {
+            const priority = priorities.find((entry) => entry.id === id);
+            const count = counts.get(id) ?? 0;
+            /* A category with no projects is not rendered at all. That used to
+               change the row count — the defect this strip removes — and it no
+               longer can, because the strip is one line and scrolls. Reserving
+               a slot for it instead would trade the jump for a permanent gap. */
+            if (count === 0 && !loading) return null;
+            const def = priority ?? DEFAULT_PRIORITIES.find((entry) => entry.id === id);
+            return (
+              <Chip key={id} active={activeId === id} onClick={() => onActiveChange(id)}>
+                {def?.name ?? id} <Count loading={loading} value={count} active={activeId === id} />
+              </Chip>
+            );
+          })}
+        </div>
+        <span aria-hidden="true" className={`${styles.stripFade} ${styles.stripFadeLeft}`} data-visible={fade.left ? "true" : "false"} />
+        <span aria-hidden="true" className={`${styles.stripFade} ${styles.stripFadeRight}`} data-visible={fade.right ? "true" : "false"} />
       </div>
     </div>
   );

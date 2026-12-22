@@ -291,6 +291,7 @@ export function ProjectsDashboard({
         isolation: "isolate",
         height: "100%",
         overflowY: "auto",
+        overflowX: "hidden",
         display: "flex",
         flexDirection: "column",
         background: "var(--bg)",

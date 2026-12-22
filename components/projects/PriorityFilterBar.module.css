@@ -19,9 +19,13 @@
  * here must use the shared --duration-* / --ease-* tokens (motion.test.mjs
  * checks that).
  */
-.strip {
+.stripWrap {
+  position: relative;
   flex: 1 1 auto;
   min-width: 0;
+}
+
+.strip {
   overflow-x: auto;
   overflow-y: hidden;
   flex-wrap: nowrap;
@@ -31,4 +35,29 @@
 
 .strip::-webkit-scrollbar {
   display: none;
+}
+
+.stripFade {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 18px;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity var(--duration-exit) linear;
+}
+
+.stripFade[data-visible="true"] {
+  opacity: 1;
+}
+
+.stripFadeLeft {
+  left: 0;
+  background: linear-gradient(to right, var(--bg), transparent);
+}
+
+.stripFadeRight {
+  right: 0;
+  background: linear-gradient(to left, var(--bg), transparent);
 }

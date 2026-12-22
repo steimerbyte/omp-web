@@ -41,7 +41,7 @@ export function ConfirmDialog({
     <Dialog open onOpenChange={(next) => { if (!next && !busy) onCancel(); }}>
       <DialogContent
         bare
-        layer={200}
+        layer={260}
         showCloseButton={false}
         role="alertdialog"
         aria-modal="true"

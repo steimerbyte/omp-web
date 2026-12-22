@@ -328,7 +328,7 @@ test("Ein `bare`-Fenster liegt ueber seinem eigenen Hintergrund und mittig", asy
       React.createElement(DialogContent, { bare: true, layer, "aria-label": "Probe" },
         React.createElement("p", null, "Panel")));
   }
-  for (const [layer, expected] of [[1000, "1000"], [undefined, "50"]]) {
+  for (const [layer, expected] of [[1000, "1000"], [undefined, "260"]]) {
     const { root } = await mount(React.createElement(Harness, { layer }));
     await settle();
 

@@ -1,0 +1,1406 @@
+bun test v1.4.5 (a7733435c) 2x PARALLEL
+
+hooks/useNewsletters.test.mjs:
+Failed to load the newsletters: 94 | 
+95 | async function requestJson<T>(url: string, init?: RequestInit): Promise<T> {
+96 |   const response = await fetch(url, init);
+97 |   if (!response.ok) {
+98 |     const body = await response.json().catch(() => ({})) as { error?: string; field?: string; token?: string };
+99 |     const error = new Error(body.error ?? `HTTP ${response.status}`) as NewsletterRequestError;
+                       ^
+error: HTTP 503
+ status: 503,
+
+      at requestJson (/home/steimerbyte/workspace/omp-web-steimerbyte/hooks/useNewsletters.ts:99:19)
+      at async <anonymous> (/home/steimerbyte/workspace/omp-web-steimerbyte/hooks/useNewsletters.ts:135:28)
+
+
+app/api/agent/cold-model-switch.test.mjs:
+[load-policy] 26 rules not loaded: this project is not trusted.
+[load-policy] 1 context file not loaded: this project is not trusted.
+[omp-web] session_start dispatched to extensions for session 01a29dcf-514f-7754-963a-e70843e60585
+
+lib/file-access.test.mjs:
+FIFO open returned 14 ms after the module loaded
+
+lib/i18n/format.test.mjs:
+[i18n] Missing translation: missing.key
+
+app/api/newsletters/[id]/run/route.test.mjs:
+[scheduled-tasks] the request failed: 130 |   assert.equal(typeof task.lastRunAt, "string");
+131 | });
+132 | 
+133 | test("a failing start is a 500 and records the error", async () => {
+134 |   runCalls = 0;
+135 |   runFailure = new Error("kein Modell");
+                     ^
+error: kein Modell
+      at <anonymous> (/home/steimerbyte/workspace/omp-web-steimerbyte/app/api/newsletters/[id]/run/route.test.mjs:135:16)
+      at run (node:async_hooks:144:29)
+      at <anonymous> (node:test:1445:26)
+      at executeTestNode (node:test:1448:45)
+      at <anonymous> (node:test:1591:20)
+
+
+app/api/scheduled-tasks/route.test.mjs:
+[scheduled-tasks] the request failed: 402 |   assert.equal(stored.nextRun, null);
+403 | });
+404 | 
+405 | test("a failing start is a 500 and records the error", async () => {
+406 |   runCalls = 0;
+407 |   runFailure = new Error("Model is not available in the enabled scope: buds-gateway/gibt-es-nicht");
+                     ^
+error: Model is not available in the enabled scope: buds-gateway/gibt-es-nicht
+      at <anonymous> (/home/steimerbyte/workspace/omp-web-steimerbyte/app/api/scheduled-tasks/route.test.mjs:407:16)
+      at run (node:async_hooks:144:29)
+      at <anonymous> (node:test:1445:26)
+      at executeTestNode (node:test:1448:45)
+      at <anonymous> (node:test:1591:20)
+
+[scheduler] task cde52ca2-b95b-49a5-a841-45015e7e5f03 of tick-fehler-23 failed to start: 419 |   }
+420 | });
+421 | 
+422 | test("a failing background start is recorded, not an unhandled rejection", async () => {
+423 |   runCalls = 0;
+424 |   runFailure = new Error("Model is not available in the enabled scope: buds-gateway/gibt-es-nicht");
+                     ^
+error: Model is not available in the enabled scope: buds-gateway/gibt-es-nicht
+      at <anonymous> (/home/steimerbyte/workspace/omp-web-steimerbyte/app/api/scheduled-tasks/route.test.mjs:424:16)
+      at run (node:async_hooks:144:29)
+      at <anonymous> (node:test:1445:26)
+      at executeTestNode (node:test:1448:45)
+      at <anonymous> (node:test:1591:20)
+
+
+app/api/sessions/runtime-route.test.mjs:
+ohne x-omp-user: 403 {"error":"Unknown user"}
+
+lib/rpc-manager.unit.test.mjs:
+[omp-web] session_start dispatched to extensions for session session-1
+[omp-web] session_start dispatched to extensions for session 01a29dd0-417a-72bc-acc7-de84d2548af5
+
+lib/scheduler-run-now.test.mjs:
+[scheduler] task 9bed2718-1436-4a5a-9294-27187093a385 of tick-4 failed to start: 208 | 
+209 |     // Der erste Start wirft, der zweite laeuft normal.
+210 |     let calls = 0;
+211 |     const flaky = async (sessionId, file, cwd, options) => {
+212 |       calls += 1;
+213 |       if (calls === 1) throw new Error("Model is not available in the enabled scope: buds-gateway/entfernt");
+                                   ^
+error: Model is not available in the enabled scope: buds-gateway/entfernt
+      at flaky (/home/steimerbyte/workspace/omp-web-steimerbyte/lib/scheduler-run-now.test.mjs:213:30)
+      at runTask (/home/steimerbyte/workspace/omp-web-steimerbyte/lib/scheduler.ts:300:44)
+      at runSchedulerTick (/home/steimerbyte/workspace/omp-web-steimerbyte/lib/scheduler.ts:393:15)
+      at <anonymous> (/home/steimerbyte/workspace/omp-web-steimerbyte/lib/scheduler-run-now.test.mjs:218:27)
+      at run (node:async_hooks:144:29)
+      at <anonymous> (node:test:1445:26)
+      at executeTestNode (node:test:1448:45)
+
+
+app/page.unit.test.mjs:
+Warning: KaTeX doesn't work in quirks mode. Make sure your website has a suitable doctype.
+
+bin/omp-web.unit.test.mjs:
+▲ Ready in 2s
+
+components/AppShell.mobile-topbar.test.mjs:
+Warning: KaTeX doesn't work in quirks mode. Make sure your website has a suitable doctype.
+Failed to load the calendar: 74 |  */
+75 | async function requestJson<T>(url: string, init?: RequestInit): Promise<T> {
+76 |   const response = await fetch(url, init);
+77 |   if (!response.ok) {
+78 |     const body = await response.json().catch(() => ({}) as { error?: string });
+79 |     throw new Error(body.error ?? `HTTP ${response.status}`);
+               ^
+error: HTTP 404
+      at requestJson (/home/steimerbyte/workspace/omp-web-steimerbyte/hooks/useCalendar.ts:79:11)
+      at async <anonymous> (/home/steimerbyte/workspace/omp-web-steimerbyte/hooks/useCalendar.ts:121:26)
+
+Failed to load the scheduled tasks: 86 | 
+87 | async function requestJson<T>(url: string, init?: RequestInit): Promise<T> {
+88 |   const response = await fetch(url, init);
+89 |   if (!response.ok) {
+90 |     const body = await response.json().catch(() => ({})) as { error?: string; field?: string; token?: string };
+91 |     const error = new Error(body.error ?? `HTTP ${response.status}`) as ScheduledTaskRequestError;
+                       ^
+error: HTTP 404
+ status: 404,
+
+      at requestJson (/home/steimerbyte/workspace/omp-web-steimerbyte/hooks/useScheduledTasks.ts:91:19)
+      at async <anonymous> (/home/steimerbyte/workspace/omp-web-steimerbyte/hooks/useScheduledTasks.ts:117:26)
+
+Failed to load the scheduled task settings: 31 | 
+32 | async function request<T>(url: string, init?: RequestInit): Promise<T> {
+33 |   const response = await fetch(url, init);
+34 |   if (!response.ok) {
+35 |     const body = await response.json().catch(() => ({})) as SettingsResponse;
+36 |     throw new Error(body.error ?? `HTTP ${response.status}`);
+               ^
+error: HTTP 404
+      at request (/home/steimerbyte/workspace/omp-web-steimerbyte/hooks/useScheduledSettings.ts:36:11)
+      at async <anonymous> (/home/steimerbyte/workspace/omp-web-steimerbyte/hooks/useScheduledSettings.ts:52:26)
+
+Failed to load the scheduled task settings: 31 | 
+32 | async function request<T>(url: string, init?: RequestInit): Promise<T> {
+33 |   const response = await fetch(url, init);
+34 |   if (!response.ok) {
+35 |     const body = await response.json().catch(() => ({})) as SettingsResponse;
+36 |     throw new Error(body.error ?? `HTTP ${response.status}`);
+               ^
+error: HTTP 404
+      at request (/home/steimerbyte/workspace/omp-web-steimerbyte/hooks/useScheduledSettings.ts:36:11)
+      at async <anonymous> (/home/steimerbyte/workspace/omp-web-steimerbyte/hooks/useScheduledSettings.ts:52:26)
+
+Failed to load the newsletters: 94 | 
+95 | async function requestJson<T>(url: string, init?: RequestInit): Promise<T> {
+96 |   const response = await fetch(url, init);
+97 |   if (!response.ok) {
+98 |     const body = await response.json().catch(() => ({})) as { error?: string; field?: string; token?: string };
+99 |     const error = new Error(body.error ?? `HTTP ${response.status}`) as NewsletterRequestError;
+                       ^
+error: HTTP 404
+ status: 404,
+
+      at requestJson (/home/steimerbyte/workspace/omp-web-steimerbyte/hooks/useNewsletters.ts:99:19)
+      at async <anonymous> (/home/steimerbyte/workspace/omp-web-steimerbyte/hooks/useNewsletters.ts:135:28)
+
+
+components/AppShell.projects-view.test.mjs:
+Warning: KaTeX doesn't work in quirks mode. Make sure your website has a suitable doctype.
+Failed to load project trust: 1508 |     fetch(`/api/project-trust?cwd=${encodeURIComponent(projectTrustCwd)}`, {
+1509 |       signal: controller.signal,
+1510 |     })
+1511 |       .then(async (response) => {
+1512 |         const data = await response.json() as ProjectTrustStatus & { error?: string };
+1513 |         if (!response.ok || data.error) throw new Error(data.error ?? `HTTP ${response.status}`);
+                                                     ^
+error: HTTP 404
+      at <anonymous> (/home/steimerbyte/workspace/omp-web-steimerbyte/components/AppShell.tsx:1513:47)
+
+
+components/AppShell.sidebar-mode.test.mjs:
+Warning: KaTeX doesn't work in quirks mode. Make sure your website has a suitable doctype.
+
+lib/session-search.test.mjs:
+Fixture-Scan (1005 Nachrichten in 5 Sessions): 39.3 ms
+
+components/AppShell.sidebar-mode.test.mjs:
+Updating a style property during rerender (flex) when a conflicting property is set (flexShrink) can lead to styling bugs. To avoid this, don't mix shorthand and non-shorthand properties for the same value; instead, replace the shorthand with separate values.
+
+components/AppShell.unit.test.mjs:
+Warning: KaTeX doesn't work in quirks mode. Make sure your website has a suitable doctype.
+Failed to load project trust: 1508 |     fetch(`/api/project-trust?cwd=${encodeURIComponent(projectTrustCwd)}`, {
+1509 |       signal: controller.signal,
+1510 |     })
+1511 |       .then(async (response) => {
+1512 |         const data = await response.json() as ProjectTrustStatus & { error?: string };
+1513 |         if (!response.ok || data.error) throw new Error(data.error ?? `HTTP ${response.status}`);
+                                                     ^
+error: HTTP 404
+      at <anonymous> (/home/steimerbyte/workspace/omp-web-steimerbyte/components/AppShell.tsx:1513:47)
+
+Failed to load project trust: 1508 |     fetch(`/api/project-trust?cwd=${encodeURIComponent(projectTrustCwd)}`, {
+1509 |       signal: controller.signal,
+1510 |     })
+1511 |       .then(async (response) => {
+1512 |         const data = await response.json() as ProjectTrustStatus & { error?: string };
+1513 |         if (!response.ok || data.error) throw new Error(data.error ?? `HTTP ${response.status}`);
+                                                     ^
+error: HTTP 404
+      at <anonymous> (/home/steimerbyte/workspace/omp-web-steimerbyte/components/AppShell.tsx:1513:47)
+
+`NaN` is an invalid value for the `left` css style property.
+Failed to load project trust: 1508 |     fetch(`/api/project-trust?cwd=${encodeURIComponent(projectTrustCwd)}`, {
+1509 |       signal: controller.signal,
+1510 |     })
+1511 |       .then(async (response) => {
+1512 |         const data = await response.json() as ProjectTrustStatus & { error?: string };
+1513 |         if (!response.ok || data.error) throw new Error(data.error ?? `HTTP ${response.status}`);
+                                                     ^
+error: HTTP 404
+      at <anonymous> (/home/steimerbyte/workspace/omp-web-steimerbyte/components/AppShell.tsx:1513:47)
+
+Failed to load project trust: 1508 |     fetch(`/api/project-trust?cwd=${encodeURIComponent(projectTrustCwd)}`, {
+1509 |       signal: controller.signal,
+1510 |     })
+1511 |       .then(async (response) => {
+1512 |         const data = await response.json() as ProjectTrustStatus & { error?: string };
+1513 |         if (!response.ok || data.error) throw new Error(data.error ?? `HTTP ${response.status}`);
+                                                     ^
+error: HTTP 404
+      at <anonymous> (/home/steimerbyte/workspace/omp-web-steimerbyte/components/AppShell.tsx:1513:47)
+
+Failed to load project trust: 1508 |     fetch(`/api/project-trust?cwd=${encodeURIComponent(projectTrustCwd)}`, {
+1509 |       signal: controller.signal,
+1510 |     })
+1511 |       .then(async (response) => {
+1512 |         const data = await response.json() as ProjectTrustStatus & { error?: string };
+1513 |         if (!response.ok || data.error) throw new Error(data.error ?? `HTTP ${response.status}`);
+                                                     ^
+error: HTTP 404
+      at <anonymous> (/home/steimerbyte/workspace/omp-web-steimerbyte/components/AppShell.tsx:1513:47)
+
+Failed to load project trust: 1508 |     fetch(`/api/project-trust?cwd=${encodeURIComponent(projectTrustCwd)}`, {
+1509 |       signal: controller.signal,
+1510 |     })
+1511 |       .then(async (response) => {
+1512 |         const data = await response.json() as ProjectTrustStatus & { error?: string };
+1513 |         if (!response.ok || data.error) throw new Error(data.error ?? `HTTP ${response.status}`);
+                                                     ^
+error: HTTP 404
+      at <anonymous> (/home/steimerbyte/workspace/omp-web-steimerbyte/components/AppShell.tsx:1513:47)
+
+Failed to load project trust: 1508 |     fetch(`/api/project-trust?cwd=${encodeURIComponent(projectTrustCwd)}`, {
+1509 |       signal: controller.signal,
+1510 |     })
+1511 |       .then(async (response) => {
+1512 |         const data = await response.json() as ProjectTrustStatus & { error?: string };
+1513 |         if (!response.ok || data.error) throw new Error(data.error ?? `HTTP ${response.status}`);
+                                                     ^
+error: HTTP 404
+      at <anonymous> (/home/steimerbyte/workspace/omp-web-steimerbyte/components/AppShell.tsx:1513:47)
+
+Failed to load project trust: 1508 |     fetch(`/api/project-trust?cwd=${encodeURIComponent(projectTrustCwd)}`, {
+1509 |       signal: controller.signal,
+1510 |     })
+1511 |       .then(async (response) => {
+1512 |         const data = await response.json() as ProjectTrustStatus & { error?: string };
+1513 |         if (!response.ok || data.error) throw new Error(data.error ?? `HTTP ${response.status}`);
+                                                     ^
+error: HTTP 404
+      at <anonymous> (/home/steimerbyte/workspace/omp-web-steimerbyte/components/AppShell.tsx:1513:47)
+
+Failed to load the scheduled task settings: 31 | 
+32 | async function request<T>(url: string, init?: RequestInit): Promise<T> {
+33 |   const response = await fetch(url, init);
+34 |   if (!response.ok) {
+35 |     const body = await response.json().catch(() => ({})) as SettingsResponse;
+36 |     throw new Error(body.error ?? `HTTP ${response.status}`);
+               ^
+error: HTTP 404
+      at request (/home/steimerbyte/workspace/omp-web-steimerbyte/hooks/useScheduledSettings.ts:36:11)
+      at async <anonymous> (/home/steimerbyte/workspace/omp-web-steimerbyte/hooks/useScheduledSettings.ts:52:26)
+
+Failed to load the newsletters: 94 | 
+95 | async function requestJson<T>(url: string, init?: RequestInit): Promise<T> {
+96 |   const response = await fetch(url, init);
+97 |   if (!response.ok) {
+98 |     const body = await response.json().catch(() => ({})) as { error?: string; field?: string; token?: string };
+99 |     const error = new Error(body.error ?? `HTTP ${response.status}`) as NewsletterRequestError;
+                       ^
+error: HTTP 404
+ status: 404,
+
+      at requestJson (/home/steimerbyte/workspace/omp-web-steimerbyte/hooks/useNewsletters.ts:99:19)
+      at async <anonymous> (/home/steimerbyte/workspace/omp-web-steimerbyte/hooks/useNewsletters.ts:135:28)
+
+Failed to load project trust: 1508 |     fetch(`/api/project-trust?cwd=${encodeURIComponent(projectTrustCwd)}`, {
+1509 |       signal: controller.signal,
+1510 |     })
+1511 |       .then(async (response) => {
+1512 |         const data = await response.json() as ProjectTrustStatus & { error?: string };
+1513 |         if (!response.ok || data.error) throw new Error(data.error ?? `HTTP ${response.status}`);
+                                                     ^
+error: HTTP 404
+      at <anonymous> (/home/steimerbyte/workspace/omp-web-steimerbyte/components/AppShell.tsx:1513:47)
+
+Failed to load project trust: 1508 |     fetch(`/api/project-trust?cwd=${encodeURIComponent(projectTrustCwd)}`, {
+1509 |       signal: controller.signal,
+1510 |     })
+1511 |       .then(async (response) => {
+1512 |         const data = await response.json() as ProjectTrustStatus & { error?: string };
+1513 |         if (!response.ok || data.error) throw new Error(data.error ?? `HTTP ${response.status}`);
+                                                     ^
+error: HTTP 404
+      at <anonymous> (/home/steimerbyte/workspace/omp-web-steimerbyte/components/AppShell.tsx:1513:47)
+
+
+components/ChatInput.enter-gesture.test.mjs:
+`NaN` is an invalid value for the `maxHeight` css style property.
+
+components/ChatWindow.unit.test.mjs:
+Warning: KaTeX doesn't work in quirks mode. Make sure your website has a suitable doctype.
+
+components/DirectoryPicker.unit.test.mjs:
+An update to DirectoryPicker inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to DirectoryPicker inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to DirectoryPicker inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to DirectoryPicker inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to DirectoryPicker inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to DirectoryPicker inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+lib/tenant-worker-config.test.mjs:
+[tenant-boundary] alice: /tmp/omp-tenant-providers-yGsXl2/alice/.omp/agent/models.yml could not be parsed (Failed to load config file models, Unexpected error: YAML Parse error: Unexpected token); this worker starts with no provider from that file.
+
+components/FileContextMenu.unit.test.mjs:
+`NaN` is an invalid value for the `left` css style property.
+
+components/FileExplorer.archive-download.test.mjs:
+Warning: KaTeX doesn't work in quirks mode. Make sure your website has a suitable doctype.
+`NaN` is an invalid value for the `height` css style property.
+
+components/FileExplorer.crumbs.test.mjs:
+Warning: KaTeX doesn't work in quirks mode. Make sure your website has a suitable doctype.
+`NaN` is an invalid value for the `height` css style property.
+
+components/FileExplorer.dialogs.test.mjs:
+Warning: KaTeX doesn't work in quirks mode. Make sure your website has a suitable doctype.
+`NaN` is an invalid value for the `height` css style property.
+
+components/FileExplorer.empty-list.test.mjs:
+Warning: KaTeX doesn't work in quirks mode. Make sure your website has a suitable doctype.
+`NaN` is an invalid value for the `height` css style property.
+
+components/FileExplorer.explorer-tab-order.test.mjs:
+Warning: KaTeX doesn't work in quirks mode. Make sure your website has a suitable doctype.
+`NaN` is an invalid value for the `height` css style property.
+
+components/FileExplorer.unit.test.mjs:
+Warning: KaTeX doesn't work in quirks mode. Make sure your website has a suitable doctype.
+`NaN` is an invalid value for the `height` css style property.
+
+components/FileViewer.unit.test.mjs:
+Warning: KaTeX doesn't work in quirks mode. Make sure your website has a suitable doctype.
+
+lib/tenant-worker.test.mjs:
+[tenant-boundary] grant-probe names provider "brave", which OMP_WEB_TENANT_PROVIDER_GRANT does not grant. No operator key is injected for it; the tenant's own models.yml apiKey (if any) is used.
+
+components/FileViewer.unit.test.mjs:
+An empty string ("") was passed to the src attribute. This may cause the browser to download the whole page again over the network. To fix this, either do not render the element at all or pass null to src instead of an empty string.
+
+components/MarkdownBody.unit.test.mjs:
+Warning: KaTeX doesn't work in quirks mode. Make sure your website has a suitable doctype.
+
+components/MermaidBlock.test.mjs:
+[i18n] Missing translation: i18n.previewAfterStreaming
+
+lib/tenant-worker.test.mjs:
+[tenant-boundary] grant-probe-2 names provider "brave", which OMP_WEB_TENANT_PROVIDER_GRANT does not grant. No operator key is injected for it; the tenant's own models.yml apiKey (if any) is used.
+
+components/MessageView.tools.test.mjs:
+Warning: KaTeX doesn't work in quirks mode. Make sure your website has a suitable doctype.
+
+components/MessageView.unit.test.mjs:
+Warning: KaTeX doesn't work in quirks mode. Make sure your website has a suitable doctype.
+
+components/NewsletterView.unit.test.mjs:
+Failed to load the newsletters: 94 | 
+95 | async function requestJson<T>(url: string, init?: RequestInit): Promise<T> {
+96 |   const response = await fetch(url, init);
+97 |   if (!response.ok) {
+98 |     const body = await response.json().catch(() => ({})) as { error?: string; field?: string; token?: string };
+99 |     const error = new Error(body.error ?? `HTTP ${response.status}`) as NewsletterRequestError;
+                       ^
+error: boom
+ status: 503,
+
+      at requestJson (/home/steimerbyte/workspace/omp-web-steimerbyte/hooks/useNewsletters.ts:99:19)
+      at async <anonymous> (/home/steimerbyte/workspace/omp-web-steimerbyte/hooks/useNewsletters.ts:135:28)
+
+Failed to load the newsletters: 94 | 
+95 | async function requestJson<T>(url: string, init?: RequestInit): Promise<T> {
+96 |   const response = await fetch(url, init);
+97 |   if (!response.ok) {
+98 |     const body = await response.json().catch(() => ({})) as { error?: string; field?: string; token?: string };
+99 |     const error = new Error(body.error ?? `HTTP ${response.status}`) as NewsletterRequestError;
+                       ^
+error: boom
+ status: 503,
+
+      at requestJson (/home/steimerbyte/workspace/omp-web-steimerbyte/hooks/useNewsletters.ts:99:19)
+      at async <anonymous> (/home/steimerbyte/workspace/omp-web-steimerbyte/hooks/useNewsletters.ts:135:28)
+
+
+components/OmpUpdateIndicator.unit.test.mjs:
+Warning: KaTeX doesn't work in quirks mode. Make sure your website has a suitable doctype.
+
+components/ScheduledTasksSettings.unit.test.mjs:
+Failed to load the scheduled task settings: 31 | 
+32 | async function request<T>(url: string, init?: RequestInit): Promise<T> {
+33 |   const response = await fetch(url, init);
+34 |   if (!response.ok) {
+35 |     const body = await response.json().catch(() => ({})) as SettingsResponse;
+36 |     throw new Error(body.error ?? `HTTP ${response.status}`);
+               ^
+error: settings unavailable
+      at request (/home/steimerbyte/workspace/omp-web-steimerbyte/hooks/useScheduledSettings.ts:36:11)
+      at async <anonymous> (/home/steimerbyte/workspace/omp-web-steimerbyte/hooks/useScheduledSettings.ts:52:26)
+
+
+components/ScheduledTasksView.models.test.mjs:
+An update to Root inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to Presence inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to Presence inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(DialogOverlayImpl) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(FocusScope) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to Presence inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to Presence inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(DismissableLayer) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to Dialog inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to Dialog inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to Root inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to Presence inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to Presence inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(DialogOverlayImpl) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(FocusScope) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to Presence inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to Presence inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(DismissableLayer) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to Dialog inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to Dialog inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to Root inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to Presence inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to Presence inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(DialogOverlayImpl) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(FocusScope) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to Presence inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to Presence inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(DismissableLayer) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to Dialog inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to Dialog inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to Root inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to Root inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to Root inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+lib/tenant-worker.test.mjs:
+[tenant-idle] pid before traffic: 61964, after 10 s of traffic: 61964
+
+components/ScheduledTasksView.unit.test.mjs:
+Failed to load the scheduled tasks: 86 | 
+87 | async function requestJson<T>(url: string, init?: RequestInit): Promise<T> {
+88 |   const response = await fetch(url, init);
+89 |   if (!response.ok) {
+90 |     const body = await response.json().catch(() => ({})) as { error?: string; field?: string; token?: string };
+91 |     const error = new Error(body.error ?? `HTTP ${response.status}`) as ScheduledTaskRequestError;
+                       ^
+error: file unreadable
+ status: 500,
+
+      at requestJson (/home/steimerbyte/workspace/omp-web-steimerbyte/hooks/useScheduledTasks.ts:91:19)
+      at async <anonymous> (/home/steimerbyte/workspace/omp-web-steimerbyte/hooks/useScheduledTasks.ts:117:26)
+
+Failed to load the scheduled tasks: 86 | 
+87 | async function requestJson<T>(url: string, init?: RequestInit): Promise<T> {
+88 |   const response = await fetch(url, init);
+89 |   if (!response.ok) {
+90 |     const body = await response.json().catch(() => ({})) as { error?: string; field?: string; token?: string };
+91 |     const error = new Error(body.error ?? `HTTP ${response.status}`) as ScheduledTaskRequestError;
+                       ^
+error: file unreadable
+ status: 500,
+
+      at requestJson (/home/steimerbyte/workspace/omp-web-steimerbyte/hooks/useScheduledTasks.ts:91:19)
+      at async <anonymous> (/home/steimerbyte/workspace/omp-web-steimerbyte/hooks/useScheduledTasks.ts:117:26)
+
+
+components/SessionSidebar.palette.test.mjs:
+Warning: KaTeX doesn't work in quirks mode. Make sure your website has a suitable doctype.
+An update to SessionSidebar inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to SessionSidebar inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to SessionSidebar inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to SessionSidebar inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to SessionSidebar inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to SessionSidebar inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to SessionSidebar inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to SessionSidebar inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to SessionSidebar inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+components/SessionSidebar.split.test.mjs:
+Warning: KaTeX doesn't work in quirks mode. Make sure your website has a suitable doctype.
+
+components/SessionSidebar.tabs.test.mjs:
+Warning: KaTeX doesn't work in quirks mode. Make sure your website has a suitable doctype.
+
+components/SessionSidebar.unit.test.mjs:
+Warning: KaTeX doesn't work in quirks mode. Make sure your website has a suitable doctype.
+
+components/ui/tooltip.unit.test.mjs:
+`NaN` is an invalid value for the `left` css style property.
+
+hooks/model-switch.test.mjs:
+Failed to switch model:  96 |       error?: string;
+ 97 |       code?: string;
+ 98 |       accepted?: boolean;
+ 99 |     };
+100 |     if (!res.ok || body.error) {
+101 |       throw new AgentCommandError(
+                  ^
+AgentCommandError: No API key for buds-gateway/qwen3.8-27b
+   status: 500,
+     code: undefined,
+ accepted: undefined,
+
+      at sendAgentCommand (/home/steimerbyte/workspace/omp-web-steimerbyte/lib/agent-client.ts:101:13)
+      at async <anonymous> (/home/steimerbyte/workspace/omp-web-steimerbyte/hooks/useAgentSession.ts:1744:30)
+
+Failed to switch model: DOMException {
+  code: 20,
+  name: "AbortError",
+  message: "The operation was aborted.",
+  INDEX_SIZE_ERR: 1,
+  DOMSTRING_SIZE_ERR: 2,
+  HIERARCHY_REQUEST_ERR: 3,
+  WRONG_DOCUMENT_ERR: 4,
+  INVALID_CHARACTER_ERR: 5,
+  NO_DATA_ALLOWED_ERR: 6,
+  NO_MODIFICATION_ALLOWED_ERR: 7,
+  NOT_FOUND_ERR: 8,
+  NOT_SUPPORTED_ERR: 9,
+  INUSE_ATTRIBUTE_ERR: 10,
+  INVALID_STATE_ERR: 11,
+  SYNTAX_ERR: 12,
+  INVALID_MODIFICATION_ERR: 13,
+  NAMESPACE_ERR: 14,
+  INVALID_ACCESS_ERR: 15,
+  VALIDATION_ERR: 16,
+  TYPE_MISMATCH_ERR: 17,
+  SECURITY_ERR: 18,
+  NETWORK_ERR: 19,
+  ABORT_ERR: 20,
+  URL_MISMATCH_ERR: 21,
+  QUOTA_EXCEEDED_ERR: 22,
+  TIMEOUT_ERR: 23,
+  INVALID_NODE_TYPE_ERR: 24,
+  DATA_CLONE_ERR: 25,
+  toString: [Function: toString],
+}
+
+hooks/useAgentSession.flow.test.mjs:
+Failed to send message: 817 |     if (result.status === "connected" || result.source.readyState === EventSource.OPEN) return;
+818 |     if (eventSourceRef.current === result.source) eventSourceRef.current = null;
+819 |     if (eventSourceSessionIdRef.current === sid) eventSourceSessionIdRef.current = null;
+820 |     if (eventConnectionAttemptRef.current?.source === result.source) eventConnectionAttemptRef.current = null;
+821 |     result.source.close();
+822 |     throw new EventStreamConnectionError(result.status);
+                ^
+EventStreamConnectionError: Failed to connect to the agent event stream. Please try again.
+ status: "closed",
+
+      at <anonymous> (/home/steimerbyte/workspace/omp-web-steimerbyte/hooks/useAgentSession.ts:822:11)
+      at async <anonymous> (/home/steimerbyte/workspace/omp-web-steimerbyte/hooks/useAgentSession.ts:1558:15)
+      at async <anonymous> (/home/steimerbyte/workspace/omp-web-steimerbyte/hooks/useAgentSession.flow.test.mjs:201:42)
+
+Failed to send message: 817 |     if (result.status === "connected" || result.source.readyState === EventSource.OPEN) return;
+818 |     if (eventSourceRef.current === result.source) eventSourceRef.current = null;
+819 |     if (eventSourceSessionIdRef.current === sid) eventSourceSessionIdRef.current = null;
+820 |     if (eventConnectionAttemptRef.current?.source === result.source) eventConnectionAttemptRef.current = null;
+821 |     result.source.close();
+822 |     throw new EventStreamConnectionError(result.status);
+                ^
+EventStreamConnectionError: Timed out connecting to the agent event stream. Please try again.
+ status: "timeout",
+
+      at <anonymous> (/home/steimerbyte/workspace/omp-web-steimerbyte/hooks/useAgentSession.ts:822:11)
+      at async <anonymous> (/home/steimerbyte/workspace/omp-web-steimerbyte/hooks/useAgentSession.ts:1558:15)
+      at async <anonymous> (/home/steimerbyte/workspace/omp-web-steimerbyte/hooks/useAgentSession.flow.test.mjs:218:42)
+
+
+components/TerminalViewer.unit.test.mjs:
+[terminal] input POST failed; later keystrokes are still sent warn: network down
+      at <anonymous> (/home/steimerbyte/workspace/omp-web-steimerbyte/components/TerminalViewer.unit.test.mjs:372:11)
+      at <anonymous> (/home/steimerbyte/workspace/omp-web-steimerbyte/components/TerminalViewer.tsx:192:34)
+
+
+components/animationModeGating.test.mjs:
+Warning: KaTeX doesn't work in quirks mode. Make sure your website has a suitable doctype.
+An update to SubagentStatusGlyph inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+components/SkillsManagerView.test.mjs:
+An update to Root inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+components/animationModeGating.test.mjs:
+An update to SubagentStatusGlyph inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to SubagentStatusGlyph inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+`NaN` is an invalid value for the `left` css style property.
+An update to SubagentStatusGlyph inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to SubagentStatusGlyph inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to TerminalDropdown inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(Enter) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+components/StatsView.test.mjs:
+Warning: KaTeX doesn't work in quirks mode. Make sure your website has a suitable doctype.
+
+components/SubagentPanel.unit.test.mjs:
+Warning: KaTeX doesn't work in quirks mode. Make sure your website has a suitable doctype.
+
+components/animationModeGating.test.mjs:
+An update to SubagentStatusGlyph inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to SubagentStatusGlyph inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to TerminalDropdown inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(Enter) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to TerminalDropdown inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(Enter) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to SubagentStatusGlyph inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to SubagentStatusGlyph inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to TerminalDropdown inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(Enter) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to TerminalDropdown inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(Enter) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+components/TerminalDropdown.busy.test.mjs:
+`NaN` is an invalid value for the `left` css style property.
+
+components/animationModeGating.test.mjs:
+An update to SubagentStatusGlyph inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to SubagentStatusGlyph inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to TerminalDropdown inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(Enter) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to TerminalDropdown inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(Enter) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to SubagentStatusGlyph inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to SubagentStatusGlyph inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to TerminalDropdown inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(Enter) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to TerminalDropdown inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ForwardRef(Enter) inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to ConsoleOutputPreview inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+ 3718 pass
+ 3 skip
+ 0 fail
+ 283 expect() calls
+Ran 3721 tests across 435 files. [186.22s]
+
+Test-Gate: 388 Quelldateien, 368 erreichbar, 20 Debt
+Funktionen: 4961/5519 ausgeführt (89.9%), 558 ohne Test
+  ~ besser: components/AppShell.tsx (85 -> 70)
+  ~ besser: components/BranchNavigator.tsx (8 -> 6)
+  ~ besser: components/ChatInput.tsx (74 -> 48)
+  ~ besser: components/FileExplorer.tsx (85 -> 55)
+  ~ besser: components/MessageView.tsx (21 -> 13)
+  ~ besser: components/ModelsConfig.tsx (18 -> 14)
+  ~ besser: components/SessionSidebar.tsx (54 -> 43)
+  ~ besser: components/TurnWrittenFiles.tsx (3 -> 1)
+  ~ besser: lib/rpc-manager.ts (53 -> 50)
+
+✗ 1 Gate-Verstoß/Verstöße:
+  - lib/system-resources.ts: 1 Funktion(en) ohne Test (1 -> 2)
