@@ -1,0 +1,359 @@
+{
+  "slug": "atelier-v2",
+  "tool": "verify.mjs",
+  "date": "2026-12-21",
+  "command": "flock /tmp/omp-global-build.lock -c 'taskset -c 0,1 node docs/design/2026-12-full-reset/concepts/atelier-v2/verify.mjs'",
+  "contract": "evidence/original-layout/layout-contract.json",
+  "summary": {
+    "pass": true,
+    "date": "2026-12-21",
+    "durationMs": 55843,
+    "scanStates": 40,
+    "contrastSamples": 402,
+    "contrastViolations": 0,
+    "contrastIndeterminate": 0,
+    "overflowOffscreen": 0,
+    "overflowScroll": 0,
+    "touchViolations": 0,
+    "touchExemptMd5": 2,
+    "externalRequests": 0,
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "imagesChecked": 2,
+    "focusStops": 42,
+    "focusFailures": 0,
+    "motionMaxSeconds": 0.00001,
+    "motionTests": 3,
+    "overlayCases": 13,
+    "overlayFailures": 0,
+    "smokeCases": 5,
+    "smokeFailures": 0,
+    "parityMatched": 143,
+    "parityExpected": 143,
+    "parityFailures": 0,
+    "geometryPass": true,
+    "staticScanPass": true,
+    "manifestPass": true
+  },
+  "checks": {
+    "staticScan": {
+      "pass": true,
+      "files": [
+        "index.html",
+        "styles.css",
+        "app.js",
+        "fonts.css",
+        "render.mjs",
+        "verify.mjs"
+      ],
+      "violations": [],
+      "externalUrlMatches": [],
+      "mdDocumented": [
+        "MD1",
+        "MD2",
+        "MD3",
+        "MD4",
+        "MD5",
+        "MD6",
+        "MD7",
+        "MD8",
+        "MD9"
+      ]
+    },
+    "manifest": {
+      "pass": true,
+      "pngFiles": 79,
+      "screenshots": 79,
+      "fileEntries": 14,
+      "violations": []
+    },
+    "contrast": {
+      "pass": true,
+      "states": 40,
+      "sampleCount": 402,
+      "violationCount": 0,
+      "indeterminateCount": 0,
+      "violations": [],
+      "indeterminate": []
+    },
+    "overflow": {
+      "pass": true,
+      "offscreenCount": 0,
+      "scroll": [],
+      "offscreen": []
+    },
+    "touch": {
+      "pass": true,
+      "violationCount": 0,
+      "exemptCalEventsAndCheckboxLabels": 2,
+      "violations": []
+    },
+    "isolation": {
+      "pass": true,
+      "externalRequests": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "imagesChecked": 2
+    },
+    "focus": {
+      "pass": true,
+      "stops": 42,
+      "failures": []
+    },
+    "motion": {
+      "pass": true,
+      "tests": 3,
+      "maxSeconds": 0.00001,
+      "failures": [],
+      "defaultMaxSeconds": 0.18
+    },
+    "overlays": {
+      "pass": true,
+      "cases": [
+        "settings-boot-inert-focus-loop-esc",
+        "settings-3cols-themes-provider-hidden-close",
+        "event-dialog-calnew-esc-focus-restore",
+        "event-dialog-caladd-esc-focus-restore",
+        "lightbox-img-esc-focus-restore",
+        "quick-search-inert-loop-esc-restore",
+        "mobile-nav-grid-inert-loop-closebtn-esc",
+        "mobile-nav-grid-navigate-calendar",
+        "mobile-drawer-inert-loop-esc-restore",
+        "mobile-drawer-files-open-file",
+        "mobile-day-sheet-inert-loop-esc",
+        "task-dialog-open-esc-focus-restore",
+        "kebab-popover-esc-restore"
+      ],
+      "details": []
+    },
+    "smoke": {
+      "pass": true,
+      "cases": [
+        "calendar-month-42-6weeks-7cols-mo-so-add-hover",
+        "event-create-validate-overflow-daysheet-edit-delete",
+        "projects-filterbar-search-cards",
+        "scheduled-action-row-toggle-run",
+        "chat-send-message"
+      ],
+      "details": []
+    },
+    "geometry": {
+      "pass": true,
+      "checks": [
+        {
+          "name": "desktop chat geometry",
+          "rail": {
+            "x": 0,
+            "y": 0,
+            "w": 72,
+            "h": 900
+          },
+          "sidebar": {
+            "x": 72,
+            "y": 0,
+            "w": 320,
+            "h": 900
+          },
+          "topbar": {
+            "x": 392,
+            "y": 0,
+            "w": 1048,
+            "h": 48
+          },
+          "transcript": {
+            "x": 536,
+            "y": -329,
+            "w": 760,
+            "h": 1049
+          },
+          "pass": true
+        },
+        {
+          "name": "desktop explorer 473+575",
+          "main": {
+            "x": 392,
+            "w": 473,
+            "h": 852
+          },
+          "filePane": {
+            "x": 865,
+            "w": 575,
+            "h": 852
+          },
+          "topbar": {
+            "x": 392,
+            "w": 1048,
+            "h": 48
+          },
+          "pass": true
+        },
+        {
+          "name": "settings modal 1180x855 3 cols 21 tabs",
+          "w": 1180,
+          "h": 855,
+          "tabs": 21,
+          "cols": 3,
+          "provVisible": true,
+          "pass": true
+        },
+        {
+          "name": "mobile topbar 89px, rail compact, sidebar hidden",
+          "topbarH": 89,
+          "sw": 390,
+          "vw": 390,
+          "railW": 0,
+          "sidebarVis": "hidden",
+          "pass": true
+        }
+      ],
+      "violations": []
+    },
+    "parity": {
+      "expected": 143,
+      "matched": 143,
+      "perScreen": {
+        "chat-session": {
+          "status": "pass",
+          "expected": 23,
+          "matched": 23,
+          "missing": [],
+          "orderPass": true,
+          "orderProblems": []
+        },
+        "chat-empty": {
+          "status": "pass",
+          "expected": 13,
+          "matched": 13,
+          "missing": [],
+          "orderPass": true,
+          "orderProblems": []
+        },
+        "explorer-file-open": {
+          "status": "pass",
+          "expected": 18,
+          "matched": 18,
+          "missing": [],
+          "orderPass": true,
+          "orderProblems": []
+        },
+        "calendar-month": {
+          "status": "pass",
+          "expected": 10,
+          "matched": 10,
+          "missing": [],
+          "orderPass": true,
+          "orderProblems": []
+        },
+        "calendar-week": {
+          "status": "pass",
+          "expected": 9,
+          "matched": 9,
+          "missing": [],
+          "orderPass": true,
+          "orderProblems": []
+        },
+        "calendar-day": {
+          "status": "pass",
+          "expected": 9,
+          "matched": 9,
+          "missing": [],
+          "orderPass": true,
+          "orderProblems": []
+        },
+        "calendar-day-sheet": {
+          "status": "pass",
+          "expected": 2,
+          "matched": 2,
+          "missing": [],
+          "orderPass": true,
+          "orderProblems": []
+        },
+        "calendar-event-dialog": {
+          "status": "pass",
+          "expected": 4,
+          "matched": 4,
+          "missing": [],
+          "orderPass": true,
+          "orderProblems": []
+        },
+        "scheduled": {
+          "status": "pass",
+          "expected": 5,
+          "matched": 5,
+          "missing": [],
+          "orderPass": true,
+          "orderProblems": []
+        },
+        "projects": {
+          "status": "pass",
+          "expected": 6,
+          "matched": 6,
+          "missing": [],
+          "orderPass": true,
+          "orderProblems": []
+        },
+        "skills": {
+          "status": "n/a (contract: [screenshot])"
+        },
+        "newsletter": {
+          "status": "pass",
+          "expected": 2,
+          "matched": 2,
+          "missing": [],
+          "orderPass": true,
+          "orderProblems": []
+        },
+        "stats": {
+          "status": "n/a (contract: [screenshot])"
+        },
+        "settings-models": {
+          "status": "pass",
+          "expected": 14,
+          "matched": 14,
+          "missing": [],
+          "orderPass": true,
+          "orderProblems": []
+        },
+        "settings-themes": {
+          "status": "pass",
+          "expected": 14,
+          "matched": 14,
+          "missing": [],
+          "orderPass": true,
+          "orderProblems": []
+        },
+        "login": {
+          "status": "pass",
+          "expected": 3,
+          "matched": 3,
+          "missing": [],
+          "orderPass": true,
+          "orderProblems": []
+        },
+        "recover": {
+          "status": "n/a (contract: null)"
+        },
+        "mobile-nav-grid": {
+          "status": "pass",
+          "expected": 9,
+          "matched": 9,
+          "missing": [],
+          "orderPass": true,
+          "orderProblems": []
+        },
+        "sidebar-drawer": {
+          "status": "pass",
+          "expected": 2,
+          "matched": 2,
+          "missing": [],
+          "orderPass": true,
+          "orderProblems": []
+        }
+      },
+      "failures": [],
+      "pass": true,
+      "contractNote": "layout-contract.json nennt 'KW 52 · 21 Termine'; evidence/ist/measurements.json und Demodaten zeigen 10 Events → Atelier v2 zählt dynamisch (10 Termine).",
+      "date": "2026-12-21"
+    }
+  }
+}

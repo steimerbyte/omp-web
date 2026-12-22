@@ -1,0 +1,925 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>omp-web · Mosaik – Click-Dummy</title>
+<meta name="description" content="Mosaik: Modular Bento Cards / Widget Workspace für omp-web. Offline-fähiger Click-Dummy.">
+<script>
+  /* Theme vor dem ersten Paint setzen (kein Dark-Flash, keine Start-Transition). */
+  try { const t = new URLSearchParams(location.search).get('theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (_) {}
+</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-screen="chat">
+
+<svg class="sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="ic-chat" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M5 4h14a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3h-5.6l-4.9 3.5A1.2 1.2 0 0 1 6.5 20.5V18H5a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zm3.2 5.2a1.1 1.1 0 1 0 0 2.2h7.6a1.1 1.1 0 1 0 0-2.2H8.2zm0 3.8a1.1 1.1 0 1 0 0 2.2h4.6a1.1 1.1 0 1 0 0-2.2H8.2z"/></symbol>
+  <symbol id="ic-grid" viewBox="0 0 24 24"><path d="M5 3h3.6A2 2 0 0 1 10.6 5v3.6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm10.4 0H19a2 2 0 0 1 2 2v3.6a2 2 0 0 1-2 2h-3.6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM5 13.4h3.6a2 2 0 0 1 2 2V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3.6a2 2 0 0 1 2-2zm10.4 0H19a2 2 0 0 1 2 2V19a2 2 0 0 1-2 2h-3.6a2 2 0 0 1-2-2v-3.6a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="ic-calendar" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M7 2a1 1 0 0 1 1 1v1h8V3a1 1 0 1 1 2 0v1h1a3 3 0 0 1 3 3v2H2V7a3 3 0 0 1 3-3h1V3a1 1 0 0 1 1-1zM2 11h20v8a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3v-8zm5 3a1 1 0 0 0 0 2h2a1 1 0 0 0 0-2H7zm4.5 0a1 1 0 0 0 0 2h2a1 1 0 0 0 0-2h-2zm4.5 0a1 1 0 0 0 0 2h2a1 1 0 0 0 0-2h-2z"/></symbol>
+  <symbol id="ic-sliders" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></g><circle cx="9" cy="6" r="2.7"/><circle cx="15" cy="12" r="2.7"/><circle cx="8" cy="18" r="2.7"/></symbol>
+  <symbol id="ic-search" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M10.5 3a7.5 7.5 0 1 0 4.55 13.46l4.24 4.25a1.5 1.5 0 0 0 2.12-2.12l-4.25-4.24A7.5 7.5 0 0 0 10.5 3zm0 3a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9z"/></symbol>
+  <symbol id="ic-moon" viewBox="0 0 24 24"><path d="M20.2 14.6A8.5 8.5 0 0 1 9.4 3.8a1 1 0 0 0-1.34-1.2A10.5 10.5 0 1 0 21.4 16a1 1 0 0 0-1.2-1.4z"/></symbol>
+  <symbol id="ic-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.55 1.55M17.15 17.15l1.55 1.55M18.7 5.3l-1.55 1.55M6.85 17.15L5.3 18.7"/></g></symbol>
+  <symbol id="ic-folder" viewBox="0 0 24 24"><path d="M3 6.5A3 3 0 0 1 6 3.5h3.8c.8 0 1.56.32 2.12.88l1.2 1.2c.28.28.66.44 1.06.44H18a3 3 0 0 1 3 3V9.2H3V6.5z"/><path d="M3 10.4h18v7.1a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3v-7.1z"/></symbol>
+  <symbol id="ic-chevron-down" viewBox="0 0 24 24"><path d="M5.3 8.6a1.2 1.2 0 0 1 1.7 0L12 13.6l5-5a1.2 1.2 0 1 1 1.7 1.7l-5.85 5.85a1.2 1.2 0 0 1-1.7 0L5.3 10.3a1.2 1.2 0 0 1 0-1.7z"/></symbol>
+  <symbol id="ic-chevron-left" viewBox="0 0 24 24"><path d="M14.7 5.3a1.2 1.2 0 0 1 0 1.7L9.7 12l5 5a1.2 1.2 0 1 1-1.7 1.7l-5.85-5.85a1.2 1.2 0 0 1 0-1.7L13 5.3a1.2 1.2 0 0 1 1.7 0z"/></symbol>
+  <symbol id="ic-chevron-right" viewBox="0 0 24 24"><path d="M9.3 5.3a1.2 1.2 0 0 1 1.7 0l5.85 5.85a1.2 1.2 0 0 1 0 1.7L11 18.7a1.2 1.2 0 0 1-1.7-1.7l5-5-5-5a1.2 1.2 0 0 1 0-1.7z"/></symbol>
+  <symbol id="ic-plus" viewBox="0 0 24 24"><path d="M12 4a1.3 1.3 0 0 1 1.3 1.3v5.4h5.4a1.3 1.3 0 1 1 0 2.6h-5.4v5.4a1.3 1.3 0 1 1-2.6 0v-5.4H5.3a1.3 1.3 0 1 1 0-2.6h5.4V5.3A1.3 1.3 0 0 1 12 4z"/></symbol>
+  <symbol id="ic-close" viewBox="0 0 24 24"><path d="M6.2 4.8a1.2 1.2 0 0 1 1.7 0L12 8.9l4.1-4.1a1.2 1.2 0 1 1 1.7 1.7L13.7 10.6l4.1 4.1a1.2 1.2 0 0 1-1.7 1.7L12 12.3l-4.1 4.1a1.2 1.2 0 0 1-1.7-1.7l4.1-4.1-4.1-4.1a1.2 1.2 0 0 1 0-1.7z"/></symbol>
+  <symbol id="ic-send" viewBox="0 0 24 24"><path d="M3.2 3.1a1 1 0 0 0-1.28 1.2l1.7 6.4 9.6 1.3-9.6 1.3-1.7 6.4a1 1 0 0 0 1.28 1.2l18.1-7.6a1 1 0 0 0 0-1.8L3.2 3.1z"/></symbol>
+  <symbol id="ic-terminal" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M4 3h16a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H4a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3zm1.7 5.3a1.1 1.1 0 0 0 0 1.55L8.3 12l-2.6 2.15a1.1 1.1 0 1 0 1.4 1.7l3.5-2.9a1.1 1.1 0 0 0 0-1.7l-3.5-2.9a1.1 1.1 0 0 0-1.4-.05zM12 15.2a1.1 1.1 0 0 0 0 2.2h5a1.1 1.1 0 0 0 0-2.2h-5z"/></symbol>
+  <symbol id="ic-file" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M6 2h7.2c.5 0 1 .2 1.4.6l4.8 4.8c.4.4.6.9.6 1.4V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm2 10a1 1 0 0 0 0 2h6a1 1 0 1 0 0-2H8zm0 4a1 1 0 0 0 0 2h4a1 1 0 1 0 0-2H8z"/></symbol>
+  <symbol id="ic-code" viewBox="0 0 24 24"><path d="M8.7 6.3a1 1 0 0 1 0 1.4L4.4 12l4.3 4.3a1 1 0 1 1-1.4 1.4l-5-5a1 1 0 0 1 0-1.4l5-5a1 1 0 0 1 1.4 0zm6.6 0a1 1 0 0 1 1.4 0l5 5a1 1 0 0 1 0 1.4l-5 5a1 1 0 1 1-1.4-1.4L19.6 12l-4.3-4.3a1 1 0 0 1 0-1.4zM13.2 4.2a1 1 0 0 1 .66 1.24l-2.4 14a1 1 0 1 1-1.98-.34l2.4-14a1 1 0 0 1 1.32-.9z"/></symbol>
+  <symbol id="ic-edit" viewBox="0 0 24 24"><path d="M16.9 2.9a2.5 2.5 0 0 1 3.54 3.54l-1.3 1.3-3.54-3.54 1.3-1.3zM14.2 5.6l3.54 3.54-9.5 9.5a2 2 0 0 1-.9.5l-3.5 1a.8.8 0 0 1-1-1l1-3.5a2 2 0 0 1 .5-.9l9.86-9.14z"/></symbol>
+  <symbol id="ic-read" viewBox="0 0 24 24"><path d="M6 2h12a2 2 0 0 1 2 2v17.2a.8.8 0 0 1-1.24.67L12 17.6l-6.76 4.27A.8.8 0 0 1 4 21.2V4a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="ic-task" viewBox="0 0 24 24"><path d="M12 2.2c.2 0 .4.05.56.14l8.9 4.85a1.2 1.2 0 0 1 0 2.1l-8.9 4.85a1.16 1.16 0 0 1-1.12 0L2.54 9.29a1.2 1.2 0 0 1 0-2.1l8.9-4.85c.16-.1.36-.14.56-.14zM3.1 11.5l1.4-.76 6.94 3.78c.35.2.77.2 1.12 0l6.94-3.78 1.4.76a1.2 1.2 0 0 1 0 2.1l-8.9 4.85a1.16 1.16 0 0 1-1.12 0L3.1 13.6a1.2 1.2 0 0 1 0-2.1zM3.1 16l1.4-.76 6.94 3.78c.35.2.77.2 1.12 0l6.94-3.78 1.4.76a1.2 1.2 0 0 1 0 2.1l-8.9 4.85a1.16 1.16 0 0 1-1.12 0L3.1 18.1a1.2 1.2 0 0 1 0-2.1z"/></symbol>
+  <symbol id="ic-spark" viewBox="0 0 24 24"><path d="M12 2c.45 4.9 2.1 6.55 7 7-4.9.45-6.55 2.1-7 7-.45-4.9-2.1-6.55-7-7 4.9-.45 6.55-2.1 7-7zM19 14.5c.18 1.9.6 2.32 2.5 2.5-1.9.18-2.32.6-2.5 2.5-.18-1.9-.6-2.32-2.5-2.5 1.9-.18 2.32-.6 2.5-2.5zM5.5 15.5c.15 1.55.45 1.85 2 2-1.55.15-1.85.45-2 2-.15-1.55-.45-1.85-2-2 1.55-.15 1.85-.45 2-2z"/></symbol>
+  <symbol id="ic-check" viewBox="0 0 24 24"><path d="M20.3 5.3a1.3 1.3 0 0 1 0 1.84l-10 10a1.3 1.3 0 0 1-1.84 0l-4.8-4.8a1.3 1.3 0 1 1 1.84-1.84l3.88 3.88 9.08-9.08a1.3 1.3 0 0 1 1.84 0z"/></symbol>
+  <symbol id="ic-clock" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 2.6a7.4 7.4 0 1 1 0 14.8 7.4 7.4 0 0 1 0-14.8zM12 6.6a1.1 1.1 0 0 1 1.1 1.1v3.8l2.8 1.65a1.1 1.1 0 0 1-1.1 1.9l-3.35-1.95a1.1 1.1 0 0 1-.55-.95V7.7A1.1 1.1 0 0 1 12 6.6z"/></symbol>
+  <symbol id="ic-lock" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M7 10V7a5 5 0 0 1 10 0v3h1a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h1zm2 0h6V7a3 3 0 0 0-6 0v3zm3 4a1.6 1.6 0 0 0-.9 2.92v1.38a.9.9 0 0 0 1.8 0v-1.38A1.6 1.6 0 0 0 12 14z"/></symbol>
+  <symbol id="ic-users" viewBox="0 0 24 24"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm0 2c-3.9 0-7 2.2-7 4.9V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-1.1c0-2.7-3.1-4.9-7-4.9zm8.5-2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zm.5 2c-.9 0-1.75.14-2.5.4 1.54 1.12 2.5 2.72 2.5 4.5V20h1.5a1 1 0 0 0 1-1v-1.1c0-2.6-1.6-4.9-2.5-4.9z"/></symbol>
+  <symbol id="ic-shield" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2 4 5v6c0 4.6 3.2 8.6 8 11 4.8-2.4 8-6.4 8-11V5l-8-3zm4.7 7.3a1.1 1.1 0 0 0-1.56-1.56l-4.14 4.14-1.64-1.64a1.1 1.1 0 1 0-1.56 1.56l2.42 2.42a1.1 1.1 0 0 0 1.56 0l4.92-4.92z"/></symbol>
+  <symbol id="ic-bell" viewBox="0 0 24 24"><path d="M12 2a6 6 0 0 0-6 6v3.6c0 .8-.3 1.6-.9 2.2l-1.3 1.4A1.2 1.2 0 0 0 4.7 17h14.6a1.2 1.2 0 0 0 .9-2l-1.3-1.3a3.2 3.2 0 0 1-.9-2.2V8a6 6 0 0 0-6-6zm-2.2 17a2.3 2.3 0 0 0 4.4 0H9.8z"/></symbol>
+  <symbol id="ic-dots" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></symbol>
+  <symbol id="ic-arrow-right" viewBox="0 0 24 24"><path d="M13.3 5.3a1.1 1.1 0 0 1 1.56 0l6 6a1.1 1.1 0 0 1 0 1.56l-6 6a1.1 1.1 0 0 1-1.56-1.56l4.1-4.1H4a1.1 1.1 0 1 1 0-2.2h13.4l-4.1-4.1a1.1 1.1 0 0 1 0-1.6z"/></symbol>
+  <symbol id="ic-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4.5 8 6.3 4.5a2 2 0 0 0 2.4 0L19.5 8"/></g></symbol>
+  <symbol id="ic-tools" viewBox="0 0 24 24"><path d="M20.7 6.3a5.6 5.6 0 0 1-7.43 5.24l-7.9 7.9a2.1 2.1 0 0 1-2.97-2.97l7.9-7.9A5.6 5.6 0 0 1 17.9 2.6a1 1 0 0 1 .16 1.65l-2.8 2.8 1.54 1.54 2.8-2.8a1 1 0 0 1 1.1-.49z"/></symbol>
+  <symbol id="ic-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.2"/><path d="M4 20.5c0-3.9 3.6-6.5 8-6.5s8 2.6 8 6.5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="ic-bot" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M11 2h2v2.1a5.5 5.5 0 0 1 4.6 5.4H19a2 2 0 0 1 2 2v6.5a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V11.5a2 2 0 0 1 2-2h1.4A5.5 5.5 0 0 1 11 4.1V2zM7.5 11.3a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4zm9 0a1.7 1.7 0 1 0 0 3.4 1.7 1.7 0 0 0 0-3.4zM8.5 16.8a1 1 0 0 0 0 2h7a1 1 0 0 0 0-2h-7z"/></symbol>
+  <symbol id="ic-play" viewBox="0 0 24 24"><path d="M8 5.4a1.2 1.2 0 0 1 1.8-1.03l10 6.6a1.2 1.2 0 0 1 0 2.06l-10 6.6A1.2 1.2 0 0 1 8 18.6V5.4z"/></symbol>
+</svg>
+
+<!-- ======================= App bar ======================= -->
+<header class="appbar">
+  <div class="appbar-in">
+    <a class="brand press" href="?screen=chat" data-nav="chat" aria-label="omp-web – zum Chat">
+      <span class="logo-mark" aria-hidden="true"><i class="lm1"></i><i class="lm2"></i><i class="lm3"></i><i class="lm4"></i></span>
+      <span class="brand-name">omp-web</span>
+    </a>
+
+    <button type="button" class="switcher press" id="projectSwitcherBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="projectSwitcher" aria-label="Workspace wechseln: omp-web">
+      <span class="glyph-circle sm cobalt" aria-hidden="true"><svg class="ic"><use href="#ic-folder"/></svg></span>
+      <span class="switcher-label"><span class="switcher-kicker">Workspace</span><span class="switcher-name">omp-web</span></span>
+      <svg class="ic chev" aria-hidden="true"><use href="#ic-chevron-down"/></svg>
+    </button>
+
+    <label class="app-search">
+      <svg class="ic" aria-hidden="true"><use href="#ic-search"/></svg>
+      <input type="search" placeholder="Suchen oder Befehl…" aria-label="Suchen oder Befehl">
+      <span class="kbd" aria-hidden="true">⌘K</span>
+    </label>
+
+    <nav class="app-tabs" aria-label="Hauptnavigation">
+      <button type="button" class="tab" data-nav="chat"><span class="tab-dot cobalt"></span>Chat</button>
+      <button type="button" class="tab" data-nav="nav"><span class="tab-dot tangerine"></span>Übersicht</button>
+      <button type="button" class="tab" data-nav="calendar"><span class="tab-dot sage"></span>Kalender</button>
+      <button type="button" class="tab" data-nav="settings"><span class="tab-dot rose"></span>Einstellungen</button>
+    </nav>
+
+    <div class="appbar-right">
+      <button type="button" class="theme-btn press" id="themeToggle" aria-label="Theme wechseln" title="Theme wechseln">
+        <span class="glyph-circle sm tangerine" aria-hidden="true"><svg class="ic"><use id="themeIconUse" href="#ic-sun"/></svg></span>
+      </button>
+      <button type="button" class="avatar-btn press" aria-label="Konto: Benjamin Steimer (Admin)">
+        <span class="avatar" aria-hidden="true">BS</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ======================= Screen: Chat ======================= -->
+<main id="screen-chat" class="screen chat-screen" data-screen="chat" aria-labelledby="chatTitle">
+  <div class="chat-layout">
+    <section class="chat-main" aria-label="Aktive Sitzung">
+      <article class="card chat-card">
+        <header class="chat-head">
+          <span class="glyph-circle cobalt lg" aria-hidden="true"><svg class="ic"><use href="#ic-chat"/></svg></span>
+          <div class="chat-title-wrap">
+            <h1 class="chat-title" id="chatTitle">Sidebar Split-Pane: Explorer-Overlay mobil</h1>
+            <p class="chat-sub"><span class="proj-dot cobalt"></span> omp-web<span class="hide-mobile"> <span class="sep">·</span> <span class="mono">main</span> <span class="sep">·</span> vor 2 Min</span> <span class="sep">·</span> Kontext <span class="mono">62 %</span></p>
+          </div>
+          <span class="chip sage"><span class="pulse-dot" aria-hidden="true"></span> Läuft</span>
+          <button type="button" class="icon-btn sm press" aria-label="Sitzungsoptionen">
+            <svg class="ic" aria-hidden="true"><use href="#ic-dots"/></svg>
+          </button>
+        </header>
+
+        <div class="transcript" id="transcript" role="log" aria-label="Chatverlauf" tabindex="0">
+          <article class="msg user">
+            <span class="msg-avatar user" aria-hidden="true">BS</span>
+            <div class="msg-body">
+              <div class="msg-meta"><strong>Benjamin</strong><span class="mono">09:38</span></div>
+              <div class="msg-bubble">Bitte das Explorer-Overlay auf Mobil (&lt; 480 px) umbauen: keine Sidebar, Dateibaum als Bottom-Sheet, Touch-Ziele ≥ 44 px. Danach Tests und ein Screenshot bei 390×844.</div>
+            </div>
+          </article>
+
+          <article class="msg assistant">
+            <span class="msg-avatar" aria-hidden="true"><svg class="ic" style="width:16px;height:16px"><use href="#ic-spark"/></svg></span>
+            <div class="msg-body">
+              <div class="msg-meta"><strong>omp</strong><span class="model-tag">gpt-5.2-codex</span><span class="mono">09:38</span></div>
+              <p class="msg-text">Verstanden. Ich ersetze die feste Sidebar durch ein <strong>Bottom-Sheet</strong>, das erst unter 480 px greift, und prüfe danach die Breakpoints.</p>
+              <div class="tool-chips" aria-label="Tool-Aufrufe">
+                <button type="button" class="tool-chip tangerine press"><span class="glyph-circle xs" aria-hidden="true"><svg class="ic"><use href="#ic-terminal"/></svg></span>bash <span class="arg">bun run test:ui</span></button>
+                <button type="button" class="tool-chip sage press"><span class="glyph-circle xs" aria-hidden="true"><svg class="ic"><use href="#ic-read"/></svg></span>read <span class="arg">AppShell.tsx</span></button>
+                <button type="button" class="tool-chip rose press"><span class="glyph-circle xs" aria-hidden="true"><svg class="ic"><use href="#ic-edit"/></svg></span>edit <span class="arg">ExplorerOverlay.tsx</span></button>
+                <button type="button" class="tool-chip cobalt press"><span class="glyph-circle xs" aria-hidden="true"><svg class="ic"><use href="#ic-task"/></svg></span>task <span class="arg">Mobile-Check</span></button>
+              </div>
+              <div class="tool-detail">
+                <div class="tool-detail-head">
+                  <svg class="ic" style="width:13px;height:13px" aria-hidden="true"><use href="#ic-edit"/></svg>
+                  <strong>edit</strong><span class="mono">components/ExplorerOverlay.tsx</span>
+                  <span class="chip sage">+18 −6</span>
+                </div>
+                <div class="diff" aria-label="Diff-Ausschnitt">
+                  <div class="diff-line del"><span class="ln">42</span><span class="sign">− </span>&lt;aside className={styles.sidebar}&gt;</div>
+                  <div class="diff-line add"><span class="ln">42</span><span class="sign">+ </span>&lt;Sheet side="bottom" open={explorerOpen} /&gt;</div>
+                  <div class="diff-line add"><span class="ln">43</span><span class="sign">+ </span>  &lt;FileTree touchTarget={44} /&gt;</div>
+                  <div class="diff-line ctx"><span class="ln">44</span>  &lt;/Sheet&gt;</div>
+                </div>
+              </div>
+              <p class="msg-text">Das Overlay liegt jetzt als Sheet über dem Chat. <strong>148 Tests bestanden</strong> (2,4 s). Als Nächstes prüfe ich die 44-px-Ziele auf 390×844.</p>
+            </div>
+          </article>
+
+          <div class="typing" aria-live="polite"><i></i><i></i><i></i> omp prüft Touch-Ziele …</div>
+        </div>
+      </article>
+
+      <form class="card composer" id="composerForm" aria-label="Nachricht verfassen">
+        <label class="sr-only" for="composerInput">Nachricht an omp</label>
+        <textarea id="composerInput" class="composer-input" rows="2">Bitte noch den Fokus-Ring im Sheet prüfen und danach die Screenshots 390×844 erneuern.</textarea>
+        <div class="composer-bar">
+          <div class="composer-tools">
+            <button type="button" class="pill-btn model-pill press" aria-label="Modell wählen: gpt-5.2-codex">
+              <span class="glyph-circle xs tangerine" aria-hidden="true"><svg class="ic"><use href="#ic-spark"/></svg></span>
+              <span class="mono">gpt-5.2-codex</span>
+              <svg class="ic" aria-hidden="true"><use href="#ic-chevron-down"/></svg>
+            </button>
+            <div class="seg" role="group" aria-label="Modellrolle">
+              <button type="button" class="seg-btn" aria-pressed="true">default</button>
+              <button type="button" class="seg-btn" aria-pressed="false">smol</button>
+              <button type="button" class="seg-btn" aria-pressed="false">plan</button>
+              <button type="button" class="seg-btn" aria-pressed="false">task</button>
+            </div>
+            <button type="button" class="pill-btn tools-pill press" aria-label="Tool-Preset: Standard">
+              <span class="glyph-circle xs sage" aria-hidden="true"><svg class="ic"><use href="#ic-tools"/></svg></span>
+              <span class="pill-text">Tools · Standard</span>
+            </button>
+            <button type="button" class="pill-btn press" id="thinkingToggle" aria-pressed="true" aria-label="Thinking umschalten">
+              <span class="glyph-circle xs cobalt" aria-hidden="true"><svg class="ic"><use href="#ic-spark"/></svg></span>
+              <span class="thinking-label"><span class="think-main">Thinking</span><span class="think-suffix"> · mittel</span></span>
+            </button>
+          </div>
+          <div class="composer-send">
+            <span class="context-mini">Kontext <b class="mono">62 %</b></span>
+            <button type="submit" class="send-btn press" aria-label="Nachricht senden">
+              <svg class="ic" aria-hidden="true"><use href="#ic-send"/></svg>
+            </button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <aside class="rail" aria-label="Sitzungsdetails">
+      <section class="card rail-card tint-cobalt" aria-labelledby="contextTitle">
+        <div class="rail-head">
+          <h2 class="rail-title" id="contextTitle">Sitzung</h2>
+          <span class="chip sage on-card"><span class="pulse-dot" aria-hidden="true"></span> Läuft</span>
+        </div>
+        <div class="inset">
+          <div class="row-between"><span class="k">Modell</span><span class="v">gpt-5.2-codex</span></div>
+          <div class="row-between"><span class="k">Rolle</span><span class="v">default</span></div>
+          <div class="row-between"><span class="k">Kontext</span><span class="v">128k / 200k · 62 %</span></div>
+          <div class="meter"><span style="width:62%"></span></div>
+        </div>
+        <div class="inset">
+          <div class="row-between"><span class="k">Ziel</span><span class="v">72 %</span></div>
+          <div class="meter sage"><span style="width:72%"></span></div>
+          <div class="row-between"><span class="k">Explorer-Overlay &lt; 480 px</span><span class="v">3 / 4</span></div>
+        </div>
+        <div class="vibe-pills">
+          <span class="chip on-card tangerine"><svg class="ic chip-ic" aria-hidden="true"><use href="#ic-spark"/></svg> Vibe · Fokussiert</span>
+          <span class="chip on-card neutral">3 Subagenten</span>
+        </div>
+      </section>
+
+      <section class="card rail-card" aria-labelledby="agentsTitle">
+        <div class="rail-head">
+          <h2 class="rail-title" id="agentsTitle">Subagenten</h2>
+          <span class="chip">3 aktiv</span>
+        </div>
+        <div class="subagent-list">
+          <div class="subagent">
+            <span class="glyph-circle sm cobalt" aria-hidden="true"><svg class="ic"><use href="#ic-search"/></svg></span>
+            <div class="sa-body"><div class="sa-name">scout</div><div class="sa-task">Explorer-Overlay geprüft</div></div>
+            <span class="chip sage">Fertig</span>
+          </div>
+          <div class="subagent">
+            <span class="glyph-circle sm sage" aria-hidden="true"><svg class="ic"><use href="#ic-task"/></svg></span>
+            <div class="sa-body"><div class="sa-name">task</div><div class="sa-task">Tests · bun run test:ui</div></div>
+            <span class="chip tangerine">Läuft</span>
+          </div>
+          <div class="subagent">
+            <span class="glyph-circle sm rose" aria-hidden="true"><svg class="ic"><use href="#ic-shield"/></svg></span>
+            <div class="sa-body"><div class="sa-name">reviewer</div><div class="sa-task">Fokus- &amp; Kontrast-Check</div></div>
+            <span class="chip">Wartet</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card rail-card" aria-labelledby="recentTitle">
+        <div class="rail-head">
+          <h2 class="rail-title" id="recentTitle">Letzte Sitzungen</h2>
+          <button type="button" class="link-btn press" data-nav="nav">Alle <svg class="ic" aria-hidden="true"><use href="#ic-arrow-right"/></svg></button>
+        </div>
+        <div class="recent-list">
+          <button type="button" class="mini-session press" data-nav="chat">
+            <span class="glyph-circle xs sage" aria-hidden="true"><svg class="ic"><use href="#ic-calendar"/></svg></span>
+            <span class="ms-body"><span class="ms-title">Kalender-Wafer: 6-Wochen-Raster</span><span class="ms-meta">omp-web · Fertig · 09:42</span></span>
+          </button>
+          <button type="button" class="mini-session press" data-nav="chat">
+            <span class="glyph-circle xs tangerine" aria-hidden="true"><svg class="ic"><use href="#ic-mail"/></svg></span>
+            <span class="ms-body"><span class="ms-title">Newsletter-Digest: KI-Tools KW 52</span><span class="ms-meta">StarSearch · Geplant · Mo 08:00</span></span>
+          </button>
+          <button type="button" class="mini-session press" data-nav="chat">
+            <span class="glyph-circle xs cobalt" aria-hidden="true"><svg class="ic"><use href="#ic-lock"/></svg></span>
+            <span class="ms-body"><span class="ms-title">Login: Passwort-Feld &amp; Fehlerzustand</span><span class="ms-meta">omp-web · Entwurf · gestern</span></span>
+          </button>
+        </div>
+      </section>
+    </aside>
+  </div>
+</main>
+
+<!-- ======================= Screen: Übersicht (Navigation) ======================= -->
+<main id="screen-nav" class="screen nav-screen" data-screen="nav" aria-labelledby="navTitle" hidden>
+  <div class="page-head">
+    <div>
+      <h1 class="page-title" id="navTitle">Übersicht</h1>
+      <p class="page-sub">Guten Morgen, Benjamin – Projekte, Sitzungen und Werkzeuge auf einen Blick.</p>
+    </div>
+    <div class="page-actions">
+      <span class="chip tangerine"><svg class="ic chip-ic" aria-hidden="true"><use href="#ic-calendar"/></svg> Mo, 21. Dezember</span>
+      <button type="button" class="btn btn-primary press" data-nav="chat"><svg class="ic" aria-hidden="true"><use href="#ic-plus"/></svg> Neue Sitzung</button>
+    </div>
+  </div>
+
+  <div class="bento">
+    <section class="card w-sessions lift" aria-labelledby="wSessionsTitle">
+      <div class="card-head">
+        <span class="glyph-circle cobalt" aria-hidden="true"><svg class="ic"><use href="#ic-grid"/></svg></span>
+        <h2 id="wSessionsTitle">Sitzungen</h2>
+        <div class="head-meta"><span class="chip">4 Sitzungen</span></div>
+      </div>
+      <div class="sessions-grid">
+        <button type="button" class="session-tile cobalt lift press" data-nav="chat">
+          <span class="st-top"><span class="proj-dot cobalt"></span> omp-web <span class="sep">·</span> vor 2 Min</span>
+          <span class="st-title">Sidebar Split-Pane: Explorer-Overlay mobil</span>
+          <span class="st-foot"><span class="st-model">gpt-5.2-codex</span><span class="chip on-tint-sage">Läuft</span></span>
+        </button>
+        <button type="button" class="session-tile sage lift press" data-nav="chat">
+          <span class="st-top"><span class="proj-dot cobalt"></span> omp-web <span class="sep">·</span> 09:42</span>
+          <span class="st-title">Kalender-Wafer: 6-Wochen-Raster</span>
+          <span class="st-foot"><span class="st-model">claude-sonnet-4-5</span><span class="chip on-tint-cobalt">Fertig</span></span>
+        </button>
+        <button type="button" class="session-tile tangerine lift press" data-nav="chat" data-mobile-hide>
+          <span class="st-top"><span class="proj-dot tangerine"></span> StarSearch <span class="sep">·</span> Mo 08:00</span>
+          <span class="st-title">Newsletter-Digest: KI-Tools KW 52</span>
+          <span class="st-foot"><span class="st-model">deepseek-v4</span><span class="chip on-tint-tangerine">Geplant</span></span>
+        </button>
+        <button type="button" class="session-tile lift press" data-nav="chat" data-mobile-hide>
+          <span class="st-top"><span class="proj-dot cobalt"></span> omp-web <span class="sep">·</span> gestern</span>
+          <span class="st-title">Login: Passwort-Feld &amp; Fehlerzustand</span>
+          <span class="st-foot"><span class="st-model">gpt-5.2-codex</span><span class="chip on-tint-neutral">Entwurf</span></span>
+        </button>
+      </div>
+    </section>
+
+    <section class="card w-projects tint-cobalt lift" aria-labelledby="wProjectsTitle">
+      <div class="card-head">
+        <span class="glyph-circle on-card cobalt" aria-hidden="true"><svg class="ic"><use href="#ic-folder"/></svg></span>
+        <h2 id="wProjectsTitle">Projekte</h2>
+        <div class="head-meta"><span class="chip on-card">2</span></div>
+      </div>
+      <div class="project-list">
+        <button type="button" class="project-row press" data-open-overlay="projectSwitcher">
+          <span class="glyph-circle sm cobalt" aria-hidden="true"><svg class="ic"><use href="#ic-folder"/></svg></span>
+          <span class="pr-body"><span class="pr-name">omp-web</span><span class="pr-meta">main · Web-UI</span></span>
+          <span class="pr-count">4<br>Sitzungen</span>
+        </button>
+        <button type="button" class="project-row press" data-open-overlay="projectSwitcher">
+          <span class="glyph-circle sm tangerine" aria-hidden="true"><svg class="ic"><use href="#ic-folder"/></svg></span>
+          <span class="pr-body"><span class="pr-name">StarSearch</span><span class="pr-meta">develop · Suche</span></span>
+          <span class="pr-count">2<br>Sitzungen</span>
+        </button>
+      </div>
+      <div class="project-foot">
+        <button type="button" class="link-btn press" data-open-overlay="projectSwitcher">Workspace wechseln <svg class="ic" aria-hidden="true"><use href="#ic-arrow-right"/></svg></button>
+      </div>
+    </section>
+
+    <section class="card w-calendar tint-tangerine lift" aria-labelledby="wCalTitle">
+      <div class="card-head">
+        <span class="glyph-circle on-card tangerine" aria-hidden="true"><svg class="ic"><use href="#ic-calendar"/></svg></span>
+        <h2 id="wCalTitle">Kalender</h2>
+        <div class="head-meta"><button type="button" class="link-btn press" data-nav="calendar">Öffnen</button></div>
+      </div>
+      <div class="event-mini-list">
+        <button type="button" class="event-mini cobalt press" data-event="review">
+          <span class="em-time">14:00</span>
+          <span class="em-body"><span class="em-title">Design-Review omp-web</span><span class="em-sub">Heute · Videocall</span></span>
+        </button>
+        <button type="button" class="event-mini sage press" data-event="concept">
+          <span class="em-time">16:30</span>
+          <span class="em-body"><span class="em-title">Konzept-Abnahme Mosaik</span><span class="em-sub">Heute · Raum 2</span></span>
+        </button>
+        <button type="button" class="event-mini press" data-event="sprint">
+          <span class="em-time">10:00</span>
+          <span class="em-body"><span class="em-title">Sprint-Planung</span><span class="em-sub">Di, 22. Dez · StarSearch</span></span>
+        </button>
+      </div>
+    </section>
+
+    <section class="card w-files tint-sage lift" aria-labelledby="wFilesTitle">
+      <div class="card-head">
+        <span class="glyph-circle on-card sage" aria-hidden="true"><svg class="ic"><use href="#ic-file"/></svg></span>
+        <h2 id="wFilesTitle">Dateien</h2>
+        <div class="head-meta"><span class="chip on-card">omp-web</span></div>
+      </div>
+      <div class="file-list">
+        <div class="file-row"><span class="glyph-circle xs on-card cobalt" aria-hidden="true"><svg class="ic"><use href="#ic-code"/></svg></span><span class="fname">ExplorerOverlay.tsx</span><span class="chip rose on-card">M</span></div>
+        <div class="file-row"><span class="glyph-circle xs on-card cobalt" aria-hidden="true"><svg class="ic"><use href="#ic-code"/></svg></span><span class="fname">AppShell.tsx</span></div>
+        <div class="file-row"><span class="glyph-circle xs on-card sage" aria-hidden="true"><svg class="ic"><use href="#ic-calendar"/></svg></span><span class="fname">CalendarView.tsx</span></div>
+        <div class="file-row"><span class="glyph-circle xs on-card rose" aria-hidden="true"><svg class="ic"><use href="#ic-file"/></svg></span><span class="fname">CONCEPT.md</span><span class="chip cobalt on-card">neu</span></div>
+      </div>
+    </section>
+
+    <section class="card w-agents lift" aria-labelledby="wAgentsTitle">
+      <div class="card-head">
+        <span class="glyph-circle cobalt" aria-hidden="true"><svg class="ic"><use href="#ic-task"/></svg></span>
+        <h2 id="wAgentsTitle">Subagenten</h2>
+        <div class="head-meta"><span class="chip">3</span></div>
+      </div>
+      <div class="agent-list">
+        <div class="agent-row">
+          <span class="glyph-circle xs cobalt" aria-hidden="true"><svg class="ic"><use href="#ic-search"/></svg></span>
+          <div class="sa-body"><div class="sa-name">scout</div><div class="sa-task">Explorer-Overlay geprüft</div></div>
+          <span class="chip sage">Fertig</span>
+        </div>
+        <div class="agent-row">
+          <span class="glyph-circle xs sage" aria-hidden="true"><svg class="ic"><use href="#ic-terminal"/></svg></span>
+          <div class="sa-body"><div class="sa-name">task</div><div class="sa-task">Tests · bun run test:ui</div></div>
+          <span class="chip tangerine">Läuft</span>
+        </div>
+        <div class="agent-row">
+          <span class="glyph-circle xs rose" aria-hidden="true"><svg class="ic"><use href="#ic-shield"/></svg></span>
+          <div class="sa-body"><div class="sa-name">reviewer</div><div class="sa-task">Fokus- &amp; Kontrast-Check</div></div>
+          <span class="chip">Wartet</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card w-terminal lift" aria-labelledby="wTermTitle">
+      <div class="card-head">
+        <span class="glyph-circle tangerine" aria-hidden="true"><svg class="ic"><use href="#ic-terminal"/></svg></span>
+        <h2 id="wTermTitle">Terminal</h2>
+        <div class="head-meta"><span class="chip">bun · omp-web</span></div>
+      </div>
+      <div class="terminal-box" role="img" aria-label="Terminalausgabe: bun run test:ui, 148 Tests bestanden, 0 fehlgeschlagen">
+        <div><span class="t-cmd">$</span> bun run test:ui</div>
+        <div><span class="t-sage">✓</span> AppShell · Explorer-Overlay mobil (12)</div>
+        <div><span class="t-sage">✓</span> CalendarView · Kalender-Wafer (8)</div>
+        <div class="t-muted">148 bestanden · 0 fehlgeschlagen · 2,4 s</div>
+        <div><span class="t-cmd">$</span> <span class="t-caret" aria-hidden="true"></span></div>
+      </div>
+    </section>
+
+    <section class="card w-scheduled lift" aria-labelledby="wSchedTitle">
+      <div class="card-head">
+        <span class="glyph-circle tangerine" aria-hidden="true"><svg class="ic"><use href="#ic-clock"/></svg></span>
+        <h2 id="wSchedTitle">Scheduled Tasks</h2>
+        <div class="head-meta"><button type="button" class="link-btn press" data-nav="settings">Verwalten</button></div>
+      </div>
+      <div class="sched-list">
+        <div class="sched-row">
+          <span class="glyph-circle sm tangerine" aria-hidden="true"><svg class="ic"><use href="#ic-mail"/></svg></span>
+          <div class="sr-body"><div class="sr-title">Newsletter KI-Tools</div><div class="sr-meta"><span class="hide-mobile">Mo 08:00 · jeden Montag · Europe/Berlin</span><span class="only-mobile">Mo 08:00 · Europe/Berlin</span></div></div>
+          <span class="chip sage">Aktiv</span>
+        </div>
+        <div class="sched-row">
+          <span class="glyph-circle sm sage" aria-hidden="true"><svg class="ic"><use href="#ic-calendar"/></svg></span>
+          <div class="sr-body"><div class="sr-title">Kalender-Sync</div><div class="sr-meta">Täglich 06:30 · omp-web</div></div>
+          <span class="chip">Pausiert</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card w-bots tint-rose lift" aria-labelledby="wBotsTitle">
+      <div class="card-head">
+        <span class="glyph-circle on-card rose" aria-hidden="true"><svg class="ic"><use href="#ic-bot"/></svg></span>
+        <h2 id="wBotsTitle">Bots &amp; Newsletter</h2>
+        <div class="head-meta"><span class="chip on-card">2</span></div>
+      </div>
+      <div class="bot-list">
+        <div class="bot-row">
+          <span class="glyph-circle sm rose" aria-hidden="true"><svg class="ic"><use href="#ic-mail"/></svg></span>
+          <div class="br-body"><div class="br-title">Newsletter KI-Tools</div><div class="br-meta">Nächster Versand Mo 08:00 · 14 Quellen</div></div>
+          <span class="chip sage">Aktiv</span>
+        </div>
+        <div class="bot-row">
+          <span class="glyph-circle sm cobalt" aria-hidden="true"><svg class="ic"><use href="#ic-bot"/></svg></span>
+          <div class="br-body"><div class="br-title">Telegram-Bot</div><div class="br-meta">Verbunden · @omp_digest_bot</div></div>
+          <span class="chip cobalt">Online</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card w-phrases tint-sage lift" aria-labelledby="wPhrasesTitle">
+      <div class="card-head">
+        <span class="glyph-circle on-card sage" aria-hidden="true"><svg class="ic"><use href="#ic-chat"/></svg></span>
+        <h2 id="wPhrasesTitle">Quick Phrases</h2>
+      </div>
+      <div class="phrase-grid">
+        <div class="phrase-chip"><b>/review</b> Diff prüfen</div>
+        <div class="phrase-chip"><b>/tests</b> Tests starten</div>
+        <div class="phrase-chip"><b>/erkläre</b> Code erklären</div>
+        <div class="phrase-chip"><b>/commit</b> Änderungen sichern</div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- ======================= Screen: Kalender ======================= -->
+<main id="screen-calendar" class="screen calendar-screen" data-screen="calendar" aria-labelledby="calTitle" hidden>
+  <div class="page-head">
+    <div>
+      <h1 class="page-title" id="calTitle">Kalender</h1>
+      <p class="page-sub">Dezember 2026 · 7 Termine, 3 offene Aufgaben</p>
+    </div>
+    <div class="page-actions">
+      <div class="view-switch" role="group" aria-label="Kalenderansicht">
+        <button type="button" aria-pressed="true">Monat</button>
+        <button type="button" aria-pressed="false">Woche</button>
+        <button type="button" aria-pressed="false">Tag</button>
+      </div>
+      <button type="button" class="btn btn-primary press" id="newEventBtn" data-event="new"><svg class="ic" aria-hidden="true"><use href="#ic-plus"/></svg> Termin</button>
+    </div>
+  </div>
+
+  <div class="cal-layout">
+    <section class="card month-card" aria-label="Monatsraster Dezember 2026">
+      <div class="month-head">
+        <h2>Dezember 2026</h2>
+        <span class="chip tangerine month-chip">KW 49–53</span>
+        <div class="month-nav">
+          <button type="button" class="icon-btn press" aria-label="Vorheriger Monat"><svg class="ic" aria-hidden="true"><use href="#ic-chevron-left"/></svg></button>
+          <button type="button" class="today-btn press">Heute</button>
+          <button type="button" class="icon-btn press" aria-label="Nächster Monat"><svg class="ic" aria-hidden="true"><use href="#ic-chevron-right"/></svg></button>
+        </div>
+      </div>
+
+      <div class="cal-grid" role="grid" aria-label="Dezember 2026, Montag bis Sonntag">
+        <div class="cal-wd" role="columnheader" aria-label="Kalenderwoche">KW</div>
+        <div class="cal-wd" role="columnheader">Mo</div><div class="cal-wd" role="columnheader">Di</div><div class="cal-wd" role="columnheader">Mi</div><div class="cal-wd" role="columnheader">Do</div><div class="cal-wd" role="columnheader">Fr</div><div class="cal-wd" role="columnheader">Sa</div><div class="cal-wd" role="columnheader">So</div>
+
+        <!-- KW 49 -->
+        <div class="cal-kw">49</div>
+        <div class="cal-cell out"><span class="day-num">30</span></div>
+        <div class="cal-cell"><span class="day-num">1</span></div>
+        <div class="cal-cell"><span class="day-num">2</span></div>
+        <div class="cal-cell"><span class="day-num">3</span></div>
+        <div class="cal-cell"><span class="day-num">4</span></div>
+        <div class="cal-cell"><span class="day-num">5</span></div>
+        <div class="cal-cell weekend"><span class="day-num">6</span></div>
+
+        <!-- KW 50 -->
+        <div class="cal-kw">50</div>
+        <div class="cal-cell"><span class="day-num">7</span></div>
+        <div class="cal-cell"><span class="day-num">8</span></div>
+        <div class="cal-cell"><span class="day-num">9</span></div>
+        <div class="cal-cell">
+          <span class="day-num">10</span>
+          <div class="cal-events"><button type="button" class="event-pill cobalt press" data-event="bento">Bento-Konzept</button></div>
+          <div class="cal-dots"><i></i></div>
+        </div>
+        <div class="cal-cell"><span class="day-num">11</span></div>
+        <div class="cal-cell weekend"><span class="day-num">12</span></div>
+        <div class="cal-cell weekend"><span class="day-num">13</span></div>
+
+        <!-- KW 51 -->
+        <div class="cal-kw">51</div>
+        <div class="cal-cell"><span class="day-num">14</span></div>
+        <div class="cal-cell"><span class="day-num">15</span></div>
+        <div class="cal-cell"><span class="day-num">16</span></div>
+        <div class="cal-cell">
+          <span class="day-num">17</span>
+          <div class="cal-events"><button type="button" class="event-pill sage press" data-event="qa"><span class="pill-long">Kalender-Wafer QA</span><span class="pill-short">Kalender-Wafer</span></button></div>
+          <div class="cal-dots"><i class="sage"></i></div>
+        </div>
+        <div class="cal-cell"><span class="day-num">18</span></div>
+        <div class="cal-cell weekend"><span class="day-num">19</span></div>
+        <div class="cal-cell weekend"><span class="day-num">20</span></div>
+
+        <!-- KW 52 -->
+        <div class="cal-kw">52</div>
+        <div class="cal-cell today" aria-current="date">
+          <span class="day-num">21</span>
+          <div class="cal-events">
+            <button type="button" class="event-pill cobalt press" data-event="review"><span class="pill-long">Design-Review omp-web</span><span class="pill-short">Design-Review</span></button>
+            <button type="button" class="event-pill sage press" data-event="concept">Konzept-Abnahme</button>
+          </div>
+          <div class="cal-dots"><i></i><i class="sage"></i></div>
+        </div>
+        <div class="cal-cell">
+          <span class="day-num">22</span>
+          <div class="cal-events"><button type="button" class="event-pill tangerine press" data-event="sprint">Sprint-Planung</button></div>
+          <div class="cal-dots"><i class="tangerine"></i></div>
+        </div>
+        <div class="cal-cell"><span class="day-num">23</span></div>
+        <div class="cal-cell"><span class="day-num">24</span></div>
+        <div class="cal-cell"><span class="day-num">25</span></div>
+        <div class="cal-cell weekend"><span class="day-num">26</span></div>
+        <div class="cal-cell weekend">
+          <span class="day-num">27</span>
+          <div class="cal-events"><button type="button" class="event-pill rose press" data-event="newsletter"><span class="pill-long">Newsletter-Redaktion</span><span class="pill-short">Newsletter</span></button></div>
+          <div class="cal-dots"><i class="rose"></i></div>
+        </div>
+
+        <!-- KW 53 -->
+        <div class="cal-kw">53</div>
+        <div class="cal-cell"><span class="day-num">28</span></div>
+        <div class="cal-cell"><span class="day-num">29</span></div>
+        <div class="cal-cell"><span class="day-num">30</span></div>
+        <div class="cal-cell">
+          <span class="day-num">31</span>
+          <div class="cal-events"><button type="button" class="event-pill tangerine press" data-event="retro">Jahres-Retro</button></div>
+          <div class="cal-dots"><i class="tangerine"></i></div>
+        </div>
+        <div class="cal-cell out"><span class="day-num">1</span></div>
+        <div class="cal-cell out weekend"><span class="day-num">2</span></div>
+        <div class="cal-cell out weekend"><span class="day-num">3</span></div>
+      </div>
+    </section>
+
+    <aside class="cal-rail" aria-label="Tagesübersicht und Aufgaben">
+      <section class="card cal-card today-card" aria-labelledby="todayTitle">
+        <div class="card-head">
+          <span class="glyph-circle cobalt" aria-hidden="true"><svg class="ic"><use href="#ic-calendar"/></svg></span>
+          <div style="min-width:0">
+            <h2 class="rail-title" id="todayTitle">Heute</h2>
+            <p class="chat-sub">Mo, 21. Dezember</p>
+          </div>
+          <div class="head-meta"><span class="chip tangerine">2 Termine</span></div>
+        </div>
+        <div class="day-events">
+          <button type="button" class="day-event press" data-event="review">
+            <span class="de-time">14:00</span>
+            <span class="de-body"><span class="de-title">Design-Review omp-web</span><span class="de-meta">14:00–15:00 · Videocall · 4 Personen</span></span>
+          </button>
+          <button type="button" class="day-event sage press" data-event="concept">
+            <span class="de-time">16:30</span>
+            <span class="de-body"><span class="de-title">Konzept-Abnahme Mosaik</span><span class="de-meta">16:30–17:10 · Raum 2 · 3 Personen</span></span>
+          </button>
+        </div>
+        <div class="week-list" aria-label="Demnächst">
+          <div class="week-row"><span class="wk">Di, 22.</span><span class="proj-dot tangerine"></span><span class="wt">10:00 · Sprint-Planung</span></div>
+          <div class="week-row"><span class="wk">Do, 31.</span><span class="proj-dot cobalt"></span><span class="wt">11:00 · Jahres-Retro</span></div>
+        </div>
+      </section>
+
+      <section class="card cal-card tasks-card tint-sage" aria-labelledby="tasksTitle">
+        <div class="card-head">
+          <span class="glyph-circle on-card sage" aria-hidden="true"><svg class="ic"><use href="#ic-check"/></svg></span>
+          <h2 class="rail-title" id="tasksTitle">Aufgaben</h2>
+          <div class="head-meta"><span class="chip on-card sage">1 / 3</span></div>
+        </div>
+        <div class="task-list" id="taskList">
+          <label class="task-item done"><input type="checkbox" checked><span class="task-text">Kontrast der Karten-Tints messen</span></label>
+          <label class="task-item"><input type="checkbox"><span class="task-text">Explorer-Sheet bei 390×844 prüfen</span></label>
+          <label class="task-item"><input type="checkbox"><span class="task-text">Screenshots für „Mosaik“ rendern</span></label>
+        </div>
+        <div class="task-foot">
+          <div class="meter sage"><span id="taskBar" style="width:33%"></span></div>
+          <span class="task-count" id="taskCount">1 von 3 erledigt</span>
+        </div>
+      </section>
+
+      <section class="card cal-card sched-card tint-tangerine" aria-labelledby="calSchedTitle">
+        <div class="card-head">
+          <span class="glyph-circle on-card tangerine" aria-hidden="true"><svg class="ic"><use href="#ic-clock"/></svg></span>
+          <h2 class="rail-title" id="calSchedTitle" style="font-size:16px">Scheduled Task</h2>
+          <div class="head-meta"><button type="button" class="link-btn press" data-nav="settings">Details</button></div>
+        </div>
+        <div class="sched-row">
+          <span class="glyph-circle sm tangerine" aria-hidden="true"><svg class="ic"><use href="#ic-mail"/></svg></span>
+          <div class="sr-body"><div class="sr-title">Newsletter KI-Tools</div><div class="sr-meta">Mo 08:00 · in 6 Tagen</div></div>
+          <span class="chip sage">Aktiv</span>
+        </div>
+      </section>
+    </aside>
+  </div>
+</main>
+
+<!-- ======================= Screen: Einstellungen ======================= -->
+<main id="screen-settings" class="screen settings-screen" data-screen="settings" aria-labelledby="settingsTitle" hidden>
+  <div class="page-head">
+    <div>
+      <h1 class="page-title" id="settingsTitle">Einstellungen</h1>
+      <p class="page-sub">Modelle, Darstellung, Zugriff und Erweiterungen.</p>
+    </div>
+    <div class="page-actions">
+      <span class="chip"><svg class="ic chip-ic" aria-hidden="true"><use href="#ic-lock"/></svg> Lokal · 127.0.0.1</span>
+      <span class="chip sage">omp-web · main</span>
+    </div>
+  </div>
+
+  <div class="settings-grid">
+    <section class="card tile tile-models tint-cobalt lift" aria-labelledby="tileModelsTitle">
+      <div class="card-head">
+        <span class="glyph-circle on-card cobalt" aria-hidden="true"><svg class="ic"><use href="#ic-sliders"/></svg></span>
+        <h2 id="tileModelsTitle">Modelle &amp; Rollen</h2>
+        <div class="head-meta"><span class="chip on-card">4 Rollen</span></div>
+      </div>
+      <p class="tile-sub">omp wählt pro Aufgabe eine Rolle – vom schnellen Turn bis zur Planung.</p>
+      <div class="role-board">
+        <div class="role-row">
+          <div class="rr-top"><span class="rr-name">default</span></div>
+          <span class="rr-desc">Alltägliche Coding-Turns</span>
+          <span class="rr-model"><i aria-hidden="true"></i>claude-sonnet-4-5</span>
+        </div>
+        <div class="role-row">
+          <div class="rr-top"><span class="rr-name">smol</span></div>
+          <span class="rr-desc">Kleine, schnelle Aufgaben</span>
+          <span class="rr-model"><i aria-hidden="true"></i>gpt-5.2-codex</span>
+        </div>
+        <div class="role-row">
+          <div class="rr-top"><span class="rr-name">plan</span></div>
+          <span class="rr-desc">Architektur &amp; Umsetzungsplan</span>
+          <span class="rr-model"><i aria-hidden="true"></i>deepseek-v4</span>
+        </div>
+        <div class="role-row">
+          <div class="rr-top"><span class="rr-name">task</span></div>
+          <span class="rr-desc">Subagenten &amp; Tool-Läufe</span>
+          <span class="rr-model"><i aria-hidden="true"></i>gpt-5.2-codex</span>
+        </div>
+      </div>
+      <div class="tile-foot">
+        <span class="eyebrow">Gültig für omp-web</span>
+        <button type="button" class="link-btn press" data-sheet="models">Rollen bearbeiten <svg class="ic" aria-hidden="true"><use href="#ic-arrow-right"/></svg></button>
+      </div>
+    </section>
+
+    <section class="card tile tile-theme lift" aria-labelledby="tileThemeTitle">
+      <div class="card-head">
+        <span class="glyph-circle tangerine" aria-hidden="true"><svg class="ic"><use href="#ic-sun"/></svg></span>
+        <h2 id="tileThemeTitle">Theme</h2>
+        <div class="head-meta"><span class="chip" id="themeChip">Night Pop</span></div>
+      </div>
+      <div class="theme-options" role="group" aria-label="Farbschema wählen">
+        <button type="button" class="theme-option press" data-set-theme="light" aria-pressed="false">
+          <span class="theme-preview light" aria-hidden="true">
+            <span class="tp-bar"><i class="tp-dot c"></i><i class="tp-dot t"></i><i class="tp-dot s"></i><i class="tp-dot r"></i></span>
+            <span class="tp-line l1"></span>
+            <span class="tp-row"><span class="tp-card lc"></span><span class="tp-card lt"></span></span>
+            <span class="tp-row"><span class="tp-card ls"></span><span class="tp-card lr"></span></span>
+          </span>
+          <span class="to-label">Paper &amp; Pop <span class="to-check"><svg class="ic" aria-hidden="true"><use href="#ic-check"/></svg></span></span>
+        </button>
+        <button type="button" class="theme-option press" data-set-theme="dark" aria-pressed="true">
+          <span class="theme-preview dark" aria-hidden="true">
+            <span class="tp-bar"><i class="tp-dot c"></i><i class="tp-dot t"></i><i class="tp-dot s"></i><i class="tp-dot r"></i></span>
+            <span class="tp-line l1"></span>
+            <span class="tp-row"><span class="tp-card dc"></span><span class="tp-card dt"></span></span>
+            <span class="tp-row"><span class="tp-card ds"></span><span class="tp-card dr"></span></span>
+          </span>
+          <span class="to-label">Night Pop <span class="to-check"><svg class="ic" aria-hidden="true"><use href="#ic-check"/></svg></span></span>
+        </button>
+      </div>
+      <p class="tile-note">180–260 ms Pop-Easing, Hover-Lift −2 px, reduced-motion respektiert.</p>
+    </section>
+
+    <section class="card tile tile-phrases tint-sage lift" aria-labelledby="tilePhrasesTitle">
+      <div class="card-head">
+        <span class="glyph-circle on-card sage" aria-hidden="true"><svg class="ic"><use href="#ic-chat"/></svg></span>
+        <h2 id="tilePhrasesTitle">Quick Phrases</h2>
+        <div class="head-meta"><span class="chip on-card sage">4</span></div>
+      </div>
+      <div class="phrase-tiles">
+        <div class="phrase-tile"><b>/review</b><span>Diff prüfen</span></div>
+        <div class="phrase-tile"><b>/tests</b><span>Tests starten</span></div>
+        <div class="phrase-tile"><b>/erkläre</b><span>Code erklären</span></div>
+        <div class="phrase-tile"><b>/commit</b><span>Änderungen sichern</span></div>
+      </div>
+      <div class="tile-foot">
+        <span class="eyebrow">Schnellbefehle</span>
+        <button type="button" class="link-btn press" data-sheet="phrases">Bearbeiten <svg class="ic" aria-hidden="true"><use href="#ic-arrow-right"/></svg></button>
+      </div>
+    </section>
+
+    <section class="card tile tile-access tint-rose lift" aria-labelledby="tileAccessTitle">
+      <div class="card-head">
+        <span class="glyph-circle on-card rose" aria-hidden="true"><svg class="ic"><use href="#ic-lock"/></svg></span>
+        <h2 id="tileAccessTitle">Zugriff</h2>
+        <div class="head-meta"><span class="chip on-card rose">Geschützt</span></div>
+      </div>
+      <div class="access-list">
+        <div class="access-row">
+          <span class="glyph-circle sm rose" aria-hidden="true"><svg class="ic"><use href="#ic-lock"/></svg></span>
+          <div class="ar-body"><div class="ar-k">Access-Passwort</div><div class="ar-v"><span class="hide-mobile">Aktiv · geändert 12. Dez</span><span class="only-mobile">Aktiv · 12. Dez</span></div></div>
+        </div>
+        <div class="access-row">
+          <span class="glyph-circle sm rose" aria-hidden="true"><svg class="ic"><use href="#ic-users"/></svg></span>
+          <div class="ar-body"><div class="ar-k">Accounts</div><div class="ar-v"><span class="hide-mobile">Benjamin (Admin) · Gast</span><span class="only-mobile">Benjamin (Admin)</span></div></div>
+        </div>
+        <div class="access-row">
+          <span class="glyph-circle sm rose" aria-hidden="true"><svg class="ic"><use href="#ic-shield"/></svg></span>
+          <div class="ar-body"><div class="ar-k">Session-Cookie</div><div class="ar-v mono">Sicher · HttpOnly · 30 Tage</div></div>
+        </div>
+      </div>
+      <div class="tile-foot">
+        <span class="eyebrow">2 Accounts</span>
+        <button type="button" class="link-btn press" data-sheet="access">Zugriff verwalten <svg class="ic" aria-hidden="true"><use href="#ic-arrow-right"/></svg></button>
+      </div>
+    </section>
+
+    <section class="card tile tile-skills lift" aria-labelledby="tileSkillsTitle">
+      <div class="card-head">
+        <span class="glyph-circle cobalt" aria-hidden="true"><svg class="ic"><use href="#ic-task"/></svg></span>
+        <h2 id="tileSkillsTitle">Skills &amp; Plugins</h2>
+        <div class="head-meta"><span class="chip">4 aktiv</span></div>
+      </div>
+      <div class="skill-groups">
+        <span class="skill-group-label">Skills</span>
+        <div class="skill-row">
+          <span class="glyph-circle xs cobalt" aria-hidden="true"><svg class="ic"><use href="#ic-spark"/></svg></span>
+          <div class="sk-body"><div class="sk-name">functional-design</div><div class="sk-meta">Tokens, Kontrast &amp; Motion</div></div>
+          <label class="switch"><input type="checkbox" checked aria-label="Skill functional-design aktiv"><span class="track" aria-hidden="true"></span></label>
+        </div>
+        <div class="skill-row">
+          <span class="glyph-circle xs sage" aria-hidden="true"><svg class="ic"><use href="#ic-shield"/></svg></span>
+          <div class="sk-body"><div class="sk-name">steimercloud-url-deploy</div><div class="sk-meta">DNS · Proxy · Verify</div></div>
+          <label class="switch"><input type="checkbox" checked aria-label="Skill steimercloud-url-deploy aktiv"><span class="track" aria-hidden="true"></span></label>
+        </div>
+        <span class="skill-group-label">Plugins</span>
+        <div class="skill-row">
+          <span class="glyph-circle xs tangerine" aria-hidden="true"><svg class="ic"><use href="#ic-search"/></svg></span>
+          <div class="sk-body"><div class="sk-name">browser-tools</div><div class="sk-meta">Screenshots · 390×844</div></div>
+          <label class="switch"><input type="checkbox" checked aria-label="Plugin browser-tools aktiv"><span class="track" aria-hidden="true"></span></label>
+        </div>
+        <div class="skill-row">
+          <span class="glyph-circle xs rose" aria-hidden="true"><svg class="ic"><use href="#ic-read"/></svg></span>
+          <div class="sk-body"><div class="sk-name">omp-memory</div><div class="sk-meta">Projektwissen &amp; Notizen</div></div>
+          <label class="switch"><input type="checkbox" checked aria-label="Plugin omp-memory aktiv"><span class="track" aria-hidden="true"></span></label>
+        </div>
+      </div>
+      <div class="tile-foot">
+        <span class="eyebrow">Lokal geladen</span>
+        <button type="button" class="link-btn press" data-sheet="skills">Details <svg class="ic" aria-hidden="true"><use href="#ic-arrow-right"/></svg></button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- ======================= Screen: Login (Bonus) ======================= -->
+<main id="screen-login" class="screen login-screen" data-screen="login" aria-labelledby="loginTitle" hidden>
+  <div class="card login-card">
+    <div class="login-art">
+      <div style="display:flex;align-items:center;gap:10px">
+        <span class="logo-mark" aria-hidden="true"><i class="lm1"></i><i class="lm2"></i><i class="lm3"></i><i class="lm4"></i></span>
+        <span class="brand-name">omp-web</span>
+      </div>
+      <div>
+        <h2>Alles auf einen Blick.</h2>
+        <p>Sitzungen, Kalender und Werkzeuge als modulares Bento-Board – ruhig, freundlich und offline-fähig.</p>
+      </div>
+      <div class="mosaic-art" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <form class="login-form" id="loginForm">
+      <span class="eyebrow">omp-web · Anmeldung</span>
+      <h1 id="loginTitle">Willkommen zurück</h1>
+      <p class="lead">Melde dich an, um deine Sitzungen, Projekte und Einstellungen zu öffnen.</p>
+      <div class="field">
+        <label for="loginPassword">Access-Passwort</label>
+        <input id="loginPassword" name="password" type="password" value="mosaik-demo" autocomplete="current-password">
+        <p class="login-hint">Zugriff nur mit dem in den Einstellungen hinterlegten Passwort.</p>
+      </div>
+      <div class="login-foot">
+        <button type="submit" class="btn btn-primary press" style="flex:1">Anmelden <svg class="ic" aria-hidden="true"><use href="#ic-arrow-right"/></svg></button>
+      </div>
+    </form>
+  </div>
+</main>
+
+<!-- ======================= Mobile bottom tab bar ======================= -->
+<nav class="mobile-tabbar" aria-label="Mobile Hauptnavigation">
+  <button type="button" class="mtab tone-cobalt" data-nav="chat"><span class="mtab-ic" aria-hidden="true"><svg class="ic"><use href="#ic-chat"/></svg></span>Chat</button>
+  <button type="button" class="mtab tone-tangerine" data-nav="nav"><span class="mtab-ic" aria-hidden="true"><svg class="ic"><use href="#ic-grid"/></svg></span>Übersicht</button>
+  <button type="button" class="mtab tone-sage" data-nav="calendar"><span class="mtab-ic" aria-hidden="true"><svg class="ic"><use href="#ic-calendar"/></svg></span>Kalender</button>
+  <button type="button" class="mtab tone-rose" data-nav="settings"><span class="mtab-ic" aria-hidden="true"><svg class="ic"><use href="#ic-sliders"/></svg></span>Einstellungen</button>
+</nav>
+
+<!-- ======================= Overlay: Projekt-Switcher ======================= -->
+<div class="overlay overlay-popover" id="projectSwitcher" hidden>
+  <div class="overlay-backdrop" data-close></div>
+  <div class="popover" role="dialog" aria-modal="true" aria-labelledby="switcherTitle">
+    <div class="pop-head">
+      <h2 class="pop-title" id="switcherTitle">Workspace wechseln</h2>
+      <button type="button" class="icon-btn sm press" data-close aria-label="Projekt-Switcher schließen"><svg class="ic" aria-hidden="true"><use href="#ic-close"/></svg></button>
+    </div>
+    <span class="eyebrow">Projekte</span>
+    <div class="pop-list">
+      <button type="button" class="pop-item press is-active" data-project="omp-web">
+        <span class="glyph-circle sm cobalt" aria-hidden="true"><svg class="ic"><use href="#ic-folder"/></svg></span>
+        <span class="pi-body"><span class="pi-title">omp-web</span><span class="pi-meta">main · 4 aktive Sitzungen</span></span>
+        <span class="pi-check" aria-hidden="true"><svg class="ic"><use href="#ic-check"/></svg></span>
+      </button>
+      <button type="button" class="pop-item press" data-project="StarSearch">
+        <span class="glyph-circle sm tangerine" aria-hidden="true"><svg class="ic"><use href="#ic-folder"/></svg></span>
+        <span class="pi-body"><span class="pi-title">StarSearch</span><span class="pi-meta">develop · 2 Sitzungen</span></span>
+        <span class="pi-check" aria-hidden="true"><svg class="ic"><use href="#ic-check"/></svg></span>
+      </button>
+    </div>
+    <div class="pop-section">
+      <span class="eyebrow">Letzte Sitzungen</span>
+      <div class="pop-list">
+        <button type="button" class="pop-item press" data-nav="chat" data-close>
+          <span class="glyph-circle xs sage" aria-hidden="true"><svg class="ic"><use href="#ic-calendar"/></svg></span>
+          <span class="pi-body"><span class="pi-title">Kalender-Wafer: 6-Wochen-Raster</span><span class="pi-meta">omp-web · Fertig · 09:42</span></span>
+        </button>
+        <button type="button" class="pop-item press" data-nav="chat" data-close>
+          <span class="glyph-circle xs tangerine" aria-hidden="true"><svg class="ic"><use href="#ic-mail"/></svg></span>
+          <span class="pi-body"><span class="pi-title">Newsletter-Digest: KI-Tools KW 52</span><span class="pi-meta">StarSearch · Geplant · Mo 08:00</span></span>
+        </button>
+        <button type="button" class="pop-item press" data-nav="chat" data-close>
+          <span class="glyph-circle xs cobalt" aria-hidden="true"><svg class="ic"><use href="#ic-lock"/></svg></span>
+          <span class="pi-body"><span class="pi-title">Login: Passwort-Feld &amp; Fehlerzustand</span><span class="pi-meta">omp-web · Entwurf · gestern</span></span>
+        </button>
+      </div>
+    </div>
+    <div class="pop-foot">
+      <button type="button" class="btn btn-ghost btn-sm press" data-close>Abbrechen</button>
+      <button type="button" class="btn btn-primary btn-sm press" data-close><svg class="ic" aria-hidden="true"><use href="#ic-plus"/></svg> Neues Projekt</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======================= Overlay: Kalender-Event-Dialog ======================= -->
+<div class="overlay overlay-dialog" id="eventDialog" hidden>
+  <div class="overlay-backdrop" data-close></div>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="eventDialogTitle" aria-describedby="eventDialogDesc">
+    <div class="dialog-head">
+      <span class="glyph-circle lg cobalt" id="eventGlyph" aria-hidden="true"><svg class="ic"><use href="#ic-calendar"/></svg></span>
+      <div class="dh-body">
+        <span class="chip cobalt" id="eventChip">omp-web</span>
+        <h2 class="dialog-title" id="eventDialogTitle">Design-Review omp-web</h2>
+        <p class="dialog-desc" id="eventDialogDesc">Wöchentlicher Check von Layout, Kontrast und offenen Punkten.</p>
+      </div>
+      <button type="button" class="icon-btn dialog-close press" data-close data-autofocus aria-label="Event-Dialog schließen"><svg class="ic" aria-hidden="true"><use href="#ic-close"/></svg></button>
+    </div>
+    <div class="detail-list">
+      <div class="detail-row">
+        <span class="glyph-circle sm tangerine" aria-hidden="true"><svg class="ic"><use href="#ic-clock"/></svg></span>
+        <div class="dr-body"><div class="dr-k">Wann</div><div class="dr-v" id="eventWhen">Mo, 21. Dezember · 14:00–15:00</div></div>
+      </div>
+      <div class="detail-row">
+        <span class="glyph-circle sm cobalt" aria-hidden="true"><svg class="ic"><use href="#ic-users"/></svg></span>
+        <div class="dr-body"><div class="dr-k">Teilnehmende</div><div class="dr-v" id="eventWho">Benjamin, omp · 4 Personen</div><div class="dr-note" id="eventWhere">Videocall · omp-web</div></div>
+      </div>
+      <div class="detail-row">
+        <span class="glyph-circle sm sage" aria-hidden="true"><svg class="ic"><use href="#ic-task"/></svg></span>
+        <div class="dr-body"><div class="dr-k">Vorbereitung</div><div class="dr-v" id="eventPrep">Screenshots 1440×900 und 390×844 prüfen</div></div>
+      </div>
+    </div>
+    <div class="dialog-foot">
+      <span class="dialog-note">Kalender · omp-web</span>
+      <button type="button" class="btn btn-ghost press" data-close>Schließen</button>
+      <button type="button" class="btn btn-primary press" data-goto="chat" data-close><svg class="ic" aria-hidden="true"><use href="#ic-chat"/></svg> Im Chat öffnen</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======================= Overlay: Settings-Detail-Sheet ======================= -->
+<div class="overlay overlay-sheet" id="settingsSheet" hidden>
+  <div class="overlay-backdrop" data-close></div>
+  <aside class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" aria-describedby="sheetSub">
+    <div class="sheet-head">
+      <span class="glyph-circle lg cobalt" id="sheetGlyph" aria-hidden="true"><svg class="ic"><use href="#ic-sliders"/></svg></span>
+      <div class="sh-body">
+        <span class="eyebrow" id="sheetKicker">Einstellungen · Modelle</span>
+        <h2 class="sheet-title" id="sheetTitle">Modelle &amp; Rollen</h2>
+        <p class="sheet-sub" id="sheetSub">Weise jedem Aufgabenbereich ein Modell zu.</p>
+      </div>
+      <button type="button" class="icon-btn press" data-close data-autofocus aria-label="Einstellungs-Sheet schließen"><svg class="ic" aria-hidden="true"><use href="#ic-close"/></svg></button>
+    </div>
+    <div class="sheet-body" id="sheetBody"></div>
+    <div class="sheet-foot">
+      <button type="button" class="btn btn-ghost press" data-close>Abbrechen</button>
+      <button type="button" class="btn btn-primary press" data-close id="sheetSave">Speichern</button>
+    </div>
+  </aside>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

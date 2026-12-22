@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="de" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design-Reset Font/Render Probe</title>
+  <link rel="stylesheet" href="../../assets/fonts/fonts.css">
+  <style>
+    :root {
+      --bg: #f4f2ec;
+      --panel: #ffffff;
+      --text: #141414;
+      --muted: #5c5c56;
+      --border: #141414;
+      --accent: #e8ff47;
+    }
+    html[data-theme="dark"] {
+      --bg: #0d0d0f;
+      --panel: #18181b;
+      --text: #f3f3ef;
+      --muted: #9a9a94;
+      --border: #3a3a40;
+      --accent: #e8ff47;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); }
+    body { font-family: "Inter", sans-serif; padding: 24px; }
+    .wrap { max-width: 1080px; margin: 0 auto; display: grid; gap: 16px; }
+    header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+    h1 { font-family: "Stack Sans Notch", "Inter", sans-serif; font-weight: 500; font-size: 40px; line-height: 1.1; margin: 0; letter-spacing: -0.02em; }
+    .mono { font-family: "Geist Mono", monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .card { background: var(--panel); border: 2px solid var(--border); border-radius: 12px; padding: 20px; display: grid; gap: 14px; }
+    .row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-bottom: 10px; border-bottom: 1px dashed var(--border); }
+    .row:last-child { border-bottom: 0; padding-bottom: 0; }
+    .label { font-family: "Geist Mono", monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+    .sample { font-size: 30px; line-height: 1.2; }
+    .f-stack { font-family: "Stack Sans Notch", sans-serif; font-weight: 400; }
+    .f-inter { font-family: "Inter", sans-serif; font-weight: 400; }
+    .f-geist { font-family: "Geist Mono", monospace; font-weight: 400; }
+    .f-grotesk { font-family: "Space Grotesk", sans-serif; font-weight: 500; }
+    .f-spacemono { font-family: "Space Mono", monospace; font-weight: 400; }
+    .f-doto { font-family: "Doto", monospace; font-weight: 700; }
+    .chip { display: inline-block; background: var(--accent); color: #141414; border: 1.5px solid #141414; border-radius: 999px; padding: 4px 12px; font-family: "Geist Mono", monospace; font-size: 11px; font-weight: 600; }
+    @media (max-width: 600px) {
+      body { padding: 16px; }
+      h1 { font-size: 28px; }
+      .sample { font-size: 22px; }
+      .row { flex-direction: column; gap: 4px; }
+      .card { padding: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="mono">Design Reset · 2026-12 · Probe</div>
+        <h1>Tailored digital instrument</h1>
+      </div>
+      <span class="chip" id="theme-chip">LIGHT</span>
+    </header>
+    <section class="card">
+      <div class="row"><span class="label">Stack Sans Notch · 200–700</span><span class="sample f-stack">OpenScale 0123456789 — Display</span></div>
+      <div class="row"><span class="label">Inter · 100–900</span><span class="sample f-inter">OpenScale 0123456789 — Body text</span></div>
+      <div class="row"><span class="label">Geist Mono · 100–900</span><span class="sample f-geist">OpenScale 0123456789 — Mono/Code</span></div>
+      <div class="row"><span class="label">Space Grotesk · 300–700</span><span class="sample f-grotesk">OpenScale 0123456789 — Grotesk</span></div>
+      <div class="row"><span class="label">Space Mono · 400/700</span><span class="sample f-spacemono">OpenScale 0123456789 — Mono</span></div>
+      <div class="row"><span class="label">Doto · 100–900</span><span class="sample f-doto">OpenScale 0123456789 — Doto</span></div>
+    </section>
+    <div class="mono" id="status">fonts pending…</div>
+  </div>
+  <script>
+    window.__setTheme = (theme) => {
+      document.documentElement.dataset.theme = theme;
+      document.getElementById('theme-chip').textContent = theme.toUpperCase();
+    };
+    if (location.hash === '#dark') window.__setTheme('dark');
+    window.__fontReport = async () => {
+      const families = ['Stack Sans Notch', 'Inter', 'Geist Mono', 'Space Grotesk', 'Space Mono', 'Doto'];
+      await document.fonts.ready;
+      const loaded = [];
+      document.fonts.forEach(f => { if (f.status === 'loaded') loaded.push(f.family + ' / ' + f.weight + ' / ' + f.style); });
+      const resources = performance.getEntriesByType('resource')
+        .filter(e => e.name.endsWith('.woff2'))
+        .map(e => ({ file: e.name.split('/').pop(), transfer: e.transferSize, decoded: e.decodedBodySize }));
+      const checks = {};
+      const c = document.createElement('canvas').getContext('2d');
+      for (const fam of families) {
+        await document.fonts.load(`400 20px "${fam}"`, 'OpenScale 0123456789');
+        c.font = `400 20px "${fam}", monospace`;
+        checks[fam] = {
+          check: document.fonts.check(`400 20px "${fam}"`),
+          width: Math.round(c.measureText('OpenScale 0123456789').width * 100) / 100,
+        };
+      }
+      c.font = '400 20px monospace';
+      const fallbackWidth = Math.round(c.measureText('OpenScale 0123456789').width * 100) / 100;
+      document.getElementById('status').textContent = `fonts ready · ${document.fonts.size} faces loaded`;
+      return { fontCount: document.fonts.size, loaded, resources, checks, fallbackWidth };
+    };
+    window.addEventListener('load', () => { window.__fontReport(); });
+  </script>
+</body>
+</html>

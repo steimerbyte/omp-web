@@ -1,0 +1,206 @@
+{
+  "slug": "mosaik",
+  "name": "Mosaik",
+  "paradigm": "Modular Bento Cards / Widget Workspace",
+  "thesis": "Die App ist ein modulares Bento-Board aus großzügig gerundeten Karten (18–24 px) mit kategorischen Farbtints statt grauer Flächen. Keine dauerhafte linke Sidebar: oben eine App-Bar mit Workspace-/Projekt-Switcher, Suche und Avatar; Sitzungen als Karten-Grid, Chat als große Karte mit bunten Tool-Chips und Composer als eigene Karte; Navigation/Explorer als Kacheln; Kalender als Bento-Monat + Termin-Karten + Aufgaben-Karten; Settings als Kachel-Galerie mit Detail-Sheet.",
+  "conceptDoc": "CONCEPT.md",
+  "entry": "index.html",
+  "controls": "?screen=chat|nav|calendar|settings|login&theme=dark|light (Default: chat/dark); Mobil ≤480 px responsiv",
+  "fonts": [
+    "Space Grotesk (fonts/space-grotesk.woff2)",
+    "Inter (fonts/inter-variable.woff2, fonts/inter-latin-ext.woff2)",
+    "Geist Mono (fonts/geist-mono-400.woff2, fonts/geist-mono-latin-ext.woff2)"
+  ],
+  "viewports": {
+    "desktop": {
+      "width": 1440,
+      "height": 900
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844
+    }
+  },
+  "screenshots": [
+    {
+      "file": "png/desktop-chat-dark.png",
+      "screen": "chat",
+      "viewport": "desktop",
+      "theme": "dark",
+      "description": "Chat/Session-Workspace: große Chat-Karte mit bunten Tool-Chips (bash/read/edit/task), Composer als eigene Karte, Sitzungs-, Ziel- und Subagenten-Karten im Rail.",
+      "width": 1440,
+      "height": 900,
+      "bytes": 202047
+    },
+    {
+      "file": "png/desktop-chat-light.png",
+      "screen": "chat",
+      "viewport": "desktop",
+      "theme": "light",
+      "description": "Chat/Session-Workspace in „Paper & Pop“: Paper-Grund, weiße Karten, Kobalt-/Tangerine-/Salbei-/Rose-Tints.",
+      "width": 1440,
+      "height": 900,
+      "bytes": 200989
+    },
+    {
+      "file": "png/desktop-nav-dark.png",
+      "screen": "nav",
+      "viewport": "desktop",
+      "theme": "dark",
+      "description": "Übersicht: Bento-Board mit Sitzungen, Projekten, Kalender, Dateien, Subagenten, Terminal, Scheduled Tasks, Bots und Quick Phrases („Night Pop“).",
+      "width": 1440,
+      "height": 900,
+      "bytes": 217285
+    },
+    {
+      "file": "png/desktop-nav-light.png",
+      "screen": "nav",
+      "viewport": "desktop",
+      "theme": "light",
+      "description": "Übersicht: Bento-Board in „Paper & Pop“ mit getönten Kategorie-Karten.",
+      "width": 1440,
+      "height": 900,
+      "bytes": 212851
+    },
+    {
+      "file": "png/desktop-calendar-dark.png",
+      "screen": "calendar",
+      "viewport": "desktop",
+      "theme": "dark",
+      "description": "Kalender: Bento-Monat Dezember 2026 mit KW-Spalte, heutigem Tag (21.) und Termin-Pills, Tages-Karten, Aufgaben-Karten und Scheduled Task.",
+      "width": 1440,
+      "height": 900,
+      "bytes": 136300
+    },
+    {
+      "file": "png/desktop-calendar-light.png",
+      "screen": "calendar",
+      "viewport": "desktop",
+      "theme": "light",
+      "description": "Kalender in „Paper & Pop“ mit farbigen Termin-Karten.",
+      "width": 1440,
+      "height": 900,
+      "bytes": 141609
+    },
+    {
+      "file": "png/desktop-settings-dark.png",
+      "screen": "settings",
+      "viewport": "desktop",
+      "theme": "dark",
+      "description": "Einstellungen: Kachel-Galerie mit Modellen & Rollen (default/smol/plan/task), Theme, Quick Phrases, Zugriff und Skills & Plugins.",
+      "width": 1440,
+      "height": 900,
+      "bytes": 168483
+    },
+    {
+      "file": "png/desktop-settings-light.png",
+      "screen": "settings",
+      "viewport": "desktop",
+      "theme": "light",
+      "description": "Einstellungen in „Paper & Pop“ mit getönten Kacheln.",
+      "width": 1440,
+      "height": 900,
+      "bytes": 165250
+    },
+    {
+      "file": "png/desktop-login-dark.png",
+      "screen": "login",
+      "viewport": "desktop",
+      "theme": "dark",
+      "description": "Bonus: Login (/login) mit geteilter Mosaik-Karte und Passwortfeld.",
+      "width": 1440,
+      "height": 900,
+      "bytes": 64955
+    },
+    {
+      "file": "png/desktop-login-light.png",
+      "screen": "login",
+      "viewport": "desktop",
+      "theme": "light",
+      "description": "Bonus: Login in „Paper & Pop“.",
+      "width": 1440,
+      "height": 900,
+      "bytes": 62102
+    },
+    {
+      "file": "png/mobile-chat-dark.png",
+      "screen": "chat",
+      "viewport": "mobile",
+      "theme": "dark",
+      "description": "Mobil: Chat als Vollbild-Sheet mit Composer-Karte (Rollen-Segment, Thinking, Senden) und Bottom-Tab-Bar.",
+      "width": 390,
+      "height": 844,
+      "bytes": 92256
+    },
+    {
+      "file": "png/mobile-chat-light.png",
+      "screen": "chat",
+      "viewport": "mobile",
+      "theme": "light",
+      "description": "Mobil: Chat als Vollbild-Sheet in „Paper & Pop“.",
+      "width": 390,
+      "height": 844,
+      "bytes": 92279
+    },
+    {
+      "file": "png/mobile-calendar-dark.png",
+      "screen": "calendar",
+      "viewport": "mobile",
+      "theme": "dark",
+      "description": "Mobil: Kalender mit kompaktem Monatsraster (Event-Punkte), Tages-Karten und Aufgaben.",
+      "width": 390,
+      "height": 844,
+      "bytes": 68687
+    },
+    {
+      "file": "png/mobile-calendar-light.png",
+      "screen": "calendar",
+      "viewport": "mobile",
+      "theme": "light",
+      "description": "Mobil: Kalender in „Paper & Pop“.",
+      "width": 390,
+      "height": 844,
+      "bytes": 68837
+    },
+    {
+      "file": "png/mobile-nav-dark.png",
+      "screen": "nav",
+      "viewport": "mobile",
+      "theme": "dark",
+      "description": "Mobil: Übersicht als 2-spaltiges Widget-Raster (Sitzungen, Projekte, Kalender, Dateien, Subagenten).",
+      "width": 390,
+      "height": 844,
+      "bytes": 93265
+    },
+    {
+      "file": "png/mobile-nav-light.png",
+      "screen": "nav",
+      "viewport": "mobile",
+      "theme": "light",
+      "description": "Mobil: Übersicht in „Paper & Pop“.",
+      "width": 390,
+      "height": 844,
+      "bytes": 91749
+    },
+    {
+      "file": "png/mobile-settings-dark.png",
+      "screen": "settings",
+      "viewport": "mobile",
+      "theme": "dark",
+      "description": "Mobil: Einstellungen als 2-spaltige Kachel-Galerie mit Theme-Umschalter.",
+      "width": 390,
+      "height": 844,
+      "bytes": 74904
+    },
+    {
+      "file": "png/mobile-settings-light.png",
+      "screen": "settings",
+      "viewport": "mobile",
+      "theme": "light",
+      "description": "Mobil: Einstellungen in „Paper & Pop“.",
+      "width": 390,
+      "height": 844,
+      "bytes": 73284
+    }
+  ]
+}

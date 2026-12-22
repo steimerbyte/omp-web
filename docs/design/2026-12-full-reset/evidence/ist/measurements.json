@@ -1,0 +1,6477 @@
+{
+  "date": "2026-12-21",
+  "contrast": {
+    "dark": {
+      "tokens": {
+        "bg": "#08090b",
+        "bg-panel": "#121212",
+        "bg-hover": "#1a1a1a",
+        "bg-selected": "#222",
+        "border": "#252525",
+        "border-strong": "#383838",
+        "text": "#ededed",
+        "text-muted": "#8a8a8a",
+        "text-dim": "#7a7a7a",
+        "accent": "#34e3a0",
+        "accent-fg": "#04140d",
+        "accent-hover": "#25c98a",
+        "user-bg": "#0c0c0c",
+        "assistant-bg": "#08090b",
+        "tool-bg": "#0c0c0c",
+        "success": "#34e3a0",
+        "danger": "#ff6b6b",
+        "warning": "#f5b14b",
+        "violet": "#b3b8ed"
+      },
+      "pairs": {
+        "text auf bg": 17.01,
+        "text auf bg-panel": 16,
+        "text-muted auf bg": 5.77,
+        "text-muted auf bg-panel": 5.43,
+        "text-dim auf bg": 4.64,
+        "text-dim auf bg-panel": 4.36,
+        "text-dim auf bg-hover": 4.05,
+        "accent auf bg": 11.99,
+        "accent auf bg-panel": 11.28,
+        "accent-fg auf accent": 11.38,
+        "border auf bg-panel": 1.22,
+        "border-strong auf bg-panel": 1.6,
+        "danger auf bg-panel": 6.75,
+        "success auf bg-panel": 11.28,
+        "warning auf bg-panel": 10.06,
+        "violet auf bg-panel": 9.81
+      }
+    },
+    "light": {
+      "tokens": {
+        "bg": "#dcddea",
+        "bg-panel": "#cfd2e4",
+        "bg-hover": "#c2c6dd",
+        "bg-selected": "#b5bad5",
+        "border": "#a4aac9",
+        "border-strong": "#8b91b5",
+        "text": "#292b45",
+        "text-muted": "#414765",
+        "text-dim": "#505675",
+        "accent": "#5058b1",
+        "accent-fg": "#f0eff7",
+        "accent-hover": "#373b91",
+        "user-bg": "#d5d7e7",
+        "assistant-bg": "#dcddea",
+        "tool-bg": "#cfd2e4",
+        "success": "#4b6056",
+        "danger": "#a53c59",
+        "warning": "#685b1b",
+        "violet": "#555e88"
+      },
+      "pairs": {
+        "text auf bg": 10.21,
+        "text auf bg-panel": 9.17,
+        "text-muted auf bg": 6.73,
+        "text-muted auf bg-panel": 6.05,
+        "text-dim auf bg": 5.32,
+        "text-dim auf bg-panel": 4.78,
+        "text-dim auf bg-hover": 4.24,
+        "accent auf bg": 4.62,
+        "accent auf bg-panel": 4.15,
+        "accent-fg auf accent": 5.46,
+        "border auf bg-panel": 1.53,
+        "border-strong auf bg-panel": 2.05,
+        "danger auf bg-panel": 4.13,
+        "success auf bg-panel": 4.5,
+        "warning auf bg-panel": 4.51,
+        "violet auf bg-panel": 4.19
+      }
+    }
+  },
+  "focus": {
+    "1440x900": [
+      {
+        "tag": "button",
+        "text": "Projekte",
+        "outline": "solid 2px rgb(0, 180, 255)",
+        "boxShadow": "none",
+        "rect": {
+          "x": 0,
+          "y": 129,
+          "w": 72,
+          "h": 64
+        }
+      },
+      {
+        "tag": "button",
+        "text": "Kalender",
+        "outline": "solid 2px rgb(0, 180, 255)",
+        "boxShadow": "none",
+        "rect": {
+          "x": 0,
+          "y": 197,
+          "w": 72,
+          "h": 64
+        }
+      },
+      {
+        "tag": "button",
+        "text": "Geplant",
+        "outline": "solid 2px rgb(0, 180, 255)",
+        "boxShadow": "none",
+        "rect": {
+          "x": 0,
+          "y": 265,
+          "w": 72,
+          "h": 64
+        }
+      },
+      {
+        "tag": "button",
+        "text": "Skills",
+        "outline": "solid 2px rgb(0, 180, 255)",
+        "boxShadow": "none",
+        "rect": {
+          "x": 0,
+          "y": 333,
+          "w": 72,
+          "h": 64
+        }
+      },
+      {
+        "tag": "button",
+        "text": "Newsletter",
+        "outline": "solid 2px rgb(0, 180, 255)",
+        "boxShadow": "none",
+        "rect": {
+          "x": 0,
+          "y": 401,
+          "w": 72,
+          "h": 64
+        }
+      },
+      {
+        "tag": "button",
+        "text": "Statistik",
+        "outline": "solid 2px rgb(0, 180, 255)",
+        "boxShadow": "none",
+        "rect": {
+          "x": 0,
+          "y": 694,
+          "w": 72,
+          "h": 64
+        }
+      },
+      {
+        "tag": "button",
+        "text": "Einstellungen",
+        "outline": "solid 2px rgb(0, 180, 255)",
+        "boxShadow": "none",
+        "rect": {
+          "x": 0,
+          "y": 762,
+          "w": 72,
+          "h": 64
+        }
+      },
+      {
+        "tag": "button",
+        "text": "Seitenleiste",
+        "outline": "solid 2px rgb(0, 180, 255)",
+        "boxShadow": "none",
+        "rect": {
+          "x": 0,
+          "y": 830,
+          "w": 72,
+          "h": 64
+        }
+      },
+      {
+        "tag": "button",
+        "text": "omp-audit-project",
+        "outline": "solid 2px rgb(0, 180, 255)",
+        "boxShadow": "none",
+        "rect": {
+          "x": 84,
+          "y": 9,
+          "w": 263,
+          "h": 22
+        }
+      },
+      {
+        "tag": "button",
+        "text": "Neue Session in /tmp/omp-audit",
+        "outline": "solid 2px rgb(0, 180, 255)",
+        "boxShadow": "none",
+        "rect": {
+          "x": 355,
+          "y": 14,
+          "w": 28,
+          "h": 28
+        }
+      },
+      {
+        "tag": "button",
+        "text": "Suchen Ctrl+K",
+        "outline": "solid 2px rgb(0, 180, 255)",
+        "boxShadow": "none",
+        "rect": {
+          "x": 84,
+          "y": 64,
+          "w": 295,
+          "h": 36
+        }
+      },
+      {
+        "tag": "button",
+        "text": "Bot anlegen",
+        "outline": "auto 1px rgb(238, 238, 238)",
+        "boxShadow": "none",
+        "rect": {
+          "x": 359,
+          "y": 115,
+          "w": 26,
+          "h": 26
+        }
+      },
+      {
+        "tag": "button",
+        "text": "R Recherche-Bot Sammelt Quelle",
+        "outline": "auto 1px rgb(238, 238, 238)",
+        "boxShadow": "none",
+        "rect": {
+          "x": 80,
+          "y": 149,
+          "w": 277,
+          "h": 47
+        }
+      },
+      {
+        "tag": "button",
+        "text": "Bot-Aktionen",
+        "outline": "auto 1px rgb(238, 238, 238)",
+        "boxShadow": "none",
+        "rect": {
+          "x": 359,
+          "y": 160,
+          "w": 24,
+          "h": 24
+        }
+      }
+    ],
+    "390x844": [
+      {
+        "tag": "button",
+        "text": "Navigation öffnen",
+        "outline": "auto 1px rgb(238, 238, 238)",
+        "boxShadow": "none",
+        "rect": {
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 44
+        }
+      },
+      {
+        "tag": "button",
+        "text": "Sidebar anzeigen",
+        "outline": "auto 1px rgb(238, 238, 238)",
+        "boxShadow": "none",
+        "rect": {
+          "x": 44,
+          "y": 0,
+          "w": 44,
+          "h": 44
+        }
+      },
+      {
+        "tag": "button",
+        "text": "Dunkler Modus (zum Systemmodus",
+        "outline": "auto 1px rgb(238, 238, 238)",
+        "boxShadow": "none",
+        "rect": {
+          "x": 214,
+          "y": 0,
+          "w": 44,
+          "h": 44
+        }
+      },
+      {
+        "tag": "button",
+        "text": "Sprache",
+        "outline": "auto 1px rgb(238, 238, 238)",
+        "boxShadow": "none",
+        "rect": {
+          "x": 258,
+          "y": 0,
+          "w": 44,
+          "h": 44
+        }
+      },
+      {
+        "tag": "button",
+        "text": "Session-Werkzeuge",
+        "outline": "auto 1px rgb(238, 238, 238)",
+        "boxShadow": "none",
+        "rect": {
+          "x": 302,
+          "y": 0,
+          "w": 44,
+          "h": 44
+        }
+      },
+      {
+        "tag": "button",
+        "text": "CPU 55% RAM 44%",
+        "outline": "auto 1px rgb(238, 238, 238)",
+        "boxShadow": "none",
+        "rect": {
+          "x": 88,
+          "y": 0,
+          "w": 130,
+          "h": 44
+        }
+      },
+      {
+        "tag": "button",
+        "text": "11% · 14k/128k",
+        "outline": "auto 1px rgb(238, 238, 238)",
+        "boxShadow": "none",
+        "rect": {
+          "x": 190,
+          "y": 0,
+          "w": 156,
+          "h": 44
+        }
+      },
+      {
+        "tag": "button",
+        "text": "KOPIEREN",
+        "outline": "auto 1px rgb(238, 238, 238)",
+        "boxShadow": "none",
+        "rect": {
+          "x": 16,
+          "y": 173,
+          "w": 76,
+          "h": 20
+        }
+      },
+      {
+        "tag": "button",
+        "text": "PROZESSDETAILS · 1 NACHRICHT ·",
+        "outline": "auto 1px rgb(238, 238, 238)",
+        "boxShadow": "none",
+        "rect": {
+          "x": 16,
+          "y": 215,
+          "w": 317,
+          "h": 26
+        }
+      },
+      {
+        "tag": "button",
+        "text": "ANTWORT Die täglichen Aktionen",
+        "outline": "auto 1px rgb(238, 238, 238)",
+        "boxShadow": "none",
+        "rect": {
+          "x": 16,
+          "y": 255,
+          "w": 358,
+          "h": 44
+        }
+      },
+      {
+        "tag": "button",
+        "text": "KOPIEREN",
+        "outline": "auto 1px rgb(238, 238, 238)",
+        "boxShadow": "none",
+        "rect": {
+          "x": 16,
+          "y": 402,
+          "w": 76,
+          "h": 20
+        }
+      },
+      {
+        "tag": "button",
+        "text": "AB HIER BEARBEITEN",
+        "outline": "auto 1px rgb(238, 238, 238)",
+        "boxShadow": "none",
+        "rect": {
+          "x": 95,
+          "y": 402,
+          "w": 139,
+          "h": 20
+        }
+      },
+      {
+        "tag": "button",
+        "text": "NEUE SESSION",
+        "outline": "auto 1px rgb(238, 238, 238)",
+        "boxShadow": "none",
+        "rect": {
+          "x": 238,
+          "y": 402,
+          "w": 102,
+          "h": 20
+        }
+      },
+      {
+        "tag": "button",
+        "text": "PROZESSDETAILS · 1 NACHRICHT ·",
+        "outline": "auto 1px rgb(238, 238, 238)",
+        "boxShadow": "none",
+        "rect": {
+          "x": 16,
+          "y": 444,
+          "w": 317,
+          "h": 26
+        }
+      }
+    ]
+  },
+  "consoleErrors": [],
+  "pages": {
+    "login-dark-1440x900": {
+      "url": "http://127.0.0.1:30149/login",
+      "themeClass": "notranslate dark",
+      "vw": 1440,
+      "vh": 900,
+      "scroll": {
+        "sw": 1440,
+        "cw": 1440,
+        "sh": 900,
+        "ch": 900
+      },
+      "overflowers": {
+        "count": 0,
+        "sample": []
+      },
+      "geometry": {
+        "rail": null,
+        "sidebar": null,
+        "sidebarInner": null,
+        "topbar": {
+          "x": 240,
+          "y": 108.1,
+          "w": 960,
+          "h": 37.5
+        },
+        "composer": {
+          "x": 535,
+          "y": 428.2,
+          "w": 370,
+          "h": 218
+        },
+        "chatColumn": null
+      },
+      "fonts": {
+        "buckets": {
+          "under10": 0,
+          "10-11": 8,
+          "12-13": 2,
+          "14-15": 2,
+          "16plus": 1
+        },
+        "textEls": 13,
+        "tinySamples": [
+          {
+            "text": "Local · No telemetry",
+            "size": 10
+          },
+          {
+            "text": "Single operator instance",
+            "size": 10
+          },
+          {
+            "text": "Secure access",
+            "size": 10
+          },
+          {
+            "text": "Username",
+            "size": 10
+          },
+          {
+            "text": "Password",
+            "size": 10
+          },
+          {
+            "text": "Show",
+            "size": 10
+          },
+          {
+            "text": "Single operator instance",
+            "size": 10
+          },
+          {
+            "text": "No telemetry · local session",
+            "size": 10
+          }
+        ]
+      },
+      "touch": {
+        "visibleControls": 5,
+        "under44": 5,
+        "examples": [
+          {
+            "tag": "input",
+            "text": "",
+            "w": 368,
+            "h": 36
+          },
+          {
+            "tag": "input",
+            "text": "",
+            "w": 316,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "text": "SHOW",
+            "w": 52,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "text": "Sign in",
+            "w": 370,
+            "h": 40
+          },
+          {
+            "tag": "a",
+            "text": "Forgot password?",
+            "w": 106,
+            "h": 15
+          }
+        ]
+      },
+      "inlineStyled": 4,
+      "totalEls": 47,
+      "buttons": 5,
+      "radiusButtonsSample": [
+        "0px"
+      ],
+      "tokens": {
+        "bg": "#08090b",
+        "bg-panel": "#121212",
+        "bg-hover": "#1a1a1a",
+        "bg-selected": "#222",
+        "border": "#252525",
+        "border-strong": "#383838",
+        "text": "#ededed",
+        "text-muted": "#8a8a8a",
+        "text-dim": "#7a7a7a",
+        "accent": "#34e3a0",
+        "accent-fg": "#04140d",
+        "accent-hover": "#25c98a",
+        "user-bg": "#0c0c0c",
+        "assistant-bg": "#08090b",
+        "tool-bg": "#0c0c0c",
+        "success": "#34e3a0",
+        "danger": "#ff6b6b",
+        "warning": "#f5b14b",
+        "violet": "#b3b8ed"
+      }
+    },
+    "login-light-1440x900": {
+      "url": "http://127.0.0.1:30149/login",
+      "themeClass": "notranslate",
+      "vw": 1440,
+      "vh": 900,
+      "scroll": {
+        "sw": 1440,
+        "cw": 1440,
+        "sh": 900,
+        "ch": 900
+      },
+      "overflowers": {
+        "count": 0,
+        "sample": []
+      },
+      "geometry": {
+        "rail": null,
+        "sidebar": null,
+        "sidebarInner": null,
+        "topbar": {
+          "x": 240,
+          "y": 108.1,
+          "w": 960,
+          "h": 37.5
+        },
+        "composer": {
+          "x": 535,
+          "y": 428.2,
+          "w": 370,
+          "h": 218
+        },
+        "chatColumn": null
+      },
+      "fonts": {
+        "buckets": {
+          "under10": 0,
+          "10-11": 8,
+          "12-13": 2,
+          "14-15": 2,
+          "16plus": 1
+        },
+        "textEls": 13,
+        "tinySamples": [
+          {
+            "text": "Local · No telemetry",
+            "size": 10
+          },
+          {
+            "text": "Single operator instance",
+            "size": 10
+          },
+          {
+            "text": "Secure access",
+            "size": 10
+          },
+          {
+            "text": "Username",
+            "size": 10
+          },
+          {
+            "text": "Password",
+            "size": 10
+          },
+          {
+            "text": "Show",
+            "size": 10
+          },
+          {
+            "text": "Single operator instance",
+            "size": 10
+          },
+          {
+            "text": "No telemetry · local session",
+            "size": 10
+          }
+        ]
+      },
+      "touch": {
+        "visibleControls": 5,
+        "under44": 5,
+        "examples": [
+          {
+            "tag": "input",
+            "text": "",
+            "w": 368,
+            "h": 36
+          },
+          {
+            "tag": "input",
+            "text": "",
+            "w": 316,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "text": "SHOW",
+            "w": 52,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "text": "Sign in",
+            "w": 370,
+            "h": 40
+          },
+          {
+            "tag": "a",
+            "text": "Forgot password?",
+            "w": 106,
+            "h": 15
+          }
+        ]
+      },
+      "inlineStyled": 4,
+      "totalEls": 47,
+      "buttons": 5,
+      "radiusButtonsSample": [
+        "0px"
+      ],
+      "tokens": {
+        "bg": "#dcddea",
+        "bg-panel": "#cfd2e4",
+        "bg-hover": "#c2c6dd",
+        "bg-selected": "#b5bad5",
+        "border": "#a4aac9",
+        "border-strong": "#8b91b5",
+        "text": "#292b45",
+        "text-muted": "#414765",
+        "text-dim": "#505675",
+        "accent": "#5058b1",
+        "accent-fg": "#f0eff7",
+        "accent-hover": "#373b91",
+        "user-bg": "#d5d7e7",
+        "assistant-bg": "#dcddea",
+        "tool-bg": "#cfd2e4",
+        "success": "#4b6056",
+        "danger": "#a53c59",
+        "warning": "#685b1b",
+        "violet": "#555e88"
+      }
+    },
+    "chat-session-dark-1440x900": {
+      "url": "http://127.0.0.1:30149/?session=11111111-aaaa-4bbb-8ccc-000000000001",
+      "themeClass": "notranslate dark",
+      "vw": 1440,
+      "vh": 900,
+      "scroll": {
+        "sw": 1440,
+        "cw": 1440,
+        "sh": 900,
+        "ch": 900
+      },
+      "overflowers": {
+        "count": 2,
+        "sample": [
+          {
+            "tag": "div",
+            "cls": "os-wafer",
+            "text": "",
+            "left": 1299,
+            "right": 1481,
+            "w": 183
+          },
+          {
+            "tag": "span",
+            "cls": "os-crosshair os-crosshair-br",
+            "text": "",
+            "left": 1437,
+            "right": 1444,
+            "w": 7
+          }
+        ]
+      },
+      "geometry": {
+        "rail": {
+          "x": 0,
+          "y": 0,
+          "w": 72,
+          "h": 900
+        },
+        "sidebar": {
+          "x": 72,
+          "y": 0,
+          "w": 320,
+          "h": 900
+        },
+        "sidebarInner": {
+          "x": 72,
+          "y": 0,
+          "w": 320,
+          "h": 900
+        },
+        "topbar": {
+          "x": 72,
+          "y": 0,
+          "w": 319,
+          "h": 56
+        },
+        "composer": {
+          "x": 536,
+          "y": 852,
+          "w": 40,
+          "h": 40
+        },
+        "chatColumn": null
+      },
+      "fonts": {
+        "buckets": {
+          "under10": 20,
+          "10-11": 54,
+          "12-13": 11,
+          "14-15": 5,
+          "16plus": 2
+        },
+        "textEls": 92,
+        "tinySamples": [
+          {
+            "text": "Neu",
+            "size": 9
+          },
+          {
+            "text": "Projekte",
+            "size": 9
+          },
+          {
+            "text": "Kalender",
+            "size": 9
+          },
+          {
+            "text": "Geplant",
+            "size": 9
+          },
+          {
+            "text": "Skills",
+            "size": 9
+          },
+          {
+            "text": "Newsletter",
+            "size": 9
+          },
+          {
+            "text": "Statistik",
+            "size": 9
+          },
+          {
+            "text": "Einstellungen",
+            "size": 9
+          }
+        ]
+      },
+      "touch": {
+        "visibleControls": 81,
+        "under44": 67,
+        "examples": [
+          {
+            "tag": "button",
+            "text": "omp-audit-project",
+            "w": 263,
+            "h": 22
+          },
+          {
+            "tag": "button",
+            "text": "Neue Session in /tmp/omp-a",
+            "w": 28,
+            "h": 28
+          },
+          {
+            "tag": "button",
+            "text": "Suchen Ctrl+K",
+            "w": 295,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "text": "Bot anlegen",
+            "w": 26,
+            "h": 26
+          },
+          {
+            "tag": "button",
+            "text": "Bot-Aktionen",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Bot-Aktionen",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Aktualisieren",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Eigenen Projektpfad hinzuf",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Projekt einklappen",
+            "w": 22,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "text": "omp-audit-project",
+            "w": 216,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "text": "Neue Session in /tmp/omp-a",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Projektaktionen",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "div",
+            "text": "Langer Verlauf: Überlauf u",
+            "w": 295,
+            "h": 32
+          },
+          {
+            "tag": "button",
+            "text": "Sitzungsaktionen",
+            "w": 24,
+            "h": 24
+          }
+        ]
+      },
+      "inlineStyled": 343,
+      "totalEls": 671,
+      "buttons": 81,
+      "radiusButtonsSample": [
+        "0px"
+      ],
+      "tokens": {
+        "bg": "#151820",
+        "bg-panel": "#0f1216",
+        "bg-hover": "#1f252d",
+        "bg-selected": "#003447",
+        "border": "#1f252d",
+        "border-strong": "#383838",
+        "text": "#e5e5e7",
+        "text-muted": "#a7aebb",
+        "text-dim": "#959ba7",
+        "accent": "#00b4ff",
+        "accent-fg": "#04140d",
+        "accent-hover": "#25bcfb",
+        "user-bg": "#0f1216",
+        "assistant-bg": "#151820",
+        "tool-bg": "#0f1216",
+        "success": "#00ff88",
+        "danger": "#ff6370",
+        "warning": "#ffb347",
+        "violet": "#b3b8ed"
+      }
+    },
+    "chat-session-light-1440x900": {
+      "url": "http://127.0.0.1:30149/?session=11111111-aaaa-4bbb-8ccc-000000000001",
+      "themeClass": "notranslate",
+      "vw": 1440,
+      "vh": 900,
+      "scroll": {
+        "sw": 1440,
+        "cw": 1440,
+        "sh": 900,
+        "ch": 900
+      },
+      "overflowers": {
+        "count": 2,
+        "sample": [
+          {
+            "tag": "div",
+            "cls": "os-wafer",
+            "text": "",
+            "left": 1299,
+            "right": 1481,
+            "w": 183
+          },
+          {
+            "tag": "span",
+            "cls": "os-crosshair os-crosshair-br",
+            "text": "",
+            "left": 1437,
+            "right": 1444,
+            "w": 7
+          }
+        ]
+      },
+      "geometry": {
+        "rail": {
+          "x": 0,
+          "y": 0,
+          "w": 72,
+          "h": 900
+        },
+        "sidebar": {
+          "x": 72,
+          "y": 0,
+          "w": 320,
+          "h": 900
+        },
+        "sidebarInner": {
+          "x": 72,
+          "y": 0,
+          "w": 320,
+          "h": 900
+        },
+        "topbar": {
+          "x": 72,
+          "y": 0,
+          "w": 319,
+          "h": 56
+        },
+        "composer": {
+          "x": 536,
+          "y": 852,
+          "w": 40,
+          "h": 40
+        },
+        "chatColumn": null
+      },
+      "fonts": {
+        "buckets": {
+          "under10": 20,
+          "10-11": 54,
+          "12-13": 11,
+          "14-15": 5,
+          "16plus": 2
+        },
+        "textEls": 92,
+        "tinySamples": [
+          {
+            "text": "Neu",
+            "size": 9
+          },
+          {
+            "text": "Projekte",
+            "size": 9
+          },
+          {
+            "text": "Kalender",
+            "size": 9
+          },
+          {
+            "text": "Geplant",
+            "size": 9
+          },
+          {
+            "text": "Skills",
+            "size": 9
+          },
+          {
+            "text": "Newsletter",
+            "size": 9
+          },
+          {
+            "text": "Statistik",
+            "size": 9
+          },
+          {
+            "text": "Einstellungen",
+            "size": 9
+          }
+        ]
+      },
+      "touch": {
+        "visibleControls": 81,
+        "under44": 67,
+        "examples": [
+          {
+            "tag": "button",
+            "text": "omp-audit-project",
+            "w": 263,
+            "h": 22
+          },
+          {
+            "tag": "button",
+            "text": "Neue Session in /tmp/omp-a",
+            "w": 28,
+            "h": 28
+          },
+          {
+            "tag": "button",
+            "text": "Suchen Ctrl+K",
+            "w": 295,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "text": "Bot anlegen",
+            "w": 26,
+            "h": 26
+          },
+          {
+            "tag": "button",
+            "text": "Bot-Aktionen",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Bot-Aktionen",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Aktualisieren",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Eigenen Projektpfad hinzuf",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Projekt einklappen",
+            "w": 22,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "text": "omp-audit-project",
+            "w": 216,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "text": "Neue Session in /tmp/omp-a",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Projektaktionen",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "div",
+            "text": "Langer Verlauf: Überlauf u",
+            "w": 295,
+            "h": 32
+          },
+          {
+            "tag": "button",
+            "text": "Sitzungsaktionen",
+            "w": 24,
+            "h": 24
+          }
+        ]
+      },
+      "inlineStyled": 343,
+      "totalEls": 679,
+      "buttons": 81,
+      "radiusButtonsSample": [
+        "0px"
+      ],
+      "tokens": {
+        "bg": "#f8f8f8",
+        "bg-panel": "#ffffff",
+        "bg-hover": "#e4e4e4",
+        "bg-selected": "#d0d0e0",
+        "border": "#b0b0b0",
+        "border-strong": "#8b91b5",
+        "text": "#000000",
+        "text-muted": "#4f4f4f",
+        "text-dim": "#585858",
+        "accent": "#3f5a5a",
+        "accent-fg": "#f0eff7",
+        "accent-hover": "#354c4c",
+        "user-bg": "#e8e8e8",
+        "assistant-bg": "#f8f8f8",
+        "tool-bg": "#e8e8f0",
+        "success": "#496e49",
+        "danger": "#9b4d4d",
+        "warning": "#7f5f1f",
+        "violet": "#555e88"
+      }
+    },
+    "chat-session-dark-1024x768": {
+      "url": "http://127.0.0.1:30149/?session=11111111-aaaa-4bbb-8ccc-000000000001",
+      "themeClass": "notranslate dark",
+      "vw": 1024,
+      "vh": 768,
+      "scroll": {
+        "sw": 1024,
+        "cw": 1024,
+        "sh": 768,
+        "ch": 768
+      },
+      "overflowers": {
+        "count": 7,
+        "sample": [
+          {
+            "tag": "div",
+            "cls": "os-wafer",
+            "text": "",
+            "left": 883,
+            "right": 1065,
+            "w": 183
+          },
+          {
+            "tag": "div",
+            "cls": "",
+            "text": "CPU 54% 8c RAM 40% 31.3 GB GPU 3% amd",
+            "left": 774,
+            "right": 1062,
+            "w": 289
+          },
+          {
+            "tag": "div",
+            "cls": "",
+            "text": "CPU 54% 8c RAM 40% 31.3 GB GPU 3% amd",
+            "left": 774,
+            "right": 1062,
+            "w": 289
+          },
+          {
+            "tag": "button",
+            "cls": "",
+            "text": "CPU 54% 8c RAM 40% 31.3 GB GPU 3% amd",
+            "left": 774,
+            "right": 1062,
+            "w": 289
+          },
+          {
+            "tag": "span",
+            "cls": "",
+            "text": "GPU 3% amd",
+            "left": 980,
+            "right": 1049,
+            "w": 69
+          },
+          {
+            "tag": "span",
+            "cls": "os-num",
+            "text": "3%",
+            "left": 1013,
+            "right": 1026,
+            "w": 13
+          },
+          {
+            "tag": "span",
+            "cls": "os-crosshair os-crosshair-br",
+            "text": "",
+            "left": 1021,
+            "right": 1028,
+            "w": 7
+          }
+        ]
+      },
+      "geometry": {
+        "rail": {
+          "x": 0,
+          "y": 0,
+          "w": 72,
+          "h": 768
+        },
+        "sidebar": {
+          "x": 72,
+          "y": 0,
+          "w": 320,
+          "h": 768
+        },
+        "sidebarInner": {
+          "x": 72,
+          "y": 0,
+          "w": 320,
+          "h": 768
+        },
+        "topbar": {
+          "x": 72,
+          "y": 0,
+          "w": 319,
+          "h": 56
+        },
+        "composer": {
+          "x": 408,
+          "y": 715,
+          "w": 40,
+          "h": 40
+        },
+        "chatColumn": null
+      },
+      "fonts": {
+        "buckets": {
+          "under10": 20,
+          "10-11": 50,
+          "12-13": 11,
+          "14-15": 4,
+          "16plus": 2
+        },
+        "textEls": 87,
+        "tinySamples": [
+          {
+            "text": "Neu",
+            "size": 9
+          },
+          {
+            "text": "Projekte",
+            "size": 9
+          },
+          {
+            "text": "Kalender",
+            "size": 9
+          },
+          {
+            "text": "Geplant",
+            "size": 9
+          },
+          {
+            "text": "Skills",
+            "size": 9
+          },
+          {
+            "text": "Newsletter",
+            "size": 9
+          },
+          {
+            "text": "Statistik",
+            "size": 9
+          },
+          {
+            "text": "Einstellungen",
+            "size": 9
+          }
+        ]
+      },
+      "touch": {
+        "visibleControls": 79,
+        "under44": 66,
+        "examples": [
+          {
+            "tag": "button",
+            "text": "omp-audit-project",
+            "w": 263,
+            "h": 22
+          },
+          {
+            "tag": "button",
+            "text": "Neue Session in /tmp/omp-a",
+            "w": 28,
+            "h": 28
+          },
+          {
+            "tag": "button",
+            "text": "Suchen Ctrl+K",
+            "w": 295,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "text": "Bot anlegen",
+            "w": 26,
+            "h": 26
+          },
+          {
+            "tag": "button",
+            "text": "Bot-Aktionen",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Bot-Aktionen",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Aktualisieren",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Eigenen Projektpfad hinzuf",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Projekt einklappen",
+            "w": 22,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "text": "omp-audit-project",
+            "w": 216,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "text": "Neue Session in /tmp/omp-a",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Projektaktionen",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "div",
+            "text": "Langer Verlauf: Überlauf u",
+            "w": 295,
+            "h": 32
+          },
+          {
+            "tag": "button",
+            "text": "Sitzungsaktionen",
+            "w": 24,
+            "h": 24
+          }
+        ]
+      },
+      "inlineStyled": 343,
+      "totalEls": 671,
+      "buttons": 79,
+      "radiusButtonsSample": [
+        "0px"
+      ],
+      "tokens": {
+        "bg": "#151820",
+        "bg-panel": "#0f1216",
+        "bg-hover": "#1f252d",
+        "bg-selected": "#003447",
+        "border": "#1f252d",
+        "border-strong": "#383838",
+        "text": "#e5e5e7",
+        "text-muted": "#a7aebb",
+        "text-dim": "#959ba7",
+        "accent": "#00b4ff",
+        "accent-fg": "#04140d",
+        "accent-hover": "#25bcfb",
+        "user-bg": "#0f1216",
+        "assistant-bg": "#151820",
+        "tool-bg": "#0f1216",
+        "success": "#00ff88",
+        "danger": "#ff6370",
+        "warning": "#ffb347",
+        "violet": "#b3b8ed"
+      }
+    },
+    "chat-session-dark-390x844": {
+      "url": "http://127.0.0.1:30149/?session=11111111-aaaa-4bbb-8ccc-000000000001",
+      "themeClass": "notranslate dark",
+      "vw": 390,
+      "vh": 844,
+      "scroll": {
+        "sw": 390,
+        "cw": 390,
+        "sh": 844,
+        "ch": 844
+      },
+      "overflowers": {
+        "count": 7,
+        "sample": [
+          {
+            "tag": "div",
+            "cls": "os-wafer",
+            "text": "",
+            "left": 249,
+            "right": 431,
+            "w": 183
+          },
+          {
+            "tag": "div",
+            "cls": "",
+            "text": "Werkhalle: Navigation und Dichte prüfen ",
+            "left": 218,
+            "right": 438,
+            "w": 220
+          },
+          {
+            "tag": "span",
+            "cls": "",
+            "text": "Werkhalle: Navigation und Dichte prüfen",
+            "left": 232,
+            "right": 423,
+            "w": 191
+          },
+          {
+            "tag": "span",
+            "cls": "",
+            "text": "/tmp/omp-audit-project",
+            "left": 232,
+            "right": 423,
+            "w": 191
+          },
+          {
+            "tag": "span",
+            "cls": "os-crosshair os-crosshair-bl",
+            "text": "",
+            "left": -4,
+            "right": 3,
+            "w": 7
+          },
+          {
+            "tag": "span",
+            "cls": "os-crosshair os-crosshair-br",
+            "text": "",
+            "left": 387,
+            "right": 394,
+            "w": 7
+          },
+          {
+            "tag": "button",
+            "cls": "max-[900px]:min-h-[44px]",
+            "text": "NÄCHSTER SCHRITT",
+            "left": 290,
+            "right": 408,
+            "w": 119
+          }
+        ]
+      },
+      "geometry": {
+        "rail": null,
+        "sidebar": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 844
+        },
+        "sidebarInner": {
+          "x": -340,
+          "y": 44,
+          "w": 340,
+          "h": 800
+        },
+        "topbar": {
+          "x": -340,
+          "y": 44,
+          "w": 339,
+          "h": 57
+        },
+        "composer": {
+          "x": 16,
+          "y": 718,
+          "w": 44,
+          "h": 44
+        },
+        "chatColumn": null
+      },
+      "fonts": {
+        "buckets": {
+          "under10": 10,
+          "10-11": 16,
+          "12-13": 1,
+          "14-15": 4,
+          "16plus": 0
+        },
+        "textEls": 31,
+        "tinySamples": [
+          {
+            "text": "/tmp/omp-audit-project",
+            "size": 10
+          },
+          {
+            "text": "CPU",
+            "size": 10
+          },
+          {
+            "text": "47%",
+            "size": 10
+          },
+          {
+            "text": "RAM",
+            "size": 10
+          },
+          {
+            "text": "40%",
+            "size": 10
+          },
+          {
+            "text": "USER",
+            "size": 10
+          },
+          {
+            "text": "20. Dez. 10:15",
+            "size": 10.5
+          },
+          {
+            "text": "Prozessdetails · 1 Nachricht",
+            "size": 9.5
+          }
+        ]
+      },
+      "touch": {
+        "visibleControls": 26,
+        "under44": 10,
+        "examples": [
+          {
+            "tag": "button",
+            "text": "KOPIEREN",
+            "w": 76,
+            "h": 20
+          },
+          {
+            "tag": "button",
+            "text": "AB HIER BEARBEITEN",
+            "w": 139,
+            "h": 20
+          },
+          {
+            "tag": "button",
+            "text": "NEUE SESSION",
+            "w": 102,
+            "h": 20
+          },
+          {
+            "tag": "button",
+            "text": "PROZESSDETAILS · 1 NACHRIC",
+            "w": 317,
+            "h": 26
+          },
+          {
+            "tag": "button",
+            "text": "KOPIEREN",
+            "w": 76,
+            "h": 20
+          },
+          {
+            "tag": "button",
+            "text": "AB HIER BEARBEITEN",
+            "w": 139,
+            "h": 20
+          },
+          {
+            "tag": "button",
+            "text": "NEUE SESSION",
+            "w": 102,
+            "h": 20
+          },
+          {
+            "tag": "button",
+            "text": "KOPIEREN",
+            "w": 76,
+            "h": 20
+          },
+          {
+            "tag": "button",
+            "text": "AB HIER BEARBEITEN",
+            "w": 139,
+            "h": 20
+          },
+          {
+            "tag": "button",
+            "text": "NEUE SESSION",
+            "w": 102,
+            "h": 20
+          }
+        ]
+      },
+      "inlineStyled": 332,
+      "totalEls": 678,
+      "buttons": 26,
+      "radiusButtonsSample": [
+        "0px"
+      ],
+      "tokens": {
+        "bg": "#151820",
+        "bg-panel": "#0f1216",
+        "bg-hover": "#1f252d",
+        "bg-selected": "#003447",
+        "border": "#1f252d",
+        "border-strong": "#383838",
+        "text": "#e5e5e7",
+        "text-muted": "#a7aebb",
+        "text-dim": "#959ba7",
+        "accent": "#00b4ff",
+        "accent-fg": "#04140d",
+        "accent-hover": "#25bcfb",
+        "user-bg": "#0f1216",
+        "assistant-bg": "#151820",
+        "tool-bg": "#0f1216",
+        "success": "#00ff88",
+        "danger": "#ff6370",
+        "warning": "#ffb347",
+        "violet": "#b3b8ed"
+      }
+    },
+    "chat-session-light-390x844": {
+      "url": "http://127.0.0.1:30149/?session=11111111-aaaa-4bbb-8ccc-000000000001",
+      "themeClass": "notranslate",
+      "vw": 390,
+      "vh": 844,
+      "scroll": {
+        "sw": 390,
+        "cw": 390,
+        "sh": 844,
+        "ch": 844
+      },
+      "overflowers": {
+        "count": 7,
+        "sample": [
+          {
+            "tag": "div",
+            "cls": "os-wafer",
+            "text": "",
+            "left": 248,
+            "right": 432,
+            "w": 183
+          },
+          {
+            "tag": "div",
+            "cls": "",
+            "text": "Werkhalle: Navigation und Dichte prüfen ",
+            "left": 218,
+            "right": 438,
+            "w": 220
+          },
+          {
+            "tag": "span",
+            "cls": "",
+            "text": "Werkhalle: Navigation und Dichte prüfen",
+            "left": 232,
+            "right": 423,
+            "w": 191
+          },
+          {
+            "tag": "span",
+            "cls": "",
+            "text": "/tmp/omp-audit-project",
+            "left": 232,
+            "right": 423,
+            "w": 191
+          },
+          {
+            "tag": "span",
+            "cls": "os-crosshair os-crosshair-bl",
+            "text": "",
+            "left": -4,
+            "right": 3,
+            "w": 7
+          },
+          {
+            "tag": "span",
+            "cls": "os-crosshair os-crosshair-br",
+            "text": "",
+            "left": 387,
+            "right": 394,
+            "w": 7
+          },
+          {
+            "tag": "button",
+            "cls": "max-[900px]:min-h-[44px]",
+            "text": "NÄCHSTER SCHRITT",
+            "left": 290,
+            "right": 408,
+            "w": 119
+          }
+        ]
+      },
+      "geometry": {
+        "rail": null,
+        "sidebar": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 844
+        },
+        "sidebarInner": {
+          "x": -340,
+          "y": 44,
+          "w": 340,
+          "h": 800
+        },
+        "topbar": {
+          "x": -340,
+          "y": 44,
+          "w": 339,
+          "h": 57
+        },
+        "composer": {
+          "x": 16,
+          "y": 718,
+          "w": 44,
+          "h": 44
+        },
+        "chatColumn": null
+      },
+      "fonts": {
+        "buckets": {
+          "under10": 10,
+          "10-11": 16,
+          "12-13": 1,
+          "14-15": 4,
+          "16plus": 0
+        },
+        "textEls": 31,
+        "tinySamples": [
+          {
+            "text": "/tmp/omp-audit-project",
+            "size": 10
+          },
+          {
+            "text": "CPU",
+            "size": 10
+          },
+          {
+            "text": "46%",
+            "size": 10
+          },
+          {
+            "text": "RAM",
+            "size": 10
+          },
+          {
+            "text": "41%",
+            "size": 10
+          },
+          {
+            "text": "USER",
+            "size": 10
+          },
+          {
+            "text": "20. Dez. 10:15",
+            "size": 10.5
+          },
+          {
+            "text": "Prozessdetails · 1 Nachricht",
+            "size": 9.5
+          }
+        ]
+      },
+      "touch": {
+        "visibleControls": 26,
+        "under44": 10,
+        "examples": [
+          {
+            "tag": "button",
+            "text": "KOPIEREN",
+            "w": 76,
+            "h": 20
+          },
+          {
+            "tag": "button",
+            "text": "AB HIER BEARBEITEN",
+            "w": 139,
+            "h": 20
+          },
+          {
+            "tag": "button",
+            "text": "NEUE SESSION",
+            "w": 102,
+            "h": 20
+          },
+          {
+            "tag": "button",
+            "text": "PROZESSDETAILS · 1 NACHRIC",
+            "w": 317,
+            "h": 26
+          },
+          {
+            "tag": "button",
+            "text": "KOPIEREN",
+            "w": 76,
+            "h": 20
+          },
+          {
+            "tag": "button",
+            "text": "AB HIER BEARBEITEN",
+            "w": 139,
+            "h": 20
+          },
+          {
+            "tag": "button",
+            "text": "NEUE SESSION",
+            "w": 102,
+            "h": 20
+          },
+          {
+            "tag": "button",
+            "text": "KOPIEREN",
+            "w": 76,
+            "h": 20
+          },
+          {
+            "tag": "button",
+            "text": "AB HIER BEARBEITEN",
+            "w": 139,
+            "h": 20
+          },
+          {
+            "tag": "button",
+            "text": "NEUE SESSION",
+            "w": 102,
+            "h": 20
+          }
+        ]
+      },
+      "inlineStyled": 332,
+      "totalEls": 686,
+      "buttons": 26,
+      "radiusButtonsSample": [
+        "0px"
+      ],
+      "tokens": {
+        "bg": "#f8f8f8",
+        "bg-panel": "#ffffff",
+        "bg-hover": "#e4e4e4",
+        "bg-selected": "#d0d0e0",
+        "border": "#b0b0b0",
+        "border-strong": "#8b91b5",
+        "text": "#000000",
+        "text-muted": "#4f4f4f",
+        "text-dim": "#585858",
+        "accent": "#3f5a5a",
+        "accent-fg": "#f0eff7",
+        "accent-hover": "#354c4c",
+        "user-bg": "#e8e8e8",
+        "assistant-bg": "#f8f8f8",
+        "tool-bg": "#e8e8f0",
+        "success": "#496e49",
+        "danger": "#9b4d4d",
+        "warning": "#7f5f1f",
+        "violet": "#555e88"
+      }
+    },
+    "chat-empty-dark-1440x900": {
+      "url": "http://127.0.0.1:30149/?cwd=%2Ftmp%2Fomp-audit-project",
+      "themeClass": "notranslate dark",
+      "vw": 1440,
+      "vh": 900,
+      "scroll": {
+        "sw": 1440,
+        "cw": 1440,
+        "sh": 900,
+        "ch": 900
+      },
+      "overflowers": {
+        "count": 2,
+        "sample": [
+          {
+            "tag": "div",
+            "cls": "os-wafer",
+            "text": "",
+            "left": 1299,
+            "right": 1481,
+            "w": 183
+          },
+          {
+            "tag": "span",
+            "cls": "os-crosshair os-crosshair-br",
+            "text": "",
+            "left": 1437,
+            "right": 1444,
+            "w": 7
+          }
+        ]
+      },
+      "geometry": {
+        "rail": {
+          "x": 0,
+          "y": 0,
+          "w": 72,
+          "h": 900
+        },
+        "sidebar": {
+          "x": 72,
+          "y": 0,
+          "w": 320,
+          "h": 900
+        },
+        "sidebarInner": {
+          "x": 72,
+          "y": 0,
+          "w": 320,
+          "h": 900
+        },
+        "topbar": {
+          "x": 72,
+          "y": 0,
+          "w": 319,
+          "h": 56
+        },
+        "composer": {
+          "x": 552,
+          "y": 544,
+          "w": 40,
+          "h": 40
+        },
+        "chatColumn": null
+      },
+      "fonts": {
+        "buckets": {
+          "under10": 15,
+          "10-11": 39,
+          "12-13": 10,
+          "14-15": 1,
+          "16plus": 2
+        },
+        "textEls": 67,
+        "tinySamples": [
+          {
+            "text": "Neu",
+            "size": 9
+          },
+          {
+            "text": "Projekte",
+            "size": 9
+          },
+          {
+            "text": "Kalender",
+            "size": 9
+          },
+          {
+            "text": "Geplant",
+            "size": 9
+          },
+          {
+            "text": "Skills",
+            "size": 9
+          },
+          {
+            "text": "Newsletter",
+            "size": 9
+          },
+          {
+            "text": "Statistik",
+            "size": 9
+          },
+          {
+            "text": "Einstellungen",
+            "size": 9
+          }
+        ]
+      },
+      "touch": {
+        "visibleControls": 66,
+        "under44": 53,
+        "examples": [
+          {
+            "tag": "button",
+            "text": "omp-audit-project",
+            "w": 263,
+            "h": 22
+          },
+          {
+            "tag": "button",
+            "text": "Neue Session in /tmp/omp-a",
+            "w": 28,
+            "h": 28
+          },
+          {
+            "tag": "button",
+            "text": "Suchen Ctrl+K",
+            "w": 295,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "text": "Bot anlegen",
+            "w": 26,
+            "h": 26
+          },
+          {
+            "tag": "button",
+            "text": "Bot-Aktionen",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Bot-Aktionen",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Aktualisieren",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Eigenen Projektpfad hinzuf",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Projekt einklappen",
+            "w": 22,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "text": "omp-audit-project",
+            "w": 216,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "text": "Neue Session in /tmp/omp-a",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Projektaktionen",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "div",
+            "text": "Langer Verlauf: Überlauf u",
+            "w": 295,
+            "h": 32
+          },
+          {
+            "tag": "button",
+            "text": "Sitzungsaktionen",
+            "w": 24,
+            "h": 24
+          }
+        ]
+      },
+      "inlineStyled": 265,
+      "totalEls": 522,
+      "buttons": 66,
+      "radiusButtonsSample": [
+        "0px"
+      ],
+      "tokens": {
+        "bg": "#151820",
+        "bg-panel": "#0f1216",
+        "bg-hover": "#1f252d",
+        "bg-selected": "#003447",
+        "border": "#1f252d",
+        "border-strong": "#383838",
+        "text": "#e5e5e7",
+        "text-muted": "#a7aebb",
+        "text-dim": "#959ba7",
+        "accent": "#00b4ff",
+        "accent-fg": "#04140d",
+        "accent-hover": "#25bcfb",
+        "user-bg": "#0f1216",
+        "assistant-bg": "#151820",
+        "tool-bg": "#0f1216",
+        "success": "#00ff88",
+        "danger": "#ff6370",
+        "warning": "#ffb347",
+        "violet": "#b3b8ed"
+      }
+    },
+    "chat-empty-light-1440x900": {
+      "url": "http://127.0.0.1:30149/?cwd=%2Ftmp%2Fomp-audit-project",
+      "themeClass": "notranslate",
+      "vw": 1440,
+      "vh": 900,
+      "scroll": {
+        "sw": 1440,
+        "cw": 1440,
+        "sh": 900,
+        "ch": 900
+      },
+      "overflowers": {
+        "count": 2,
+        "sample": [
+          {
+            "tag": "div",
+            "cls": "os-wafer",
+            "text": "",
+            "left": 1298,
+            "right": 1482,
+            "w": 183
+          },
+          {
+            "tag": "span",
+            "cls": "os-crosshair os-crosshair-br",
+            "text": "",
+            "left": 1437,
+            "right": 1444,
+            "w": 7
+          }
+        ]
+      },
+      "geometry": {
+        "rail": {
+          "x": 0,
+          "y": 0,
+          "w": 72,
+          "h": 900
+        },
+        "sidebar": {
+          "x": 72,
+          "y": 0,
+          "w": 320,
+          "h": 900
+        },
+        "sidebarInner": {
+          "x": 72,
+          "y": 0,
+          "w": 320,
+          "h": 900
+        },
+        "topbar": {
+          "x": 72,
+          "y": 0,
+          "w": 319,
+          "h": 56
+        },
+        "composer": {
+          "x": 552,
+          "y": 544,
+          "w": 40,
+          "h": 40
+        },
+        "chatColumn": null
+      },
+      "fonts": {
+        "buckets": {
+          "under10": 15,
+          "10-11": 39,
+          "12-13": 10,
+          "14-15": 1,
+          "16plus": 2
+        },
+        "textEls": 67,
+        "tinySamples": [
+          {
+            "text": "Neu",
+            "size": 9
+          },
+          {
+            "text": "Projekte",
+            "size": 9
+          },
+          {
+            "text": "Kalender",
+            "size": 9
+          },
+          {
+            "text": "Geplant",
+            "size": 9
+          },
+          {
+            "text": "Skills",
+            "size": 9
+          },
+          {
+            "text": "Newsletter",
+            "size": 9
+          },
+          {
+            "text": "Statistik",
+            "size": 9
+          },
+          {
+            "text": "Einstellungen",
+            "size": 9
+          }
+        ]
+      },
+      "touch": {
+        "visibleControls": 66,
+        "under44": 53,
+        "examples": [
+          {
+            "tag": "button",
+            "text": "omp-audit-project",
+            "w": 263,
+            "h": 22
+          },
+          {
+            "tag": "button",
+            "text": "Neue Session in /tmp/omp-a",
+            "w": 28,
+            "h": 28
+          },
+          {
+            "tag": "button",
+            "text": "Suchen Ctrl+K",
+            "w": 295,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "text": "Bot anlegen",
+            "w": 26,
+            "h": 26
+          },
+          {
+            "tag": "button",
+            "text": "Bot-Aktionen",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Bot-Aktionen",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Aktualisieren",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Eigenen Projektpfad hinzuf",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Projekt einklappen",
+            "w": 22,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "text": "omp-audit-project",
+            "w": 216,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "text": "Neue Session in /tmp/omp-a",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Projektaktionen",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "div",
+            "text": "Langer Verlauf: Überlauf u",
+            "w": 295,
+            "h": 32
+          },
+          {
+            "tag": "button",
+            "text": "Sitzungsaktionen",
+            "w": 24,
+            "h": 24
+          }
+        ]
+      },
+      "inlineStyled": 265,
+      "totalEls": 530,
+      "buttons": 66,
+      "radiusButtonsSample": [
+        "0px"
+      ],
+      "tokens": {
+        "bg": "#f8f8f8",
+        "bg-panel": "#ffffff",
+        "bg-hover": "#e4e4e4",
+        "bg-selected": "#d0d0e0",
+        "border": "#b0b0b0",
+        "border-strong": "#8b91b5",
+        "text": "#000000",
+        "text-muted": "#4f4f4f",
+        "text-dim": "#585858",
+        "accent": "#3f5a5a",
+        "accent-fg": "#f0eff7",
+        "accent-hover": "#354c4c",
+        "user-bg": "#e8e8e8",
+        "assistant-bg": "#f8f8f8",
+        "tool-bg": "#e8e8f0",
+        "success": "#496e49",
+        "danger": "#9b4d4d",
+        "warning": "#7f5f1f",
+        "violet": "#555e88"
+      }
+    },
+    "chat-empty-dark-390x844": {
+      "url": "http://127.0.0.1:30149/?cwd=%2Ftmp%2Fomp-audit-project",
+      "themeClass": "notranslate dark",
+      "vw": 390,
+      "vh": 844,
+      "scroll": {
+        "sw": 390,
+        "cw": 390,
+        "sh": 844,
+        "ch": 844
+      },
+      "overflowers": {
+        "count": 5,
+        "sample": [
+          {
+            "tag": "div",
+            "cls": "os-wafer",
+            "text": "",
+            "left": 248,
+            "right": 432,
+            "w": 183
+          },
+          {
+            "tag": "button",
+            "cls": "",
+            "text": "Dunkler Modus (zum Systemmodus klicken)",
+            "left": 388,
+            "right": 432,
+            "w": 44
+          },
+          {
+            "tag": "span",
+            "cls": "os-crosshair os-crosshair-bl",
+            "text": "",
+            "left": -4,
+            "right": 3,
+            "w": 7
+          },
+          {
+            "tag": "span",
+            "cls": "os-crosshair os-crosshair-br",
+            "text": "",
+            "left": 387,
+            "right": 394,
+            "w": 7
+          },
+          {
+            "tag": "button",
+            "cls": "max-[900px]:min-h-[44px]",
+            "text": "NÄCHSTER SCHRITT",
+            "left": 304,
+            "right": 422,
+            "w": 119
+          }
+        ]
+      },
+      "geometry": {
+        "rail": null,
+        "sidebar": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 844
+        },
+        "sidebarInner": {
+          "x": -340,
+          "y": 44,
+          "w": 340,
+          "h": 800
+        },
+        "topbar": {
+          "x": -340,
+          "y": 44,
+          "w": 339,
+          "h": 57
+        },
+        "composer": {
+          "x": 30,
+          "y": 718,
+          "w": 44,
+          "h": 44
+        },
+        "chatColumn": null
+      },
+      "fonts": {
+        "buckets": {
+          "under10": 6,
+          "10-11": 7,
+          "12-13": 0,
+          "14-15": 1,
+          "16plus": 0
+        },
+        "textEls": 14,
+        "tinySamples": [
+          {
+            "text": "/tmp/omp-audit-project",
+            "size": 10
+          },
+          {
+            "text": "CPU",
+            "size": 10
+          },
+          {
+            "text": "61%",
+            "size": 10
+          },
+          {
+            "text": "RAM",
+            "size": 10
+          },
+          {
+            "text": "41%",
+            "size": 10
+          },
+          {
+            "text": "NEW SESSION",
+            "size": 10
+          },
+          {
+            "text": "web v0.31.0 · omp v18.14.0",
+            "size": 9.5
+          },
+          {
+            "text": "Zusammenfassen",
+            "size": 9.5
+          }
+        ]
+      },
+      "touch": {
+        "visibleControls": 15,
+        "under44": 0,
+        "examples": []
+      },
+      "inlineStyled": 258,
+      "totalEls": 538,
+      "buttons": 15,
+      "radiusButtonsSample": [
+        "0px"
+      ],
+      "tokens": {
+        "bg": "#151820",
+        "bg-panel": "#0f1216",
+        "bg-hover": "#1f252d",
+        "bg-selected": "#003447",
+        "border": "#1f252d",
+        "border-strong": "#383838",
+        "text": "#e5e5e7",
+        "text-muted": "#a7aebb",
+        "text-dim": "#959ba7",
+        "accent": "#00b4ff",
+        "accent-fg": "#04140d",
+        "accent-hover": "#25bcfb",
+        "user-bg": "#0f1216",
+        "assistant-bg": "#151820",
+        "tool-bg": "#0f1216",
+        "success": "#00ff88",
+        "danger": "#ff6370",
+        "warning": "#ffb347",
+        "violet": "#b3b8ed"
+      }
+    },
+    "chat-overfull-dark-1440x900": {
+      "url": "http://127.0.0.1:30149/?session=33333333-cccc-4ddd-8eee-000000000003",
+      "themeClass": "notranslate dark",
+      "vw": 1440,
+      "vh": 900,
+      "scroll": {
+        "sw": 1440,
+        "cw": 1440,
+        "sh": 900,
+        "ch": 900
+      },
+      "overflowers": {
+        "count": 2,
+        "sample": [
+          {
+            "tag": "div",
+            "cls": "os-wafer",
+            "text": "",
+            "left": 1298,
+            "right": 1482,
+            "w": 183
+          },
+          {
+            "tag": "span",
+            "cls": "os-crosshair os-crosshair-br",
+            "text": "",
+            "left": 1437,
+            "right": 1444,
+            "w": 7
+          }
+        ]
+      },
+      "geometry": {
+        "rail": {
+          "x": 0,
+          "y": 0,
+          "w": 72,
+          "h": 900
+        },
+        "sidebar": {
+          "x": 72,
+          "y": 0,
+          "w": 320,
+          "h": 900
+        },
+        "sidebarInner": {
+          "x": 72,
+          "y": 0,
+          "w": 320,
+          "h": 900
+        },
+        "topbar": {
+          "x": 72,
+          "y": 0,
+          "w": 319,
+          "h": 56
+        },
+        "composer": {
+          "x": 536,
+          "y": 852,
+          "w": 40,
+          "h": 40
+        },
+        "chatColumn": null
+      },
+      "fonts": {
+        "buckets": {
+          "under10": 21,
+          "10-11": 53,
+          "12-13": 19,
+          "14-15": 3,
+          "16plus": 2
+        },
+        "textEls": 98,
+        "tinySamples": [
+          {
+            "text": "Neu",
+            "size": 9
+          },
+          {
+            "text": "Projekte",
+            "size": 9
+          },
+          {
+            "text": "Kalender",
+            "size": 9
+          },
+          {
+            "text": "Geplant",
+            "size": 9
+          },
+          {
+            "text": "Skills",
+            "size": 9
+          },
+          {
+            "text": "Newsletter",
+            "size": 9
+          },
+          {
+            "text": "Statistik",
+            "size": 9
+          },
+          {
+            "text": "Einstellungen",
+            "size": 9
+          }
+        ]
+      },
+      "touch": {
+        "visibleControls": 79,
+        "under44": 65,
+        "examples": [
+          {
+            "tag": "button",
+            "text": "omp-audit-project",
+            "w": 263,
+            "h": 22
+          },
+          {
+            "tag": "button",
+            "text": "Neue Session in /tmp/omp-a",
+            "w": 28,
+            "h": 28
+          },
+          {
+            "tag": "button",
+            "text": "Suchen Ctrl+K",
+            "w": 295,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "text": "Bot anlegen",
+            "w": 26,
+            "h": 26
+          },
+          {
+            "tag": "button",
+            "text": "Bot-Aktionen",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Bot-Aktionen",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Aktualisieren",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Eigenen Projektpfad hinzuf",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Projekt einklappen",
+            "w": 22,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "text": "omp-audit-project",
+            "w": 216,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "text": "Neue Session in /tmp/omp-a",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Projektaktionen",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "div",
+            "text": "Langer Verlauf: Überlauf u",
+            "w": 295,
+            "h": 32
+          },
+          {
+            "tag": "button",
+            "text": "Sitzungsaktionen",
+            "w": 24,
+            "h": 24
+          }
+        ]
+      },
+      "inlineStyled": 371,
+      "totalEls": 730,
+      "buttons": 79,
+      "radiusButtonsSample": [
+        "0px"
+      ],
+      "tokens": {
+        "bg": "#151820",
+        "bg-panel": "#0f1216",
+        "bg-hover": "#1f252d",
+        "bg-selected": "#003447",
+        "border": "#1f252d",
+        "border-strong": "#383838",
+        "text": "#e5e5e7",
+        "text-muted": "#a7aebb",
+        "text-dim": "#959ba7",
+        "accent": "#00b4ff",
+        "accent-fg": "#04140d",
+        "accent-hover": "#25bcfb",
+        "user-bg": "#0f1216",
+        "assistant-bg": "#151820",
+        "tool-bg": "#0f1216",
+        "success": "#00ff88",
+        "danger": "#ff6370",
+        "warning": "#ffb347",
+        "violet": "#b3b8ed"
+      }
+    },
+    "chat-overfull-dark-390x844": {
+      "url": "http://127.0.0.1:30149/?session=33333333-cccc-4ddd-8eee-000000000003",
+      "themeClass": "notranslate dark",
+      "vw": 390,
+      "vh": 844,
+      "scroll": {
+        "sw": 390,
+        "cw": 390,
+        "sh": 844,
+        "ch": 844
+      },
+      "overflowers": {
+        "count": 7,
+        "sample": [
+          {
+            "tag": "div",
+            "cls": "os-wafer",
+            "text": "",
+            "left": 249,
+            "right": 431,
+            "w": 183
+          },
+          {
+            "tag": "div",
+            "cls": "",
+            "text": "Langer Verlauf: Überlauf und Dichte /tmp",
+            "left": 218,
+            "right": 438,
+            "w": 220
+          },
+          {
+            "tag": "span",
+            "cls": "",
+            "text": "Langer Verlauf: Überlauf und Dichte",
+            "left": 232,
+            "right": 423,
+            "w": 191
+          },
+          {
+            "tag": "span",
+            "cls": "",
+            "text": "/tmp/omp-audit-project",
+            "left": 232,
+            "right": 423,
+            "w": 191
+          },
+          {
+            "tag": "span",
+            "cls": "os-crosshair os-crosshair-bl",
+            "text": "",
+            "left": -4,
+            "right": 3,
+            "w": 7
+          },
+          {
+            "tag": "span",
+            "cls": "os-crosshair os-crosshair-br",
+            "text": "",
+            "left": 387,
+            "right": 394,
+            "w": 7
+          },
+          {
+            "tag": "button",
+            "cls": "max-[900px]:min-h-[44px]",
+            "text": "NÄCHSTER SCHRITT",
+            "left": 290,
+            "right": 408,
+            "w": 119
+          }
+        ]
+      },
+      "geometry": {
+        "rail": null,
+        "sidebar": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 844
+        },
+        "sidebarInner": {
+          "x": -340,
+          "y": 44,
+          "w": 340,
+          "h": 800
+        },
+        "topbar": {
+          "x": -340,
+          "y": 44,
+          "w": 339,
+          "h": 57
+        },
+        "composer": {
+          "x": 16,
+          "y": 718,
+          "w": 44,
+          "h": 44
+        },
+        "chatColumn": null
+      },
+      "fonts": {
+        "buckets": {
+          "under10": 10,
+          "10-11": 15,
+          "12-13": 9,
+          "14-15": 2,
+          "16plus": 0
+        },
+        "textEls": 36,
+        "tinySamples": [
+          {
+            "text": "/tmp/omp-audit-project",
+            "size": 10
+          },
+          {
+            "text": "CPU",
+            "size": 10
+          },
+          {
+            "text": "59%",
+            "size": 10
+          },
+          {
+            "text": "RAM",
+            "size": 10
+          },
+          {
+            "text": "41%",
+            "size": 10
+          },
+          {
+            "text": "Antwort",
+            "size": 10
+          },
+          {
+            "text": "Runde 7: Die Messung ergab e",
+            "size": 11
+          },
+          {
+            "text": "19:03",
+            "size": 10
+          }
+        ]
+      },
+      "touch": {
+        "visibleControls": 20,
+        "under44": 4,
+        "examples": [
+          {
+            "tag": "button",
+            "text": "KOPIEREN",
+            "w": 76,
+            "h": 20
+          },
+          {
+            "tag": "button",
+            "text": "AB HIER BEARBEITEN",
+            "w": 139,
+            "h": 20
+          },
+          {
+            "tag": "button",
+            "text": "NEUE SESSION",
+            "w": 102,
+            "h": 20
+          },
+          {
+            "tag": "button",
+            "text": "PROZESSDETAILS · 1 NACHRIC",
+            "w": 216,
+            "h": 26
+          }
+        ]
+      },
+      "inlineStyled": 360,
+      "totalEls": 737,
+      "buttons": 20,
+      "radiusButtonsSample": [
+        "0px"
+      ],
+      "tokens": {
+        "bg": "#151820",
+        "bg-panel": "#0f1216",
+        "bg-hover": "#1f252d",
+        "bg-selected": "#003447",
+        "border": "#1f252d",
+        "border-strong": "#383838",
+        "text": "#e5e5e7",
+        "text-muted": "#a7aebb",
+        "text-dim": "#959ba7",
+        "accent": "#00b4ff",
+        "accent-fg": "#04140d",
+        "accent-hover": "#25bcfb",
+        "user-bg": "#0f1216",
+        "assistant-bg": "#151820",
+        "tool-bg": "#0f1216",
+        "success": "#00ff88",
+        "danger": "#ff6370",
+        "warning": "#ffb347",
+        "violet": "#b3b8ed"
+      }
+    },
+    "chat-overfull-scrolled-dark-390x844": {
+      "url": "http://127.0.0.1:30149/?session=33333333-cccc-4ddd-8eee-000000000003",
+      "themeClass": "notranslate dark",
+      "vw": 390,
+      "vh": 844,
+      "scroll": {
+        "sw": 390,
+        "cw": 390,
+        "sh": 844,
+        "ch": 844
+      },
+      "overflowers": {
+        "count": 7,
+        "sample": [
+          {
+            "tag": "div",
+            "cls": "os-wafer",
+            "text": "",
+            "left": 248,
+            "right": 432,
+            "w": 184
+          },
+          {
+            "tag": "div",
+            "cls": "",
+            "text": "Langer Verlauf: Überlauf und Dichte /tmp",
+            "left": 218,
+            "right": 438,
+            "w": 220
+          },
+          {
+            "tag": "span",
+            "cls": "",
+            "text": "Langer Verlauf: Überlauf und Dichte",
+            "left": 232,
+            "right": 423,
+            "w": 191
+          },
+          {
+            "tag": "span",
+            "cls": "",
+            "text": "/tmp/omp-audit-project",
+            "left": 232,
+            "right": 423,
+            "w": 191
+          },
+          {
+            "tag": "span",
+            "cls": "os-crosshair os-crosshair-bl",
+            "text": "",
+            "left": -4,
+            "right": 3,
+            "w": 7
+          },
+          {
+            "tag": "span",
+            "cls": "os-crosshair os-crosshair-br",
+            "text": "",
+            "left": 387,
+            "right": 394,
+            "w": 7
+          },
+          {
+            "tag": "button",
+            "cls": "max-[900px]:min-h-[44px]",
+            "text": "NÄCHSTER SCHRITT",
+            "left": 290,
+            "right": 408,
+            "w": 119
+          }
+        ]
+      },
+      "geometry": {
+        "rail": null,
+        "sidebar": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 844
+        },
+        "sidebarInner": {
+          "x": -340,
+          "y": 44,
+          "w": 340,
+          "h": 800
+        },
+        "topbar": {
+          "x": -340,
+          "y": 44,
+          "w": 339,
+          "h": 57
+        },
+        "composer": {
+          "x": 16,
+          "y": 718,
+          "w": 44,
+          "h": 44
+        },
+        "chatColumn": null
+      },
+      "fonts": {
+        "buckets": {
+          "under10": 10,
+          "10-11": 12,
+          "12-13": 9,
+          "14-15": 2,
+          "16plus": 0
+        },
+        "textEls": 33,
+        "tinySamples": [
+          {
+            "text": "/tmp/omp-audit-project",
+            "size": 10
+          },
+          {
+            "text": "CPU",
+            "size": 10
+          },
+          {
+            "text": "59%",
+            "size": 10
+          },
+          {
+            "text": "RAM",
+            "size": 10
+          },
+          {
+            "text": "42%",
+            "size": 10
+          },
+          {
+            "text": "USER",
+            "size": 10
+          },
+          {
+            "text": "18. Dez. 19:03",
+            "size": 10.5
+          },
+          {
+            "text": "Prozessdetails · 1 Nachricht",
+            "size": 9.5
+          }
+        ]
+      },
+      "touch": {
+        "visibleControls": 19,
+        "under44": 4,
+        "examples": [
+          {
+            "tag": "button",
+            "text": "KOPIEREN",
+            "w": 76,
+            "h": 20
+          },
+          {
+            "tag": "button",
+            "text": "AB HIER BEARBEITEN",
+            "w": 139,
+            "h": 20
+          },
+          {
+            "tag": "button",
+            "text": "NEUE SESSION",
+            "w": 102,
+            "h": 20
+          },
+          {
+            "tag": "button",
+            "text": "PROZESSDETAILS · 1 NACHRIC",
+            "w": 216,
+            "h": 26
+          }
+        ]
+      },
+      "inlineStyled": 360,
+      "totalEls": 737,
+      "buttons": 19,
+      "radiusButtonsSample": [
+        "0px"
+      ],
+      "tokens": {
+        "bg": "#151820",
+        "bg-panel": "#0f1216",
+        "bg-hover": "#1f252d",
+        "bg-selected": "#003447",
+        "border": "#1f252d",
+        "border-strong": "#383838",
+        "text": "#e5e5e7",
+        "text-muted": "#a7aebb",
+        "text-dim": "#959ba7",
+        "accent": "#00b4ff",
+        "accent-fg": "#04140d",
+        "accent-hover": "#25bcfb",
+        "user-bg": "#0f1216",
+        "assistant-bg": "#151820",
+        "tool-bg": "#0f1216",
+        "success": "#00ff88",
+        "danger": "#ff6370",
+        "warning": "#ffb347",
+        "violet": "#b3b8ed"
+      }
+    },
+    "explorer-file-open-dark-1440x900": {
+      "url": "http://127.0.0.1:30149/?session=11111111-aaaa-4bbb-8ccc-000000000001",
+      "themeClass": "notranslate dark",
+      "vw": 1440,
+      "vh": 900,
+      "scroll": {
+        "sw": 1440,
+        "cw": 1440,
+        "sh": 900,
+        "ch": 900
+      },
+      "overflowers": {
+        "count": 6,
+        "sample": [
+          {
+            "tag": "div",
+            "cls": "os-plate-strip",
+            "text": "README.md",
+            "left": 866,
+            "right": 1441,
+            "w": 575
+          },
+          {
+            "tag": "div",
+            "cls": "",
+            "text": "README.md MARKDOWN · 4 LINES · 51 B Sour",
+            "left": 866,
+            "right": 1441,
+            "w": 575
+          },
+          {
+            "tag": "div",
+            "cls": "file-viewer-shell",
+            "text": "README.md MARKDOWN · 4 LINES · 51 B Sour",
+            "left": 866,
+            "right": 1441,
+            "w": 575
+          },
+          {
+            "tag": "div",
+            "cls": "file-viewer-toolbar os-plate-strip",
+            "text": "README.md MARKDOWN · 4 LINES · 51 B Sour",
+            "left": 866,
+            "right": 1441,
+            "w": 575
+          },
+          {
+            "tag": "div",
+            "cls": "file-viewer-content",
+            "text": "Demo-Projekt Beispielprojekt fuer das UI",
+            "left": 866,
+            "right": 1441,
+            "w": 575
+          },
+          {
+            "tag": "div",
+            "cls": "markdown-body markdown-file-preview",
+            "text": "Demo-Projekt Beispielprojekt fuer das UI",
+            "left": 866,
+            "right": 1441,
+            "w": 575
+          }
+        ]
+      },
+      "geometry": {
+        "rail": {
+          "x": 0,
+          "y": 0,
+          "w": 72,
+          "h": 900
+        },
+        "sidebar": {
+          "x": 72,
+          "y": 0,
+          "w": 320,
+          "h": 900
+        },
+        "sidebarInner": {
+          "x": 72,
+          "y": 0,
+          "w": 320,
+          "h": 900
+        },
+        "topbar": {
+          "x": 72,
+          "y": 0,
+          "w": 319,
+          "h": 56
+        },
+        "composer": {
+          "x": 408,
+          "y": 852,
+          "w": 40,
+          "h": 40
+        },
+        "chatColumn": null
+      },
+      "fonts": {
+        "buckets": {
+          "under10": 21,
+          "10-11": 59,
+          "12-13": 11,
+          "14-15": 6,
+          "16plus": 3
+        },
+        "textEls": 100,
+        "tinySamples": [
+          {
+            "text": "Neu",
+            "size": 9
+          },
+          {
+            "text": "Projekte",
+            "size": 9
+          },
+          {
+            "text": "Kalender",
+            "size": 9
+          },
+          {
+            "text": "Geplant",
+            "size": 9
+          },
+          {
+            "text": "Skills",
+            "size": 9
+          },
+          {
+            "text": "Newsletter",
+            "size": 9
+          },
+          {
+            "text": "Statistik",
+            "size": 9
+          },
+          {
+            "text": "Einstellungen",
+            "size": 9
+          }
+        ]
+      },
+      "touch": {
+        "visibleControls": 90,
+        "under44": 76,
+        "examples": [
+          {
+            "tag": "button",
+            "text": "omp-audit-project",
+            "w": 263,
+            "h": 22
+          },
+          {
+            "tag": "button",
+            "text": "Neue Session in /tmp/omp-a",
+            "w": 28,
+            "h": 28
+          },
+          {
+            "tag": "button",
+            "text": "Suchen Ctrl+K",
+            "w": 295,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "text": "Bot anlegen",
+            "w": 26,
+            "h": 26
+          },
+          {
+            "tag": "button",
+            "text": "Bot-Aktionen",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Bot-Aktionen",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Aktualisieren",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Eigenen Projektpfad hinzuf",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Projekt einklappen",
+            "w": 22,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "text": "omp-audit-project",
+            "w": 216,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "text": "Neue Session in /tmp/omp-a",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Projektaktionen",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "div",
+            "text": "Langer Verlauf: Überlauf u",
+            "w": 295,
+            "h": 32
+          },
+          {
+            "tag": "button",
+            "text": "Sitzungsaktionen",
+            "w": 24,
+            "h": 24
+          }
+        ]
+      },
+      "inlineStyled": 357,
+      "totalEls": 704,
+      "buttons": 90,
+      "radiusButtonsSample": [
+        "0px"
+      ],
+      "tokens": {
+        "bg": "#151820",
+        "bg-panel": "#0f1216",
+        "bg-hover": "#1f252d",
+        "bg-selected": "#003447",
+        "border": "#1f252d",
+        "border-strong": "#383838",
+        "text": "#e5e5e7",
+        "text-muted": "#a7aebb",
+        "text-dim": "#959ba7",
+        "accent": "#00b4ff",
+        "accent-fg": "#04140d",
+        "accent-hover": "#25bcfb",
+        "user-bg": "#0f1216",
+        "assistant-bg": "#151820",
+        "tool-bg": "#0f1216",
+        "success": "#00ff88",
+        "danger": "#ff6370",
+        "warning": "#ffb347",
+        "violet": "#b3b8ed"
+      }
+    },
+    "calendar-month-dark-1440x900": {
+      "url": "http://127.0.0.1:30149/?view=calendar",
+      "themeClass": "notranslate dark",
+      "vw": 1440,
+      "vh": 900,
+      "scroll": {
+        "sw": 1440,
+        "cw": 1440,
+        "sh": 900,
+        "ch": 900
+      },
+      "overflowers": {
+        "count": 2,
+        "sample": [
+          {
+            "tag": "div",
+            "cls": "os-wafer",
+            "text": "",
+            "left": 1299,
+            "right": 1481,
+            "w": 182
+          },
+          {
+            "tag": "span",
+            "cls": "os-crosshair os-crosshair-br",
+            "text": "",
+            "left": 1437,
+            "right": 1444,
+            "w": 7
+          }
+        ]
+      },
+      "geometry": {
+        "rail": {
+          "x": 0,
+          "y": 0,
+          "w": 72,
+          "h": 900
+        },
+        "sidebar": {
+          "x": 72,
+          "y": 0,
+          "w": 320,
+          "h": 900
+        },
+        "sidebarInner": {
+          "x": 72,
+          "y": 0,
+          "w": 320,
+          "h": 900
+        },
+        "topbar": {
+          "x": 72,
+          "y": 0,
+          "w": 319,
+          "h": 56
+        },
+        "composer": null,
+        "chatColumn": null
+      },
+      "fonts": {
+        "buckets": {
+          "under10": 16,
+          "10-11": 55,
+          "12-13": 48,
+          "14-15": 0,
+          "16plus": 3
+        },
+        "textEls": 122,
+        "tinySamples": [
+          {
+            "text": "Neu",
+            "size": 9
+          },
+          {
+            "text": "Projekte",
+            "size": 9
+          },
+          {
+            "text": "Kalender",
+            "size": 9
+          },
+          {
+            "text": "Geplant",
+            "size": 9
+          },
+          {
+            "text": "Skills",
+            "size": 9
+          },
+          {
+            "text": "Newsletter",
+            "size": 9
+          },
+          {
+            "text": "Statistik",
+            "size": 9
+          },
+          {
+            "text": "Einstellungen",
+            "size": 9
+          }
+        ]
+      },
+      "touch": {
+        "visibleControls": 88,
+        "under44": 34,
+        "examples": [
+          {
+            "tag": "button",
+            "text": "Projekt auswählen …",
+            "w": 263,
+            "h": 22
+          },
+          {
+            "tag": "button",
+            "text": "Projekt auswählen …",
+            "w": 28,
+            "h": 28
+          },
+          {
+            "tag": "button",
+            "text": "Suchen Ctrl+K",
+            "w": 295,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "text": "Bot anlegen",
+            "w": 26,
+            "h": 26
+          },
+          {
+            "tag": "button",
+            "text": "Bot-Aktionen",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Bot-Aktionen",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Aktualisieren",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Eigenen Projektpfad hinzuf",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Projekt einklappen",
+            "w": 22,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "text": "omp-audit-project",
+            "w": 216,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "text": "Neue Session in /tmp/omp-a",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Projektaktionen",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "div",
+            "text": "Langer Verlauf: Überlauf u",
+            "w": 295,
+            "h": 32
+          },
+          {
+            "tag": "button",
+            "text": "Sitzungsaktionen",
+            "w": 24,
+            "h": 24
+          }
+        ]
+      },
+      "inlineStyled": 343,
+      "totalEls": 522,
+      "buttons": 88,
+      "radiusButtonsSample": [
+        "0px"
+      ],
+      "tokens": {
+        "bg": "#151820",
+        "bg-panel": "#0f1216",
+        "bg-hover": "#1f252d",
+        "bg-selected": "#003447",
+        "border": "#1f252d",
+        "border-strong": "#383838",
+        "text": "#e5e5e7",
+        "text-muted": "#a7aebb",
+        "text-dim": "#959ba7",
+        "accent": "#00b4ff",
+        "accent-fg": "#04140d",
+        "accent-hover": "#25bcfb",
+        "user-bg": "#0f1216",
+        "assistant-bg": "#151820",
+        "tool-bg": "#0f1216",
+        "success": "#00ff88",
+        "danger": "#ff6370",
+        "warning": "#ffb347",
+        "violet": "#b3b8ed"
+      }
+    },
+    "calendar-month-light-1440x900": {
+      "url": "http://127.0.0.1:30149/?view=calendar",
+      "themeClass": "notranslate",
+      "vw": 1440,
+      "vh": 900,
+      "scroll": {
+        "sw": 1440,
+        "cw": 1440,
+        "sh": 900,
+        "ch": 900
+      },
+      "overflowers": {
+        "count": 2,
+        "sample": [
+          {
+            "tag": "div",
+            "cls": "os-wafer",
+            "text": "",
+            "left": 1299,
+            "right": 1481,
+            "w": 181
+          },
+          {
+            "tag": "span",
+            "cls": "os-crosshair os-crosshair-br",
+            "text": "",
+            "left": 1437,
+            "right": 1444,
+            "w": 7
+          }
+        ]
+      },
+      "geometry": {
+        "rail": {
+          "x": 0,
+          "y": 0,
+          "w": 72,
+          "h": 900
+        },
+        "sidebar": {
+          "x": 72,
+          "y": 0,
+          "w": 320,
+          "h": 900
+        },
+        "sidebarInner": {
+          "x": 72,
+          "y": 0,
+          "w": 320,
+          "h": 900
+        },
+        "topbar": {
+          "x": 72,
+          "y": 0,
+          "w": 319,
+          "h": 56
+        },
+        "composer": null,
+        "chatColumn": null
+      },
+      "fonts": {
+        "buckets": {
+          "under10": 16,
+          "10-11": 55,
+          "12-13": 48,
+          "14-15": 0,
+          "16plus": 3
+        },
+        "textEls": 122,
+        "tinySamples": [
+          {
+            "text": "Neu",
+            "size": 9
+          },
+          {
+            "text": "Projekte",
+            "size": 9
+          },
+          {
+            "text": "Kalender",
+            "size": 9
+          },
+          {
+            "text": "Geplant",
+            "size": 9
+          },
+          {
+            "text": "Skills",
+            "size": 9
+          },
+          {
+            "text": "Newsletter",
+            "size": 9
+          },
+          {
+            "text": "Statistik",
+            "size": 9
+          },
+          {
+            "text": "Einstellungen",
+            "size": 9
+          }
+        ]
+      },
+      "touch": {
+        "visibleControls": 88,
+        "under44": 34,
+        "examples": [
+          {
+            "tag": "button",
+            "text": "Projekt auswählen …",
+            "w": 263,
+            "h": 22
+          },
+          {
+            "tag": "button",
+            "text": "Projekt auswählen …",
+            "w": 28,
+            "h": 28
+          },
+          {
+            "tag": "button",
+            "text": "Suchen Ctrl+K",
+            "w": 295,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "text": "Bot anlegen",
+            "w": 26,
+            "h": 26
+          },
+          {
+            "tag": "button",
+            "text": "Bot-Aktionen",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Bot-Aktionen",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Aktualisieren",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Eigenen Projektpfad hinzuf",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Projekt einklappen",
+            "w": 22,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "text": "omp-audit-project",
+            "w": 216,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "text": "Neue Session in /tmp/omp-a",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Projektaktionen",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "div",
+            "text": "Langer Verlauf: Überlauf u",
+            "w": 295,
+            "h": 32
+          },
+          {
+            "tag": "button",
+            "text": "Sitzungsaktionen",
+            "w": 24,
+            "h": 24
+          }
+        ]
+      },
+      "inlineStyled": 343,
+      "totalEls": 530,
+      "buttons": 88,
+      "radiusButtonsSample": [
+        "0px"
+      ],
+      "tokens": {
+        "bg": "#f8f8f8",
+        "bg-panel": "#ffffff",
+        "bg-hover": "#e4e4e4",
+        "bg-selected": "#d0d0e0",
+        "border": "#b0b0b0",
+        "border-strong": "#8b91b5",
+        "text": "#000000",
+        "text-muted": "#4f4f4f",
+        "text-dim": "#585858",
+        "accent": "#3f5a5a",
+        "accent-fg": "#f0eff7",
+        "accent-hover": "#354c4c",
+        "user-bg": "#e8e8e8",
+        "assistant-bg": "#f8f8f8",
+        "tool-bg": "#e8e8f0",
+        "success": "#496e49",
+        "danger": "#9b4d4d",
+        "warning": "#7f5f1f",
+        "violet": "#555e88"
+      }
+    },
+    "calendar-month-dark-390x844": {
+      "url": "http://127.0.0.1:30149/?view=calendar",
+      "themeClass": "notranslate dark",
+      "vw": 390,
+      "vh": 844,
+      "scroll": {
+        "sw": 390,
+        "cw": 390,
+        "sh": 844,
+        "ch": 844
+      },
+      "overflowers": {
+        "count": 5,
+        "sample": [
+          {
+            "tag": "div",
+            "cls": "os-wafer",
+            "text": "",
+            "left": 249,
+            "right": 431,
+            "w": 182
+          },
+          {
+            "tag": "span",
+            "cls": "os-crosshair os-crosshair-bl",
+            "text": "",
+            "left": -4,
+            "right": 3,
+            "w": 7
+          },
+          {
+            "tag": "span",
+            "cls": "os-crosshair os-crosshair-br",
+            "text": "",
+            "left": 387,
+            "right": 394,
+            "w": 7
+          },
+          {
+            "tag": "span",
+            "cls": "cal-wafer",
+            "text": "",
+            "left": -191,
+            "right": 247,
+            "w": 439
+          },
+          {
+            "tag": "span",
+            "cls": "os-wafer",
+            "text": "",
+            "left": -194,
+            "right": 250,
+            "w": 444
+          }
+        ]
+      },
+      "geometry": {
+        "rail": null,
+        "sidebar": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 844
+        },
+        "sidebarInner": {
+          "x": -340,
+          "y": 44,
+          "w": 340,
+          "h": 800
+        },
+        "topbar": {
+          "x": -340,
+          "y": 44,
+          "w": 339,
+          "h": 57
+        },
+        "composer": null,
+        "chatColumn": null
+      },
+      "fonts": {
+        "buckets": {
+          "under10": 1,
+          "10-11": 27,
+          "12-13": 42,
+          "14-15": 0,
+          "16plus": 1
+        },
+        "textEls": 71,
+        "tinySamples": [
+          {
+            "text": "CPU",
+            "size": 10
+          },
+          {
+            "text": "54%",
+            "size": 10
+          },
+          {
+            "text": "RAM",
+            "size": 10
+          },
+          {
+            "text": "42%",
+            "size": 10
+          },
+          {
+            "text": "Heute",
+            "size": 10
+          },
+          {
+            "text": "KW 52 · 10 Termine",
+            "size": 10
+          },
+          {
+            "text": "Monat",
+            "size": 11
+          },
+          {
+            "text": "Woche",
+            "size": 11
+          }
+        ]
+      },
+      "touch": {
+        "visibleControls": 58,
+        "under44": 1,
+        "examples": [
+          {
+            "tag": "input",
+            "text": "ICS-Datei auswählen",
+            "w": 1,
+            "h": 1
+          }
+        ]
+      },
+      "inlineStyled": 327,
+      "totalEls": 524,
+      "buttons": 58,
+      "radiusButtonsSample": [
+        "0px"
+      ],
+      "tokens": {
+        "bg": "#151820",
+        "bg-panel": "#0f1216",
+        "bg-hover": "#1f252d",
+        "bg-selected": "#003447",
+        "border": "#1f252d",
+        "border-strong": "#383838",
+        "text": "#e5e5e7",
+        "text-muted": "#a7aebb",
+        "text-dim": "#959ba7",
+        "accent": "#00b4ff",
+        "accent-fg": "#04140d",
+        "accent-hover": "#25bcfb",
+        "user-bg": "#0f1216",
+        "assistant-bg": "#151820",
+        "tool-bg": "#0f1216",
+        "success": "#00ff88",
+        "danger": "#ff6370",
+        "warning": "#ffb347",
+        "violet": "#b3b8ed"
+      }
+    },
+    "calendar-week-dark-1440x900": {
+      "url": "http://127.0.0.1:30149/?view=calendar",
+      "themeClass": "notranslate dark",
+      "vw": 1440,
+      "vh": 900,
+      "scroll": {
+        "sw": 1440,
+        "cw": 1440,
+        "sh": 900,
+        "ch": 900
+      },
+      "overflowers": {
+        "count": 2,
+        "sample": [
+          {
+            "tag": "div",
+            "cls": "os-wafer",
+            "text": "",
+            "left": 1298,
+            "right": 1482,
+            "w": 184
+          },
+          {
+            "tag": "span",
+            "cls": "os-crosshair os-crosshair-br",
+            "text": "",
+            "left": 1437,
+            "right": 1444,
+            "w": 7
+          }
+        ]
+      },
+      "geometry": {
+        "rail": {
+          "x": 0,
+          "y": 0,
+          "w": 72,
+          "h": 900
+        },
+        "sidebar": {
+          "x": 72,
+          "y": 0,
+          "w": 320,
+          "h": 900
+        },
+        "sidebarInner": {
+          "x": 72,
+          "y": 0,
+          "w": 320,
+          "h": 900
+        },
+        "topbar": {
+          "x": 72,
+          "y": 0,
+          "w": 319,
+          "h": 56
+        },
+        "composer": null,
+        "chatColumn": null
+      },
+      "fonts": {
+        "buckets": {
+          "under10": 16,
+          "10-11": 55,
+          "12-13": 48,
+          "14-15": 0,
+          "16plus": 3
+        },
+        "textEls": 122,
+        "tinySamples": [
+          {
+            "text": "Neu",
+            "size": 9
+          },
+          {
+            "text": "Projekte",
+            "size": 9
+          },
+          {
+            "text": "Kalender",
+            "size": 9
+          },
+          {
+            "text": "Geplant",
+            "size": 9
+          },
+          {
+            "text": "Skills",
+            "size": 9
+          },
+          {
+            "text": "Newsletter",
+            "size": 9
+          },
+          {
+            "text": "Statistik",
+            "size": 9
+          },
+          {
+            "text": "Einstellungen",
+            "size": 9
+          }
+        ]
+      },
+      "touch": {
+        "visibleControls": 88,
+        "under44": 34,
+        "examples": [
+          {
+            "tag": "button",
+            "text": "Projekt auswählen …",
+            "w": 263,
+            "h": 22
+          },
+          {
+            "tag": "button",
+            "text": "Projekt auswählen …",
+            "w": 28,
+            "h": 28
+          },
+          {
+            "tag": "button",
+            "text": "Suchen Ctrl+K",
+            "w": 295,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "text": "Bot anlegen",
+            "w": 26,
+            "h": 26
+          },
+          {
+            "tag": "button",
+            "text": "Bot-Aktionen",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Bot-Aktionen",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Aktualisieren",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Eigenen Projektpfad hinzuf",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Projekt einklappen",
+            "w": 22,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "text": "omp-audit-project",
+            "w": 216,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "text": "Neue Session in /tmp/omp-a",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Projektaktionen",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "div",
+            "text": "Langer Verlauf: Überlauf u",
+            "w": 295,
+            "h": 32
+          },
+          {
+            "tag": "button",
+            "text": "Sitzungsaktionen",
+            "w": 24,
+            "h": 24
+          }
+        ]
+      },
+      "inlineStyled": 343,
+      "totalEls": 522,
+      "buttons": 88,
+      "radiusButtonsSample": [
+        "0px"
+      ],
+      "tokens": {
+        "bg": "#151820",
+        "bg-panel": "#0f1216",
+        "bg-hover": "#1f252d",
+        "bg-selected": "#003447",
+        "border": "#1f252d",
+        "border-strong": "#383838",
+        "text": "#e5e5e7",
+        "text-muted": "#a7aebb",
+        "text-dim": "#959ba7",
+        "accent": "#00b4ff",
+        "accent-fg": "#04140d",
+        "accent-hover": "#25bcfb",
+        "user-bg": "#0f1216",
+        "assistant-bg": "#151820",
+        "tool-bg": "#0f1216",
+        "success": "#00ff88",
+        "danger": "#ff6370",
+        "warning": "#ffb347",
+        "violet": "#b3b8ed"
+      }
+    },
+    "scheduled-dark-1440x900": {
+      "url": "http://127.0.0.1:30149/?view=scheduled",
+      "themeClass": "notranslate dark",
+      "vw": 1440,
+      "vh": 900,
+      "scroll": {
+        "sw": 1440,
+        "cw": 1440,
+        "sh": 900,
+        "ch": 900
+      },
+      "overflowers": {
+        "count": 2,
+        "sample": [
+          {
+            "tag": "div",
+            "cls": "os-wafer",
+            "text": "",
+            "left": 1299,
+            "right": 1481,
+            "w": 182
+          },
+          {
+            "tag": "span",
+            "cls": "os-crosshair os-crosshair-br",
+            "text": "",
+            "left": 1437,
+            "right": 1444,
+            "w": 7
+          }
+        ]
+      },
+      "geometry": {
+        "rail": {
+          "x": 0,
+          "y": 0,
+          "w": 72,
+          "h": 900
+        },
+        "sidebar": {
+          "x": 72,
+          "y": 0,
+          "w": 320,
+          "h": 900
+        },
+        "sidebarInner": {
+          "x": 72,
+          "y": 0,
+          "w": 320,
+          "h": 900
+        },
+        "topbar": {
+          "x": 72,
+          "y": 0,
+          "w": 319,
+          "h": 56
+        },
+        "composer": null,
+        "chatColumn": null
+      },
+      "fonts": {
+        "buckets": {
+          "under10": 10,
+          "10-11": 48,
+          "12-13": 10,
+          "14-15": 0,
+          "16plus": 3
+        },
+        "textEls": 71,
+        "tinySamples": [
+          {
+            "text": "Neu",
+            "size": 9
+          },
+          {
+            "text": "Projekte",
+            "size": 9
+          },
+          {
+            "text": "Kalender",
+            "size": 9
+          },
+          {
+            "text": "Geplant",
+            "size": 9
+          },
+          {
+            "text": "Skills",
+            "size": 9
+          },
+          {
+            "text": "Newsletter",
+            "size": 9
+          },
+          {
+            "text": "Statistik",
+            "size": 9
+          },
+          {
+            "text": "Einstellungen",
+            "size": 9
+          }
+        ]
+      },
+      "touch": {
+        "visibleControls": 46,
+        "under44": 34,
+        "examples": [
+          {
+            "tag": "button",
+            "text": "Projekt auswählen …",
+            "w": 263,
+            "h": 22
+          },
+          {
+            "tag": "button",
+            "text": "Projekt auswählen …",
+            "w": 28,
+            "h": 28
+          },
+          {
+            "tag": "button",
+            "text": "Suchen Ctrl+K",
+            "w": 295,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "text": "Bot anlegen",
+            "w": 26,
+            "h": 26
+          },
+          {
+            "tag": "button",
+            "text": "Bot-Aktionen",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Bot-Aktionen",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Aktualisieren",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Eigenen Projektpfad hinzuf",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Projekt einklappen",
+            "w": 22,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "text": "omp-audit-project",
+            "w": 216,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "text": "Neue Session in /tmp/omp-a",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Projektaktionen",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "div",
+            "text": "Langer Verlauf: Überlauf u",
+            "w": 295,
+            "h": 32
+          },
+          {
+            "tag": "button",
+            "text": "Sitzungsaktionen",
+            "w": 24,
+            "h": 24
+          }
+        ]
+      },
+      "inlineStyled": 151,
+      "totalEls": 326,
+      "buttons": 46,
+      "radiusButtonsSample": [
+        "0px"
+      ],
+      "tokens": {
+        "bg": "#151820",
+        "bg-panel": "#0f1216",
+        "bg-hover": "#1f252d",
+        "bg-selected": "#003447",
+        "border": "#1f252d",
+        "border-strong": "#383838",
+        "text": "#e5e5e7",
+        "text-muted": "#a7aebb",
+        "text-dim": "#959ba7",
+        "accent": "#00b4ff",
+        "accent-fg": "#04140d",
+        "accent-hover": "#25bcfb",
+        "user-bg": "#0f1216",
+        "assistant-bg": "#151820",
+        "tool-bg": "#0f1216",
+        "success": "#00ff88",
+        "danger": "#ff6370",
+        "warning": "#ffb347",
+        "violet": "#b3b8ed"
+      }
+    },
+    "scheduled-dark-390x844": {
+      "url": "http://127.0.0.1:30149/?view=scheduled",
+      "themeClass": "notranslate dark",
+      "vw": 390,
+      "vh": 844,
+      "scroll": {
+        "sw": 390,
+        "cw": 390,
+        "sh": 844,
+        "ch": 844
+      },
+      "overflowers": {
+        "count": 3,
+        "sample": [
+          {
+            "tag": "div",
+            "cls": "os-wafer",
+            "text": "",
+            "left": 249,
+            "right": 431,
+            "w": 182
+          },
+          {
+            "tag": "span",
+            "cls": "os-crosshair os-crosshair-bl",
+            "text": "",
+            "left": -4,
+            "right": 3,
+            "w": 7
+          },
+          {
+            "tag": "span",
+            "cls": "os-crosshair os-crosshair-br",
+            "text": "",
+            "left": 387,
+            "right": 394,
+            "w": 7
+          }
+        ]
+      },
+      "geometry": {
+        "rail": null,
+        "sidebar": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 844
+        },
+        "sidebarInner": {
+          "x": -340,
+          "y": 44,
+          "w": 340,
+          "h": 800
+        },
+        "topbar": {
+          "x": -340,
+          "y": 44,
+          "w": 339,
+          "h": 57
+        },
+        "composer": null,
+        "chatColumn": null
+      },
+      "fonts": {
+        "buckets": {
+          "under10": 1,
+          "10-11": 22,
+          "12-13": 4,
+          "14-15": 0,
+          "16plus": 1
+        },
+        "textEls": 28,
+        "tinySamples": [
+          {
+            "text": "CPU",
+            "size": 10
+          },
+          {
+            "text": "61%",
+            "size": 10
+          },
+          {
+            "text": "RAM",
+            "size": 10
+          },
+          {
+            "text": "42%",
+            "size": 10
+          },
+          {
+            "text": "Werktags um 07:00",
+            "size": 10.5
+          },
+          {
+            "text": "Nächster Lauf: in 9 Std. · 2",
+            "size": 10.5
+          },
+          {
+            "text": "Letzter Lauf: vor 14 Std. · ",
+            "size": 10.5
+          },
+          {
+            "text": "/",
+            "size": 10.5
+          }
+        ]
+      },
+      "touch": {
+        "visibleControls": 16,
+        "under44": 10,
+        "examples": [
+          {
+            "tag": "button",
+            "text": "Neue geplante Aufgabe",
+            "w": 167,
+            "h": 32
+          },
+          {
+            "tag": "button",
+            "text": "AKTIV",
+            "w": 64,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Bearbeiten",
+            "w": 78,
+            "h": 26
+          },
+          {
+            "tag": "button",
+            "text": "Jetzt ausführen",
+            "w": 104,
+            "h": 26
+          },
+          {
+            "tag": "button",
+            "text": "AKTIV",
+            "w": 64,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Bearbeiten",
+            "w": 78,
+            "h": 26
+          },
+          {
+            "tag": "button",
+            "text": "Jetzt ausführen",
+            "w": 104,
+            "h": 26
+          },
+          {
+            "tag": "button",
+            "text": "AKTIVIEREN",
+            "w": 95,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Bearbeiten",
+            "w": 78,
+            "h": 26
+          },
+          {
+            "tag": "button",
+            "text": "Jetzt ausführen",
+            "w": 104,
+            "h": 26
+          }
+        ]
+      },
+      "inlineStyled": 145,
+      "totalEls": 338,
+      "buttons": 16,
+      "radiusButtonsSample": [
+        "0px"
+      ],
+      "tokens": {
+        "bg": "#151820",
+        "bg-panel": "#0f1216",
+        "bg-hover": "#1f252d",
+        "bg-selected": "#003447",
+        "border": "#1f252d",
+        "border-strong": "#383838",
+        "text": "#e5e5e7",
+        "text-muted": "#a7aebb",
+        "text-dim": "#959ba7",
+        "accent": "#00b4ff",
+        "accent-fg": "#04140d",
+        "accent-hover": "#25bcfb",
+        "user-bg": "#0f1216",
+        "assistant-bg": "#151820",
+        "tool-bg": "#0f1216",
+        "success": "#00ff88",
+        "danger": "#ff6370",
+        "warning": "#ffb347",
+        "violet": "#b3b8ed"
+      }
+    },
+    "newsletter-dark-1440x900": {
+      "url": "http://127.0.0.1:30149/?view=newsletters",
+      "themeClass": "notranslate dark",
+      "vw": 1440,
+      "vh": 900,
+      "scroll": {
+        "sw": 1440,
+        "cw": 1440,
+        "sh": 900,
+        "ch": 900
+      },
+      "overflowers": {
+        "count": 2,
+        "sample": [
+          {
+            "tag": "div",
+            "cls": "os-wafer",
+            "text": "",
+            "left": 1299,
+            "right": 1481,
+            "w": 182
+          },
+          {
+            "tag": "span",
+            "cls": "os-crosshair os-crosshair-br",
+            "text": "",
+            "left": 1437,
+            "right": 1444,
+            "w": 7
+          }
+        ]
+      },
+      "geometry": {
+        "rail": {
+          "x": 0,
+          "y": 0,
+          "w": 72,
+          "h": 900
+        },
+        "sidebar": {
+          "x": 72,
+          "y": 0,
+          "w": 320,
+          "h": 900
+        },
+        "sidebarInner": {
+          "x": 72,
+          "y": 0,
+          "w": 320,
+          "h": 900
+        },
+        "topbar": {
+          "x": 72,
+          "y": 0,
+          "w": 319,
+          "h": 56
+        },
+        "composer": null,
+        "chatColumn": null
+      },
+      "fonts": {
+        "buckets": {
+          "under10": 9,
+          "10-11": 30,
+          "12-13": 9,
+          "14-15": 0,
+          "16plus": 4
+        },
+        "textEls": 52,
+        "tinySamples": [
+          {
+            "text": "Neu",
+            "size": 9
+          },
+          {
+            "text": "Projekte",
+            "size": 9
+          },
+          {
+            "text": "Kalender",
+            "size": 9
+          },
+          {
+            "text": "Geplant",
+            "size": 9
+          },
+          {
+            "text": "Skills",
+            "size": 9
+          },
+          {
+            "text": "Newsletter",
+            "size": 9
+          },
+          {
+            "text": "Statistik",
+            "size": 9
+          },
+          {
+            "text": "Einstellungen",
+            "size": 9
+          }
+        ]
+      },
+      "touch": {
+        "visibleControls": 38,
+        "under44": 26,
+        "examples": [
+          {
+            "tag": "button",
+            "text": "Projekt auswählen …",
+            "w": 263,
+            "h": 22
+          },
+          {
+            "tag": "button",
+            "text": "Projekt auswählen …",
+            "w": 28,
+            "h": 28
+          },
+          {
+            "tag": "button",
+            "text": "Suchen Ctrl+K",
+            "w": 295,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "text": "Bot anlegen",
+            "w": 26,
+            "h": 26
+          },
+          {
+            "tag": "button",
+            "text": "Bot-Aktionen",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Bot-Aktionen",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Aktualisieren",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Eigenen Projektpfad hinzuf",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Projekt einklappen",
+            "w": 22,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "text": "omp-audit-project",
+            "w": 216,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "text": "Neue Session in /tmp/omp-a",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Projektaktionen",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "div",
+            "text": "Langer Verlauf: Überlauf u",
+            "w": 295,
+            "h": 32
+          },
+          {
+            "tag": "button",
+            "text": "Sitzungsaktionen",
+            "w": 24,
+            "h": 24
+          }
+        ]
+      },
+      "inlineStyled": 121,
+      "totalEls": 290,
+      "buttons": 38,
+      "radiusButtonsSample": [
+        "0px"
+      ],
+      "tokens": {
+        "bg": "#151820",
+        "bg-panel": "#0f1216",
+        "bg-hover": "#1f252d",
+        "bg-selected": "#003447",
+        "border": "#1f252d",
+        "border-strong": "#383838",
+        "text": "#e5e5e7",
+        "text-muted": "#a7aebb",
+        "text-dim": "#959ba7",
+        "accent": "#00b4ff",
+        "accent-fg": "#04140d",
+        "accent-hover": "#25bcfb",
+        "user-bg": "#0f1216",
+        "assistant-bg": "#151820",
+        "tool-bg": "#0f1216",
+        "success": "#00ff88",
+        "danger": "#ff6370",
+        "warning": "#ffb347",
+        "violet": "#b3b8ed"
+      }
+    },
+    "stats-dark-1440x900": {
+      "url": "http://127.0.0.1:30149/?view=stats",
+      "themeClass": "notranslate dark",
+      "vw": 1440,
+      "vh": 900,
+      "scroll": {
+        "sw": 1440,
+        "cw": 1440,
+        "sh": 900,
+        "ch": 900
+      },
+      "overflowers": {
+        "count": 2,
+        "sample": [
+          {
+            "tag": "div",
+            "cls": "os-wafer",
+            "text": "",
+            "left": 1300,
+            "right": 1480,
+            "w": 181
+          },
+          {
+            "tag": "span",
+            "cls": "os-crosshair os-crosshair-br",
+            "text": "",
+            "left": 1437,
+            "right": 1444,
+            "w": 7
+          }
+        ]
+      },
+      "geometry": {
+        "rail": {
+          "x": 0,
+          "y": 0,
+          "w": 72,
+          "h": 900
+        },
+        "sidebar": {
+          "x": 72,
+          "y": 0,
+          "w": 320,
+          "h": 900
+        },
+        "sidebarInner": {
+          "x": 72,
+          "y": 0,
+          "w": 320,
+          "h": 900
+        },
+        "topbar": {
+          "x": 72,
+          "y": 0,
+          "w": 319,
+          "h": 56
+        },
+        "composer": null,
+        "chatColumn": null
+      },
+      "fonts": {
+        "buckets": {
+          "under10": 9,
+          "10-11": 35,
+          "12-13": 7,
+          "14-15": 0,
+          "16plus": 4
+        },
+        "textEls": 55,
+        "tinySamples": [
+          {
+            "text": "Neu",
+            "size": 9
+          },
+          {
+            "text": "Projekte",
+            "size": 9
+          },
+          {
+            "text": "Kalender",
+            "size": 9
+          },
+          {
+            "text": "Geplant",
+            "size": 9
+          },
+          {
+            "text": "Skills",
+            "size": 9
+          },
+          {
+            "text": "Newsletter",
+            "size": 9
+          },
+          {
+            "text": "Statistik",
+            "size": 9
+          },
+          {
+            "text": "Einstellungen",
+            "size": 9
+          }
+        ]
+      },
+      "touch": {
+        "visibleControls": 40,
+        "under44": 28,
+        "examples": [
+          {
+            "tag": "button",
+            "text": "Projekt auswählen …",
+            "w": 263,
+            "h": 22
+          },
+          {
+            "tag": "button",
+            "text": "Projekt auswählen …",
+            "w": 28,
+            "h": 28
+          },
+          {
+            "tag": "button",
+            "text": "Suchen Ctrl+K",
+            "w": 295,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "text": "Bot anlegen",
+            "w": 26,
+            "h": 26
+          },
+          {
+            "tag": "button",
+            "text": "Bot-Aktionen",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Bot-Aktionen",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Aktualisieren",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Eigenen Projektpfad hinzuf",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Projekt einklappen",
+            "w": 22,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "text": "omp-audit-project",
+            "w": 216,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "text": "Neue Session in /tmp/omp-a",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Projektaktionen",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "div",
+            "text": "Langer Verlauf: Überlauf u",
+            "w": 295,
+            "h": 32
+          },
+          {
+            "tag": "button",
+            "text": "Sitzungsaktionen",
+            "w": 24,
+            "h": 24
+          }
+        ]
+      },
+      "inlineStyled": 128,
+      "totalEls": 297,
+      "buttons": 40,
+      "radiusButtonsSample": [
+        "0px"
+      ],
+      "tokens": {
+        "bg": "#151820",
+        "bg-panel": "#0f1216",
+        "bg-hover": "#1f252d",
+        "bg-selected": "#003447",
+        "border": "#1f252d",
+        "border-strong": "#383838",
+        "text": "#e5e5e7",
+        "text-muted": "#a7aebb",
+        "text-dim": "#959ba7",
+        "accent": "#00b4ff",
+        "accent-fg": "#04140d",
+        "accent-hover": "#25bcfb",
+        "user-bg": "#0f1216",
+        "assistant-bg": "#151820",
+        "tool-bg": "#0f1216",
+        "success": "#00ff88",
+        "danger": "#ff6370",
+        "warning": "#ffb347",
+        "violet": "#b3b8ed"
+      }
+    },
+    "projects-dark-1440x900": {
+      "url": "http://127.0.0.1:30149/?view=projects",
+      "themeClass": "notranslate dark",
+      "vw": 1440,
+      "vh": 900,
+      "scroll": {
+        "sw": 1440,
+        "cw": 1440,
+        "sh": 900,
+        "ch": 900
+      },
+      "overflowers": {
+        "count": 3,
+        "sample": [
+          {
+            "tag": "div",
+            "cls": "os-wafer",
+            "text": "",
+            "left": 1299,
+            "right": 1481,
+            "w": 182
+          },
+          {
+            "tag": "span",
+            "cls": "os-crosshair os-crosshair-br",
+            "text": "",
+            "left": 1437,
+            "right": 1444,
+            "w": 7
+          },
+          {
+            "tag": "div",
+            "cls": "os-wafer",
+            "text": "",
+            "left": 937,
+            "right": 1503,
+            "w": 566
+          }
+        ]
+      },
+      "geometry": {
+        "rail": {
+          "x": 0,
+          "y": 0,
+          "w": 72,
+          "h": 900
+        },
+        "sidebar": {
+          "x": 72,
+          "y": 0,
+          "w": 320,
+          "h": 900
+        },
+        "sidebarInner": {
+          "x": 72,
+          "y": 0,
+          "w": 320,
+          "h": 900
+        },
+        "topbar": {
+          "x": 72,
+          "y": 0,
+          "w": 319,
+          "h": 56
+        },
+        "composer": null,
+        "chatColumn": null
+      },
+      "fonts": {
+        "buckets": {
+          "under10": 15,
+          "10-11": 50,
+          "12-13": 10,
+          "14-15": 8,
+          "16plus": 3
+        },
+        "textEls": 86,
+        "tinySamples": [
+          {
+            "text": "Neu",
+            "size": 9
+          },
+          {
+            "text": "Projekte",
+            "size": 9
+          },
+          {
+            "text": "Kalender",
+            "size": 9
+          },
+          {
+            "text": "Geplant",
+            "size": 9
+          },
+          {
+            "text": "Skills",
+            "size": 9
+          },
+          {
+            "text": "Newsletter",
+            "size": 9
+          },
+          {
+            "text": "Statistik",
+            "size": 9
+          },
+          {
+            "text": "Einstellungen",
+            "size": 9
+          }
+        ]
+      },
+      "touch": {
+        "visibleControls": 51,
+        "under44": 39,
+        "examples": [
+          {
+            "tag": "button",
+            "text": "Projekt auswählen …",
+            "w": 263,
+            "h": 22
+          },
+          {
+            "tag": "button",
+            "text": "Projekt auswählen …",
+            "w": 28,
+            "h": 28
+          },
+          {
+            "tag": "button",
+            "text": "Suchen Ctrl+K",
+            "w": 295,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "text": "Bot anlegen",
+            "w": 26,
+            "h": 26
+          },
+          {
+            "tag": "button",
+            "text": "Bot-Aktionen",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Bot-Aktionen",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Aktualisieren",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Eigenen Projektpfad hinzuf",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Projekt einklappen",
+            "w": 22,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "text": "omp-audit-project",
+            "w": 216,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "text": "Neue Session in /tmp/omp-a",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Projektaktionen",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "div",
+            "text": "Langer Verlauf: Überlauf u",
+            "w": 295,
+            "h": 32
+          },
+          {
+            "tag": "button",
+            "text": "Sitzungsaktionen",
+            "w": 24,
+            "h": 24
+          }
+        ]
+      },
+      "inlineStyled": 209,
+      "totalEls": 395,
+      "buttons": 51,
+      "radiusButtonsSample": [
+        "0px"
+      ],
+      "tokens": {
+        "bg": "#151820",
+        "bg-panel": "#0f1216",
+        "bg-hover": "#1f252d",
+        "bg-selected": "#003447",
+        "border": "#1f252d",
+        "border-strong": "#383838",
+        "text": "#e5e5e7",
+        "text-muted": "#a7aebb",
+        "text-dim": "#959ba7",
+        "accent": "#00b4ff",
+        "accent-fg": "#04140d",
+        "accent-hover": "#25bcfb",
+        "user-bg": "#0f1216",
+        "assistant-bg": "#151820",
+        "tool-bg": "#0f1216",
+        "success": "#00ff88",
+        "danger": "#ff6370",
+        "warning": "#ffb347",
+        "violet": "#b3b8ed"
+      }
+    },
+    "skills-dark-1440x900": {
+      "url": "http://127.0.0.1:30149/?view=skills",
+      "themeClass": "notranslate dark",
+      "vw": 1440,
+      "vh": 900,
+      "scroll": {
+        "sw": 1440,
+        "cw": 1440,
+        "sh": 900,
+        "ch": 900
+      },
+      "overflowers": {
+        "count": 2,
+        "sample": [
+          {
+            "tag": "div",
+            "cls": "os-wafer",
+            "text": "",
+            "left": 1299,
+            "right": 1481,
+            "w": 182
+          },
+          {
+            "tag": "span",
+            "cls": "os-crosshair os-crosshair-br",
+            "text": "",
+            "left": 1437,
+            "right": 1444,
+            "w": 7
+          }
+        ]
+      },
+      "geometry": {
+        "rail": {
+          "x": 0,
+          "y": 0,
+          "w": 72,
+          "h": 900
+        },
+        "sidebar": {
+          "x": 72,
+          "y": 0,
+          "w": 320,
+          "h": 900
+        },
+        "sidebarInner": {
+          "x": 72,
+          "y": 0,
+          "w": 320,
+          "h": 900
+        },
+        "topbar": {
+          "x": 72,
+          "y": 0,
+          "w": 319,
+          "h": 56
+        },
+        "composer": null,
+        "chatColumn": null
+      },
+      "fonts": {
+        "buckets": {
+          "under10": 9,
+          "10-11": 33,
+          "12-13": 10,
+          "14-15": 0,
+          "16plus": 4
+        },
+        "textEls": 56,
+        "tinySamples": [
+          {
+            "text": "Neu",
+            "size": 9
+          },
+          {
+            "text": "Projekte",
+            "size": 9
+          },
+          {
+            "text": "Kalender",
+            "size": 9
+          },
+          {
+            "text": "Geplant",
+            "size": 9
+          },
+          {
+            "text": "Skills",
+            "size": 9
+          },
+          {
+            "text": "Newsletter",
+            "size": 9
+          },
+          {
+            "text": "Statistik",
+            "size": 9
+          },
+          {
+            "text": "Einstellungen",
+            "size": 9
+          }
+        ]
+      },
+      "touch": {
+        "visibleControls": 39,
+        "under44": 27,
+        "examples": [
+          {
+            "tag": "button",
+            "text": "Projekt auswählen …",
+            "w": 263,
+            "h": 22
+          },
+          {
+            "tag": "button",
+            "text": "Projekt auswählen …",
+            "w": 28,
+            "h": 28
+          },
+          {
+            "tag": "button",
+            "text": "Suchen Ctrl+K",
+            "w": 295,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "text": "Bot anlegen",
+            "w": 26,
+            "h": 26
+          },
+          {
+            "tag": "button",
+            "text": "Bot-Aktionen",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Bot-Aktionen",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Aktualisieren",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Eigenen Projektpfad hinzuf",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Projekt einklappen",
+            "w": 22,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "text": "omp-audit-project",
+            "w": 216,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "text": "Neue Session in /tmp/omp-a",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Projektaktionen",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "div",
+            "text": "Langer Verlauf: Überlauf u",
+            "w": 295,
+            "h": 32
+          },
+          {
+            "tag": "button",
+            "text": "Sitzungsaktionen",
+            "w": 24,
+            "h": 24
+          }
+        ]
+      },
+      "inlineStyled": 129,
+      "totalEls": 298,
+      "buttons": 39,
+      "radiusButtonsSample": [
+        "0px"
+      ],
+      "tokens": {
+        "bg": "#151820",
+        "bg-panel": "#0f1216",
+        "bg-hover": "#1f252d",
+        "bg-selected": "#003447",
+        "border": "#1f252d",
+        "border-strong": "#383838",
+        "text": "#e5e5e7",
+        "text-muted": "#a7aebb",
+        "text-dim": "#959ba7",
+        "accent": "#00b4ff",
+        "accent-fg": "#04140d",
+        "accent-hover": "#25bcfb",
+        "user-bg": "#0f1216",
+        "assistant-bg": "#151820",
+        "tool-bg": "#0f1216",
+        "success": "#00ff88",
+        "danger": "#ff6370",
+        "warning": "#ffb347",
+        "violet": "#b3b8ed"
+      }
+    },
+    "settings-models-dark-1440x900": {
+      "url": "http://127.0.0.1:30149/?session=11111111-aaaa-4bbb-8ccc-000000000001",
+      "themeClass": "notranslate dark",
+      "vw": 1440,
+      "vh": 900,
+      "scroll": {
+        "sw": 1440,
+        "cw": 1440,
+        "sh": 900,
+        "ch": 900
+      },
+      "overflowers": {
+        "count": 2,
+        "sample": [
+          {
+            "tag": "div",
+            "cls": "os-wafer",
+            "text": "",
+            "left": 1299,
+            "right": 1481,
+            "w": 183
+          },
+          {
+            "tag": "span",
+            "cls": "os-crosshair os-crosshair-br",
+            "text": "",
+            "left": 1437,
+            "right": 1444,
+            "w": 7
+          }
+        ]
+      },
+      "geometry": {
+        "rail": {
+          "x": 0,
+          "y": 0,
+          "w": 72,
+          "h": 900
+        },
+        "sidebar": {
+          "x": 72,
+          "y": 0,
+          "w": 320,
+          "h": 900
+        },
+        "sidebarInner": {
+          "x": 72,
+          "y": 0,
+          "w": 320,
+          "h": 900
+        },
+        "topbar": {
+          "x": 72,
+          "y": 0,
+          "w": 319,
+          "h": 56
+        },
+        "composer": {
+          "x": 536,
+          "y": 852,
+          "w": 40,
+          "h": 40
+        },
+        "chatColumn": null
+      },
+      "fonts": {
+        "buckets": {
+          "under10": 34,
+          "10-11": 99,
+          "12-13": 55,
+          "14-15": 6,
+          "16plus": 4
+        },
+        "textEls": 198,
+        "tinySamples": [
+          {
+            "text": "Neu",
+            "size": 9
+          },
+          {
+            "text": "Projekte",
+            "size": 9
+          },
+          {
+            "text": "Kalender",
+            "size": 9
+          },
+          {
+            "text": "Geplant",
+            "size": 9
+          },
+          {
+            "text": "Skills",
+            "size": 9
+          },
+          {
+            "text": "Newsletter",
+            "size": 9
+          },
+          {
+            "text": "Statistik",
+            "size": 9
+          },
+          {
+            "text": "Einstellungen",
+            "size": 9
+          }
+        ]
+      },
+      "touch": {
+        "visibleControls": 132,
+        "under44": 118,
+        "examples": [
+          {
+            "tag": "button",
+            "text": "omp-audit-project",
+            "w": 263,
+            "h": 22
+          },
+          {
+            "tag": "button",
+            "text": "Neue Session in /tmp/omp-a",
+            "w": 28,
+            "h": 28
+          },
+          {
+            "tag": "button",
+            "text": "Suchen Ctrl+K",
+            "w": 295,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "text": "Bot anlegen",
+            "w": 26,
+            "h": 26
+          },
+          {
+            "tag": "button",
+            "text": "Bot-Aktionen",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Bot-Aktionen",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Aktualisieren",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Eigenen Projektpfad hinzuf",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Projekt einklappen",
+            "w": 22,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "text": "omp-audit-project",
+            "w": 216,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "text": "Neue Session in /tmp/omp-a",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Projektaktionen",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "div",
+            "text": "Langer Verlauf: Überlauf u",
+            "w": 295,
+            "h": 32
+          },
+          {
+            "tag": "button",
+            "text": "Sitzungsaktionen",
+            "w": 24,
+            "h": 24
+          }
+        ]
+      },
+      "inlineStyled": 533,
+      "totalEls": 1063,
+      "buttons": 132,
+      "radiusButtonsSample": [
+        "0px"
+      ],
+      "tokens": {
+        "bg": "#151820",
+        "bg-panel": "#0f1216",
+        "bg-hover": "#1f252d",
+        "bg-selected": "#003447",
+        "border": "#1f252d",
+        "border-strong": "#383838",
+        "text": "#e5e5e7",
+        "text-muted": "#a7aebb",
+        "text-dim": "#959ba7",
+        "accent": "#00b4ff",
+        "accent-fg": "#04140d",
+        "accent-hover": "#25bcfb",
+        "user-bg": "#0f1216",
+        "assistant-bg": "#151820",
+        "tool-bg": "#0f1216",
+        "success": "#00ff88",
+        "danger": "#ff6370",
+        "warning": "#ffb347",
+        "violet": "#b3b8ed"
+      }
+    },
+    "settings-themes-dark-1440x900": {
+      "url": "http://127.0.0.1:30149/?session=11111111-aaaa-4bbb-8ccc-000000000001",
+      "themeClass": "notranslate dark",
+      "vw": 1440,
+      "vh": 900,
+      "scroll": {
+        "sw": 1440,
+        "cw": 1440,
+        "sh": 900,
+        "ch": 900
+      },
+      "overflowers": {
+        "count": 2,
+        "sample": [
+          {
+            "tag": "div",
+            "cls": "os-wafer",
+            "text": "",
+            "left": 1298,
+            "right": 1482,
+            "w": 185
+          },
+          {
+            "tag": "span",
+            "cls": "os-crosshair os-crosshair-br",
+            "text": "",
+            "left": 1437,
+            "right": 1444,
+            "w": 7
+          }
+        ]
+      },
+      "geometry": {
+        "rail": {
+          "x": 0,
+          "y": 0,
+          "w": 72,
+          "h": 900
+        },
+        "sidebar": {
+          "x": 72,
+          "y": 0,
+          "w": 320,
+          "h": 900
+        },
+        "sidebarInner": {
+          "x": 72,
+          "y": 0,
+          "w": 320,
+          "h": 900
+        },
+        "topbar": {
+          "x": 72,
+          "y": 0,
+          "w": 319,
+          "h": 56
+        },
+        "composer": {
+          "x": 536,
+          "y": 852,
+          "w": 40,
+          "h": 40
+        },
+        "chatColumn": null
+      },
+      "fonts": {
+        "buckets": {
+          "under10": 24,
+          "10-11": 61,
+          "12-13": 39,
+          "14-15": 5,
+          "16plus": 4
+        },
+        "textEls": 133,
+        "tinySamples": [
+          {
+            "text": "Neu",
+            "size": 9
+          },
+          {
+            "text": "Projekte",
+            "size": 9
+          },
+          {
+            "text": "Kalender",
+            "size": 9
+          },
+          {
+            "text": "Geplant",
+            "size": 9
+          },
+          {
+            "text": "Skills",
+            "size": 9
+          },
+          {
+            "text": "Newsletter",
+            "size": 9
+          },
+          {
+            "text": "Statistik",
+            "size": 9
+          },
+          {
+            "text": "Einstellungen",
+            "size": 9
+          }
+        ]
+      },
+      "touch": {
+        "visibleControls": 109,
+        "under44": 95,
+        "examples": [
+          {
+            "tag": "button",
+            "text": "omp-audit-project",
+            "w": 263,
+            "h": 22
+          },
+          {
+            "tag": "button",
+            "text": "Neue Session in /tmp/omp-a",
+            "w": 28,
+            "h": 28
+          },
+          {
+            "tag": "button",
+            "text": "Suchen Ctrl+K",
+            "w": 295,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "text": "Bot anlegen",
+            "w": 26,
+            "h": 26
+          },
+          {
+            "tag": "button",
+            "text": "Bot-Aktionen",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Bot-Aktionen",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Aktualisieren",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Eigenen Projektpfad hinzuf",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Projekt einklappen",
+            "w": 22,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "text": "omp-audit-project",
+            "w": 216,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "text": "Neue Session in /tmp/omp-a",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Projektaktionen",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "div",
+            "text": "Langer Verlauf: Überlauf u",
+            "w": 295,
+            "h": 32
+          },
+          {
+            "tag": "button",
+            "text": "Sitzungsaktionen",
+            "w": 24,
+            "h": 24
+          }
+        ]
+      },
+      "inlineStyled": 361,
+      "totalEls": 852,
+      "buttons": 109,
+      "radiusButtonsSample": [
+        "0px"
+      ],
+      "tokens": {
+        "bg": "#151820",
+        "bg-panel": "#0f1216",
+        "bg-hover": "#1f252d",
+        "bg-selected": "#003447",
+        "border": "#1f252d",
+        "border-strong": "#383838",
+        "text": "#e5e5e7",
+        "text-muted": "#a7aebb",
+        "text-dim": "#959ba7",
+        "accent": "#00b4ff",
+        "accent-fg": "#04140d",
+        "accent-hover": "#25bcfb",
+        "user-bg": "#0f1216",
+        "assistant-bg": "#151820",
+        "tool-bg": "#0f1216",
+        "success": "#00ff88",
+        "danger": "#ff6370",
+        "warning": "#ffb347",
+        "violet": "#b3b8ed"
+      }
+    },
+    "settings-themes-light-1440x900": {
+      "url": "http://127.0.0.1:30149/?session=11111111-aaaa-4bbb-8ccc-000000000001",
+      "themeClass": "notranslate",
+      "vw": 1440,
+      "vh": 900,
+      "scroll": {
+        "sw": 1440,
+        "cw": 1440,
+        "sh": 900,
+        "ch": 900
+      },
+      "overflowers": {
+        "count": 2,
+        "sample": [
+          {
+            "tag": "div",
+            "cls": "os-wafer",
+            "text": "",
+            "left": 1298,
+            "right": 1482,
+            "w": 184
+          },
+          {
+            "tag": "span",
+            "cls": "os-crosshair os-crosshair-br",
+            "text": "",
+            "left": 1437,
+            "right": 1444,
+            "w": 7
+          }
+        ]
+      },
+      "geometry": {
+        "rail": {
+          "x": 0,
+          "y": 0,
+          "w": 72,
+          "h": 900
+        },
+        "sidebar": {
+          "x": 72,
+          "y": 0,
+          "w": 320,
+          "h": 900
+        },
+        "sidebarInner": {
+          "x": 72,
+          "y": 0,
+          "w": 320,
+          "h": 900
+        },
+        "topbar": {
+          "x": 72,
+          "y": 0,
+          "w": 319,
+          "h": 56
+        },
+        "composer": {
+          "x": 536,
+          "y": 852,
+          "w": 40,
+          "h": 40
+        },
+        "chatColumn": null
+      },
+      "fonts": {
+        "buckets": {
+          "under10": 24,
+          "10-11": 61,
+          "12-13": 39,
+          "14-15": 5,
+          "16plus": 4
+        },
+        "textEls": 133,
+        "tinySamples": [
+          {
+            "text": "Neu",
+            "size": 9
+          },
+          {
+            "text": "Projekte",
+            "size": 9
+          },
+          {
+            "text": "Kalender",
+            "size": 9
+          },
+          {
+            "text": "Geplant",
+            "size": 9
+          },
+          {
+            "text": "Skills",
+            "size": 9
+          },
+          {
+            "text": "Newsletter",
+            "size": 9
+          },
+          {
+            "text": "Statistik",
+            "size": 9
+          },
+          {
+            "text": "Einstellungen",
+            "size": 9
+          }
+        ]
+      },
+      "touch": {
+        "visibleControls": 109,
+        "under44": 95,
+        "examples": [
+          {
+            "tag": "button",
+            "text": "omp-audit-project",
+            "w": 263,
+            "h": 22
+          },
+          {
+            "tag": "button",
+            "text": "Neue Session in /tmp/omp-a",
+            "w": 28,
+            "h": 28
+          },
+          {
+            "tag": "button",
+            "text": "Suchen Ctrl+K",
+            "w": 295,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "text": "Bot anlegen",
+            "w": 26,
+            "h": 26
+          },
+          {
+            "tag": "button",
+            "text": "Bot-Aktionen",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Bot-Aktionen",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Aktualisieren",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Eigenen Projektpfad hinzuf",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Projekt einklappen",
+            "w": 22,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "text": "omp-audit-project",
+            "w": 216,
+            "h": 36
+          },
+          {
+            "tag": "button",
+            "text": "Neue Session in /tmp/omp-a",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "button",
+            "text": "Projektaktionen",
+            "w": 24,
+            "h": 24
+          },
+          {
+            "tag": "div",
+            "text": "Langer Verlauf: Überlauf u",
+            "w": 295,
+            "h": 32
+          },
+          {
+            "tag": "button",
+            "text": "Sitzungsaktionen",
+            "w": 24,
+            "h": 24
+          }
+        ]
+      },
+      "inlineStyled": 361,
+      "totalEls": 860,
+      "buttons": 109,
+      "radiusButtonsSample": [
+        "0px"
+      ],
+      "tokens": {
+        "bg": "#f8f8f8",
+        "bg-panel": "#ffffff",
+        "bg-hover": "#e4e4e4",
+        "bg-selected": "#d0d0e0",
+        "border": "#b0b0b0",
+        "border-strong": "#8b91b5",
+        "text": "#000000",
+        "text-muted": "#4f4f4f",
+        "text-dim": "#585858",
+        "accent": "#3f5a5a",
+        "accent-fg": "#f0eff7",
+        "accent-hover": "#354c4c",
+        "user-bg": "#e8e8e8",
+        "assistant-bg": "#f8f8f8",
+        "tool-bg": "#e8e8f0",
+        "success": "#496e49",
+        "danger": "#9b4d4d",
+        "warning": "#7f5f1f",
+        "violet": "#555e88"
+      }
+    },
+    "settings-models-dark-390x844": {
+      "url": "http://127.0.0.1:30149/?session=11111111-aaaa-4bbb-8ccc-000000000001",
+      "themeClass": "notranslate dark",
+      "vw": 390,
+      "vh": 844,
+      "scroll": {
+        "sw": 390,
+        "cw": 390,
+        "sh": 844,
+        "ch": 844
+      },
+      "overflowers": {
+        "count": 7,
+        "sample": [
+          {
+            "tag": "div",
+            "cls": "os-wafer",
+            "text": "",
+            "left": 246,
+            "right": 434,
+            "w": 189
+          },
+          {
+            "tag": "div",
+            "cls": "",
+            "text": "Werkhalle: Navigation und Dichte prüfen ",
+            "left": 218,
+            "right": 438,
+            "w": 220
+          },
+          {
+            "tag": "span",
+            "cls": "",
+            "text": "Werkhalle: Navigation und Dichte prüfen",
+            "left": 232,
+            "right": 423,
+            "w": 191
+          },
+          {
+            "tag": "span",
+            "cls": "",
+            "text": "/tmp/omp-audit-project",
+            "left": 232,
+            "right": 423,
+            "w": 191
+          },
+          {
+            "tag": "span",
+            "cls": "os-crosshair os-crosshair-bl",
+            "text": "",
+            "left": -4,
+            "right": 3,
+            "w": 7
+          },
+          {
+            "tag": "span",
+            "cls": "os-crosshair os-crosshair-br",
+            "text": "",
+            "left": 387,
+            "right": 394,
+            "w": 7
+          },
+          {
+            "tag": "button",
+            "cls": "max-[900px]:min-h-[44px]",
+            "text": "NÄCHSTER SCHRITT",
+            "left": 290,
+            "right": 408,
+            "w": 119
+          }
+        ]
+      },
+      "geometry": {
+        "rail": null,
+        "sidebar": {
+          "x": 0,
+          "y": 0,
+          "w": 0,
+          "h": 844
+        },
+        "sidebarInner": {
+          "x": -340,
+          "y": 44,
+          "w": 340,
+          "h": 800
+        },
+        "topbar": {
+          "x": -340,
+          "y": 44,
+          "w": 339,
+          "h": 57
+        },
+        "composer": {
+          "x": 16,
+          "y": 718,
+          "w": 44,
+          "h": 44
+        },
+        "chatColumn": null
+      },
+      "fonts": {
+        "buckets": {
+          "under10": 20,
+          "10-11": 21,
+          "12-13": 1,
+          "14-15": 4,
+          "16plus": 0
+        },
+        "textEls": 46,
+        "tinySamples": [
+          {
+            "text": "/tmp/omp-audit-project",
+            "size": 10
+          },
+          {
+            "text": "CPU",
+            "size": 10
+          },
+          {
+            "text": "44%",
+            "size": 10
+          },
+          {
+            "text": "RAM",
+            "size": 10
+          },
+          {
+            "text": "43%",
+            "size": 10
+          },
+          {
+            "text": "Chat",
+            "size": 9
+          },
+          {
+            "text": "Projekte",
+            "size": 9
+          },
+          {
+            "text": "Kalender",
+            "size": 9
+          }
+        ]
+      },
+      "touch": {
+        "visibleControls": 34,
+        "under44": 9,
+        "examples": [
+          {
+            "tag": "button",
+            "text": "KOPIEREN",
+            "w": 76,
+            "h": 20
+          },
+          {
+            "tag": "button",
+            "text": "PROZESSDETAILS · 1 NACHRIC",
+            "w": 317,
+            "h": 26
+          },
+          {
+            "tag": "button",
+            "text": "KOPIEREN",
+            "w": 76,
+            "h": 20
+          },
+          {
+            "tag": "button",
+            "text": "AB HIER BEARBEITEN",
+            "w": 139,
+            "h": 20
+          },
+          {
+            "tag": "button",
+            "text": "NEUE SESSION",
+            "w": 102,
+            "h": 20
+          },
+          {
+            "tag": "button",
+            "text": "PROZESSDETAILS · 1 NACHRIC",
+            "w": 317,
+            "h": 26
+          },
+          {
+            "tag": "button",
+            "text": "KOPIEREN",
+            "w": 76,
+            "h": 20
+          },
+          {
+            "tag": "button",
+            "text": "AB HIER BEARBEITEN",
+            "w": 139,
+            "h": 20
+          },
+          {
+            "tag": "button",
+            "text": "NEUE SESSION",
+            "w": 102,
+            "h": 20
+          }
+        ]
+      },
+      "inlineStyled": 341,
+      "totalEls": 737,
+      "buttons": 34,
+      "radiusButtonsSample": [
+        "0px"
+      ],
+      "tokens": {
+        "bg": "#151820",
+        "bg-panel": "#0f1216",
+        "bg-hover": "#1f252d",
+        "bg-selected": "#003447",
+        "border": "#1f252d",
+        "border-strong": "#383838",
+        "text": "#e5e5e7",
+        "text-muted": "#a7aebb",
+        "text-dim": "#959ba7",
+        "accent": "#00b4ff",
+        "accent-fg": "#04140d",
+        "accent-hover": "#25bcfb",
+        "user-bg": "#0f1216",
+        "assistant-bg": "#151820",
+        "tool-bg": "#0f1216",
+        "success": "#00ff88",
+        "danger": "#ff6370",
+        "warning": "#ffb347",
+        "violet": "#b3b8ed"
+      }
+    }
+  }
+}

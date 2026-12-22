@@ -1,0 +1,461 @@
+{
+  "item": 114,
+  "concepts": {
+    "atelier-original-mosaik": {
+      "item": 114,
+      "concept": "atelier-original-mosaik",
+      "generatedAt": "2026-12-21T23:12:30.748Z",
+      "durationMs": 145974,
+      "verdict": "PASS",
+      "criteria": [
+        {
+          "id": "files_json",
+          "title": "Pflichtdateien + JSON gültig (manifest.json, checks.json, CONCEPT.md, index.html)",
+          "status": "PASS",
+          "detail": "missing=[] manifestValid=true checksValid=true files=10"
+        },
+        {
+          "id": "offline_static",
+          "title": "Keine externen URLs in Konzeptquellen",
+          "status": "PASS",
+          "detail": "code-external=0, doc-external=4"
+        },
+        {
+          "id": "secrets",
+          "title": "Keine Secret-Muster in Konzeptquellen",
+          "status": "PASS",
+          "detail": "secrets=0"
+        },
+        {
+          "id": "pngs",
+          "title": "PNGs vorhanden/nicht leer/Decoder-Dims/manifest-Bytes (alle im Manifest gelisteten)",
+          "status": "PASS",
+          "detail": "count=41, listed=41, errors=0, missing=0, empty=0"
+        },
+        {
+          "id": "offline_runtime",
+          "title": "0 externe Requests/WebSockets im Lauf",
+          "status": "PASS",
+          "detail": "external=0, websockets=0"
+        },
+        {
+          "id": "runtime_errors",
+          "title": "0 Console-/Page-Errors, 0 Exceptions, 0 lokale Request-Fehler",
+          "status": "PASS",
+          "detail": "console=0, page=0, failedLocal=0, loadErrors=0"
+        },
+        {
+          "id": "themes",
+          "title": "Dark/Light werden in allen Läden korrekt gesetzt",
+          "status": "PASS",
+          "detail": "mismatches=0"
+        },
+        {
+          "id": "overflow_viewport",
+          "title": "Kein horizontaler Overflow / keine offscreen Controls / keine abgeschnittenen Texte/Controls / keine Overlaps / keine kaputten Bilder",
+          "status": "PASS",
+          "detail": "overflow=0, offscreen=0, clipped=0, overlaps=0, brokenImgs=0, maxOverflowPx=0"
+        },
+        {
+          "id": "layout_fidelity",
+          "title": "Layout-Invarianten gegen Original-Vertrag",
+          "status": "PASS",
+          "detail": "11/11 Invarianten ok; FAIL: -"
+        },
+        {
+          "id": "button_parity",
+          "title": "Button-/Control-Parity gegen layout-contract.json",
+          "status": "PASS",
+          "detail": "16/16 Screens ok; FAIL: -"
+        },
+        {
+          "id": "contrast",
+          "title": "WCAG-AA-Kontrast Textknoten/Placeholder (0 Verstöße, 0 unbestimmt)",
+          "status": "PASS",
+          "detail": "violations=0, uncertain=0, minRatio=5.02"
+        },
+        {
+          "id": "touch",
+          "title": "Touch-Ziele ≥44×44 px bei 390×844",
+          "status": "PASS",
+          "detail": "checked=498, violations=0"
+        },
+        {
+          "id": "focus",
+          "title": "Sichtbarer Tastaturfokus",
+          "status": "PASS",
+          "detail": "tests=32, failed=0"
+        },
+        {
+          "id": "reduced_motion",
+          "title": "prefers-reduced-motion: keine Animation/Transition >0,05 s",
+          "status": "PASS",
+          "detail": "tests=34, failed=0"
+        },
+        {
+          "id": "overlay_a11y",
+          "title": "Overlay-A11y (inert/aria-hidden, Fokusfalle, Esc, Fokus-Rückgabe)",
+          "status": "PASS",
+          "detail": "tests=9, passed=9"
+        },
+        {
+          "id": "interactions",
+          "title": "Interaktionen (Theme, Rail, Kalender, Dialoge, Settings, Explorer/Lightbox, Composer, Mobile Nav/Drawer)",
+          "status": "PASS",
+          "detail": "tests=9, passed=9"
+        },
+        {
+          "id": "mosaik_guards",
+          "title": "Mosaik-Guards (Chrome ohne mix-*, additive Content-Blöcke, mix.css additiv, Manifest-PNGs vollständig)",
+          "status": "PASS",
+          "detail": "9/9 Guards ok; FAIL: -"
+        },
+        {
+          "id": "screenshots_control",
+          "title": "Eigene Kontroll-Screenshots erzeugt",
+          "status": "PASS",
+          "detail": "count=28"
+        }
+      ],
+      "passed": 18,
+      "failed": 0,
+      "pending": 0,
+      "summary": {
+        "loads": 0,
+        "loadsFailed": 0,
+        "externalRequests": 0,
+        "websockets": 0,
+        "consoleErrors": 0,
+        "pageErrors": 0,
+        "failedLocalRequests": 0,
+        "themeMismatches": 0,
+        "overflowLoads": 0,
+        "maxOverflowPx": 0,
+        "offscreenControls": 0,
+        "clippedTexts": 0,
+        "overlaps": 0,
+        "brokenImages": 0,
+        "contrastViolations": 0,
+        "contrastUncertain": 0,
+        "contrastMinRatio": 5.02,
+        "touchChecked": 498,
+        "touchViolations": 0,
+        "focusTests": 32,
+        "focusFailed": 0,
+        "motionTests": 34,
+        "motionFailed": 0,
+        "loadCount": 84,
+        "loadsOk": 84,
+        "contrastMinPair": {
+          "fg": "#6b5f51",
+          "bg": "#f6e4d6",
+          "ratio": 5.02,
+          "threshold": 4.5,
+          "count": 1,
+          "tag": "1440x900/light/scheduled"
+        }
+      },
+      "staticSummary": {
+        "files": "missing=[] manifestValid=true checksValid=true files=10",
+        "externalCode": 0,
+        "externalDoc": 4,
+        "secrets": 0,
+        "pngs": 41,
+        "pngListed": 41,
+        "pngErrors": 0
+      },
+      "mosaikGuards": {
+        "status": "PASS",
+        "summary": "9/9 Guards ok; FAIL: -",
+        "checks": [
+          {
+            "id": "mix_css_link_order",
+            "title": "mix.css nach styles.css eingebunden",
+            "ok": true,
+            "detail": "styles.css@337, mix.css@379"
+          },
+          {
+            "id": "mix_css_additive",
+            "title": "mix.css additiv: keine Chrome-Regel mit mix-*/Layout/Hide, keine Hide-Regeln auf Original-Selektoren",
+            "ok": true,
+            "detail": "selectors=177, mix-*=123, chrome=1, chromeMix=0, chromeStructural=0, hiding=0",
+            "mixSelectorCount": 123,
+            "chromeSelectors": [
+              {
+                "selector": "#cal-month-grid .cal-chip",
+                "decls": [
+                  "border-radius:6px"
+                ],
+                "materialOnly": true
+              }
+            ],
+            "chromeMixViolations": [],
+            "chromeStructural": [],
+            "hidingRules": []
+          },
+          {
+            "id": "pngs_manifest_complete",
+            "title": "Alle im Manifest gelisteten PNGs vollständig (Existenz/Maße/Bytes/nicht leer, keine ungelisteten)",
+            "ok": true,
+            "detail": "manifest=41, dir=41, missing=0, invalid=0",
+            "manifestCount": 41,
+            "dirCount": 41,
+            "missingPngs": [],
+            "badPngs": []
+          },
+          {
+            "id": "no_mix_in_chrome_dom",
+            "title": "Chrome-Regionen (Rail/Sidebar/Topbar/Composer/Kalender/Settings/Mobile-Nav) enthalten 0 [class*=\"mix-\"]",
+            "ok": true,
+            "detail": "states=12, violations=0, externalProbeRequests=0",
+            "violations": [],
+            "externalProbeRequests": []
+          },
+          {
+            "id": "mix_only_in_content",
+            "title": "Alle mix-* Elemente liegen nur in Content-Flächen (.view-projects/.view-stats/.view-scheduled/#day-sheet)",
+            "ok": true,
+            "detail": "mixEls=121, inAllowed=121, outsideStates=0, byArea={\".view-scheduled\":1,\".view-projects\":43,\".view-stats\":77}",
+            "mixEls": 121,
+            "byArea": {
+              ".view-scheduled": 1,
+              ".view-projects": 43,
+              ".view-stats": 77
+            },
+            "outside": []
+          },
+          {
+            "id": "mix_blocks_present",
+            "title": "Mosaik-Blöcke vorhanden: 5 Projekt-Widgets, 7 KPI-Kacheln, 3 Balken, 3 Bento-Tasks, Day-Sheet-Karten",
+            "ok": true,
+            "detail": "widgets=5/5, kpi=7/7, bars=3/3, statsNote=1/1, tasks=3/3, dsRows=3/3",
+            "projectsWidgets": 5,
+            "statsKpi": 7,
+            "statsBars": 3,
+            "statsNote": 1,
+            "scheduledTasks": 3,
+            "daySheetRows": 3
+          },
+          {
+            "id": "mix_css_loaded",
+            "title": "mix.css im Browser geladen (letztes Stylesheet) und wirksam",
+            "ok": true,
+            "detail": "statesLoaded=12/12, rules=170..170",
+            "statesLoaded": 12,
+            "states": 12
+          },
+          {
+            "id": "chrome_geometry_claim",
+            "title": "Chrome-Geometrie entspricht Konzept-Anspruch (Rail 72/Sidebar 320/Topbar 48/Main x=392/Transcript 760/Dateipane 575/Kalender 7×6/Settings 3-spaltig/Nav 3×3)",
+            "ok": true,
+            "detail": "checks=16, failed=0",
+            "failures": [],
+            "measured": {
+              "railW": 72,
+              "sidebarW": 320,
+              "topbarH": 48,
+              "mainX": 392,
+              "transcriptW": 760,
+              "composerW": 840,
+              "explorerMainW": 473,
+              "explorerPaneW": 575,
+              "calendarGrid": {
+                "cells": 42,
+                "cols": 7,
+                "rows": 6
+              },
+              "settingsCols": 3,
+              "settingsProvidersVisible": true,
+              "settingsW": 1180,
+              "navGrid": {
+                "cells": 9,
+                "cols": 3,
+                "rows": 3,
+                "extraButtons": [
+                  "Navigation schließen"
+                ]
+              }
+            }
+          },
+          {
+            "id": "chrome_controls_unchanged",
+            "title": "Original-Controls/Chrome unverändert (Button-Parity, Interaktionen, Layout-Invarianten, Overlays)",
+            "ok": true,
+            "detail": "parity=PASS (16/16 Screens ok; FAIL: -), interactions=9/9, invariants=11/11, overlays=9/9"
+          }
+        ]
+      },
+      "resultsFile": "results-mosaik.json",
+      "report": "report.md"
+    },
+    "atelier-v2": {
+      "item": 114,
+      "concept": "atelier-v2",
+      "generatedAt": "2026-12-21T23:23:42.921Z",
+      "durationMs": 137057,
+      "verdict": "PASS",
+      "criteria": [
+        {
+          "id": "files_json",
+          "title": "Pflichtdateien + JSON gültig (manifest.json, checks.json, CONCEPT.md, index.html)",
+          "status": "PASS",
+          "detail": "missing=[] manifestValid=true checksValid=true files=9"
+        },
+        {
+          "id": "offline_static",
+          "title": "Keine externen URLs in Konzeptquellen",
+          "status": "PASS",
+          "detail": "code-external=0, doc-external=4"
+        },
+        {
+          "id": "secrets",
+          "title": "Keine Secret-Muster in Konzeptquellen",
+          "status": "PASS",
+          "detail": "secrets=0"
+        },
+        {
+          "id": "pngs",
+          "title": "PNGs vorhanden/nicht leer/Decoder-Dims/manifest-Bytes (alle im Manifest gelisteten)",
+          "status": "PASS",
+          "detail": "count=79, listed=79, errors=0, missing=0, empty=0"
+        },
+        {
+          "id": "offline_runtime",
+          "title": "0 externe Requests/WebSockets im Lauf",
+          "status": "PASS",
+          "detail": "external=0, websockets=0"
+        },
+        {
+          "id": "runtime_errors",
+          "title": "0 Console-/Page-Errors, 0 Exceptions, 0 lokale Request-Fehler",
+          "status": "PASS",
+          "detail": "console=0, page=0, failedLocal=0, loadErrors=0"
+        },
+        {
+          "id": "themes",
+          "title": "Dark/Light werden in allen Läden korrekt gesetzt",
+          "status": "PASS",
+          "detail": "mismatches=0"
+        },
+        {
+          "id": "overflow_viewport",
+          "title": "Kein horizontaler Overflow / keine offscreen Controls / keine abgeschnittenen Texte/Controls / keine Overlaps / keine kaputten Bilder",
+          "status": "PASS",
+          "detail": "overflow=0, offscreen=0, clipped=0, overlaps=0, brokenImgs=0, maxOverflowPx=0"
+        },
+        {
+          "id": "layout_fidelity",
+          "title": "Layout-Invarianten gegen Original-Vertrag",
+          "status": "PASS",
+          "detail": "11/11 Invarianten ok; FAIL: -"
+        },
+        {
+          "id": "button_parity",
+          "title": "Button-/Control-Parity gegen layout-contract.json",
+          "status": "PASS",
+          "detail": "16/16 Screens ok; FAIL: -"
+        },
+        {
+          "id": "contrast",
+          "title": "WCAG-AA-Kontrast Textknoten/Placeholder (0 Verstöße, 0 unbestimmt)",
+          "status": "PASS",
+          "detail": "violations=0, uncertain=0, minRatio=5.33"
+        },
+        {
+          "id": "touch",
+          "title": "Touch-Ziele ≥44×44 px bei 390×844",
+          "status": "PASS",
+          "detail": "checked=410, violations=0"
+        },
+        {
+          "id": "focus",
+          "title": "Sichtbarer Tastaturfokus",
+          "status": "PASS",
+          "detail": "tests=26, failed=0"
+        },
+        {
+          "id": "reduced_motion",
+          "title": "prefers-reduced-motion: keine Animation/Transition >0,05 s",
+          "status": "PASS",
+          "detail": "tests=28, failed=0"
+        },
+        {
+          "id": "overlay_a11y",
+          "title": "Overlay-A11y (inert/aria-hidden, Fokusfalle, Esc, Fokus-Rückgabe)",
+          "status": "PASS",
+          "detail": "tests=9, passed=9"
+        },
+        {
+          "id": "interactions",
+          "title": "Interaktionen (Theme, Rail, Kalender, Dialoge, Settings, Explorer/Lightbox, Composer, Mobile Nav/Drawer)",
+          "status": "PASS",
+          "detail": "tests=9, passed=9"
+        },
+        {
+          "id": "screenshots_control",
+          "title": "Eigene Kontroll-Screenshots erzeugt",
+          "status": "PASS",
+          "detail": "count=28"
+        },
+        {
+          "id": "gallery",
+          "title": "Root-Galerie (offline, Errors, Overflow, Bilder, Links, Touch, Kontrast, Lightbox)",
+          "status": "PASS",
+          "detail": "{\"loads\":3,\"loadsOk\":3,\"external\":0,\"failedLocal\":0,\"consoleErrors\":0,\"pageErrors\":0,\"websockets\":0,\"overflow\":0,\"touchViolations\":0,\"contrastViolations\":0,\"contrastUncertain\":0,\"brokenImages\":0,\"missingLinks\":0,\"externalLinks\":0,\"lightboxOpened\":3,\"lightboxEscClosed\":3}"
+        }
+      ],
+      "passed": 18,
+      "failed": 0,
+      "pending": 0,
+      "summary": {
+        "loads": 0,
+        "loadsFailed": 0,
+        "externalRequests": 0,
+        "websockets": 0,
+        "consoleErrors": 0,
+        "pageErrors": 0,
+        "failedLocalRequests": 0,
+        "themeMismatches": 0,
+        "overflowLoads": 0,
+        "maxOverflowPx": 0,
+        "offscreenControls": 0,
+        "clippedTexts": 0,
+        "overlaps": 0,
+        "brokenImages": 0,
+        "contrastViolations": 0,
+        "contrastUncertain": 0,
+        "contrastMinRatio": 5.33,
+        "touchChecked": 410,
+        "touchViolations": 0,
+        "focusTests": 26,
+        "focusFailed": 0,
+        "motionTests": 28,
+        "motionFailed": 0,
+        "loadCount": 66,
+        "loadsOk": 66,
+        "contrastMinPair": {
+          "fg": "#6b5f51",
+          "bg": "#f3ede2",
+          "ratio": 5.33,
+          "threshold": 4.5,
+          "count": 19,
+          "tag": "1440x900/light/chat"
+        }
+      },
+      "staticSummary": {
+        "files": "missing=[] manifestValid=true checksValid=true files=9",
+        "externalCode": 0,
+        "externalDoc": 4,
+        "secrets": 0,
+        "pngs": 79,
+        "pngListed": 79,
+        "pngErrors": 0
+      },
+      "mosaikGuards": null,
+      "resultsFile": "results.json",
+      "report": "report.md"
+    }
+  },
+  "updatedAt": "2026-12-21T23:23:42.921Z",
+  "verdict": "PASS"
+}

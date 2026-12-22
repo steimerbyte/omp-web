@@ -1,0 +1,1137 @@
+<!doctype html>
+<html lang="de" data-theme="dark" data-motion="system" data-density="compact">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<title>omp-web · Kommandobrücke</title>
+<link rel="icon" href="data:,">
+<script>
+  (function () {
+    try {
+      var q = new URLSearchParams(location.search).get("theme");
+      document.documentElement.dataset.theme = q === "light" ? "light" : "dark";
+    } catch (e) { document.documentElement.dataset.theme = "dark"; }
+  })();
+</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="bg-glow" aria-hidden="true"></div>
+
+<svg class="svg-sprite" width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false">
+  <symbol id="i-logo" viewBox="0 0 24 24"><path d="M6.5 7l5.5 5-5.5 5"/><path d="M13 17h5"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9.5L4 20z"/><path d="M8 9.5h8M8 12.5h5"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.2"/><path d="M20 20l-4.4-4.4"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 6.5h6l2 2.5h9v9.5a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="7" r="2"/><path d="M6 7v10M18 9c0 4-5.5 4-12 5"/></symbol>
+  <symbol id="i-chev-d" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+  <symbol id="i-chev-u" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M11 3l1.7 4.8L17.5 9.5l-4.8 1.7L11 16l-1.7-4.8L4.5 9.5l4.8-1.7z"/><path d="M18.5 15l.6 1.9 1.9.6-1.9.6-.6 1.9-.6-1.9-1.9-.6 1.9-.6z"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0 5 5L11 20a2.1 2.1 0 0 1-3-3l8.5-8.5a4 4 0 0 1-2-2z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/></symbol>
+  <symbol id="i-dot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="M8.5 7L3.5 12l5 5M15.5 7l5 5-5 5M13.5 5l-3 14"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3.5l8.5 4.5L12 12.5 3.5 8z"/><path d="M3.5 12.5L12 17l8.5-4.5M3.5 16.5L12 21l8.5-4.5"/></symbol>
+  <symbol id="i-bot" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="11" rx="2.5"/><path d="M12 4v4M8.5 13h.01M15.5 13h.01M9 16.5h6"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 19.5h16"/><path d="M7 16v-5M12 16V6M17 16v-8"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/></symbol>
+  <symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M9 4h3.5a1.5 1.5 0 1 1 3 0H19v4.5a1.5 1.5 0 1 1 0 3V16h-3.5a1.5 1.5 0 1 0-3 0H8v-4a1.5 1.5 0 1 0 0-3V4z"/></symbol>
+  <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M14 9l2 2"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.5-3.2 2.8-5 5.5-5s5 1.8 5.5 5"/><path d="M16 5.2a3.2 3.2 0 0 1 0 6M17.5 14.2c1.6.6 2.8 2.2 3 4.8"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M5 16V6a1 1 0 0 1 1-1h10"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/><circle cx="12" cy="12" r="2.5"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M7 9l3 3-3 3M12.5 15H17"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.6 6.1.7-4.5 4.2 1.2 6-5.4-3-5.4 3 1.2-6L3.3 9.8l6.1-.7z"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l.8 12.5h9.4L17.5 7M10 11v5.5M14 11v5.5"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></symbol>
+  <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="2"/><path d="M8 20h8M12 16.5V20"/></symbol>
+</svg>
+
+<div class="app" id="app" data-view="chat">
+
+  <!-- ============ Icon-Rail ============ -->
+  <nav class="rail" aria-label="Hauptnavigation">
+    <button type="button" class="rail-logo" data-nav="chat" aria-label="omp-web · Zum Chat">
+      <svg class="ic" aria-hidden="true"><use href="#i-logo"/></svg>
+    </button>
+    <div class="rail-group">
+      <button type="button" class="rail-btn is-active" data-nav="chat" aria-label="Chat" aria-current="page">
+        <svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>
+        <span class="rail-tip" aria-hidden="true">Chat <span class="kbd">⌘1</span></span>
+      </button>
+      <button type="button" class="rail-btn" data-nav="nav" aria-label="Alles – Navigation und Explorer">
+        <svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg>
+        <span class="rail-tip" aria-hidden="true">Alles &amp; Explorer <span class="kbd">⌘E</span></span>
+      </button>
+      <button type="button" class="rail-btn" data-nav="calendar" aria-label="Kalender">
+        <svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg>
+        <span class="rail-tip" aria-hidden="true">Kalender <span class="kbd">G K</span></span>
+      </button>
+      <button type="button" class="rail-btn" data-nav="settings" aria-label="Einstellungen">
+        <svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg>
+        <span class="rail-tip" aria-hidden="true">Einstellungen <span class="kbd">⌘,</span></span>
+      </button>
+    </div>
+    <div class="rail-spacer"></div>
+    <div class="rail-group">
+      <button type="button" class="rail-btn rail-theme js-theme-toggle" aria-label="Zu hellem Theme wechseln" title="Theme wechseln">
+        <svg class="ic ic-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        <svg class="ic ic-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+        <span class="rail-tip" aria-hidden="true">Theme wechseln <span class="kbd">G T</span></span>
+      </button>
+      <span class="rail-avatar" title="Benjamin Steimer (BS)" aria-label="Konto Benjamin Steimer">BS</span>
+    </div>
+  </nav>
+
+  <div class="frame">
+
+    <!-- ============ Topbar ============ -->
+    <header class="topbar">
+      <div class="top-context">
+        <span class="mobile-brand"><span class="rail-logo"><svg class="ic" aria-hidden="true"><use href="#i-logo"/></svg></span><span>omp-web</span></span>
+        <button type="button" class="project-btn" id="topProjectBtn" aria-label="Projekt und Orte öffnen: omp-web">
+          <svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg>
+          <span>omp-web</span>
+          <svg class="ic ic-chev" aria-hidden="true"><use href="#i-chev-d"/></svg>
+        </button>
+        <span class="crumb"><span class="sep">/</span><span class="crumb-title" id="crumbTitle">Sidebar Split-Pane: Explorer-Overlay mobil</span></span>
+      </div>
+
+      <button type="button" class="omnibox" id="omniboxBtn" aria-label="Befehlspalette öffnen: Springen oder Befehl ausführen">
+        <svg class="ic ic-search" aria-hidden="true"><use href="#i-search"/></svg>
+        <span class="ob-text">Springen oder Befehl ausführen…</span>
+        <span class="ob-hint"><span class="ob-hint-label">Befehl</span> <span class="kbd" id="omniKbd">⌘K</span></span>
+      </button>
+
+      <div class="top-actions">
+        <span class="branch-chip" title="Aktiver Branch"><svg class="ic" aria-hidden="true"><use href="#i-branch"/></svg><span id="branchChip">feat/explorer-overlay</span></span>
+        <button type="button" class="icon-btn theme-btn js-theme-toggle" aria-label="Zu hellem Theme wechseln">
+          <svg class="ic ic-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+          <svg class="ic ic-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+        </button>
+        <span class="avatar" title="Benjamin Steimer" aria-label="Konto Benjamin Steimer">BS</span>
+      </div>
+    </header>
+
+    <!-- ============ Session-Tabs ============ -->
+    <div class="tabstrip" role="tablist" aria-label="Sitzungen">
+      <button type="button" class="tab is-active" role="tab" aria-selected="true" data-session="1" title="Sidebar Split-Pane: Explorer-Overlay mobil">
+        <span class="tab-dot"></span><span class="kbd tab-kbd">⌘1</span><span class="tab-title">Sidebar Split-Pane: Explorer-Overlay mobil</span>
+      </button>
+      <button type="button" class="tab is-idle" role="tab" aria-selected="false" data-session="2" title="Kalender-Wafer: 6-Wochen-Raster">
+        <span class="kbd tab-kbd">⌘2</span><span class="tab-title">Kalender-Wafer: 6-Wochen-Raster</span>
+      </button>
+      <button type="button" class="tab is-idle" role="tab" aria-selected="false" data-session="3" title="Newsletter-Pipeline: KI-Tools">
+        <span class="kbd tab-kbd">⌘3</span><span class="tab-title">Newsletter-Pipeline: KI-Tools</span>
+      </button>
+      <button type="button" class="tab-add" id="tabAdd" aria-label="Neue Sitzung">
+        <svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>
+      </button>
+      <div class="tab-meta">
+        <span><span class="kbd">⌘K</span> Befehl</span>
+        <span>·</span>
+        <span>3 Sitzungen</span>
+      </div>
+    </div>
+
+    <main class="main" id="main">
+
+      <!-- ============ Screen: Chat ============ -->
+      <section class="screen screen-chat" id="screen-chat" aria-label="Chat">
+        <div class="chat-col">
+          <div class="log-scroll" id="logScroll">
+            <!-- Sitzung 1 -->
+            <div class="log session-pane" data-session-pane="1">
+              <button type="button" class="log-more" id="logMoreBtn">
+                <svg class="ic" aria-hidden="true"><use href="#i-chev-u"/></svg>
+                12 ältere Schritte anzeigen
+              </button>
+
+              <article class="run run--older" id="olderRun" hidden>
+                <header class="run-head">
+                  <span class="run-id">RUN 03</span>
+                  <span class="run-model">gpt-5.2-codex</span>
+                  <span class="run-meta">· 48 s · 3 Schritte</span>
+                  <span class="pill pill--done"><svg class="ic" style="width:12px;height:12px" aria-hidden="true"><use href="#i-check"/></svg> Abgeschlossen</span>
+                </header>
+                <div class="run-body">
+                  <div class="msg">
+                    <div class="msg-tag msg-tag--user"><span class="m">› USER</span><span class="msg-time">13:41</span></div>
+                    <p class="prose">Prüfe bitte, ob die Sidebar unter 900 px sauber auf das Overlay umschaltet – ohne horizontales Scrollen.</p>
+                  </div>
+                  <div class="msg">
+                    <div class="msg-tag msg-tag--agent"><span class="m">◆ AGENT</span><span class="msg-time">13:42</span></div>
+                    <p class="prose">Breakpoints geprüft: <code>AppShell.tsx</code> nutzt aktuell <code>768px</code> für das Overlay und <code>1180px</code> für den Inspector. Ich habe die Grenze auf <code>900px</code> angehoben.</p>
+                  </div>
+                  <div class="tool" data-tool="read">
+                    <button type="button" class="tool-head" aria-expanded="false">
+                      <span class="tool-glyph tool-glyph--read"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></span>
+                      <span class="tool-name">read</span>
+                      <span class="tool-sum">components/AppShell.tsx · Z. 90–140</span>
+                      <span class="tool-meta">0,2 s</span>
+                      <span class="tool-chev"><svg class="ic" aria-hidden="true"><use href="#i-chev-r"/></svg></span>
+                    </button>
+                    <div class="tool-body"><pre class="term"> 92  const isNarrow = useMedia("(max-width: 768px)");
+ 93  const showInspector = useMedia("(min-width: 1180px)");
+ 94  const overlayOpen = isNarrow &amp;&amp; explorerOpen;</pre></div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="run">
+                <header class="run-head">
+                  <span class="run-id">RUN 04</span>
+                  <span class="run-model">claude-sonnet-4-5</span>
+                  <span class="run-meta">· 1m 48s · 5 Schritte</span>
+                  <span class="pill pill--done"><svg class="ic" style="width:12px;height:12px" aria-hidden="true"><use href="#i-check"/></svg> Abgeschlossen</span>
+                </header>
+                <div class="run-body">
+                  <div class="msg">
+                    <div class="msg-tag msg-tag--user"><span class="m">› USER</span><span class="msg-time">14:02</span></div>
+                    <p class="prose">Der Explorer soll auf Mobil als Overlay über dem Chat liegen, nicht den Split-Pane zusammendrücken. Bitte <code>AppShell.tsx</code> anpassen und die Tests nachziehen.</p>
+                  </div>
+                  <div class="msg">
+                    <div class="msg-tag msg-tag--agent"><span class="m">◆ AGENT</span><span class="msg-time">14:02</span></div>
+                    <p class="prose">Ich prüfe zuerst das Panel-Layout und die Mobile-Breakpoints in <code>AppShell.tsx</code>, dann stelle ich das Overlay auf einen Dialog mit Fokus-Falle und <code>Esc</code>-Handling um.</p>
+                  </div>
+                  <div class="tool" data-tool="read">
+                    <button type="button" class="tool-head" aria-expanded="false">
+                      <span class="tool-glyph tool-glyph--read"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></span>
+                      <span class="tool-name">read</span>
+                      <span class="tool-sum">components/AppShell.tsx · Z. 112–148</span>
+                      <span class="tool-meta">Z. 36 · 0,2 s</span>
+                      <span class="tool-chev"><svg class="ic" aria-hidden="true"><use href="#i-chev-r"/></svg></span>
+                    </button>
+                    <div class="tool-body"><pre class="term">112  export function AppShell({ children }: Props) {
+113    const [explorerOpen, setExplorerOpen] = useState(false);
+114    const isMobile = useMedia("(max-width: 900px)");
+115    const panel = &lt;FileExplorer onClose={() =&gt; setExplorerOpen(false)} /&gt;;
+116    return isMobile ? &lt;Overlay open={explorerOpen}&gt;{panel}&lt;/Overlay&gt; : &lt;Split&gt;{panel}&lt;/Split&gt;;</pre></div>
+                  </div>
+                  <div class="tool" data-tool="edit">
+                    <button type="button" class="tool-head" aria-expanded="false">
+                      <span class="tool-glyph tool-glyph--edit"><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg></span>
+                      <span class="tool-name">edit</span>
+                      <span class="tool-sum">components/AppShell.tsx</span>
+                      <span class="tool-meta">+18 −6</span>
+                      <span class="tool-chev"><svg class="ic" aria-hidden="true"><use href="#i-chev-r"/></svg></span>
+                    </button>
+                    <div class="tool-body"><pre class="term"><span class="del">-  const showOverlay = isMobile &amp;&amp; explorerOpen;</span>
+<span class="add">+  const overlay = isMobile &amp;&amp; explorerOpen;</span>
+<span class="add">+  useFocusTrap(sheetRef, overlay);</span>
+<span class="add">+  useEscape(overlay, () =&gt; setExplorerOpen(false));</span></pre></div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="run">
+                <header class="run-head">
+                  <span class="run-id">RUN 05</span>
+                  <span class="run-model">claude-sonnet-4-5</span>
+                  <span class="run-meta">· läuft · 3 Schritte</span>
+                  <span class="pill pill--run"><span class="pill-dot"></span> Läuft</span>
+                </header>
+                <div class="run-body">
+                  <div class="msg">
+                    <div class="msg-tag msg-tag--agent"><span class="m">◆ AGENT</span><span class="msg-time">14:05</span></div>
+                    <p class="prose">Das Overlay ist eingebaut. Jetzt prüfe ich die Build-Ausgabe und lasse die Mobile-Tests gegen <code>390×844</code> laufen.</p>
+                  </div>
+
+                  <div class="tool" data-tool="bash">
+                    <button type="button" class="tool-head" aria-expanded="true">
+                      <span class="tool-glyph tool-glyph--bash"><svg class="ic" aria-hidden="true"><use href="#i-terminal"/></svg></span>
+                      <span class="tool-name">bash</span>
+                      <span class="tool-sum">bun run build</span>
+                      <span class="tool-meta">exit 0 · 8,4 s</span>
+                      <span class="tool-chev"><svg class="ic" aria-hidden="true"><use href="#i-chev-r"/></svg></span>
+                    </button>
+                    <div class="tool-body">
+<pre class="term"><span class="cmd">$ bun run build</span>
+<span class="dim">▲ Next.js 16.0.1 (Turbopack)</span>
+  Creating an optimized production build ...
+<span class="ok">✓ Compiled successfully in 4.2s</span>
+  Running TypeScript ...
+<span class="ok">✓ Type checking passed</span>
+  Route (app)             Size    First Load JS
+  ┌ ○ /                   18.4 kB      142 kB
+  ├ ○ /login             4.1 kB       98 kB
+  └ ƒ /api/sessions          0 B         0 B
+<span class="warn">⚠ 1 Hinweis: FileExplorer.tsx – ungenutzter Import (Z. 4)</span>
+<span class="ok">✓ Build abgeschlossen · 0 Fehler · 8,4 s</span></pre>
+                    </div>
+                  </div>
+
+                  <div class="tool" data-tool="bash">
+                    <button type="button" class="tool-head" aria-expanded="false">
+                      <span class="tool-glyph tool-glyph--bash"><svg class="ic" aria-hidden="true"><use href="#i-terminal"/></svg></span>
+                      <span class="tool-name">bash</span>
+                      <span class="tool-sum">bun test components/AppShell*.test.mjs</span>
+                      <span class="tool-meta">3/3 · 1,9 s</span>
+                      <span class="tool-chev"><svg class="ic" aria-hidden="true"><use href="#i-chev-r"/></svg></span>
+                    </button>
+                    <div class="tool-body"><pre class="term"><span class="cmd">$ bun test components/AppShell*.test.mjs</span>
+<span class="ok">✓</span> AppShell.unit.test.mjs              (12 Assertions)
+<span class="ok">✓</span> AppShell.sidebar-mode.test.mjs      (8 Assertions)
+<span class="ok">✓</span> AppShell.panel-resize.test.mjs      (6 Assertions)
+<span class="ok">26 pass · 0 fail · 1,9 s</span></pre></div>
+                  </div>
+
+                  <div class="tool" data-tool="task">
+                    <button type="button" class="tool-head" aria-expanded="true">
+                      <span class="tool-glyph tool-glyph--task"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></span>
+                      <span class="tool-name">task</span>
+                      <span class="tool-sum">Subagent „mobile-tests“ · 3 Schritte</span>
+                      <span class="tool-meta">3/3 · 1,9 s</span>
+                      <span class="tool-chev"><svg class="ic" aria-hidden="true"><use href="#i-chev-r"/></svg></span>
+                    </button>
+                    <div class="tool-body">
+                      <div class="subagent">
+                        <div class="subagent-head">
+                          <svg class="ic" style="width:13px;height:13px;color:var(--accent-text)" aria-hidden="true"><use href="#i-bot"/></svg>
+                          mobile-tests
+                          <span class="tag tag--accent">abgeschlossen</span>
+                        </div>
+                        <div class="subagent-line"><span class="tick">✓</span><span>3 Testdateien ausgeführt · 14 Assertions bestanden</span></div>
+                        <div class="subagent-line"><span class="tick">✓</span><span>Viewport 390×844: kein horizontaler Overflow</span></div>
+                        <div class="subagent-line"><span class="tick">→</span><span>Ergebnis an Hauptagent gesendet · 24,1k Tokens</span></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="stream">
+                    <span class="caret" aria-hidden="true"></span>
+                    <span>Agent arbeitet … Diff wird zusammengefasst</span>
+                    <span class="stream-meta">4/5 Schritte · 14,2k Tokens · 38 Tok/s</span>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Sitzung 2 -->
+            <div class="log session-pane" data-session-pane="2" hidden>
+              <article class="run">
+                <header class="run-head">
+                  <span class="run-id">RUN 07</span>
+                  <span class="run-model">gpt-5.2-codex</span>
+                  <span class="run-meta">· 2m 05s · 4 Schritte</span>
+                  <span class="pill pill--done"><svg class="ic" style="width:12px;height:12px" aria-hidden="true"><use href="#i-check"/></svg> Abgeschlossen</span>
+                </header>
+                <div class="run-body">
+                  <div class="msg">
+                    <div class="msg-tag msg-tag--user"><span class="m">› USER</span><span class="msg-time">09:12</span></div>
+                    <p class="prose">Das Monatsraster soll auf 390 px als Agenda erscheinen, auf Desktop mit 6 Wochen und Event-Punkten. Die Wochenleiste bitte kompakt halten.</p>
+                  </div>
+                  <div class="msg">
+                    <div class="msg-tag msg-tag--agent"><span class="m">◆ AGENT</span><span class="msg-time">09:14</span></div>
+                    <p class="prose">Ich habe das 6-Wochen-Raster auf <code>42 Zellen (30. Nov – 10. Jan)</code> umgestellt und die Wochenleiste auf sieben Tageszellen mit Dichte-Balken reduziert. Unter <code>760px</code> blendet das Raster aus und die Agenda übernimmt.</p>
+                  </div>
+                  <div class="tool" data-tool="edit">
+                    <button type="button" class="tool-head" aria-expanded="false">
+                      <span class="tool-glyph tool-glyph--edit"><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg></span>
+                      <span class="tool-name">edit</span>
+                      <span class="tool-sum">components/CalendarView.tsx</span>
+                      <span class="tool-meta">+42 −17</span>
+                      <span class="tool-chev"><svg class="ic" aria-hidden="true"><use href="#i-chev-r"/></svg></span>
+                    </button>
+                    <div class="tool-body"><pre class="term"><span class="del">-  const weeks = buildMonthGrid(cursor, 5);</span>
+<span class="add">+  const weeks = buildMonthGrid(cursor, 6);</span>
+<span class="add">+  const showGrid = !isMobile;  // mobil: Agenda + Wochenleiste</span></pre></div>
+                  </div>
+                  <div class="tool" data-tool="bash">
+                    <button type="button" class="tool-head" aria-expanded="false">
+                      <span class="tool-glyph tool-glyph--bash"><svg class="ic" aria-hidden="true"><use href="#i-terminal"/></svg></span>
+                      <span class="tool-name">bash</span>
+                      <span class="tool-sum">bun test components/calendar/*.test.mjs</span>
+                      <span class="tool-meta">18/18 · 2,3 s</span>
+                      <span class="tool-chev"><svg class="ic" aria-hidden="true"><use href="#i-chev-r"/></svg></span>
+                    </button>
+                    <div class="tool-body"><pre class="term"><span class="cmd">$ bun test components/calendar/*.test.mjs</span>
+<span class="ok">✓</span> calendar-model.test.mjs      (14 Assertions)
+<span class="ok">✓</span> calendar-view.test.mjs       (9 Assertions)
+<span class="ok">18 pass · 0 fail · 2,3 s</span></pre></div>
+                  </div>
+                  <div class="msg">
+                    <div class="msg-tag msg-tag--agent"><span class="m">◆ AGENT</span><span class="msg-time">09:15</span></div>
+                    <p class="prose">Fertig: Der Kalender zeigt auf Desktop das 6-Wochen-Raster mit Event-Punkten und behält auf Mobil die Agenda mit kompakter Wochenleiste. Alle 18 Kalender-Tests sind grün.</p>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Sitzung 3 -->
+            <div class="log session-pane" data-session-pane="3" hidden>
+              <article class="run">
+                <header class="run-head">
+                  <span class="run-id">RUN 02</span>
+                  <span class="run-model">deepseek-v4</span>
+                  <span class="run-meta">· 36 s · 2 Schritte</span>
+                  <span class="pill pill--done"><svg class="ic" style="width:12px;height:12px" aria-hidden="true"><use href="#i-clock"/></svg> Geplant</span>
+                </header>
+                <div class="run-body">
+                  <div class="msg">
+                    <div class="msg-tag msg-tag--user"><span class="m">› USER</span><span class="msg-time">16:48</span></div>
+                    <p class="prose">Für Montag 08:00 den Newsletter-Lauf anlegen: Top-5 KI-Tools, Quellen prüfen, Versand erst nach Freigabe.</p>
+                  </div>
+                  <div class="msg">
+                    <div class="msg-tag msg-tag--agent"><span class="m">◆ AGENT</span><span class="msg-time">16:48</span></div>
+                    <p class="prose">Die geplante Aufgabe <code>Newsletter KI-Tools</code> ist angelegt: Cron <code>0 8 * * 1</code>, nächste Ausführung <strong>Mo 08:00</strong>. Der Entwurf wird vor dem Versand zur Freigabe vorgelegt.</p>
+                  </div>
+                  <div class="tool" data-tool="edit">
+                    <button type="button" class="tool-head" aria-expanded="false">
+                      <span class="tool-glyph tool-glyph--edit"><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg></span>
+                      <span class="tool-name">edit</span>
+                      <span class="tool-sum">lib/newsletter-schedule.ts</span>
+                      <span class="tool-meta">+28 −0</span>
+                      <span class="tool-chev"><svg class="ic" aria-hidden="true"><use href="#i-chev-r"/></svg></span>
+                    </button>
+                    <div class="tool-body"><pre class="term"><span class="add">+  export const newsletterRun = {</span>
+<span class="add">+    id: "newsletter-ki-tools",</span>
+<span class="add">+    cron: "0 8 * * 1",</span>
+<span class="add">+    requiresApproval: true,</span>
+<span class="add">+  };</span></pre></div>
+                  </div>
+                  <div class="tool" data-tool="task">
+                    <button type="button" class="tool-head" aria-expanded="false">
+                      <span class="tool-glyph tool-glyph--task"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg></span>
+                      <span class="tool-name">task</span>
+                      <span class="tool-sum">Skill „newsletter-draft“ · 3 Abschnitte</span>
+                      <span class="tool-meta">12,8k Tokens</span>
+                      <span class="tool-chev"><svg class="ic" aria-hidden="true"><use href="#i-chev-r"/></svg></span>
+                    </button>
+                    <div class="tool-body"><pre class="term">Skill newsletter-draft geladen
+Sektionen: Modelle · Tooling · Business
+Quellenprüfung: aktiv (2 Quellen pro Eintrag)</pre></div>
+                  </div>
+                  <div class="msg">
+                    <div class="msg-tag msg-tag--agent"><span class="m">◆ AGENT</span><span class="msg-time">16:49</span></div>
+                    <p class="prose">Der Lauf steht in der Liste <strong>Geplante Läufe</strong> im Kalender. Nächster Termin: <strong>Mo, 28. Dez · 08:00</strong>.</p>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <!-- Composer -->
+          <div class="composer-wrap">
+            <div class="mobile-ctx" aria-hidden="true">
+              <span class="ctx-model">claude-sonnet-4-5</span>
+              <span>Thinking mittel</span>
+              <span>Kontext</span>
+              <span class="ctx-bar"><span></span></span>
+              <span class="ctx-pct">42%</span>
+            </div>
+            <form class="composer" id="composerForm">
+              <label class="sr-only" for="composerInput">Nachricht an omp</label>
+              <textarea id="composerInput" rows="2" placeholder="Nachricht an omp…  / Quick Phrases"></textarea>
+              <div class="composer-bar">
+                <button type="button" class="chip-btn chip-btn--model" id="modelChip" title="Modell wechseln">
+                  <svg class="ic" aria-hidden="true"><use href="#i-cpu"/></svg>
+                  <span class="chip-label" id="modelChipLabel">claude-sonnet-4-5</span>
+                  <svg class="ic chip-chev" aria-hidden="true"><use href="#i-chev-d"/></svg>
+                </button>
+                <button type="button" class="chip-btn chip-btn--thinking" id="thinkingChip" title="Thinking-Stufe wechseln" aria-label="Thinking: mittel">
+                  <svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg>
+                  <span class="chip-label" id="thinkingChipLabel">Thinking: mittel</span>
+                </button>
+                <button type="button" class="chip-btn chip-btn--tools" id="toolsChip" title="Tool-Preset wechseln" aria-label="Tools: Standard">
+                  <svg class="ic" aria-hidden="true"><use href="#i-wrench"/></svg>
+                  <span class="chip-label" id="toolsChipLabel">Tools: Standard</span>
+                </button>
+                <div class="composer-send-wrap">
+                  <span class="send-hint"><span class="kbd">⌘</span><span class="kbd">↵</span> Senden</span>
+                  <button type="submit" class="send-btn" aria-label="Nachricht senden">
+                    <svg class="ic" aria-hidden="true"><use href="#i-arrow-up"/></svg>
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Inspector -->
+        <aside class="inspector" aria-label="Lauf-Inspektor">
+          <div class="insp-pane" data-insp-pane="1">
+            <div class="insp-card">
+              <div class="insp-head"><span class="insp-title"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Aktueller Lauf</span><span class="insp-meta">RUN 05</span></div>
+              <div class="progress-line"><span>4 von 5 Schritten</span><span class="progress"><span></span></span><span>80%</span></div>
+              <div class="step is-done"><span class="st-ic"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span>Kontext gelesen<span class="step-meta">read</span></div>
+              <div class="step is-done"><span class="st-ic"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span>Overlay eingebaut<span class="step-meta">edit</span></div>
+              <div class="step is-done"><span class="st-ic"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span>Build geprüft<span class="step-meta">8,4 s</span></div>
+              <div class="step is-done"><span class="st-ic"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span>Mobile-Tests 390×844<span class="step-meta">3/3</span></div>
+              <div class="step is-now"><span class="st-ic"><svg class="ic" aria-hidden="true"><use href="#i-dot"/></svg></span>Diff zusammenfassen<span class="step-meta">läuft</span></div>
+            </div>
+
+            <div class="insp-card">
+              <div class="insp-head"><span class="insp-title"><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg> Geänderte Dateien</span><span class="insp-meta">3 Dateien</span></div>
+              <div class="file-row"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg><span class="file-name">components/AppShell.tsx</span><span class="file-stat"><span class="plus">+18</span><span class="minus">−6</span></span></div>
+              <div class="file-row"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg><span class="file-name">components/AppRail.tsx</span><span class="file-stat"><span class="plus">+4</span><span class="minus">−2</span></span></div>
+              <div class="file-row"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg><span class="file-name">AppShell.sidebar-mode.test.mjs</span><span class="file-stat"><span class="plus">+22</span><span class="minus">−3</span></span></div>
+            </div>
+
+            <div class="insp-card">
+              <div class="insp-head"><span class="insp-title"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg> Subagenten</span><span class="insp-meta">2</span></div>
+              <div class="agent-card">
+                <div class="agent-top"><svg class="ic" aria-hidden="true"><use href="#i-bot"/></svg>explore<span class="agent-state is-done">✓ fertig</span></div>
+                <div class="agent-meta">14 Dateien durchsucht · 24,1k Tokens · 3 Schritte</div>
+              </div>
+              <div class="agent-card">
+                <div class="agent-top"><svg class="ic" aria-hidden="true"><use href="#i-bot"/></svg>mobile-tests<span class="agent-state">● 3/3</span></div>
+                <div class="agent-meta">3 Testdateien · 14 Assertions · 1,9 s</div>
+              </div>
+            </div>
+
+            <div class="insp-card">
+              <div class="insp-head"><span class="insp-title"><svg class="ic" aria-hidden="true"><use href="#i-branch"/></svg> Sitzung</span><span class="insp-meta">omp-web</span></div>
+              <div class="kv-row"><span class="k">Branch</span><span class="v"><code>feat/explorer-overlay</code></span></div>
+              <div class="kv-row"><span class="k">Worktree</span><span class="v">omp-web-overlay</span></div>
+              <div class="kv-row"><span class="k">Kontext</span><span class="v">84k / 200k · 42%</span></div>
+            </div>
+          </div>
+
+          <div class="insp-pane" data-insp-pane="2" hidden>
+            <div class="insp-card">
+              <div class="insp-head"><span class="insp-title"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg> Letzter Lauf</span><span class="insp-meta">RUN 07</span></div>
+              <div class="progress-line"><span>4 von 4 Schritten</span><span class="progress"><span style="width:100%"></span></span><span>100%</span></div>
+              <div class="step is-done"><span class="st-ic"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span>6-Wochen-Raster gebaut<span class="step-meta">edit</span></div>
+              <div class="step is-done"><span class="st-ic"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span>Wochenleiste kompaktiert<span class="step-meta">edit</span></div>
+              <div class="step is-done"><span class="st-ic"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span>Mobile-Agenda geprüft<span class="step-meta">390 px</span></div>
+              <div class="step is-done"><span class="st-ic"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span>Kalender-Tests<span class="step-meta">18/18</span></div>
+            </div>
+            <div class="insp-card">
+              <div class="insp-head"><span class="insp-title"><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg> Geänderte Dateien</span><span class="insp-meta">2 Dateien</span></div>
+              <div class="file-row"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg><span class="file-name">components/CalendarView.tsx</span><span class="file-stat"><span class="plus">+42</span><span class="minus">−17</span></span></div>
+              <div class="file-row"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg><span class="file-name">components/calendar/calendar-model.ts</span><span class="file-stat"><span class="plus">+9</span><span class="minus">−2</span></span></div>
+            </div>
+            <div class="insp-card">
+              <div class="insp-head"><span class="insp-title"><svg class="ic" aria-hidden="true"><use href="#i-branch"/></svg> Sitzung</span><span class="insp-meta">omp-web</span></div>
+              <div class="kv-row"><span class="k">Branch</span><span class="v"><code>fix/kalender-wafer</code></span></div>
+              <div class="kv-row"><span class="k">Kontext</span><span class="v">31k / 200k · 16%</span></div>
+            </div>
+          </div>
+
+          <div class="insp-pane" data-insp-pane="3" hidden>
+            <div class="insp-card">
+              <div class="insp-head"><span class="insp-title"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg> Geplanter Lauf</span><span class="insp-meta">RUN 02</span></div>
+              <div class="kv-row"><span class="k">Aufgabe</span><span class="v"><code>Newsletter KI-Tools</code></span></div>
+              <div class="kv-row"><span class="k">Cron</span><span class="v"><code>0 8 * * 1</code></span></div>
+              <div class="kv-row"><span class="k">Nächste Ausführung</span><span class="v">Mo, 28. Dez · 08:00</span></div>
+              <div class="kv-row"><span class="k">Freigabe</span><span class="v">vor Versand</span></div>
+            </div>
+            <div class="insp-card">
+              <div class="insp-head"><span class="insp-title"><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg> Geänderte Dateien</span><span class="insp-meta">1 Datei</span></div>
+              <div class="file-row"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg><span class="file-name">lib/newsletter-schedule.ts</span><span class="file-stat"><span class="plus">+28</span><span class="minus">−0</span></span></div>
+            </div>
+            <div class="insp-card">
+              <div class="insp-head"><span class="insp-title"><svg class="ic" aria-hidden="true"><use href="#i-branch"/></svg> Sitzung</span><span class="insp-meta">omp-web</span></div>
+              <div class="kv-row"><span class="k">Branch</span><span class="v"><code>main</code></span></div>
+              <div class="kv-row"><span class="k">Kontext</span><span class="v">18k / 200k · 9%</span></div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- ============ Screen: Kalender ============ -->
+      <section class="screen screen-calendar" id="screen-calendar" hidden aria-label="Kalender">
+        <div class="screen-pad"><div class="inner">
+          <div class="page-head">
+            <div class="page-head-main">
+              <h1 class="page-title">Kalender</h1>
+              <span class="page-sub" id="calPageSub">Agenda · Dezember 2026 · 4 Termine heute</span>
+            </div>
+            <div class="page-actions">
+              <div class="month-nav">
+                <button type="button" class="btn btn--icon btn--sm" id="calPrev" aria-label="Vorherige Woche"><svg class="ic" aria-hidden="true"><use href="#i-chev-l"/></svg></button>
+                <span class="month-label" id="monthLabel">Dezember 2026</span>
+                <button type="button" class="btn btn--icon btn--sm" id="calNext" aria-label="Nächste Woche"><svg class="ic" aria-hidden="true"><use href="#i-chev-r"/></svg></button>
+              </div>
+              <button type="button" class="btn btn--sm" id="calToday">Heute <span class="kbd">T</span></button>
+              <button type="button" class="btn btn--primary btn--sm" id="newEventBtn"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg> Neuer Termin <span class="kbd kbd--on-accent">N</span></button>
+            </div>
+          </div>
+
+          <div class="cal-grid">
+            <!-- Agenda -->
+            <div class="cal-col cal-col--left">
+              <div class="panel">
+                <div class="panel-head">
+                  <svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg>
+                  <span class="panel-title">Agenda</span>
+                  <span class="agenda-day" id="agendaDayLabel">Mo, 21. Dezember</span>
+                  <span class="tag tag--accent" id="agendaTodayTag">Heute</span>
+                  <span class="agenda-hints"><span class="kbd">J</span><span class="kbd">K</span> Auswahl <span>·</span> <span class="kbd">←</span><span class="kbd">→</span> Tag <span>·</span> <span class="kbd">N</span> Neu</span>
+                </div>
+                <div class="filter-row" id="filterRow" role="group" aria-label="Kalender filtern">
+                  <button type="button" class="filter-chip is-on" data-filter="all">Alle <span class="filter-count" data-count="all">5</span></button>
+                  <button type="button" class="filter-chip" data-filter="omp"><span class="dot"></span> omp-web <span class="filter-count" data-count="omp">3</span></button>
+                  <button type="button" class="filter-chip" data-filter="star"><span class="dot dot--amber"></span> StarSearch <span class="filter-count" data-count="star">1</span></button>
+                  <button type="button" class="filter-chip" data-filter="pers"><span class="dot dot--muted"></span> Persönlich <span class="filter-count" data-count="pers">1</span></button>
+                </div>
+                <form class="quick-add" id="quickAdd" hidden>
+                  <div class="quick-add-row">
+                    <label class="sr-only" for="quickAddInput">Titel des neuen Termins</label>
+                    <input class="field" id="quickAddInput" type="text" placeholder="Titel des neuen Termins…" autocomplete="off">
+                    <button type="submit" class="btn btn--primary btn--sm">Anlegen</button>
+                    <button type="button" class="btn btn--ghost btn--sm" id="quickAddCancel">Abbrechen</button>
+                  </div>
+                  <div class="quick-add-foot"><span class="kbd">↵</span> speichert · <span class="kbd">Esc</span> schließt · wird am gewählten Tag um 18:00 angelegt</div>
+                </form>
+                <div class="event-list" id="eventList"></div>
+                <div class="agenda-foot">
+                  <span>3 Kalender</span><span>·</span><span>Europe/Berlin</span>
+                  <span style="margin-left:auto">Kalender-Wafer · 6 Wochen</span>
+                </div>
+              </div>
+              <div class="panel cal-aux">
+                <div class="cal-aux-col">
+                  <div class="cal-aux-title"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg> Freie Slots am Tag</div>
+                  <div id="freeSlots"></div>
+                </div>
+                <div class="cal-aux-col">
+                  <div class="cal-aux-title"><svg class="ic" aria-hidden="true"><use href="#i-terminal"/></svg> Tastatur</div>
+                  <div class="kbd-grid">
+                    <div class="kbd-item"><span>Termin wählen</span><span class="keys"><span class="kbd">J</span><span class="kbd">K</span></span></div>
+                    <div class="kbd-item"><span>Tag wechseln</span><span class="keys"><span class="kbd">←</span><span class="kbd">→</span></span></div>
+                    <div class="kbd-item"><span>Zu heute</span><span class="keys"><span class="kbd">T</span></span></div>
+                    <div class="kbd-item"><span>Neuer Termin</span><span class="keys"><span class="kbd">N</span></span></div>
+                    <div class="kbd-item"><span>Theme wechseln</span><span class="keys"><span class="kbd">G</span><span class="kbd">T</span></span></div>
+                    <div class="kbd-item"><span>Befehlspalette</span><span class="keys"><span class="kbd">⌘K</span></span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Woche + Monat -->
+            <div class="cal-col cal-col--mid">
+              <div class="panel">
+                <div class="panel-head">
+                  <svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg>
+                  <span class="panel-title">Woche</span>
+                  <span class="panel-meta" id="weekRangeLabel">KW 52 · 21.–27. Dez</span>
+                </div>
+                <div class="week-grid" id="weekGrid"></div>
+                <div class="week-foot"><span class="kbd">←</span><span class="kbd">→</span><span>Woche wechseln</span><span style="margin-left:auto">Mo–So</span></div>
+              </div>
+              <div class="panel panel--month">
+                <div class="panel-head">
+                  <svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg>
+                  <span class="panel-title">Monat · 6-Wochen-Raster</span>
+                  <span class="panel-meta">KW 49–02</span>
+                </div>
+                <div class="month-grid" id="monthGrid"></div>
+              </div>
+            </div>
+
+            <!-- Details + Scheduled Tasks -->
+            <div class="cal-col cal-col--right">
+              <div class="panel">
+                <div class="panel-head">
+                  <svg class="ic" aria-hidden="true"><use href="#i-list"/></svg>
+                  <span class="panel-title">Termindetails</span>
+                  <span class="panel-meta" id="detailIdLabel">#design-review</span>
+                </div>
+                <div class="detail-body" id="calDetail"></div>
+              </div>
+              <div class="panel" id="tasksPanel">
+                <div class="panel-head">
+                  <svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>
+                  <span class="panel-title">Geplante Läufe</span>
+                  <span class="panel-meta">Scheduled Tasks · 3</span>
+                </div>
+                <div id="tasksList"></div>
+                <div class="task-foot">
+                  <span class="hint-group"><span class="kbd">N</span> Neuer Termin</span>
+                  <span>Nächster: Mo 08:00</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div></div>
+      </section>
+
+      <!-- ============ Screen: Einstellungen ============ -->
+      <section class="screen screen-settings" id="screen-settings" hidden aria-label="Einstellungen">
+        <div class="screen-pad"><div class="inner">
+          <div class="page-head">
+            <div class="page-head-main">
+              <h1 class="page-title">Einstellungen</h1>
+              <span class="page-sub">Modelle, Darstellung und Zugänge für diese omp-web-Instanz</span>
+            </div>
+            <div class="page-actions">
+              <span class="tag tag--accent" id="savedTag"><svg class="ic" style="width:12px;height:12px" aria-hidden="true"><use href="#i-check"/></svg> Alles gespeichert</span>
+              <span class="page-hints"><span class="kbd">⌘S</span> Speichern</span>
+            </div>
+          </div>
+
+          <div class="set-grid">
+            <!-- Sub-Navigation -->
+            <nav class="panel set-nav" aria-label="Einstellungsbereiche" id="setNav">
+              <button type="button" class="set-nav-btn is-active" data-target="sec-models"><svg class="ic" aria-hidden="true"><use href="#i-cpu"/></svg>Modelle &amp; Rollen<span class="n">4</span></button>
+              <button type="button" class="set-nav-btn" data-target="sec-appearance"><svg class="ic" aria-hidden="true"><use href="#i-monitor"/></svg>Darstellung<span class="n">3</span></button>
+              <button type="button" class="set-nav-btn" data-target="sec-phrases"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg>Quick Phrases<span class="n">3</span></button>
+              <button type="button" class="set-nav-btn" data-target="sec-access"><svg class="ic" aria-hidden="true"><use href="#i-key"/></svg>Zugang<span class="n">1</span></button>
+              <button type="button" class="set-nav-btn" data-target="sec-accounts"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg>Accounts<span class="n">3</span></button>
+              <button type="button" class="set-nav-btn" data-target="sec-skills"><svg class="ic" aria-hidden="true"><use href="#i-puzzle"/></svg>Skills &amp; Plugins<span class="n">12</span></button>
+            </nav>
+
+            <!-- Formularliste -->
+            <div class="set-main">
+
+              <section class="panel" id="sec-models" aria-labelledby="h-models">
+                <div class="sec-head">
+                  <div class="sec-head-main">
+                    <h2 class="sec-title" id="h-models">Modelle &amp; Rollen</h2>
+                    <p class="sec-desc">Welche Modelle omp für Hauptläufe, Subagenten, Planung und Aufgaben nutzt.</p>
+                  </div>
+                  <span class="sec-hint"><span class="kbd">⌘1</span>–<span class="kbd">⌘4</span></span>
+                </div>
+                <div class="set-row">
+                  <span class="role-badge">default</span>
+                  <div class="set-row-main"><div class="set-label">Hauptläufe</div><div class="set-desc">Chat, Tool-Schleife und Antworten in der Sitzung</div></div>
+                  <span class="role-think"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg>Thinking mittel</span>
+                  <button type="button" class="select-btn model-cycle" data-models="claude-sonnet-4-5|gpt-5.2-codex|deepseek-v4" aria-label="Modell für default wechseln"><span class="model-label">claude-sonnet-4-5</span><svg class="ic" aria-hidden="true"><use href="#i-chev-d"/></svg></button>
+                </div>
+                <div class="set-row">
+                  <span class="role-badge role-badge--neutral">smol</span>
+                  <div class="set-row-main"><div class="set-label">Titel, Klassifikation &amp; Zusammenfassungen</div><div class="set-desc">Schnelle Nebenläufe mit kleinem Kontext</div></div>
+                  <span class="role-think"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg>Thinking aus</span>
+                  <button type="button" class="select-btn model-cycle" data-models="gpt-5.2-codex|claude-sonnet-4-5|deepseek-v4" aria-label="Modell für smol wechseln"><span class="model-label">gpt-5.2-codex</span><svg class="ic" aria-hidden="true"><use href="#i-chev-d"/></svg></button>
+                </div>
+                <div class="set-row">
+                  <span class="role-badge">plan</span>
+                  <div class="set-row-main"><div class="set-label">Planung &amp; Architektur</div><div class="set-desc">Read-only-Analyse, bevor Änderungen starten</div></div>
+                  <span class="role-think"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg>Thinking hoch</span>
+                  <button type="button" class="select-btn model-cycle" data-models="claude-sonnet-4-5|gpt-5.2-codex|deepseek-v4" aria-label="Modell für plan wechseln"><span class="model-label">claude-sonnet-4-5</span><svg class="ic" aria-hidden="true"><use href="#i-chev-d"/></svg></button>
+                </div>
+                <div class="set-row">
+                  <span class="role-badge role-badge--neutral">task</span>
+                  <div class="set-row-main"><div class="set-label">Subagenten &amp; Tool-Aufgaben</div><div class="set-desc">Ausführung in isolierten Worktrees</div></div>
+                  <span class="role-think"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg>Thinking mittel</span>
+                  <button type="button" class="select-btn model-cycle" data-models="deepseek-v4|claude-sonnet-4-5|gpt-5.2-codex" aria-label="Modell für task wechseln"><span class="model-label">deepseek-v4</span><svg class="ic" aria-hidden="true"><use href="#i-chev-d"/></svg></button>
+                </div>
+              </section>
+
+              <section class="panel" id="sec-appearance" aria-labelledby="h-appearance">
+                <div class="sec-head">
+                  <div class="sec-head-main">
+                    <h2 class="sec-title" id="h-appearance">Darstellung</h2>
+                    <p class="sec-desc">Theme, Dichte und Bewegung – gilt sofort für alle Sitzungen.</p>
+                  </div>
+                  <span class="sec-hint"><span class="kbd">G</span><span class="kbd">T</span></span>
+                </div>
+                <div class="set-row">
+                  <div class="set-row-main"><div class="set-label">Theme</div><div class="set-desc">Dunkel: Graphit-Navy · Hell: Blaupausenpapier</div></div>
+                  <div class="seg" role="group" aria-label="Theme" id="themeSeg">
+                    <button type="button" class="seg-btn is-on" data-theme-set="dark"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg>Dunkel</button>
+                    <button type="button" class="seg-btn" data-theme-set="light"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg>Hell</button>
+                    <button type="button" class="seg-btn" data-theme-set="system"><svg class="ic" aria-hidden="true"><use href="#i-monitor"/></svg>System</button>
+                  </div>
+                </div>
+                <div class="set-row">
+                  <div class="set-row-main"><div class="set-label">Dichte</div><div class="set-desc">Kompakt nutzt 13 px Grundschrift für Log und UI</div></div>
+                  <div class="seg" role="group" aria-label="Dichte" id="densitySeg">
+                    <button type="button" class="seg-btn is-on" data-density-set="compact">Kompakt · 13</button>
+                    <button type="button" class="seg-btn" data-density-set="cozy">Komfortabel · 14</button>
+                  </div>
+                </div>
+                <div class="set-row">
+                  <div class="set-row-main"><div class="set-label">Bewegung</div><div class="set-desc">System folgt prefers-reduced-motion des Geräts</div></div>
+                  <div class="seg" role="group" aria-label="Bewegung" id="motionSeg">
+                    <button type="button" class="seg-btn is-on" data-motion-set="system">System</button>
+                    <button type="button" class="seg-btn" data-motion-set="reduced">Reduziert</button>
+                  </div>
+                </div>
+              </section>
+
+              <section class="panel" id="sec-phrases" aria-labelledby="h-phrases">
+                <div class="sec-head">
+                  <div class="sec-head-main">
+                    <h2 class="sec-title" id="h-phrases">Quick Phrases</h2>
+                    <p class="sec-desc">Kürzel für wiederkehrende Prompts im Composer – mit <span class="kbd">/</span> aufrufen.</p>
+                  </div>
+                  <span class="sec-hint"><span class="kbd">Alt</span>+<span class="kbd">1…9</span></span>
+                </div>
+                <div class="qp-list" id="qpList">
+                  <div class="qp-row">
+                    <span class="qp-code">/review</span>
+                    <div class="qp-main"><div class="qp-title">Review starten</div><div class="qp-text">Prüfe die letzten Änderungen auf Korrektheit, Randfälle und Tests.</div></div>
+                    <span class="qp-keys"><span class="kbd">Alt</span><span class="kbd">1</span></span>
+                  </div>
+                  <div class="qp-row">
+                    <span class="qp-code">/build</span>
+                    <div class="qp-main"><div class="qp-title">Build &amp; Tests</div><div class="qp-text">Führe Build und betroffene Tests aus und melde nur Abweichungen.</div></div>
+                    <span class="qp-keys"><span class="kbd">Alt</span><span class="kbd">2</span></span>
+                  </div>
+                  <div class="qp-row">
+                    <span class="qp-code">/summary</span>
+                    <div class="qp-main"><div class="qp-title">Kontext zusammenfassen</div><div class="qp-text">Fasse den bisherigen Verlauf in 5 Punkten zusammen und nenne offene Fragen.</div></div>
+                    <span class="qp-keys"><span class="kbd">Alt</span><span class="kbd">3</span></span>
+                  </div>
+                </div>
+                <button type="button" class="qp-add" id="qpAddBtn"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg> Quick Phrase hinzufügen</button>
+              </section>
+
+              <section class="panel" id="sec-access" aria-labelledby="h-access">
+                <div class="sec-head">
+                  <div class="sec-head-main">
+                    <h2 class="sec-title" id="h-access">Zugang</h2>
+                    <p class="sec-desc">Access-Passwort für die Anmeldung unter <code>/login</code>.</p>
+                  </div>
+                  <span class="sec-hint"><span class="kbd">⌘</span><span class="kbd">⇧</span><span class="kbd">K</span></span>
+                </div>
+                <div class="pw-row">
+                  <label class="sr-only" for="pwInput">Access-Passwort</label>
+                  <input class="field" id="pwInput" type="password" value="bruecke-2026-omp" autocomplete="off" spellcheck="false">
+                  <button type="button" class="btn btn--sm" id="pwReveal" aria-label="Passwort anzeigen"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg> <span id="pwRevealLabel">Anzeigen</span></button>
+                  <button type="button" class="btn btn--sm" id="pwCopy"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg> <span id="pwCopyLabel">Kopieren</span></button>
+                </div>
+                <p class="sec-note">Cookie <code>HttpOnly</code> · <code>Secure=auto</code> · <code>SameSite=Lax</code>. Änderungen greifen beim nächsten Login. Token wird nicht im Klartext geloggt.</p>
+              </section>
+
+              <section class="panel" id="sec-accounts" aria-labelledby="h-accounts">
+                <div class="sec-head">
+                  <div class="sec-head-main">
+                    <h2 class="sec-title" id="h-accounts">Accounts</h2>
+                    <p class="sec-desc">Verbundene Modellanbieter und ihr Kontingent.</p>
+                  </div>
+                  <span class="sec-hint">3 verbunden</span>
+                </div>
+                <div class="set-row">
+                  <span class="account-dot"></span>
+                  <div class="set-row-main"><div class="set-label">Anthropic</div><div class="set-desc">max · claude-sonnet-4-5 · claude-opus-4-8</div></div>
+                  <span class="tag tag--accent">Verbunden</span>
+                </div>
+                <div class="set-row">
+                  <span class="account-dot"></span>
+                  <div class="set-row-main"><div class="set-label">OpenAI</div><div class="set-desc">pro · gpt-5.2-codex · gpt-5.6-sol</div></div>
+                  <span class="tag tag--accent">Verbunden</span>
+                </div>
+                <div class="set-row">
+                  <span class="account-dot"></span>
+                  <div class="set-row-main"><div class="set-label">DeepSeek</div><div class="set-desc">api · deepseek-v4 · deepseek-v4.1-flash</div></div>
+                  <span class="tag tag--accent">Verbunden</span>
+                </div>
+              </section>
+
+              <section class="panel" id="sec-skills" aria-labelledby="h-skills">
+                <div class="sec-head">
+                  <div class="sec-head-main">
+                    <h2 class="sec-title" id="h-skills">Skills &amp; Plugins</h2>
+                    <p class="sec-desc">Erweiterungen, die omp in Sitzungen und geplanten Läufen laden darf.</p>
+                  </div>
+                  <span class="sec-hint">12 installiert</span>
+                </div>
+                <div class="set-row">
+                  <div class="set-row-main"><div class="set-label">functional-design</div><div class="set-desc">Skill · UI-Regeln für Kontrast, Motion und Tokens</div></div>
+                  <button type="button" class="switch" role="switch" aria-checked="true" aria-label="functional-design aktiv"><span class="switch-track"><span class="switch-knob"></span></span></button>
+                </div>
+                <div class="set-row">
+                  <div class="set-row-main"><div class="set-label">browser</div><div class="set-desc">Tool · Screenshots und Interaktions-Checks</div></div>
+                  <button type="button" class="switch" role="switch" aria-checked="true" aria-label="browser aktiv"><span class="switch-track"><span class="switch-knob"></span></span></button>
+                </div>
+                <div class="set-row">
+                  <div class="set-row-main"><div class="set-label">calendar-sync</div><div class="set-desc">Plugin · Import aus ICS und CalDAV</div></div>
+                  <button type="button" class="switch" role="switch" aria-checked="true" aria-label="calendar-sync aktiv"><span class="switch-track"><span class="switch-knob"></span></span></button>
+                </div>
+                <div class="set-row">
+                  <div class="set-row-main"><div class="set-label">whatsapp-proxy</div><div class="set-desc">Plugin · pausiert seit 18. Dez · wp.steimercloud.xyz</div></div>
+                  <button type="button" class="switch" role="switch" aria-checked="false" aria-label="whatsapp-proxy aktiv"><span class="switch-track"><span class="switch-knob"></span></span></button>
+                </div>
+              </section>
+            </div>
+
+            <!-- Aside -->
+            <aside class="set-aside" aria-label="Tastenkürzel und Konfiguration">
+              <div class="aside-card">
+                <div class="aside-title"><svg class="ic" aria-hidden="true"><use href="#i-terminal"/></svg> Tastenkürzel</div>
+                <div class="shortcut-row"><span>Befehlspalette</span><span class="shortcut-keys"><span class="kbd">⌘</span><span class="kbd">K</span></span></div>
+                <div class="shortcut-row"><span>Sitzung 1–9</span><span class="shortcut-keys"><span class="kbd">⌘</span><span class="kbd">1…9</span></span></div>
+                <div class="shortcut-row"><span>Alles &amp; Explorer</span><span class="shortcut-keys"><span class="kbd">⌘</span><span class="kbd">E</span></span></div>
+                <div class="shortcut-row"><span>Kalender</span><span class="shortcut-keys"><span class="kbd">G</span><span class="kbd">K</span></span></div>
+                <div class="shortcut-row"><span>Einstellungen</span><span class="shortcut-keys"><span class="kbd">⌘</span><span class="kbd">,</span></span></div>
+                <div class="shortcut-row"><span>Nachricht senden</span><span class="shortcut-keys"><span class="kbd">⌘</span><span class="kbd">↵</span></span></div>
+                <div class="shortcut-row"><span>Schließen / Zurück</span><span class="shortcut-keys"><span class="kbd">Esc</span></span></div>
+              </div>
+              <div class="aside-card">
+                <div class="aside-title"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg> Konfiguration</div>
+                <div class="aside-path">~/.omp/config.json</div>
+                <p class="aside-note">Instanz v1.8.2 · Next.js 16 · React 19 · Konfiguration wird beim Start validiert.</p>
+                <div class="aside-actions">
+                  <button type="button" class="btn btn--sm" id="exportConfig"><svg class="ic" aria-hidden="true"><use href="#i-copy"/></svg> Konfiguration exportieren</button>
+                  <button type="button" class="btn btn--sm btn--danger" id="resetSettings">Auf Standard zurücksetzen</button>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div></div>
+      </section>
+    </main>
+
+    <!-- Statusleiste (Chat) -->
+    <footer class="statusbar" aria-label="Statuszeile">
+      <span class="sb-seg"><span class="sb-dot"></span><span class="sb-model" id="sbModel">claude-sonnet-4-5</span></span>
+      <span class="sb-sep"></span>
+      <span class="sb-seg" id="sbThinking">Thinking: mittel</span>
+      <span class="sb-sep"></span>
+      <span class="sb-seg" id="sbTools">Tools: Standard</span>
+      <span class="sb-sep"></span>
+      <span class="sb-seg">Kontext <span class="sb-ctx-bar"><span class="sb-ctx-fill"></span></span> <span class="sb-muted" id="sbCtx">84k/200k · 42%</span></span>
+      <span class="sb-right">
+        <span class="sb-seg"><svg class="ic" aria-hidden="true"><use href="#i-branch"/></svg><span id="sbBranch">feat/explorer-overlay</span></span>
+        <span class="sb-sep"></span>
+        <span class="sb-seg sb-muted"><span class="kbd">⌘K</span> Befehl</span>
+      </span>
+    </footer>
+
+    <!-- Hinweis-Leiste (Kalender / Einstellungen) -->
+    <footer class="hintbar" aria-label="Tastenkürzel">
+      <span class="hint-group"><span class="kbd">⌘K</span> Befehl</span>
+      <span class="hint-group"><span class="kbd">G</span><span class="kbd">C</span> Chat</span>
+      <span class="hint-group"><span class="kbd">G</span><span class="kbd">K</span> Kalender</span>
+      <span class="hint-group"><span class="kbd">⌘E</span> Alles</span>
+      <span class="hint-group"><span class="kbd">⌘,</span> Einstellungen</span>
+      <span class="sb-right">
+        <span class="hint-group"><svg class="ic" style="width:13px;height:13px;color:var(--text-3)" aria-hidden="true"><use href="#i-branch"/></svg> omp-web · main</span>
+        <span class="sb-sep"></span>
+        <span class="sb-muted">v1.8.2</span>
+      </span>
+    </footer>
+
+    <!-- Mobile Bottom-Command-Bar -->
+    <nav class="bottombar" aria-label="Mobile Navigation">
+      <button type="button" class="bb-btn is-active" data-nav="chat"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>Chat</button>
+      <button type="button" class="bb-btn" data-nav="calendar"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg>Kalender</button>
+      <button type="button" class="bb-btn" data-nav="nav"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg>Alles</button>
+      <button type="button" class="bb-btn" data-nav="settings"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg>Einstellungen</button>
+    </nav>
+  </div>
+</div>
+
+<!-- ============ Slide-over „Alles“ ============ -->
+<div class="scrim" id="navScrim" hidden></div>
+<aside class="slideover" id="navSheet" role="dialog" aria-modal="true" aria-label="Alles – Navigation und Explorer" tabindex="-1" hidden>
+  <div class="so-head">
+    <div class="so-title"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg> Alles</div>
+    <span class="so-sub">Orte, Sitzungen &amp; Explorer</span>
+    <div class="so-search">
+      <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+      <label class="sr-only" for="navSearch">Alles filtern</label>
+      <input id="navSearch" type="search" placeholder="Suchen oder filtern…" autocomplete="off">
+      <span class="kbd" aria-hidden="true">/</span>
+    </div>
+    <button type="button" class="so-close" id="navClose" aria-label="Alles schließen"><span class="so-close-label">Schließen</span><span class="kbd">Esc</span><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+  </div>
+  <div class="so-body">
+    <div class="so-nav" id="soNav">
+      <div class="so-group-label label">Projekte</div>
+      <button type="button" class="so-item is-active" data-project="omp-web">
+        <span class="so-ic"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg></span>
+        <span class="so-item-label">omp-web<span class="so-item-sub">main · 3 Sitzungen · 2 geändert</span></span>
+        <span class="so-meta">aktiv</span>
+      </button>
+      <button type="button" class="so-item" data-project="stars">
+        <span class="so-ic"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg></span>
+        <span class="so-item-label">StarSearch<span class="so-item-sub">feat/vector-index · 1 Sitzung</span></span>
+        <span class="so-meta">Worktree</span>
+      </button>
+
+      <div class="so-group-label label">Sitzungen</div>
+      <button type="button" class="so-item" data-nav-session="1">
+        <span class="so-ic"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></span>
+        <span class="so-item-label">Sidebar Split-Pane: Explorer-Overlay mobil<span class="so-item-sub">läuft · Run 05 · claude-sonnet-4-5</span></span>
+        <span class="so-meta"><span class="kbd">⌘1</span></span>
+      </button>
+      <button type="button" class="so-item" data-nav-session="2">
+        <span class="so-ic"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></span>
+        <span class="so-item-label">Kalender-Wafer: 6-Wochen-Raster<span class="so-item-sub">fertig · 18/18 Tests · gpt-5.2-codex</span></span>
+        <span class="so-meta"><span class="kbd">⌘2</span></span>
+      </button>
+      <button type="button" class="so-item" data-nav-session="3">
+        <span class="so-ic"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg></span>
+        <span class="so-item-label">Newsletter-Pipeline: KI-Tools<span class="so-item-sub">geplant · Mo 08:00 · deepseek-v4</span></span>
+        <span class="so-meta"><span class="kbd">⌘3</span></span>
+      </button>
+
+      <div class="so-group-label label">Orte &amp; Werkzeuge</div>
+      <button type="button" class="so-item is-active" data-detail="explorer">
+        <span class="so-ic"><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg></span>
+        <span class="so-item-label">Explorer<span class="so-item-sub">Dateibaum &amp; Vorschau</span></span>
+        <span class="so-meta"><span class="kbd">⌘E</span></span>
+      </button>
+      <button type="button" class="so-item" data-detail="worktrees">
+        <span class="so-ic"><svg class="ic" aria-hidden="true"><use href="#i-branch"/></svg></span>
+        <span class="so-item-label">Worktrees</span>
+        <span class="so-meta">2</span>
+      </button>
+      <button type="button" class="so-item" data-detail="terminal">
+        <span class="so-ic"><svg class="ic" aria-hidden="true"><use href="#i-terminal"/></svg></span>
+        <span class="so-item-label">Terminal</span>
+        <span class="so-meta">1 aktiv</span>
+      </button>
+      <button type="button" class="so-item" data-detail="bots">
+        <span class="so-ic"><svg class="ic" aria-hidden="true"><use href="#i-bot"/></svg></span>
+        <span class="so-item-label">Bots</span>
+        <span class="so-meta">2 online</span>
+      </button>
+      <button type="button" class="so-item" data-detail="stats">
+        <span class="so-ic"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg></span>
+        <span class="so-item-label">Stats</span>
+        <span class="so-meta">41 Läufe heute</span>
+      </button>
+      <button type="button" class="so-item" data-detail="newsletter">
+        <span class="so-ic"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></span>
+        <span class="so-item-label">Newsletter</span>
+        <span class="so-meta">Entwurf 12/21</span>
+      </button>
+      <button type="button" class="so-item" data-detail="skills">
+        <span class="so-ic"><svg class="ic" aria-hidden="true"><use href="#i-puzzle"/></svg></span>
+        <span class="so-item-label">Skills &amp; Plugins</span>
+        <span class="so-meta">12</span>
+      </button>
+      <button type="button" class="so-item" data-nav="calendar">
+        <span class="so-ic"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg></span>
+        <span class="so-item-label">Kalender<span class="so-item-sub">Agenda, Woche &amp; geplante Läufe</span></span>
+        <span class="so-meta"><span class="kbd">G</span><span class="kbd">K</span></span>
+      </button>
+      <button type="button" class="so-item" data-nav="settings">
+        <span class="so-ic"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg></span>
+        <span class="so-item-label">Einstellungen<span class="so-item-sub">Modelle, Theme, Zugang</span></span>
+        <span class="so-meta"><span class="kbd">⌘,</span></span>
+      </button>
+    </div>
+
+    <div class="so-detail">
+      <div class="so-detail-head" id="soDetailHead">
+        <svg class="ic" aria-hidden="true"><use href="#i-code"/></svg>
+        <span class="so-detail-title" id="soDetailTitle">Explorer</span>
+        <span class="so-detail-crumb" id="soDetailCrumb">omp-web / components</span>
+        <span class="so-detail-meta" id="soDetailMeta"><span class="tag tag--accent">main</span> 2 geändert</span>
+      </div>
+      <div class="so-detail-body" id="soDetailBody">
+        <!-- Explorer-Ansicht (Default) -->
+        <div class="explorer-grid" id="explorerView">
+          <div class="tree" id="fileTree" role="tree" aria-label="Dateibaum omp-web">
+            <div class="tree-row is-folder"><svg class="ic" aria-hidden="true"><use href="#i-chev-d"/></svg><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg>components</div>
+            <button type="button" class="tree-row ind-1" data-file="calendar-view" role="treeitem"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg><span class="t-name">calendar/CalendarView.tsx</span><span class="st st--m">M</span></button>
+            <button type="button" class="tree-row ind-1" data-file="chat-input" role="treeitem"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg><span class="t-name">ChatInput.tsx</span></button>
+            <button type="button" class="tree-row ind-1" data-file="chat-window" role="treeitem"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg><span class="t-name">ChatWindow.tsx</span></button>
+            <button type="button" class="tree-row ind-1 is-sel" data-file="app-shell" role="treeitem" aria-selected="true"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg><span class="t-name">AppShell.tsx</span><span class="st st--m">M</span></button>
+            <button type="button" class="tree-row ind-1" data-file="app-rail" role="treeitem"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg><span class="t-name">AppRail.tsx</span><span class="st st--a">A</span></button>
+            <div class="tree-row is-folder"><svg class="ic" aria-hidden="true"><use href="#i-chev-d"/></svg><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg>docs/design/2026-12-full-reset</div>
+            <button type="button" class="tree-row ind-1" data-file="concept" role="treeitem"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg><span class="t-name">concepts/kommandobruecke/</span><span class="st st--a">A</span></button>
+            <div class="tree-row is-folder"><svg class="ic" aria-hidden="true"><use href="#i-chev-d"/></svg><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg>lib</div>
+            <button type="button" class="tree-row ind-1" data-file="session-store" role="treeitem"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg><span class="t-name">session-store.ts</span></button>
+            <button type="button" class="tree-row ind-1" data-file="newsletter" role="treeitem"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg><span class="t-name">newsletter-schedule.ts</span><span class="st st--a">A</span></button>
+          </div>
+          <div class="preview">
+            <div class="preview-head">
+              <svg class="ic" aria-hidden="true"><use href="#i-file"/></svg>
+              <span class="preview-name" id="previewName">AppShell.tsx</span>
+              <span class="preview-sub" id="previewSub">components · 1.284 Zeilen · TSX</span>
+              <span class="st st--m" id="previewStatus" style="margin-left:auto">M</span>
+            </div>
+<pre class="preview-code" id="previewCode"><span class="code-line"><span class="ln">144</span><span><span class="kw">export function</span> AppShell({ children }: Props) {</span></span>
+<span class="code-line"><span class="ln">145</span><span>  <span class="kw">const</span> [explorerOpen, setExplorerOpen] = useState(<span class="kw">false</span>);</span></span>
+<span class="code-line"><span class="ln">146</span><span>  <span class="kw">const</span> isMobile = useMedia(<span class="str">"(max-width: 900px)"</span>);</span></span>
+<span class="code-line"><span class="ln">147</span><span>  <span class="kw">const</span> sheetRef = useRef&lt;HTMLDivElement&gt;(<span class="kw">null</span>);</span></span>
+<span class="code-line"><span class="ln">148</span><span></span></span>
+<span class="code-line"><span class="ln">149</span><span>  <span class="cm">// Mobil liegt der Explorer als Overlay über dem Chat</span></span></span>
+<span class="code-line is-add"><span class="ln">150</span><span>  useFocusTrap(sheetRef, isMobile &amp;&amp; open);</span></span>
+<span class="code-line is-add"><span class="ln">151</span><span>  useEscape(isMobile &amp;&amp; open, close);</span></span>
+<span class="code-line"><span class="ln">152</span><span></span></span>
+<span class="code-line"><span class="ln">153</span><span>  <span class="kw">return</span> isMobile ? (</span></span>
+<span class="code-line"><span class="ln">154</span><span>    &lt;Overlay ref={sheetRef} open={explorerOpen}&gt;</span></span>
+<span class="code-line"><span class="ln">155</span><span>      &lt;FileExplorer onClose={close} /&gt;</span></span>
+<span class="code-line"><span class="ln">156</span><span>    &lt;/Overlay&gt;</span></span>
+<span class="code-line"><span class="ln">157</span><span>  ) : (</span></span>
+<span class="code-line"><span class="ln">158</span><span>    &lt;Split panel={&lt;FileExplorer /&gt;}&gt;{children}&lt;/Split&gt;</span></span>
+<span class="code-line"><span class="ln">159</span><span>  );</span></span>
+<span class="code-line"><span class="ln">160</span><span>}</span></span></pre>
+            <div class="preview-foot"><span id="previewFoot">Zuletzt geändert vor 4 Min · feat/explorer-overlay</span><span>UTF-8 · LF</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="so-foot">
+        <span class="hint-group"><span class="kbd">Esc</span> Schließen</span>
+        <span class="hint-group"><span class="kbd">⌘E</span> Umschalten</span>
+        <span class="right">2 Projekte · 3 Sitzungen · 12 Skills</span>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- ============ Befehlspalette ============ -->
+<div class="palette-layer" id="paletteLayer" hidden>
+  <div class="palette-scrim" id="paletteScrim"></div>
+  <div class="palette" id="palette" role="dialog" aria-modal="true" aria-label="Befehlspalette">
+    <div class="pal-head">
+      <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+      <label class="sr-only" for="paletteInput">Springen oder Befehl ausführen</label>
+      <input class="pal-input" id="paletteInput" type="text" placeholder="Springen oder Befehl ausführen…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="paletteList" aria-autocomplete="list">
+      <button type="button" class="pal-close" id="paletteClose" aria-label="Befehlspalette schließen"><span class="kbd">Esc</span></button>
+    </div>
+    <div class="pal-list" id="paletteList" role="listbox" aria-label="Befehle"></div>
+    <div class="pal-foot">
+      <span class="hint-group"><span class="kbd">↑</span><span class="kbd">↓</span> Auswählen</span>
+      <span class="hint-group"><span class="kbd">↵</span> Ausführen</span>
+      <span class="hint-group"><span class="kbd">Esc</span> Schließen</span>
+      <span class="right pal-hint-optional">Sitzungen · Ansichten · Aktionen</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============ Login (Bonus-Ansicht, ?screen=login) ============ -->
+<div class="login-layer" id="loginLayer" hidden>
+  <div class="login-bg" aria-hidden="true"></div>
+  <div class="login-top">
+    <span class="login-brand"><span class="rail-logo"><svg class="ic" aria-hidden="true"><use href="#i-logo"/></svg></span> omp-web</span>
+    <button type="button" class="icon-btn theme-btn js-theme-toggle" aria-label="Zu hellem Theme wechseln">
+      <svg class="ic ic-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+      <svg class="ic ic-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+    </button>
+  </div>
+  <main class="login-card">
+    <div class="login-prompt"><span class="login-caret" aria-hidden="true"></span> <span>omp-web · Zugang</span></div>
+    <h1 class="login-title">Kommandobrücke</h1>
+    <p class="login-sub">Melde dich an, um Sitzungen, Kalender und geplante Läufe zu steuern.</p>
+    <form class="login-form" id="loginForm">
+      <label class="login-label" for="loginPw">Access-Passwort</label>
+      <div class="login-field">
+        <input class="field" id="loginPw" type="password" placeholder="Passwort eingeben…" autocomplete="current-password">
+        <button type="submit" class="btn btn--primary">Anmelden <span class="kbd kbd--on-accent">↵</span></button>
+      </div>
+      <p class="login-error" id="loginError" role="alert" hidden>Passwort nicht erkannt – bitte erneut versuchen.</p>
+    </form>
+    <div class="login-meta">
+      <span><span class="kbd">⌘K</span> nach dem Login: Befehlspalette</span>
+      <span>v1.8.2 · main</span>
+    </div>
+  </main>
+  <footer class="login-foot">
+    <span>Lokale Instanz · Keine externen Requests</span>
+    <button type="button" class="btn btn--ghost btn--sm" id="loginBack">Zurück zur Demo <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+  </footer>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

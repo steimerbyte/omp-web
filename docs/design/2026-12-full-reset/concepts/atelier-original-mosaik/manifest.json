@@ -1,0 +1,693 @@
+{
+  "slug": "atelier-original-mosaik",
+  "item": 114,
+  "name": "Atelier × Original × Mosaik — Editorial Bento Workspace",
+  "shortName": "Atelier × Original × Mosaik",
+  "paradigm": "Original-Layout + Atelier-v2-Visual + Mosaik-Bento (additiv)",
+  "thesis": "Das Original bleibt in Position, Reihenfolge, Beschriftung und Funktion unangetastet: Rail 72, Sidebar 320, Topbar 48, Chat 760, Kalender 7×6, Composer, Settings, Login und mobile Navigation sind identisch zu Original/Atelier v2. Atelier v2 liefert das ruhige Editorial-Paper-/Night-Studio-Material (P052, Inter, Geist Mono, Terrakotta, AA-Kontrast, Fokus, reduzierte Bewegung). Mosaik steuert additiv modulare Bento-Flächen bei — nur in bestehenden Content-Bereichen (Projekte, Statistik, Geplante Aufgaben, Day-Sheet-Einträge) plus Kartenmaterial an Chat-/Settings-/Login-Blöcken; keine neue Navigation, keine verschobenen oder ersetzten Original-Buttons.",
+  "entry": "index.html",
+  "concept": "CONCEPT.md",
+  "verification": {
+    "script": "verify.mjs",
+    "renderer": "render.mjs",
+    "checks": "checks.json",
+    "contract": "evidence/original-layout/layout-contract.json"
+  },
+  "checks": "checks.json",
+  "renderer": "render.mjs",
+  "browser": "Chrome for Testing 157 (headless, playwright-core aus Repo-node_modules)",
+  "date": "2026-12-21",
+  "offline": true,
+  "externalRequests": 0,
+  "urlState": {
+    "view": "?view=chat|empty|explorer|calendar|scheduled|projects|skills|newsletter|stats|login|recover",
+    "theme": "?theme=dark|light",
+    "calendar": "?cal=month|week|day&date=YYYY-MM-DD",
+    "overlays": "?overlay=settings&tab=… | day-sheet | event-dialog | lightbox | nav | drawer | search"
+  },
+  "screens": [
+    {
+      "id": "chat",
+      "url": "index.html?view=chat",
+      "title": "Chat (Sitzung, Original-Shell)"
+    },
+    {
+      "id": "empty",
+      "url": "index.html?view=empty",
+      "title": "Neue Sitzung (Empty-State)"
+    },
+    {
+      "id": "calendar",
+      "url": "index.html?view=calendar",
+      "title": "Kalender (Monat/Woche/Tag + Day-Sheet + Event-Dialog)"
+    },
+    {
+      "id": "scheduled",
+      "url": "index.html?view=scheduled",
+      "title": "Geplante Aufgaben (Bento-Task-Kacheln)"
+    },
+    {
+      "id": "projects",
+      "url": "index.html?view=projects",
+      "title": "Projekte (Bento-Widgets + Projektkacheln)"
+    },
+    {
+      "id": "stats",
+      "url": "index.html?view=stats",
+      "title": "Statistik (KPI-Bento-Grid)"
+    },
+    {
+      "id": "skills",
+      "url": "index.html?view=skills",
+      "title": "Skills"
+    },
+    {
+      "id": "newsletter",
+      "url": "index.html?view=newsletter",
+      "title": "Newsletter"
+    },
+    {
+      "id": "explorer",
+      "url": "index.html?view=explorer&file=README.md",
+      "title": "Explorer / Datei-Panel"
+    },
+    {
+      "id": "login",
+      "url": "index.html?view=login",
+      "title": "Login"
+    },
+    {
+      "id": "recover",
+      "url": "index.html?view=recover",
+      "title": "Passwort wiederherstellen"
+    }
+  ],
+  "viewports": [
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "name": "mobile",
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "fonts": [
+    {
+      "family": "P052",
+      "role": "Display-Serif",
+      "source": "lokale Systemschrift, Fallback Palatino / Noto Serif / Georgia (kein Download)"
+    },
+    {
+      "family": "Inter",
+      "role": "Body/UI",
+      "source": "fonts/inter-variable.woff2 + fonts/inter-latin-ext.woff2 (SIL OFL 1.1)"
+    },
+    {
+      "family": "Geist Mono",
+      "role": "Meta/Labels",
+      "source": "fonts/geist-mono-400.woff2 + fonts/geist-mono-latin-ext.woff2 (SIL OFL 1.1)"
+    }
+  ],
+  "layoutFidelity": {
+    "source": "Original omp-web (evidence/ist) + evidence/original-layout/layout-contract.json",
+    "rule": "Position, Reihenfolge, Beschriftung und Funktion aller Original-Buttons, der Navigation und des Kalender-Layouts bleiben unverändert.",
+    "shell": {
+      "rail": 72,
+      "sidebar": 320,
+      "topbar": 48,
+      "chatColumnMax": 760,
+      "filePaneRight": 575,
+      "mobileNavGrid": "3×3"
+    },
+    "calendar": {
+      "grid": "7×6 (Mo–So, 42 Zellen)",
+      "toolbarOrder": [
+        "‹",
+        "Heute",
+        "›",
+        "Monatstitel",
+        "KW",
+        "Terminanzahl",
+        "MONAT",
+        "WOCHE",
+        "TAG",
+        "ICS IMPORTIEREN",
+        "ERINNERUNGEN ERLAUBEN",
+        "+ Neuer Termin"
+      ]
+    },
+    "noOriginalMoved": true
+  },
+  "mosaikInfluence": {
+    "additiveOnly": true,
+    "where": [
+      {
+        "screen": "projects",
+        "file": "index.html + mix.css",
+        "what": "Bento-Widget-Reihe (Heute, Sitzungen, Offene Tasks, Nächster Termin, Status) zwischen Filterleiste und Projektliste; Projektkarten als Bento-Tiles mit Kopf (Status, Fortschritt), Git-Zeile, Kennzahlen-Sub-Grid, Pfad-Tile und Aktionsfuss (Öffnen → / Trash)"
+      },
+      {
+        "screen": "stats",
+        "file": "index.html + mix.css",
+        "what": "KPI-Bento-Grid mit variablen Spannen (Sitzungen, Nachrichten, Tokens, Kosten, Turns je Sitzung, Kontext, Geplante Aufgaben) + Demo-Hinweis; Original-Header und Zeitraum-Tabs unverändert"
+      },
+      {
+        "screen": "scheduled",
+        "file": "index.html (Klasse) + mix.css",
+        "what": "Bento-Task-Kacheln (7/5/12-Spannen) mit getöntem Titelblock, Meta-Sub-Zellen (Nächster Lauf, Letzter Lauf, Demo-Hinweis) und einer Aktionszeile (Switch, Bearbeiten, Jetzt ausführen, Kebab) — Reihenfolge und Funktion unverändert"
+      },
+      {
+        "screen": "calendar",
+        "file": "mix.css",
+        "what": "nur Material: Day-Sheet-Einträge als kompakte Karten mit Tint je Terminfarbe; Monats-Chips mit ruhiger Kante — Raster, Toolbar, Buttons unverändert"
+      },
+      {
+        "screen": "chat / settings / login",
+        "file": "mix.css",
+        "what": "nur Kartenmaterial: Prozessblock- und Nutzerblase-Tints, Radien an Tool-Zeilen, Code-/Tabellenblöcken, Settings-Karten und Auth-Karte/Streifen — keine Layout- oder Navigationseingriffe"
+      }
+    ],
+    "tokens": "ausschliesslich Atelier-v2-Tokens (--chip-*-bg/-ink, --surface, --surface-2, --ink, --muted, --line, --shadow-1/2, --ease) — solide Flächen, keine Verläufe/Blur"
+  },
+  "screenshots": [
+    {
+      "file": "png/desktop-chat-dark.png",
+      "screen": "chat",
+      "theme": "dark",
+      "viewport": "desktop-1440x900",
+      "viewportPx": "1440x900",
+      "width": 1440,
+      "height": 900,
+      "bytes": 176234,
+      "sha256": "55b98c0d6337d8dc818f4d300dbfc7a756ed30d53e460aaed0737cf85fae98d6",
+      "description": "Chat-Sitzung (Original-Shell, Atelier-Papier, Material an Prozess-/Antwortblöcken)"
+    },
+    {
+      "file": "png/desktop-chat-light.png",
+      "screen": "chat",
+      "theme": "light",
+      "viewport": "desktop-1440x900",
+      "viewportPx": "1440x900",
+      "width": 1440,
+      "height": 900,
+      "bytes": 175779,
+      "sha256": "01bd04492695d903cbf714539bd1b97413c380729baf19d2f15f0787370ea2a8",
+      "description": "Chat-Sitzung hell (Editorial Paper)"
+    },
+    {
+      "file": "png/desktop-chat-empty-dark.png",
+      "screen": "empty",
+      "theme": "dark",
+      "viewport": "desktop-1440x900",
+      "viewportPx": "1440x900",
+      "width": 1440,
+      "height": 900,
+      "bytes": 113332,
+      "sha256": "a4832a5b4a9f7a5eca802abb3e4a81b4ff2746f9d17f74e93b9b2f152f6e5795",
+      "description": "Neue Sitzung / Empty-State (Original-Layout, Materialkanten)"
+    },
+    {
+      "file": "png/desktop-explorer-dark.png",
+      "screen": "explorer",
+      "theme": "dark",
+      "viewport": "desktop-1440x900",
+      "viewportPx": "1440x900",
+      "width": 1440,
+      "height": 900,
+      "bytes": 165941,
+      "sha256": "461aa9fe44a475e3a16a728b005369a1882cc30f037c2df2645c4c84be301c66",
+      "description": "Explorer mit Datei-Panel rechts (Original 3-Spalten-Layout)"
+    },
+    {
+      "file": "png/desktop-calendar-month-dark.png",
+      "screen": "calendar",
+      "theme": "dark",
+      "viewport": "desktop-1440x900",
+      "viewportPx": "1440x900",
+      "width": 1440,
+      "height": 900,
+      "bytes": 119627,
+      "sha256": "f9f669054b51bf2a5ef9d37fd305b51a2646db21b0ecd440c983c010063edc80",
+      "description": "Kalender Monat (Original-Toolbar, 7×6-Raster, Mosaik nur als Chip-/Kartenmaterial)"
+    },
+    {
+      "file": "png/desktop-calendar-month-light.png",
+      "screen": "calendar",
+      "theme": "light",
+      "viewport": "desktop-1440x900",
+      "viewportPx": "1440x900",
+      "width": 1440,
+      "height": 900,
+      "bytes": 119375,
+      "sha256": "a987abc29e1c89c18b7c18f0019c2040e063a324269535219b9dfe29630df722",
+      "description": "Kalender Monat hell"
+    },
+    {
+      "file": "png/desktop-calendar-week-dark.png",
+      "screen": "calendar",
+      "theme": "dark",
+      "viewport": "desktop-1440x900",
+      "viewportPx": "1440x900",
+      "width": 1440,
+      "height": 900,
+      "bytes": 116579,
+      "sha256": "ec88d9ad03c42445bed63f773457d8426a2c47d09198e7196412830a0dc1b039",
+      "description": "Kalender Woche"
+    },
+    {
+      "file": "png/desktop-calendar-day-dark.png",
+      "screen": "calendar",
+      "theme": "dark",
+      "viewport": "desktop-1440x900",
+      "viewportPx": "1440x900",
+      "width": 1440,
+      "height": 900,
+      "bytes": 102389,
+      "sha256": "a5a0eddbe78b75ab0e19ff705c092623e4d497fc5da3037f7fb685d17c467fbb",
+      "description": "Kalender Tag"
+    },
+    {
+      "file": "png/desktop-day-sheet-dark.png",
+      "screen": "calendar",
+      "overlay": "day-sheet",
+      "theme": "dark",
+      "viewport": "desktop-1440x900",
+      "viewportPx": "1440x900",
+      "width": 1440,
+      "height": 900,
+      "bytes": 127820,
+      "sha256": "27a98e24ad05b851ce4958e240a46b6ec2c599f2c5eb6eb8cd328f752fe83470",
+      "description": "Day-Sheet mit Mosaik-Karten pro Termin (Tints je Terminfarbe)"
+    },
+    {
+      "file": "png/desktop-day-sheet-light.png",
+      "screen": "calendar",
+      "overlay": "day-sheet",
+      "theme": "light",
+      "viewport": "desktop-1440x900",
+      "viewportPx": "1440x900",
+      "width": 1440,
+      "height": 900,
+      "bytes": 136753,
+      "sha256": "ed343fffb684fa2276b89b5358c4279330d5390effc55b21c39694add2dc41e8",
+      "description": "Day-Sheet hell mit Mosaik-Karten",
+      "mosaikInfluence": true
+    },
+    {
+      "file": "png/desktop-event-dialog-dark.png",
+      "screen": "calendar",
+      "overlay": "event-dialog",
+      "theme": "dark",
+      "viewport": "desktop-1440x900",
+      "viewportPx": "1440x900",
+      "width": 1440,
+      "height": 900,
+      "bytes": 121842,
+      "sha256": "ef5f9eb2a6fa755b290b15c376fb2c9b83a5dd232986d47d299952c1da6fe6a7",
+      "description": "Event-Dialog (Original-Felder und Footer)"
+    },
+    {
+      "file": "png/desktop-projects-dark.png",
+      "screen": "projects",
+      "theme": "dark",
+      "viewport": "desktop-1440x900",
+      "viewportPx": "1440x900",
+      "width": 1440,
+      "height": 900,
+      "bytes": 164566,
+      "sha256": "a22ea69d2f586f192e2b2b25a1f9f24a87f946f891a25deb967855d4f7b18a98",
+      "description": "Projekte: Bento-Widget-Reihe + Bento-Projektkacheln mit Sub-Zellen",
+      "mosaikInfluence": true
+    },
+    {
+      "file": "png/desktop-projects-light.png",
+      "screen": "projects",
+      "theme": "light",
+      "viewport": "desktop-1440x900",
+      "viewportPx": "1440x900",
+      "width": 1440,
+      "height": 900,
+      "bytes": 166948,
+      "sha256": "a48d2ecb367caab5352675c84685567feac8946fb85e712f3583ea0d2d633219",
+      "description": "Projekte hell: Bento-Widgets + Projektkacheln",
+      "mosaikInfluence": true
+    },
+    {
+      "file": "png/desktop-stats-dark.png",
+      "screen": "stats",
+      "theme": "dark",
+      "viewport": "desktop-1440x900",
+      "viewportPx": "1440x900",
+      "width": 1440,
+      "height": 900,
+      "bytes": 159780,
+      "sha256": "b94e221cd00741cfd42379980461c19ed79b2adceeb1323f554020042a7425f2",
+      "description": "Statistik: KPI-Bento-Grid aus Demo-Sitzungen",
+      "mosaikInfluence": true
+    },
+    {
+      "file": "png/desktop-stats-light.png",
+      "screen": "stats",
+      "theme": "light",
+      "viewport": "desktop-1440x900",
+      "viewportPx": "1440x900",
+      "width": 1440,
+      "height": 900,
+      "bytes": 161980,
+      "sha256": "b1e1d1c5cb1f3cc1e664012150ee2def75f9a4d83dc6cfd1ba67f1148e65ca51",
+      "description": "Statistik hell: KPI-Bento-Grid",
+      "mosaikInfluence": true
+    },
+    {
+      "file": "png/desktop-scheduled-dark.png",
+      "screen": "scheduled",
+      "theme": "dark",
+      "viewport": "desktop-1440x900",
+      "viewportPx": "1440x900",
+      "width": 1440,
+      "height": 900,
+      "bytes": 161388,
+      "sha256": "fc21a12a80b48b70a8316d65561d5aad4f6e513c5c2854370394395a66017c9b",
+      "description": "Geplante Aufgaben: modulare Bento-Task-Kacheln mit Sub-Zellen",
+      "mosaikInfluence": true
+    },
+    {
+      "file": "png/desktop-scheduled-light.png",
+      "screen": "scheduled",
+      "theme": "light",
+      "viewport": "desktop-1440x900",
+      "viewportPx": "1440x900",
+      "width": 1440,
+      "height": 900,
+      "bytes": 163524,
+      "sha256": "6dda282deb5671330f89fdc6a9f6b4628acc256e5c2ca2c7e29ae510601608cc",
+      "description": "Geplante Aufgaben hell: Bento-Task-Kacheln",
+      "mosaikInfluence": true
+    },
+    {
+      "file": "png/desktop-skills-dark.png",
+      "screen": "skills",
+      "theme": "dark",
+      "viewport": "desktop-1440x900",
+      "viewportPx": "1440x900",
+      "width": 1440,
+      "height": 900,
+      "bytes": 112299,
+      "sha256": "429404aedddd29787d4893657140587062fd790734361fa6eb32a7ebf14eb05d",
+      "description": "Skills (Original-Layout, Atelier-Papier)"
+    },
+    {
+      "file": "png/desktop-newsletter-dark.png",
+      "screen": "newsletter",
+      "theme": "dark",
+      "viewport": "desktop-1440x900",
+      "viewportPx": "1440x900",
+      "width": 1440,
+      "height": 900,
+      "bytes": 92154,
+      "sha256": "04f7728f3033b96a0727759fa7e4dd73541f3027773522949e3618b0b8976a24",
+      "description": "Newsletter (Original-Leerzustand)"
+    },
+    {
+      "file": "png/desktop-settings-models-dark.png",
+      "screen": "settings",
+      "overlay": "settings",
+      "theme": "dark",
+      "viewport": "desktop-1440x900",
+      "viewportPx": "1440x900",
+      "width": 1440,
+      "height": 900,
+      "bytes": 160698,
+      "sha256": "5dff9477b3ed25594a31ca992d3f5d3da0c8da45bb0c910983953722099dc33f",
+      "description": "Einstellungen (Original-Fenstergeometrie, Mosaik nur Kartenmaterial)"
+    },
+    {
+      "file": "png/desktop-settings-themes-light.png",
+      "screen": "settings",
+      "overlay": "settings",
+      "theme": "light",
+      "viewport": "desktop-1440x900",
+      "viewportPx": "1440x900",
+      "width": 1440,
+      "height": 900,
+      "bytes": 121036,
+      "sha256": "47070524b1c25bb1829e0c9224f00f623a299d9d3e1f4cd8f4200da4f5bef1cf",
+      "description": "Einstellungen Themes hell"
+    },
+    {
+      "file": "png/desktop-login-dark.png",
+      "screen": "login",
+      "theme": "dark",
+      "viewport": "desktop-1440x900",
+      "viewportPx": "1440x900",
+      "width": 1440,
+      "height": 900,
+      "bytes": 40072,
+      "sha256": "ee4053f28669a8dd786a9d2ff52172620bdea7f53e591c61c57aadfb605c16fd",
+      "description": "Login (zentrierte Original-Karte, Mosaik-Kartenkante + Tint-Streifen)"
+    },
+    {
+      "file": "png/desktop-login-light.png",
+      "screen": "login",
+      "theme": "light",
+      "viewport": "desktop-1440x900",
+      "viewportPx": "1440x900",
+      "width": 1440,
+      "height": 900,
+      "bytes": 40642,
+      "sha256": "eff83d6b6d79a9c080e0d43755410db86d9946d2e243750891a15ced80c6ab43",
+      "description": "Login hell"
+    },
+    {
+      "file": "png/desktop-recover-dark.png",
+      "screen": "recover",
+      "theme": "dark",
+      "viewport": "desktop-1440x900",
+      "viewportPx": "1440x900",
+      "width": 1440,
+      "height": 900,
+      "bytes": 63051,
+      "sha256": "e30d3a9f97903a72c319af9fb475f08c286ed9bb124d805c5d525228c3040bea",
+      "description": "Passwort wiederherstellen"
+    },
+    {
+      "file": "png/desktop-lightbox-dark.png",
+      "screen": "chat",
+      "overlay": "lightbox",
+      "theme": "dark",
+      "viewport": "desktop-1440x900",
+      "viewportPx": "1440x900",
+      "width": 1440,
+      "height": 900,
+      "bytes": 31637,
+      "sha256": "c00364fd326495fd5645f938a7c03d9cbaa363b087819cfc9fc6e497e8bf942f",
+      "description": "Lightbox (Esc schließt, Original-Overlay)"
+    },
+    {
+      "file": "png/mobile-chat-dark.png",
+      "screen": "chat",
+      "theme": "dark",
+      "viewport": "mobile-390x844",
+      "viewportPx": "390x844",
+      "width": 390,
+      "height": 844,
+      "bytes": 64499,
+      "sha256": "58e41ef1d08a3d983eefa2f73798c972c13f9c2300c8283d92ac369ee783260c",
+      "description": "Mobil: Chat mit Original-Topbar (2 Zeilen) und Drawer-Trigger"
+    },
+    {
+      "file": "png/mobile-chat-light.png",
+      "screen": "chat",
+      "theme": "light",
+      "viewport": "mobile-390x844",
+      "viewportPx": "390x844",
+      "width": 390,
+      "height": 844,
+      "bytes": 64027,
+      "sha256": "101868bca63d9314f8b7a979bed6914464ff8ce45939d0c97c0fe262f8d48aab",
+      "description": "Mobil: Chat hell"
+    },
+    {
+      "file": "png/mobile-chat-empty-dark.png",
+      "screen": "empty",
+      "theme": "dark",
+      "viewport": "mobile-390x844",
+      "viewportPx": "390x844",
+      "width": 390,
+      "height": 844,
+      "bytes": 47874,
+      "sha256": "d0f6094c8220659e645354722d6c28ec8f774e194b95d053d0151f9c66c474e6",
+      "description": "Mobil: Neue Sitzung"
+    },
+    {
+      "file": "png/mobile-calendar-dark.png",
+      "screen": "calendar",
+      "theme": "dark",
+      "viewport": "mobile-390x844",
+      "viewportPx": "390x844",
+      "width": 390,
+      "height": 844,
+      "bytes": 39403,
+      "sha256": "8bf8a4b4a1f704d3025306429496e68084614a37dac11685840abf0ecf852c48",
+      "description": "Mobil: Kalender Monat (7×6-Raster, Day-Sheet als Drilldown)"
+    },
+    {
+      "file": "png/mobile-day-sheet-dark.png",
+      "screen": "calendar",
+      "overlay": "day-sheet",
+      "theme": "dark",
+      "viewport": "mobile-390x844",
+      "viewportPx": "390x844",
+      "width": 390,
+      "height": 844,
+      "bytes": 49217,
+      "sha256": "6be2bd9218838292177b77a3d88299257612c7f05e5da9ce91bc29236b35b9d4",
+      "description": "Mobil: Day-Sheet mit Mosaik-Karten",
+      "mosaikInfluence": true
+    },
+    {
+      "file": "png/mobile-projects-dark.png",
+      "screen": "projects",
+      "theme": "dark",
+      "viewport": "mobile-390x844",
+      "viewportPx": "390x844",
+      "width": 390,
+      "height": 844,
+      "bytes": 61217,
+      "sha256": "ba805231fa00648c156c218464412572cfcfb6f868c3f3c6341efd57af901d38",
+      "description": "Mobil: Projekte mit Bento-Widgets (2 Spalten) und Bento-Projektkacheln",
+      "mosaikInfluence": true
+    },
+    {
+      "file": "png/mobile-projects-light.png",
+      "screen": "projects",
+      "theme": "light",
+      "viewport": "mobile-390x844",
+      "viewportPx": "390x844",
+      "width": 390,
+      "height": 844,
+      "bytes": 62252,
+      "sha256": "43910c0bea4ff8976d9ce4b21c58bcb49ecd74e56d5bd8a47bbbbdf056449698",
+      "description": "Mobil: Projekte hell",
+      "mosaikInfluence": true
+    },
+    {
+      "file": "png/mobile-stats-dark.png",
+      "screen": "stats",
+      "theme": "dark",
+      "viewport": "mobile-390x844",
+      "viewportPx": "390x844",
+      "width": 390,
+      "height": 844,
+      "bytes": 69375,
+      "sha256": "b8ef38050ea1dfcb29281f8fbf077f33a12d73aec64ca520d8941ba284c4f80c",
+      "description": "Mobil: Statistik KPI-Bento",
+      "mosaikInfluence": true
+    },
+    {
+      "file": "png/mobile-stats-light.png",
+      "screen": "stats",
+      "theme": "light",
+      "viewport": "mobile-390x844",
+      "viewportPx": "390x844",
+      "width": 390,
+      "height": 844,
+      "bytes": 70791,
+      "sha256": "279060fe22dd9a58d795ab9d414b9d89e9a3ab59e18a3b83ff416aa77d8c226a",
+      "description": "Mobil: Statistik hell",
+      "mosaikInfluence": true
+    },
+    {
+      "file": "png/mobile-scheduled-dark.png",
+      "screen": "scheduled",
+      "theme": "dark",
+      "viewport": "mobile-390x844",
+      "viewportPx": "390x844",
+      "width": 390,
+      "height": 844,
+      "bytes": 63297,
+      "sha256": "aedf99a7cce6ba1f7b1a9a16f925f8724caa5814682a6e0280e15901686cfcf6",
+      "description": "Mobil: Geplante Aufgaben als Bento-Task-Kacheln",
+      "mosaikInfluence": true
+    },
+    {
+      "file": "png/mobile-scheduled-light.png",
+      "screen": "scheduled",
+      "theme": "light",
+      "viewport": "mobile-390x844",
+      "viewportPx": "390x844",
+      "width": 390,
+      "height": 844,
+      "bytes": 63176,
+      "sha256": "44b98c69affa4570d0e55a863660728aa6078e8ede230291f1f158cb6e6f0d8e",
+      "description": "Mobil: Geplante Aufgaben hell",
+      "mosaikInfluence": true
+    },
+    {
+      "file": "png/mobile-nav-dark.png",
+      "screen": "chat",
+      "overlay": "nav",
+      "theme": "dark",
+      "viewport": "mobile-390x844",
+      "viewportPx": "390x844",
+      "width": 390,
+      "height": 844,
+      "bytes": 48265,
+      "sha256": "636fd94bf8eca79506151a6acb95276921af1701fb64075499ff9f3a795814a9",
+      "description": "Mobil: 3×3-Navigationsgrid (Original)"
+    },
+    {
+      "file": "png/mobile-drawer-dark.png",
+      "screen": "chat",
+      "overlay": "drawer",
+      "theme": "dark",
+      "viewport": "mobile-390x844",
+      "viewportPx": "390x844",
+      "width": 390,
+      "height": 844,
+      "bytes": 53217,
+      "sha256": "1c70bda2a4b2fbce5fac58a20d4e85dddc0684a87c365e5f84e562645d7856ef",
+      "description": "Mobil: Sidebar-Drawer (Original)"
+    },
+    {
+      "file": "png/mobile-settings-dark.png",
+      "screen": "settings",
+      "overlay": "settings",
+      "theme": "dark",
+      "viewport": "mobile-390x844",
+      "viewportPx": "390x844",
+      "width": 390,
+      "height": 844,
+      "bytes": 60931,
+      "sha256": "63dcce55ffcabd3e260f0881c6667b668c81b3f8b976103802c8d3377c98b4d6",
+      "description": "Mobil: Einstellungen"
+    },
+    {
+      "file": "png/mobile-login-dark.png",
+      "screen": "login",
+      "theme": "dark",
+      "viewport": "mobile-390x844",
+      "viewportPx": "390x844",
+      "width": 390,
+      "height": 844,
+      "bytes": 33020,
+      "sha256": "03bd4acccc44cd31f2d69855598d955509cc8ab0c1214504f66f5003be985c01",
+      "description": "Mobil: Login"
+    },
+    {
+      "file": "png/mobile-login-light.png",
+      "screen": "login",
+      "theme": "light",
+      "viewport": "mobile-390x844",
+      "viewportPx": "390x844",
+      "width": 390,
+      "height": 844,
+      "bytes": 33621,
+      "sha256": "c90a2d5e66a5f50f50ba80fdd7ad08aac740284c6ad88d214ae6ffa7bef9aa31",
+      "description": "Mobil: Login hell"
+    }
+  ]
+}

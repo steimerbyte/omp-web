@@ -1,0 +1,1624 @@
+{
+  "slug": "atelier-v2",
+  "name": "Atelier v2",
+  "item": "#114",
+  "thesis": "Werkhalle als Redaktionsraum: Papier, Terrakotta und Serif-Schlagzeilen; dieselbe Navigation, dieselben Buttons, ruhigere Dichte und ehrliche Zustände — offline, ohne externe Requests.",
+  "date": "2026-12-21",
+  "generator": "render.mjs (Playwright/Chromium headless, 127.0.0.1, DPR 1)",
+  "renderCommand": "flock /tmp/omp-global-build.lock -c 'taskset -c 0,1 node docs/design/2026-12-full-reset/concepts/atelier-v2/render.mjs'",
+  "viewports": {
+    "desktop": {
+      "width": 1440,
+      "height": 900
+    },
+    "laptop": {
+      "width": 1024,
+      "height": 768
+    },
+    "mobile": {
+      "width": 390,
+      "height": 844
+    }
+  },
+  "screens": [
+    {
+      "kind": "chat",
+      "title": "Chat mit Session",
+      "sampleQuery": "?view=chat&overlay=drawer&theme=dark",
+      "sampleScreenshot": "png/mobile-sidebar-drawer-files-dark.png"
+    },
+    {
+      "kind": "chat-empty",
+      "title": "Chat leer",
+      "sampleQuery": "?view=empty&theme=light",
+      "sampleScreenshot": "png/mobile-chat-empty-light.png"
+    },
+    {
+      "kind": "explorer-file-open",
+      "title": "Datei-Explorer mit offener Datei",
+      "sampleQuery": "?view=explorer&file=README.md&theme=dark",
+      "sampleScreenshot": "png/mobile-explorer-dark.png"
+    },
+    {
+      "kind": "calendar-month",
+      "title": "Kalender — Monat",
+      "sampleQuery": "?view=calendar&theme=light",
+      "sampleScreenshot": "png/mobile-calendar-month-light.png"
+    },
+    {
+      "kind": "calendar-week",
+      "title": "Kalender — Woche",
+      "sampleQuery": "?view=calendar&cal=week&theme=dark",
+      "sampleScreenshot": "png/mobile-calendar-week-dark.png"
+    },
+    {
+      "kind": "calendar-day",
+      "title": "Kalender — Tag",
+      "sampleQuery": "?view=calendar&cal=day&date=2026-12-21&theme=dark",
+      "sampleScreenshot": "png/mobile-calendar-day-dark.png"
+    },
+    {
+      "kind": "calendar-day-sheet",
+      "title": "Day-Sheet",
+      "sampleQuery": "?view=calendar&overlay=day-sheet&date=2026-12-21&theme=light",
+      "sampleScreenshot": "png/mobile-day-sheet-light.png"
+    },
+    {
+      "kind": "calendar-event-dialog",
+      "title": "Termin-Dialog",
+      "sampleQuery": "?view=calendar&overlay=event-dialog&date=2026-12-21&theme=light",
+      "sampleScreenshot": "png/mobile-event-dialog-light.png"
+    },
+    {
+      "kind": "scheduled",
+      "title": "Geplante Aufgaben",
+      "sampleQuery": "?view=scheduled&theme=light",
+      "sampleScreenshot": "png/mobile-scheduled-light.png"
+    },
+    {
+      "kind": "scheduled-dialog",
+      "title": "Aufgabe bearbeiten/neu",
+      "sampleQuery": "?view=scheduled&theme=dark",
+      "sampleScreenshot": "png/mobile-task-dialog-dark.png"
+    },
+    {
+      "kind": "projects",
+      "title": "Projekte",
+      "sampleQuery": "?view=projects&theme=light",
+      "sampleScreenshot": "png/mobile-projects-light.png"
+    },
+    {
+      "kind": "skills",
+      "title": "Skills",
+      "sampleQuery": "?view=skills&theme=dark",
+      "sampleScreenshot": "png/mobile-skills-dark.png"
+    },
+    {
+      "kind": "newsletter",
+      "title": "Newsletter",
+      "sampleQuery": "?view=newsletter&theme=light",
+      "sampleScreenshot": "png/mobile-newsletter-light.png"
+    },
+    {
+      "kind": "stats",
+      "title": "Statistik",
+      "sampleQuery": "?view=stats&theme=light",
+      "sampleScreenshot": "png/mobile-stats-light.png"
+    },
+    {
+      "kind": "settings-models",
+      "title": "Einstellungen — Models",
+      "sampleQuery": "?view=chat&overlay=settings&tab=models&theme=light",
+      "sampleScreenshot": "png/mobile-settings-models-light.png"
+    },
+    {
+      "kind": "settings-themes",
+      "title": "Einstellungen — Themes",
+      "sampleQuery": "?view=chat&overlay=settings&tab=themes&theme=light",
+      "sampleScreenshot": "png/mobile-settings-themes-light.png"
+    },
+    {
+      "kind": "login",
+      "title": "Login",
+      "sampleQuery": "?view=login&theme=light",
+      "sampleScreenshot": "png/mobile-login-light.png"
+    },
+    {
+      "kind": "recover",
+      "title": "Recover",
+      "sampleQuery": "?view=recover&theme=dark",
+      "sampleScreenshot": "png/mobile-recover-dark.png"
+    },
+    {
+      "kind": "lightbox",
+      "title": "Bild-Lightbox",
+      "sampleQuery": "?view=chat&session=long&overlay=lightbox&theme=dark",
+      "sampleScreenshot": "png/mobile-image-lightbox-dark.png"
+    },
+    {
+      "kind": "search",
+      "title": "Schnellsuche",
+      "sampleQuery": "?view=chat&overlay=search&theme=dark",
+      "sampleScreenshot": "png/mobile-search-dark.png"
+    },
+    {
+      "kind": "popover",
+      "title": "Popover",
+      "sampleQuery": "?view=chat&theme=dark",
+      "sampleScreenshot": "png/mobile-model-popover-dark.png"
+    },
+    {
+      "kind": "sidebar-collapsed",
+      "title": "Seitenleiste eingeklappt",
+      "sampleQuery": "?view=chat&theme=dark",
+      "sampleScreenshot": "png/desktop-sidebar-collapsed-dark.png"
+    },
+    {
+      "kind": "files-tab-edit",
+      "title": "Datei-Tab im Editiermodus",
+      "sampleQuery": "?view=explorer&file=package.json&theme=light",
+      "sampleScreenshot": "png/desktop-files-tab-edit-light.png"
+    }
+  ],
+  "screenshots": [
+    {
+      "file": "png/desktop-chat-dark.png",
+      "name": "desktop-chat-dark",
+      "kind": "chat",
+      "title": "Chat mit Session",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "dark",
+      "query": "?view=chat&theme=dark",
+      "click": null,
+      "width": 1440,
+      "height": 900,
+      "bytes": 175126,
+      "sha256": "c8f9c19ef1a6e57904260cdf1085630b8a7390ebe0e0accb2b44c28a7875337e"
+    },
+    {
+      "file": "png/desktop-chat-light.png",
+      "name": "desktop-chat-light",
+      "kind": "chat",
+      "title": "Chat mit Session",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "query": "?view=chat&theme=light",
+      "click": null,
+      "width": 1440,
+      "height": 900,
+      "bytes": 174599,
+      "sha256": "7fa18c4cc5cc7fc4824009eb1017d9d03c6063e3c9863d4ff74909fcd1017b7e"
+    },
+    {
+      "file": "png/desktop-chat-empty-dark.png",
+      "name": "desktop-chat-empty-dark",
+      "kind": "chat-empty",
+      "title": "Chat leer",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "dark",
+      "query": "?view=empty&theme=dark",
+      "click": null,
+      "width": 1440,
+      "height": 900,
+      "bytes": 112997,
+      "sha256": "478cd8b87f39eeb38c0c663ebbdb029a4fc4a4133f04625ae83789566512517d"
+    },
+    {
+      "file": "png/desktop-chat-empty-light.png",
+      "name": "desktop-chat-empty-light",
+      "kind": "chat-empty",
+      "title": "Chat leer",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "query": "?view=empty&theme=light",
+      "click": null,
+      "width": 1440,
+      "height": 900,
+      "bytes": 114076,
+      "sha256": "65423e760996490addf07c74223c83accd43b7ad1950969dedcb6288d17b98d1"
+    },
+    {
+      "file": "png/desktop-explorer-open-dark.png",
+      "name": "desktop-explorer-open-dark",
+      "kind": "explorer-file-open",
+      "title": "Datei-Explorer mit offener Datei",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "dark",
+      "query": "?view=explorer&file=README.md&theme=dark",
+      "click": null,
+      "width": 1440,
+      "height": 900,
+      "bytes": 164819,
+      "sha256": "1198d58661b7c6f58df342c2a051bc610755a22bd564702886dea55e1840119a"
+    },
+    {
+      "file": "png/desktop-explorer-open-light.png",
+      "name": "desktop-explorer-open-light",
+      "kind": "explorer-file-open",
+      "title": "Datei-Explorer mit offener Datei",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "query": "?view=explorer&file=README.md&theme=light",
+      "click": null,
+      "width": 1440,
+      "height": 900,
+      "bytes": 165027,
+      "sha256": "9c6bed177cd3080a3be15781be4d526fae2100ad271903a99665212c750c9eb9"
+    },
+    {
+      "file": "png/desktop-calendar-month-dark.png",
+      "name": "desktop-calendar-month-dark",
+      "kind": "calendar-month",
+      "title": "Kalender — Monat",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "dark",
+      "query": "?view=calendar&theme=dark",
+      "click": null,
+      "width": 1440,
+      "height": 900,
+      "bytes": 118492,
+      "sha256": "12f4b7c3d7b598b35d1b4893d7a6b2b73a67f0d1d413459d75f333c01eaf2e3b"
+    },
+    {
+      "file": "png/desktop-calendar-month-light.png",
+      "name": "desktop-calendar-month-light",
+      "kind": "calendar-month",
+      "title": "Kalender — Monat",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "query": "?view=calendar&theme=light",
+      "click": null,
+      "width": 1440,
+      "height": 900,
+      "bytes": 118277,
+      "sha256": "a562a72d0e7a573022113b6a2e9663e8af0efc88b7eb29e6c4b7e87c687d748c"
+    },
+    {
+      "file": "png/desktop-calendar-week-dark.png",
+      "name": "desktop-calendar-week-dark",
+      "kind": "calendar-week",
+      "title": "Kalender — Woche",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "dark",
+      "query": "?view=calendar&cal=week&theme=dark",
+      "click": null,
+      "width": 1440,
+      "height": 900,
+      "bytes": 116549,
+      "sha256": "ae6b4c93c342238ec8bbdf4a6a66b5860feda49f007228b48e018d4f596e0f73"
+    },
+    {
+      "file": "png/desktop-calendar-week-light.png",
+      "name": "desktop-calendar-week-light",
+      "kind": "calendar-week",
+      "title": "Kalender — Woche",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "query": "?view=calendar&cal=week&theme=light",
+      "click": null,
+      "width": 1440,
+      "height": 900,
+      "bytes": 116375,
+      "sha256": "a760b083803fb1fdb4130e5255372e900007cb0333dbf35773ef23cd874121d0"
+    },
+    {
+      "file": "png/desktop-calendar-day-dark.png",
+      "name": "desktop-calendar-day-dark",
+      "kind": "calendar-day",
+      "title": "Kalender — Tag",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "dark",
+      "query": "?view=calendar&cal=day&date=2026-12-21&theme=dark",
+      "click": null,
+      "width": 1440,
+      "height": 900,
+      "bytes": 102371,
+      "sha256": "aadfaec00958a566e422718dec6d145e918928c25d33a7de63639f55428a9988"
+    },
+    {
+      "file": "png/desktop-calendar-day-sheet-light.png",
+      "name": "desktop-calendar-day-sheet-light",
+      "kind": "calendar-day-sheet",
+      "title": "Day-Sheet",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "query": "?view=calendar&overlay=day-sheet&date=2026-12-21&theme=light",
+      "click": null,
+      "width": 1440,
+      "height": 900,
+      "bytes": 131371,
+      "sha256": "d6c89bfd8f46ef2f0667bee05a7cb14c359b11f94600c825f6005bba6a61b84d"
+    },
+    {
+      "file": "png/desktop-calendar-day-sheet-dark.png",
+      "name": "desktop-calendar-day-sheet-dark",
+      "kind": "calendar-day-sheet",
+      "title": "Day-Sheet",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "dark",
+      "query": "?view=calendar&overlay=day-sheet&date=2026-12-21&theme=dark",
+      "click": null,
+      "width": 1440,
+      "height": 900,
+      "bytes": 123083,
+      "sha256": "c1e780a40408e2849e8218d4c09bab05eb6bd2c1b130b865e5d2d950035b3cdc"
+    },
+    {
+      "file": "png/desktop-calendar-event-dialog-light.png",
+      "name": "desktop-calendar-event-dialog-light",
+      "kind": "calendar-event-dialog",
+      "title": "Termin-Dialog",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "query": "?view=calendar&overlay=event-dialog&date=2026-12-21&theme=light",
+      "click": null,
+      "width": 1440,
+      "height": 900,
+      "bytes": 130037,
+      "sha256": "bdf8a96ba2e7bd809bf9c347c5aee1f4705e9f3e494fad47122641c4f384ea78"
+    },
+    {
+      "file": "png/desktop-calendar-event-dialog-dark.png",
+      "name": "desktop-calendar-event-dialog-dark",
+      "kind": "calendar-event-dialog",
+      "title": "Termin-Dialog",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "dark",
+      "query": "?view=calendar&overlay=event-dialog&date=2026-12-21&theme=dark",
+      "click": null,
+      "width": 1440,
+      "height": 900,
+      "bytes": 121521,
+      "sha256": "62c612e133b0b8fa11763b83fefdf337c996f03dc9c63709bb53fa2e82d571ae"
+    },
+    {
+      "file": "png/desktop-scheduled-dark.png",
+      "name": "desktop-scheduled-dark",
+      "kind": "scheduled",
+      "title": "Geplante Aufgaben",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "dark",
+      "query": "?view=scheduled&theme=dark",
+      "click": null,
+      "width": 1440,
+      "height": 900,
+      "bytes": 151416,
+      "sha256": "4cd95e55c811ad115a6c5612b9fdd98820c41dede955b2ea548fbbd464e7b9cc"
+    },
+    {
+      "file": "png/desktop-scheduled-light.png",
+      "name": "desktop-scheduled-light",
+      "kind": "scheduled",
+      "title": "Geplante Aufgaben",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "query": "?view=scheduled&theme=light",
+      "click": null,
+      "width": 1440,
+      "height": 900,
+      "bytes": 151141,
+      "sha256": "0330398904db8a5d45d764796c58950e7829c211524d54ef8fd44d801d052659"
+    },
+    {
+      "file": "png/desktop-task-dialog-dark.png",
+      "name": "desktop-task-dialog-dark",
+      "kind": "scheduled-dialog",
+      "title": "Aufgabe bearbeiten/neu",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "dark",
+      "query": "?view=scheduled&theme=dark",
+      "click": "#scheduled-new",
+      "width": 1440,
+      "height": 900,
+      "bytes": 115726,
+      "sha256": "b3f5c309181604f5ba3039d403db4ceb415a43000b4f4d7b18d85a6003aac582"
+    },
+    {
+      "file": "png/desktop-projects-dark.png",
+      "name": "desktop-projects-dark",
+      "kind": "projects",
+      "title": "Projekte",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "dark",
+      "query": "?view=projects&theme=dark",
+      "click": null,
+      "width": 1440,
+      "height": 900,
+      "bytes": 118884,
+      "sha256": "4138166bee5e228aa190254cefdd6016cd28ae72853d94d21f84bb6ad1f572e6"
+    },
+    {
+      "file": "png/desktop-projects-light.png",
+      "name": "desktop-projects-light",
+      "kind": "projects",
+      "title": "Projekte",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "query": "?view=projects&theme=light",
+      "click": null,
+      "width": 1440,
+      "height": 900,
+      "bytes": 119346,
+      "sha256": "94d749d2eb1cff9ca533bd9aaa419db6ddb7b75d423cead2576f9115f53526e6"
+    },
+    {
+      "file": "png/desktop-skills-dark.png",
+      "name": "desktop-skills-dark",
+      "kind": "skills",
+      "title": "Skills",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "dark",
+      "query": "?view=skills&theme=dark",
+      "click": null,
+      "width": 1440,
+      "height": 900,
+      "bytes": 112299,
+      "sha256": "429404aedddd29787d4893657140587062fd790734361fa6eb32a7ebf14eb05d"
+    },
+    {
+      "file": "png/desktop-skills-light.png",
+      "name": "desktop-skills-light",
+      "kind": "skills",
+      "title": "Skills",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "query": "?view=skills&theme=light",
+      "click": null,
+      "width": 1440,
+      "height": 900,
+      "bytes": 112803,
+      "sha256": "9f97fdd1cb77f8d324f1111ceb12a7cfed0814b2285a194fe11e2797d87f3106"
+    },
+    {
+      "file": "png/desktop-newsletter-dark.png",
+      "name": "desktop-newsletter-dark",
+      "kind": "newsletter",
+      "title": "Newsletter",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "dark",
+      "query": "?view=newsletter&theme=dark",
+      "click": null,
+      "width": 1440,
+      "height": 900,
+      "bytes": 92154,
+      "sha256": "04f7728f3033b96a0727759fa7e4dd73541f3027773522949e3618b0b8976a24"
+    },
+    {
+      "file": "png/desktop-newsletter-light.png",
+      "name": "desktop-newsletter-light",
+      "kind": "newsletter",
+      "title": "Newsletter",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "query": "?view=newsletter&theme=light",
+      "click": null,
+      "width": 1440,
+      "height": 900,
+      "bytes": 92147,
+      "sha256": "80c2699c6c8b16ad1b4d9415494d48aeacedc56e06a044f52d2097611d350207"
+    },
+    {
+      "file": "png/desktop-stats-dark.png",
+      "name": "desktop-stats-dark",
+      "kind": "stats",
+      "title": "Statistik",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "dark",
+      "query": "?view=stats&theme=dark",
+      "click": null,
+      "width": 1440,
+      "height": 900,
+      "bytes": 95836,
+      "sha256": "22a2eb9e8585321807e213000db58e7851304d064768edaee42445ef1ed8bf01"
+    },
+    {
+      "file": "png/desktop-stats-light.png",
+      "name": "desktop-stats-light",
+      "kind": "stats",
+      "title": "Statistik",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "query": "?view=stats&theme=light",
+      "click": null,
+      "width": 1440,
+      "height": 900,
+      "bytes": 96047,
+      "sha256": "4ed5df9ba2710c68149eb0f5b57a59dc72cb8aea326402014580da40daa18efc"
+    },
+    {
+      "file": "png/desktop-settings-models-dark.png",
+      "name": "desktop-settings-models-dark",
+      "kind": "settings-models",
+      "title": "Einstellungen — Models",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "dark",
+      "query": "?view=chat&overlay=settings&tab=models&theme=dark",
+      "click": null,
+      "width": 1440,
+      "height": 900,
+      "bytes": 160698,
+      "sha256": "5dff9477b3ed25594a31ca992d3f5d3da0c8da45bb0c910983953722099dc33f"
+    },
+    {
+      "file": "png/desktop-settings-models-light.png",
+      "name": "desktop-settings-models-light",
+      "kind": "settings-models",
+      "title": "Einstellungen — Models",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "query": "?view=chat&overlay=settings&tab=models&theme=light",
+      "click": null,
+      "width": 1440,
+      "height": 900,
+      "bytes": 165524,
+      "sha256": "abf99783a9f278308270fd54b8230bb2db6c6f0fc57f6fc2c1b29da35c181cac"
+    },
+    {
+      "file": "png/desktop-settings-themes-dark.png",
+      "name": "desktop-settings-themes-dark",
+      "kind": "settings-themes",
+      "title": "Einstellungen — Themes",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "dark",
+      "query": "?view=chat&overlay=settings&tab=themes&theme=dark",
+      "click": null,
+      "width": 1440,
+      "height": 900,
+      "bytes": 115667,
+      "sha256": "84d39511b9866cc4cde8a6af8a268d4a67143ed521ac78a5eeb2f6d86472c14c"
+    },
+    {
+      "file": "png/desktop-settings-themes-light.png",
+      "name": "desktop-settings-themes-light",
+      "kind": "settings-themes",
+      "title": "Einstellungen — Themes",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "query": "?view=chat&overlay=settings&tab=themes&theme=light",
+      "click": null,
+      "width": 1440,
+      "height": 900,
+      "bytes": 120247,
+      "sha256": "11ffff37cb2dd89713d73573d68fad9167401130eabbf5409a53154bbdb95305"
+    },
+    {
+      "file": "png/desktop-login-dark.png",
+      "name": "desktop-login-dark",
+      "kind": "login",
+      "title": "Login",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "dark",
+      "query": "?view=login&theme=dark",
+      "click": null,
+      "width": 1440,
+      "height": 900,
+      "bytes": 38751,
+      "sha256": "52b319c1e80a50486459cfcd56ba29a15e75064c8005bb2b594ef14f279315cb"
+    },
+    {
+      "file": "png/desktop-login-light.png",
+      "name": "desktop-login-light",
+      "kind": "login",
+      "title": "Login",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "query": "?view=login&theme=light",
+      "click": null,
+      "width": 1440,
+      "height": 900,
+      "bytes": 39345,
+      "sha256": "8c9703dad3729650938d0e0bd19be00d204c9cb76ba933edc7f6859813cac5d4"
+    },
+    {
+      "file": "png/desktop-recover-dark.png",
+      "name": "desktop-recover-dark",
+      "kind": "recover",
+      "title": "Recover",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "dark",
+      "query": "?view=recover&theme=dark",
+      "click": null,
+      "width": 1440,
+      "height": 900,
+      "bytes": 61390,
+      "sha256": "86f5cf9fd672e7e4a7344a29d1ef8d47ddf16f31d7d9b4ec7766dda573297980"
+    },
+    {
+      "file": "png/desktop-recover-light.png",
+      "name": "desktop-recover-light",
+      "kind": "recover",
+      "title": "Recover",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "query": "?view=recover&theme=light",
+      "click": null,
+      "width": 1440,
+      "height": 900,
+      "bytes": 62107,
+      "sha256": "d51cc587b958c7aadb432da31140e848b7c843dc0db1232a5866e06a813556b8"
+    },
+    {
+      "file": "png/desktop-image-lightbox-dark.png",
+      "name": "desktop-image-lightbox-dark",
+      "kind": "lightbox",
+      "title": "Bild-Lightbox",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "dark",
+      "query": "?view=chat&session=long&overlay=lightbox&theme=dark",
+      "click": null,
+      "width": 1440,
+      "height": 900,
+      "bytes": 31637,
+      "sha256": "c00364fd326495fd5645f938a7c03d9cbaa363b087819cfc9fc6e497e8bf942f"
+    },
+    {
+      "file": "png/desktop-search-dark.png",
+      "name": "desktop-search-dark",
+      "kind": "search",
+      "title": "Schnellsuche",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "dark",
+      "query": "?view=chat&overlay=search&theme=dark",
+      "click": null,
+      "width": 1440,
+      "height": 900,
+      "bytes": 164014,
+      "sha256": "0b079452d287f4d004b596b0102c78c1b34dbc9725020789a4115e849a17a2b7"
+    },
+    {
+      "file": "png/desktop-stats-popover-dark.png",
+      "name": "desktop-stats-popover-dark",
+      "kind": "popover",
+      "title": "Popover",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "dark",
+      "query": "?view=chat&theme=dark",
+      "click": "#session-stats-btn",
+      "width": 1440,
+      "height": 900,
+      "bytes": 186373,
+      "sha256": "1740dd744b705414a143339bd20a5831b2c05d029d79f211f8461b76c318c46b"
+    },
+    {
+      "file": "png/desktop-sidebar-collapsed-dark.png",
+      "name": "desktop-sidebar-collapsed-dark",
+      "kind": "sidebar-collapsed",
+      "title": "Seitenleiste eingeklappt",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "dark",
+      "query": "?view=chat&theme=dark",
+      "click": "#rail-sidebar-toggle",
+      "width": 1440,
+      "height": 900,
+      "bytes": 128450,
+      "sha256": "6acd51293c283b51a554edd67d8e1e6715c23aa47a352d83211c1beb0c8ec407"
+    },
+    {
+      "file": "png/desktop-files-tab-edit-light.png",
+      "name": "desktop-files-tab-edit-light",
+      "kind": "files-tab-edit",
+      "title": "Datei-Tab im Editiermodus",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "theme": "light",
+      "query": "?view=explorer&file=package.json&theme=light",
+      "click": "[data-file-mode=\"edit\"]",
+      "width": 1440,
+      "height": 900,
+      "bytes": 170936,
+      "sha256": "99ba687df3cacbef40e677917213f1577d84ac281e480d67ce058ae5dd6689a6"
+    },
+    {
+      "file": "png/desktop-1024-chat-dark.png",
+      "name": "desktop-1024-chat-dark",
+      "kind": "chat",
+      "title": "Chat mit Session",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "theme": "dark",
+      "query": "?view=chat&theme=dark",
+      "click": null,
+      "width": 1024,
+      "height": 768,
+      "bytes": 143238,
+      "sha256": "6db0222d1c062ff2c4b13b61c4a79985a0969d418c338c4be5c8c474612af108"
+    },
+    {
+      "file": "png/desktop-1024-chat-light.png",
+      "name": "desktop-1024-chat-light",
+      "kind": "chat",
+      "title": "Chat mit Session",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "theme": "light",
+      "query": "?view=chat&theme=light",
+      "click": null,
+      "width": 1024,
+      "height": 768,
+      "bytes": 143451,
+      "sha256": "afcf211b2f47ca607f8c4020a9b7bca26442a7630cd799c9eaec906e22ee3ea7"
+    },
+    {
+      "file": "png/desktop-1024-calendar-dark.png",
+      "name": "desktop-1024-calendar-dark",
+      "kind": "calendar-month",
+      "title": "Kalender — Monat",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "theme": "dark",
+      "query": "?view=calendar&theme=dark",
+      "click": null,
+      "width": 1024,
+      "height": 768,
+      "bytes": 106387,
+      "sha256": "a27a1b4b7312826496d2c92fe3dd5918343c28e294ff53f314142e4383a6d260"
+    },
+    {
+      "file": "png/desktop-1024-explorer-open-dark.png",
+      "name": "desktop-1024-explorer-open-dark",
+      "kind": "explorer-file-open",
+      "title": "Datei-Explorer mit offener Datei",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "theme": "dark",
+      "query": "?view=explorer&file=README.md&theme=dark",
+      "click": null,
+      "width": 1024,
+      "height": 768,
+      "bytes": 135626,
+      "sha256": "d060ed43fa535ea6d50d22808e101849765e9ebfee13ece92471a5108037d295"
+    },
+    {
+      "file": "png/desktop-1024-settings-dark.png",
+      "name": "desktop-1024-settings-dark",
+      "kind": "settings-models",
+      "title": "Einstellungen — Models",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "theme": "dark",
+      "query": "?view=chat&overlay=settings&tab=models&theme=dark",
+      "click": null,
+      "width": 1024,
+      "height": 768,
+      "bytes": 121116,
+      "sha256": "ee59a78da95eccb5fd8a9719028a43cdd82267deef3f99c460a0ee4e8f31d092"
+    },
+    {
+      "file": "png/mobile-chat-dark.png",
+      "name": "mobile-chat-dark",
+      "kind": "chat",
+      "title": "Chat mit Session",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "query": "?view=chat&theme=dark",
+      "click": null,
+      "width": 390,
+      "height": 844,
+      "bytes": 64178,
+      "sha256": "185efc109cfa36af6e22422e9f498ca66f21aba897e911ce702b277a28abb014"
+    },
+    {
+      "file": "png/mobile-chat-light.png",
+      "name": "mobile-chat-light",
+      "kind": "chat",
+      "title": "Chat mit Session",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "query": "?view=chat&theme=light",
+      "click": null,
+      "width": 390,
+      "height": 844,
+      "bytes": 63696,
+      "sha256": "a3bb4c852ce663858eb74878e08442706b9dd5c54ef877f4d4ebb584cb00c3fd"
+    },
+    {
+      "file": "png/mobile-chat-empty-dark.png",
+      "name": "mobile-chat-empty-dark",
+      "kind": "chat-empty",
+      "title": "Chat leer",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "query": "?view=empty&theme=dark",
+      "click": null,
+      "width": 390,
+      "height": 844,
+      "bytes": 47560,
+      "sha256": "dda9185c7755ff8528fc7b669a5160efb1d012b9d1b355af46f7dca6cf42b7ea"
+    },
+    {
+      "file": "png/mobile-chat-empty-light.png",
+      "name": "mobile-chat-empty-light",
+      "kind": "chat-empty",
+      "title": "Chat leer",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "query": "?view=empty&theme=light",
+      "click": null,
+      "width": 390,
+      "height": 844,
+      "bytes": 47798,
+      "sha256": "7d3a8c14721e0fa9ee5283b3518a7b0d9a33b3529fb4f36ecfacc94af5c213e5"
+    },
+    {
+      "file": "png/mobile-explorer-dark.png",
+      "name": "mobile-explorer-dark",
+      "kind": "explorer-file-open",
+      "title": "Datei-Explorer mit offener Datei",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "query": "?view=explorer&file=README.md&theme=dark",
+      "click": null,
+      "width": 390,
+      "height": 844,
+      "bytes": 25149,
+      "sha256": "0ed25d608b7460018779c0fa455660604a93dbe3d4b8fa99cd193a34f7064fc4"
+    },
+    {
+      "file": "png/mobile-calendar-month-dark.png",
+      "name": "mobile-calendar-month-dark",
+      "kind": "calendar-month",
+      "title": "Kalender — Monat",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "query": "?view=calendar&theme=dark",
+      "click": null,
+      "width": 390,
+      "height": 844,
+      "bytes": 38715,
+      "sha256": "be2d1c5d635e23e56cea80613165f8b6fb89d8eb822be62fecdbc7855e889dc1"
+    },
+    {
+      "file": "png/mobile-calendar-month-light.png",
+      "name": "mobile-calendar-month-light",
+      "kind": "calendar-month",
+      "title": "Kalender — Monat",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "query": "?view=calendar&theme=light",
+      "click": null,
+      "width": 390,
+      "height": 844,
+      "bytes": 38164,
+      "sha256": "b88d0e8535a9e9b33d80c9597b4d378d23d1f36ddbcd60f3d3d3abf53d6a361c"
+    },
+    {
+      "file": "png/mobile-calendar-week-dark.png",
+      "name": "mobile-calendar-week-dark",
+      "kind": "calendar-week",
+      "title": "Kalender — Woche",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "query": "?view=calendar&cal=week&theme=dark",
+      "click": null,
+      "width": 390,
+      "height": 844,
+      "bytes": 37666,
+      "sha256": "cb0a946884821eea04b1444187f4ac0e7dd6a8d9fc44b7047cf209b0b4cff455"
+    },
+    {
+      "file": "png/mobile-calendar-day-dark.png",
+      "name": "mobile-calendar-day-dark",
+      "kind": "calendar-day",
+      "title": "Kalender — Tag",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "query": "?view=calendar&cal=day&date=2026-12-21&theme=dark",
+      "click": null,
+      "width": 390,
+      "height": 844,
+      "bytes": 34265,
+      "sha256": "60b29db339f1053a158f964177013115d5602662f1694148132ec78dda51bc10"
+    },
+    {
+      "file": "png/mobile-day-sheet-dark.png",
+      "name": "mobile-day-sheet-dark",
+      "kind": "calendar-day-sheet",
+      "title": "Day-Sheet",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "query": "?view=calendar&overlay=day-sheet&date=2026-12-21&theme=dark",
+      "click": null,
+      "width": 390,
+      "height": 844,
+      "bytes": 46528,
+      "sha256": "41c89c7953343a66db52faab5643f079166619498325346c876ed88c0023287d"
+    },
+    {
+      "file": "png/mobile-day-sheet-light.png",
+      "name": "mobile-day-sheet-light",
+      "kind": "calendar-day-sheet",
+      "title": "Day-Sheet",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "query": "?view=calendar&overlay=day-sheet&date=2026-12-21&theme=light",
+      "click": null,
+      "width": 390,
+      "height": 844,
+      "bytes": 47239,
+      "sha256": "d3c1001a96ebfefe632249d922d82a894f307fd2a801bdea6ca752c5704e713b"
+    },
+    {
+      "file": "png/mobile-event-dialog-dark.png",
+      "name": "mobile-event-dialog-dark",
+      "kind": "calendar-event-dialog",
+      "title": "Termin-Dialog",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "query": "?view=calendar&overlay=event-dialog&date=2026-12-21&theme=dark",
+      "click": null,
+      "width": 390,
+      "height": 844,
+      "bytes": 41270,
+      "sha256": "fdb67271e8b0c85231887469c1b0cfdab3cc9105512349dd8cca9797feee3d35"
+    },
+    {
+      "file": "png/mobile-event-dialog-light.png",
+      "name": "mobile-event-dialog-light",
+      "kind": "calendar-event-dialog",
+      "title": "Termin-Dialog",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "query": "?view=calendar&overlay=event-dialog&date=2026-12-21&theme=light",
+      "click": null,
+      "width": 390,
+      "height": 844,
+      "bytes": 43683,
+      "sha256": "e43edbdef1ef095425250e327cc7b479032ddf8926e4bb12670c6f4af68c8be1"
+    },
+    {
+      "file": "png/mobile-nav-grid-dark.png",
+      "name": "mobile-nav-grid-dark",
+      "kind": "chat",
+      "title": "Chat mit Session",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "query": "?view=chat&overlay=nav&theme=dark",
+      "click": null,
+      "width": 390,
+      "height": 844,
+      "bytes": 51828,
+      "sha256": "3b87c8dd1d95272eb05edc7b381007c2c82b1d2346248fee1a1a9bf69de8392a"
+    },
+    {
+      "file": "png/mobile-nav-grid-light.png",
+      "name": "mobile-nav-grid-light",
+      "kind": "chat",
+      "title": "Chat mit Session",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "query": "?view=chat&overlay=nav&theme=light",
+      "click": null,
+      "width": 390,
+      "height": 844,
+      "bytes": 52027,
+      "sha256": "d4795ac1a195d9ff40236701084c1219f77973d69f1303bf7e5143a649464cf0"
+    },
+    {
+      "file": "png/mobile-sidebar-drawer-dark.png",
+      "name": "mobile-sidebar-drawer-dark",
+      "kind": "chat",
+      "title": "Chat mit Session",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "query": "?view=chat&overlay=drawer&theme=dark",
+      "click": null,
+      "width": 390,
+      "height": 844,
+      "bytes": 53097,
+      "sha256": "1540899807acfb872d3362723b353a47a95db17e3098f28527786d33841072f4"
+    },
+    {
+      "file": "png/mobile-sidebar-drawer-light.png",
+      "name": "mobile-sidebar-drawer-light",
+      "kind": "chat",
+      "title": "Chat mit Session",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "query": "?view=chat&overlay=drawer&theme=light",
+      "click": null,
+      "width": 390,
+      "height": 844,
+      "bytes": 53942,
+      "sha256": "53be6a67766e5ecfc8a2d8fd3ee6a134b0601b1c84426f218f58138b279b430d"
+    },
+    {
+      "file": "png/mobile-sidebar-drawer-files-dark.png",
+      "name": "mobile-sidebar-drawer-files-dark",
+      "kind": "chat",
+      "title": "Chat mit Session",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "query": "?view=chat&overlay=drawer&theme=dark",
+      "click": "[data-drawer-tab=\"files\"]",
+      "width": 390,
+      "height": 844,
+      "bytes": 21855,
+      "sha256": "bf7e954df89dc01e04c83dccc787b3a9be76b837e5668f9da6c207e89b5e816f"
+    },
+    {
+      "file": "png/mobile-scheduled-dark.png",
+      "name": "mobile-scheduled-dark",
+      "kind": "scheduled",
+      "title": "Geplante Aufgaben",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "query": "?view=scheduled&theme=dark",
+      "click": null,
+      "width": 390,
+      "height": 844,
+      "bytes": 66526,
+      "sha256": "e5337a412701a93847cffd0b54c3d2bed05d91c3eaa2b5dc1c7e4735baab370f"
+    },
+    {
+      "file": "png/mobile-scheduled-light.png",
+      "name": "mobile-scheduled-light",
+      "kind": "scheduled",
+      "title": "Geplante Aufgaben",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "query": "?view=scheduled&theme=light",
+      "click": null,
+      "width": 390,
+      "height": 844,
+      "bytes": 65000,
+      "sha256": "47e852443342ba2f21ed37190491f08f635762f473fc01eadb8f865a784fd6e4"
+    },
+    {
+      "file": "png/mobile-task-dialog-dark.png",
+      "name": "mobile-task-dialog-dark",
+      "kind": "scheduled-dialog",
+      "title": "Aufgabe bearbeiten/neu",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "query": "?view=scheduled&theme=dark",
+      "click": "#scheduled-new",
+      "width": 390,
+      "height": 844,
+      "bytes": 50036,
+      "sha256": "a00da37c9b51f6028df53c7e6339e4c6a8c7ccb70f71e1d517e11a6362f65ccf"
+    },
+    {
+      "file": "png/mobile-settings-models-dark.png",
+      "name": "mobile-settings-models-dark",
+      "kind": "settings-models",
+      "title": "Einstellungen — Models",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "query": "?view=chat&overlay=settings&tab=models&theme=dark",
+      "click": null,
+      "width": 390,
+      "height": 844,
+      "bytes": 61813,
+      "sha256": "af591055dd1ce6b074fe2a9e35a27c593f9ead29db0cee154ccf649b55c3fb44"
+    },
+    {
+      "file": "png/mobile-settings-models-light.png",
+      "name": "mobile-settings-models-light",
+      "kind": "settings-models",
+      "title": "Einstellungen — Models",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "query": "?view=chat&overlay=settings&tab=models&theme=light",
+      "click": null,
+      "width": 390,
+      "height": 844,
+      "bytes": 63294,
+      "sha256": "fec923773fb91df9ef2038a39488757718385abf86f427de0dcd72739b734fb8"
+    },
+    {
+      "file": "png/mobile-settings-themes-dark.png",
+      "name": "mobile-settings-themes-dark",
+      "kind": "settings-themes",
+      "title": "Einstellungen — Themes",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "query": "?view=chat&overlay=settings&tab=themes&theme=dark",
+      "click": null,
+      "width": 390,
+      "height": 844,
+      "bytes": 53688,
+      "sha256": "a9b6d4f415d3f88279fac2a17a4e55556ebc81c623f4a681b1159243ba63cd5f"
+    },
+    {
+      "file": "png/mobile-settings-themes-light.png",
+      "name": "mobile-settings-themes-light",
+      "kind": "settings-themes",
+      "title": "Einstellungen — Themes",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "query": "?view=chat&overlay=settings&tab=themes&theme=light",
+      "click": null,
+      "width": 390,
+      "height": 844,
+      "bytes": 55083,
+      "sha256": "5dcce3548f766b19936c63bedf37febea1c9927b617cc605e697a051fa71776a"
+    },
+    {
+      "file": "png/mobile-login-dark.png",
+      "name": "mobile-login-dark",
+      "kind": "login",
+      "title": "Login",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "query": "?view=login&theme=dark",
+      "click": null,
+      "width": 390,
+      "height": 844,
+      "bytes": 31813,
+      "sha256": "36b0ff355a2c5efb99df250825bb87d314654800c926485d242fc2acc62587b8"
+    },
+    {
+      "file": "png/mobile-login-light.png",
+      "name": "mobile-login-light",
+      "kind": "login",
+      "title": "Login",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "query": "?view=login&theme=light",
+      "click": null,
+      "width": 390,
+      "height": 844,
+      "bytes": 32317,
+      "sha256": "eed547c2206f5d528c71eee4ded276bb20a0794039be6c2993da5a5d19c2e116"
+    },
+    {
+      "file": "png/mobile-recover-dark.png",
+      "name": "mobile-recover-dark",
+      "kind": "recover",
+      "title": "Recover",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "query": "?view=recover&theme=dark",
+      "click": null,
+      "width": 390,
+      "height": 844,
+      "bytes": 50830,
+      "sha256": "23c42657022bdeb31353734313c2542ecacea3cf29e28ec6db8b5e1f0e521eae"
+    },
+    {
+      "file": "png/mobile-projects-light.png",
+      "name": "mobile-projects-light",
+      "kind": "projects",
+      "title": "Projekte",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "query": "?view=projects&theme=light",
+      "click": null,
+      "width": 390,
+      "height": 844,
+      "bytes": 48212,
+      "sha256": "8c68bf1695c996a84642c67604317905cfab2e4813d8bd86e08eef6245696ac9"
+    },
+    {
+      "file": "png/mobile-skills-dark.png",
+      "name": "mobile-skills-dark",
+      "kind": "skills",
+      "title": "Skills",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "query": "?view=skills&theme=dark",
+      "click": null,
+      "width": 390,
+      "height": 844,
+      "bytes": 43148,
+      "sha256": "b226fd2f535a1249a8f1d916c51124fb9f8b09ad3c8ece734be06f6013510caf"
+    },
+    {
+      "file": "png/mobile-newsletter-light.png",
+      "name": "mobile-newsletter-light",
+      "kind": "newsletter",
+      "title": "Newsletter",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "query": "?view=newsletter&theme=light",
+      "click": null,
+      "width": 390,
+      "height": 844,
+      "bytes": 23427,
+      "sha256": "336e694048de682d1a523789dc26d283feb6c7348db14de2c29b6e941614a43e"
+    },
+    {
+      "file": "png/mobile-stats-light.png",
+      "name": "mobile-stats-light",
+      "kind": "stats",
+      "title": "Statistik",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "light",
+      "query": "?view=stats&theme=light",
+      "click": null,
+      "width": 390,
+      "height": 844,
+      "bytes": 28344,
+      "sha256": "9fd5ee78c30bd196515985f1742cda4c7ecd00de3d1dcb0c0dce828d06ef4cbe"
+    },
+    {
+      "file": "png/mobile-image-lightbox-dark.png",
+      "name": "mobile-image-lightbox-dark",
+      "kind": "lightbox",
+      "title": "Bild-Lightbox",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "query": "?view=chat&session=long&overlay=lightbox&theme=dark",
+      "click": null,
+      "width": 390,
+      "height": 844,
+      "bytes": 14298,
+      "sha256": "4d7141d569fe437b8291b2e94d06f2f11497d91030a085fc7e6dbd582e833a38"
+    },
+    {
+      "file": "png/mobile-search-dark.png",
+      "name": "mobile-search-dark",
+      "kind": "search",
+      "title": "Schnellsuche",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "query": "?view=chat&overlay=search&theme=dark",
+      "click": null,
+      "width": 390,
+      "height": 844,
+      "bytes": 51289,
+      "sha256": "80bdf9a3c651c2f69900f06a0c0c3642a99d2efd448fd9b71b5aece1b6f06fe6"
+    },
+    {
+      "file": "png/mobile-model-popover-dark.png",
+      "name": "mobile-model-popover-dark",
+      "kind": "popover",
+      "title": "Popover",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "theme": "dark",
+      "query": "?view=chat&theme=dark",
+      "click": "#model-btn",
+      "width": 390,
+      "height": 844,
+      "bytes": 69163,
+      "sha256": "0a708f9b2fc753799226e400725621536c6d1c19eff192af06a8a555efc5f965"
+    }
+  ],
+  "files": [
+    {
+      "path": "index.html",
+      "bytes": 72831,
+      "sha256": "30cada171fcfe223da774f0eb987554fdae6b3781fc545a9d585fa5d6261aa39"
+    },
+    {
+      "path": "styles.css",
+      "bytes": 97035,
+      "sha256": "9b0a0ff9aa084ff933bd165bdf77bdf3babab99ba551ba871a188afdbfddc967"
+    },
+    {
+      "path": "app.js",
+      "bytes": 119176,
+      "sha256": "59d07bed7ba8f99389e1b73ba81a43cf45948c357ed121f5d27c61abcf5e7628"
+    },
+    {
+      "path": "fonts.css",
+      "bytes": 1709,
+      "sha256": "ff2d6e33ca3e4a752145394c3ca37a9105a15dd658882e7402998396685c5404"
+    },
+    {
+      "path": "render.mjs",
+      "bytes": 18710,
+      "sha256": "da919e96008251ac259c2a533706a49ad80032c0083001e083877e515bbd0e6c"
+    },
+    {
+      "path": "verify.mjs",
+      "bytes": 59928,
+      "sha256": "f2b10a641fec40a6d78eefc1434da296aaa8eb2ff83b49310277e964c9cf9398"
+    },
+    {
+      "path": "CONCEPT.md",
+      "bytes": 17108,
+      "sha256": "4678576fdfbaf2cde217c19d8f1377d686a9fdee93fef088d816340666b82489"
+    },
+    {
+      "path": "checks.json",
+      "bytes": 8740,
+      "sha256": "dc587ea0a31117c50de9b62584396cb582cfbbfbab2c95bc6d9bc585196fd868"
+    },
+    {
+      "path": "fonts/OFL-geist-mono.txt",
+      "bytes": 4384,
+      "sha256": "021caa749f89fecd7c2e40a50499de29e84d2bc19251659b47d499c2fbfffc17"
+    },
+    {
+      "path": "fonts/OFL-inter.txt",
+      "bytes": 4377,
+      "sha256": "5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57"
+    },
+    {
+      "path": "fonts/geist-mono-400.woff2",
+      "bytes": 23128,
+      "sha256": "684ad5b531f81d43c1e8c7038262d5db7cdc1f68006e04d6c7769efa8d33c8cc"
+    },
+    {
+      "path": "fonts/geist-mono-latin-ext.woff2",
+      "bytes": 14696,
+      "sha256": "1a189eb997c3e2ece68373e387afaec9e8617424186c4b1ab3cff7c54ba6223b"
+    },
+    {
+      "path": "fonts/inter-latin-ext.woff2",
+      "bytes": 133336,
+      "sha256": "5e6d4fe9d9f4bff8b2a2469d25ab19576bb85331e22c6ed51398e16f95d56a9c"
+    },
+    {
+      "path": "fonts/inter-variable.woff2",
+      "bytes": 72920,
+      "sha256": "2c295d99e26dcf357d4d01bcf270fd6924b600c9a13dd8c363ef114f4c6976fa"
+    }
+  ],
+  "checks": "checks.json",
+  "render": {
+    "screens": 79,
+    "pngCount": 79,
+    "durationMs": 51480,
+    "errors": []
+  },
+  "verification": {
+    "pass": true,
+    "date": "2026-12-21",
+    "command": "flock /tmp/omp-global-build.lock -c 'taskset -c 0,1 node docs/design/2026-12-full-reset/concepts/atelier-v2/verify.mjs'",
+    "checksFile": "checks.json",
+    "summary": {
+      "pass": true,
+      "date": "2026-12-21",
+      "durationMs": 55843,
+      "scanStates": 40,
+      "contrastSamples": 402,
+      "contrastViolations": 0,
+      "contrastIndeterminate": 0,
+      "overflowOffscreen": 0,
+      "overflowScroll": 0,
+      "touchViolations": 0,
+      "touchExemptMd5": 2,
+      "externalRequests": 0,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "imagesChecked": 2,
+      "focusStops": 42,
+      "focusFailures": 0,
+      "motionMaxSeconds": 0.00001,
+      "motionTests": 3,
+      "overlayCases": 13,
+      "overlayFailures": 0,
+      "smokeCases": 5,
+      "smokeFailures": 0,
+      "parityMatched": 143,
+      "parityExpected": 143,
+      "parityFailures": 0,
+      "geometryPass": true,
+      "staticScanPass": true,
+      "manifestPass": true
+    }
+  }
+}

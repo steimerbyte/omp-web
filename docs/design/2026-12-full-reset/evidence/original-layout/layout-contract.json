@@ -1,0 +1,927 @@
+{
+  "meta": {
+    "item": "#114",
+    "name": "original-layout-contract",
+    "purpose": "Maschinenlesbarer Vertrag des ORIGINAL-Layouts, der Buttons und des Kalenders von omp-web als Layout-Schloss fuer Atelier v2 und atelier-original-mosaik sowie als Parity-Referenz fuer QA.",
+    "date": "2026-12-21",
+    "repo": "omp-web-steimerbyte",
+    "sourceHead": "6c0e95c",
+    "locale": "de-DE",
+    "note": "Alle Masse in CSS-Pixeln bei deviceScaleFactor=1. Wo ein Label nicht aus Quelle/Screenshot belegt ist, steht null bzw. \"[screenshot]\"/\"[source]\" mit note.",
+    "sources": [
+      "docs/design/2026-12-full-reset/AUDIT.md",
+      "docs/design/2026-12-full-reset/evidence/ist/README.md",
+      "docs/design/2026-12-full-reset/evidence/ist/measurements.json",
+      "docs/design/2026-12-full-reset/evidence/ist/measurements-extra.json",
+      "docs/design/2026-12-full-reset/evidence/ist/manifest.json",
+      "docs/design/2026-12-full-reset/evidence/ist/setup-demo.py",
+      "docs/design/2026-12-full-reset/evidence/ist/screenshots/*.png (35 PNGs)",
+      "components/SettingsConfig.tsx (gezielter Grep, CORE_SECTIONS)",
+      "components/ChatInput.tsx, components/CalendarView.tsx, components/ScheduledTasksView.tsx (gezielter Grep)"
+    ]
+  },
+  "originalViewports": [
+    {
+      "id": "desktop",
+      "width": 1440,
+      "height": 900,
+      "deviceScaleFactor": 1,
+      "themes": ["dark", "light"],
+      "role": "primaerer Referenz-Viewport fuer Layout-Schloss und Parity",
+      "keyMeasures": "Rail 72, Sidebar 320, Topbar 48, Chat-Spalte 1048, History max-width 760, Dateipanel offen 575 (Chat dann 473)"
+    },
+    {
+      "id": "laptop",
+      "width": 1024,
+      "height": 768,
+      "deviceScaleFactor": 1,
+      "themes": ["dark"],
+      "role": "Engpass-Viewport fuer Topbar/Clipping (U2)",
+      "keyMeasures": "Topbar 632 breit bei scrollWidth 706"
+    },
+    {
+      "id": "mobile",
+      "width": 390,
+      "height": 844,
+      "deviceScaleFactor": 1,
+      "themes": ["dark", "light"],
+      "isMobile": true,
+      "hasTouch": true,
+      "role": "Mobil-Referenz fuer Topbar, Nav-Grid, Drawer, Day-Sheet, Settings-Vollbild",
+      "keyMeasures": "Topbar 44 hoch (scrollWidth 770), Nav-Grid 3x3, Drawer 327, Day-Sheet, Settings 371x802"
+    }
+  ],
+  "globalShell": {
+    "desktop": {
+      "rail": {
+        "position": "left, feste Spalte, volle Hoehe",
+        "width": 72,
+        "itemsTopOrdered": ["logo π", "Neu (+)", "Projekte", "Kalender", "Geplant", "Skills", "Newsletter"],
+        "itemsBottomOrdered": ["Statistik", "Einstellungen", "Seitenleiste"],
+        "itemHitArea": "64x56 px (laut Demo-Session-Text; Messung: Rail-Breite 72)",
+        "layoutLocked": true,
+        "source": "evidence/ist/AUDIT.md + Session-Fixture setup-demo.py"
+      },
+      "sidebar": {
+        "position": "links neben Main, unter keiner Topbar (eigene Spalte volle Hoehe)",
+        "width": 320,
+        "header": {
+          "chatView": "Projektkopf: Projektname + Chevron + '+'; darunter Pfad",
+          "nonChatViews": "Projektkopf zeigt 'Projekt auswaehlen …' + Pfad (U8: trotz aktivem Projekt)",
+          "layoutLocked": true,
+          "source": "evidence/ist/AUDIT.md + Screenshots calendar-month/scheduled/skills"
+        },
+        "blocksOrdered": [
+          {"id": "search", "content": "Suchfeld Placeholder 'Suchen' + Kbd 'Ctrl+K'"},
+          {"id": "bots", "header": "BOTS 2", "action": "+", "items": ["Recherche-Bot", "Release-Waechter"]},
+          {"id": "projects", "header": "// PROJEKTE // 1", "actions": ["Refresh", "+"], "items": ["Projektzeile 'omp-audit-project' (3, +, …) mit Sessions 'Langer Verlauf: Ueberlauf und Dick…', 'Kalender Dezember planen', 'Werkhalle: Navigation und Dichte …' (Zeit 21:24, Kebab)"]},
+          {"id": "fileExplorer", "header": "DATEI-EXPLORER", "count": 0, "collapse": true, "toolbar": ["Neu-Ordner", "Refresh", "Upload", "Collapse"], "breadcrumb": "tmp / omp-audit-project", "tree": ["docs", "src", "package.json", "README.md"]}
+        ],
+        "layoutLocked": true,
+        "source": "evidence/ist/screenshots/chat-session-dark-1440x900.png + measurements.json"
+      },
+      "topbars": {
+        "chatTopbar": {
+          "height": 48,
+          "position": "oben ueber der Chat-/Main-Spalte (x=392 bei 1440)",
+          "left": ["Titel der Session/View", "Pfad '/tmp/omp-audit-project'"],
+          "rightOrdered": [
+            {"label": "Theme-Umschalter", "ariaLabelObserved": "Dunkler Modus (zum Systemmodus kli…)", "width": 36, "height": 36},
+            {"label": "Sprache", "width": 36, "height": 36},
+            {"label": "Session-Werkzeuge", "width": 36, "height": 36},
+            {"label": "Telemetrie CPU/RAM/GPU", "observed": "CPU 47% 8c RAM 44% 31.3 GB GPU 48%", "width": 295, "height": 48},
+            {"label": "Token/Kosten/Kontext", "observed": "14k 2k 84k <$0.01 11% · 14k/128k", "width": 313, "height": 48},
+            {"label": "Panel-Toggle", "note": "rechts abschliessend; in measurements-extra nicht als Control indexiert"}
+          ],
+          "overflowBehavior": "overflowX:auto, scrollbarWidth:none (Ursache U1/U2)",
+          "layoutLocked": true,
+          "source": "measurements-extra.json (chat_1440x900.topbar.controls) + AUDIT.md"
+        },
+        "viewHeaderbar": {
+          "height": "48 (gleiche Topbar-Hoehe ueber dem Main)",
+          "note": "Kalender/Projekte/Geplant/Skills/Newsletter/Stats nutzen denselben Topbar-Slot; View-spezifische Aktionsleiste sitzt im Main-Header darunter bzw. darin (z. B. Kalender-Toolbar).",
+          "layoutLocked": true
+        },
+        "mobileTopbar": {
+          "height": 44,
+          "width": 390,
+          "leftOrdered": [
+            {"label": "Navigation oeffnen", "position": "x=0", "width": 44, "height": 44, "icon": "Grid-Menue (9 Punkte)"},
+            {"label": "Sidebar anzeigen", "position": "x=44", "width": 44, "height": 44}
+          ],
+          "center": ["Titel", "Pfad", "Telemetrie kompakt (CPU 60% RAM 44%)", "Kontext kompakt (11% · 14k/128k)"],
+          "rightOrdered": ["Theme", "Sprache", "Session-Werkzeuge", "Panel-Toggle"],
+          "measuredDefect": "scrollWidth 770 vs clientWidth 390; Theme/Sprache/Session-Werkzeuge/Kontext liegen offscreen (x=438–726) (U1)",
+          "layoutLocked": true,
+          "source": "measurements-extra.json (chat_390x844)"
+        }
+      },
+      "filePanel": {
+        "position": "rechte Spalte, oberhalb/ueber allem rechten Rand (y=36, h=864 bei 1440x900)",
+        "width": 575,
+        "openLayout": "Rail 72 + Sidebar 320 + Chat 473 + Dateipanel 575 = 1440",
+        "layoutLocked": true,
+        "source": "measurements-extra.json (explorer_open_1440)"
+      }
+    },
+    "mobile": {
+      "mobileTopbar": {
+        "height": 44,
+        "structure": "Links Grid-Menue (Navigation oeffnen) + Sidebar-Toggle; Mitte Titel/Pfad + kompakte Telemetrie + Kontext; rechts Theme, Sprache, Panel-Toggle (Session-Werkzeuge im Ist offscreen, U1)",
+        "layoutLocked": true,
+        "source": "measurements-extra.json + Screenshots *-390x844.png"
+      },
+      "mobileNavGrid": {
+        "trigger": "Topbar-Button 'Navigation oeffnen' (Grid-Icon, 9 Punkte)",
+        "size": "3 Spalten x 3 Zeilen (9 Kacheln)",
+        "itemsOrdered": ["CHAT", "PROJEKTE", "KALENDER", "GEPLANT", "SKILLS", "NEWSLETTER", "STATS", "EINSTELLUNGEN", "+ NEU"],
+        "labelSizePx": 9,
+        "defect": "'NEWSLETTER' laeuft am Kachelrand ueber; kein Scrim ueber dem Chat",
+        "layoutLocked": true,
+        "source": "evidence/ist/screenshots/mobile-nav-grid-open-dark-390x844.png + AUDIT.md"
+      },
+      "sidebarDrawer": {
+        "trigger": "Topbar-Button 'Sidebar anzeigen'",
+        "width": 327,
+        "tabs": ["CHATS", "DATEIEN"],
+        "contentOrder": ["Header", "Suche", "Bots", "Projekte", "Sessions"],
+        "hitArea": "44 px",
+        "layoutLocked": true,
+        "source": "evidence/ist/screenshots/sidebar-drawer-open-dark-390x844.png + AUDIT.md"
+      }
+    }
+  },
+  "screens": {
+    "chat-session": {
+      "id": "chat-session",
+      "routeOrTrigger": "/?session=… (Session aktiv, z. B. 'Werkhalle: Navigation und Dichte pruefen')",
+      "referenceScreenshots": [
+        "screenshots/chat-session-dark-1440x900.png",
+        "screenshots/chat-session-light-1440x900.png",
+        "screenshots/chat-session-dark-1024x768.png",
+        "screenshots/chat-session-dark-390x844.png",
+        "screenshots/chat-session-light-390x844.png",
+        "screenshots/chat-overfull-dark-1440x900.png",
+        "screenshots/chat-overfull-dark-390x844.png",
+        "screenshots/chat-overfull-scrolled-dark-390x844.png"
+      ],
+      "layout": {
+        "shell": "Rail 72 + Sidebar 320 + Chat-Spalte 1048 (1440)",
+        "topbar": {"height": 48, "x": 392, "w": 1048, "rightOrdered": ["Theme", "Sprache", "Session-Werkzeuge", "Telemetrie CPU/RAM/GPU", "Token/Kosten/Kontext", "Panel-Toggle"]},
+        "chatColumn": {"x": 392, "y": 48, "w": 1048, "h": 852},
+        "chatScroll": {"x": 392, "y": 48, "w": 1048, "h": 718},
+        "chatHistory": {"x": 531, "y": 62, "w": 760, "h": 703, "note": "max-width 760, zentriert in der Chat-Spalte (140 px Gutter je Seite bei 1440)"},
+        "mobile": {"topbarH": 44, "chatColumn": {"x": 0, "y": 44, "w": 390, "h": 800}, "chatScroll": {"h": 604}, "chatHistory": {"x": 16, "w": 358}},
+        "layoutLocked": true
+      },
+      "controls": [
+        {"label": "Theme-Umschalter", "position": "Topbar rechts, 1.", "function": "Theme dunkel/hell/System wechseln", "layoutLocked": true, "source": "measurements-extra.json topbar.controls[0]"},
+        {"label": "Sprache", "position": "Topbar rechts, 2.", "function": "Locale wechseln", "layoutLocked": true, "source": "measurements-extra.json topbar.controls[1]"},
+        {"label": "Session-Werkzeuge", "position": "Topbar rechts, 3.", "function": "Session-Werkzeuge/Menue oeffnen", "layoutLocked": true, "source": "measurements-extra.json topbar.controls[2]"},
+        {"label": "Telemetrie CPU/RAM/GPU", "position": "Topbar rechts, 4.", "function": "Live-Systemwerte anzeigen (nicht klickbar)", "layoutLocked": true, "source": "measurements-extra.json topbar.controls[3]"},
+        {"label": "Token/Kosten/Kontext", "position": "Topbar rechts, 5.", "function": "Session-Kosten/Token/Kontext kompakt anzeigen", "layoutLocked": true, "source": "measurements-extra.json topbar.controls[4]"},
+        {"label": "Panel-Toggle", "position": "Topbar rechts, 6. (letzter)", "function": "Datei-Panel rechts ein-/ausklappen", "layoutLocked": true, "source": "evidence/ist/AUDIT.md"},
+        {"label": "// USER // + Zeit", "position": "Transkript oben, User-Turn", "function": "User-Nachricht labeln; Bubble rechtsbuendig", "layoutLocked": true, "source": "Screenshot chat-session-dark-1440x900.png"},
+        {"label": "PROZESSDETAILS · 1 NACHRICHT · 1 TOOL-AUFRUF", "position": "Transkript, zwischen User und Antwort", "function": "Prozessdetails ein-/ausklappen", "layoutLocked": true, "source": "Screenshot chat-session-dark-1440x900.png"},
+        {"label": "ANTWORT + Zeit", "position": "Transkript, Antwortkopf", "function": "Antwort-Block labeln", "layoutLocked": true, "source": "Screenshot chat-session-dark-1440x900.png"},
+        {"label": "// AGENT // DEMO PRO", "position": "Transkript, Agent-Kopf", "function": "Agent/Modell labeln", "layoutLocked": true, "source": "Screenshot chat-session-dark-1440x900.png"},
+        {"label": "2.975 in · 420 out · 18.000 cache R · $0.0018", "position": "Transkript, Meta unter Antwort", "function": "Token-/Kosten-Meta anzeigen", "layoutLocked": true, "source": "Screenshot chat-session-dark-1440x900.png"},
+        {"label": "KOPIEREN", "position": "Aktionen unter Antwort, 1.", "function": "Antwort kopieren", "layoutLocked": true, "source": "measurements-extra.json bottomButtons[0]"},
+        {"label": "AB HIER BEARBEITEN", "position": "Aktionen unter Antwort, 2.", "function": "Antwort ab hier bearbeiten/verzweigen", "layoutLocked": true, "source": "measurements-extra.json bottomButtons[1]"},
+        {"label": "NEUE SESSION", "position": "Aktionen unter Antwort, 3.", "function": "Neue Session starten", "layoutLocked": true, "source": "measurements-extra.json bottomButtons[2]"},
+        {"label": "ZUSAMMENFASSEN", "position": "Quick-Phrases unter Antwort, 1.", "function": "Quick-Phrase einfuegen", "layoutLocked": true, "source": "setup-demo.py + Screenshot"},
+        {"label": "TESTS PRUEFEN", "position": "Quick-Phrases, 2.", "function": "Quick-Phrase einfuegen", "layoutLocked": true, "source": "setup-demo.py + Screenshot"},
+        {"label": "REVIEW", "position": "Quick-Phrases, 3.", "function": "Quick-Phrase einfuegen", "layoutLocked": true, "source": "setup-demo.py + Screenshot"},
+        {"label": "NAECHSTER SCHRITT", "position": "Quick-Phrases, 4.", "function": "Quick-Phrase einfuegen", "layoutLocked": true, "source": "setup-demo.py + Screenshot"},
+        {"label": "Nachricht … Mit / fuer Befehle, mit @ fuer Dateien", "position": "Composer-Textarea, zentral", "function": "Nachricht eingeben (Placeholder; exakter Wortlaut aus ChatInput.tsx/i18n)", "layoutLocked": true, "source": "evidence/ist/AUDIT.md + ChatInput.tsx"},
+        {"label": "Senden", "position": "Composer rechts unten", "function": "Nachricht senden", "layoutLocked": true, "source": "evidence/ist/AUDIT.md"},
+        {"label": "Bild anhaengen", "position": "Composer-Footer links, 1.", "function": "Bild anhaengen", "layoutLocked": true, "source": "measurements-extra.json bottomButtons[3]"},
+        {"label": "Datei anhaengen", "position": "Composer-Footer links, 2.", "function": "Datei anhaengen", "layoutLocked": true, "source": "measurements-extra.json bottomButtons[4]"},
+        {"label": "DEMO PRO", "position": "Composer-Footer links, 3.", "function": "Modell waehlen", "layoutLocked": true, "source": "measurements-extra.json bottomButtons[5]"},
+        {"label": "HIGH", "position": "Composer-Footer rechts, 1.", "function": "Thinking-Level waehlen (in Session HIGH; im Empty AUTO)", "layoutLocked": true, "source": "measurements-extra.json bottomButtons[6]"},
+        {"label": "DEFAULT", "position": "Composer-Footer rechts, 2.", "function": "Rollen-Selector", "layoutLocked": true, "source": "measurements-extra.json bottomButtons[7]"},
+        {"label": "KOMPRIMIEREN", "position": "Composer-Footer rechts, 3.", "function": "Kontext komprimieren", "layoutLocked": true, "source": "measurements-extra.json bottomButtons[8]"},
+        {"label": "Signalton bei Abschluss", "position": "Composer-Footer rechts, 4. (Icon 28x28)", "function": "Abschluss-Signalton umschalten (title/aria-label)", "layoutLocked": true, "source": "measurements-extra.json bottomButtons[9] + ChatInput.tsx"},
+        {"label": "KONTEXT", "position": "Composer-Footer rechts, 5.", "function": "Kontext-Meter '14K / 128K · 11%' (Label + Wert)", "layoutLocked": true, "source": "evidence/ist/AUDIT.md"}
+      ],
+      "invariants": [
+        "Rail 72 px links, Sidebar 320 px, Topbar 48 px; History-Spalte max-width 760 px zentriert.",
+        "Topbar-Reihenfolge rechts bleibt Theme, Sprache, Session-Werkzeuge, Telemetrie, Token/Kosten/Kontext, Panel-Toggle.",
+        "Composer-Footer-Reihenfolge bleibt links Bild, Datei, Modell; rechts Thinking-Level, Rolle, Komprimieren, Signalton, Kontext-Meter.",
+        "Aktionen unter Antwort in Reihenfolge KOPIEREN, AB HIER BEARBEITEN, NEUE SESSION; Quick-Phrases in Reihenfolge ZUSAMMENFASSEN, TESTS PRUEFEN, REVIEW, NAECHSTER SCHRITT.",
+        "User-Turn rechtsbuendig, Agent-Turn linksbuendig innerhalb der 760-px-Spalte."
+      ]
+    },
+    "chat-empty": {
+      "id": "chat-empty",
+      "routeOrTrigger": "/?cwd=/tmp/omp-audit-project (neue Session ohne Nachricht)",
+      "referenceScreenshots": [
+        "screenshots/chat-empty-dark-1440x900.png",
+        "screenshots/chat-empty-light-1440x900.png",
+        "screenshots/chat-empty-dark-390x844.png"
+      ],
+      "layout": {
+        "shell": "Rail 72 + Sidebar 320 (aktives Projekt sichtbar) + Chat-Spalte 1048",
+        "topbar": "48 px, gleiche Reihenfolge wie chat-session",
+        "emptyState": "Eyebrow '// NEW SESSION //' + Versionszeile 'web v0.31.0 · omp v18.14.0'; Karte 'π omp'; Quick-Phrases; Composer mittig-oben statt unten; Sidebar zeigt aktives Projekt",
+        "mobile": "volle Breite, History 358 px, Composer 2-zeilig + Senden + Toolbar (Anhang, Datei, Modell, Sliders)",
+        "layoutLocked": true
+      },
+      "controls": [
+        {"label": "// NEW SESSION //", "position": "Empty-State oben", "function": "Neue Session labeln (nicht klickbar)", "layoutLocked": true, "source": "Screenshot chat-empty-dark-1440x900.png"},
+        {"label": "web v0.31.0 · omp v18.14.0", "position": "unter // NEW SESSION //", "function": "Versionsinfo (nicht klickbar)", "layoutLocked": true, "source": "Screenshot chat-empty-dark-1440x900.png"},
+        {"label": "π omp", "position": "Karte im Empty-State", "function": "Brand/Agent-Karte (nicht klickbar)", "layoutLocked": true, "source": "Screenshot chat-empty-dark-1440x900.png"},
+        {"label": "ZUSAMMENFASSEN", "position": "Quick-Phrases unter Karte, 1.", "function": "Quick-Phrase einfuegen", "layoutLocked": true, "source": "setup-demo.py"},
+        {"label": "TESTS PRUEFEN", "position": "Quick-Phrases, 2.", "function": "Quick-Phrase einfuegen", "layoutLocked": true, "source": "setup-demo.py"},
+        {"label": "REVIEW", "position": "Quick-Phrases, 3.", "function": "Quick-Phrase einfuegen", "layoutLocked": true, "source": "setup-demo.py"},
+        {"label": "NAECHSTER SCHRITT", "position": "Quick-Phrases, 4.", "function": "Quick-Phrase einfuegen", "layoutLocked": true, "source": "setup-demo.py"},
+        {"label": "Nachricht … Mit / fuer Befehle, mit @ fuer Dateien", "position": "Composer-Textarea mittig-oben", "function": "Nachricht eingeben", "layoutLocked": true, "source": "ChatInput.tsx + AUDIT.md"},
+        {"label": "Senden", "position": "Composer rechts", "function": "Nachricht senden", "layoutLocked": true, "source": "AUDIT.md"},
+        {"label": "Bild anhaengen", "position": "Composer-Toolbar, 1.", "function": "Bild anhaengen", "layoutLocked": true, "source": "ChatInput.tsx"},
+        {"label": "Datei anhaengen", "position": "Composer-Toolbar, 2.", "function": "Datei anhaengen", "layoutLocked": true, "source": "ChatInput.tsx"},
+        {"label": "DEMO PRO", "position": "Composer-Toolbar, 3.", "function": "Modell waehlen", "layoutLocked": true, "source": "Screenshot chat-empty-dark-1440x900.png"},
+        {"label": "AUTO", "position": "Composer-Footer rechts, Thinking-Level", "function": "Thinking-Level waehlen (Empty: AUTO)", "layoutLocked": true, "source": "evidence/ist/AUDIT.md"},
+        {"label": "DEFAULT", "position": "Composer-Footer rechts, Rolle", "function": "Rollen-Selector", "layoutLocked": true, "source": "Screenshot chat-empty-dark-1440x900.png"},
+        {"label": "KOMPRIMIEREN", "position": "Composer-Footer rechts", "function": "Kontext komprimieren", "layoutLocked": true, "source": "Screenshot chat-empty-dark-1440x900.png"},
+        {"label": "KONTEXT", "position": "Composer-Footer rechts", "function": "Kontext-Meter '14K / 128K · 11%'", "layoutLocked": true, "source": "Screenshot chat-empty-dark-1440x900.png"}
+      ],
+      "invariants": [
+        "Empty-State zeigt // NEW SESSION //, Versionszeile, Karte 'π omp', Quick-Phrases und Composer mittig-oben.",
+        "Sidebar zeigt in der leeren Chat-Session das aktive Projekt (im Gegensatz zu Nicht-Chat-Views, U8).",
+        "Mobile Composer bleibt 2-zeilig mit Senden und Toolbar (Anhang, Datei, Modell, Sliders)."
+      ]
+    },
+    "explorer-file-open": {
+      "id": "explorer-file-open",
+      "routeOrTrigger": "Chat-Session + Klick auf 'README.md' im Datei-Explorer der Sidebar (Panel offen)",
+      "referenceScreenshots": [
+        "screenshots/explorer-file-open-dark-1440x900.png"
+      ],
+      "layout": {
+        "rail": 72,
+        "sidebar": 320,
+        "chatColumn": {"x": 392, "y": 48, "w": 473, "h": 852},
+        "filePanel": {"x": 866, "y": 36, "w": 575, "h": 864},
+        "composerWrap": {"x": 408, "y": 766, "w": 441, "h": 126, "scrollWidth": 476, "defect": "Overflow 35 px; Modell 'DEMO PRO' und 'HIGH' ueberlappen, 'DEFAULT' ueberlappt (U3)"},
+        "panelStructure": "Tab-Leiste (Tab 'README.md' + Close) / Kopf (Dateiname, Badge 'MARKDOWN · 4 LINES · 51 B', Source/Preview/Edit, Download/Close) / Inhalt",
+        "layoutLocked": true
+      },
+      "controls": [
+        {"label": "README.md", "position": "Dateipanel Tab-Leiste, Tab", "function": "Datei-Tab aktivieren", "layoutLocked": true, "source": "Screenshot explorer-file-open-dark-1440x900.png"},
+        {"label": "Close (Tab)", "position": "Tab 'README.md', rechts daneben", "function": "Datei-Tab schliessen", "layoutLocked": true, "source": "Screenshot explorer-file-open-dark-1440x900.png"},
+        {"label": "Source", "position": "Panel-Kopf, Ansichts-Segmented 1.", "function": "Quelltext anzeigen", "layoutLocked": true, "source": "Screenshot explorer-file-open-dark-1440x900.png"},
+        {"label": "Preview", "position": "Panel-Kopf, Ansichts-Segmented 2.", "function": "Vorschau anzeigen (aktiv)", "layoutLocked": true, "source": "Screenshot explorer-file-open-dark-1440x900.png"},
+        {"label": "Edit", "position": "Panel-Kopf, Ansichts-Segmented 3.", "function": "Datei bearbeiten", "layoutLocked": true, "source": "Screenshot explorer-file-open-dark-1440x900.png"},
+        {"label": "Download", "position": "Panel-Kopf rechts, 1.", "function": "Datei herunterladen", "layoutLocked": true, "source": "Screenshot explorer-file-open-dark-1440x900.png"},
+        {"label": "Close", "position": "Panel-Kopf rechts, 2.", "function": "Dateipanel schliessen", "layoutLocked": true, "source": "Screenshot explorer-file-open-dark-1440x900.png"},
+        {"label": "KOPIEREN", "position": "Chat-Aktionen unter Antwort, 1.", "function": "Antwort kopieren", "layoutLocked": true, "source": "measurements-extra.json bottomButtons[0]"},
+        {"label": "AB HIER BEARBEITEN", "position": "Chat-Aktionen, 2.", "function": "Antwort ab hier bearbeiten", "layoutLocked": true, "source": "measurements-extra.json bottomButtons[1]"},
+        {"label": "NEUE SESSION", "position": "Chat-Aktionen, 3.", "function": "Neue Session starten", "layoutLocked": true, "source": "measurements-extra.json bottomButtons[2]"},
+        {"label": "Bild anhaengen", "position": "Composer-Footer links, 1. (40x40)", "function": "Bild anhaengen", "layoutLocked": true, "source": "measurements-extra.json bottomButtons[3]"},
+        {"label": "Datei anhaengen", "position": "Composer-Footer links, 2. (40x40)", "function": "Datei anhaengen", "layoutLocked": true, "source": "measurements-extra.json bottomButtons[4]"},
+        {"label": "DEMO PRO", "position": "Composer-Footer links, 3.", "function": "Modell waehlen", "layoutLocked": true, "source": "measurements-extra.json bottomButtons[5]"},
+        {"label": "HIGH", "position": "Composer-Footer rechts, 1.", "function": "Thinking-Level waehlen", "layoutLocked": true, "source": "measurements-extra.json bottomButtons[6]"},
+        {"label": "DEFAULT", "position": "Composer-Footer rechts, 2.", "function": "Rollen-Selector", "layoutLocked": true, "source": "measurements-extra.json bottomButtons[7]"},
+        {"label": "KOMPRIMIEREN", "position": "Composer-Footer rechts, 3.", "function": "Kontext komprimieren", "layoutLocked": true, "source": "measurements-extra.json bottomButtons[8]"},
+        {"label": "Signalton bei Abschluss", "position": "Composer-Footer rechts, 4.", "function": "Abschluss-Signalton umschalten", "layoutLocked": true, "source": "measurements-extra.json bottomButtons[9]"},
+        {"label": "Senden", "position": "Composer rechts", "function": "Nachricht senden", "layoutLocked": true, "source": "ChatInput.tsx"}
+      ],
+      "invariants": [
+        "Drei-Spalten-Layout bleibt: Rail 72 + Sidebar 320 + Chat ~473 + Dateipanel ~575.",
+        "Dateipanel bleibt rechts; Tab-Leiste, Kopf (Name, Badge, Source/Preview/Edit, Download/Close), Inhalt in dieser Reihenfolge.",
+        "Composer-Footer-Reihenfolge bleibt unveraendert; nur Umbruch bei ~473 px ist minimale Abweichung (U3)."
+      ]
+    },
+    "calendar-month": {
+      "id": "calendar-month",
+      "routeOrTrigger": "/?view=calendar (Ansicht MONAT)",
+      "referenceScreenshots": [
+        "screenshots/calendar-month-dark-1440x900.png",
+        "screenshots/calendar-month-light-1440x900.png",
+        "screenshots/calendar-month-dark-390x844.png"
+      ],
+      "layout": {
+        "shell": "Rail 72 + Sidebar 320 (Kopf 'Projekt auswaehlen …', U8) + Main mit Kalender",
+        "toolbarLeftOrdered": ["‹ (vorher)", "Heute", "› (naechster)", "Monatstitel 'Dezember 2026'", "KW 52", "· 21 Termine"],
+        "toolbarRightOrdered": ["MONAT", "WOCHE", "TAG", "ICS IMPORTIEREN", "ERINNERUNGEN ERLAUBEN", "+ NEUER TERMIN"],
+        "monthGrid": "7 Spalten Mo–So x 6 Wochen; Tageszahlen; Event-Chips (gekuerzt/ellipsiert); Heute-Zelle 21.12. markiert; '+' pro Zelle",
+        "mobile": "Monatsraster 7 Spalten bei 390 px => ~55,7 px Spaltenbreite; Chips auf 4–8 Zeichen gekuerzt; Day-Sheet als Tagesdrilldown",
+        "layoutLocked": true
+      },
+      "controls": [
+        {"label": "‹", "position": "Toolbar links, 1.", "function": "Vorheriger Monat", "layoutLocked": true, "source": "AUDIT.md + Screenshot"},
+        {"label": "Heute", "position": "Toolbar links, 2.", "function": "Zu heute springen", "layoutLocked": true, "source": "AUDIT.md + Screenshot"},
+        {"label": "›", "position": "Toolbar links, 3.", "function": "Naechster Monat", "layoutLocked": true, "source": "AUDIT.md + Screenshot"},
+        {"label": "Dezember 2026", "position": "Toolbar links, 4. (Monatstitel)", "function": "Anzeige (nicht klickbar)", "layoutLocked": true, "source": "Screenshot calendar-month-dark-1440x900.png"},
+        {"label": "KW 52", "position": "Toolbar, neben Monatstitel", "function": "Kalenderwoche anzeigen", "layoutLocked": true, "source": "Screenshot calendar-month-dark-1440x900.png"},
+        {"label": "· 21 Termine", "position": "Toolbar, neben KW", "function": "Terminanzahl anzeigen", "layoutLocked": true, "source": "Screenshot calendar-month-dark-1440x900.png"},
+        {"label": "MONAT", "position": "Toolbar rechts, 1. (Segmented)", "function": "Monatsansicht aktivieren (aktiv)", "layoutLocked": true, "source": "AUDIT.md + Screenshot"},
+        {"label": "WOCHE", "position": "Toolbar rechts, 2. (Segmented)", "function": "Wochenansicht aktivieren", "layoutLocked": true, "source": "AUDIT.md + Screenshot"},
+        {"label": "TAG", "position": "Toolbar rechts, 3. (Segmented)", "function": "Tagesansicht aktivieren", "layoutLocked": true, "source": "AUDIT.md + Screenshot"},
+        {"label": "ICS IMPORTIEREN", "position": "Toolbar rechts, 4.", "function": "ICS-Datei importieren", "layoutLocked": true, "source": "AUDIT.md + Screenshot"},
+        {"label": "ERINNERUNGEN ERLAUBEN", "position": "Toolbar rechts, 5.", "function": "Browser-Erinnerungen erlauben (title: t('calendar.reminders.hint'))", "layoutLocked": true, "source": "CalendarView.tsx:719 + Screenshot"},
+        {"label": "+ NEUER TERMIN", "position": "Toolbar rechts, 6. (letzter)", "function": "Event-Dialog 'Neuer Termin' oeffnen", "layoutLocked": true, "source": "AUDIT.md + Screenshot"},
+        {"label": "+ (pro Tag)", "position": "in jeder Tageszelle", "function": "Neuen Termin fuer diesen Tag anlegen (aria-label Datum + Tag)", "layoutLocked": true, "source": "CalendarView.tsx:1368 + Screenshot"},
+        {"label": "Event-Chip", "position": "Tageszelle, unter Tageszahl", "function": "Termin oeffnen; bei Ueberlauf '+N' (title t('calendar.more'))", "layoutLocked": true, "source": "CalendarView.tsx:1442 + Screenshot"}
+      ],
+      "invariants": [
+        "Monatsraster bleibt 7 Spalten Mo–So x 6 Wochen mit Tageszahlen und '+' pro Zelle.",
+        "Toolbar bleibt links ‹ / Heute / › / Monatstitel / KW / Terminanzahl und rechts MONAT|WOCHE|TAG / ICS IMPORTIEREN / ERINNERUNGEN ERLAUBEN / + NEUER TERMIN.",
+        "Heute-Zelle (21.12.2026) bleibt markiert; Termin-Chips bleiben in der Zelle, Kuerzung nur visuell.",
+        "Mobil bleibt Day-Sheet der Tagesdrilldown (keine Abkehr vom 7-Spalten-Raster)."
+      ]
+    },
+    "calendar-week": {
+      "id": "calendar-week",
+      "routeOrTrigger": "/?view=calendar + Klick 'WOCHE'",
+      "referenceScreenshots": [
+        "screenshots/calendar-week-dark-1440x900.png"
+      ],
+      "layout": {
+        "toolbar": "identisch zu calendar-month (MONAT|WOCHE|TAG; WOCHE aktiv)",
+        "weekTitle": {"text": "KW 52 · 21.12.2026 – 27.12.2026", "x": 546, "y": 62, "w": 224, "h": 23, "scrollWidth": 279, "overflow": "hidden", "defect": "Titel auf 224 px beschnitten (U6)"},
+        "dayHeads": {"count": 7, "x": [448, 590, 731, 873, 1015, 1157, 1298], "y": 115, "w": 142, "h": 48},
+        "allDayRow": "Ganztags-Zeile unter den Wochenkoepfen",
+        "hourGrid": "Stundenraster 00–23; Heute-Spalte markiert",
+        "fifteenMinEvent": {"title": "Adventskalender Tuerchen 21 · 08:00–08:15", "x": 450, "y": 548, "w": 137, "h": 12, "fontSize": "11px", "defect": "15-Minuten-Event nur 12 px hoch (U6)"},
+        "layoutLocked": true
+      },
+      "controls": [
+        {"label": "‹", "position": "Toolbar links, 1.", "function": "Vorherige Woche", "layoutLocked": true, "source": "AUDIT.md + Screenshot"},
+        {"label": "Heute", "position": "Toolbar links, 2.", "function": "Zu heute springen", "layoutLocked": true, "source": "AUDIT.md + Screenshot"},
+        {"label": "›", "position": "Toolbar links, 3.", "function": "Naechste Woche", "layoutLocked": true, "source": "AUDIT.md + Screenshot"},
+        {"label": "Dezember 2026", "position": "Toolbar, Monatstitel", "function": "Anzeige", "layoutLocked": true, "source": "AUDIT.md"},
+        {"label": "KW 52", "position": "Toolbar", "function": "Kalenderwoche anzeigen", "layoutLocked": true, "source": "AUDIT.md"},
+        {"label": "· 21 Termine", "position": "Toolbar", "function": "Terminanzahl anzeigen", "layoutLocked": true, "source": "AUDIT.md"},
+        {"label": "MONAT", "position": "Toolbar rechts, 1.", "function": "Monatsansicht aktivieren", "layoutLocked": true, "source": "AUDIT.md"},
+        {"label": "WOCHE", "position": "Toolbar rechts, 2.", "function": "Wochenansicht aktivieren (aktiv)", "layoutLocked": true, "source": "AUDIT.md"},
+        {"label": "TAG", "position": "Toolbar rechts, 3.", "function": "Tagesansicht aktivieren", "layoutLocked": true, "source": "AUDIT.md"},
+        {"label": "ICS IMPORTIEREN", "position": "Toolbar rechts, 4.", "function": "ICS-Datei importieren", "layoutLocked": true, "source": "AUDIT.md"},
+        {"label": "ERINNERUNGEN ERLAUBEN", "position": "Toolbar rechts, 5.", "function": "Browser-Erinnerungen erlauben", "layoutLocked": true, "source": "AUDIT.md"},
+        {"label": "+ NEUER TERMIN", "position": "Toolbar rechts, 6.", "function": "Event-Dialog oeffnen", "layoutLocked": true, "source": "AUDIT.md"},
+        {"label": "Event-Block", "position": "Stundenraster, Spalte des Tages, Hoehe proportional zur Dauer", "function": "Termin oeffnen (title 'Titel · HH:MM–HH:MM')", "layoutLocked": true, "source": "CalendarView.tsx:1823 + measurements-extra.json"},
+        {"label": "Wochenkopf", "position": "unter Toolbar, links", "function": "Wochenzeitraum anzeigen", "layoutLocked": true, "source": "measurements-extra.json calendar_week_1440.title"}
+      ],
+      "invariants": [
+        "Wochenkopf-Reihenfolge: KW + Zeitraum; 7 Tagesspalten mit je 142 px Breite bei 1440.",
+        "Ganztags-Zeile bleibt unter den Tagesspalten, Stundenraster 00–23 darunter; Heute-Spalte markiert.",
+        "Event-Bloecke bleiben proportional zur Dauer in ihrer Tagesspalte; Mindesthoehe ist minimale Abweichung (U6)."
+      ]
+    },
+    "calendar-day": {
+      "id": "calendar-day",
+      "routeOrTrigger": "/?view=calendar + Klick 'TAG' (oder Tageszelle/Drilldown)",
+      "referenceScreenshots": [],
+      "notes": "Kein eigenes Desktop-Screenshot vorhanden; Ansicht ist ueber Segmented-Schalter TAG und den Tageskopf/Day-Sheet belegt.",
+      "layout": {
+        "toolbar": "identisch zu calendar-month/week (MONAT|WOCHE|TAG; TAG aktiv)",
+        "dayView": "Einzelner Tag mit Ganztags-Bereich und Stundenraster 00–23; Tageskopf mit Datum",
+        "layoutLocked": true
+      },
+      "controls": [
+        {"label": "‹", "position": "Toolbar links, 1.", "function": "Vorheriger Tag", "layoutLocked": true, "source": "AUDIT.md"},
+        {"label": "Heute", "position": "Toolbar links, 2.", "function": "Zu heute springen", "layoutLocked": true, "source": "AUDIT.md"},
+        {"label": "›", "position": "Toolbar links, 3.", "function": "Naechster Tag", "layoutLocked": true, "source": "AUDIT.md"},
+        {"label": "Dezember 2026", "position": "Toolbar, Monatstitel", "function": "Anzeige", "layoutLocked": true, "source": "AUDIT.md"},
+        {"label": "KW 52", "position": "Toolbar", "function": "Kalenderwoche anzeigen", "layoutLocked": true, "source": "AUDIT.md"},
+        {"label": "· 21 Termine", "position": "Toolbar", "function": "Terminanzahl anzeigen", "layoutLocked": true, "source": "AUDIT.md"},
+        {"label": "MONAT", "position": "Toolbar rechts, 1.", "function": "Monatsansicht aktivieren", "layoutLocked": true, "source": "AUDIT.md"},
+        {"label": "WOCHE", "position": "Toolbar rechts, 2.", "function": "Wochenansicht aktivieren", "layoutLocked": true, "source": "AUDIT.md"},
+        {"label": "TAG", "position": "Toolbar rechts, 3.", "function": "Tagesansicht aktivieren (aktiv)", "layoutLocked": true, "source": "AUDIT.md"},
+        {"label": "ICS IMPORTIEREN", "position": "Toolbar rechts, 4.", "function": "ICS-Datei importieren", "layoutLocked": true, "source": "AUDIT.md"},
+        {"label": "ERINNERUNGEN ERLAUBEN", "position": "Toolbar rechts, 5.", "function": "Browser-Erinnerungen erlauben", "layoutLocked": true, "source": "AUDIT.md"},
+        {"label": "+ NEUER TERMIN", "position": "Toolbar rechts, 6.", "function": "Event-Dialog oeffnen", "layoutLocked": true, "source": "AUDIT.md"},
+        {"label": "Event-Block", "position": "Ganztags-Zeile bzw. Stundenraster", "function": "Termin oeffnen", "layoutLocked": true, "source": "CalendarView.tsx"}
+      ],
+      "invariants": [
+        "Tagesansicht behaelt Toolbar und Segmented-Reihenfolge MONAT|WOCHE|TAG.",
+        "Ganztags-Termine stehen im Ganztags-Bereich, zeitgesteuerte im Stundenraster 00–23.",
+        "Mobil oeffnet Tagesklick das Day-Sheet (calendar-day-sheet)."
+      ]
+    },
+    "calendar-day-sheet": {
+      "id": "calendar-day-sheet",
+      "routeOrTrigger": "Mobil (390x844): Tageszelle im Monat antippen",
+      "referenceScreenshots": [
+        "screenshots/calendar-day-sheet-dark-390x844.png"
+      ],
+      "layout": {
+        "sheet": "Bottom-Sheet / Overlay ueber dem Monatsraster, volle Breite (390)",
+        "contentOrdered": ["Datum", "Terminanzahl", "Terminliste", "Button '+ Termin hinzufuegen'", "Button 'SCHLIESSEN'"],
+        "demoDay": "21.12.2026 mit 3 Terminen (u. a. Design-Review Werkhalle, Audit-Abgabe, Adventskalender Tuerchen 21)",
+        "layoutLocked": true
+      },
+      "controls": [
+        {"label": "Datum + Terminanzahl", "position": "Sheet-Kopf", "function": "Anzeige (nicht klickbar)", "layoutLocked": true, "source": "AUDIT.md + Screenshot"},
+        {"label": "Terminliste", "position": "Sheet-Mitte", "function": "Termine des Tages; Klick oeffnet Termin", "layoutLocked": true, "source": "Screenshot calendar-day-sheet-dark-390x844.png"},
+        {"label": "+ Termin hinzufuegen", "position": "Sheet, CTA 1", "function": "Event-Dialog 'Neuer Termin' fuer diesen Tag oeffnen", "layoutLocked": true, "source": "AUDIT.md + Screenshot"},
+        {"label": "SCHLIESSEN", "position": "Sheet, CTA 2 (unterste Zeile)", "function": "Day-Sheet schliessen", "layoutLocked": true, "source": "AUDIT.md + Screenshot"}
+      ],
+      "invariants": [
+        "Day-Sheet bleibt mobil der Tagesdrilldown aus dem Monatsraster.",
+        "Reihenfolge Datum/Anzahl, Terminliste, '+ Termin hinzufuegen', 'SCHLIESSEN' bleibt erhalten.",
+        "Zwei CTAs (hinzufuegen, schliessen) bleiben; Touch-Ziele duerfen auf >=44 px vergroessert werden (U5)."
+      ]
+    },
+    "calendar-event-dialog": {
+      "id": "calendar-event-dialog",
+      "routeOrTrigger": "Desktop oder mobil: '+ NEUER TERMIN' bzw. '+ Termin hinzufuegen' oder Termin bearbeiten",
+      "referenceScreenshots": [
+        "screenshots/calendar-event-dialog-dark-1440x900.png"
+      ],
+      "layout": {
+        "dialog": "kompaktes Modal, ca. 420 px breit, zentriert",
+        "title": "Neuer Termin",
+        "fieldsOrdered": ["TITEL", "GANZTAEGIG (Toggle)", "BEGINN (Datum/Zeit)", "ENDE (Datum/Zeit)", "ORT", "FARBE (Farbpunkte + BENUTZERDEFINIERT)", "NOTIZ"],
+        "footerOrdered": ["ABBRECHEN", "Termin speichern"],
+        "layoutLocked": true
+      },
+      "controls": [
+        {"label": "TITEL", "position": "Formular, Feld 1", "function": "Termintitel eingeben", "layoutLocked": true, "source": "AUDIT.md + Screenshot"},
+        {"label": "GANZTAEGIG", "position": "Formular, Feld 2", "function": "Ganztags-Termin umschalten", "layoutLocked": true, "source": "AUDIT.md + Screenshot"},
+        {"label": "BEGINN", "position": "Formular, Feld 3 (Datum/Zeit)", "function": "Startdatum/-zeit setzen", "layoutLocked": true, "source": "AUDIT.md + Screenshot"},
+        {"label": "ENDE", "position": "Formular, Feld 4 (Datum/Zeit)", "function": "Enddatum/-zeit setzen", "layoutLocked": true, "source": "AUDIT.md + Screenshot"},
+        {"label": "ORT", "position": "Formular, Feld 5", "function": "Ort eingeben", "layoutLocked": true, "source": "AUDIT.md + Screenshot"},
+        {"label": "FARBE", "position": "Formular, Feld 6", "function": "Farbpunkte waehlen; 'BENUTZERDEFINIERT' fuer eigene Farbe", "layoutLocked": true, "source": "AUDIT.md + Screenshot"},
+        {"label": "BENUTZERDEFINIERT", "position": "Feld FARBE, nach Farbpunkten", "function": "Benutzerdefinierte Farbe waehlen", "layoutLocked": true, "source": "AUDIT.md + Screenshot"},
+        {"label": "NOTIZ", "position": "Formular, Feld 7", "function": "Notiz/Beschreibung eingeben", "layoutLocked": true, "source": "AUDIT.md + Screenshot"},
+        {"label": "ABBRECHEN", "position": "Footer links, 1.", "function": "Dialog schliessen ohne Speichern", "layoutLocked": true, "source": "AUDIT.md + Screenshot"},
+        {"label": "Termin speichern", "position": "Footer rechts, 2. (CTA)", "function": "Termin speichern", "layoutLocked": true, "source": "AUDIT.md + Screenshot"}
+      ],
+      "invariants": [
+        "Feldreihenfolge TITEL, GANZTAEGIG, BEGINN, ENDE, ORT, FARBE, NOTIZ bleibt erhalten.",
+        "Footer bleibt ABBRECHEN links und Termin speichern rechts.",
+        "FARBE enthaelt Farbpunkte und BENUTZERDEFINIERT."
+      ]
+    },
+    "scheduled": {
+      "id": "scheduled",
+      "routeOrTrigger": "/?view=scheduled (Rail 'Geplant')",
+      "referenceScreenshots": [
+        "screenshots/scheduled-dark-1440x900.png",
+        "screenshots/scheduled-dark-390x844.png"
+      ],
+      "layout": {
+        "headerLeft": "Geplante Aufgaben",
+        "headerRight": "Neue geplante Aufgabe",
+        "shell": "Rail 72 + Sidebar 320 (Kopf 'Projekt auswaehlen …', U8) + Main",
+        "card": "Task-Karte mit Name, Cron-Ausdruck, Status 'AKTIV', Aktionen 'Bearbeiten', 'Jetzt ausfuehren', Kebab; Meta naechster/letzter Lauf",
+        "knownDefects": "Rohe Cron-Ausdruecke (z. B. '0 6 1 * *'); Metazeilen enden mit '/'; Aktionen nur 24–26 px hoch (U5), mobil 10/16 <44 px",
+        "layoutLocked": true
+      },
+      "controls": [
+        {"label": "Neue geplante Aufgabe", "position": "Header rechts", "function": "Neue Scheduled Task anlegen", "layoutLocked": true, "source": "AUDIT.md + Screenshot"},
+        {"label": "AKTIV", "position": "Task-Karte, Status-Badge", "function": "Status anzeigen (Toggle: enabled, 64x24 px)", "layoutLocked": true, "source": "ScheduledTasksView.tsx:511 + measurements.json"},
+        {"label": "Bearbeiten", "position": "Task-Karte, Aktion 1. (78x26 px)", "function": "Task bearbeiten", "layoutLocked": true, "source": "AUDIT.md + Screenshot"},
+        {"label": "Jetzt ausfuehren", "position": "Task-Karte, Aktion 2. (104x26 px)", "function": "Task sofort ausfuehren", "layoutLocked": true, "source": "AUDIT.md + Screenshot"},
+        {"label": "Kebab (…)", "position": "Task-Karte, Aktion 3. (rechts)", "function": "Weitere Aktionen (z. B. loeschen)", "layoutLocked": true, "source": "AUDIT.md + Screenshot"},
+        {"label": "Meta naechster/letzter Lauf", "position": "Task-Karte, unter Aktionen", "function": "Anzeige (Formatierungsdefekt A7)", "layoutLocked": true, "source": "AUDIT.md + Screenshot"}
+      ],
+      "invariants": [
+        "Header links 'Geplante Aufgaben', rechts 'Neue geplante Aufgabe'.",
+        "Task-Karten bleiben Kartenliste mit Status-Badge und Aktionen in Reihenfolge Bearbeiten, Jetzt ausfuehren, Kebab.",
+        "Status-Toggle bleibt an der Karte; Touch-Ziele duerfen vergroessert werden (U5), Cron nur human-readable aufbereitet werden (A7)."
+      ]
+    },
+    "projects": {
+      "id": "projects",
+      "routeOrTrigger": "/?view=projects (Rail 'Projekte')",
+      "referenceScreenshots": [
+        "screenshots/projects-dark-1440x900.png"
+      ],
+      "layout": {
+        "header": "Projekte; rechts Suche Placeholder 'Projekte durchsuchen …' + Button '+ Neues Projekt'",
+        "filtersOrdered": ["ALLE 2", "SOFORT 1", "NICE TO HAVE 1"],
+        "sectionsOrdered": ["SOFORT 1", "NICE TO HAVE 1"],
+        "card": "Kicker, Status-Punkt, Projektname, 'KEIN GIT-REPOSITORY', Kennzahlen AUFGABEN/CHATS/GROESSE, Pfad, 'ZULETZT vor …', 'Oeffnen →', Trash",
+        "shell": "Rail 72 + Sidebar 320 (dupliziert Projektliste) + Main; dekorativer Farb-Glow oben rechts",
+        "layoutLocked": true
+      },
+      "controls": [
+        {"label": "Projekte durchsuchen …", "position": "Header, Suchfeld", "function": "Projekte filtern", "layoutLocked": true, "source": "AUDIT.md + Screenshot"},
+        {"label": "+ Neues Projekt", "position": "Header rechts", "function": "Neues Projekt anlegen", "layoutLocked": true, "source": "AUDIT.md + Screenshot"},
+        {"label": "ALLE 2", "position": "Filter-Tabs, 1.", "function": "Alle Projekte anzeigen", "layoutLocked": true, "source": "AUDIT.md + Screenshot"},
+        {"label": "SOFORT 1", "position": "Filter-Tabs, 2.", "function": "Nach 'Sofort' filtern", "layoutLocked": true, "source": "AUDIT.md + Screenshot"},
+        {"label": "NICE TO HAVE 1", "position": "Filter-Tabs, 3.", "function": "Nach 'Nice to have' filtern", "layoutLocked": true, "source": "AUDIT.md + Screenshot"},
+        {"label": "Oeffnen →", "position": "Projektkarte, Fusszeile", "function": "Projekt oeffnen", "layoutLocked": true, "source": "AUDIT.md + Screenshot"},
+        {"label": "Trash", "position": "Projektkarte, Aktion rechts", "function": "Projekt loeschen (Icon-Button, exakter aria-/title-Text nicht separat verifiziert)", "layoutLocked": true, "source": "AUDIT.md + Screenshot"}
+      ],
+      "invariants": [
+        "Filter-Tabs in Reihenfolge ALLE / SOFORT / NICE TO HAVE mit Zaehlern.",
+        "Sektionen 'SOFORT' vor 'NICE TO HAVE'; Projektkarten mit Status-Punkt, Kennzahlen, Pfad, ZULETZT, 'Oeffnen →', Trash.",
+        "Header enthaelt Suche 'Projekte durchsuchen …' und '+ Neues Projekt'."
+      ]
+    },
+    "skills": {
+      "id": "skills",
+      "routeOrTrigger": "/?view=skills (Rail 'Skills')",
+      "referenceScreenshots": [
+        "screenshots/skills-dark-1440x900.png"
+      ],
+      "layout": {
+        "shell": "Rail 72 + Sidebar 320 (Kopf 'Projekt auswaehlen …', U8) + Main",
+        "header": "Skills-Kopf mit Rohpfad '/tmp/omp-audit-agent/skills'",
+        "body": "Zwei Spalten mit Skill-Karten/Liste und Toggle; Empty-State mit CTA (Demo)",
+        "layoutLocked": true
+      },
+      "controls": [
+        {"label": "Skill-Toggle", "position": "je Skill-Karte", "function": "Skill aktivieren/deaktivieren (exakter Labeltext nicht im gezielten Grep bestaetigt)", "layoutLocked": true, "source": "[screenshot] skills-dark-1440x900.png"},
+        {"label": "[screenshot]", "position": "Skill-Karte/Empty-State-CTA", "function": "Weitere Skill-Aktionen (Label aus skills-dark-1440x900.png ablesen)", "layoutLocked": true, "source": "[screenshot] skills-dark-1440x900.png", "note": "Label nicht verifiziert, nicht erfinden"}
+      ],
+      "invariants": [
+        "Zweispaltige Skill-Darstellung mit Toggle je Skill bleibt.",
+        "Kopfzeile zeigt den Skills-Pfad; Sidebar bleibt sichtbar (U8: Projektkopf angleichen)."
+      ]
+    },
+    "newsletter": {
+      "id": "newsletter",
+      "routeOrTrigger": "/?view=newsletters (Rail 'Newsletter')",
+      "referenceScreenshots": [
+        "screenshots/newsletter-dark-1440x900.png"
+      ],
+      "layout": {
+        "header": "Newsletter; rechts Button 'Neuer Newsletter'",
+        "body": "Empty-State 'Noch kein Newsletter' + Button 'Neuer Newsletter'",
+        "shell": "Rail 72 + Sidebar 320 + Main",
+        "layoutLocked": true
+      },
+      "controls": [
+        {"label": "Neuer Newsletter", "position": "Header rechts, Button 1", "function": "Neuen Newsletter anlegen", "layoutLocked": true, "source": "AUDIT.md + Screenshot"},
+        {"label": "Noch kein Newsletter", "position": "Empty-State, Titel", "function": "Leerzustand anzeigen (nicht klickbar)", "layoutLocked": true, "source": "AUDIT.md + Screenshot"},
+        {"label": "Neuer Newsletter", "position": "Empty-State, CTA", "function": "Neuen Newsletter anlegen", "layoutLocked": true, "source": "AUDIT.md + Screenshot"}
+      ],
+      "invariants": [
+        "Header 'Newsletter' mit Button 'Neuer Newsletter' rechts.",
+        "Empty-State 'Noch kein Newsletter' mit CTA 'Neuer Newsletter' bleibt."
+      ]
+    },
+    "stats": {
+      "id": "stats",
+      "routeOrTrigger": "/?view=stats (Rail 'Statistik')",
+      "referenceScreenshots": [
+        "screenshots/stats-dark-1440x900.png"
+      ],
+      "layout": {
+        "shell": "Rail 72 + Sidebar 320 + Main",
+        "body": "KPI-Kacheln und Charts; Tabs 48x22 px; Demo zeigt Ladezustand 'Erste Synchronisierung laeuft' + Spinner (A6)",
+        "layoutLocked": true
+      },
+      "controls": [
+        {"label": "[screenshot]", "position": "Stats-Tabs (48x22 px)", "function": "KPI-/Chart-Bereiche wechseln; exakte Tab-Labels nicht im gezielten Grep bestaetigt", "layoutLocked": true, "source": "[screenshot] stats-dark-1440x900.png", "note": "Labels aus stats-dark-1440x900.png ablesen"},
+        {"label": "Erste Synchronisierung laeuft", "position": "Ladezustand Hauptbereich", "function": "Ladezustand anzeigen (Demo ohne Usage-Historie)", "layoutLocked": true, "source": "AUDIT.md + Screenshot"}
+      ],
+      "invariants": [
+        "KPI-/Chart-Layout (Screenshots) bleibt; Ladezustand darf erklaert, aber nicht durch anderes Layout ersetzt werden (A6).",
+        "Tabs bleiben an ihrer Position; Touch-Ziele duerfen vergroessert werden (U5)."
+      ]
+    },
+    "settings-models": {
+      "id": "settings-models",
+      "routeOrTrigger": "Rail 'Einstellungen' oder mobiles Nav-Grid 'EINSTELLUNGEN' (Modal, initial Models)",
+      "referenceScreenshots": [
+        "screenshots/settings-models-dark-1440x900.png",
+        "screenshots/settings-models-dark-390x844.png"
+      ],
+      "layout": {
+        "modal": "Fenster min(1180px, 95%) x 95% => ~1180x855 bei 1440x900, 3-spaltig (linke Haupt-Nav, Unter-Nav/Sektionen, Inhalt)",
+        "topbar": "Brand 'omp /settings' + Titel 'Settings' + Pfad; Suchfeld Placeholder 'Search /settings'; Top-Schliessen '×' (aria-label 'Settings')",
+        "footer": "Abbrechen / Speichern",
+        "navLeftOrderedConfirmed": ["Models", "Themes", "Skills", "Plugins", "MCP", "Access", "Accounts", "Quick phrases", "Scheduled tasks", "Chat", "Animations"],
+        "navAdditionalNote": "Ist-Audit zaehlt 22 Nav-Punkte = 11 App-Sektionen + 11 Server-Tabs (u. a. Model, Appearance, Interaction, Context laut Auftragsvorgabe; Icons appearance/interaction/context/memory/files/shell/tools/tasks/providers in SettingsConfig.tsx vorhanden, Einzelzuordnung der 11 Server-Tabs nicht separat verifiziert). U7: 'Models' und 'Model' doppelt; mobil 96-px-Schiene mit 9-px-Labels; Fenster mobil 371x802.",
+        "layoutLocked": true
+      },
+      "controls": [
+        {"label": "Models", "position": "linke Haupt-Nav, 1.", "function": "Models-Sektion oeffnen (aktiv)", "layoutLocked": true, "source": "SettingsConfig.tsx CORE_SECTIONS"},
+        {"label": "Themes", "position": "linke Haupt-Nav, 2.", "function": "Themes-Sektion oeffnen", "layoutLocked": true, "source": "SettingsConfig.tsx CORE_SECTIONS"},
+        {"label": "Skills", "position": "linke Haupt-Nav, 3.", "function": "Skills-Sektion oeffnen (requiresCwd)", "layoutLocked": true, "source": "SettingsConfig.tsx CORE_SECTIONS"},
+        {"label": "Plugins", "position": "linke Haupt-Nav, 4.", "function": "Plugins-Sektion oeffnen (requiresCwd)", "layoutLocked": true, "source": "SettingsConfig.tsx CORE_SECTIONS"},
+        {"label": "MCP", "position": "linke Haupt-Nav, 5.", "function": "MCP-Sektion oeffnen", "layoutLocked": true, "source": "SettingsConfig.tsx CORE_SECTIONS"},
+        {"label": "Access", "position": "linke Haupt-Nav, 6.", "function": "Access-Sektion oeffnen", "layoutLocked": true, "source": "SettingsConfig.tsx CORE_SECTIONS"},
+        {"label": "Accounts", "position": "linke Haupt-Nav, 7.", "function": "Accounts-Sektion oeffnen (requiresAdmin)", "layoutLocked": true, "source": "SettingsConfig.tsx CORE_SECTIONS"},
+        {"label": "Quick phrases", "position": "linke Haupt-Nav, 8.", "function": "Quick-phrases-Sektion oeffnen", "layoutLocked": true, "source": "SettingsConfig.tsx CORE_SECTIONS"},
+        {"label": "Scheduled tasks", "position": "linke Haupt-Nav, 9.", "function": "Scheduled-tasks-Sektion oeffnen", "layoutLocked": true, "source": "SettingsConfig.tsx CORE_SECTIONS"},
+        {"label": "Chat", "position": "linke Haupt-Nav, 10.", "function": "Chat-Sektion oeffnen", "layoutLocked": true, "source": "SettingsConfig.tsx CORE_SECTIONS"},
+        {"label": "Animations", "position": "linke Haupt-Nav, 11.", "function": "Animations-Sektion oeffnen", "layoutLocked": true, "source": "SettingsConfig.tsx CORE_SECTIONS"},
+        {"label": "Search /settings", "position": "Kopf, Suchfeld", "function": "Settings durchsuchen (Placeholder; Seitentitel 'Search · N')", "layoutLocked": true, "source": "SettingsConfig.tsx:321,399"},
+        {"label": "×", "position": "Modal oben rechts", "function": "Settings schliessen (aria-label 'Settings')", "layoutLocked": true, "source": "SettingsConfig.tsx:389 + Screenshot"},
+        {"label": "Abbrechen", "position": "Modal-Footer links", "function": "Aenderungen verwerfen / schliessen", "layoutLocked": true, "source": "evidence/ist/AUDIT.md + Screenshot"},
+        {"label": "Speichern", "position": "Modal-Footer rechts", "function": "Aenderungen speichern", "layoutLocked": true, "source": "evidence/ist/AUDIT.md + Screenshot"},
+        {"label": "Model", "position": "Unter-Nav/Server-Tab", "function": "Server-/Feld-Tab (Label laut Auftrag/AUDIT; in CORE_SECTIONS nicht enthalten)", "layoutLocked": true, "source": "[source] SettingsConfig.tsx Icons + AUDIT.md U7", "note": "Doppelung 'Models'/'Model' laut U7 belegt"},
+        {"label": "Appearance", "position": "Unter-Nav/Server-Tab", "function": "Server-/Feld-Tab", "layoutLocked": true, "source": "[source] SettingsConfig.tsx Icons + Auftragsvorgabe", "note": "Icon 'appearance' vorhanden; Label-Zuordnung nicht separat verifiziert"},
+        {"label": "Interaction", "position": "Unter-Nav/Server-Tab", "function": "Server-/Feld-Tab", "layoutLocked": true, "source": "[source] SettingsConfig.tsx Icons + Auftragsvorgabe", "note": "Icon 'interaction' vorhanden; Label-Zuordnung nicht separat verifiziert"},
+        {"label": "Context", "position": "Unter-Nav/Server-Tab", "function": "Server-/Feld-Tab", "layoutLocked": true, "source": "[source] SettingsConfig.tsx Icons + Auftragsvorgabe", "note": "Icon 'context' vorhanden; Label-Zuordnung nicht separat verifiziert"}
+      ],
+      "invariants": [
+        "Modal bleibt 3-spaltig (Haupt-Nav, Unter-Nav/Sektionen, Inhalt) mit Top-Schliessen × und Footer Abbrechen/Speichern.",
+        "Fenstermasse min(1180px, 95%) x 95% bleiben; mobil Vollbild 371x802 (Abweichung nur als Kompaktierung erlaubt).",
+        "Alle 11 App-Sektionen (Models, Themes, Skills, Plugins, MCP, Access, Accounts, Quick phrases, Scheduled tasks, Chat, Animations) bleiben erhalten; keine Entfernung, nur Gruppierung/Umbenennung des Duplikats (U7)."
+      ]
+    },
+    "settings-themes": {
+      "id": "settings-themes",
+      "routeOrTrigger": "Settings-Modal + Klick 'Themes'",
+      "referenceScreenshots": [
+        "screenshots/settings-themes-dark-1440x900.png",
+        "screenshots/settings-themes-light-1440x900.png"
+      ],
+      "layout": {
+        "modal": "wie settings-models (3-spaltig, ~1180x855, mobil 371x802)",
+        "content": "Themes-Sektion mit Live-Vorschau (dunkel/hell), Theme-Auswahl",
+        "layoutLocked": true
+      },
+      "controls": [
+        {"label": "Themes", "position": "linke Haupt-Nav, 2. (aktiv)", "function": "Themes-Sektion", "layoutLocked": true, "source": "SettingsConfig.tsx CORE_SECTIONS"},
+        {"label": "Search /settings", "position": "Kopf, Suchfeld", "function": "Settings durchsuchen", "layoutLocked": true, "source": "SettingsConfig.tsx:399"},
+        {"label": "×", "position": "Modal oben rechts", "function": "Settings schliessen", "layoutLocked": true, "source": "SettingsConfig.tsx:389"},
+        {"label": "Abbrechen", "position": "Modal-Footer links", "function": "Verwerfen/schliessen", "layoutLocked": true, "source": "AUDIT.md + Screenshot"},
+        {"label": "Speichern", "position": "Modal-Footer rechts", "function": "Speichern", "layoutLocked": true, "source": "AUDIT.md + Screenshot"},
+        {"label": "Theme-Auswahl", "position": "Inhalt, Live-Vorschau", "function": "Theme waehlen; Vorschau aktualisiert sich live (einzelne Theme-Namen nicht verifiziert)", "layoutLocked": true, "source": "AUDIT.md + Screenshot"}
+      ],
+      "invariants": [
+        "Live-Vorschau der Themes bleibt im Inhalt; Haupt-Nav bleibt sichtbar.",
+        "Modal-Rahmen und Footer Abbrechen/Speichern bleiben wie settings-models."
+      ]
+    },
+    "login": {
+      "id": "login",
+      "routeOrTrigger": "/login (nicht authentifiziert)",
+      "referenceScreenshots": [
+        "screenshots/login-dark-1440x900.png",
+        "screenshots/login-light-1440x900.png",
+        "screenshots/login-dark-390x844.png",
+        "screenshots/login-light-390x844.png"
+      ],
+      "layout": {
+        "card": "zentrierte Karte, ca. 420 px breit, in weiter Flaeche",
+        "header": "links 'π omp', rechts 'LOCAL · NO TELEMETRY'",
+        "eyebrow": "// SINGLE OPERATOR INSTANCE //",
+        "h1": "Welcome back",
+        "text": "Erklaerungstext unter H1",
+        "formCard": "// SECURE ACCESS // mit USERNAME, PASSWORD + SHOW, 'Sign in', 'Forgot password?'",
+        "footer": "SINGLE OPERATOR INSTANCE / NO TELEMETRY · LOCAL SESSIONS ONLY",
+        "knownDefects": "Kontrollen 36/40 px hoch (U5); disabled CTA Kontrast 4.05/4.24 (A2); englisch (A5)",
+        "layoutLocked": true
+      },
+      "controls": [
+        {"label": "π omp", "position": "Karte oben links", "function": "Brand anzeigen", "layoutLocked": true, "source": "AUDIT.md + Screenshot"},
+        {"label": "LOCAL · NO TELEMETRY", "position": "Karte oben rechts", "function": "Hinweis anzeigen", "layoutLocked": true, "source": "AUDIT.md + Screenshot"},
+        {"label": "// SINGLE OPERATOR INSTANCE //", "position": "Karte, Eyebrow ueber H1", "function": "Hinweis anzeigen", "layoutLocked": true, "source": "AUDIT.md + Screenshot"},
+        {"label": "USERNAME", "position": "Formular '// SECURE ACCESS //', Feld 1", "function": "Benutzername eingeben", "layoutLocked": true, "source": "AUDIT.md + Screenshot"},
+        {"label": "PASSWORD", "position": "Formular, Feld 2", "function": "Passwort eingeben", "layoutLocked": true, "source": "AUDIT.md + Screenshot"},
+        {"label": "SHOW", "position": "Passwortfeld, rechts", "function": "Passwort ein-/ausblenden", "layoutLocked": true, "source": "AUDIT.md + Screenshot"},
+        {"label": "Sign in", "position": "Formular, CTA", "function": "Anmelden", "layoutLocked": true, "source": "AUDIT.md + Screenshot"},
+        {"label": "Forgot password?", "position": "Formular, unter CTA", "function": "Zu /recover wechseln", "layoutLocked": true, "source": "AUDIT.md + Screenshot"},
+        {"label": "SINGLE OPERATOR INSTANCE", "position": "Karten-Footer links", "function": "Hinweis anzeigen", "layoutLocked": true, "source": "AUDIT.md + Screenshot"},
+        {"label": "NO TELEMETRY · LOCAL SESSIONS ONLY", "position": "Karten-Footer rechts", "function": "Hinweis anzeigen", "layoutLocked": true, "source": "AUDIT.md + Screenshot"}
+      ],
+      "invariants": [
+        "Zentrierte ~420-px-Karte bleibt; Header 'π omp' links + 'LOCAL · NO TELEMETRY' rechts.",
+        "Eyebrow '// SINGLE OPERATOR INSTANCE //' ueber H1 'Welcome back'; Formular '// SECURE ACCESS //' mit USERNAME, PASSWORD+SHOW, Sign in, Forgot password?.",
+        "Footer zweizeilig: 'SINGLE OPERATOR INSTANCE' / 'NO TELEMETRY · LOCAL SESSIONS ONLY'; Touch-Ziele duerfen vergroessert werden (U5)."
+      ]
+    },
+    "recover": {
+      "id": "recover",
+      "routeOrTrigger": "/recover (Link 'Forgot password?' auf /login)",
+      "referenceScreenshots": [
+        "screenshots/recover-dark-1440x900.png"
+      ],
+      "notes": "Layout wie Login: ruhige 420-px-Karte, langer Erklaerungstext 13 px, 10-px-Footer. Exakte Feld-/Button-Labels wurden nicht gezielt verifiziert und werden daher nicht erfunden (null); aus recover-dark-1440x900.png ablesen.",
+      "layout": {
+        "card": "zentrierte Karte, ca. 420 px breit, konsistent mit Login",
+        "header": "π omp links + 'LOCAL · NO TELEMETRY' rechts (wie Login)",
+        "body": "Langer Erklaerungstext (13 px) + Formular/Anweisung zur Passwort-Wiederherstellung",
+        "footer": "10-px-Footer (wie Login)",
+        "layoutLocked": true
+      },
+      "controls": [
+        {"label": null, "position": "Karte, Kopf", "function": "Brand + Hinweis wie Login", "layoutLocked": true, "source": "AUDIT.md + Screenshot", "note": "Labels aus Login uebernommen; exakte recover-Variante nicht separat verifiziert"},
+        {"label": null, "position": "Karte, Formular/Anweisung", "function": "Passwort-Wiederherstellung", "layoutLocked": true, "source": "[screenshot] recover-dark-1440x900.png", "note": "Label nicht verifiziert, nicht erfinden"},
+        {"label": null, "position": "Karte, Footer", "function": "Hinweistexte", "layoutLocked": true, "source": "[screenshot] recover-dark-1440x900.png", "note": "Label nicht verifiziert"}
+      ],
+      "invariants": [
+        "Ruhige ~420-px-Karte konsistent mit /login; Erklaerungstext 13 px, Footer 10 px.",
+        "Keine neue Navigation oder zusaetzliche Spalten; Touch-Ziele duerfen vergroessert werden (U5)."
+      ]
+    },
+    "mobile-nav-grid": {
+      "id": "mobile-nav-grid",
+      "routeOrTrigger": "Mobil 390x844: Topbar 'Navigation oeffnen' (Grid-Icon, 9 Punkte)",
+      "referenceScreenshots": [
+        "screenshots/mobile-nav-grid-open-dark-390x844.png"
+      ],
+      "layout": {
+        "overlay": "Nav-Grid 3 Spalten x 3 Zeilen ueber dem Chat; kein Scrim ueber dem Chat",
+        "items": ["CHAT", "PROJEKTE", "KALENDER", "GEPLANT", "SKILLS", "NEWSLETTER", "STATS", "EINSTELLUNGEN", "+ NEU"],
+        "labelSizePx": 9,
+        "defect": "'NEWSLETTER' laeuft am Kachelrand ueber; 9-px-Labels (U7/A1)",
+        "layoutLocked": true
+      },
+      "controls": [
+        {"label": "CHAT", "position": "Grid, Zeile 1 Spalte 1", "function": "Chat oeffnen", "layoutLocked": true, "source": "AUDIT.md + Screenshot"},
+        {"label": "PROJEKTE", "position": "Grid, Zeile 1 Spalte 2", "function": "Projekte oeffnen", "layoutLocked": true, "source": "AUDIT.md + Screenshot"},
+        {"label": "KALENDER", "position": "Grid, Zeile 1 Spalte 3", "function": "Kalender oeffnen", "layoutLocked": true, "source": "AUDIT.md + Screenshot"},
+        {"label": "GEPLANT", "position": "Grid, Zeile 2 Spalte 1", "function": "Geplante Aufgaben oeffnen", "layoutLocked": true, "source": "AUDIT.md + Screenshot"},
+        {"label": "SKILLS", "position": "Grid, Zeile 2 Spalte 2", "function": "Skills oeffnen", "layoutLocked": true, "source": "AUDIT.md + Screenshot"},
+        {"label": "NEWSLETTER", "position": "Grid, Zeile 2 Spalte 3", "function": "Newsletter oeffnen", "layoutLocked": true, "source": "AUDIT.md + Screenshot"},
+        {"label": "STATS", "position": "Grid, Zeile 3 Spalte 1", "function": "Statistik oeffnen", "layoutLocked": true, "source": "AUDIT.md + Screenshot"},
+        {"label": "EINSTELLUNGEN", "position": "Grid, Zeile 3 Spalte 2", "function": "Settings-Modal oeffnen", "layoutLocked": true, "source": "AUDIT.md + Screenshot"},
+        {"label": "+ NEU", "position": "Grid, Zeile 3 Spalte 3", "function": "Neue Session starten", "layoutLocked": true, "source": "AUDIT.md + Screenshot"}
+      ],
+      "invariants": [
+        "3x3-Grid mit 9 Kacheln in Reihenfolge CHAT, PROJEKTE, KALENDER, GEPLANT, SKILLS, NEWSLETTER, STATS, EINSTELLUNGEN, + NEU.",
+        "Grid wird ueber den Topbar-Button 'Navigation oeffnen' ausgeloest; Labels duerfen lesbar skaliert werden, ohne die Reihenfolge zu aendern."
+      ]
+    },
+    "sidebar-drawer": {
+      "id": "sidebar-drawer",
+      "routeOrTrigger": "Mobil 390x844: Topbar 'Sidebar anzeigen'",
+      "referenceScreenshots": [
+        "screenshots/sidebar-drawer-open-dark-390x844.png"
+      ],
+      "layout": {
+        "drawer": "327 px breiter Drawer von links ueber dem Chat",
+        "tabsOrdered": ["CHATS", "DATEIEN"],
+        "contentOrdered": ["Header", "Suche", "Bots", "Projekte", "Sessions"],
+        "hitArea": "44 px",
+        "layoutLocked": true
+      },
+      "controls": [
+        {"label": "CHATS", "position": "Drawer-Tabs, 1.", "function": "Chat-/Session-Liste anzeigen", "layoutLocked": true, "source": "AUDIT.md + Screenshot"},
+        {"label": "DATEIEN", "position": "Drawer-Tabs, 2.", "function": "Datei-Explorer anzeigen", "layoutLocked": true, "source": "AUDIT.md + Screenshot"},
+        {"label": "Suchen", "position": "Drawer, Suchfeld", "function": "Sessions/Dateien filtern", "layoutLocked": true, "source": "Screenshot sidebar-drawer-open-dark-390x844.png"},
+        {"label": "BOTS 2", "position": "Drawer, Block 1 (Header + '+')", "function": "Bots anzeigen", "layoutLocked": true, "source": "Desktop-Sidebar + Screenshot"},
+        {"label": "// PROJEKTE // 1", "position": "Drawer, Block 2", "function": "Projekte anzeigen (Refresh, +)", "layoutLocked": true, "source": "Desktop-Sidebar + Screenshot"},
+        {"label": "Sessions", "position": "Drawer, Block 3 (Kebab je Session)", "function": "Session oeffnen", "layoutLocked": true, "source": "Desktop-Sidebar + Screenshot"}
+      ],
+      "invariants": [
+        "Drawer bleibt 327 px breit und von links; Tabs CHATS/DATEIEN in dieser Reihenfolge.",
+        "Inhaltsreihenfolge Header, Suche, Bots, Projekte, Sessions bleibt; Touch-Ziele bleiben >=44 px."
+      ]
+    }
+  },
+  "buttonLabels": {
+    "chat-session": ["Theme-Umschalter", "Sprache", "Session-Werkzeuge", "Telemetrie CPU/RAM/GPU", "Token/Kosten/Kontext", "Panel-Toggle", "PROZESSDETAILS · 1 NACHRICHT · 1 TOOL-AUFRUF", "KOPIEREN", "AB HIER BEARBEITEN", "NEUE SESSION", "ZUSAMMENFASSEN", "TESTS PRUEFEN", "REVIEW", "NAECHSTER SCHRITT", "Senden", "Bild anhaengen", "Datei anhaengen", "DEMO PRO", "HIGH", "DEFAULT", "KOMPRIMIEREN", "Signalton bei Abschluss", "KONTEXT"],
+    "chat-empty": ["// NEW SESSION //", "ZUSAMMENFASSEN", "TESTS PRUEFEN", "REVIEW", "NAECHSTER SCHRITT", "Senden", "Bild anhaengen", "Datei anhaengen", "DEMO PRO", "AUTO", "DEFAULT", "KOMPRIMIEREN", "KONTEXT"],
+    "explorer-file-open": ["README.md", "Close (Tab)", "Source", "Preview", "Edit", "Download", "Close", "KOPIEREN", "AB HIER BEARBEITEN", "NEUE SESSION", "Bild anhaengen", "Datei anhaengen", "DEMO PRO", "HIGH", "DEFAULT", "KOMPRIMIEREN", "Signalton bei Abschluss", "Senden"],
+    "calendar-month": ["‹", "Heute", "›", "MONAT", "WOCHE", "TAG", "ICS IMPORTIEREN", "ERINNERUNGEN ERLAUBEN", "+ NEUER TERMIN", "+ (pro Tag)"],
+    "calendar-week": ["‹", "Heute", "›", "MONAT", "WOCHE", "TAG", "ICS IMPORTIEREN", "ERINNERUNGEN ERLAUBEN", "+ NEUER TERMIN"],
+    "calendar-day": ["‹", "Heute", "›", "MONAT", "WOCHE", "TAG", "ICS IMPORTIEREN", "ERINNERUNGEN ERLAUBEN", "+ NEUER TERMIN"],
+    "calendar-day-sheet": ["+ Termin hinzufuegen", "SCHLIESSEN"],
+    "calendar-event-dialog": ["GANZTAEGIG", "BENUTZERDEFINIERT", "ABBRECHEN", "Termin speichern"],
+    "scheduled": ["Neue geplante Aufgabe", "AKTIV", "Bearbeiten", "Jetzt ausfuehren", "Kebab (…)"],
+    "projects": ["ALLE 2", "SOFORT 1", "NICE TO HAVE 1", "+ Neues Projekt", "Oeffnen →", "Trash"],
+    "skills": ["[screenshot]"],
+    "newsletter": ["Neuer Newsletter", "Neuer Newsletter"],
+    "stats": ["[screenshot]"],
+    "settings-models": ["Models", "Themes", "Skills", "Plugins", "MCP", "Access", "Accounts", "Quick phrases", "Scheduled tasks", "Chat", "Animations", "×", "Abbrechen", "Speichern"],
+    "settings-themes": ["Models", "Themes", "Skills", "Plugins", "MCP", "Access", "Accounts", "Quick phrases", "Scheduled tasks", "Chat", "Animations", "×", "Abbrechen", "Speichern"],
+    "login": ["SHOW", "Sign in", "Forgot password?"],
+    "recover": null,
+    "mobile-nav-grid": ["CHAT", "PROJEKTE", "KALENDER", "GEPLANT", "SKILLS", "NEWSLETTER", "STATS", "EINSTELLUNGEN", "+ NEU"],
+    "sidebar-drawer": ["CHATS", "DATEIEN"]
+  },
+  "fixableWithoutLayoutChange": {
+    "U1": {
+      "finding": "Mobile Chat-Topbar: Theme, Sprache, Session-Werkzeuge, Kontext-Badge offscreen (x=438–726, scrollWidth 770 vs. 390), unsichtbare Scrollbar.",
+      "visualFlowFix": "Reihenfolge beibehalten; scrollbare Topbar mit sichtbarem Fade/Scroll-Hinweis, Touch-Scroll und Fokus-Scroll ausstatten, damit alle Controls erreichbar sind. Vollstaendige Sichtbarkeit ohne Scroll = minimale Abweichung MD2."
+    },
+    "U2": {
+      "finding": "1024x768: Topbar 706 px in 632 px; CPU/RAM/GPU-Badge (~295 px) rechts abgeschnitten.",
+      "visualFlowFix": "Telemetrie-Pill innerhalb der verfuegbaren Breite per Ellipsis kuerzen und Volltext als Tooltip/aria-label; Reihenfolge und Position rechts bleiben."
+    },
+    "U3": {
+      "finding": "Dateipanel offen: Chat 473 px; Composer 441 px mit scrollWidth 476; DEMO PRO/HIGH ueberlappen, DEFAULT ueberlappt; Hit-Test trifft HIGH.",
+      "visualFlowFix": "Abstaende/Paddings/Fontgroessen der Footer-Controls reduzieren und Ueberlappung/Hit-Test beheben; Reihenfolge bleibt. Zeilenumbruch = minimale Abweichung MD1."
+    },
+    "U4": {
+      "finding": "67 Tab-Stops bis zur Composer-Textarea (Desktop, 76 Controls), mobil 26 davor; Fokusringe nur an Rail custom, sonst UA-auto 1px.",
+      "visualFlowFix": "Flow-Fix: Skip-Link 'Zum Composer', Roving-Tabindex/Shortcut und konsistente sichtbare :focus-visible-Ringe; DOM-Positionen und Reihenfolge bleiben."
+    },
+    "U5": {
+      "finding": "Touch-Ziele <44 px: Chat-Aktionen 20 px; Scheduled AKTIV 64x24, Bearbeiten 78x26, Jetzt ausfuehren 104x26; Login 36/40 px; Settings mobil Toggle 38x44.",
+      "visualFlowFix": "Hit-Bereiche/Innenabstaende auf >=44 px vergroessern bzw. unsichtbare Trefferflaeche erweitern, ohne Position, Reihenfolge oder sichtbare Komposition zu verschieben."
+    },
+    "U6": {
+      "finding": "Kalender: Wochenkopf 224 px beschnitten (Text 279 px); 15-Min-Event 137x12 px; Monat mobil 55,7-px-Spalten, Chips 4–8 Zeichen.",
+      "visualFlowFix": "Wochenkopf per Umbruch/Tooltip lesbar machen, Event-Chip-Mindesthoehe und Tooltip ergaenzen, Monats-Chips per Tooltip/Day-Sheet lesbar; Rasterlogik und Reihenfolge bleiben. Umbruch/Mindesthoehe = minimale Abweichungen MD4–MD6."
+    },
+    "U7": {
+      "finding": "Settings: 22 Nav-Punkte (11 App + 11 Server-Tabs), 'Models' und 'Model' doppelt; mobil 96-px-Schiene mit 9-px-Labels; alle 57 Desktop-Controls <44 px.",
+      "visualFlowFix": "Labels lesbar skalieren, Gruppenueberschriften/Abstaende im bestehenden 3-Spalten-Rahmen, Trefferflaechen >=44 px, Doppel-Label 'Models'/'Model' als Server-Tab kennzeichnen; alle Sektionen und Reihenfolge bleiben."
+    },
+    "U8": {
+      "finding": "In Kalender/Geplant/Skills/Statistik/Newsletter steht im Sidebar-Kopf 'Projekt auswaehlen …', obwohl ein Projekt aktiv ist; 320-px-Sidebar ohne Aufgabenbezug.",
+      "visualFlowFix": "Flow-Fix: Sidebar-Kopf zeigt in Nicht-Chat-Views das aktive Projekt (Name + Chevron + '+'), Sidebar-Blöcke bleiben unveraendert; optional Chat-Baum im bestehenden Sidebar-Rahmen kontextbezogen hervorheben (keine Strukturaenderung)."
+    },
+    "A1": {
+      "finding": "Mikrotypografie/Noise: // LABEL //, 9–11-px-Mono, CPU/RAM/GPU dauerhaft, Rohdaten-Meta, rohe Markdown-Asterisken (z. B. **drei**) in eingeklappten Antwortzeilen.",
+      "visualFlowFix": "Mindest-Schriftgroessen anheben, Markdown in Vorschauzeilen rendern, Telemetrie/Meta visuell zuruecknehmen; alle Elemente bleiben an ihrem Platz."
+    },
+    "A2": {
+      "finding": "Kontraste: Borders 1.22–2.05:1; --text-dim 4.05–4.36 (dark)/4.24 (light); Light accent/danger/violet 4.13–4.19; Disabled-CTA 4.05/4.24.",
+      "visualFlowFix": "Nur Farb-/Token-Werte anheben (Borders, --text-dim, Light-Akzente, Disabled-CTA) bis WCAG AA; Geometrie und Labels bleiben."
+    },
+    "A3": {
+      "finding": "Chat-Leerraum: 760-px-Spalte in 1048 px (140 px Gutter je Seite); neue Session mit riesigem π-Wasserzeichen ohne Startvorschlaege; Kontext doppelt (Topbar + Composer).",
+      "visualFlowFix": "Wasserzeichen dezenter, Hinweise/Startvorschlaege innerhalb der bestehenden Karte/Spalte ergaenzen, Kontext-Dopplung visuell eine priorisieren (eines bleibt sichtbar); Spaltenmasse bleiben."
+    },
+    "A4": {
+      "finding": "Visuelles Rauschen: Hairlines, Eckmarken, Crosshairs, Dither/Wafer, Plaketten, Resize-Hinweis 'ZIEHEN · DOPPELKLICK = 64 %' gleichzeitig.",
+      "visualFlowFix": "Dekorative Elemente reduzieren/entschaerfen (Opacity, weniger Marken, Tooltip statt Dauerlabel), ohne kontrolleliges Element zu entfernen oder zu verschieben."
+    },
+    "A5": {
+      "finding": "Sprachmix: Rail/Chat/Kalender deutsch; Settings, Login, Recover englisch; 'Chats'/'Sitzungen'/'Session'; 'Projekt auswaehlen' vs. 'Choose project'.",
+      "visualFlowFix": "Ueber i18n konsistente Sprache je Locale (deutsche UI: Settings/Login/Recover eindeutschen; Terminologie Chat/Sitzung vereinheitlichen) bei identischer Position/Rolle der Controls. Parity-Labels werden lokalisiert gemappt."
+    },
+    "A6": {
+      "finding": "Leer-/Ladezustaende uneinheitlich: Statistik haengt bei 'Erste Synchronisierung laeuft' (Demo ohne Usage-Historie); Newsletter/Skills aufgeraeumt; Chat leer ohne Hilfe; Explorer-Badge '0' trotz 5 Dateien.",
+      "visualFlowFix": "Ladezustand erklaeren (Hinweis auf fehlende Usage-Historie/Demo), Explorer-Zaehler korrekt aus Dateien speisen, Empty-States textlich angleichen; Layout und Positionen bleiben."
+    },
+    "A7": {
+      "finding": "Layout-Kleinigkeiten: 'CLOSE SETTINGS' im Settings-Menue; Scheduled-Metazeilen enden mit '/'; rohe Cron-Ausdruecke ('0 6 1 * *'); Datum/Uhrzeit in 10 px.",
+      "visualFlowFix": "Texte putzen (kein trailing '/', Cron human-readable mit Rohwert als Tooltip, 'Schliessen' statt 'CLOSE SETTINGS'), Datum/Uhrzeit auf lesbare Groesse anheben; Slots bleiben."
+    }
+  },
+  "minimalDeviationsNeeded": [
+    {"id": "MD1", "screen": "explorer-file-open", "deviation": "Composer-Footer darf bei ~473 px Chatbreite in 2 Zeilen umbrechen; Reihenfolge links (Bild, Datei, Modell) und rechts (Thinking, Rolle, Komprimieren, Signalton, Kontext) bleibt.", "reason": "U3: 441-px-Container bei scrollWidth 476; ohne Umbruch ueberlappen DEMO PRO/HIGH/DEFAULT und Hit-Test trifft HIGH."},
+    {"id": "MD2", "screen": "mobile-nav-grid / chat-session / chat-empty", "deviation": "Mobile Topbar kompaktiert (Telemetrie/Kontext kuerzer, Controls innerhalb 390 px statt 770 px, kein Offscreen-Scroll); Reihenfolge bleibt.", "reason": "U1: Theme/Sprache/Session-Werkzeuge/Kontext liegen bei x=438–726 ausserhalb des Viewports und sind nicht auffindbar."},
+    {"id": "MD3", "screen": "chat-session (1024x768)", "deviation": "Telemetrie-Badge darf bei 1024 px gekuerzt/ausgeblendet-in-Tooltip dargestellt werden; Topbar bleibt 48 px ohne horizontales Clipping.", "reason": "U2: 706 px Inhalt in 632 px; Live-Werte wirken abgeschnitten."},
+    {"id": "MD4", "screen": "calendar-week", "deviation": "Wochenkopf darf umbrechen oder mehr Breite erhalten (Text 279 px in 224 px), statt mit '– 27…' abzuschneiden.", "reason": "U6: Zeitraum '21.12.2026 – 27.12.2026' ist nicht lesbar."},
+    {"id": "MD5", "screen": "calendar-week / calendar-day", "deviation": "Kurz-Events (15 min) erhalten Mindesthoehe (ca. 20–24 px) statt 12 px, ggf. mit Ueberlappungsversatz; Spaltenraster bleibt.", "reason": "U6: 137x12 px ist kaum les-/klickbar (Touch-Ziel)."},
+    {"id": "MD6", "screen": "calendar-month (mobil)", "deviation": "Monatszellen duerfen kompaktere Chips/Indikatoren zeigen und das bestehende Day-Sheet als Tagesdrilldown nutzen; 7x6-Raster bleibt.", "reason": "U6: 55,7-px-Spalten kuerzen Chips auf 4–8 Zeichen."},
+    {"id": "MD7", "screen": "global (Scheduled, Chat-Aktionen, Login, Settings)", "deviation": "Sichtbare Touch-Ziele duerfen auf >=44 px wachsen (Kartenaktionen, Badges, Login-Felder, Mobiler Settings-Toggle), ohne Reihenfolge/Position der Gruppen zu aendern.", "reason": "U5: 20–26 px hohe Aktionen und 36–40 px Login-Controls."},
+    {"id": "MD8", "screen": "settings-models / settings-themes (mobil)", "deviation": "Settings-Schiene mobil darf breiter als 96 px bzw. als einklappbare Navigation dargestellt werden; Labels >=12 px; 'Models'/'Model' gruppiert.", "reason": "U7: 9-px-Labels, 22 Nav-Punkte, doppeltes Models/Model, alle 57 Controls <44 px."},
+    {"id": "MD9", "screen": "calendar-month/week/day, scheduled, skills, newsletter, stats", "deviation": "Sidebar-Kopf zeigt das aktive Projekt statt 'Projekt auswaehlen …'; Sidebar-Blöcke und Breite 320 px bleiben.", "reason": "U8: Kontextfehler in Nicht-Chat-Views."}
+  ],
+  "forbiddenChanges": [
+    "Desktop-Shell-Masse aendern: Rail 72 px, Sidebar 320 px, Chat-Topbar 48 px, Chat-/History-Spalte max-width 760 px, Dateipanel rechts 575 px.",
+    "Reihenfolge der Rail-Items (oben: π, Neu, Projekte, Kalender, Geplant, Skills, Newsletter; unten: Statistik, Einstellungen, Seitenleiste) aendern oder Items entfernen.",
+    "Topbar-Reihenfolge rechts (Theme, Sprache, Session-Werkzeuge, Telemetrie, Token/Kosten/Kontext, Panel-Toggle) oder Mobile-Topbar-Reihenfolge aendern.",
+    "Composer-Footer-Reihenfolge aendern oder Controls (Bild, Datei, Modell | Thinking, Rolle, Komprimieren, Signalton, Kontext) entfernen/verschieben.",
+    "Quick-Phrases oder Antwort-Aktionen (KOPIEREN, AB HIER BEARBEITEN, NEUE SESSION) umbenennen, entfernen oder umsortieren.",
+    "Kalender-Paradigma ersetzen: 7x6-Monatsraster Mo–So, Wochenraster mit Ganztags-Zeile + Stunden 00–23, Tagesansicht, Day-Sheet mobil, Event-Dialog-Feldreihenfolge und Toolbar-Anordnung.",
+    "Kalender-Toolbar-Reihenfolge (‹, Heute, ›, Monatstitel, KW, Terminanzahl | MONAT, WOCHE, TAG, ICS IMPORTIEREN, ERINNERUNGEN ERLAUBEN, + NEUER TERMIN) aendern.",
+    "Settings-Sektionen entfernen oder Modal-Rahmen (3-spaltig, min(1180px, 95%) x 95%, × oben, Footer Abbrechen/Speichern) ersetzen.",
+    "Login-/Recover-Karte (~420 px) oder deren Kern-Copy (π omp, LOCAL · NO TELEMETRY, // SINGLE OPERATOR INSTANCE //, Welcome back, // SECURE ACCESS //, Sign in, Forgot password?) entfernen/umbenennen.",
+    "Mobiles 3x3-Nav-Grid (CHAT, PROJEKTE, KALENDER, GEPLANT, SKILLS, NEWSLETTER, STATS, EINSTELLUNGEN, + NEU) oder Sidebar-Drawer-Tabs (CHATS, DATEIEN) umstrukturieren.",
+    "Dateipanel von rechts nach links verschieben oder Tab/Kopf-Struktur (README.md, Source/Preview/Edit, Download/Close) entfernen.",
+    "Demo-Inhalte (Projekt-/Session-/Bot-/Task-/Termin-/Dateinamen) in Parity-Referenzen still umbenennen; Abweichungen nur als dokumentierte minimale Abweichung mit Begruendung."
+  ],
+  "demoContent": {
+    "generator": "docs/design/2026-12-full-reset/evidence/ist/setup-demo.py",
+    "project": {
+      "name": "omp-audit-project",
+      "path": "/tmp/omp-audit-project",
+      "secondProject": "omp-audit-project-2",
+      "files": ["docs", "src", "package.json", "README.md"],
+      "readmeBadge": "MARKDOWN · 4 LINES · 51 B"
+    },
+    "sessions": [
+      {"id": "11111111-aaaa-4bbb-8ccc-000000000001", "title": "Werkhalle: Navigation und Dichte pruefen", "date": "2026-12-20T09:15:00.000Z", "sidebarLabel": "Werkhalle: Navigation und Dichte …", "time": "21:24"},
+      {"id": "22222222-bbbb-4ccc-8ddd-000000000002", "title": "Kalender Dezember planen", "date": "2026-12-19T14:30:00.000Z"},
+      {"id": "33333333-cccc-4ddd-8eee-000000000003", "title": "Langer Verlauf: Ueberlauf und Dichte", "date": "2026-12-18T18:00:00.000Z", "sidebarLabel": "Langer Verlauf: Ueberlauf und Dick…"}
+    ],
+    "bots": ["Recherche-Bot", "Release-Waechter"],
+    "models": {
+      "provider": "demo-gateway",
+      "models": ["demo-pro", "demo-fast", "demo-max"],
+      "display": {"pro": "DEMO PRO", "fast": "DEMO FAST", "max": "DEMO MAX"},
+      "note": "Display-Schreibweise 'DEMO PRO' aus Screenshot; Provider/Modell-IDs aus setup-demo.py models.yml."
+    },
+    "quickPhrases": [
+      {"label": "Zusammenfassen", "display": "ZUSAMMENFASSEN", "text": "Fasse den bisherigen Verlauf in fuenf Stichpunkten zusammen."},
+      {"label": "Tests pruefen", "display": "TESTS PRUEFEN", "text": "Pruefe die letzten Aenderungen gegen die bestehenden Tests und melde nur echte Regressionen."},
+      {"label": "Review", "display": "REVIEW", "text": "Reviewe den aktuellen Diff aus Nutzerperspektive: Korrektheit, Lesbarkeit, Risiken."},
+      {"label": "Naechster Schritt", "display": "NAECHSTER SCHRITT", "text": "Schlage den naechsten konkreten Schritt vor und begruende ihn kurz."}
+    ],
+    "calendar": {
+      "month": "Dezember 2026",
+      "today": "2026-12-21",
+      "calendarWeek": "KW 52",
+      "eventCount": 21,
+      "events": [
+        {"id": "ev-1", "title": "Design-Review Werkhalle", "start": "2026-12-21T10:00", "end": "2026-12-21T11:30", "allDay": false, "color": "accent", "location": "Raum 3"},
+        {"id": "ev-2", "title": "Winter-Sprint Planung", "start": "2026-12-22", "end": "2026-12-22", "allDay": true, "color": "success"},
+        {"id": "ev-3", "title": "Wochen-Sync", "start": "2026-12-23T09:00", "end": "2026-12-23T09:30", "allDay": false, "color": "warning"},
+        {"id": "ev-4", "title": "Jahresabschluss", "start": "2026-12-24T14:00", "end": "2026-12-24T16:00", "allDay": false, "color": "violet", "location": "Online"},
+        {"id": "ev-5", "title": "Audit-Abgabe", "start": "2026-12-21", "end": "2026-12-21", "allDay": true, "color": "danger"},
+        {"id": "ev-6", "title": "1:1 mit Ops", "start": "2026-12-22T15:00", "end": "2026-12-22T15:45", "allDay": false, "color": "accent"},
+        {"id": "ev-7", "title": "Silvester-Vorbereitung", "start": "2026-12-31T17:00", "end": "2026-12-31T18:00", "allDay": false, "color": "warning"},
+        {"id": "ev-8", "title": "Adventskalender Tuerchen 21", "start": "2026-12-21T08:00", "end": "2026-12-21T08:15", "allDay": false, "color": "success"},
+        {"id": "ev-9", "title": "Team-Fruehstueck", "start": "2026-12-18T09:00", "end": "2026-12-18T10:00", "allDay": false, "color": "accent"},
+        {"id": "ev-10", "title": "Release omp-web 0.31", "start": "2026-12-17", "end": "2026-12-17", "allDay": true, "color": "accent"}
+      ],
+      "daySheetDay": "2026-12-21 (3 Termine am 21.12. in der Tagesliste)",
+      "observedToolbarCount": "21 Termine (aus Screenshot; setup-demo.py enthaelt 10 Einzeltermine, Serientermine erzeugen die angezeigten 21)"
+    },
+    "scheduledTasks": [
+      {"id": "task-1", "name": "Taeglicher Build-Check", "cron": "0 7 * * 1-5", "modelId": "demo-fast", "thinkingLevel": "medium", "enabled": true},
+      {"id": "task-2", "name": "Wochen-Newsletter KI", "cron": "0 8 * * 1", "modelId": "demo-max", "thinkingLevel": "high", "enabled": true, "lastRunStatus": "error"},
+      {"id": "task-3", "name": "Monatliches Backup-Protokoll", "cron": "0 6 1 * *", "modelId": "demo-pro", "enabled": false}
+    ],
+    "statsObservedState": "Erste Synchronisierung laeuft (Spinner; Demo ohne Usage-Historie)",
+    "newsletterObservedState": "Empty-State 'Noch kein Newsletter' + CTA 'Neuer Newsletter'",
+    "loginUser": "omp (Demo-User, Wegwerf-Passwort nur im lokalen Audit; kein echtes Secret)"
+  }
+}

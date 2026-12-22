@@ -1,0 +1,852 @@
+{
+  "slug": "broadsheet",
+  "generatedAt": "2026-12-21T20:50:57.456Z",
+  "tool": "verify.mjs",
+  "command": "taskset -c 0,1 node verify.mjs",
+  "environment": {
+    "browser": "Chrome for Testing",
+    "browserVersion": "157.0.8103.78",
+    "engine": "Chromium (headless)",
+    "executable": "/home/steimerbyte/.omp/puppeteer/chrome/linux-157.0.8103.78/chrome-linux64/chrome",
+    "playwrightCore": "1.65.1",
+    "node": "v22.24.0",
+    "platform": "linux",
+    "offline": true,
+    "viewports": [
+      "1440x900",
+      "1024x768",
+      "390x844"
+    ],
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "screens": [
+      "chat",
+      "nav",
+      "calendar",
+      "settings",
+      "login"
+    ],
+    "pagesChecked": 30,
+    "deviceScaleFactor": 1
+  },
+  "summary": {
+    "externalRequests": true,
+    "consoleAndPageErrors": true,
+    "horizontalOverflow": true,
+    "touchTargets": true,
+    "contrast": true,
+    "fonts": true,
+    "icons": true,
+    "accessibleNames": true,
+    "reducedMotion": true,
+    "focusVisible": true,
+    "interactions": true,
+    "png": true
+  },
+  "overall": "pass",
+  "checks": {
+    "png": {
+      "pass": true,
+      "count": 14,
+      "allExact": true,
+      "manifestMatches": true,
+      "totalBytes": 2198381,
+      "items": [
+        {
+          "file": "png/desktop-chat-dark.png",
+          "exists": true,
+          "width": 1440,
+          "height": 900,
+          "expectedWidth": 1440,
+          "expectedHeight": 900,
+          "exact": true,
+          "bytes": 246317
+        },
+        {
+          "file": "png/desktop-chat-light.png",
+          "exists": true,
+          "width": 1440,
+          "height": 900,
+          "expectedWidth": 1440,
+          "expectedHeight": 900,
+          "exact": true,
+          "bytes": 246518
+        },
+        {
+          "file": "png/desktop-nav-dark.png",
+          "exists": true,
+          "width": 1440,
+          "height": 900,
+          "expectedWidth": 1440,
+          "expectedHeight": 900,
+          "exact": true,
+          "bytes": 244612
+        },
+        {
+          "file": "png/desktop-nav-light.png",
+          "exists": true,
+          "width": 1440,
+          "height": 900,
+          "expectedWidth": 1440,
+          "expectedHeight": 900,
+          "exact": true,
+          "bytes": 243134
+        },
+        {
+          "file": "png/desktop-calendar-dark.png",
+          "exists": true,
+          "width": 1440,
+          "height": 900,
+          "expectedWidth": 1440,
+          "expectedHeight": 900,
+          "exact": true,
+          "bytes": 210653
+        },
+        {
+          "file": "png/desktop-calendar-light.png",
+          "exists": true,
+          "width": 1440,
+          "height": 900,
+          "expectedWidth": 1440,
+          "expectedHeight": 900,
+          "exact": true,
+          "bytes": 210689
+        },
+        {
+          "file": "png/desktop-settings-dark.png",
+          "exists": true,
+          "width": 1440,
+          "height": 900,
+          "expectedWidth": 1440,
+          "expectedHeight": 900,
+          "exact": true,
+          "bytes": 185161
+        },
+        {
+          "file": "png/desktop-settings-light.png",
+          "exists": true,
+          "width": 1440,
+          "height": 900,
+          "expectedWidth": 1440,
+          "expectedHeight": 900,
+          "exact": true,
+          "bytes": 186390
+        },
+        {
+          "file": "png/desktop-login-dark.png",
+          "exists": true,
+          "width": 1440,
+          "height": 900,
+          "expectedWidth": 1440,
+          "expectedHeight": 900,
+          "exact": true,
+          "bytes": 54815
+        },
+        {
+          "file": "png/desktop-login-light.png",
+          "exists": true,
+          "width": 1440,
+          "height": 900,
+          "expectedWidth": 1440,
+          "expectedHeight": 900,
+          "exact": true,
+          "bytes": 55404
+        },
+        {
+          "file": "png/mobile-chat-dark.png",
+          "exists": true,
+          "width": 390,
+          "height": 844,
+          "expectedWidth": 390,
+          "expectedHeight": 844,
+          "exact": true,
+          "bytes": 93688
+        },
+        {
+          "file": "png/mobile-chat-light.png",
+          "exists": true,
+          "width": 390,
+          "height": 844,
+          "expectedWidth": 390,
+          "expectedHeight": 844,
+          "exact": true,
+          "bytes": 93593
+        },
+        {
+          "file": "png/mobile-calendar-dark.png",
+          "exists": true,
+          "width": 390,
+          "height": 844,
+          "expectedWidth": 390,
+          "expectedHeight": 844,
+          "exact": true,
+          "bytes": 63981
+        },
+        {
+          "file": "png/mobile-calendar-light.png",
+          "exists": true,
+          "width": 390,
+          "height": 844,
+          "expectedWidth": 390,
+          "expectedHeight": 844,
+          "exact": true,
+          "bytes": 63426
+        }
+      ]
+    },
+    "externalRequests": {
+      "pass": true,
+      "count": 0,
+      "allowedSchemes": [
+        "file:",
+        "data:"
+      ],
+      "items": []
+    },
+    "consoleAndPageErrors": {
+      "pass": true,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "failedRequests": 0,
+      "items": []
+    },
+    "horizontalOverflow": {
+      "pass": true,
+      "maxScrollWidthDeltaPx": 0,
+      "worstAt": null,
+      "violations": [],
+      "pagesChecked": 30
+    },
+    "touchTargets": {
+      "pass": true,
+      "viewport": "390x844",
+      "minimumRequiredPx": 44,
+      "controlsMeasured": 160,
+      "minWidthPx": 44,
+      "minHeightPx": 44,
+      "violations": []
+    },
+    "fonts": {
+      "pass": true,
+      "localWoff2": true,
+      "faces": [
+        {
+          "family": "Inter",
+          "weight": "100 900",
+          "style": "normal",
+          "status": "loaded"
+        },
+        {
+          "family": "Geist Mono",
+          "weight": "400",
+          "style": "normal",
+          "status": "loaded"
+        }
+      ],
+      "bodyFontFamily": "Inter, system-ui, -apple-system, sans-serif",
+      "monoFontFamily": "\"Geist Mono\", ui-monospace, SFMono-Regular, Menlo, monospace",
+      "renderedPlatformFonts": {
+        "body": [
+          {
+            "family": "Geist Mono",
+            "custom": true,
+            "glyphs": 3
+          },
+          {
+            "family": "Inter",
+            "custom": true,
+            "glyphs": 242
+          }
+        ],
+        "mono": [
+          {
+            "family": "Geist Mono",
+            "custom": true,
+            "glyphs": 55
+          }
+        ]
+      }
+    },
+    "icons": {
+      "pass": true,
+      "inlineSvgIconsOnChat": 92,
+      "externalImages": 0,
+      "viewBox": "0 0 16 16",
+      "sampleBox": "16x16 px",
+      "style": "solid + 1.7px stroke glyphs, currentColor",
+      "details": {
+        "svgCount": 92,
+        "imgTags": 0,
+        "width16": true,
+        "ariaHidden": true,
+        "stroke": [
+          "1.7"
+        ],
+        "fillIcons": 28
+      }
+    },
+    "accessibleNames": {
+      "pass": true,
+      "controlsChecked": "all across 30 pages",
+      "unnamed": []
+    },
+    "contrast": {
+      "pass": true,
+      "method": "WCAG 2.x relative luminance from computed color and composited nearest opaque background; AA threshold 4.5:1 (large text >=24px or >=18.66px bold: 3:1)",
+      "pagesChecked": 30,
+      "textNodesChecked": 3646,
+      "inputsChecked": 42,
+      "minRatio": 4.53,
+      "minDetail": {
+        "text": "OMP",
+        "el": "span.who",
+        "ratio": 4.53,
+        "need": 4.5,
+        "fg": "rgb(194, 65, 12)",
+        "bg": "rgb(237, 240, 243)",
+        "size": 9.5,
+        "weight": 500,
+        "page": "desktop-1440x900-light-chat"
+      },
+      "belowAA": 0,
+      "violations": [],
+      "perPageMin": [
+        {
+          "page": "desktop-1440x900-dark-chat",
+          "min": 5.29,
+          "text": "läuft",
+          "el": "span"
+        },
+        {
+          "page": "desktop-1440x900-dark-nav",
+          "min": 5.29,
+          "text": "läuft",
+          "el": "span"
+        },
+        {
+          "page": "desktop-1440x900-dark-calendar",
+          "min": 4.59,
+          "text": "Mo",
+          "el": "span.dh-dow"
+        },
+        {
+          "page": "desktop-1440x900-dark-settings",
+          "min": 5.29,
+          "text": "läuft",
+          "el": "span"
+        },
+        {
+          "page": "desktop-1440x900-dark-login",
+          "min": 5.29,
+          "text": "OMP · Arbeitspult",
+          "el": "div.label"
+        },
+        {
+          "page": "desktop-1440x900-light-chat",
+          "min": 4.53,
+          "text": "OMP",
+          "el": "span.who"
+        },
+        {
+          "page": "desktop-1440x900-light-nav",
+          "min": 5.18,
+          "text": "O",
+          "el": "div.brand-mark"
+        },
+        {
+          "page": "desktop-1440x900-light-calendar",
+          "min": 4.78,
+          "text": "Mo",
+          "el": "span.dh-dow"
+        },
+        {
+          "page": "desktop-1440x900-light-settings",
+          "min": 5.18,
+          "text": "200k",
+          "el": "button.seg-btn"
+        },
+        {
+          "page": "desktop-1440x900-light-login",
+          "min": 5.18,
+          "text": "Arbeitspult öffnen",
+          "el": "button.btn.btn-primary"
+        },
+        {
+          "page": "tablet-1024x768-dark-chat",
+          "min": 5.29,
+          "text": "läuft",
+          "el": "span"
+        },
+        {
+          "page": "tablet-1024x768-dark-nav",
+          "min": 5.29,
+          "text": "läuft",
+          "el": "span"
+        },
+        {
+          "page": "tablet-1024x768-dark-calendar",
+          "min": 4.59,
+          "text": "Mo",
+          "el": "span.dh-dow"
+        },
+        {
+          "page": "tablet-1024x768-dark-settings",
+          "min": 5.29,
+          "text": "läuft",
+          "el": "span"
+        },
+        {
+          "page": "tablet-1024x768-dark-login",
+          "min": 5.29,
+          "text": "OMP · Arbeitspult",
+          "el": "div.label"
+        },
+        {
+          "page": "tablet-1024x768-light-chat",
+          "min": 4.53,
+          "text": "OMP",
+          "el": "span.who"
+        },
+        {
+          "page": "tablet-1024x768-light-nav",
+          "min": 5.18,
+          "text": "O",
+          "el": "div.brand-mark"
+        },
+        {
+          "page": "tablet-1024x768-light-calendar",
+          "min": 4.78,
+          "text": "Mo",
+          "el": "span.dh-dow"
+        },
+        {
+          "page": "tablet-1024x768-light-settings",
+          "min": 5.18,
+          "text": "200k",
+          "el": "button.seg-btn"
+        },
+        {
+          "page": "tablet-1024x768-light-login",
+          "min": 5.18,
+          "text": "Arbeitspult öffnen",
+          "el": "button.btn.btn-primary"
+        },
+        {
+          "page": "mobile-390x844-dark-chat",
+          "min": 5.46,
+          "text": "bash",
+          "el": "span.t-name.c-accent"
+        },
+        {
+          "page": "mobile-390x844-dark-nav",
+          "min": 6.11,
+          "text": "O",
+          "el": "div.brand-mark.sm"
+        },
+        {
+          "page": "mobile-390x844-dark-calendar",
+          "min": 6.11,
+          "text": "O",
+          "el": "div.brand-mark.sm"
+        },
+        {
+          "page": "mobile-390x844-dark-settings",
+          "min": 5.29,
+          "text": "Rolle",
+          "el": "th"
+        },
+        {
+          "page": "mobile-390x844-dark-login",
+          "min": 5.29,
+          "text": "OMP · Arbeitspult",
+          "el": "div.label"
+        },
+        {
+          "page": "mobile-390x844-light-chat",
+          "min": 4.53,
+          "text": "OMP",
+          "el": "span.who"
+        },
+        {
+          "page": "mobile-390x844-light-nav",
+          "min": 5.18,
+          "text": "O",
+          "el": "div.brand-mark.sm"
+        },
+        {
+          "page": "mobile-390x844-light-calendar",
+          "min": 5.18,
+          "text": "JETZT 11:42",
+          "el": "span.now-pill.mono"
+        },
+        {
+          "page": "mobile-390x844-light-settings",
+          "min": 5.18,
+          "text": "200k",
+          "el": "button.seg-btn"
+        },
+        {
+          "page": "mobile-390x844-light-login",
+          "min": 5.18,
+          "text": "Arbeitspult öffnen",
+          "el": "button.btn.btn-primary"
+        }
+      ],
+      "subtleTextNote": "Muted #9AA7B4 (dark) / #4B5563 (light) ist für Meta-Text zugelassen (>=5.29:1 auf allen Flächen); dekorative Pseudo-Trenner (::before \"·\") sind keine Textknoten."
+    },
+    "reducedMotion": {
+      "pass": true,
+      "normalTransitionMs": "0.14s, 0.14s",
+      "normalBtnTransitionMs": "0.12s, 0.12s",
+      "normalEase": "cubic-bezier(0.2, 0, 0, 1), cubic-bezier(0.2, 0, 0, 1)",
+      "reducedMediaMatches": true,
+      "reducedAllZero": true,
+      "reducedDialogOpenZero": true,
+      "reducedDialogClosesImmediately": true,
+      "settingsMotionSwitchSetsReduced": true,
+      "details": {
+        "normal": {
+          "reduced": false,
+          "btn": {
+            "transitionDuration": "0.12s, 0.12s",
+            "transitionTimingFunction": "cubic-bezier(0.2, 0, 0, 1), cubic-bezier(0.2, 0, 0, 1)",
+            "animationDuration": "0s"
+          },
+          "switchTrack": {
+            "transitionDuration": "0.12s",
+            "transitionTimingFunction": "cubic-bezier(0.2, 0, 0, 1)",
+            "animationDuration": "0s"
+          },
+          "rail": {
+            "transitionDuration": "0s",
+            "transitionTimingFunction": "ease",
+            "animationDuration": "0s"
+          },
+          "dialog": {
+            "transitionDuration": "0.14s, 0.14s",
+            "transitionTimingFunction": "cubic-bezier(0.2, 0, 0, 1), cubic-bezier(0.2, 0, 0, 1)",
+            "animationDuration": "0s"
+          },
+          "dataMotion": null,
+          "openDialog": {
+            "reduced": false,
+            "btn": {
+              "transitionDuration": "0.12s, 0.12s",
+              "transitionTimingFunction": "cubic-bezier(0.2, 0, 0, 1), cubic-bezier(0.2, 0, 0, 1)",
+              "animationDuration": "0s"
+            },
+            "switchTrack": {
+              "transitionDuration": "0.12s",
+              "transitionTimingFunction": "cubic-bezier(0.2, 0, 0, 1)",
+              "animationDuration": "0s"
+            },
+            "rail": {
+              "transitionDuration": "0s",
+              "transitionTimingFunction": "ease",
+              "animationDuration": "0s"
+            },
+            "dialog": {
+              "transitionDuration": "0.14s, 0.14s",
+              "transitionTimingFunction": "cubic-bezier(0.2, 0, 0, 1), cubic-bezier(0.2, 0, 0, 1)",
+              "animationDuration": "0s"
+            },
+            "dataMotion": null
+          },
+          "closedAfter250ms": true
+        },
+        "reduced": {
+          "reduced": true,
+          "btn": {
+            "transitionDuration": "0s",
+            "transitionTimingFunction": "ease",
+            "animationDuration": "0s"
+          },
+          "switchTrack": {
+            "transitionDuration": "0s",
+            "transitionTimingFunction": "ease",
+            "animationDuration": "0s"
+          },
+          "rail": {
+            "transitionDuration": "0s",
+            "transitionTimingFunction": "ease",
+            "animationDuration": "0s"
+          },
+          "dialog": {
+            "transitionDuration": "0s",
+            "transitionTimingFunction": "ease",
+            "animationDuration": "0s"
+          },
+          "dataMotion": null,
+          "openDialog": {
+            "reduced": true,
+            "btn": {
+              "transitionDuration": "0s",
+              "transitionTimingFunction": "ease",
+              "animationDuration": "0s"
+            },
+            "switchTrack": {
+              "transitionDuration": "0s",
+              "transitionTimingFunction": "ease",
+              "animationDuration": "0s"
+            },
+            "rail": {
+              "transitionDuration": "0s",
+              "transitionTimingFunction": "ease",
+              "animationDuration": "0s"
+            },
+            "dialog": {
+              "transitionDuration": "0s",
+              "transitionTimingFunction": "ease",
+              "animationDuration": "0s"
+            },
+            "dataMotion": null
+          },
+          "closedImmediately": true
+        },
+        "dataMotion": {
+          "attr": "reduced",
+          "btn": "0s",
+          "switchBtn": "0s"
+        },
+        "dataMotionReset": null
+      }
+    },
+    "focusVisible": {
+      "pass": true,
+      "tabStop": {
+        "tag": "BUTTON",
+        "cls": "side-link active",
+        "text": "Sitzungen4",
+        "outlineWidth": "2px",
+        "outlineStyle": "solid",
+        "outlineColor": "rgb(255, 107, 61)",
+        "outlineOffset": "-2px",
+        "matchesFocusVisible": true
+      },
+      "ringSample": {
+        "id": "themeToggle",
+        "outlineWidth": "2px",
+        "outlineStyle": "solid",
+        "outlineColor": "rgb(255, 107, 61)",
+        "outlineOffset": "2px",
+        "matchesFocusVisible": true
+      }
+    },
+    "interactions": {
+      "pass": true,
+      "count": 14,
+      "passed": 14,
+      "results": [
+        {
+          "name": "theme-toggle",
+          "pass": true,
+          "detail": {
+            "afterFirst": {
+              "theme": "light",
+              "label": "Newsprint",
+              "rail": "Newsprint (Hell)"
+            },
+            "afterSecond": {
+              "theme": "dark",
+              "label": "Slate"
+            }
+          }
+        },
+        {
+          "name": "settings-theme-segment",
+          "pass": true,
+          "detail": {
+            "theme": "light",
+            "pressed": "true",
+            "darkPressed": "false"
+          }
+        },
+        {
+          "name": "settings-categories-crud",
+          "pass": true,
+          "detail": {
+            "cat1": {
+              "activeBtn": "phrases",
+              "panelVisible": true,
+              "modelleHidden": true
+            },
+            "before": 5,
+            "afterAdd": 6,
+            "afterDel": 5,
+            "pwNote": "Gespeichert · 11:43",
+            "saveNote": "Gespeichert · 11:43"
+          }
+        },
+        {
+          "name": "scheduled-task-toggle",
+          "pass": true,
+          "detail": {
+            "tBefore": "false",
+            "tAfter": {
+              "checked": "true",
+              "chip": "Aktiv"
+            },
+            "tReset": {
+              "checked": "false",
+              "chip": "Pausiert"
+            }
+          }
+        },
+        {
+          "name": "command-palette",
+          "pass": true,
+          "detail": {
+            "cmdOpen": {
+              "open": true,
+              "focusId": "cmdInput",
+              "role": "dialog",
+              "modal": "true"
+            },
+            "visibleItems": [
+              "Kalender öffnenWoche 52"
+            ],
+            "cmdScreen": "calendar"
+          }
+        },
+        {
+          "name": "calendar-event-dialog",
+          "pass": true,
+          "detail": {
+            "dlgOpen": {
+              "open": true,
+              "dialogHasFocus": true,
+              "title": "Design-Review omp-web"
+            },
+            "trapped": true,
+            "dlgClosed": {
+              "hidden": true,
+              "focusEvent": "review"
+            }
+          }
+        },
+        {
+          "name": "new-event-dialog",
+          "pass": true,
+          "detail": {
+            "newEv": {
+              "open": true,
+              "title": "Neuer Termin",
+              "inputs": 5
+            },
+            "newEvClosed": true
+          }
+        },
+        {
+          "name": "calendar-day-navigation",
+          "pass": true,
+          "detail": {
+            "day1": {
+              "active": "thu",
+              "selectedCols": 1,
+              "holiday": true
+            },
+            "day2": "fri",
+            "day3": "mon"
+          }
+        },
+        {
+          "name": "composer-cycle-and-send",
+          "pass": true,
+          "detail": {
+            "model0": "claude-sonnet-4-5",
+            "model1": "gpt-5.2-codex",
+            "countBefore": 3,
+            "sent": {
+              "count": 4,
+              "lastText": "USER11:43 · gerade gesendetTestnachricht aus dem Click-Dummy",
+              "isUser": true,
+              "label": "Gesendet",
+              "input": ""
+            }
+          }
+        },
+        {
+          "name": "sidebar-navigation",
+          "pass": true,
+          "detail": {
+            "screen": "nav",
+            "activeLink": "nav"
+          }
+        },
+        {
+          "name": "mobile-rail-drawer",
+          "pass": true,
+          "detail": {
+            "tab0": "chat",
+            "railOpen": {
+              "open": true,
+              "visibility": "visible",
+              "expanded": "true",
+              "focusInRail": true,
+              "focusId": "railClose"
+            },
+            "railClosed": {
+              "open": false,
+              "expanded": "false",
+              "focusReturned": true,
+              "visibility": "hidden"
+            }
+          }
+        },
+        {
+          "name": "mobile-calendar-view",
+          "pass": true,
+          "detail": {
+            "calTab": {
+              "screen": "calendar",
+              "activeTab": "calendar",
+              "hasDayChips": 5,
+              "agenda": 3
+            },
+            "mDlg": {
+              "open": true,
+              "title": "Design-Review omp-web",
+              "focusInside": true
+            },
+            "mDlgClosed": true
+          }
+        },
+        {
+          "name": "mobile-chat-run-fits-viewport",
+          "pass": true,
+          "detail": {
+            "scrollHeight": 504,
+            "clientHeight": 504,
+            "fullyVisible": true,
+            "completeGoal": true,
+            "secondAgentVisible": true
+          }
+        },
+        {
+          "name": "tablet-1024-rail-drawer",
+          "pass": true,
+          "detail": {
+            "railBefore": "hidden",
+            "railOpen": {
+              "open": true,
+              "visibility": "visible",
+              "left": 684,
+              "right": 1024,
+              "innerWidth": 1024,
+              "focusInRail": true,
+              "expanded": "true",
+              "docOverflow": 0
+            },
+            "railClosed": {
+              "open": false,
+              "visibility": "hidden",
+              "focusReturned": true
+            }
+          }
+        }
+      ]
+    }
+  }
+}

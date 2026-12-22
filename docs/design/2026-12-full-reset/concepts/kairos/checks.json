@@ -1,0 +1,3085 @@
+{
+  "slug": "kairos",
+  "generatedAt": "2026-12-21T21:09:52.470Z",
+  "browser": {
+    "name": "Google Chrome for Testing",
+    "engine": "Chromium",
+    "version": "157.0.8103.78",
+    "playwrightCore": "1.65.1",
+    "executablePath": "/home/steimerbyte/.omp/puppeteer/chrome/linux-157.0.8103.78/chrome-linux64/chrome"
+  },
+  "thresholds": {
+    "contrastNormal": 4.5,
+    "contrastLarge": 3,
+    "largeTextPx": 24,
+    "largeBoldTextPx": 18.66,
+    "mobileTouchPx": 44,
+    "mobileBreakpointPx": 480,
+    "externalRequests": 0,
+    "errors": 0
+  },
+  "viewports": [
+    {
+      "name": "desktop",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "name": "tablet",
+      "width": 1024,
+      "height": 768
+    },
+    {
+      "name": "mobile",
+      "width": 390,
+      "height": 844
+    }
+  ],
+  "matrix": [
+    {
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "screen": "chat",
+      "url": "index.html?screen=chat&theme=dark",
+      "externalRequests": 0,
+      "failedRequests": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "overflow": false,
+      "layout": {
+        "docScrollWidth": 1440,
+        "docClientWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "bodyClientWidth": 1440,
+        "overflow": false,
+        "beyondViewport": []
+      },
+      "contrast": {
+        "checked": 150,
+        "min": 6.82,
+        "minInfo": {
+          "tag": "span",
+          "cls": "tool tool-bash",
+          "text": "bash",
+          "ratio": 6.82,
+          "required": 4.5,
+          "fontSize": 9,
+          "weight": 400,
+          "color": "#9dbfaf",
+          "bg": "#223129"
+        },
+        "violations": []
+      },
+      "touch": {
+        "applicable": false
+      },
+      "fonts": {
+        "loadedFamilies": [
+          "Geist Mono",
+          "Inter",
+          "Kairos Serif"
+        ],
+        "checks": {
+          "inter": true,
+          "geistMono": true,
+          "kairosSerif": true
+        }
+      },
+      "motion": {
+        "prefersReduce": true,
+        "samples": [
+          {
+            "sel": ".screen-chat .entry",
+            "animationName": "none",
+            "animationDuration": "1e-06s",
+            "transitionDuration": "1e-06s",
+            "opacity": "1",
+            "transform": "none"
+          },
+          {
+            "sel": ".screen-chat .entry .marker",
+            "animationName": "none",
+            "animationDuration": "1e-06s",
+            "transitionDuration": "1e-06s",
+            "opacity": "1",
+            "transform": "none"
+          },
+          {
+            "sel": ".screen-chat .day-head",
+            "animationName": "none",
+            "animationDuration": "1e-06s",
+            "transitionDuration": "1e-06s",
+            "opacity": "1",
+            "transform": "none"
+          },
+          {
+            "sel": ".screen-chat .ctx-sheet",
+            "animationName": "none",
+            "animationDuration": "1e-06s",
+            "transitionDuration": "1e-06s",
+            "opacity": "1",
+            "transform": "none"
+          },
+          {
+            "sel": ".composer",
+            "animationName": "none",
+            "animationDuration": "1e-06s",
+            "transitionDuration": "1e-06s",
+            "opacity": "1",
+            "transform": "none"
+          },
+          {
+            "sel": ".dialog",
+            "animationName": "none",
+            "animationDuration": "1e-06s",
+            "transitionDuration": "1e-06s",
+            "opacity": "0",
+            "transform": "none"
+          }
+        ]
+      }
+    },
+    {
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "screen": "nav",
+      "url": "index.html?screen=nav&theme=dark",
+      "externalRequests": 0,
+      "failedRequests": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "overflow": false,
+      "layout": {
+        "docScrollWidth": 1440,
+        "docClientWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "bodyClientWidth": 1440,
+        "overflow": false,
+        "beyondViewport": []
+      },
+      "contrast": {
+        "checked": 58,
+        "min": 6.96,
+        "minInfo": {
+          "tag": "span",
+          "cls": "session-time",
+          "text": "09:12",
+          "ratio": 6.96,
+          "required": 4.5,
+          "fontSize": 9.5,
+          "weight": 400,
+          "color": "#b9ae9f",
+          "bg": "#2a251f"
+        },
+        "violations": []
+      },
+      "touch": {
+        "applicable": false
+      }
+    },
+    {
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "screen": "calendar",
+      "url": "index.html?screen=calendar&theme=dark",
+      "externalRequests": 0,
+      "failedRequests": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "overflow": false,
+      "layout": {
+        "docScrollWidth": 1440,
+        "docClientWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "bodyClientWidth": 1440,
+        "overflow": false,
+        "beyondViewport": []
+      },
+      "contrast": {
+        "checked": 129,
+        "min": 6.96,
+        "minInfo": {
+          "tag": "span",
+          "cls": "mono",
+          "text": "Termine",
+          "ratio": 6.96,
+          "required": 4.5,
+          "fontSize": 8.5,
+          "weight": 400,
+          "color": "#b9ae9f",
+          "bg": "#2a251f"
+        },
+        "violations": []
+      },
+      "touch": {
+        "applicable": false
+      },
+      "styleProbe": {
+        "selector": ".ms-day.is-today",
+        "bg": "rgb(255, 176, 136)",
+        "color": "rgb(43, 21, 8)"
+      }
+    },
+    {
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "screen": "settings",
+      "url": "index.html?screen=settings&theme=dark",
+      "externalRequests": 0,
+      "failedRequests": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "overflow": false,
+      "layout": {
+        "docScrollWidth": 1440,
+        "docClientWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "bodyClientWidth": 1440,
+        "overflow": false,
+        "beyondViewport": []
+      },
+      "contrast": {
+        "checked": 49,
+        "min": 6.82,
+        "minInfo": {
+          "tag": "span",
+          "cls": "row-tag row-tag--olive",
+          "text": "plan",
+          "ratio": 6.82,
+          "required": 4.5,
+          "fontSize": 9.5,
+          "weight": 400,
+          "color": "#9dbfaf",
+          "bg": "#223129"
+        },
+        "violations": []
+      },
+      "touch": {
+        "applicable": false
+      },
+      "styleProbe": {
+        "selector": ".btn.btn-primary",
+        "bg": "rgb(255, 176, 136)",
+        "color": "rgb(43, 21, 8)"
+      }
+    },
+    {
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "theme": "dark",
+      "screen": "login",
+      "url": "index.html?screen=login&theme=dark",
+      "externalRequests": 0,
+      "failedRequests": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "overflow": false,
+      "layout": {
+        "docScrollWidth": 1440,
+        "docClientWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "bodyClientWidth": 1440,
+        "overflow": false,
+        "beyondViewport": []
+      },
+      "contrast": {
+        "checked": 20,
+        "min": 6.96,
+        "minInfo": {
+          "tag": "div",
+          "cls": "eyebrow",
+          "text": "omp-web · Kairos",
+          "ratio": 6.96,
+          "required": 4.5,
+          "fontSize": 10,
+          "weight": 400,
+          "color": "#b9ae9f",
+          "bg": "#2a251f"
+        },
+        "violations": []
+      },
+      "touch": {
+        "applicable": false
+      }
+    },
+    {
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "screen": "chat",
+      "url": "index.html?screen=chat&theme=light",
+      "externalRequests": 0,
+      "failedRequests": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "overflow": false,
+      "layout": {
+        "docScrollWidth": 1440,
+        "docClientWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "bodyClientWidth": 1440,
+        "overflow": false,
+        "beyondViewport": []
+      },
+      "contrast": {
+        "checked": 150,
+        "min": 5.06,
+        "minInfo": {
+          "tag": "span",
+          "cls": "badge-soft",
+          "text": "Heute",
+          "ratio": 5.06,
+          "required": 4.5,
+          "fontSize": 9,
+          "weight": 400,
+          "color": "#a83708",
+          "bg": "#f5ded1"
+        },
+        "violations": []
+      },
+      "touch": {
+        "applicable": false
+      },
+      "fonts": {
+        "loadedFamilies": [
+          "Geist Mono",
+          "Inter",
+          "Kairos Serif"
+        ],
+        "checks": {
+          "inter": true,
+          "geistMono": true,
+          "kairosSerif": true
+        }
+      },
+      "motion": {
+        "prefersReduce": true,
+        "samples": [
+          {
+            "sel": ".screen-chat .entry",
+            "animationName": "none",
+            "animationDuration": "1e-06s",
+            "transitionDuration": "1e-06s",
+            "opacity": "1",
+            "transform": "none"
+          },
+          {
+            "sel": ".screen-chat .entry .marker",
+            "animationName": "none",
+            "animationDuration": "1e-06s",
+            "transitionDuration": "1e-06s",
+            "opacity": "1",
+            "transform": "none"
+          },
+          {
+            "sel": ".screen-chat .day-head",
+            "animationName": "none",
+            "animationDuration": "1e-06s",
+            "transitionDuration": "1e-06s",
+            "opacity": "1",
+            "transform": "none"
+          },
+          {
+            "sel": ".screen-chat .ctx-sheet",
+            "animationName": "none",
+            "animationDuration": "1e-06s",
+            "transitionDuration": "1e-06s",
+            "opacity": "1",
+            "transform": "none"
+          },
+          {
+            "sel": ".composer",
+            "animationName": "none",
+            "animationDuration": "1e-06s",
+            "transitionDuration": "1e-06s",
+            "opacity": "1",
+            "transform": "none"
+          },
+          {
+            "sel": ".dialog",
+            "animationName": "none",
+            "animationDuration": "1e-06s",
+            "transitionDuration": "1e-06s",
+            "opacity": "0",
+            "transform": "none"
+          }
+        ]
+      }
+    },
+    {
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "screen": "nav",
+      "url": "index.html?screen=nav&theme=light",
+      "externalRequests": 0,
+      "failedRequests": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "overflow": false,
+      "layout": {
+        "docScrollWidth": 1440,
+        "docClientWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "bodyClientWidth": 1440,
+        "overflow": false,
+        "beyondViewport": []
+      },
+      "contrast": {
+        "checked": 58,
+        "min": 5.06,
+        "minInfo": {
+          "tag": "button",
+          "cls": "reg-nav-item is-active",
+          "text": "Sitzungen",
+          "ratio": 5.06,
+          "required": 4.5,
+          "fontSize": 13.5,
+          "weight": 400,
+          "color": "#a83708",
+          "bg": "#f5ded1"
+        },
+        "violations": []
+      },
+      "touch": {
+        "applicable": false
+      }
+    },
+    {
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "screen": "calendar",
+      "url": "index.html?screen=calendar&theme=light",
+      "externalRequests": 0,
+      "failedRequests": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "overflow": false,
+      "layout": {
+        "docScrollWidth": 1440,
+        "docClientWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "bodyClientWidth": 1440,
+        "overflow": false,
+        "beyondViewport": []
+      },
+      "contrast": {
+        "checked": 129,
+        "min": 4.84,
+        "minInfo": {
+          "tag": "span",
+          "cls": "ms-day is-today is-busy",
+          "text": "21",
+          "ratio": 4.84,
+          "required": 4.5,
+          "fontSize": 9.5,
+          "weight": 500,
+          "color": "#faf7f0",
+          "bg": "#c2410c"
+        },
+        "violations": []
+      },
+      "touch": {
+        "applicable": false
+      },
+      "styleProbe": {
+        "selector": ".ms-day.is-today",
+        "bg": "rgb(194, 65, 12)",
+        "color": "rgb(250, 247, 240)"
+      }
+    },
+    {
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "screen": "settings",
+      "url": "index.html?screen=settings&theme=light",
+      "externalRequests": 0,
+      "failedRequests": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "overflow": false,
+      "layout": {
+        "docScrollWidth": 1440,
+        "docClientWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "bodyClientWidth": 1440,
+        "overflow": false,
+        "beyondViewport": []
+      },
+      "contrast": {
+        "checked": 49,
+        "min": 4.84,
+        "minInfo": {
+          "tag": "button",
+          "cls": "btn btn-primary btn-block",
+          "text": "Fertig",
+          "ratio": 4.84,
+          "required": 4.5,
+          "fontSize": 13,
+          "weight": 500,
+          "color": "#faf7f0",
+          "bg": "#c2410c"
+        },
+        "violations": []
+      },
+      "touch": {
+        "applicable": false
+      },
+      "styleProbe": {
+        "selector": ".btn.btn-primary",
+        "bg": "rgb(194, 65, 12)",
+        "color": "rgb(250, 247, 240)"
+      }
+    },
+    {
+      "viewport": "desktop",
+      "width": 1440,
+      "height": 900,
+      "theme": "light",
+      "screen": "login",
+      "url": "index.html?screen=login&theme=light",
+      "externalRequests": 0,
+      "failedRequests": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "overflow": false,
+      "layout": {
+        "docScrollWidth": 1440,
+        "docClientWidth": 1440,
+        "bodyScrollWidth": 1440,
+        "bodyClientWidth": 1440,
+        "overflow": false,
+        "beyondViewport": []
+      },
+      "contrast": {
+        "checked": 20,
+        "min": 4.84,
+        "minInfo": {
+          "tag": "button",
+          "cls": "btn btn-primary btn-block",
+          "text": "Anmelden",
+          "ratio": 4.84,
+          "required": 4.5,
+          "fontSize": 13,
+          "weight": 500,
+          "color": "#faf7f0",
+          "bg": "#c2410c"
+        },
+        "violations": []
+      },
+      "touch": {
+        "applicable": false
+      }
+    },
+    {
+      "viewport": "tablet",
+      "width": 1024,
+      "height": 768,
+      "theme": "dark",
+      "screen": "chat",
+      "url": "index.html?screen=chat&theme=dark",
+      "externalRequests": 0,
+      "failedRequests": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "overflow": false,
+      "layout": {
+        "docScrollWidth": 1024,
+        "docClientWidth": 1024,
+        "bodyScrollWidth": 1024,
+        "bodyClientWidth": 1024,
+        "overflow": false,
+        "beyondViewport": []
+      },
+      "contrast": {
+        "checked": 103,
+        "min": 6.82,
+        "minInfo": {
+          "tag": "span",
+          "cls": "tool tool-bash",
+          "text": "bash",
+          "ratio": 6.82,
+          "required": 4.5,
+          "fontSize": 9,
+          "weight": 400,
+          "color": "#9dbfaf",
+          "bg": "#223129"
+        },
+        "violations": []
+      },
+      "touch": {
+        "applicable": false
+      },
+      "fonts": {
+        "loadedFamilies": [
+          "Geist Mono",
+          "Inter",
+          "Kairos Serif"
+        ],
+        "checks": {
+          "inter": true,
+          "geistMono": true,
+          "kairosSerif": true
+        }
+      },
+      "motion": {
+        "prefersReduce": true,
+        "samples": [
+          {
+            "sel": ".screen-chat .entry",
+            "animationName": "none",
+            "animationDuration": "1e-06s",
+            "transitionDuration": "1e-06s",
+            "opacity": "1",
+            "transform": "none"
+          },
+          {
+            "sel": ".screen-chat .entry .marker",
+            "animationName": "none",
+            "animationDuration": "1e-06s",
+            "transitionDuration": "1e-06s",
+            "opacity": "1",
+            "transform": "none"
+          },
+          {
+            "sel": ".screen-chat .day-head",
+            "animationName": "none",
+            "animationDuration": "1e-06s",
+            "transitionDuration": "1e-06s",
+            "opacity": "1",
+            "transform": "none"
+          },
+          {
+            "sel": ".screen-chat .ctx-sheet",
+            "animationName": "none",
+            "animationDuration": "1e-06s",
+            "transitionDuration": "1e-06s",
+            "opacity": "1",
+            "transform": "none"
+          },
+          {
+            "sel": ".composer",
+            "animationName": "none",
+            "animationDuration": "1e-06s",
+            "transitionDuration": "1e-06s",
+            "opacity": "1",
+            "transform": "none"
+          },
+          {
+            "sel": ".dialog",
+            "animationName": "none",
+            "animationDuration": "1e-06s",
+            "transitionDuration": "1e-06s",
+            "opacity": "0",
+            "transform": "none"
+          }
+        ]
+      }
+    },
+    {
+      "viewport": "tablet",
+      "width": 1024,
+      "height": 768,
+      "theme": "dark",
+      "screen": "nav",
+      "url": "index.html?screen=nav&theme=dark",
+      "externalRequests": 0,
+      "failedRequests": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "overflow": false,
+      "layout": {
+        "docScrollWidth": 1024,
+        "docClientWidth": 1024,
+        "bodyScrollWidth": 1024,
+        "bodyClientWidth": 1024,
+        "overflow": false,
+        "beyondViewport": []
+      },
+      "contrast": {
+        "checked": 58,
+        "min": 6.96,
+        "minInfo": {
+          "tag": "span",
+          "cls": "session-time",
+          "text": "09:12",
+          "ratio": 6.96,
+          "required": 4.5,
+          "fontSize": 9.5,
+          "weight": 400,
+          "color": "#b9ae9f",
+          "bg": "#2a251f"
+        },
+        "violations": []
+      },
+      "touch": {
+        "applicable": false
+      }
+    },
+    {
+      "viewport": "tablet",
+      "width": 1024,
+      "height": 768,
+      "theme": "dark",
+      "screen": "calendar",
+      "url": "index.html?screen=calendar&theme=dark",
+      "externalRequests": 0,
+      "failedRequests": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "overflow": false,
+      "layout": {
+        "docScrollWidth": 1024,
+        "docClientWidth": 1024,
+        "bodyScrollWidth": 1024,
+        "bodyClientWidth": 1024,
+        "overflow": false,
+        "beyondViewport": []
+      },
+      "contrast": {
+        "checked": 102,
+        "min": 7.67,
+        "minInfo": {
+          "tag": "span",
+          "cls": "mono",
+          "text": "Dezember 2026 · Kalenderstreifen",
+          "ratio": 7.67,
+          "required": 4.5,
+          "fontSize": 9,
+          "weight": 400,
+          "color": "#b9ae9f",
+          "bg": "#211d18"
+        },
+        "violations": []
+      },
+      "touch": {
+        "applicable": false
+      },
+      "styleProbe": {
+        "selector": ".ms-day.is-today",
+        "bg": "rgb(255, 176, 136)",
+        "color": "rgb(43, 21, 8)"
+      }
+    },
+    {
+      "viewport": "tablet",
+      "width": 1024,
+      "height": 768,
+      "theme": "dark",
+      "screen": "settings",
+      "url": "index.html?screen=settings&theme=dark",
+      "externalRequests": 0,
+      "failedRequests": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "overflow": false,
+      "layout": {
+        "docScrollWidth": 1024,
+        "docClientWidth": 1024,
+        "bodyScrollWidth": 1024,
+        "bodyClientWidth": 1024,
+        "overflow": false,
+        "beyondViewport": []
+      },
+      "contrast": {
+        "checked": 49,
+        "min": 6.82,
+        "minInfo": {
+          "tag": "span",
+          "cls": "row-tag row-tag--olive",
+          "text": "plan",
+          "ratio": 6.82,
+          "required": 4.5,
+          "fontSize": 9.5,
+          "weight": 400,
+          "color": "#9dbfaf",
+          "bg": "#223129"
+        },
+        "violations": []
+      },
+      "touch": {
+        "applicable": false
+      },
+      "styleProbe": {
+        "selector": ".btn.btn-primary",
+        "bg": "rgb(255, 176, 136)",
+        "color": "rgb(43, 21, 8)"
+      }
+    },
+    {
+      "viewport": "tablet",
+      "width": 1024,
+      "height": 768,
+      "theme": "dark",
+      "screen": "login",
+      "url": "index.html?screen=login&theme=dark",
+      "externalRequests": 0,
+      "failedRequests": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "overflow": false,
+      "layout": {
+        "docScrollWidth": 1024,
+        "docClientWidth": 1024,
+        "bodyScrollWidth": 1024,
+        "bodyClientWidth": 1024,
+        "overflow": false,
+        "beyondViewport": []
+      },
+      "contrast": {
+        "checked": 20,
+        "min": 6.96,
+        "minInfo": {
+          "tag": "div",
+          "cls": "eyebrow",
+          "text": "omp-web · Kairos",
+          "ratio": 6.96,
+          "required": 4.5,
+          "fontSize": 10,
+          "weight": 400,
+          "color": "#b9ae9f",
+          "bg": "#2a251f"
+        },
+        "violations": []
+      },
+      "touch": {
+        "applicable": false
+      }
+    },
+    {
+      "viewport": "tablet",
+      "width": 1024,
+      "height": 768,
+      "theme": "light",
+      "screen": "chat",
+      "url": "index.html?screen=chat&theme=light",
+      "externalRequests": 0,
+      "failedRequests": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "overflow": false,
+      "layout": {
+        "docScrollWidth": 1024,
+        "docClientWidth": 1024,
+        "bodyScrollWidth": 1024,
+        "bodyClientWidth": 1024,
+        "overflow": false,
+        "beyondViewport": []
+      },
+      "contrast": {
+        "checked": 103,
+        "min": 5.06,
+        "minInfo": {
+          "tag": "span",
+          "cls": "badge-soft",
+          "text": "Heute",
+          "ratio": 5.06,
+          "required": 4.5,
+          "fontSize": 9,
+          "weight": 400,
+          "color": "#a83708",
+          "bg": "#f5ded1"
+        },
+        "violations": []
+      },
+      "touch": {
+        "applicable": false
+      },
+      "fonts": {
+        "loadedFamilies": [
+          "Geist Mono",
+          "Inter",
+          "Kairos Serif"
+        ],
+        "checks": {
+          "inter": true,
+          "geistMono": true,
+          "kairosSerif": true
+        }
+      },
+      "motion": {
+        "prefersReduce": true,
+        "samples": [
+          {
+            "sel": ".screen-chat .entry",
+            "animationName": "none",
+            "animationDuration": "1e-06s",
+            "transitionDuration": "1e-06s",
+            "opacity": "1",
+            "transform": "none"
+          },
+          {
+            "sel": ".screen-chat .entry .marker",
+            "animationName": "none",
+            "animationDuration": "1e-06s",
+            "transitionDuration": "1e-06s",
+            "opacity": "1",
+            "transform": "none"
+          },
+          {
+            "sel": ".screen-chat .day-head",
+            "animationName": "none",
+            "animationDuration": "1e-06s",
+            "transitionDuration": "1e-06s",
+            "opacity": "1",
+            "transform": "none"
+          },
+          {
+            "sel": ".screen-chat .ctx-sheet",
+            "animationName": "none",
+            "animationDuration": "1e-06s",
+            "transitionDuration": "1e-06s",
+            "opacity": "1",
+            "transform": "none"
+          },
+          {
+            "sel": ".composer",
+            "animationName": "none",
+            "animationDuration": "1e-06s",
+            "transitionDuration": "1e-06s",
+            "opacity": "1",
+            "transform": "none"
+          },
+          {
+            "sel": ".dialog",
+            "animationName": "none",
+            "animationDuration": "1e-06s",
+            "transitionDuration": "1e-06s",
+            "opacity": "0",
+            "transform": "none"
+          }
+        ]
+      }
+    },
+    {
+      "viewport": "tablet",
+      "width": 1024,
+      "height": 768,
+      "theme": "light",
+      "screen": "nav",
+      "url": "index.html?screen=nav&theme=light",
+      "externalRequests": 0,
+      "failedRequests": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "overflow": false,
+      "layout": {
+        "docScrollWidth": 1024,
+        "docClientWidth": 1024,
+        "bodyScrollWidth": 1024,
+        "bodyClientWidth": 1024,
+        "overflow": false,
+        "beyondViewport": []
+      },
+      "contrast": {
+        "checked": 58,
+        "min": 5.06,
+        "minInfo": {
+          "tag": "button",
+          "cls": "reg-nav-item is-active",
+          "text": "Sitzungen",
+          "ratio": 5.06,
+          "required": 4.5,
+          "fontSize": 13.5,
+          "weight": 400,
+          "color": "#a83708",
+          "bg": "#f5ded1"
+        },
+        "violations": []
+      },
+      "touch": {
+        "applicable": false
+      }
+    },
+    {
+      "viewport": "tablet",
+      "width": 1024,
+      "height": 768,
+      "theme": "light",
+      "screen": "calendar",
+      "url": "index.html?screen=calendar&theme=light",
+      "externalRequests": 0,
+      "failedRequests": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "overflow": false,
+      "layout": {
+        "docScrollWidth": 1024,
+        "docClientWidth": 1024,
+        "bodyScrollWidth": 1024,
+        "bodyClientWidth": 1024,
+        "overflow": false,
+        "beyondViewport": []
+      },
+      "contrast": {
+        "checked": 102,
+        "min": 4.84,
+        "minInfo": {
+          "tag": "span",
+          "cls": "ms-day is-today is-busy",
+          "text": "21",
+          "ratio": 4.84,
+          "required": 4.5,
+          "fontSize": 9.5,
+          "weight": 500,
+          "color": "#faf7f0",
+          "bg": "#c2410c"
+        },
+        "violations": []
+      },
+      "touch": {
+        "applicable": false
+      },
+      "styleProbe": {
+        "selector": ".ms-day.is-today",
+        "bg": "rgb(194, 65, 12)",
+        "color": "rgb(250, 247, 240)"
+      }
+    },
+    {
+      "viewport": "tablet",
+      "width": 1024,
+      "height": 768,
+      "theme": "light",
+      "screen": "settings",
+      "url": "index.html?screen=settings&theme=light",
+      "externalRequests": 0,
+      "failedRequests": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "overflow": false,
+      "layout": {
+        "docScrollWidth": 1024,
+        "docClientWidth": 1024,
+        "bodyScrollWidth": 1024,
+        "bodyClientWidth": 1024,
+        "overflow": false,
+        "beyondViewport": []
+      },
+      "contrast": {
+        "checked": 49,
+        "min": 4.84,
+        "minInfo": {
+          "tag": "button",
+          "cls": "btn btn-primary btn-block",
+          "text": "Fertig",
+          "ratio": 4.84,
+          "required": 4.5,
+          "fontSize": 13,
+          "weight": 500,
+          "color": "#faf7f0",
+          "bg": "#c2410c"
+        },
+        "violations": []
+      },
+      "touch": {
+        "applicable": false
+      },
+      "styleProbe": {
+        "selector": ".btn.btn-primary",
+        "bg": "rgb(194, 65, 12)",
+        "color": "rgb(250, 247, 240)"
+      }
+    },
+    {
+      "viewport": "tablet",
+      "width": 1024,
+      "height": 768,
+      "theme": "light",
+      "screen": "login",
+      "url": "index.html?screen=login&theme=light",
+      "externalRequests": 0,
+      "failedRequests": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "overflow": false,
+      "layout": {
+        "docScrollWidth": 1024,
+        "docClientWidth": 1024,
+        "bodyScrollWidth": 1024,
+        "bodyClientWidth": 1024,
+        "overflow": false,
+        "beyondViewport": []
+      },
+      "contrast": {
+        "checked": 20,
+        "min": 4.84,
+        "minInfo": {
+          "tag": "button",
+          "cls": "btn btn-primary btn-block",
+          "text": "Anmelden",
+          "ratio": 4.84,
+          "required": 4.5,
+          "fontSize": 13,
+          "weight": 500,
+          "color": "#faf7f0",
+          "bg": "#c2410c"
+        },
+        "violations": []
+      },
+      "touch": {
+        "applicable": false
+      }
+    },
+    {
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "screen": "chat",
+      "url": "index.html?screen=chat&theme=dark",
+      "externalRequests": 0,
+      "failedRequests": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "overflow": false,
+      "layout": {
+        "docScrollWidth": 390,
+        "docClientWidth": 390,
+        "bodyScrollWidth": 390,
+        "bodyClientWidth": 390,
+        "overflow": false,
+        "beyondViewport": []
+      },
+      "contrast": {
+        "checked": 65,
+        "min": 6.82,
+        "minInfo": {
+          "tag": "span",
+          "cls": "tool tool-bash",
+          "text": "bash",
+          "ratio": 6.82,
+          "required": 4.5,
+          "fontSize": 8.5,
+          "weight": 400,
+          "color": "#9dbfaf",
+          "bg": "#223129"
+        },
+        "violations": []
+      },
+      "touch": {
+        "checked": 14,
+        "exemptInlineLinks": 0,
+        "violations": []
+      },
+      "fonts": {
+        "loadedFamilies": [
+          "Geist Mono",
+          "Inter",
+          "Kairos Serif"
+        ],
+        "checks": {
+          "inter": true,
+          "geistMono": true,
+          "kairosSerif": true
+        }
+      },
+      "motion": {
+        "prefersReduce": true,
+        "samples": [
+          {
+            "sel": ".screen-chat .entry",
+            "animationName": "none",
+            "animationDuration": "1e-06s",
+            "transitionDuration": "1e-06s",
+            "opacity": "1",
+            "transform": "none"
+          },
+          {
+            "sel": ".screen-chat .entry .marker",
+            "animationName": "none",
+            "animationDuration": "1e-06s",
+            "transitionDuration": "1e-06s",
+            "opacity": "1",
+            "transform": "none"
+          },
+          {
+            "sel": ".screen-chat .day-head",
+            "animationName": "none",
+            "animationDuration": "1e-06s",
+            "transitionDuration": "1e-06s",
+            "opacity": "1",
+            "transform": "none"
+          },
+          {
+            "sel": ".screen-chat .ctx-sheet",
+            "animationName": "none",
+            "animationDuration": "1e-06s",
+            "transitionDuration": "1e-06s",
+            "opacity": "1",
+            "transform": "none"
+          },
+          {
+            "sel": ".composer",
+            "animationName": "none",
+            "animationDuration": "1e-06s",
+            "transitionDuration": "1e-06s",
+            "opacity": "1",
+            "transform": "none"
+          },
+          {
+            "sel": ".dialog",
+            "animationName": "none",
+            "animationDuration": "1e-06s",
+            "transitionDuration": "1e-06s",
+            "opacity": "0",
+            "transform": "none"
+          }
+        ]
+      }
+    },
+    {
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "screen": "nav",
+      "url": "index.html?screen=nav&theme=dark",
+      "externalRequests": 0,
+      "failedRequests": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "overflow": false,
+      "layout": {
+        "docScrollWidth": 390,
+        "docClientWidth": 390,
+        "bodyScrollWidth": 390,
+        "bodyClientWidth": 390,
+        "overflow": false,
+        "beyondViewport": []
+      },
+      "contrast": {
+        "checked": 48,
+        "min": 6.96,
+        "minInfo": {
+          "tag": "span",
+          "cls": "session-time",
+          "text": "09:12",
+          "ratio": 6.96,
+          "required": 4.5,
+          "fontSize": 9.5,
+          "weight": 400,
+          "color": "#b9ae9f",
+          "bg": "#2a251f"
+        },
+        "violations": []
+      },
+      "touch": {
+        "checked": 20,
+        "exemptInlineLinks": 0,
+        "violations": []
+      }
+    },
+    {
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "screen": "calendar",
+      "url": "index.html?screen=calendar&theme=dark",
+      "externalRequests": 0,
+      "failedRequests": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "overflow": false,
+      "layout": {
+        "docScrollWidth": 390,
+        "docClientWidth": 390,
+        "bodyScrollWidth": 390,
+        "bodyClientWidth": 390,
+        "overflow": false,
+        "beyondViewport": []
+      },
+      "contrast": {
+        "checked": 101,
+        "min": 6.96,
+        "minInfo": {
+          "tag": "span",
+          "cls": "mono",
+          "text": "Termine",
+          "ratio": 6.96,
+          "required": 4.5,
+          "fontSize": 8.5,
+          "weight": 400,
+          "color": "#b9ae9f",
+          "bg": "#2a251f"
+        },
+        "violations": []
+      },
+      "touch": {
+        "checked": 16,
+        "exemptInlineLinks": 0,
+        "violations": []
+      },
+      "styleProbe": {
+        "selector": ".ms-day.is-today",
+        "bg": "rgb(255, 176, 136)",
+        "color": "rgb(43, 21, 8)"
+      }
+    },
+    {
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "screen": "settings",
+      "url": "index.html?screen=settings&theme=dark",
+      "externalRequests": 0,
+      "failedRequests": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "overflow": false,
+      "layout": {
+        "docScrollWidth": 390,
+        "docClientWidth": 390,
+        "bodyScrollWidth": 390,
+        "bodyClientWidth": 390,
+        "overflow": false,
+        "beyondViewport": [
+          {
+            "tag": "button",
+            "cls": "set-nav-item",
+            "left": 307,
+            "right": 448
+          },
+          {
+            "tag": "button",
+            "cls": "set-nav-item",
+            "left": 452,
+            "right": 552
+          },
+          {
+            "tag": "svg",
+            "cls": "",
+            "left": 465,
+            "right": 483
+          },
+          {
+            "tag": "use",
+            "cls": "",
+            "left": 469,
+            "right": 480
+          },
+          {
+            "tag": "button",
+            "cls": "set-nav-item",
+            "left": 556,
+            "right": 667
+          },
+          {
+            "tag": "svg",
+            "cls": "",
+            "left": 569,
+            "right": 587
+          }
+        ]
+      },
+      "contrast": {
+        "checked": 47,
+        "min": 6.82,
+        "minInfo": {
+          "tag": "span",
+          "cls": "row-tag row-tag--olive",
+          "text": "plan",
+          "ratio": 6.82,
+          "required": 4.5,
+          "fontSize": 9.5,
+          "weight": 400,
+          "color": "#9dbfaf",
+          "bg": "#223129"
+        },
+        "violations": []
+      },
+      "touch": {
+        "checked": 19,
+        "exemptInlineLinks": 0,
+        "violations": []
+      },
+      "styleProbe": {
+        "selector": ".btn.btn-primary",
+        "bg": "rgb(255, 176, 136)",
+        "color": "rgb(43, 21, 8)"
+      }
+    },
+    {
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "theme": "dark",
+      "screen": "login",
+      "url": "index.html?screen=login&theme=dark",
+      "externalRequests": 0,
+      "failedRequests": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "overflow": false,
+      "layout": {
+        "docScrollWidth": 390,
+        "docClientWidth": 390,
+        "bodyScrollWidth": 390,
+        "bodyClientWidth": 390,
+        "overflow": false,
+        "beyondViewport": []
+      },
+      "contrast": {
+        "checked": 11,
+        "min": 6.96,
+        "minInfo": {
+          "tag": "div",
+          "cls": "eyebrow",
+          "text": "omp-web · Kairos",
+          "ratio": 6.96,
+          "required": 4.5,
+          "fontSize": 10,
+          "weight": 400,
+          "color": "#b9ae9f",
+          "bg": "#2a251f"
+        },
+        "violations": []
+      },
+      "touch": {
+        "checked": 4,
+        "exemptInlineLinks": 0,
+        "violations": []
+      }
+    },
+    {
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "screen": "chat",
+      "url": "index.html?screen=chat&theme=light",
+      "externalRequests": 0,
+      "failedRequests": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "overflow": false,
+      "layout": {
+        "docScrollWidth": 390,
+        "docClientWidth": 390,
+        "bodyScrollWidth": 390,
+        "bodyClientWidth": 390,
+        "overflow": false,
+        "beyondViewport": []
+      },
+      "contrast": {
+        "checked": 65,
+        "min": 5.06,
+        "minInfo": {
+          "tag": "span",
+          "cls": "badge-soft",
+          "text": "Heute",
+          "ratio": 5.06,
+          "required": 4.5,
+          "fontSize": 9,
+          "weight": 400,
+          "color": "#a83708",
+          "bg": "#f5ded1"
+        },
+        "violations": []
+      },
+      "touch": {
+        "checked": 14,
+        "exemptInlineLinks": 0,
+        "violations": []
+      },
+      "fonts": {
+        "loadedFamilies": [
+          "Geist Mono",
+          "Inter",
+          "Kairos Serif"
+        ],
+        "checks": {
+          "inter": true,
+          "geistMono": true,
+          "kairosSerif": true
+        }
+      },
+      "motion": {
+        "prefersReduce": true,
+        "samples": [
+          {
+            "sel": ".screen-chat .entry",
+            "animationName": "none",
+            "animationDuration": "1e-06s",
+            "transitionDuration": "1e-06s",
+            "opacity": "1",
+            "transform": "none"
+          },
+          {
+            "sel": ".screen-chat .entry .marker",
+            "animationName": "none",
+            "animationDuration": "1e-06s",
+            "transitionDuration": "1e-06s",
+            "opacity": "1",
+            "transform": "none"
+          },
+          {
+            "sel": ".screen-chat .day-head",
+            "animationName": "none",
+            "animationDuration": "1e-06s",
+            "transitionDuration": "1e-06s",
+            "opacity": "1",
+            "transform": "none"
+          },
+          {
+            "sel": ".screen-chat .ctx-sheet",
+            "animationName": "none",
+            "animationDuration": "1e-06s",
+            "transitionDuration": "1e-06s",
+            "opacity": "1",
+            "transform": "none"
+          },
+          {
+            "sel": ".composer",
+            "animationName": "none",
+            "animationDuration": "1e-06s",
+            "transitionDuration": "1e-06s",
+            "opacity": "1",
+            "transform": "none"
+          },
+          {
+            "sel": ".dialog",
+            "animationName": "none",
+            "animationDuration": "1e-06s",
+            "transitionDuration": "1e-06s",
+            "opacity": "0",
+            "transform": "none"
+          }
+        ]
+      }
+    },
+    {
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "screen": "nav",
+      "url": "index.html?screen=nav&theme=light",
+      "externalRequests": 0,
+      "failedRequests": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "overflow": false,
+      "layout": {
+        "docScrollWidth": 390,
+        "docClientWidth": 390,
+        "bodyScrollWidth": 390,
+        "bodyClientWidth": 390,
+        "overflow": false,
+        "beyondViewport": []
+      },
+      "contrast": {
+        "checked": 48,
+        "min": 5.06,
+        "minInfo": {
+          "tag": "button",
+          "cls": "reg-nav-item is-active",
+          "text": "Sitzungen",
+          "ratio": 5.06,
+          "required": 4.5,
+          "fontSize": 12.5,
+          "weight": 400,
+          "color": "#a83708",
+          "bg": "#f5ded1"
+        },
+        "violations": []
+      },
+      "touch": {
+        "checked": 20,
+        "exemptInlineLinks": 0,
+        "violations": []
+      }
+    },
+    {
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "screen": "calendar",
+      "url": "index.html?screen=calendar&theme=light",
+      "externalRequests": 0,
+      "failedRequests": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "overflow": false,
+      "layout": {
+        "docScrollWidth": 390,
+        "docClientWidth": 390,
+        "bodyScrollWidth": 390,
+        "bodyClientWidth": 390,
+        "overflow": false,
+        "beyondViewport": []
+      },
+      "contrast": {
+        "checked": 101,
+        "min": 4.84,
+        "minInfo": {
+          "tag": "span",
+          "cls": "ms-day is-today is-busy",
+          "text": "21",
+          "ratio": 4.84,
+          "required": 4.5,
+          "fontSize": 10,
+          "weight": 500,
+          "color": "#faf7f0",
+          "bg": "#c2410c"
+        },
+        "violations": []
+      },
+      "touch": {
+        "checked": 16,
+        "exemptInlineLinks": 0,
+        "violations": []
+      },
+      "styleProbe": {
+        "selector": ".ms-day.is-today",
+        "bg": "rgb(194, 65, 12)",
+        "color": "rgb(250, 247, 240)"
+      }
+    },
+    {
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "screen": "settings",
+      "url": "index.html?screen=settings&theme=light",
+      "externalRequests": 0,
+      "failedRequests": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "overflow": false,
+      "layout": {
+        "docScrollWidth": 390,
+        "docClientWidth": 390,
+        "bodyScrollWidth": 390,
+        "bodyClientWidth": 390,
+        "overflow": false,
+        "beyondViewport": [
+          {
+            "tag": "button",
+            "cls": "set-nav-item",
+            "left": 307,
+            "right": 448
+          },
+          {
+            "tag": "button",
+            "cls": "set-nav-item",
+            "left": 452,
+            "right": 552
+          },
+          {
+            "tag": "svg",
+            "cls": "",
+            "left": 465,
+            "right": 483
+          },
+          {
+            "tag": "use",
+            "cls": "",
+            "left": 469,
+            "right": 480
+          },
+          {
+            "tag": "button",
+            "cls": "set-nav-item",
+            "left": 556,
+            "right": 667
+          },
+          {
+            "tag": "svg",
+            "cls": "",
+            "left": 569,
+            "right": 587
+          }
+        ]
+      },
+      "contrast": {
+        "checked": 47,
+        "min": 5.06,
+        "minInfo": {
+          "tag": "button",
+          "cls": "set-nav-item is-active",
+          "text": "Modelle & Rollen",
+          "ratio": 5.06,
+          "required": 4.5,
+          "fontSize": 13,
+          "weight": 400,
+          "color": "#a83708",
+          "bg": "#f5ded1"
+        },
+        "violations": []
+      },
+      "touch": {
+        "checked": 19,
+        "exemptInlineLinks": 0,
+        "violations": []
+      },
+      "styleProbe": {
+        "selector": ".btn.btn-primary",
+        "bg": "rgb(194, 65, 12)",
+        "color": "rgb(250, 247, 240)"
+      }
+    },
+    {
+      "viewport": "mobile",
+      "width": 390,
+      "height": 844,
+      "theme": "light",
+      "screen": "login",
+      "url": "index.html?screen=login&theme=light",
+      "externalRequests": 0,
+      "failedRequests": [],
+      "consoleErrors": [],
+      "pageErrors": [],
+      "overflow": false,
+      "layout": {
+        "docScrollWidth": 390,
+        "docClientWidth": 390,
+        "bodyScrollWidth": 390,
+        "bodyClientWidth": 390,
+        "overflow": false,
+        "beyondViewport": []
+      },
+      "contrast": {
+        "checked": 11,
+        "min": 4.84,
+        "minInfo": {
+          "tag": "button",
+          "cls": "btn btn-primary btn-block",
+          "text": "Anmelden",
+          "ratio": 4.84,
+          "required": 4.5,
+          "fontSize": 13,
+          "weight": 500,
+          "color": "#faf7f0",
+          "bg": "#c2410c"
+        },
+        "violations": []
+      },
+      "touch": {
+        "checked": 4,
+        "exemptInlineLinks": 0,
+        "violations": []
+      }
+    }
+  ],
+  "overlays": [
+    {
+      "viewport": "desktop",
+      "theme": "dark",
+      "dialog": "design-review",
+      "open": {
+        "open": true,
+        "role": "dialog",
+        "modal": "true",
+        "title": "Design-Review omp-web",
+        "activeInside": true
+      },
+      "contrast": {
+        "checked": 15,
+        "min": 7.67,
+        "minInfo": {
+          "tag": "div",
+          "cls": "eyebrow",
+          "text": "Termin · 14:00–15:00 · Arbeit",
+          "ratio": 7.67,
+          "required": 4.5,
+          "fontSize": 10,
+          "weight": 400,
+          "color": "#b9ae9f",
+          "bg": "#211d18"
+        },
+        "violations": []
+      },
+      "touch": null,
+      "closed": {
+        "closed": true,
+        "activeText": "design-review"
+      },
+      "externalRequests": 0,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "viewport": "desktop",
+      "theme": "light",
+      "dialog": "design-review",
+      "open": {
+        "open": true,
+        "role": "dialog",
+        "modal": "true",
+        "title": "Design-Review omp-web",
+        "activeInside": true
+      },
+      "contrast": {
+        "checked": 15,
+        "min": 4.84,
+        "minInfo": {
+          "tag": "button",
+          "cls": "btn btn-primary",
+          "text": "Zum Tagesbuch",
+          "ratio": 4.84,
+          "required": 4.5,
+          "fontSize": 13,
+          "weight": 500,
+          "color": "#faf7f0",
+          "bg": "#c2410c"
+        },
+        "violations": []
+      },
+      "touch": null,
+      "closed": {
+        "closed": true,
+        "activeText": "design-review"
+      },
+      "externalRequests": 0,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "viewport": "tablet",
+      "theme": "dark",
+      "dialog": "design-review",
+      "open": {
+        "open": true,
+        "role": "dialog",
+        "modal": "true",
+        "title": "Design-Review omp-web",
+        "activeInside": true
+      },
+      "contrast": {
+        "checked": 15,
+        "min": 7.67,
+        "minInfo": {
+          "tag": "div",
+          "cls": "eyebrow",
+          "text": "Termin · 14:00–15:00 · Arbeit",
+          "ratio": 7.67,
+          "required": 4.5,
+          "fontSize": 10,
+          "weight": 400,
+          "color": "#b9ae9f",
+          "bg": "#211d18"
+        },
+        "violations": []
+      },
+      "touch": null,
+      "closed": {
+        "closed": true,
+        "activeText": "design-review"
+      },
+      "externalRequests": 0,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "viewport": "tablet",
+      "theme": "light",
+      "dialog": "design-review",
+      "open": {
+        "open": true,
+        "role": "dialog",
+        "modal": "true",
+        "title": "Design-Review omp-web",
+        "activeInside": true
+      },
+      "contrast": {
+        "checked": 15,
+        "min": 4.84,
+        "minInfo": {
+          "tag": "button",
+          "cls": "btn btn-primary",
+          "text": "Zum Tagesbuch",
+          "ratio": 4.84,
+          "required": 4.5,
+          "fontSize": 13,
+          "weight": 500,
+          "color": "#faf7f0",
+          "bg": "#c2410c"
+        },
+        "violations": []
+      },
+      "touch": null,
+      "closed": {
+        "closed": true,
+        "activeText": "design-review"
+      },
+      "externalRequests": 0,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "viewport": "mobile",
+      "theme": "dark",
+      "dialog": "design-review",
+      "open": {
+        "open": true,
+        "role": "dialog",
+        "modal": "true",
+        "title": "Design-Review omp-web",
+        "activeInside": true
+      },
+      "contrast": {
+        "checked": 15,
+        "min": 7.67,
+        "minInfo": {
+          "tag": "div",
+          "cls": "eyebrow",
+          "text": "Termin · 14:00–15:00 · Arbeit",
+          "ratio": 7.67,
+          "required": 4.5,
+          "fontSize": 10,
+          "weight": 400,
+          "color": "#b9ae9f",
+          "bg": "#211d18"
+        },
+        "violations": []
+      },
+      "touch": {
+        "checked": 4,
+        "exemptInlineLinks": 0,
+        "violations": []
+      },
+      "closed": {
+        "closed": true,
+        "activeText": "design-review"
+      },
+      "externalRequests": 0,
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "viewport": "mobile",
+      "theme": "light",
+      "dialog": "design-review",
+      "open": {
+        "open": true,
+        "role": "dialog",
+        "modal": "true",
+        "title": "Design-Review omp-web",
+        "activeInside": true
+      },
+      "contrast": {
+        "checked": 15,
+        "min": 4.84,
+        "minInfo": {
+          "tag": "button",
+          "cls": "btn btn-primary",
+          "text": "Zum Tagesbuch",
+          "ratio": 4.84,
+          "required": 4.5,
+          "fontSize": 13,
+          "weight": 500,
+          "color": "#faf7f0",
+          "bg": "#c2410c"
+        },
+        "violations": []
+      },
+      "touch": {
+        "checked": 4,
+        "exemptInlineLinks": 0,
+        "violations": []
+      },
+      "closed": {
+        "closed": true,
+        "activeText": "design-review"
+      },
+      "externalRequests": 0,
+      "consoleErrors": [],
+      "pageErrors": []
+    }
+  ],
+  "motion": {
+    "reduced": {
+      "viewport": "desktop",
+      "theme": "dark",
+      "prefersReduce": true,
+      "maxAnimationDuration": 0.000001,
+      "maxTransitionDuration": 0.000001,
+      "entryOpacity": "1",
+      "entryTransform": "none",
+      "ok": true,
+      "samples": [
+        {
+          "sel": ".screen-chat .entry",
+          "animationName": "none",
+          "animationDuration": "1e-06s",
+          "transitionDuration": "1e-06s",
+          "opacity": "1",
+          "transform": "none"
+        },
+        {
+          "sel": ".screen-chat .entry .marker",
+          "animationName": "none",
+          "animationDuration": "1e-06s",
+          "transitionDuration": "1e-06s",
+          "opacity": "1",
+          "transform": "none"
+        },
+        {
+          "sel": ".screen-chat .day-head",
+          "animationName": "none",
+          "animationDuration": "1e-06s",
+          "transitionDuration": "1e-06s",
+          "opacity": "1",
+          "transform": "none"
+        },
+        {
+          "sel": ".screen-chat .ctx-sheet",
+          "animationName": "none",
+          "animationDuration": "1e-06s",
+          "transitionDuration": "1e-06s",
+          "opacity": "1",
+          "transform": "none"
+        },
+        {
+          "sel": ".composer",
+          "animationName": "none",
+          "animationDuration": "1e-06s",
+          "transitionDuration": "1e-06s",
+          "opacity": "1",
+          "transform": "none"
+        },
+        {
+          "sel": ".dialog",
+          "animationName": "none",
+          "animationDuration": "1e-06s",
+          "transitionDuration": "1e-06s",
+          "opacity": "0",
+          "transform": "none"
+        }
+      ]
+    },
+    "normal": {
+      "viewport": "desktop",
+      "theme": "dark",
+      "prefersReduce": false,
+      "entryAnimationName": "entryReveal",
+      "entryAnimationDuration": "0.34s",
+      "entryTransitionDuration": "0s",
+      "markerAnimationName": "markerIn",
+      "ok": true,
+      "samples": [
+        {
+          "sel": ".screen-chat .entry",
+          "animationName": "entryReveal",
+          "animationDuration": "0.34s",
+          "transitionDuration": "0s",
+          "opacity": "1",
+          "transform": "matrix(1, 0, 0, 1, 0, 0)"
+        },
+        {
+          "sel": ".screen-chat .entry .marker",
+          "animationName": "markerIn",
+          "animationDuration": "0.36s",
+          "transitionDuration": "0s",
+          "opacity": "1",
+          "transform": "matrix(1, 0, 0, 1, 0, 0)"
+        },
+        {
+          "sel": ".screen-chat .day-head",
+          "animationName": "headReveal",
+          "animationDuration": "0.32s",
+          "transitionDuration": "0s",
+          "opacity": "1",
+          "transform": "matrix(1, 0, 0, 1, 0, 0)"
+        },
+        {
+          "sel": ".screen-chat .ctx-sheet",
+          "animationName": "cardReveal",
+          "animationDuration": "0.36s",
+          "transitionDuration": "0s",
+          "opacity": "1",
+          "transform": "matrix(1, 0, 0, 1, 0, 0)"
+        },
+        {
+          "sel": ".composer",
+          "animationName": "none",
+          "animationDuration": "0s",
+          "transitionDuration": "0s",
+          "opacity": "1",
+          "transform": "none"
+        },
+        {
+          "sel": ".dialog",
+          "animationName": "none",
+          "animationDuration": "0s",
+          "transitionDuration": "0.32s, 0.26s",
+          "opacity": "0",
+          "transform": "none"
+        }
+      ]
+    },
+    "reduced_desktop_dark": {
+      "viewport": "desktop",
+      "theme": "dark",
+      "prefersReduce": true,
+      "maxAnimationDuration": 0.000001,
+      "maxTransitionDuration": 0.000001,
+      "entryOpacity": "1",
+      "entryTransform": "none",
+      "ok": true,
+      "samples": [
+        {
+          "sel": ".screen-chat .entry",
+          "animationName": "none",
+          "animationDuration": "1e-06s",
+          "transitionDuration": "1e-06s",
+          "opacity": "1",
+          "transform": "none"
+        },
+        {
+          "sel": ".screen-chat .entry .marker",
+          "animationName": "none",
+          "animationDuration": "1e-06s",
+          "transitionDuration": "1e-06s",
+          "opacity": "1",
+          "transform": "none"
+        },
+        {
+          "sel": ".screen-chat .day-head",
+          "animationName": "none",
+          "animationDuration": "1e-06s",
+          "transitionDuration": "1e-06s",
+          "opacity": "1",
+          "transform": "none"
+        },
+        {
+          "sel": ".screen-chat .ctx-sheet",
+          "animationName": "none",
+          "animationDuration": "1e-06s",
+          "transitionDuration": "1e-06s",
+          "opacity": "1",
+          "transform": "none"
+        },
+        {
+          "sel": ".composer",
+          "animationName": "none",
+          "animationDuration": "1e-06s",
+          "transitionDuration": "1e-06s",
+          "opacity": "1",
+          "transform": "none"
+        },
+        {
+          "sel": ".dialog",
+          "animationName": "none",
+          "animationDuration": "1e-06s",
+          "transitionDuration": "1e-06s",
+          "opacity": "0",
+          "transform": "none"
+        }
+      ]
+    },
+    "reduced_desktop_light": {
+      "viewport": "desktop",
+      "theme": "light",
+      "prefersReduce": true,
+      "maxAnimationDuration": 0.000001,
+      "maxTransitionDuration": 0.000001,
+      "entryOpacity": "1",
+      "entryTransform": "none",
+      "ok": true,
+      "samples": [
+        {
+          "sel": ".screen-chat .entry",
+          "animationName": "none",
+          "animationDuration": "1e-06s",
+          "transitionDuration": "1e-06s",
+          "opacity": "1",
+          "transform": "none"
+        },
+        {
+          "sel": ".screen-chat .entry .marker",
+          "animationName": "none",
+          "animationDuration": "1e-06s",
+          "transitionDuration": "1e-06s",
+          "opacity": "1",
+          "transform": "none"
+        },
+        {
+          "sel": ".screen-chat .day-head",
+          "animationName": "none",
+          "animationDuration": "1e-06s",
+          "transitionDuration": "1e-06s",
+          "opacity": "1",
+          "transform": "none"
+        },
+        {
+          "sel": ".screen-chat .ctx-sheet",
+          "animationName": "none",
+          "animationDuration": "1e-06s",
+          "transitionDuration": "1e-06s",
+          "opacity": "1",
+          "transform": "none"
+        },
+        {
+          "sel": ".composer",
+          "animationName": "none",
+          "animationDuration": "1e-06s",
+          "transitionDuration": "1e-06s",
+          "opacity": "1",
+          "transform": "none"
+        },
+        {
+          "sel": ".dialog",
+          "animationName": "none",
+          "animationDuration": "1e-06s",
+          "transitionDuration": "1e-06s",
+          "opacity": "0",
+          "transform": "none"
+        }
+      ]
+    },
+    "reduced_tablet_dark": {
+      "viewport": "tablet",
+      "theme": "dark",
+      "prefersReduce": true,
+      "maxAnimationDuration": 0.000001,
+      "maxTransitionDuration": 0.000001,
+      "entryOpacity": "1",
+      "entryTransform": "none",
+      "ok": true,
+      "samples": [
+        {
+          "sel": ".screen-chat .entry",
+          "animationName": "none",
+          "animationDuration": "1e-06s",
+          "transitionDuration": "1e-06s",
+          "opacity": "1",
+          "transform": "none"
+        },
+        {
+          "sel": ".screen-chat .entry .marker",
+          "animationName": "none",
+          "animationDuration": "1e-06s",
+          "transitionDuration": "1e-06s",
+          "opacity": "1",
+          "transform": "none"
+        },
+        {
+          "sel": ".screen-chat .day-head",
+          "animationName": "none",
+          "animationDuration": "1e-06s",
+          "transitionDuration": "1e-06s",
+          "opacity": "1",
+          "transform": "none"
+        },
+        {
+          "sel": ".screen-chat .ctx-sheet",
+          "animationName": "none",
+          "animationDuration": "1e-06s",
+          "transitionDuration": "1e-06s",
+          "opacity": "1",
+          "transform": "none"
+        },
+        {
+          "sel": ".composer",
+          "animationName": "none",
+          "animationDuration": "1e-06s",
+          "transitionDuration": "1e-06s",
+          "opacity": "1",
+          "transform": "none"
+        },
+        {
+          "sel": ".dialog",
+          "animationName": "none",
+          "animationDuration": "1e-06s",
+          "transitionDuration": "1e-06s",
+          "opacity": "0",
+          "transform": "none"
+        }
+      ]
+    },
+    "reduced_mobile_dark": {
+      "viewport": "mobile",
+      "theme": "dark",
+      "prefersReduce": true,
+      "maxAnimationDuration": 0.000001,
+      "maxTransitionDuration": 0.000001,
+      "entryOpacity": "1",
+      "entryTransform": "none",
+      "ok": true,
+      "samples": [
+        {
+          "sel": ".screen-chat .entry",
+          "animationName": "none",
+          "animationDuration": "1e-06s",
+          "transitionDuration": "1e-06s",
+          "opacity": "1",
+          "transform": "none"
+        },
+        {
+          "sel": ".screen-chat .entry .marker",
+          "animationName": "none",
+          "animationDuration": "1e-06s",
+          "transitionDuration": "1e-06s",
+          "opacity": "1",
+          "transform": "none"
+        },
+        {
+          "sel": ".screen-chat .day-head",
+          "animationName": "none",
+          "animationDuration": "1e-06s",
+          "transitionDuration": "1e-06s",
+          "opacity": "1",
+          "transform": "none"
+        },
+        {
+          "sel": ".screen-chat .ctx-sheet",
+          "animationName": "none",
+          "animationDuration": "1e-06s",
+          "transitionDuration": "1e-06s",
+          "opacity": "1",
+          "transform": "none"
+        },
+        {
+          "sel": ".composer",
+          "animationName": "none",
+          "animationDuration": "1e-06s",
+          "transitionDuration": "1e-06s",
+          "opacity": "1",
+          "transform": "none"
+        },
+        {
+          "sel": ".dialog",
+          "animationName": "none",
+          "animationDuration": "1e-06s",
+          "transitionDuration": "1e-06s",
+          "opacity": "0",
+          "transform": "none"
+        }
+      ]
+    }
+  },
+  "focus": {
+    "visible": {
+      "tag": "button",
+      "cls": "project-switch",
+      "outlineStyle": "solid",
+      "outlineWidth": "2px",
+      "outlineColor": "rgb(255, 176, 136)",
+      "visible": true
+    }
+  },
+  "interactive": {
+    "themeToggle": {
+      "theme": "light",
+      "url": "?screen=chat&theme=light",
+      "label": "Zu Espresso (dunkel) wechseln"
+    },
+    "themeToggleBack": {
+      "theme": "dark",
+      "url": "?screen=chat&theme=dark"
+    },
+    "runCollapse": {
+      "expanded": "false",
+      "bodyHidden": true,
+      "collapsedClass": true
+    },
+    "runExpand": {
+      "expanded": "true",
+      "bodyHidden": false
+    },
+    "run2Expand": {
+      "expanded": "true",
+      "bodyHidden": false
+    },
+    "dialogOpen": {
+      "open": true,
+      "title": "Design-Review omp-web",
+      "activeInside": true,
+      "rows": 5,
+      "appInert": true,
+      "appAriaHidden": true
+    },
+    "dialogTabFocusInside": true,
+    "dialogEsc": {
+      "closed": true,
+      "focusReturned": true,
+      "appInert": false,
+      "appAriaHidden": false
+    },
+    "registerOpen": {
+      "open": true,
+      "url": "?screen=nav&theme=dark",
+      "screen": "chat",
+      "activeInside": true
+    },
+    "registerInert": {
+      "appInert": true,
+      "appAriaHidden": true,
+      "skipInert": true,
+      "registerBtnBehindInert": true,
+      "overlayPosition": "fixed",
+      "overlayZIndex": "130",
+      "overlayCoversViewport": true,
+      "drawerPosition": "relative",
+      "hitInsideOverlay": true,
+      "hitIsCloseButton": false
+    },
+    "registerFocusTrap": true,
+    "registerTab": {
+      "explorerActive": true,
+      "sessionsActive": false
+    },
+    "registerEsc": {
+      "closed": true,
+      "url": "?screen=chat&theme=dark",
+      "screen": "chat",
+      "focusReturned": true,
+      "appInert": false,
+      "appAriaHidden": false,
+      "skipInert": false
+    },
+    "navToCalendar": {
+      "calendarActive": true,
+      "registerHidden": true,
+      "url": "?screen=calendar&theme=dark",
+      "entries": 4,
+      "stripWeeks": 6,
+      "currentWeek": "KW 52 · jetzt"
+    },
+    "calDialogOpen": {
+      "title": "Sprint-Planung",
+      "open": true
+    },
+    "calDialogCta": {
+      "closed": true,
+      "calendarActive": true
+    },
+    "taskSync": {
+      "before": [
+        "true",
+        "true",
+        "true"
+      ],
+      "after": [
+        "false",
+        "false",
+        "false"
+      ],
+      "allSynced": true
+    },
+    "search": {
+      "registerOpen": true,
+      "total": 7,
+      "visible": 1,
+      "emptyHidden": true
+    },
+    "navToSettings": {
+      "settingsActive": true,
+      "title": "Modelle & Rollen",
+      "url": "?screen=settings&theme=dark"
+    },
+    "phrases": {
+      "before": 5,
+      "afterAdd": 6,
+      "afterDel": 5,
+      "title": "Quick Phrases"
+    },
+    "modelCycle": {
+      "before": "claude-sonnet-4-5",
+      "after": "gpt-5.2-codex"
+    },
+    "themeSegment": {
+      "theme": "light",
+      "pressed": "true",
+      "url": "?screen=settings&theme=light"
+    },
+    "composer": {
+      "before": 6,
+      "afterSend": {
+        "count": 7,
+        "lastText": "Bitte den Kontrast der Monatsleiste prüfen.",
+        "value": "",
+        "meta": "7 Einträge · 2 Runs"
+      },
+      "afterEnter": {
+        "count": 8,
+        "lastText": "Zweite Nachricht per Enter."
+      }
+    },
+    "projectMenuOpen": {
+      "open": true,
+      "expanded": "true"
+    },
+    "projectMenuSelect": {
+      "project": "StarSearch",
+      "menuHidden": true
+    },
+    "login": {
+      "pwToggleType": "text",
+      "afterSubmit": {
+        "chatActive": true,
+        "url": "?screen=chat&theme=dark"
+      }
+    },
+    "externalRequests": [],
+    "consoleErrors": [],
+    "pageErrors": [],
+    "failedRequests": []
+  },
+  "pngs": [
+    {
+      "file": "png/desktop-chat-dark.png",
+      "viewport": "desktop",
+      "theme": "dark",
+      "screen": "chat",
+      "width": 1440,
+      "height": 900,
+      "expectedWidth": 1440,
+      "expectedHeight": 900,
+      "bytes": 237897,
+      "manifestBytes": 237897,
+      "ok": true
+    },
+    {
+      "file": "png/desktop-chat-light.png",
+      "viewport": "desktop",
+      "theme": "light",
+      "screen": "chat",
+      "width": 1440,
+      "height": 900,
+      "expectedWidth": 1440,
+      "expectedHeight": 900,
+      "bytes": 241108,
+      "manifestBytes": 241108,
+      "ok": true
+    },
+    {
+      "file": "png/desktop-nav-dark.png",
+      "viewport": "desktop",
+      "theme": "dark",
+      "screen": "nav",
+      "width": 1440,
+      "height": 900,
+      "expectedWidth": 1440,
+      "expectedHeight": 900,
+      "bytes": 208710,
+      "manifestBytes": 208710,
+      "ok": true
+    },
+    {
+      "file": "png/desktop-nav-light.png",
+      "viewport": "desktop",
+      "theme": "light",
+      "screen": "nav",
+      "width": 1440,
+      "height": 900,
+      "expectedWidth": 1440,
+      "expectedHeight": 900,
+      "bytes": 223381,
+      "manifestBytes": 223381,
+      "ok": true
+    },
+    {
+      "file": "png/desktop-calendar-dark.png",
+      "viewport": "desktop",
+      "theme": "dark",
+      "screen": "calendar",
+      "width": 1440,
+      "height": 900,
+      "expectedWidth": 1440,
+      "expectedHeight": 900,
+      "bytes": 178392,
+      "manifestBytes": 178392,
+      "ok": true
+    },
+    {
+      "file": "png/desktop-calendar-light.png",
+      "viewport": "desktop",
+      "theme": "light",
+      "screen": "calendar",
+      "width": 1440,
+      "height": 900,
+      "expectedWidth": 1440,
+      "expectedHeight": 900,
+      "bytes": 181453,
+      "manifestBytes": 181453,
+      "ok": true
+    },
+    {
+      "file": "png/desktop-settings-dark.png",
+      "viewport": "desktop",
+      "theme": "dark",
+      "screen": "settings",
+      "width": 1440,
+      "height": 900,
+      "expectedWidth": 1440,
+      "expectedHeight": 900,
+      "bytes": 156519,
+      "manifestBytes": 156519,
+      "ok": true
+    },
+    {
+      "file": "png/desktop-settings-light.png",
+      "viewport": "desktop",
+      "theme": "light",
+      "screen": "settings",
+      "width": 1440,
+      "height": 900,
+      "expectedWidth": 1440,
+      "expectedHeight": 900,
+      "bytes": 155953,
+      "manifestBytes": 155953,
+      "ok": true
+    },
+    {
+      "file": "png/desktop-login-dark.png",
+      "viewport": "desktop",
+      "theme": "dark",
+      "screen": "login",
+      "width": 1440,
+      "height": 900,
+      "expectedWidth": 1440,
+      "expectedHeight": 900,
+      "bytes": 122375,
+      "manifestBytes": 122375,
+      "ok": true
+    },
+    {
+      "file": "png/desktop-login-light.png",
+      "viewport": "desktop",
+      "theme": "light",
+      "screen": "login",
+      "width": 1440,
+      "height": 900,
+      "expectedWidth": 1440,
+      "expectedHeight": 900,
+      "bytes": 124039,
+      "manifestBytes": 124039,
+      "ok": true
+    },
+    {
+      "file": "png/mobile-chat-dark.png",
+      "viewport": "mobile",
+      "theme": "dark",
+      "screen": "chat",
+      "width": 390,
+      "height": 844,
+      "expectedWidth": 390,
+      "expectedHeight": 844,
+      "bytes": 88684,
+      "manifestBytes": 88684,
+      "ok": true
+    },
+    {
+      "file": "png/mobile-chat-light.png",
+      "viewport": "mobile",
+      "theme": "light",
+      "screen": "chat",
+      "width": 390,
+      "height": 844,
+      "expectedWidth": 390,
+      "expectedHeight": 844,
+      "bytes": 90477,
+      "manifestBytes": 90477,
+      "ok": true
+    },
+    {
+      "file": "png/mobile-calendar-dark.png",
+      "viewport": "mobile",
+      "theme": "dark",
+      "screen": "calendar",
+      "width": 390,
+      "height": 844,
+      "expectedWidth": 390,
+      "expectedHeight": 844,
+      "bytes": 79743,
+      "manifestBytes": 79743,
+      "ok": true
+    },
+    {
+      "file": "png/mobile-calendar-light.png",
+      "viewport": "mobile",
+      "theme": "light",
+      "screen": "calendar",
+      "width": 390,
+      "height": 844,
+      "expectedWidth": 390,
+      "expectedHeight": 844,
+      "bytes": 80253,
+      "manifestBytes": 80253,
+      "ok": true
+    },
+    {
+      "file": "png/mobile-register-dark.png",
+      "viewport": "mobile",
+      "theme": "dark",
+      "screen": "nav",
+      "width": 390,
+      "height": 844,
+      "expectedWidth": 390,
+      "expectedHeight": 844,
+      "bytes": 69436,
+      "manifestBytes": 69436,
+      "ok": true
+    },
+    {
+      "file": "png/mobile-register-light.png",
+      "viewport": "mobile",
+      "theme": "light",
+      "screen": "nav",
+      "width": 390,
+      "height": 844,
+      "expectedWidth": 390,
+      "expectedHeight": 844,
+      "bytes": 68896,
+      "manifestBytes": 68896,
+      "ok": true
+    }
+  ],
+  "summary": {
+    "pass": true,
+    "failedChecks": [],
+    "totalLoads": 36,
+    "externalRequests": 0,
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "overflowViolations": 0,
+    "contrastViolations": 0,
+    "contrastChecks": 2123,
+    "minContrastRatio": 4.84,
+    "touchTargetViolations": 0,
+    "touchChecks": 231,
+    "viewportsTested": [
+      "1440x900",
+      "1024x768",
+      "390x844"
+    ],
+    "pngs": {
+      "count": 16,
+      "allOk": true
+    },
+    "reducedMotionOk": true,
+    "interactionsRecorded": 30,
+    "interactiveAssertions": {
+      "total": 26,
+      "passed": 26
+    },
+    "mobileAssertions": {
+      "total": 9,
+      "passed": 9
+    }
+  },
+  "mobile": {
+    "layoutAt390": {
+      "docScrollWidth": 390,
+      "docClientWidth": 390,
+      "bodyScrollWidth": 390,
+      "bodyClientWidth": 390,
+      "overflow": false,
+      "beyondViewport": []
+    },
+    "touchChat": {
+      "checked": 14,
+      "exemptInlineLinks": 0,
+      "violations": []
+    },
+    "searchToggle": {
+      "open": true,
+      "expanded": "true",
+      "inputWidth": 316
+    },
+    "send": {
+      "count": 7,
+      "last": "Mobil nachgetragen."
+    },
+    "register": {
+      "open": true,
+      "drawerWidth": 390,
+      "overflow": false
+    },
+    "touchRegister": {
+      "checked": 20,
+      "exemptInlineLinks": 0,
+      "violations": []
+    },
+    "touchCalendar": {
+      "checked": 16,
+      "exemptInlineLinks": 0,
+      "violations": []
+    },
+    "monthStrip": {
+      "scrollLeft": 412,
+      "scrollWidth": 835,
+      "clientWidth": 364,
+      "currentFullyVisible": true
+    },
+    "dialog": {
+      "open": true,
+      "title": "Sprint-Planung"
+    },
+    "touchDialog": {
+      "checked": 4,
+      "exemptInlineLinks": 0,
+      "violations": []
+    },
+    "contrastDialog": {
+      "checked": 13,
+      "min": 7.67,
+      "minInfo": {
+        "tag": "div",
+        "cls": "eyebrow",
+        "text": "Termin · 16:30–17:30 · Planung",
+        "ratio": 7.67,
+        "required": 4.5,
+        "fontSize": 10,
+        "weight": 400,
+        "color": "#b9ae9f",
+        "bg": "#211d18"
+      },
+      "violations": []
+    },
+    "touchSettings": {
+      "checked": 19,
+      "exemptInlineLinks": 0,
+      "violations": []
+    },
+    "settingsOverflow": {
+      "docScrollWidth": 390,
+      "docClientWidth": 390,
+      "bodyScrollWidth": 390,
+      "bodyClientWidth": 390,
+      "overflow": false,
+      "beyondViewport": [
+        {
+          "tag": "button",
+          "cls": "set-nav-item",
+          "left": 307,
+          "right": 448
+        },
+        {
+          "tag": "button",
+          "cls": "set-nav-item",
+          "left": 452,
+          "right": 552
+        },
+        {
+          "tag": "svg",
+          "cls": "",
+          "left": 465,
+          "right": 483
+        },
+        {
+          "tag": "use",
+          "cls": "",
+          "left": 469,
+          "right": 480
+        },
+        {
+          "tag": "button",
+          "cls": "set-nav-item",
+          "left": 556,
+          "right": 667
+        },
+        {
+          "tag": "svg",
+          "cls": "",
+          "left": 569,
+          "right": 587
+        }
+      ]
+    },
+    "touchLogin": {
+      "checked": 4,
+      "exemptInlineLinks": 0,
+      "violations": []
+    },
+    "loginOverflow": {
+      "docScrollWidth": 390,
+      "docClientWidth": 390,
+      "bodyScrollWidth": 390,
+      "bodyClientWidth": 390,
+      "overflow": false,
+      "beyondViewport": []
+    },
+    "externalRequests": [],
+    "consoleErrors": [],
+    "pageErrors": []
+  },
+  "pngsRequired": {
+    "allPresent": true,
+    "required": [
+      "desktop-chat-dark.png",
+      "desktop-chat-light.png",
+      "desktop-nav-dark.png",
+      "desktop-nav-light.png",
+      "desktop-calendar-dark.png",
+      "desktop-calendar-light.png",
+      "desktop-settings-dark.png",
+      "desktop-settings-light.png",
+      "mobile-chat-dark.png",
+      "mobile-chat-light.png"
+    ],
+    "mobileSecondViews": [
+      "mobile-calendar-dark.png",
+      "mobile-calendar-light.png",
+      "mobile-register-dark.png",
+      "mobile-register-light.png"
+    ],
+    "total": 16
+  },
+  "interactiveAssertions": [
+    {
+      "name": "themeToggle",
+      "ok": true
+    },
+    {
+      "name": "themeToggleBack",
+      "ok": true
+    },
+    {
+      "name": "runCollapse",
+      "ok": true
+    },
+    {
+      "name": "runExpand",
+      "ok": true
+    },
+    {
+      "name": "run2Expand",
+      "ok": true
+    },
+    {
+      "name": "dialogOpen",
+      "ok": true
+    },
+    {
+      "name": "dialogFocusTrap",
+      "ok": true
+    },
+    {
+      "name": "dialogEsc",
+      "ok": true
+    },
+    {
+      "name": "registerOpen",
+      "ok": true
+    },
+    {
+      "name": "registerInertBackground",
+      "ok": true
+    },
+    {
+      "name": "registerFocusTrap",
+      "ok": true
+    },
+    {
+      "name": "registerTab",
+      "ok": true
+    },
+    {
+      "name": "registerEsc",
+      "ok": true
+    },
+    {
+      "name": "navToCalendar",
+      "ok": true
+    },
+    {
+      "name": "calDialogOpen",
+      "ok": true
+    },
+    {
+      "name": "calDialogCta",
+      "ok": true
+    },
+    {
+      "name": "taskSync",
+      "ok": true
+    },
+    {
+      "name": "search",
+      "ok": true
+    },
+    {
+      "name": "navToSettings",
+      "ok": true
+    },
+    {
+      "name": "phrases",
+      "ok": true
+    },
+    {
+      "name": "modelCycle",
+      "ok": true
+    },
+    {
+      "name": "themeSegment",
+      "ok": true
+    },
+    {
+      "name": "composerSend",
+      "ok": true
+    },
+    {
+      "name": "composerEnter",
+      "ok": true
+    },
+    {
+      "name": "projectMenu",
+      "ok": true
+    },
+    {
+      "name": "login",
+      "ok": true
+    }
+  ],
+  "mobileAssertions": [
+    {
+      "name": "mobileOverflow",
+      "ok": true
+    },
+    {
+      "name": "mobileSearchToggle",
+      "ok": true
+    },
+    {
+      "name": "mobileSend",
+      "ok": true
+    },
+    {
+      "name": "mobileRegister",
+      "ok": true
+    },
+    {
+      "name": "mobileMonthStrip",
+      "ok": true
+    },
+    {
+      "name": "mobileDialog",
+      "ok": true
+    },
+    {
+      "name": "mobileSettingsOverflow",
+      "ok": true
+    },
+    {
+      "name": "mobileLoginOverflow",
+      "ok": true
+    },
+    {
+      "name": "mobileTouch",
+      "ok": true
+    }
+  ]
+}

@@ -1,0 +1,714 @@
+/* ==========================================================================
+   Atelier × Original × Mosaik — Mosaik-Schicht (additiv, offline)
+   Wird NACH styles.css geladen. Keine Aenderung an Rail (72), Sidebar (320),
+   Topbar (48), Chat-Spalte (760), Kalenderraster (7x6), Composer, Settings-
+   Fenster, Login-Karte oder mobiler Navigation. Mosaik liefert nur:
+   - ruhige Bento-/Widget-Flaechen in den bestehenden Content-Bereichen
+     (Projekte, Statistik, Geplante Aufgaben, Day-Sheet-Eintraege),
+   - Material-/Karten-Sprache (Radien, verschachtelte Sub-Zellen, Tints)
+     an Chat-Prozessbloecken, Antwortblaettern, Settings- und Login-Karten.
+   Alle Hintergruende sind solide Farben (keine Verlaeufe/Bilder/Blur);
+   Tints nutzen ausschliesslich die AA-geprueften Atelier-Chip-Tokens
+   (--chip-*-bg / --chip-*-ink / --ink / --muted / --surface).
+   ========================================================================== */
+
+/* ---------- Mosaik-Tint-Aliase (Atelier-Papier bleibt dominant) ---------- */
+:root {
+  --mix-terra: var(--chip-accent-bg);
+  --mix-terra-ink: var(--chip-accent-ink);
+  --mix-sage: var(--chip-sage-bg);
+  --mix-sage-ink: var(--chip-sage-ink);
+  --mix-amber: var(--chip-amber-bg);
+  --mix-amber-ink: var(--chip-amber-ink);
+  --mix-indigo: var(--chip-indigo-bg);
+  --mix-indigo-ink: var(--chip-indigo-ink);
+  --mix-neutral: var(--surface-2);
+  --mix-tile: var(--surface);
+  --mix-radius-xl: 18px;
+  --mix-radius-lg: 14px;
+  --mix-radius-md: 11px;
+  --mix-radius-sm: 8px;
+}
+
+.tint-terra { background-color: var(--mix-terra); }
+.tint-sage { background-color: var(--mix-sage); }
+.tint-amber { background-color: var(--mix-amber); }
+.tint-indigo { background-color: var(--mix-indigo); }
+.tint-neutral { background-color: var(--mix-neutral); }
+
+/* ---------- Bento-Grundraster (12 Spalten, nur in Content-Flaechen) ---------- */
+.mix-bento {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 10px;
+  min-width: 0;
+}
+.mix-span-2 { grid-column: span 2; }
+.mix-span-3 { grid-column: span 3; }
+.mix-span-4 { grid-column: span 4; }
+.mix-span-5 { grid-column: span 5; }
+.mix-span-6 { grid-column: span 6; }
+.mix-span-7 { grid-column: span 7; }
+.mix-span-12 { grid-column: 1 / -1; }
+
+/* Karten-Grundmaterial: weiche Kante, warmer Schatten, solide Flaeche */
+.mix-widget,
+.mix-kpi,
+.mix-bento-tasks .task-card,
+.mix-bento-cards .project-card {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--mix-radius-xl);
+  box-shadow: var(--shadow-1);
+  transition: transform var(--dur-2) var(--ease), box-shadow var(--dur-2) var(--ease), border-color var(--dur-2) var(--ease);
+}
+.mix-widget:hover,
+.mix-kpi:hover,
+.mix-bento-cards .project-card:hover,
+.mix-bento-tasks .task-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-2);
+}
+
+.mix-cell-label {
+  display: block;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ==========================================================================
+   Projekte — Bento-Widget-Reihe + Bento-Projektkacheln
+   (Seitenkopf, Suche, "+ Neues Projekt", Filter-Tabs bleiben unveraendert)
+   ========================================================================== */
+.mix-projects-widgets {
+  margin: 0 0 16px;
+  max-width: 1100px;
+}
+.mix-widget {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  background-color: var(--mix-neutral);
+}
+.mix-widget.tint-terra { background-color: var(--mix-terra); }
+.mix-widget.tint-sage { background-color: var(--mix-sage); }
+.mix-widget.tint-amber { background-color: var(--mix-amber); }
+.mix-widget.tint-indigo { background-color: var(--mix-indigo); }
+.mix-widget.tint-neutral { background-color: var(--mix-neutral); }
+.mix-widget .mix-widget-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+.mix-widget .mix-widget-title {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mix-widget .mix-widget-dot {
+  width: 7px; height: 7px; border-radius: 999px; flex: 0 0 auto;
+  background-color: var(--mix-terra-ink);
+}
+.mix-widget.tint-sage .mix-widget-dot { background-color: var(--mix-sage-ink); }
+.mix-widget.tint-indigo .mix-widget-dot { background-color: var(--mix-indigo-ink); }
+.mix-widget.tint-amber .mix-widget-dot { background-color: var(--mix-amber-ink); }
+.mix-widget .mix-widget-value {
+  font-family: var(--serif);
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.mix-widget .mix-widget-sub {
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.mix-widget .mix-widget-inner {
+  margin-top: 1px;
+  padding: 5px 8px;
+  background-color: var(--mix-tile);
+  border: 1px solid var(--line);
+  border-radius: var(--mix-radius-md);
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.mix-widget .mix-widget-inner b { font-weight: 600; color: var(--mix-terra-ink); }
+.mix-widget.tint-sage .mix-widget-inner b { color: var(--mix-sage-ink); }
+.mix-widget.tint-indigo .mix-widget-inner b { color: var(--mix-indigo-ink); }
+.mix-widget.tint-amber .mix-widget-inner b { color: var(--mix-amber-ink); }
+.mix-widget .mix-widget-meter {
+  height: 5px; border-radius: 999px; background-color: var(--line);
+  overflow: hidden;
+}
+.mix-widget .mix-widget-meter i {
+  display: block; height: 100%; border-radius: 999px;
+  background-color: var(--mix-terra-ink);
+}
+.mix-widget.tint-sage .mix-widget-meter i { background-color: var(--mix-sage-ink); }
+.mix-widget.tint-indigo .mix-widget-meter i { background-color: var(--mix-indigo-ink); }
+.mix-widget.tint-amber .mix-widget-meter i { background-color: var(--mix-amber-ink); }
+
+/* Projektkarten als modulare Bento-Tiles mit gruppierten Sub-Zellen */
+.mix-bento-cards { align-items: start; }
+.mix-bento-cards .project-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  background-color: var(--mix-terra);
+  border-color: var(--line);
+  border-radius: var(--mix-radius-xl);
+}
+.mix-bento-cards .project-card[data-priority="nice"] {
+  background-color: var(--mix-sage);
+}
+.mix-bento-cards .project-card-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 6px 9px;
+  background-color: var(--mix-tile);
+  border: 1px solid var(--line);
+  border-radius: var(--mix-radius-md);
+  min-height: 34px;
+}
+.mix-bento-cards .project-card-head .status-text { color: var(--muted); }
+.mix-bento-cards .mix-progress {
+  margin-left: auto;
+  width: 56px;
+  height: 5px;
+  border-radius: 999px;
+  background-color: var(--line);
+  overflow: hidden;
+  flex: 0 0 auto;
+}
+.mix-bento-cards .mix-progress i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background-color: var(--mix-terra-ink);
+}
+.mix-bento-cards .project-card[data-priority="nice"] .mix-progress i {
+  background-color: var(--mix-sage-ink);
+}
+.mix-bento-cards .project-card-title {
+  padding: 0 2px;
+  font-size: 20px;
+}
+.mix-bento-cards .project-card-git {
+  padding: 0 2px;
+  margin-top: -4px;
+}
+.mix-bento-cards .mix-sub-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  min-width: 0;
+}
+.mix-bento-cards .metric-row {
+  display: contents;
+}
+.mix-bento-cards .metric {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  padding: 5px 9px;
+  background-color: var(--mix-tile);
+  border: 1px solid var(--line);
+  border-radius: var(--mix-radius-md);
+}
+.mix-bento-cards .metric dt {
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mix-bento-cards .metric dd {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--ink);
+}
+.mix-bento-cards .project-card-path {
+  margin: 0;
+  padding: 6px 9px;
+  background-color: var(--mix-tile);
+  border: 1px solid var(--line);
+  border-radius: var(--mix-radius-md);
+  font-size: 11.5px;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.mix-bento-cards .project-card-foot {
+  grid-column: 1 / -1;
+  padding: 4px 6px 4px 9px;
+  background-color: var(--mix-tile);
+  border: 1px solid var(--line);
+  border-top: 1px solid var(--line);
+  border-radius: var(--mix-radius-md);
+}
+.mix-bento-cards .project-card-foot .btn-quiet {
+  min-height: 30px;
+  padding: 0 9px;
+  border-radius: var(--mix-radius-sm);
+  color: var(--ink);
+  background-color: var(--mix-neutral);
+}
+.mix-bento-cards .project-card-foot .btn-quiet:hover {
+  background-color: var(--mix-terra);
+  color: var(--mix-terra-ink);
+}
+.mix-bento-cards .project-card[data-priority="nice"] .project-card-foot .btn-quiet:hover {
+  background-color: var(--mix-sage);
+  color: var(--mix-sage-ink);
+}
+.mix-bento-cards .project-card-foot .icon-btn.square {
+  border-radius: var(--mix-radius-sm);
+}
+
+/* ==========================================================================
+   Statistik — KPI-Bento-Grid im bestehenden Content-Bereich
+   (Titel + Zeitraum-Tabs 24 Std./7 Tage/30 Tage/90 Tage bleiben unveraendert)
+   ========================================================================== */
+.mix-stats-wrap {
+  max-width: 1040px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.mix-stats-bento { margin-top: 2px; }
+.mix-kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px;
+  background-color: var(--mix-neutral);
+}
+.mix-kpi.tint-terra { background-color: var(--mix-terra); }
+.mix-kpi.tint-sage { background-color: var(--mix-sage); }
+.mix-kpi.tint-amber { background-color: var(--mix-amber); }
+.mix-kpi.tint-indigo { background-color: var(--mix-indigo); }
+.mix-kpi.tint-neutral { background-color: var(--mix-neutral); }
+.mix-kpi-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+.mix-kpi-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.mix-kpi-chip {
+  flex: 0 0 auto;
+  padding: 1px 8px;
+  border-radius: 999px;
+  background-color: var(--mix-tile);
+  border: 1px solid var(--line);
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.mix-kpi-value {
+  font-family: var(--serif);
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1.02;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.mix-kpi-sub {
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.mix-kpi .mix-kpi-inner {
+  padding: 8px 10px;
+  background-color: var(--mix-tile);
+  border: 1px solid var(--line);
+  border-radius: var(--mix-radius-md);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.mix-kpi.tint-terra .mix-kpi-chip,
+.mix-kpi.tint-sage .mix-kpi-chip,
+.mix-kpi.tint-amber .mix-kpi-chip,
+.mix-kpi.tint-indigo .mix-kpi-chip { color: var(--ink); }
+.mix-kpi.tint-terra .mix-kpi-value { color: var(--mix-terra-ink); }
+.mix-kpi.tint-sage .mix-kpi-value { color: var(--mix-sage-ink); }
+.mix-kpi.tint-amber .mix-kpi-value { color: var(--mix-amber-ink); }
+.mix-kpi.tint-indigo .mix-kpi-value { color: var(--mix-indigo-ink); }
+
+/* Mini-Balken (Werkzeugnutzung) */
+.mix-bars { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.mix-bar-row {
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr) 30px;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink);
+}
+.mix-bar-row .mix-bar-label { color: var(--muted); }
+.mix-bar-track {
+  height: 8px;
+  border-radius: 999px;
+  background-color: var(--line);
+  overflow: hidden;
+  min-width: 0;
+}
+.mix-bar-track i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background-color: var(--mix-terra-ink);
+}
+.mix-bar-row:nth-child(2) .mix-bar-track i { background-color: var(--mix-indigo-ink); }
+.mix-bar-row:nth-child(3) .mix-bar-track i { background-color: var(--mix-sage-ink); }
+.mix-bar-row:nth-child(4) .mix-bar-track i { background-color: var(--mix-amber-ink); }
+.mix-bar-row .mix-bar-val { text-align: right; color: var(--muted); }
+
+/* Kontext-Meter */
+.mix-meter {
+  height: 8px;
+  border-radius: 999px;
+  background-color: var(--line);
+  overflow: hidden;
+}
+.mix-meter i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background-color: var(--mix-indigo-ink);
+}
+.mix-meter-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+}
+.mix-meter-row strong { color: var(--ink); font-weight: 500; }
+
+.mix-stats-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  padding: 10px 14px;
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--mix-radius-lg);
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.mix-stats-note strong { color: var(--ink); font-weight: 600; }
+.mix-stats-note .mix-note-badge {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background-color: var(--mix-amber);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Geplante Aufgaben — modulare Bento-Widget-Kacheln mit Sub-Zellen
+   (Buttons: Neue geplante Aufgabe, AKTIV/DEAKTIVIEREN, Bearbeiten,
+   Jetzt ausfuehren bleiben in Reihenfolge/Beschriftung/Funktion erhalten)
+   ========================================================================== */
+#task-list.mix-bento-tasks {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: start;
+  gap: 12px;
+  max-width: 980px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+#task-list.mix-bento-tasks > li {
+  grid-column: 1 / -1;
+  display: flex;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+#task-list.mix-bento-tasks > li:nth-child(1) { grid-column: span 7; }
+#task-list.mix-bento-tasks > li:nth-child(2) { grid-column: span 5; }
+.mix-bento-tasks .task-card {
+  flex: 1 1 auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--mix-radius-xl);
+  min-width: 0;
+}
+.mix-bento-tasks .task-card.is-disabled {
+  background-color: var(--mix-neutral);
+}
+.mix-bento-tasks .task-title-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px 12px;
+  min-width: 0;
+  padding: 10px 12px;
+  background-color: var(--mix-neutral);
+  border: 1px solid var(--line);
+  border-radius: var(--mix-radius-md);
+}
+#task-list.mix-bento-tasks > li:nth-child(1) .task-title-wrap { background-color: var(--mix-sage); }
+#task-list.mix-bento-tasks > li:nth-child(2) .task-title-wrap { background-color: var(--mix-indigo); }
+#task-list.mix-bento-tasks > li:nth-child(3) .task-title-wrap { background-color: var(--mix-terra); }
+.mix-bento-tasks .task-name {
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.18;
+  color: var(--ink);
+}
+.mix-bento-tasks .task-schedule {
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.mix-bento-tasks .task-title-wrap { flex: 0 0 auto; width: 100%; }
+.mix-bento-tasks .task-meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+  min-width: 0;
+  font-family: var(--mono);
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+#task-list.mix-bento-tasks > li:nth-child(2) .task-meta {
+  grid-template-columns: minmax(0, 1fr);
+}
+.mix-bento-tasks .task-meta > span {
+  display: block;
+  min-width: 0;
+  padding: 8px 10px;
+  background-color: var(--mix-tile);
+  border: 1px solid var(--line);
+  border-radius: var(--mix-radius-md);
+  overflow-wrap: anywhere;
+}
+.mix-bento-tasks .task-card > .task-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  background-color: var(--mix-neutral);
+  border: 1px solid var(--line);
+  border-radius: var(--mix-radius-md);
+}
+.mix-bento-tasks .task-card > .task-actions .btn {
+  border-radius: var(--mix-radius-sm);
+}
+.mix-bento-tasks .switch {
+  border-radius: 999px;
+  background-color: var(--surface);
+}
+.mix-bento-tasks .task-card.is-disabled .switch { background-color: var(--mix-neutral); }
+
+/* ==========================================================================
+   Kalender — nur Material: Day-Sheet-Eintraege als kompakte Karten,
+   Event-Chips mit ruhiger Kartenkante. Raster/Toolbar/Buttons unveraendert.
+   ========================================================================== */
+#cal-month-grid .cal-chip { border-radius: 6px; }
+.cal-chip { box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04); }
+
+.daysheet-list { padding: 10px; display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--line); }
+.ds-row {
+  border: 1px solid var(--line);
+  border-radius: var(--mix-radius-lg);
+  background-color: var(--mix-neutral);
+  box-shadow: var(--shadow-1);
+  min-height: 54px;
+  padding: 8px 12px;
+  transition: transform var(--dur-2) var(--ease), box-shadow var(--dur-2) var(--ease), border-color var(--dur-2) var(--ease);
+}
+.ds-row:last-child { border-bottom: 1px solid var(--line); }
+.ds-row:hover { background-color: var(--mix-neutral); transform: translateY(-1px); box-shadow: var(--shadow-2); }
+.ds-row:has(.ds-dot.c-accent) { background-color: var(--mix-terra); }
+.ds-row:has(.ds-dot.c-sage) { background-color: var(--mix-sage); }
+.ds-row:has(.ds-dot.c-amber) { background-color: var(--mix-amber); }
+.ds-row:has(.ds-dot.c-indigo) { background-color: var(--mix-indigo); }
+.ds-row:has(.ds-dot.c-red) { background-color: var(--mix-neutral); }
+.ds-row:has(.ds-dot.c-accent):hover { background-color: var(--mix-terra); }
+.ds-row:has(.ds-dot.c-sage):hover { background-color: var(--mix-sage); }
+.ds-row:has(.ds-dot.c-amber):hover { background-color: var(--mix-amber); }
+.ds-row:has(.ds-dot.c-indigo):hover { background-color: var(--mix-indigo); }
+.ds-row .ds-dot {
+  width: 6px;
+  border-radius: 999px;
+  background-color: var(--chip-accent-bar);
+}
+.ds-row .ds-title { color: var(--ink); }
+.ds-row .ds-time {
+  padding: 1px 7px;
+  border-radius: 999px;
+  background-color: var(--mix-tile);
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+.ds-chev { flex: 0 0 auto; color: var(--muted); width: 14px; height: 14px; }
+
+/* ==========================================================================
+   Chat / Shell / Settings / Login — nur Material (Radien/Tints an Bloecken),
+   keine Layout-, Navigations- oder Button-Aenderung.
+   ========================================================================== */
+details.fold { border-radius: 12px; }
+details.fold-process {
+  background-color: var(--mix-indigo);
+  border-color: var(--line);
+  border-radius: 14px;
+}
+details.fold-process > summary { color: var(--muted); }
+details.fold-process .fold-preview { color: var(--muted); }
+details.fold-process .tool-row {
+  background-color: var(--mix-tile);
+  border-radius: var(--mix-radius-sm);
+}
+details.fold-process .fold-body { padding-bottom: 10px; }
+.msg-user p {
+  background-color: var(--mix-indigo);
+  border-color: var(--line);
+  border-radius: 16px 16px 4px 16px;
+}
+.answer-text pre { border-radius: 12px; }
+.answer-text code { border-radius: 6px; }
+.table-wrap { border-radius: 10px; }
+.empty-card { border-radius: 18px; }
+.msg-actions button { border-radius: var(--mix-radius-sm); }
+
+/* Settings: Kartenmaterial (Fenstergeometrie bleibt unveraendert) */
+.theme-card { border-radius: 14px; }
+.theme-preview { border-radius: 10px; }
+.settings-rows { border-radius: 14px; }
+.mini-item { border-radius: 10px; background-color: var(--surface); }
+.settings-note { border-radius: 12px; background-color: var(--mix-sage); }
+.models-providers { border-right-color: var(--line); }
+.role-table tr { border-radius: 0; }
+
+/* Login / Recover: Kartenmaterial (zentrierte Karte bleibt unveraendert) */
+.auth-card { border-radius: 18px; }
+.auth-card-strip { background-color: var(--mix-terra); }
+.auth-card-strip .mono-label { color: var(--ink); }
+.auth-card .input { border-radius: 10px; }
+.auth-card .btn { border-radius: 10px; }
+.auth-card .reveal-btn { border-radius: 8px; }
+
+/* Toast/Popover/Quick-Search: weiche Mosaik-Kanten */
+.popover { border-radius: 14px; }
+.quick-search { border-radius: 16px; }
+.toast { border-radius: 12px; }
+
+/* ==========================================================================
+   Responsive (nur Mosaik-Flaechen; Breakpoints wie Atelier v2)
+   ========================================================================== */
+@media (max-width: 1100px) {
+  .mix-span-5, .mix-span-7 { grid-column: span 6; }
+  .mix-bento-tasks .task-card.mix-task-wide,
+  .mix-bento-tasks .task-card.mix-task-narrow { grid-column: span 12; }
+}
+@media (max-width: 760px) {
+  .mix-bento { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .mix-span-2, .mix-span-3, .mix-span-4 { grid-column: span 1; }
+  .mix-span-5, .mix-span-6, .mix-span-7, .mix-span-12 { grid-column: 1 / -1; }
+  .mix-projects-widgets { margin-bottom: 12px; }
+  .mix-widget { padding: 10px 11px; border-radius: 16px; }
+  .mix-widget .mix-widget-value { font-size: 20px; }
+  .mix-kpi { padding: 11px 12px; border-radius: 16px; }
+  .mix-kpi-value { font-size: 26px; }
+  .mix-kpi-head { align-items: flex-start; flex-wrap: wrap; gap: 4px 8px; }
+  .mix-kpi-label { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.25; }
+  .mix-bento-cards .project-card { padding: 12px; }
+  .mix-bento-cards .metric { padding: 6px 8px; }
+  .mix-bento-cards .project-card-foot { flex-wrap: wrap; }
+  .mix-bento-cards .project-card-foot .btn-quiet,
+  .mix-bento-cards .project-card-foot .icon-btn.square { min-height: 44px; }
+  .mix-bento-cards .project-card-foot .icon-btn.square { width: 44px; height: 44px; }
+  .mix-bento-cards .mix-progress { width: 44px; }
+  #task-list.mix-bento-tasks { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  #task-list.mix-bento-tasks > li,
+  #task-list.mix-bento-tasks > li:nth-child(1),
+  #task-list.mix-bento-tasks > li:nth-child(2) { grid-column: 1 / -1; }
+  .mix-bento-tasks .task-card { padding: 11px; border-radius: 16px; }
+  .mix-bento-tasks .task-meta,
+  #task-list.mix-bento-tasks > li:nth-child(2) .task-meta { grid-template-columns: minmax(0, 1fr); }
+  .mix-bento-tasks .task-card > .task-actions { gap: 6px; }
+  .mix-bento-tasks .task-card > .task-actions .btn,
+  .mix-bento-tasks .task-card > .task-actions .switch { min-height: 44px; }
+  .ds-row { min-height: 56px; }
+  .mix-stats-note { padding: 9px 11px; }
+}
+@media (max-width: 430px) {
+  .mix-bento-cards .metric-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* Reduzierte Bewegung: Mosaik-Lifts aus */
+@media (prefers-reduced-motion: reduce) {
+  .mix-widget, .mix-kpi, .mix-bento-cards .project-card, .mix-bento-tasks .task-card, .ds-row {
+    transform: none !important;
+  }
+}
+body.reduce-motion .mix-widget,
+body.reduce-motion .mix-kpi,
+body.reduce-motion .mix-bento-cards .project-card,
+body.reduce-motion .mix-bento-tasks .task-card,
+body.reduce-motion .ds-row { transform: none !important; }

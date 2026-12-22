@@ -1,0 +1,210 @@
+{
+  "slug": "kommandobruecke",
+  "name": "Kommandobrücke",
+  "paradigm": "Command-first / Keyboard Launcher",
+  "thesis": "Die App ist eine Kommandozentrale, die man mit der Tastatur steuert: schmale Icon-Rail, permanente Omnibox (⌘K) mit Befehlspalette, Sitzungen als Tabs (⌘1…⌘9), Chat als strukturiertes Monospace-Log mit Run-Blöcken, „Alles“-Slide-over statt dauerhafter Baum-Navigation und eine Statuszeile als Kommando-Leiste. Dark = Graphit-Navy mit elektrischem Blau + Warn-Amber, Light = Blaupausenpapier mit Kobalt; kein Mint, keine Hairline-Instrumententafel.",
+  "generatedAt": "2026-12-21T21:31:53.918Z",
+  "browser": "Google Chrome for Testing 157.0.8103.78 (headless, playwright-core 1.65.1)",
+  "renderNote": "Exakte Viewport-Screenshots, 1×, ohne Geräte- oder Browser-Rahmen.",
+  "files": [
+    {
+      "file": "png/desktop-chat-dark.png",
+      "screen": "chat",
+      "viewport": "1440x900",
+      "viewportCategory": "desktop",
+      "theme": "dark",
+      "description": "Chat: Run-Blöcke (User › Agent › Tool › Output), Inspector, Composer und Statuszeile; Icon-Rail + Omnibox + Sitzungs-Tabs.",
+      "width": 1440,
+      "height": 900,
+      "bytes": 194355
+    },
+    {
+      "file": "png/desktop-chat-light.png",
+      "screen": "chat",
+      "viewport": "1440x900",
+      "viewportCategory": "desktop",
+      "theme": "light",
+      "description": "Chat im Light-Theme (Blaupausenpapier, Kobalt).",
+      "width": 1440,
+      "height": 900,
+      "bytes": 196022
+    },
+    {
+      "file": "png/desktop-nav-dark.png",
+      "screen": "nav",
+      "viewport": "1440x900",
+      "viewportCategory": "desktop",
+      "theme": "dark",
+      "description": "„Alles“-Slide-over: Projekte, Sitzungen, Orte & Werkzeuge links; Explorer mit Dateibaum und Datei-Vorschau rechts.",
+      "width": 1440,
+      "height": 900,
+      "bytes": 217651
+    },
+    {
+      "file": "png/desktop-nav-light.png",
+      "screen": "nav",
+      "viewport": "1440x900",
+      "viewportCategory": "desktop",
+      "theme": "light",
+      "description": "„Alles“-Slide-over im Light-Theme.",
+      "width": 1440,
+      "height": 900,
+      "bytes": 230591
+    },
+    {
+      "file": "png/desktop-calendar-dark.png",
+      "screen": "calendar",
+      "viewport": "1440x900",
+      "viewportCategory": "desktop",
+      "theme": "dark",
+      "description": "Kalender: tastaturgetriebene Agenda (Design-Review omp-web ausgewählt), kompakte Wochenleiste, 6-Wochen-Raster, Termindetails und geplante Läufe (Newsletter KI-Tools · Mo 08:00).",
+      "width": 1440,
+      "height": 900,
+      "bytes": 221705
+    },
+    {
+      "file": "png/desktop-calendar-light.png",
+      "screen": "calendar",
+      "viewport": "1440x900",
+      "viewportCategory": "desktop",
+      "theme": "light",
+      "description": "Kalender im Light-Theme.",
+      "width": 1440,
+      "height": 900,
+      "bytes": 216440
+    },
+    {
+      "file": "png/desktop-settings-dark.png",
+      "screen": "settings",
+      "viewport": "1440x900",
+      "viewportCategory": "desktop",
+      "theme": "dark",
+      "description": "Einstellungen: Modelle & Rollen (default/smol/plan/task), Darstellung, Quick Phrases, Zugang, Accounts, Skills & Plugins;Aside mit Tastenkürzeln.",
+      "width": 1440,
+      "height": 900,
+      "bytes": 215374
+    },
+    {
+      "file": "png/desktop-settings-light.png",
+      "screen": "settings",
+      "viewport": "1440x900",
+      "viewportCategory": "desktop",
+      "theme": "light",
+      "description": "Einstellungen im Light-Theme.",
+      "width": 1440,
+      "height": 900,
+      "bytes": 213744
+    },
+    {
+      "file": "png/desktop-login-dark.png",
+      "screen": "login",
+      "viewport": "1440x900",
+      "viewportCategory": "desktop",
+      "theme": "dark",
+      "description": "Bonus: Login (/login) als Kommandozeilen-Karte mit Theme-Umschalter.",
+      "width": 1440,
+      "height": 900,
+      "bytes": 150157
+    },
+    {
+      "file": "png/desktop-login-light.png",
+      "screen": "login",
+      "viewport": "1440x900",
+      "viewportCategory": "desktop",
+      "theme": "light",
+      "description": "Bonus: Login im Light-Theme.",
+      "width": 1440,
+      "height": 900,
+      "bytes": 146782
+    },
+    {
+      "file": "png/mobile-chat-dark.png",
+      "screen": "chat",
+      "viewport": "390x844",
+      "viewportCategory": "mobile",
+      "theme": "dark",
+      "description": "Mobil Chat: kein Rail, Bottom-Command-Bar, lesbares Run-Log, Composer mit 44-px-Zielen und Kontext-Strip.",
+      "width": 390,
+      "height": 844,
+      "bytes": 76697
+    },
+    {
+      "file": "png/mobile-chat-light.png",
+      "screen": "chat",
+      "viewport": "390x844",
+      "viewportCategory": "mobile",
+      "theme": "light",
+      "description": "Mobil Chat im Light-Theme.",
+      "width": 390,
+      "height": 844,
+      "bytes": 76345
+    },
+    {
+      "file": "png/mobile-calendar-dark.png",
+      "screen": "calendar",
+      "viewport": "390x844",
+      "viewportCategory": "mobile",
+      "theme": "dark",
+      "description": "Mobil Kalender: Agenda + kompakte Wochenleiste, Monatsraster ausgeblendet, Termine und geplante Läufe untereinander.",
+      "width": 390,
+      "height": 844,
+      "bytes": 71249
+    },
+    {
+      "file": "png/mobile-calendar-light.png",
+      "screen": "calendar",
+      "viewport": "390x844",
+      "viewportCategory": "mobile",
+      "theme": "light",
+      "description": "Mobil Kalender im Light-Theme.",
+      "width": 390,
+      "height": 844,
+      "bytes": 71661
+    },
+    {
+      "file": "png/mobile-palette-dark.png",
+      "screen": "palette",
+      "viewport": "390x844",
+      "viewportCategory": "mobile",
+      "theme": "dark",
+      "description": "Mobil Befehlspalette als Vollbild-Launcher (⌘K) mit Suche, Gruppen und 44-px-Zielen.",
+      "width": 390,
+      "height": 844,
+      "bytes": 82708
+    },
+    {
+      "file": "png/mobile-palette-light.png",
+      "screen": "palette",
+      "viewport": "390x844",
+      "viewportCategory": "mobile",
+      "theme": "light",
+      "description": "Mobil Befehlspalette im Light-Theme.",
+      "width": 390,
+      "height": 844,
+      "bytes": 81389
+    },
+    {
+      "file": "png/mobile-settings-dark.png",
+      "screen": "settings",
+      "viewport": "390x844",
+      "viewportCategory": "mobile",
+      "theme": "dark",
+      "description": "Bonus: Mobil Einstellungen mit horizontaler Bereichsleiste und 44-px-Formularzielen.",
+      "width": 390,
+      "height": 844,
+      "bytes": 78728
+    },
+    {
+      "file": "png/mobile-settings-light.png",
+      "screen": "settings",
+      "viewport": "390x844",
+      "viewportCategory": "mobile",
+      "theme": "light",
+      "description": "Bonus: Mobil Einstellungen im Light-Theme.",
+      "width": 390,
+      "height": 844,
+      "bytes": 79334
+    }
+  ],
+  "pngCount": 18
+}

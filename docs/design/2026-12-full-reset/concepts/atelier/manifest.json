@@ -1,0 +1,172 @@
+{
+  "slug": "atelier",
+  "item": 114,
+  "name": "Atelier — Editorial Paper / Calm Workspace",
+  "paradigm": "Editorial Paper / Calm Workspace",
+  "thesis": "Ein ruhiger redaktioneller Arbeitsplatz auf warmem Papier (hell) oder im Nachtstudio (dunkel): leise Bibliothek links, eine 760-px-Lesespalte mit Randnotizen, schwebender Composer, Terminheft und Einstellungen als Doppelseite. Ruhe durch Papierflächen, Serifenüberschriften und Abstand statt durch Werkzeugleisten, Kartenraster oder Neon.",
+  "entry": "index.html",
+  "concept": "CONCEPT.md",
+  "verification": "verify.mjs",
+  "checks": "checks.json",
+  "renderer": "render.mjs",
+  "date": "2026-12-21",
+  "offline": true,
+  "externalRequests": 0,
+  "screenshots": [
+    {
+      "file": "png/desktop-chat-dark.png",
+      "screen": "chat",
+      "viewport": "desktop",
+      "viewportPx": "1440x900",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "bytes": 322456,
+      "description": "Sitzung 114 (Sidebar Split-Pane) in Nachtstudio: leise Bibliothek, Lesespalte mit Nutzernotiz, Assistentenantwort, Tool-Zeilen und Randnotizen, schwebender Composer."
+    },
+    {
+      "file": "png/desktop-chat-light.png",
+      "screen": "chat",
+      "viewport": "desktop",
+      "viewportPx": "1440x900",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "bytes": 327918,
+      "description": "Sitzung 114 in warmem Papierlicht: gleiche Lesespalte, Randnotizen mit Kontext 62 %, Dateiliste und Befehlspaletten-Hinweis, Composer mit Modell-, Rollen- und Tool-Wahl."
+    },
+    {
+      "file": "png/desktop-nav-dark.png",
+      "screen": "nav",
+      "viewport": "desktop",
+      "viewportPx": "1440x900",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "bytes": 324317,
+      "description": "Register / Übersicht in Nachtstudio: Sitzungen in omp-web mit Status, Explorer-Karte, Bots, Terminal-Schnipsel, Kennzahlen, Redaktionsplan, Newsletter und Werkzeugkasten."
+    },
+    {
+      "file": "png/desktop-nav-light.png",
+      "screen": "nav",
+      "viewport": "desktop",
+      "viewportPx": "1440x900",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "bytes": 329095,
+      "description": "Register / Übersicht auf warmem Papier: dreispaltige Redaktionsfläche mit Sitzungen, Dateibaum, Bots & Terminal, Statistiken, geplanten Aufgaben und Skills."
+    },
+    {
+      "file": "png/desktop-calendar-dark.png",
+      "screen": "calendar",
+      "viewport": "desktop",
+      "viewportPx": "1440x900",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "bytes": 221651,
+      "description": "Terminheft im Nachtstudio: Agenda mit heutigen Terminen (21. Dez) und Demnächst-Liste links, Monatsblatt Dezember 2026 mit 6-Wochen-Raster, warmem Heute-Feld und Terminpillen."
+    },
+    {
+      "file": "png/desktop-calendar-light.png",
+      "screen": "calendar",
+      "viewport": "desktop",
+      "viewportPx": "1440x900",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "bytes": 223824,
+      "description": "Terminheft auf warmem Papier: Agenda mit Design-Review, Sprechstunde, Tests & Gates, Vorschau auf Demnächst und Monatsblatt mit KW-Angabe, Legende und Terminpillen."
+    },
+    {
+      "file": "png/desktop-settings-dark.png",
+      "screen": "settings",
+      "viewport": "desktop",
+      "viewportPx": "1440x900",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "bytes": 288719,
+      "description": "Einstellungen im Nachtstudio als aufgeschlagene Doppelseite: Inhaltsindex links, linke Seite Modelle & Rollen, Darstellung und Quick Phrases, rechte Seite Zugang, Accounts, Skills & Plugins."
+    },
+    {
+      "file": "png/desktop-settings-light.png",
+      "screen": "settings",
+      "viewport": "desktop",
+      "viewportPx": "1440x900",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "bytes": 296035,
+      "description": "Einstellungen auf warmem Papier: zweispaltige Buchseite mit Falz, Inhaltsindex, Theme-Segment Hell/Dunkel, Serifen- und Bewegungsschalter, Quick Phrases, Zugang und Accountliste."
+    },
+    {
+      "file": "png/mobile-chat-dark.png",
+      "screen": "chat",
+      "viewport": "mobile",
+      "viewportPx": "390x844",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "bytes": 120523,
+      "description": "Mobile Sitzung in Nachtstudio (390×844): Topbar mit Menü, Palette und Theme; einspaltiges Transkript mit gekürzter Nutzernotiz, Antwort, Tool-Zeile und schwebender Composer-Pille."
+    },
+    {
+      "file": "png/mobile-chat-light.png",
+      "screen": "chat",
+      "viewport": "mobile",
+      "viewportPx": "390x844",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "bytes": 119312,
+      "description": "Mobile Sitzung auf warmem Papier: Topbar, einspaltiges Transkript ohne horizontales Scrollen, 44-px-Bedienelemente und schwebende Composer-Pille mit Modell, Rolle, Denken und Senden."
+    },
+    {
+      "file": "png/mobile-calendar-dark.png",
+      "screen": "calendar",
+      "viewport": "mobile",
+      "viewportPx": "390x844",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "bytes": 91370,
+      "description": "Mobiles Terminheft in Nachtstudio: Monatskopf mit Navigation und Neu-Termin-Knopf, 6-Wochen-Raster mit 44-px-Tagesfeldern und Punkten, darunter die Agenda des gewählten Tages."
+    },
+    {
+      "file": "png/mobile-calendar-light.png",
+      "screen": "calendar",
+      "viewport": "mobile",
+      "viewportPx": "390x844",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "bytes": 89310,
+      "description": "Mobiles Terminheft auf warmem Papier: Monatsblatt mit warmem Heute-Feld, Terminpunkten, Tageswechsel und Agenda mit drei Terminen für Mo, 21. Dez."
+    }
+  ],
+  "screens": [
+    { "id": "chat", "title": "Sitzung", "url": "index.html?screen=chat", "purpose": "Lesefluss mit Randnotizen und schwebendem Composer" },
+    { "id": "nav", "title": "Register", "url": "index.html?screen=nav", "purpose": "Sitzungen, Dateibaum, Bots, Terminal, Redaktionsplan, Newsletter, Skills" },
+    { "id": "calendar", "title": "Terminheft", "url": "index.html?screen=calendar", "purpose": "Agenda, Demnächst und Monatsraster mit Termin-Dialog" },
+    { "id": "settings", "title": "Einstellungen", "url": "index.html?screen=settings", "purpose": "Doppelseite mit Inhaltsindex, Theme, Schaltern, Quick Phrases, Accounts" }
+  ],
+  "files": [
+    { "path": "index.html", "bytes": 50636, "role": "Offline-Click-Dummy, vier Screens, Overlays" },
+    { "path": "styles.css", "bytes": 64684, "role": "Tokens, Layout, Typografie, Responsive, reduced-motion" },
+    { "path": "app.js", "bytes": 28056, "role": "Navigation, Theme, Kalender, Dialoge, Palette, Drawer, Composer" },
+    { "path": "fonts.css", "bytes": 1706, "role": "@font-face für lokale Inter- und Geist-Mono-WOFF2-Dateien" },
+    { "path": "fonts/inter-variable.woff2", "bytes": 72920, "role": "Inter Variable 100–900" },
+    { "path": "fonts/inter-latin-ext.woff2", "bytes": 133336, "role": "Inter Latin Extended" },
+    { "path": "fonts/geist-mono-400.woff2", "bytes": 23128, "role": "Geist Mono" },
+    { "path": "fonts/geist-mono-latin-ext.woff2", "bytes": 14696, "role": "Geist Mono Latin Extended" },
+    { "path": "fonts/OFL-inter.txt", "bytes": 4377, "role": "Lizenz Inter (SIL OFL)" },
+    { "path": "fonts/OFL-geist-mono.txt", "bytes": 4384, "role": "Lizenz Geist Mono (SIL OFL)" },
+    { "path": "render.mjs", "bytes": 3073, "role": "Playwright-Screenshot-Renderer" },
+    { "path": "verify.mjs", "bytes": 50232, "role": "Offline-Browserprüfung und Messwerterfassung" },
+    { "path": "checks.json", "bytes": 38790, "role": "Gemessene Prüfresultate (24 Zustände, 23 Interaktionen)" },
+    { "path": "CONCEPT.md", "bytes": 17000, "role": "Konzeptbeschreibung" },
+    { "path": "manifest.json", "bytes": 8003, "role": "Dieses Manifest" }
+  ]
+}

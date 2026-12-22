@@ -1,0 +1,972 @@
+<!doctype html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Atelier v2 — omp-web Click-Dummy</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-view="chat" data-theme="dark" data-overlay="">
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <symbol id="i-plus" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></symbol>
+  <symbol id="i-projects" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="16" y1="2" x2="16" y2="6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></symbol>
+  <symbol id="i-news" viewBox="0 0 24 24"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-4 0V9"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6z"/></symbol>
+  <symbol id="i-activity" viewBox="0 0 24 24"><polyline points="3 12 7 12 10 5 14 19 17 12 21 12"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.83 2.83-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 .6 1.7 1.7 0 0 0-.4 1.1V21h-4v-.09A1.7 1.7 0 0 0 8.5 19.4a1.7 1.7 0 0 0-1.88.34l-.06.06-2.83-2.83.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-.6-1 1.7 1.7 0 0 0-1.1-.4H3v-4h.09A1.7 1.7 0 0 0 4.6 8.5a1.7 1.7 0 0 0-.34-1.88l-.06-.06 2.83-2.83.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-.6 1.7 1.7 0 0 0 .4-1.1V3h4v.09A1.7 1.7 0 0 0 15.5 4.6a1.7 1.7 0 0 0 1.88-.34l.06-.06 2.83 2.83-.06.06A1.7 1.7 0 0 0 19.4 9c.12.39.33.74.6 1 .3.28.69.42 1.1.4h.09v4h-.09A1.7 1.7 0 0 0 19.4 15Z"/></symbol>
+  <symbol id="i-panel" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/></symbol>
+  <symbol id="i-panel-right" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="15" y1="3" x2="15" y2="21"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></symbol>
+  <symbol id="i-translate" viewBox="0 0 24 24"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></symbol>
+  <symbol id="i-tools" viewBox="0 0 24 24"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></symbol>
+  <symbol id="i-chevron-right" viewBox="0 0 24 24"><polyline points="9 6 15 12 9 18"/></symbol>
+  <symbol id="i-chevron-left" viewBox="0 0 24 24"><polyline points="15 6 9 12 15 18"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></symbol>
+  <symbol id="i-fork" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2.5"/><circle cx="18" cy="5" r="2.5"/><circle cx="12" cy="19" r="2.5"/><path d="M6 7.5v3a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3v-3"/><line x1="12" y1="13.5" x2="12" y2="16.5"/></symbol>
+  <symbol id="i-new" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15-5-5L5 20"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><path d="m21 11-9 9a5 5 0 0 1-7-7l9-9a3.5 3.5 0 0 1 5 5l-9 9a2 2 0 0 1-3-3l8-8"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12h15"/><polyline points="13 6 19 12 13 18"/></symbol>
+  <symbol id="i-compress" viewBox="0 0 24 24"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="10" y1="14" x2="3" y2="21"/><line x1="21" y1="3" x2="14" y2="10"/></symbol>
+  <symbol id="i-speaker" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><line x1="4" y1="8" x2="20" y2="8"/><line x1="4" y1="16" x2="20" y2="16"/><circle cx="9" cy="8" r="2.2"/><circle cx="15" cy="16" r="2.2"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6h7l2 2h9v11H3z"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><polyline points="14 3 14 7 18 7"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14-4L3 10"/><path d="M3 5v5h5"/><path d="M4 13a8 8 0 0 0 14 4l3-3"/><path d="M21 19v-5h-5"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M4 16v4h16v-4"/><line x1="12" y1="16" x2="12" y2="4"/><polyline points="7 9 12 4 17 9"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><line x1="20" y1="12" x2="4" y2="12"/><polyline points="10 6 4 12 10 18"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><line x1="4" y1="12" x2="20" y2="12"/><polyline points="14 6 20 12 14 18"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><line x1="12" y1="20" x2="12" y2="4"/><polyline points="6 10 12 4 18 10"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 14h10l1-14"/><line x1="10" y1="11" x2="10" y2="17"/><line x1="14" y1="11" x2="14" y2="17"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M4 16v4h16v-4"/><line x1="12" y1="4" x2="12" y2="16"/><polyline points="7 11 12 16 17 11"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 21a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><line x1="12" y1="14" x2="12" y2="16"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-token-in" viewBox="0 0 10 10"><line x1="5" y1="8.5" x2="5" y2="1.5"/><polyline points="2 4 5 1.5 8 4"/></symbol>
+  <symbol id="i-token-out" viewBox="0 0 10 10"><line x1="5" y1="1.5" x2="5" y2="8.5"/><polyline points="2 6 5 8.5 8 6"/></symbol>
+  <symbol id="i-cache" viewBox="0 0 10 10"><path d="M8.5 5a3.5 3.5 0 1 1-1-2.45"/><polyline points="6.5 1.5 8.5 2.5 7.5 4.5"/></symbol>
+  <symbol id="i-context" viewBox="0 0 10 10"><path d="M1 9 L1 5 Q1 1 5 1 Q9 1 9 5 L9 9"/><line x1="1" y1="9" x2="9" y2="9"/></symbol>
+  <symbol id="i-grid-dots" viewBox="0 0 24 24"><circle cx="6" cy="6" r="1.7" fill="currentColor" stroke="none"/><circle cx="12" cy="6" r="1.7" fill="currentColor" stroke="none"/><circle cx="18" cy="6" r="1.7" fill="currentColor" stroke="none"/><circle cx="6" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="18" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="6" cy="18" r="1.7" fill="currentColor" stroke="none"/><circle cx="12" cy="18" r="1.7" fill="currentColor" stroke="none"/><circle cx="18" cy="18" r="1.7" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-download-file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><line x1="12" y1="10" x2="12" y2="16"/><polyline points="9 14 12 17 15 14"/></symbol>
+</svg>
+
+<a class="skip-link" href="#main-content">Zum Inhalt springen</a>
+
+<div class="app" id="app">
+  <!-- ============ RAIL (72 px, Original) ============ -->
+  <nav class="rail" id="rail" aria-label="Hauptnavigation">
+    <div class="rail-brand" aria-hidden="true">π</div>
+    <button type="button" class="rail-btn rail-new" data-action="new-session" title="Neue Session in /tmp/omp-audit-project" aria-label="Neue Session in /tmp/omp-audit-project">
+      <svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>
+      <span class="rail-label">Neu</span>
+    </button>
+    <div class="rail-sep" aria-hidden="true"></div>
+    <div class="rail-group" role="group" aria-label="Arbeit">
+      <button type="button" class="rail-btn" data-nav="projects" title="Projekte" aria-label="Projekte" aria-pressed="false">
+        <svg class="ic" aria-hidden="true"><use href="#i-projects"/></svg><span class="rail-label">Projekte</span>
+      </button>
+      <button type="button" class="rail-btn" data-nav="calendar" title="Kalender öffnen" aria-label="Kalender öffnen" aria-pressed="false" data-rail-calendar>
+        <svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg><span class="rail-label">Kalender</span>
+      </button>
+      <button type="button" class="rail-btn" data-nav="scheduled" title="Geplante Aufgaben öffnen" aria-label="Geplante Aufgaben öffnen" aria-pressed="false">
+        <svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><span class="rail-label">Geplant</span>
+      </button>
+      <button type="button" class="rail-btn" data-nav="skills" title="Skills" aria-label="Skills" aria-pressed="false">
+        <svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><span class="rail-label">Skills</span>
+      </button>
+      <button type="button" class="rail-btn" data-nav="newsletters" title="Newsletter öffnen" aria-label="Newsletter öffnen" aria-pressed="false">
+        <svg class="ic" aria-hidden="true"><use href="#i-news"/></svg><span class="rail-label">Newsletter</span>
+      </button>
+    </div>
+    <div class="rail-spacer"></div>
+    <div class="rail-sep" aria-hidden="true"></div>
+    <div class="rail-group" role="group" aria-label="System">
+      <button type="button" class="rail-btn" data-nav="stats" title="Statistik" aria-label="Statistik" aria-pressed="false">
+        <svg class="ic" aria-hidden="true"><use href="#i-activity"/></svg><span class="rail-label">Statistik</span>
+      </button>
+      <button type="button" class="rail-btn" data-action="open-settings" title="Einstellungen" aria-label="Einstellungen">
+        <svg class="ic" aria-hidden="true"><use href="#i-settings"/></svg><span class="rail-label">Einstellungen</span>
+      </button>
+      <button type="button" class="rail-btn" data-action="toggle-sidebar" id="rail-sidebar-toggle" title="Seitenleiste ausblenden" aria-label="Seitenleiste ausblenden" aria-expanded="true" aria-controls="session-sidebar">
+        <svg class="ic" aria-hidden="true"><use href="#i-panel"/></svg><span class="rail-label">Seitenleiste</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ============ SIDEBAR (320 px, Original; mobil als Drawer) ============ -->
+  <aside class="sidebar" id="session-sidebar" aria-label="Projekte und Sitzungen">
+    <div class="drawer-mobile-head">
+      <div class="drawer-tabs" role="tablist" aria-label="Bereiche">
+        <button type="button" role="tab" class="drawer-tab is-active" aria-selected="true" data-drawer-tab="chats">Chats</button>
+        <button type="button" role="tab" class="drawer-tab" aria-selected="false" data-drawer-tab="files">Dateien</button>
+      </div>
+      <button type="button" class="icon-btn" id="drawer-close" aria-label="Seitenleiste schließen" title="Seitenleiste schließen"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+
+    <div class="sidebar-head">
+      <button type="button" class="project-switch" id="project-switch" aria-label="Projekt wechseln …" aria-haspopup="menu" aria-expanded="false">
+        <svg class="ic ic-folder" aria-hidden="true"><use href="#i-folder"/></svg>
+        <span class="project-switch-text">
+          <span class="project-name" id="sidebar-project-name">omp-audit-project</span>
+          <span class="project-path" id="sidebar-project-path">/tmp/omp-audit-project</span>
+        </span>
+        <svg class="ic ic-chev" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+      </button>
+      <button type="button" class="icon-btn square" id="sidebar-add-project" aria-label="Eigenen Projektpfad hinzufügen" title="Eigenen Projektpfad hinzufügen"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button>
+    </div>
+
+    <div class="sidebar-search">
+      <button type="button" class="search-trigger" id="search-trigger" aria-label="Suchen" aria-keyshortcuts="Control+K">
+        <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+        <span>Suchen</span>
+        <kbd>Ctrl+K</kbd>
+      </button>
+    </div>
+
+    <div class="sidebar-scroll" id="sidebar-scroll">
+      <section class="sb-section" aria-labelledby="sb-bots-label">
+        <div class="sb-head">
+          <h2 class="sb-label" id="sb-bots-label">Bots <span class="sb-count">2</span></h2>
+          <button type="button" class="icon-btn square" data-toast="Bot-Formular ist im Click-Dummy deaktiviert" aria-label="Bot anlegen" title="Bot anlegen"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button>
+        </div>
+        <ul class="bot-list">
+          <li class="bot-card">
+            <span class="avatar" aria-hidden="true">R</span>
+            <div class="bot-text">
+              <div class="bot-line"><span class="bot-name">Recherche-Bot</span><span class="bot-age">vor 18 Tagen</span></div>
+              <div class="bot-line"><span class="bot-purpose">Sammelt Quellen und fasst sie zusammen.</span><span class="bot-chats">0 Chats</span></div>
+            </div>
+            <button type="button" class="icon-btn" data-toast="Bot-Aktionen sind im Click-Dummy deaktiviert" aria-label="Bot-Aktionen" title="Bot-Aktionen"><svg class="ic" aria-hidden="true"><use href="#i-more"/></svg></button>
+          </li>
+          <li class="bot-card">
+            <span class="avatar" aria-hidden="true">R</span>
+            <div class="bot-text">
+              <div class="bot-line"><span class="bot-name">Release-Wächter</span><span class="bot-age">vor 15 Tagen</span></div>
+              <div class="bot-line"><span class="bot-purpose">Beobachtet Builds und Releases.</span><span class="bot-chats">0 Chats</span></div>
+            </div>
+            <button type="button" class="icon-btn" data-toast="Bot-Aktionen sind im Click-Dummy deaktiviert" aria-label="Bot-Aktionen" title="Bot-Aktionen"><svg class="ic" aria-hidden="true"><use href="#i-more"/></svg></button>
+          </li>
+        </ul>
+      </section>
+
+      <section class="sb-section" aria-labelledby="sb-projects-label">
+        <div class="sb-head sb-head-strip">
+          <h2 class="sb-label" id="sb-projects-label">// Projekte // <span class="sb-count">1</span></h2>
+          <div class="sb-head-actions">
+            <button type="button" class="icon-btn square" data-toast="Projektliste ist im Click-Dummy statisch" aria-label="Aktualisieren" title="Aktualisieren"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg></button>
+            <button type="button" class="icon-btn square" data-toast="Projektpfad hinzufügen ist im Click-Dummy deaktiviert" aria-label="Eigenen Projektpfad hinzufügen" title="Eigenen Projektpfad hinzufügen"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button>
+          </div>
+        </div>
+        <div class="project-row">
+          <button type="button" class="project-expand" id="sidebar-project-toggle" aria-expanded="true" aria-label="Projekt einklappen" title="Projekt einklappen">
+            <svg class="ic ic-chev" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+            <svg class="ic ic-folder" aria-hidden="true"><use href="#i-folder"/></svg>
+          </button>
+          <span class="project-row-name">omp-audit-project</span>
+          <span class="sb-count">3</span>
+          <button type="button" class="icon-btn square" data-action="new-session" aria-label="Neue Session in /tmp/omp-audit-project" title="Neue Session in /tmp/omp-audit-project"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button>
+          <button type="button" class="icon-btn square" data-toast="Projektaktionen sind im Click-Dummy deaktiviert" aria-label="Projektaktionen" title="Projektaktionen"><svg class="ic" aria-hidden="true"><use href="#i-more"/></svg></button>
+        </div>
+        <ul class="session-list" id="session-list">
+          <li>
+            <button type="button" class="session-btn" data-session="long">
+              <span class="session-title">Langer Verlauf: Überlauf und Dichte</span>
+              <span class="session-time">21:24</span>
+            </button>
+            <button type="button" class="icon-btn session-more" data-toast="Sitzungsaktionen sind im Click-Dummy deaktiviert" aria-label="Sitzungsaktionen" title="Sitzungsaktionen"><svg class="ic" aria-hidden="true"><use href="#i-more"/></svg></button>
+          </li>
+          <li>
+            <button type="button" class="session-btn" data-session="calendar">
+              <span class="session-title">Kalender Dezember planen</span>
+              <span class="session-time">21:24</span>
+            </button>
+            <button type="button" class="icon-btn session-more" data-toast="Sitzungsaktionen sind im Click-Dummy deaktiviert" aria-label="Sitzungsaktionen" title="Sitzungsaktionen"><svg class="ic" aria-hidden="true"><use href="#i-more"/></svg></button>
+          </li>
+          <li>
+            <button type="button" class="session-btn is-active" data-session="main" aria-current="true">
+              <span class="session-title">Werkhalle: Navigation und Dichte prüfen</span>
+              <span class="session-time">21:24</span>
+            </button>
+            <button type="button" class="icon-btn session-more" data-toast="Sitzungsaktionen sind im Click-Dummy deaktiviert" aria-label="Sitzungsaktionen" title="Sitzungsaktionen"><svg class="ic" aria-hidden="true"><use href="#i-more"/></svg></button>
+          </li>
+        </ul>
+      </section>
+
+      <section class="sb-section sb-explorer" id="sb-explorer" aria-labelledby="sb-explorer-label">
+        <div class="explorer-head">
+          <button type="button" class="explorer-toggle" id="explorer-toggle" aria-expanded="true" aria-label="Datei-Explorer einklappen" title="Datei-Explorer einklappen">
+            <svg class="ic ic-chev" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+            <span class="sb-label" id="sb-explorer-label">Datei-Explorer</span>
+            <span class="explorer-badge" id="explorer-badge">4</span>
+          </button>
+          <button type="button" class="icon-btn square" data-toast="Explorer-Bereich ist im Click-Dummy statisch" aria-label="Explorer-Aktionen" title="Explorer-Aktionen"><svg class="ic" aria-hidden="true"><use href="#i-more"/></svg></button>
+        </div>
+        <div class="explorer-body" id="explorer-body">
+          <div class="explorer-toolbar" role="toolbar" aria-label="Explorer-Aktionen">
+            <button type="button" class="icon-btn square" data-toast="Neuer Ordner ist im Click-Dummy deaktiviert" aria-label="Neuer Ordner …" title="Neuer Ordner …"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg><span class="mini-plus" aria-hidden="true">+</span></button>
+            <button type="button" class="icon-btn square" data-toast="Dateibaum ist im Click-Dummy statisch" aria-label="Aktualisieren" title="Aktualisieren"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg></button>
+            <button type="button" class="icon-btn square" data-toast="Hochladen ist im Click-Dummy deaktiviert" aria-label="Dateien hochladen …" title="Dateien hochladen …"><svg class="ic" aria-hidden="true"><use href="#i-upload"/></svg></button>
+            <button type="button" class="icon-btn square" data-toast="Großes Explorer-Fenster ist im Click-Dummy deaktiviert" aria-label="Explorer in einem großen Fenster öffnen" title="Explorer in einem großen Fenster öffnen"><svg class="ic" aria-hidden="true"><use href="#i-panel-right"/></svg></button>
+          </div>
+          <div class="explorer-nav">
+            <button type="button" class="icon-btn square" data-toast="Verlauf ist im Click-Dummy statisch" aria-label="Zurück" title="Zurück"><svg class="ic" aria-hidden="true"><use href="#i-arrow-left"/></svg></button>
+            <button type="button" class="icon-btn square" data-toast="Verlauf ist im Click-Dummy statisch" aria-label="Vorwärts" title="Vorwärts"><svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></button>
+            <button type="button" class="icon-btn square" data-toast="Home-Verzeichnis ist im Click-Dummy statisch" aria-label="Home-Verzeichnis" title="Home-Verzeichnis"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg></button>
+            <button type="button" class="icon-btn square" data-toast="Übergeordneter Ordner ist im Click-Dummy statisch" aria-label="Ein Verzeichnis höher" title="Ein Verzeichnis höher"><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg></button>
+            <div class="breadcrumb" aria-label="Pfad">
+              <span>tmp</span><span class="bc-sep">/</span><strong>omp-audit-project</strong>
+            </div>
+          </div>
+          <ul class="tree" id="file-tree" role="tree" aria-label="Dateibaum">
+            <li role="treeitem" aria-expanded="false">
+              <button type="button" class="tree-row" data-folder="docs" aria-expanded="false">
+                <svg class="ic ic-chev" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+                <svg class="ic ic-folder" aria-hidden="true"><use href="#i-folder"/></svg>
+                <span class="tree-name">docs</span>
+              </button>
+              <ul class="tree-children" role="group" hidden>
+                <li><button type="button" class="tree-row tree-file" data-file="docs/notes.md"><span class="tree-spacer"></span><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg><span class="tree-name">notes.md</span></button></li>
+              </ul>
+            </li>
+            <li role="treeitem" aria-expanded="true">
+              <button type="button" class="tree-row" data-folder="src" aria-expanded="true">
+                <svg class="ic ic-chev" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+                <svg class="ic ic-folder" aria-hidden="true"><use href="#i-folder"/></svg>
+                <span class="tree-name">src</span>
+              </button>
+              <ul class="tree-children" role="group">
+                <li><button type="button" class="tree-row tree-file" data-file="src/app.ts"><span class="tree-spacer"></span><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg><span class="tree-name">app.ts</span></button></li>
+                <li><button type="button" class="tree-row tree-file" data-file="src/components/Button.tsx"><span class="tree-spacer"></span><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg><span class="tree-name">components/Button.tsx</span></button></li>
+              </ul>
+            </li>
+            <li role="treeitem">
+              <button type="button" class="tree-row tree-file" data-file="package.json"><span class="tree-spacer"></span><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg><span class="tree-name">package.json</span></button>
+            </li>
+            <li role="treeitem">
+              <button type="button" class="tree-row tree-file" data-file="README.md"><span class="tree-spacer"></span><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg><span class="tree-name">README.md</span></button>
+            </li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <!-- Mobile: Dateien-Tab (Drawer) -->
+    <div class="drawer-files" id="drawer-files" hidden>
+      <div class="explorer-toolbar" role="toolbar" aria-label="Explorer-Aktionen">
+        <button type="button" class="icon-btn square" data-toast="Neuer Ordner ist im Click-Dummy deaktiviert" aria-label="Neuer Ordner …" title="Neuer Ordner …"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg></button>
+        <button type="button" class="icon-btn square" data-toast="Dateibaum ist im Click-Dummy statisch" aria-label="Aktualisieren" title="Aktualisieren"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg></button>
+        <button type="button" class="icon-btn square" data-toast="Hochladen ist im Click-Dummy deaktiviert" aria-label="Dateien hochladen …" title="Dateien hochladen …"><svg class="ic" aria-hidden="true"><use href="#i-upload"/></svg></button>
+      </div>
+      <ul class="tree" id="drawer-file-tree" role="tree" aria-label="Dateibaum">
+        <li><button type="button" class="tree-row tree-file" data-file="README.md"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg><span class="tree-name">README.md</span></button></li>
+        <li><button type="button" class="tree-row tree-file" data-file="package.json"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg><span class="tree-name">package.json</span></button></li>
+        <li><button type="button" class="tree-row tree-file" data-file="src/app.ts"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg><span class="tree-name">src/app.ts</span></button></li>
+        <li><button type="button" class="tree-row tree-file" data-file="src/components/Button.tsx"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg><span class="tree-name">src/components/Button.tsx</span></button></li>
+        <li><button type="button" class="tree-row tree-file" data-file="docs/notes.md"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg><span class="tree-name">docs/notes.md</span></button></li>
+      </ul>
+    </div>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <div class="main-wrap">
+    <header class="topbar" id="topbar" data-app-topbar="true">
+      <div class="topbar-row" id="topbar-row">
+        <button type="button" class="tb-btn mobile-only" id="mobile-nav-trigger" aria-label="Navigation öffnen" title="Navigation öffnen" aria-expanded="false" aria-controls="mobile-nav-grid">
+          <svg class="ic" aria-hidden="true"><use href="#i-grid-dots"/></svg>
+        </button>
+        <button type="button" class="tb-btn mobile-only" id="mobile-sidebar-trigger" aria-label="Sidebar anzeigen" title="Sidebar anzeigen" aria-expanded="false" aria-controls="session-sidebar" data-mobile-sidebar-trigger="true">
+          <svg class="ic" aria-hidden="true"><use href="#i-panel"/></svg>
+        </button>
+        <div class="topbar-title" id="topbar-title">
+          <span class="tb-title" id="tb-title-text">Werkhalle: Navigation und Dichte prüfen</span>
+          <span class="tb-meta" id="tb-meta-text">/tmp/omp-audit-project</span>
+        </div>
+        <button type="button" class="tb-btn" id="theme-toggle" title="Zu hellem Theme wechseln" aria-label="Zu hellem Theme wechseln">
+          <svg class="ic icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+          <svg class="ic icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        </button>
+        <button type="button" class="tb-btn" id="language-btn" title="Sprache" aria-label="Sprache" aria-haspopup="menu" aria-expanded="false">
+          <svg class="ic" aria-hidden="true"><use href="#i-translate"/></svg>
+        </button>
+        <button type="button" class="tb-btn" id="session-tools-btn" title="Sitzungsaktionen" aria-label="Sitzungsaktionen" aria-haspopup="menu" aria-expanded="false">
+          <svg class="ic" aria-hidden="true"><use href="#i-tools"/></svg>
+        </button>
+        <div class="telemetry" id="telemetry" aria-label="Telemetrie CPU/RAM/GPU">
+          <span class="tel-item"><span class="tel-dot" aria-hidden="true"></span>CPU 41% <span class="tel-extra">8c</span></span>
+          <span class="tel-item"><span class="tel-dot" aria-hidden="true"></span>RAM 42% <span class="tel-extra">31.3 GB</span></span>
+          <span class="tel-item"><span class="tel-dot" aria-hidden="true"></span>GPU 0% <span class="tel-extra">amd</span></span>
+        </div>
+        <button type="button" class="tb-stats" id="session-stats-btn" title="Session-Info" aria-label="Token/Kosten/Kontext" aria-haspopup="dialog" aria-expanded="false">
+          <span class="tstat tstat-line">
+            <span class="tstat-tokens"><span><svg class="ic ic-stat" aria-hidden="true"><use href="#i-token-in"/></svg>14k</span><span><svg class="ic ic-stat" aria-hidden="true"><use href="#i-token-out"/></svg>2k</span><span><svg class="ic ic-stat" aria-hidden="true"><use href="#i-cache"/></svg>84k</span></span>
+            <span class="tstat-cost">&lt;$0.01</span>
+          </span>
+          <span class="tstat tstat-ctx"><svg class="ic ic-stat" aria-hidden="true"><use href="#i-context"/></svg>11% · 14k/128k</span>
+        </button>
+        <button type="button" class="tb-btn tb-panel" id="panel-toggle" title="Dateibereich einblenden" aria-label="Dateibereich einblenden" aria-pressed="false">
+          <svg class="ic" aria-hidden="true"><use href="#i-panel-right"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile 3x3 Nav-Grid -->
+    <nav class="mobile-nav-grid" id="mobile-nav-grid" aria-label="Mobile Navigation" hidden>
+      <button type="button" class="mnav-close" id="mobile-nav-close" aria-label="Navigation schließen" title="Navigation schließen"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+      <button type="button" class="mnav-cell" data-nav="chat" aria-pressed="true" title="Chat" aria-label="Chat">
+        <svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><span>Chat</span>
+      </button>
+      <button type="button" class="mnav-cell" data-nav="projects" aria-pressed="false" title="Projekte" aria-label="Projekte">
+        <svg class="ic" aria-hidden="true"><use href="#i-projects"/></svg><span>Projekte</span>
+      </button>
+      <button type="button" class="mnav-cell" data-nav="calendar" aria-pressed="false" title="Kalender" aria-label="Kalender">
+        <svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg><span>Kalender</span>
+      </button>
+      <button type="button" class="mnav-cell" data-nav="scheduled" aria-pressed="false" title="Geplant" aria-label="Geplant">
+        <svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><span>Geplant</span>
+      </button>
+      <button type="button" class="mnav-cell" data-nav="skills" aria-pressed="false" title="Skills" aria-label="Skills">
+        <svg class="ic" aria-hidden="true"><use href="#i-book"/></svg><span>Skills</span>
+      </button>
+      <button type="button" class="mnav-cell" data-nav="newsletters" aria-pressed="false" title="Newsletter" aria-label="Newsletter">
+        <svg class="ic" aria-hidden="true"><use href="#i-news"/></svg><span>Newsletter</span>
+      </button>
+      <button type="button" class="mnav-cell" data-nav="stats" aria-pressed="false" title="Statistik" aria-label="Statistik">
+        <svg class="ic" aria-hidden="true"><use href="#i-activity"/></svg><span>Stats</span>
+      </button>
+      <button type="button" class="mnav-cell" data-action="open-settings" title="Einstellungen" aria-label="Einstellungen">
+        <svg class="ic" aria-hidden="true"><use href="#i-settings"/></svg><span>Einstellungen</span>
+      </button>
+      <button type="button" class="mnav-cell" data-action="new-session" title="Neu" aria-label="+ Neu">
+        <span class="mnav-glyph" aria-hidden="true">+</span><span>Neu</span>
+      </button>
+    </nav>
+
+    <div class="content-row">
+      <main class="main" id="main-content" tabindex="-1">
+
+        <!-- ================= CHAT VIEW ================= -->
+        <section class="view view-chat is-active" data-view="chat" aria-label="Chat">
+          <div class="chat-transcript-scroll" id="transcript-scroll">
+            <div class="transcript" id="transcript" aria-live="polite"></div>
+            <div class="empty-state" id="chat-empty" hidden>
+              <div class="empty-watermark" aria-hidden="true">π</div>
+              <div class="empty-card">
+                <div class="empty-card-strip">
+                  <span class="mono-label">// New Session //</span>
+                  <span class="mono-label muted">web v0.31.0 · omp v18.14.0</span>
+                </div>
+                <div class="empty-wordmark"><span class="empty-pi" aria-hidden="true">π</span><span class="empty-omp">omp</span></div>
+                <p class="empty-lead">Neue Sitzung in <code>/tmp/omp-audit-project</code>. Schreib eine Nachricht, wähle eine Quick Phrase oder frage nach einer Datei mit <code>@</code>.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="composer-area" id="composer-area">
+            <div class="quick-phrases" role="group" aria-label="Quick phrases">
+              <button type="button" class="phrase-btn" data-phrase="Fasse den bisherigen Verlauf in fünf Stichpunkten zusammen.">Zusammenfassen</button>
+              <button type="button" class="phrase-btn" data-phrase="Prüfe die letzten Änderungen gegen die bestehenden Tests und melde nur echte Regressionen.">Tests prüfen</button>
+              <button type="button" class="phrase-btn" data-phrase="Reviewe den aktuellen Diff aus Nutzerperspektive: Korrektheit, Lesbarkeit, Risiken.">Review</button>
+              <button type="button" class="phrase-btn" data-phrase="Schlage den nächsten konkreten Schritt vor und begründe ihn kurz.">Nächster Schritt</button>
+            </div>
+            <form class="composer" id="composer" novalidate>
+              <div class="composer-top">
+                <textarea id="composer-input" rows="2" placeholder="Nachricht … Mit / für Befehle, mit @ für Dateien" aria-label="Nachricht"></textarea>
+                <button type="submit" class="send-btn" id="composer-send" title="Senden" aria-label="Senden">
+                  <svg class="ic" aria-hidden="true"><use href="#i-send"/></svg><span>Senden</span>
+                </button>
+              </div>
+              <div class="composer-toolbar">
+                <div class="composer-group composer-left">
+                  <button type="button" class="tool-icon" id="attach-image" title="Bild anhängen" aria-label="Bild anhängen"><svg class="ic" aria-hidden="true"><use href="#i-image"/></svg></button>
+                  <button type="button" class="tool-icon" id="attach-file" title="Datei anhängen" aria-label="Datei anhängen"><svg class="ic" aria-hidden="true"><use href="#i-clip"/></svg></button>
+                  <button type="button" class="pill-btn" id="model-btn" aria-haspopup="listbox" aria-expanded="false" title="Modell wechseln">
+                    <svg class="ic ic-small" aria-hidden="true"><use href="#i-sliders"/></svg>
+                    <span id="model-label">DEMO PRO</span>
+                    <svg class="ic ic-chev" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+                  </button>
+                </div>
+                <div class="composer-group composer-right">
+                  <button type="button" class="pill-btn" id="thinking-btn" aria-haspopup="listbox" aria-expanded="false" title="Denkniveau ändern">
+                    <span id="thinking-label">HIGH</span>
+                    <svg class="ic ic-chev" aria-hidden="true"><use href="#i-chevron-down"/></svg>
+                  </button>
+                  <button type="button" class="pill-btn" id="preset-btn" aria-haspopup="listbox" aria-expanded="false" title="Tool-Preset ändern">
+                    <span id="preset-label">DEFAULT</span>
+                  </button>
+                  <button type="button" class="pill-btn" id="compact-btn" title="Kontext komprimieren">
+                    <svg class="ic ic-small" aria-hidden="true"><use href="#i-compress"/></svg>
+                    <span>Komprimieren</span>
+                  </button>
+                  <button type="button" class="tool-icon" id="sound-btn" title="Signalton bei Abschluss deaktivieren" aria-label="Signalton bei Abschluss deaktivieren" aria-pressed="true">
+                    <svg class="ic" aria-hidden="true"><use href="#i-speaker"/></svg>
+                  </button>
+                  <div class="context-meter" aria-label="Kontextfenster 11 Prozent, 14k von 128k Tokens">
+                    <span class="mono-label">Kontext</span>
+                    <span class="ctx-bar" aria-hidden="true"><i style="width:11%"></i></span>
+                    <span class="mono-label ctx-num">14K/128K <span class="ctx-pct">11%</span></span>
+                  </div>
+                </div>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- ================= CALENDAR VIEW ================= -->
+        <section class="view view-calendar" data-view="calendar" aria-label="Kalender" hidden>
+          <div class="view-scroll" id="calendar-scroll">
+            <div class="cal-toolbar">
+              <div class="cal-nav">
+                <button type="button" class="sq-btn" id="cal-prev" aria-label="Zurück" title="Zurück"><svg class="ic" aria-hidden="true"><use href="#i-chevron-left"/></svg></button>
+                <button type="button" class="btn" id="cal-today">Heute</button>
+                <button type="button" class="sq-btn" id="cal-next" aria-label="Weiter" title="Weiter"><svg class="ic" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
+              </div>
+              <div class="cal-heading">
+                <h1 class="serif-title" id="cal-title">Dezember 2026</h1>
+                <span class="mono-label cal-sub" id="cal-subtitle">KW 52 · 10 Termine</span>
+              </div>
+              <div class="cal-actions">
+                <div class="segmented" role="group" aria-label="Kalenderansicht">
+                  <button type="button" data-cal-mode="month" aria-pressed="true">Monat</button>
+                  <button type="button" data-cal-mode="week" aria-pressed="false">Woche</button>
+                  <button type="button" data-cal-mode="day" aria-pressed="false">Tag</button>
+                </div>
+                <button type="button" class="btn" id="cal-import">ICS importieren</button>
+                <button type="button" class="btn" id="cal-remind"><svg class="ic ic-small" aria-hidden="true"><use href="#i-bell"/></svg>Erinnerungen erlauben</button>
+                <button type="button" class="btn btn-primary" id="cal-new">+ Neuer Termin</button>
+              </div>
+            </div>
+
+            <div class="cal-month" id="cal-month" aria-label="Monatsansicht">
+              <div class="cal-weekdays" aria-hidden="true">
+                <span>Mo</span><span>Di</span><span>Mi</span><span>Do</span><span>Fr</span><span>Sa</span><span>So</span>
+              </div>
+              <div class="cal-month-grid" id="cal-month-grid" role="grid" aria-label="Monat Dezember 2026"></div>
+            </div>
+
+            <div class="cal-week" id="cal-week" hidden>
+              <div class="cal-week-scroll" id="cal-week-scroll">
+                <div class="cal-week-inner" id="cal-week-inner"></div>
+              </div>
+            </div>
+
+            <div class="cal-day" id="cal-day" hidden>
+              <div class="cal-day-head" id="cal-day-head"></div>
+              <div class="cal-day-scroll" id="cal-day-scroll"><div class="cal-day-inner" id="cal-day-inner"></div></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= SCHEDULED VIEW ================= -->
+        <section class="view view-scheduled" data-view="scheduled" aria-label="Geplante Aufgaben" hidden>
+          <div class="page-head">
+            <div class="page-head-text">
+              <h1 class="serif-title">Geplante Aufgaben</h1>
+              <p class="page-sub mono-label" id="scheduled-summary">3 Aufgaben · 2 aktiv · 1 pausiert</p>
+            </div>
+            <button type="button" class="btn btn-primary" id="scheduled-new"><svg class="ic ic-small" aria-hidden="true"><use href="#i-plus"/></svg>Neue geplante Aufgabe</button>
+          </div>
+          <div class="view-scroll page-body">
+            <ul class="task-list" id="task-list"></ul>
+          </div>
+        </section>
+
+        <!-- ================= PROJECTS VIEW ================= -->
+        <section class="view view-projects" data-view="projects" aria-label="Projekte" hidden>
+          <div class="page-head">
+            <div class="page-head-text">
+              <h1 class="serif-title">Projekte</h1>
+              <p class="page-sub mono-label">2 Projekte · 3 Chats</p>
+            </div>
+            <div class="page-head-actions">
+              <label class="search-field">
+                <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+                <input type="search" id="projects-search" placeholder="Projekte durchsuchen …" aria-label="Projekte durchsuchen">
+              </label>
+            </div>
+          </div>
+          <div class="view-scroll page-body">
+            <div class="projects-bar">
+              <div class="filter-row" role="group" aria-label="Projekte filtern">
+                <button type="button" class="filter-tab is-active" data-project-filter="all" aria-pressed="true" aria-label="Alle 2">Alle <span class="filter-count">2</span></button>
+                <button type="button" class="filter-tab" data-project-filter="sofort" aria-pressed="false" aria-label="Sofort 1">Sofort <span class="filter-count">1</span></button>
+                <button type="button" class="filter-tab" data-project-filter="nice" aria-pressed="false" aria-label="Nice to have 1">Nice to have <span class="filter-count">1</span></button>
+              </div>
+              <button type="button" class="btn btn-primary" data-toast="Projekt anlegen ist im Click-Dummy deaktiviert">+ Neues Projekt</button>
+            </div>
+            <div class="project-group" data-priority="sofort">
+              <h2 class="group-label">Sofort <span class="sb-count">1</span></h2>
+              <div class="project-cards">
+              <article class="project-card" data-name="omp-audit-project" data-priority="sofort">
+                <div class="project-card-head">
+                  <span class="tag tag-accent">Sofort</span>
+                  <span class="status-dot" aria-hidden="true"></span>
+                  <span class="status-text">In Arbeit</span>
+                </div>
+                <h3 class="project-card-title">omp-audit-project</h3>
+                <p class="project-card-git mono-label">Kein Git-Repository</p>
+                <dl class="metric-row">
+                  <div class="metric"><dt>Aufgaben</dt><dd>3</dd></div>
+                  <div class="metric"><dt>Chats</dt><dd>3</dd></div>
+                  <div class="metric"><dt>Größe</dt><dd>236 B</dd></div>
+                </dl>
+                <p class="project-card-path mono-label">/tmp/omp-audit-project</p>
+                <div class="project-card-foot">
+                  <span class="meta-line"><span class="status-dot sage" aria-hidden="true"></span>Zuletzt vor 6 Min.</span>
+                  <span class="project-card-actions">
+                    <button type="button" class="btn btn-quiet" data-toast="Projekt öffnen ist im Click-Dummy deaktiviert">Öffnen →</button>
+                    <button type="button" class="icon-btn square" data-toast="Projekt löschen ist im Click-Dummy deaktiviert" aria-label="Trash" title="Projekt löschen"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg></button>
+                  </span>
+                </div>
+              </article>
+              </div>
+            </div>
+            <div class="project-group" data-priority="nice">
+              <h2 class="group-label">Nice to have <span class="sb-count">1</span></h2>
+              <div class="project-cards">
+              <article class="project-card" data-name="omp-audit-project-2" data-priority="nice">
+                <div class="project-card-head">
+                  <span class="tag tag-muted">Nice to have</span>
+                  <span class="status-dot sage" aria-hidden="true"></span>
+                  <span class="status-text">Geplant</span>
+                </div>
+                <h3 class="project-card-title">omp-audit-project-2</h3>
+                <p class="project-card-git mono-label">Kein Git-Repository</p>
+                <dl class="metric-row">
+                  <div class="metric"><dt>Aufgaben</dt><dd>0</dd></div>
+                  <div class="metric"><dt>Chats</dt><dd>0</dd></div>
+                  <div class="metric"><dt>Größe</dt><dd>23 B</dd></div>
+                </dl>
+                <p class="project-card-path mono-label">/tmp/omp-audit-project-2</p>
+                <div class="project-card-foot">
+                  <span class="meta-line">Zuletzt vor 11 Tagen</span>
+                  <span class="project-card-actions">
+                    <button type="button" class="btn btn-quiet" data-toast="Projekt öffnen ist im Click-Dummy deaktiviert">Öffnen →</button>
+                    <button type="button" class="icon-btn square" data-toast="Projekt löschen ist im Click-Dummy deaktiviert" aria-label="Trash" title="Projekt löschen"><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg></button>
+                  </span>
+                </div>
+              </article>
+              </div>
+            </div>
+            <p class="empty-inline" id="projects-empty" hidden>Keine passenden Projekte</p>
+          </div>
+        </section>
+
+        <!-- ================= SKILLS VIEW ================= -->
+        <section class="view view-skills" data-view="skills" aria-label="Skills" hidden>
+          <div class="page-head">
+            <div class="page-head-text">
+              <h1 class="serif-title">Skills</h1>
+              <p class="page-sub mono-label">/tmp/omp-audit-agent/skills</p>
+            </div>
+            <div class="page-head-actions">
+              <button type="button" class="icon-btn square bordered" data-toast="Skill-Liste ist im Click-Dummy statisch" aria-label="Aktualisieren" title="Aktualisieren"><svg class="ic" aria-hidden="true"><use href="#i-refresh"/></svg></button>
+              <button type="button" class="btn btn-primary" data-toast="Skill-Editor ist im Click-Dummy deaktiviert"><svg class="ic ic-small" aria-hidden="true"><use href="#i-plus"/></svg>Neuen Skill anlegen</button>
+            </div>
+          </div>
+          <div class="view-scroll page-body">
+            <div class="skills-layout">
+              <aside class="skills-list" aria-label="Skill-Liste">
+                <label class="field-label" for="skill-select">Skill auswählen</label>
+                <select id="skill-select" class="select"><option value="">Keine Skills gefunden</option></select>
+              </aside>
+              <div class="skills-content empty-panel">
+                <h2 class="panel-title">Noch keine Skills</h2>
+                <p class="panel-text">Ein Skill ist ein Ordner mit einer SKILL.md, die dem Agenten beschreibt, wie er eine Aufgabe erledigt. Er liegt in deinem eigenen Konto, deshalb sehen ihn nur deine Chats.</p>
+                <button type="button" class="btn btn-primary" data-toast="Skill-Editor ist im Click-Dummy deaktiviert"><svg class="ic ic-small" aria-hidden="true"><use href="#i-plus"/></svg>Neuen Skill anlegen</button>
+                <p class="panel-hint">Neue Skills stehen beim nächsten Öffnen in dieser Liste; der Agent nutzt sie ab dem nächsten Chat.</p>
+                <p class="panel-hint">Offene Chats behalten die Skill-Liste, mit der sie gestartet sind; /reload liest sie neu ein.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= NEWSLETTER VIEW ================= -->
+        <section class="view view-newsletter" data-view="newsletters" aria-label="Newsletter" hidden>
+          <div class="page-head">
+            <div class="page-head-text">
+              <h1 class="serif-title">Newsletter</h1>
+            </div>
+            <div class="page-head-actions">
+              <button type="button" class="btn btn-primary" data-toast="Newsletter-Editor ist im Click-Dummy deaktiviert"><svg class="ic ic-small" aria-hidden="true"><use href="#i-plus"/></svg>Neuer Newsletter</button>
+            </div>
+          </div>
+          <div class="view-scroll page-body">
+            <div class="empty-panel centered">
+              <h2 class="panel-title">Noch kein Newsletter</h2>
+              <p class="panel-text">Themen wählen und einen Zeitplan festlegen. Bei jedem fälligen Lauf schreibt der Agent eine neue Ausgabe.</p>
+              <button type="button" class="btn btn-primary" data-toast="Newsletter-Editor ist im Click-Dummy deaktiviert"><svg class="ic ic-small" aria-hidden="true"><use href="#i-plus"/></svg>Neuer Newsletter</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ================= STATS VIEW ================= -->
+        <section class="view view-stats" data-view="stats" aria-label="Statistik" hidden>
+          <div class="page-head">
+            <div class="page-head-text">
+              <h1 class="serif-title">Nutzung &amp; Statistik</h1>
+              <p class="page-sub mono-label">Anfragen, Token, Kosten und Werkzeugnutzung aus deinen omp-Sitzungen.</p>
+            </div>
+            <div class="page-head-actions">
+              <div class="segmented" role="group" aria-label="Zeitraum">
+                <button type="button" data-stats-range="24h" aria-pressed="true">24 Std.</button>
+                <button type="button" data-stats-range="7d" aria-pressed="false">7 Tage</button>
+                <button type="button" data-stats-range="30d" aria-pressed="false">30 Tage</button>
+                <button type="button" data-stats-range="90d" aria-pressed="false">90 Tage</button>
+              </div>
+            </div>
+          </div>
+          <div class="view-scroll page-body">
+            <div class="empty-panel centered stats-empty">
+              <h2 class="panel-title">Noch keine Sitzungen</h2>
+              <p class="panel-text">Zahlen erscheinen, sobald der erste Chat gelaufen ist; vorher wird nichts gezählt.</p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- ============ FILE PANE (Datei-Vorschau, Original rechts) ============ -->
+      <section class="file-pane" id="file-pane" aria-label="Datei-Vorschau" hidden>
+        <div class="file-tabbar">
+          <div class="file-tab">
+            <span class="file-tab-name" id="file-tab-name">README.md</span>
+            <button type="button" class="icon-btn" id="file-close" aria-label="Close (Tab)" title="Tab schließen"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+          </div>
+        </div>
+        <div class="file-head">
+          <div class="file-head-info">
+            <strong class="file-title" id="file-title">README.md</strong>
+            <span class="mono-label file-meta" id="file-meta">markdown · 4 lines · 51 B</span>
+          </div>
+          <div class="file-head-actions">
+            <div class="file-modes" role="tablist" aria-label="Anzeigemodus">
+              <button type="button" role="tab" class="file-mode-btn" data-file-mode="source" aria-selected="false">Source</button>
+              <button type="button" role="tab" class="file-mode-btn" data-file-mode="preview" aria-selected="true">Preview</button>
+              <button type="button" role="tab" class="file-mode-btn" data-file-mode="edit" aria-selected="false">Edit</button>
+            </div>
+            <button type="button" class="icon-btn square bordered" data-toast="Download ist im Click-Dummy deaktiviert" aria-label="Download" title="Datei herunterladen"><svg class="ic" aria-hidden="true"><use href="#i-download"/></svg></button>
+            <button type="button" class="icon-btn square bordered" id="file-close-head" aria-label="Close" title="Datei schließen"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+          </div>
+        </div>
+        <div class="file-body" id="file-body" tabindex="0"></div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<!-- ============ AUTH (Login / Recover) ============ -->
+<div class="auth-screen" id="auth-screen" hidden>
+  <div class="auth-frame">
+    <header class="auth-top">
+      <span class="auth-brand"><span class="auth-pi" aria-hidden="true">π</span> omp</span>
+      <span class="mono-label muted">Local · No telemetry</span>
+    </header>
+
+    <!-- Login -->
+    <div class="auth-body" id="auth-login">
+      <div class="auth-hero">
+        <p class="mono-label accent">// Single operator instance //</p>
+        <h1 class="serif-title auth-title">Welcome back</h1>
+        <p class="auth-lead">omp-web is locked. Sign in with the configured username and password.</p>
+      </div>
+      <div class="auth-card">
+        <div class="auth-card-strip">
+          <span class="mono-label">// Secure access //</span>
+          <span class="live-dot" aria-hidden="true"></span>
+        </div>
+        <form class="auth-form" id="login-form" novalidate>
+          <label class="field" for="login-username">
+            <span class="field-label">Username</span>
+            <input class="input" id="login-username" type="text" autocomplete="username" autocapitalize="off" spellcheck="false">
+          </label>
+          <label class="field" for="login-password">
+            <span class="field-label">Password</span>
+            <span class="input-with-btn">
+              <input class="input" id="login-password" type="password" autocomplete="current-password">
+              <button type="button" class="reveal-btn" id="login-reveal" aria-label="Passwort anzeigen" aria-pressed="false">Show</button>
+            </span>
+          </label>
+          <p class="form-error" id="login-error" role="alert" aria-live="polite"></p>
+          <button type="submit" class="btn btn-primary auth-submit" id="login-submit" disabled>Sign in</button>
+        </form>
+        <p class="auth-aside"><a href="?view=recover" class="link" id="forgot-link">Forgot password?</a></p>
+      </div>
+    </div>
+
+    <!-- Recover -->
+    <div class="auth-body" id="auth-recover" hidden>
+      <div class="auth-hero">
+        <p class="mono-label accent">// Account recovery //</p>
+        <h1 class="serif-title auth-title">Recover access</h1>
+      </div>
+      <div class="auth-card">
+        <div class="auth-card-strip"><span class="mono-label">// Recovery //</span></div>
+        <div class="auth-form">
+          <p class="auth-lead auth-lead-inline">omp-web stores your password as a hash and cannot read it back. To set a new one, it prints a one-time recovery code <strong>on its own console</strong> — the terminal running omp-web. Read the code there and enter it below.</p>
+          <p class="auth-aside">No terminal at hand? Run <code>omp-web --reset-password</code> on that machine instead.</p>
+          <button type="button" class="btn auth-secondary" id="recover-print">Print a recovery code</button>
+          <p class="form-notice" id="recover-notice" hidden></p>
+          <label class="field" for="recover-code">
+            <span class="field-label">Recovery code</span>
+            <input class="input" id="recover-code" type="text" autocomplete="off" placeholder="XXXX-XXXX-XXXX" spellcheck="false">
+          </label>
+          <label class="field" for="recover-password">
+            <span class="field-label">New password</span>
+            <input class="input" id="recover-password" type="password" autocomplete="new-password">
+          </label>
+          <label class="field" for="recover-confirm">
+            <span class="field-label">Confirm password</span>
+            <input class="input" id="recover-confirm" type="password" autocomplete="new-password">
+          </label>
+          <p class="form-error" id="recover-error" role="alert" aria-live="polite"></p>
+          <button type="button" class="btn btn-primary auth-submit" id="recover-submit" disabled>Set new password</button>
+          <p class="auth-aside"><a href="?view=login" class="link" id="back-to-login">Back to omp-web</a></p>
+        </div>
+      </div>
+    </div>
+
+    <footer class="auth-foot">
+      <span class="mono-label muted">Single operator instance</span>
+      <span class="mono-label muted">No telemetry · local sessions only</span>
+    </footer>
+  </div>
+</div>
+
+<!-- ============ OVERLAYS ============ -->
+<div class="scrim" id="scrim" hidden></div>
+
+<!-- Settings modal -->
+<div class="modal-backdrop" id="settings-backdrop" hidden>
+  <div class="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settings-title" id="settings-modal">
+    <aside class="settings-sidebar">
+      <div class="settings-brand">
+        <span class="mono-label muted">omp /settings</span>
+        <h2 class="serif-title settings-title" id="settings-title">Settings</h2>
+        <code class="settings-path">/tmp/omp-audit-project</code>
+      </div>
+      <div class="settings-search">
+        <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+        <input type="search" id="settings-search" placeholder="Search /settings" aria-label="Einstellungen durchsuchen">
+      </div>
+      <nav class="settings-nav" id="settings-nav" aria-label="Einstellungen">
+        <div class="nav-group-label">Configuration</div>
+        <button type="button" class="settings-nav-btn is-active" data-settings-tab="models" aria-current="true">Models</button>
+        <button type="button" class="settings-nav-btn" data-settings-tab="themes">Themes</button>
+        <button type="button" class="settings-nav-btn" data-settings-tab="skills">Skills</button>
+        <button type="button" class="settings-nav-btn" data-settings-tab="plugins">Plugins</button>
+        <button type="button" class="settings-nav-btn" data-settings-tab="mcp">MCP</button>
+        <button type="button" class="settings-nav-btn" data-settings-tab="access">Access</button>
+        <button type="button" class="settings-nav-btn" data-settings-tab="users">Accounts</button>
+        <button type="button" class="settings-nav-btn" data-settings-tab="quickPhrases">Quick phrases</button>
+        <button type="button" class="settings-nav-btn" data-settings-tab="scheduled">Scheduled tasks</button>
+        <button type="button" class="settings-nav-btn" data-settings-tab="chat">Chat</button>
+        <button type="button" class="settings-nav-btn" data-settings-tab="animations">Animations</button>
+        <div class="nav-group-label">OMP settings</div>
+        <button type="button" class="settings-nav-btn" data-settings-tab="appearance">Appearance</button>
+        <button type="button" class="settings-nav-btn" data-settings-tab="model">Model</button>
+        <button type="button" class="settings-nav-btn" data-settings-tab="interaction">Interaction</button>
+        <button type="button" class="settings-nav-btn" data-settings-tab="context">Context</button>
+        <button type="button" class="settings-nav-btn" data-settings-tab="memory">Memory</button>
+        <button type="button" class="settings-nav-btn" data-settings-tab="files">Files</button>
+        <button type="button" class="settings-nav-btn" data-settings-tab="shell">Shell</button>
+        <button type="button" class="settings-nav-btn" data-settings-tab="tools">Tools</button>
+        <button type="button" class="settings-nav-btn" data-settings-tab="tasks">Tasks</button>
+        <button type="button" class="settings-nav-btn" data-settings-tab="providers">Providers</button>
+        <p class="settings-search-empty" id="settings-search-empty" hidden>Keine Einstellungen gefunden</p>
+      </nav>
+      <button type="button" class="settings-close-rail" id="settings-close-rail"><span>Close settings</span><span aria-hidden="true">×</span></button>
+    </aside>
+    <aside class="models-providers" id="settings-providers" aria-label="Anbieter und Modelle" hidden>
+      <div class="prov-head"><strong>Modelle</strong><span class="prov-path">~/.omp/agent/models.yml</span></div>
+      <button type="button" class="prov-btn is-active" data-prov="roles" aria-current="true"><svg class="ic ic-small" aria-hidden="true"><use href="#i-sliders"/></svg>Model-Rollen</button>
+      <div class="prov-group">// demo-gateway</div>
+      <button type="button" class="prov-btn" data-prov="demo-pro">demo-pro</button>
+      <button type="button" class="prov-btn" data-prov="demo-fast">demo-fast</button>
+      <button type="button" class="prov-btn" data-prov="demo-max">demo-max</button>
+      <button type="button" class="prov-add" data-toast="Modell hinzufügen ist im Click-Dummy deaktiviert">+ Model</button>
+      <div class="prov-spacer"></div>
+      <button type="button" class="prov-add prov-foot-add" data-toast="Anbieter hinzufügen ist im Click-Dummy deaktiviert">+ Anbieter hinzufügen</button>
+    </aside>
+    <section class="settings-content" id="settings-content" aria-live="polite"></section>
+  </div>
+</div>
+
+<!-- Event dialog -->
+<div class="modal-backdrop" id="event-backdrop" hidden>
+  <div class="event-dialog" role="dialog" aria-modal="true" aria-labelledby="event-dialog-title" id="event-dialog">
+    <div class="dialog-head">
+      <div>
+        <span class="mono-label muted" id="event-dialog-kicker">// Neuer Termin //</span>
+        <h2 class="serif-title dialog-title" id="event-dialog-title">Neuer Termin</h2>
+      </div>
+      <button type="button" class="icon-btn square bordered" id="event-close" aria-label="Schließen" title="Schließen"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <form class="event-form" id="event-form" novalidate>
+      <label class="field" for="ev-title-input">
+        <span class="field-label">Titel</span>
+        <input class="input" id="ev-title-input" type="text" placeholder="Worum geht es?" required>
+      </label>
+      <label class="check-row" for="ev-allday">
+        <input type="checkbox" id="ev-allday">
+        <span>Ganztägig</span>
+      </label>
+      <div class="field-grid">
+        <label class="field" for="ev-start-date">
+          <span class="field-label">Beginn</span>
+          <span class="date-time-row">
+            <input class="input" id="ev-start-date" type="text" inputmode="numeric" placeholder="21.12.2026" aria-label="Beginn (Datum)">
+            <input class="input" id="ev-start-time" type="text" inputmode="numeric" placeholder="10:00" aria-label="Beginn (Uhrzeit)">
+          </span>
+        </label>
+        <label class="field" for="ev-end-date">
+          <span class="field-label">Ende</span>
+          <span class="date-time-row">
+            <input class="input" id="ev-end-date" type="text" inputmode="numeric" placeholder="21.12.2026" aria-label="Ende (Datum)">
+            <input class="input" id="ev-end-time" type="text" inputmode="numeric" placeholder="11:30" aria-label="Ende (Uhrzeit)">
+          </span>
+        </label>
+      </div>
+      <label class="field" for="ev-location">
+        <span class="field-label">Ort</span>
+        <input class="input" id="ev-location" type="text" placeholder="Optionaler Ort">
+      </label>
+      <div class="field" role="group" aria-labelledby="ev-color-label">
+        <span class="field-label" id="ev-color-label">Farbe</span>
+        <div class="swatches" id="ev-swatches">
+          <button type="button" class="swatch is-active" data-color="accent" aria-label="Terrakotta" aria-pressed="true" style="--sw:#9E421C"></button>
+          <button type="button" class="swatch" data-color="success" aria-label="Salbei" aria-pressed="false" style="--sw:#45613B"></button>
+          <button type="button" class="swatch" data-color="warning" aria-label="Bernstein" aria-pressed="false" style="--sw:#7D5514"></button>
+          <button type="button" class="swatch" data-color="violet" aria-label="Indigo" aria-pressed="false" style="--sw:#354675"></button>
+          <button type="button" class="swatch" data-color="danger" aria-label="Rot" aria-pressed="false" style="--sw:#93372F"></button>
+          <button type="button" class="btn btn-quiet swatch-custom" id="ev-color-custom" aria-pressed="false">Benutzerdefiniert</button>
+        </div>
+      </div>
+      <label class="field" for="ev-notes">
+        <span class="field-label">Notiz</span>
+        <textarea class="input" id="ev-notes" rows="2" placeholder="Optionale Notiz"></textarea>
+      </label>
+      <p class="form-error" id="ev-error" role="alert" aria-live="polite"></p>
+      <div class="dialog-foot">
+        <button type="button" class="btn btn-quiet danger" id="ev-delete" hidden><svg class="ic ic-small" aria-hidden="true"><use href="#i-trash"/></svg>Löschen</button>
+        <span class="dialog-foot-spacer"></span>
+        <button type="button" class="btn" id="ev-cancel">Abbrechen</button>
+        <button type="submit" class="btn btn-primary" id="ev-save">Termin speichern</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Day sheet -->
+<div class="modal-backdrop" id="daysheet-backdrop" hidden>
+  <div class="day-sheet" role="dialog" aria-modal="true" aria-labelledby="daysheet-title" id="day-sheet">
+    <div class="dialog-head daysheet-head">
+      <div>
+        <h2 class="serif-title dialog-title" id="daysheet-title">Montag, 21.12.2026</h2>
+        <p class="mono-label muted" id="daysheet-count">3 Termine</p>
+      </div>
+      <button type="button" class="icon-btn square bordered" id="daysheet-close-x" aria-label="Tagesübersicht schließen" title="Tagesübersicht schließen"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <div class="daysheet-list" id="daysheet-list"></div>
+    <div class="dialog-foot daysheet-foot">
+      <button type="button" class="btn btn-primary" id="daysheet-add">+ Termin hinzufügen</button>
+      <button type="button" class="btn" id="daysheet-close">Schließen</button>
+    </div>
+  </div>
+</div>
+
+<!-- Scheduled task dialog -->
+<div class="modal-backdrop" id="task-backdrop" hidden>
+  <div class="event-dialog task-dialog" role="dialog" aria-modal="true" aria-labelledby="task-dialog-title" id="task-dialog">
+    <div class="dialog-head">
+      <div>
+        <span class="mono-label muted">// Zeitplan //</span>
+        <h2 class="serif-title dialog-title" id="task-dialog-title">Neue geplante Aufgabe</h2>
+      </div>
+      <button type="button" class="icon-btn square bordered" id="task-close-x" aria-label="Schließen" title="Schließen"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <form class="event-form" id="task-form" novalidate>
+      <label class="field" for="task-name">
+        <span class="field-label">Name</span>
+        <input class="input" id="task-name" type="text" placeholder="Wofür ist dieser Lauf?">
+      </label>
+      <label class="field" for="task-cron">
+        <span class="field-label">Cron-Ausdruck</span>
+        <input class="input" id="task-cron" type="text" placeholder="Minute Stunde Tag-des-Monats Monat Wochentag" spellcheck="false">
+      </label>
+      <label class="field" for="task-model">
+        <span class="field-label">Modell</span>
+        <select class="select" id="task-model">
+          <option value="demo-pro">Demo Pro — demo-gateway</option>
+          <option value="demo-fast">Demo Fast — demo-gateway</option>
+          <option value="demo-max">Demo Max — demo-gateway</option>
+        </select>
+      </label>
+      <label class="field" for="task-prompt">
+        <span class="field-label">Prompt</span>
+        <textarea class="input" id="task-prompt" rows="3" placeholder="Was soll der Agent tun?"></textarea>
+      </label>
+      <label class="check-row" for="task-enabled">
+        <input type="checkbox" id="task-enabled" checked>
+        <span>Aktiv</span>
+      </label>
+      <p class="form-error" id="task-error" role="alert" aria-live="polite"></p>
+      <div class="dialog-foot">
+        <button type="button" class="btn btn-quiet danger" id="task-delete" hidden><svg class="ic ic-small" aria-hidden="true"><use href="#i-trash"/></svg>Löschen</button>
+        <span class="dialog-foot-spacer"></span>
+        <button type="button" class="btn" id="task-cancel">Abbrechen</button>
+        <button type="submit" class="btn btn-primary" id="task-save">Aufgabe speichern</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Bild in großer Ansicht" hidden>
+  <div class="lightbox-inner">
+    <div class="lightbox-head">
+      <span class="mono-label" id="lightbox-caption">Screenshot · Topbar bei 390 px</span>
+      <button type="button" class="icon-btn square bordered" id="lightbox-close" aria-label="Bildansicht schließen" title="Bildansicht schließen"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+    </div>
+    <img id="lightbox-img" alt="Screenshot: Topbar-Überlauf bei 390 px im Original" width="960" height="600">
+  </div>
+</div>
+
+<!-- Quick search popover (Ctrl+K) -->
+<div class="quick-search" id="quick-search" role="dialog" aria-modal="true" aria-label="Schnellsuche" hidden>
+  <div class="qs-head">
+    <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+    <input type="search" id="qs-input" placeholder="Projekte, Sitzungen, Bots, Dateiinhalte …" aria-label="Suche" role="combobox" aria-expanded="true" aria-controls="qs-list" aria-autocomplete="list">
+    <button type="button" class="icon-btn" id="qs-close" aria-label="Suche schließen"><svg class="ic" aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+  <ul class="qs-list" id="qs-list" role="listbox" aria-label="Suchergebnisse">
+    <li role="option" data-goto="calendar" aria-selected="false">Kalender öffnen <span class="qs-kind">Bereich</span></li>
+    <li role="option" data-goto="scheduled" aria-selected="false">Geplante Aufgaben öffnen <span class="qs-kind">Bereich</span></li>
+    <li role="option" data-goto="chat" data-session="main" aria-selected="false">Werkhalle: Navigation und Dichte prüfen <span class="qs-kind">Sitzung</span></li>
+    <li role="option" data-goto="chat" data-session="calendar" aria-selected="false">Kalender Dezember planen <span class="qs-kind">Sitzung</span></li>
+    <li role="option" data-goto="chat" data-session="long" aria-selected="false">Langer Verlauf: Überlauf und Dichte <span class="qs-kind">Sitzung</span></li>
+    <li role="option" data-goto="explorer" data-file="README.md" aria-selected="false">README.md <span class="qs-kind">Datei</span></li>
+    <li role="option" data-goto="settings" data-tab="models" aria-selected="false">Models <span class="qs-kind">Einstellungen</span></li>
+    <li role="option" data-goto="settings" data-tab="themes" aria-selected="false">Themes <span class="qs-kind">Einstellungen</span></li>
+  </ul>
+  <p class="qs-empty" id="qs-empty" hidden>Keine Treffer</p>
+</div>
+
+<!-- Popover + Toast -->
+<div class="popover" id="popover" role="menu" hidden></div>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>

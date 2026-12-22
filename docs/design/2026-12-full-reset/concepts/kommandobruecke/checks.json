@@ -1,0 +1,1733 @@
+{
+  "generatedAt": "2026-12-21T21:32:43.187Z",
+  "slug": "kommandobruecke",
+  "browser": "Google Chrome for Testing 157.0.8103.78 (headless, playwright-core 1.65.1)",
+  "matrix": {
+    "viewports": [
+      {
+        "name": "desktop",
+        "width": 1440,
+        "height": 900
+      },
+      {
+        "name": "tablet",
+        "width": 1024,
+        "height": 768
+      },
+      {
+        "name": "mobile",
+        "width": 390,
+        "height": 844
+      }
+    ],
+    "screens": [
+      "chat",
+      "nav",
+      "calendar",
+      "settings",
+      "palette",
+      "login"
+    ],
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "runs": 36,
+    "touchTargetRuns": 12
+  },
+  "checks": {
+    "externalRequests": 0,
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "httpErrors": 0,
+    "overflow": {
+      "checkedRuns": 36,
+      "violations": []
+    },
+    "contrast": {
+      "wcag": "AA (≥4.5:1 normal, ≥3:1 große Schrift)",
+      "textNodesChecked": 3766,
+      "minRatio": 4.63,
+      "minSample": {
+        "ratio": 4.63,
+        "threshold": 4.5,
+        "text": "4",
+        "selector": "span.filter-count",
+        "fg": "rgb(132, 147, 173)",
+        "bg": "rgb(23, 42, 71)",
+        "fontSize": 10.5,
+        "fontWeight": 600,
+        "run": "calendar-dark-desktop",
+        "screen": "calendar",
+        "theme": "dark",
+        "viewport": "1440x900"
+      },
+      "violations": []
+    },
+    "mobileTouchTargets": {
+      "rule": "alle sichtbaren interaktiven Controls ≥44×44 CSS-px bei 390×844",
+      "controlsChecked": 272,
+      "minPassingWidth": 44,
+      "minPassingHeight": 44,
+      "violations": []
+    },
+    "reducedMotion": {
+      "mediaMatches": true,
+      "maxDurationMs": 0.001,
+      "respected": true,
+      "samples": [
+        {
+          "selector": ".palette",
+          "animationName": "palette-in",
+          "animationDuration": "1e-06s",
+          "transitionDuration": "1e-06s",
+          "animationMs": 0.001,
+          "transitionMs": 0.001
+        },
+        {
+          "selector": ".pal-item",
+          "animationName": "none",
+          "animationDuration": "1e-06s",
+          "transitionDuration": "1e-06s",
+          "animationMs": 0.001,
+          "transitionMs": 0.001
+        },
+        {
+          "selector": ".run",
+          "animationName": "fade-in",
+          "animationDuration": "1e-06s",
+          "transitionDuration": "1e-06s",
+          "animationMs": 0.001,
+          "transitionMs": 0.001
+        },
+        {
+          "selector": ".icon-btn",
+          "animationName": "none",
+          "animationDuration": "1e-06s",
+          "transitionDuration": "1e-06s",
+          "animationMs": 0.001,
+          "transitionMs": 0.001
+        },
+        {
+          "selector": ".tab",
+          "animationName": "none",
+          "animationDuration": "1e-06s",
+          "transitionDuration": "1e-06s",
+          "animationMs": 0.001,
+          "transitionMs": 0.001
+        }
+      ]
+    },
+    "overlayA11y": {
+      "rule": "offenes Overlay: Hintergrund-Controls inert/aria-hidden, Fokus im Dialog, Fokusfalle + Rückgabe bei Esc/Backdrop/Close",
+      "activeLoads": 12,
+      "backgroundControls": 256,
+      "backgroundProtected": 256,
+      "backgroundProtectedPct": 100,
+      "coveredControls": 256,
+      "coveredProtected": 256,
+      "coveredProtectedPct": 100,
+      "focusInsideCount": 12,
+      "runIssues": [],
+      "interactions": {
+        "navOpenFocusInside": true,
+        "navOpenBackgroundProtected": true,
+        "navOpenAppControls": 129,
+        "tabTrapSteps": 32,
+        "tabTrapEscapes": 0,
+        "escCloseHidden": true,
+        "escCloseFocusReturned": true,
+        "escCloseBackgroundRestored": true,
+        "backdropOpened": true,
+        "backdropCloseHidden": true,
+        "backdropCloseFocusReturned": true,
+        "backdropCloseBackgroundRestored": true,
+        "closeBtnCloseHidden": true,
+        "closeBtnFocusReturned": true,
+        "closeBtnBackgroundRestored": true,
+        "paletteOpenFocusInside": true,
+        "paletteOpenBackgroundProtected": true,
+        "paletteTabTrapEscapes": 0,
+        "paletteEscCloseHidden": true,
+        "paletteEscCloseFocusReturned": true,
+        "paletteEscBackgroundRestored": true,
+        "allPass": true
+      },
+      "activeLoadsByScreen": [
+        {
+          "run": "nav-dark-desktop",
+          "open": "nav",
+          "backgroundProtected": "23/23",
+          "coveredProtected": "23/23",
+          "focusInside": true
+        },
+        {
+          "run": "nav-light-desktop",
+          "open": "nav",
+          "backgroundProtected": "23/23",
+          "coveredProtected": "23/23",
+          "focusInside": true
+        },
+        {
+          "run": "nav-dark-tablet",
+          "open": "nav",
+          "backgroundProtected": "23/23",
+          "coveredProtected": "23/23",
+          "focusInside": true
+        },
+        {
+          "run": "nav-light-tablet",
+          "open": "nav",
+          "backgroundProtected": "23/23",
+          "coveredProtected": "23/23",
+          "focusInside": true
+        },
+        {
+          "run": "nav-dark-mobile",
+          "open": "nav",
+          "backgroundProtected": "18/18",
+          "coveredProtected": "18/18",
+          "focusInside": true
+        },
+        {
+          "run": "nav-light-mobile",
+          "open": "nav",
+          "backgroundProtected": "18/18",
+          "coveredProtected": "18/18",
+          "focusInside": true
+        },
+        {
+          "run": "palette-dark-desktop",
+          "open": "palette",
+          "backgroundProtected": "23/23",
+          "coveredProtected": "23/23",
+          "focusInside": true
+        },
+        {
+          "run": "palette-light-desktop",
+          "open": "palette",
+          "backgroundProtected": "23/23",
+          "coveredProtected": "23/23",
+          "focusInside": true
+        },
+        {
+          "run": "palette-dark-tablet",
+          "open": "palette",
+          "backgroundProtected": "23/23",
+          "coveredProtected": "23/23",
+          "focusInside": true
+        },
+        {
+          "run": "palette-light-tablet",
+          "open": "palette",
+          "backgroundProtected": "23/23",
+          "coveredProtected": "23/23",
+          "focusInside": true
+        },
+        {
+          "run": "palette-dark-mobile",
+          "open": "palette",
+          "backgroundProtected": "18/18",
+          "coveredProtected": "18/18",
+          "focusInside": true
+        },
+        {
+          "run": "palette-light-mobile",
+          "open": "palette",
+          "backgroundProtected": "18/18",
+          "coveredProtected": "18/18",
+          "focusInside": true
+        }
+      ],
+      "passed": true
+    },
+    "pngs": {
+      "expected": 18,
+      "found": 18,
+      "allExactSizes": true,
+      "dimensions": {
+        "desktop": "1440x900",
+        "mobile": "390x844",
+        "scale": "1x"
+      },
+      "mismatches": []
+    },
+    "externalRequestDetails": [],
+    "consoleErrorDetails": [],
+    "pageErrorDetails": [],
+    "httpErrorDetails": []
+  },
+  "status": "pass",
+  "runs": [
+    {
+      "id": "chat-dark-desktop",
+      "screen": "chat",
+      "theme": "dark",
+      "viewport": "1440x900",
+      "viewportName": "desktop",
+      "externalRequests": 0,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "httpErrors": 0,
+      "overflow": {
+        "hasOverflow": false,
+        "root": "1440/1440",
+        "body": "1440/1440",
+        "app": "1440/1440"
+      },
+      "contrast": {
+        "textNodesChecked": 134,
+        "minRatio": 5.04,
+        "minSample": {
+          "ratio": 5.04,
+          "threshold": 4.5,
+          "text": "· 1m 48s · 5 Schritte",
+          "selector": "span.run-meta",
+          "fg": "rgb(132, 147, 173)",
+          "bg": "rgb(26, 35, 56)",
+          "fontSize": 11.5,
+          "fontWeight": 400
+        },
+        "violations": []
+      },
+      "touch": null,
+      "overlay": null
+    },
+    {
+      "id": "chat-light-desktop",
+      "screen": "chat",
+      "theme": "light",
+      "viewport": "1440x900",
+      "viewportName": "desktop",
+      "externalRequests": 0,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "httpErrors": 0,
+      "overflow": {
+        "hasOverflow": false,
+        "root": "1440/1440",
+        "body": "1440/1440",
+        "app": "1440/1440"
+      },
+      "contrast": {
+        "textNodesChecked": 134,
+        "minRatio": 5.14,
+        "minSample": {
+          "ratio": 5.14,
+          "threshold": 4.5,
+          "text": "Befehl",
+          "selector": "span",
+          "fg": "rgb(85, 100, 126)",
+          "bg": "rgb(233, 238, 247)",
+          "fontSize": 11,
+          "fontWeight": 400
+        },
+        "violations": []
+      },
+      "touch": null,
+      "overlay": null
+    },
+    {
+      "id": "chat-dark-tablet",
+      "screen": "chat",
+      "theme": "dark",
+      "viewport": "1024x768",
+      "viewportName": "tablet",
+      "externalRequests": 0,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "httpErrors": 0,
+      "overflow": {
+        "hasOverflow": false,
+        "root": "1024/1024",
+        "body": "1024/1024",
+        "app": "1024/1024"
+      },
+      "contrast": {
+        "textNodesChecked": 89,
+        "minRatio": 5.04,
+        "minSample": {
+          "ratio": 5.04,
+          "threshold": 4.5,
+          "text": "· 1m 48s · 5 Schritte",
+          "selector": "span.run-meta",
+          "fg": "rgb(132, 147, 173)",
+          "bg": "rgb(26, 35, 56)",
+          "fontSize": 11.5,
+          "fontWeight": 400
+        },
+        "violations": []
+      },
+      "touch": null,
+      "overlay": null
+    },
+    {
+      "id": "chat-light-tablet",
+      "screen": "chat",
+      "theme": "light",
+      "viewport": "1024x768",
+      "viewportName": "tablet",
+      "externalRequests": 0,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "httpErrors": 0,
+      "overflow": {
+        "hasOverflow": false,
+        "root": "1024/1024",
+        "body": "1024/1024",
+        "app": "1024/1024"
+      },
+      "contrast": {
+        "textNodesChecked": 89,
+        "minRatio": 5.14,
+        "minSample": {
+          "ratio": 5.14,
+          "threshold": 4.5,
+          "text": "Z. 36 · 0,2 s",
+          "selector": "span.tool-meta",
+          "fg": "rgb(85, 100, 126)",
+          "bg": "rgb(233, 238, 247)",
+          "fontSize": 11,
+          "fontWeight": 400
+        },
+        "violations": []
+      },
+      "touch": null,
+      "overlay": null
+    },
+    {
+      "id": "chat-dark-mobile",
+      "screen": "chat",
+      "theme": "dark",
+      "viewport": "390x844",
+      "viewportName": "mobile",
+      "externalRequests": 0,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "httpErrors": 0,
+      "overflow": {
+        "hasOverflow": false,
+        "root": "390/390",
+        "body": "390/390",
+        "app": "390/390"
+      },
+      "contrast": {
+        "textNodesChecked": 65,
+        "minRatio": 5.04,
+        "minSample": {
+          "ratio": 5.04,
+          "threshold": 4.5,
+          "text": "· 1m 48s · 5 Schritte",
+          "selector": "span.run-meta",
+          "fg": "rgb(132, 147, 173)",
+          "bg": "rgb(26, 35, 56)",
+          "fontSize": 10.5,
+          "fontWeight": 400
+        },
+        "violations": []
+      },
+      "touch": {
+        "minTarget": 44,
+        "controlsChecked": 21,
+        "minPassingWidth": 44,
+        "minPassingHeight": 44,
+        "violations": []
+      },
+      "overlay": null
+    },
+    {
+      "id": "chat-light-mobile",
+      "screen": "chat",
+      "theme": "light",
+      "viewport": "390x844",
+      "viewportName": "mobile",
+      "externalRequests": 0,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "httpErrors": 0,
+      "overflow": {
+        "hasOverflow": false,
+        "root": "390/390",
+        "body": "390/390",
+        "app": "390/390"
+      },
+      "contrast": {
+        "textNodesChecked": 65,
+        "minRatio": 5.52,
+        "minSample": {
+          "ratio": 5.52,
+          "threshold": 4.5,
+          "text": "▲ Next.js 16.0.1 (Turbopack)",
+          "selector": "span.dim",
+          "fg": "rgb(85, 100, 126)",
+          "bg": "rgb(243, 246, 251)",
+          "fontSize": 11,
+          "fontWeight": 400
+        },
+        "violations": []
+      },
+      "touch": {
+        "minTarget": 44,
+        "controlsChecked": 21,
+        "minPassingWidth": 44,
+        "minPassingHeight": 44,
+        "violations": []
+      },
+      "overlay": null
+    },
+    {
+      "id": "nav-dark-desktop",
+      "screen": "nav",
+      "theme": "dark",
+      "viewport": "1440x900",
+      "viewportName": "desktop",
+      "externalRequests": 0,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "httpErrors": 0,
+      "overflow": {
+        "hasOverflow": false,
+        "root": "1440/1440",
+        "body": "1440/1440",
+        "app": "1440/1440"
+      },
+      "contrast": {
+        "textNodesChecked": 117,
+        "minRatio": 5.04,
+        "minSample": {
+          "ratio": 5.04,
+          "threshold": 4.5,
+          "text": "Orte, Sitzungen & Explorer",
+          "selector": "span.so-sub",
+          "fg": "rgb(132, 147, 173)",
+          "bg": "rgb(26, 35, 56)",
+          "fontSize": 11,
+          "fontWeight": 400
+        },
+        "violations": []
+      },
+      "touch": null,
+      "overlay": {
+        "open": "nav",
+        "allowed": [
+          "#navScrim",
+          "#navSheet"
+        ],
+        "backgroundControls": 23,
+        "backgroundProtected": 23,
+        "coveredControls": 23,
+        "coveredProtected": 23,
+        "coveredUnprotected": 0,
+        "focusInside": true,
+        "activeElement": "#navSheet",
+        "issues": 0,
+        "unprotectedSamples": []
+      }
+    },
+    {
+      "id": "nav-light-desktop",
+      "screen": "nav",
+      "theme": "light",
+      "viewport": "1440x900",
+      "viewportName": "desktop",
+      "externalRequests": 0,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "httpErrors": 0,
+      "overflow": {
+        "hasOverflow": false,
+        "root": "1440/1440",
+        "body": "1440/1440",
+        "app": "1440/1440"
+      },
+      "contrast": {
+        "textNodesChecked": 117,
+        "minRatio": 5.57,
+        "minSample": {
+          "ratio": 5.57,
+          "threshold": 4.5,
+          "text": "Orte, Sitzungen & Explorer",
+          "selector": "span.so-sub",
+          "fg": "rgb(85, 100, 126)",
+          "bg": "rgb(244, 247, 252)",
+          "fontSize": 11,
+          "fontWeight": 400
+        },
+        "violations": []
+      },
+      "touch": null,
+      "overlay": {
+        "open": "nav",
+        "allowed": [
+          "#navScrim",
+          "#navSheet"
+        ],
+        "backgroundControls": 23,
+        "backgroundProtected": 23,
+        "coveredControls": 23,
+        "coveredProtected": 23,
+        "coveredUnprotected": 0,
+        "focusInside": true,
+        "activeElement": "#navSheet",
+        "issues": 0,
+        "unprotectedSamples": []
+      }
+    },
+    {
+      "id": "nav-dark-tablet",
+      "screen": "nav",
+      "theme": "dark",
+      "viewport": "1024x768",
+      "viewportName": "tablet",
+      "externalRequests": 0,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "httpErrors": 0,
+      "overflow": {
+        "hasOverflow": false,
+        "root": "1024/1024",
+        "body": "1024/1024",
+        "app": "1024/1024"
+      },
+      "contrast": {
+        "textNodesChecked": 117,
+        "minRatio": 5.04,
+        "minSample": {
+          "ratio": 5.04,
+          "threshold": 4.5,
+          "text": "Orte, Sitzungen & Explorer",
+          "selector": "span.so-sub",
+          "fg": "rgb(132, 147, 173)",
+          "bg": "rgb(26, 35, 56)",
+          "fontSize": 11,
+          "fontWeight": 400
+        },
+        "violations": []
+      },
+      "touch": null,
+      "overlay": {
+        "open": "nav",
+        "allowed": [
+          "#navScrim",
+          "#navSheet"
+        ],
+        "backgroundControls": 23,
+        "backgroundProtected": 23,
+        "coveredControls": 23,
+        "coveredProtected": 23,
+        "coveredUnprotected": 0,
+        "focusInside": true,
+        "activeElement": "#navSheet",
+        "issues": 0,
+        "unprotectedSamples": []
+      }
+    },
+    {
+      "id": "nav-light-tablet",
+      "screen": "nav",
+      "theme": "light",
+      "viewport": "1024x768",
+      "viewportName": "tablet",
+      "externalRequests": 0,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "httpErrors": 0,
+      "overflow": {
+        "hasOverflow": false,
+        "root": "1024/1024",
+        "body": "1024/1024",
+        "app": "1024/1024"
+      },
+      "contrast": {
+        "textNodesChecked": 117,
+        "minRatio": 5.57,
+        "minSample": {
+          "ratio": 5.57,
+          "threshold": 4.5,
+          "text": "Orte, Sitzungen & Explorer",
+          "selector": "span.so-sub",
+          "fg": "rgb(85, 100, 126)",
+          "bg": "rgb(244, 247, 252)",
+          "fontSize": 11,
+          "fontWeight": 400
+        },
+        "violations": []
+      },
+      "touch": null,
+      "overlay": {
+        "open": "nav",
+        "allowed": [
+          "#navScrim",
+          "#navSheet"
+        ],
+        "backgroundControls": 23,
+        "backgroundProtected": 23,
+        "coveredControls": 23,
+        "coveredProtected": 23,
+        "coveredUnprotected": 0,
+        "focusInside": true,
+        "activeElement": "#navSheet",
+        "issues": 0,
+        "unprotectedSamples": []
+      }
+    },
+    {
+      "id": "nav-dark-mobile",
+      "screen": "nav",
+      "theme": "dark",
+      "viewport": "390x844",
+      "viewportName": "mobile",
+      "externalRequests": 0,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "httpErrors": 0,
+      "overflow": {
+        "hasOverflow": false,
+        "root": "390/390",
+        "body": "390/390",
+        "app": "390/390"
+      },
+      "contrast": {
+        "textNodesChecked": 62,
+        "minRatio": 5.53,
+        "minSample": {
+          "ratio": 5.53,
+          "threshold": 4.5,
+          "text": "Projekte",
+          "selector": "div.so-group-label.label",
+          "fg": "rgb(132, 147, 173)",
+          "bg": "rgb(20, 27, 44)",
+          "fontSize": 10.5,
+          "fontWeight": 600
+        },
+        "violations": []
+      },
+      "touch": {
+        "minTarget": 44,
+        "controlsChecked": 24,
+        "minPassingWidth": 44,
+        "minPassingHeight": 44,
+        "violations": []
+      },
+      "overlay": {
+        "open": "nav",
+        "allowed": [
+          "#navScrim",
+          "#navSheet"
+        ],
+        "backgroundControls": 18,
+        "backgroundProtected": 18,
+        "coveredControls": 18,
+        "coveredProtected": 18,
+        "coveredUnprotected": 0,
+        "focusInside": true,
+        "activeElement": "#navSheet",
+        "issues": 0,
+        "unprotectedSamples": []
+      }
+    },
+    {
+      "id": "nav-light-mobile",
+      "screen": "nav",
+      "theme": "light",
+      "viewport": "390x844",
+      "viewportName": "mobile",
+      "externalRequests": 0,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "httpErrors": 0,
+      "overflow": {
+        "hasOverflow": false,
+        "root": "390/390",
+        "body": "390/390",
+        "app": "390/390"
+      },
+      "contrast": {
+        "textNodesChecked": 62,
+        "minRatio": 5.98,
+        "minSample": {
+          "ratio": 5.98,
+          "threshold": 4.5,
+          "text": "Projekte",
+          "selector": "div.so-group-label.label",
+          "fg": "rgb(85, 100, 126)",
+          "bg": "rgb(255, 255, 255)",
+          "fontSize": 10.5,
+          "fontWeight": 600
+        },
+        "violations": []
+      },
+      "touch": {
+        "minTarget": 44,
+        "controlsChecked": 24,
+        "minPassingWidth": 44,
+        "minPassingHeight": 44,
+        "violations": []
+      },
+      "overlay": {
+        "open": "nav",
+        "allowed": [
+          "#navScrim",
+          "#navSheet"
+        ],
+        "backgroundControls": 18,
+        "backgroundProtected": 18,
+        "coveredControls": 18,
+        "coveredProtected": 18,
+        "coveredUnprotected": 0,
+        "focusInside": true,
+        "activeElement": "#navSheet",
+        "issues": 0,
+        "unprotectedSamples": []
+      }
+    },
+    {
+      "id": "calendar-dark-desktop",
+      "screen": "calendar",
+      "theme": "dark",
+      "viewport": "1440x900",
+      "viewportName": "desktop",
+      "externalRequests": 0,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "httpErrors": 0,
+      "overflow": {
+        "hasOverflow": false,
+        "root": "1440/1440",
+        "body": "1440/1440",
+        "app": "1440/1440"
+      },
+      "contrast": {
+        "textNodesChecked": 233,
+        "minRatio": 4.63,
+        "minSample": {
+          "ratio": 4.63,
+          "threshold": 4.5,
+          "text": "4",
+          "selector": "span.filter-count",
+          "fg": "rgb(132, 147, 173)",
+          "bg": "rgb(23, 42, 71)",
+          "fontSize": 10.5,
+          "fontWeight": 600
+        },
+        "violations": []
+      },
+      "touch": null,
+      "overlay": null
+    },
+    {
+      "id": "calendar-light-desktop",
+      "screen": "calendar",
+      "theme": "light",
+      "viewport": "1440x900",
+      "viewportName": "desktop",
+      "externalRequests": 0,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "httpErrors": 0,
+      "overflow": {
+        "hasOverflow": false,
+        "root": "1440/1440",
+        "body": "1440/1440",
+        "app": "1440/1440"
+      },
+      "contrast": {
+        "textNodesChecked": 233,
+        "minRatio": 4.98,
+        "minSample": {
+          "ratio": 4.98,
+          "threshold": 4.5,
+          "text": "4",
+          "selector": "span.filter-count",
+          "fg": "rgb(85, 100, 126)",
+          "bg": "rgb(227, 234, 255)",
+          "fontSize": 10.5,
+          "fontWeight": 600
+        },
+        "violations": []
+      },
+      "touch": null,
+      "overlay": null
+    },
+    {
+      "id": "calendar-dark-tablet",
+      "screen": "calendar",
+      "theme": "dark",
+      "viewport": "1024x768",
+      "viewportName": "tablet",
+      "externalRequests": 0,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "httpErrors": 0,
+      "overflow": {
+        "hasOverflow": false,
+        "root": "1024/1024",
+        "body": "1024/1024",
+        "app": "1024/1024"
+      },
+      "contrast": {
+        "textNodesChecked": 229,
+        "minRatio": 4.63,
+        "minSample": {
+          "ratio": 4.63,
+          "threshold": 4.5,
+          "text": "4",
+          "selector": "span.filter-count",
+          "fg": "rgb(132, 147, 173)",
+          "bg": "rgb(23, 42, 71)",
+          "fontSize": 10.5,
+          "fontWeight": 600
+        },
+        "violations": []
+      },
+      "touch": null,
+      "overlay": null
+    },
+    {
+      "id": "calendar-light-tablet",
+      "screen": "calendar",
+      "theme": "light",
+      "viewport": "1024x768",
+      "viewportName": "tablet",
+      "externalRequests": 0,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "httpErrors": 0,
+      "overflow": {
+        "hasOverflow": false,
+        "root": "1024/1024",
+        "body": "1024/1024",
+        "app": "1024/1024"
+      },
+      "contrast": {
+        "textNodesChecked": 229,
+        "minRatio": 4.98,
+        "minSample": {
+          "ratio": 4.98,
+          "threshold": 4.5,
+          "text": "4",
+          "selector": "span.filter-count",
+          "fg": "rgb(85, 100, 126)",
+          "bg": "rgb(227, 234, 255)",
+          "fontSize": 10.5,
+          "fontWeight": 600
+        },
+        "violations": []
+      },
+      "touch": null,
+      "overlay": null
+    },
+    {
+      "id": "calendar-dark-mobile",
+      "screen": "calendar",
+      "theme": "dark",
+      "viewport": "390x844",
+      "viewportName": "mobile",
+      "externalRequests": 0,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "httpErrors": 0,
+      "overflow": {
+        "hasOverflow": false,
+        "root": "390/390",
+        "body": "390/390",
+        "app": "390/390"
+      },
+      "contrast": {
+        "textNodesChecked": 117,
+        "minRatio": 4.63,
+        "minSample": {
+          "ratio": 4.63,
+          "threshold": 4.5,
+          "text": "4",
+          "selector": "span.filter-count",
+          "fg": "rgb(132, 147, 173)",
+          "bg": "rgb(23, 42, 71)",
+          "fontSize": 10.5,
+          "fontWeight": 600
+        },
+        "violations": []
+      },
+      "touch": {
+        "minTarget": 44,
+        "controlsChecked": 34,
+        "minPassingWidth": 44,
+        "minPassingHeight": 44,
+        "violations": []
+      },
+      "overlay": null
+    },
+    {
+      "id": "calendar-light-mobile",
+      "screen": "calendar",
+      "theme": "light",
+      "viewport": "390x844",
+      "viewportName": "mobile",
+      "externalRequests": 0,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "httpErrors": 0,
+      "overflow": {
+        "hasOverflow": false,
+        "root": "390/390",
+        "body": "390/390",
+        "app": "390/390"
+      },
+      "contrast": {
+        "textNodesChecked": 117,
+        "minRatio": 4.98,
+        "minSample": {
+          "ratio": 4.98,
+          "threshold": 4.5,
+          "text": "4",
+          "selector": "span.filter-count",
+          "fg": "rgb(85, 100, 126)",
+          "bg": "rgb(227, 234, 255)",
+          "fontSize": 10.5,
+          "fontWeight": 600
+        },
+        "violations": []
+      },
+      "touch": {
+        "minTarget": 44,
+        "controlsChecked": 34,
+        "minPassingWidth": 44,
+        "minPassingHeight": 44,
+        "violations": []
+      },
+      "overlay": null
+    },
+    {
+      "id": "settings-dark-desktop",
+      "screen": "settings",
+      "theme": "dark",
+      "viewport": "1440x900",
+      "viewportName": "desktop",
+      "externalRequests": 0,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "httpErrors": 0,
+      "overflow": {
+        "hasOverflow": false,
+        "root": "1440/1440",
+        "body": "1440/1440",
+        "app": "1440/1440"
+      },
+      "contrast": {
+        "textNodesChecked": 180,
+        "minRatio": 4.63,
+        "minSample": {
+          "ratio": 4.63,
+          "threshold": 4.5,
+          "text": "4",
+          "selector": "span.n",
+          "fg": "rgb(132, 147, 173)",
+          "bg": "rgb(23, 42, 71)",
+          "fontSize": 10.5,
+          "fontWeight": 600
+        },
+        "violations": []
+      },
+      "touch": null,
+      "overlay": null
+    },
+    {
+      "id": "settings-light-desktop",
+      "screen": "settings",
+      "theme": "light",
+      "viewport": "1440x900",
+      "viewportName": "desktop",
+      "externalRequests": 0,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "httpErrors": 0,
+      "overflow": {
+        "hasOverflow": false,
+        "root": "1440/1440",
+        "body": "1440/1440",
+        "app": "1440/1440"
+      },
+      "contrast": {
+        "textNodesChecked": 180,
+        "minRatio": 4.98,
+        "minSample": {
+          "ratio": 4.98,
+          "threshold": 4.5,
+          "text": "4",
+          "selector": "span.n",
+          "fg": "rgb(85, 100, 126)",
+          "bg": "rgb(227, 234, 255)",
+          "fontSize": 10.5,
+          "fontWeight": 600
+        },
+        "violations": []
+      },
+      "touch": null,
+      "overlay": null
+    },
+    {
+      "id": "settings-dark-tablet",
+      "screen": "settings",
+      "theme": "dark",
+      "viewport": "1024x768",
+      "viewportName": "tablet",
+      "externalRequests": 0,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "httpErrors": 0,
+      "overflow": {
+        "hasOverflow": false,
+        "root": "1024/1024",
+        "body": "1024/1024",
+        "app": "1024/1024"
+      },
+      "contrast": {
+        "textNodesChecked": 176,
+        "minRatio": 4.63,
+        "minSample": {
+          "ratio": 4.63,
+          "threshold": 4.5,
+          "text": "4",
+          "selector": "span.n",
+          "fg": "rgb(132, 147, 173)",
+          "bg": "rgb(23, 42, 71)",
+          "fontSize": 10.5,
+          "fontWeight": 600
+        },
+        "violations": []
+      },
+      "touch": null,
+      "overlay": null
+    },
+    {
+      "id": "settings-light-tablet",
+      "screen": "settings",
+      "theme": "light",
+      "viewport": "1024x768",
+      "viewportName": "tablet",
+      "externalRequests": 0,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "httpErrors": 0,
+      "overflow": {
+        "hasOverflow": false,
+        "root": "1024/1024",
+        "body": "1024/1024",
+        "app": "1024/1024"
+      },
+      "contrast": {
+        "textNodesChecked": 176,
+        "minRatio": 4.98,
+        "minSample": {
+          "ratio": 4.98,
+          "threshold": 4.5,
+          "text": "4",
+          "selector": "span.n",
+          "fg": "rgb(85, 100, 126)",
+          "bg": "rgb(227, 234, 255)",
+          "fontSize": 10.5,
+          "fontWeight": 600
+        },
+        "violations": []
+      },
+      "touch": null,
+      "overlay": null
+    },
+    {
+      "id": "settings-dark-mobile",
+      "screen": "settings",
+      "theme": "dark",
+      "viewport": "390x844",
+      "viewportName": "mobile",
+      "externalRequests": 0,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "httpErrors": 0,
+      "overflow": {
+        "hasOverflow": false,
+        "root": "390/390",
+        "body": "390/390",
+        "app": "390/390"
+      },
+      "contrast": {
+        "textNodesChecked": 142,
+        "minRatio": 5.53,
+        "minSample": {
+          "ratio": 5.53,
+          "threshold": 4.5,
+          "text": "Springen oder Befehl ausführen…",
+          "selector": "span.ob-text",
+          "fg": "rgb(132, 147, 173)",
+          "bg": "rgb(20, 27, 44)",
+          "fontSize": 12.5,
+          "fontWeight": 400
+        },
+        "violations": []
+      },
+      "touch": {
+        "minTarget": 44,
+        "controlsChecked": 37,
+        "minPassingWidth": 44,
+        "minPassingHeight": 44,
+        "violations": []
+      },
+      "overlay": null
+    },
+    {
+      "id": "settings-light-mobile",
+      "screen": "settings",
+      "theme": "light",
+      "viewport": "390x844",
+      "viewportName": "mobile",
+      "externalRequests": 0,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "httpErrors": 0,
+      "overflow": {
+        "hasOverflow": false,
+        "root": "390/390",
+        "body": "390/390",
+        "app": "390/390"
+      },
+      "contrast": {
+        "textNodesChecked": 142,
+        "minRatio": 5.98,
+        "minSample": {
+          "ratio": 5.98,
+          "threshold": 4.5,
+          "text": "Springen oder Befehl ausführen…",
+          "selector": "span.ob-text",
+          "fg": "rgb(85, 100, 126)",
+          "bg": "rgb(255, 255, 255)",
+          "fontSize": 12.5,
+          "fontWeight": 400
+        },
+        "violations": []
+      },
+      "touch": {
+        "minTarget": 44,
+        "controlsChecked": 37,
+        "minPassingWidth": 44,
+        "minPassingHeight": 44,
+        "violations": []
+      },
+      "overlay": null
+    },
+    {
+      "id": "palette-dark-desktop",
+      "screen": "palette",
+      "theme": "dark",
+      "viewport": "1440x900",
+      "viewportName": "desktop",
+      "externalRequests": 0,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "httpErrors": 0,
+      "overflow": {
+        "hasOverflow": false,
+        "root": "1440/1440",
+        "body": "1440/1440",
+        "app": "1440/1440"
+      },
+      "contrast": {
+        "textNodesChecked": 67,
+        "minRatio": 4.63,
+        "minSample": {
+          "ratio": 4.63,
+          "threshold": 4.5,
+          "text": "läuft · Run 05 · claude-sonnet-4-5",
+          "selector": "span.pi-sub",
+          "fg": "rgb(132, 147, 173)",
+          "bg": "rgb(23, 42, 71)",
+          "fontSize": 10.5,
+          "fontWeight": 400
+        },
+        "violations": []
+      },
+      "touch": null,
+      "overlay": {
+        "open": "palette",
+        "allowed": [
+          "#paletteLayer"
+        ],
+        "backgroundControls": 23,
+        "backgroundProtected": 23,
+        "coveredControls": 23,
+        "coveredProtected": 23,
+        "coveredUnprotected": 0,
+        "focusInside": true,
+        "activeElement": "#paletteInput",
+        "issues": 0,
+        "unprotectedSamples": []
+      }
+    },
+    {
+      "id": "palette-light-desktop",
+      "screen": "palette",
+      "theme": "light",
+      "viewport": "1440x900",
+      "viewportName": "desktop",
+      "externalRequests": 0,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "httpErrors": 0,
+      "overflow": {
+        "hasOverflow": false,
+        "root": "1440/1440",
+        "body": "1440/1440",
+        "app": "1440/1440"
+      },
+      "contrast": {
+        "textNodesChecked": 67,
+        "minRatio": 4.98,
+        "minSample": {
+          "ratio": 4.98,
+          "threshold": 4.5,
+          "text": "läuft · Run 05 · claude-sonnet-4-5",
+          "selector": "span.pi-sub",
+          "fg": "rgb(85, 100, 126)",
+          "bg": "rgb(227, 234, 255)",
+          "fontSize": 10.5,
+          "fontWeight": 400
+        },
+        "violations": []
+      },
+      "touch": null,
+      "overlay": {
+        "open": "palette",
+        "allowed": [
+          "#paletteLayer"
+        ],
+        "backgroundControls": 23,
+        "backgroundProtected": 23,
+        "coveredControls": 23,
+        "coveredProtected": 23,
+        "coveredUnprotected": 0,
+        "focusInside": true,
+        "activeElement": "#paletteInput",
+        "issues": 0,
+        "unprotectedSamples": []
+      }
+    },
+    {
+      "id": "palette-dark-tablet",
+      "screen": "palette",
+      "theme": "dark",
+      "viewport": "1024x768",
+      "viewportName": "tablet",
+      "externalRequests": 0,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "httpErrors": 0,
+      "overflow": {
+        "hasOverflow": false,
+        "root": "1024/1024",
+        "body": "1024/1024",
+        "app": "1024/1024"
+      },
+      "contrast": {
+        "textNodesChecked": 67,
+        "minRatio": 4.63,
+        "minSample": {
+          "ratio": 4.63,
+          "threshold": 4.5,
+          "text": "läuft · Run 05 · claude-sonnet-4-5",
+          "selector": "span.pi-sub",
+          "fg": "rgb(132, 147, 173)",
+          "bg": "rgb(23, 42, 71)",
+          "fontSize": 10.5,
+          "fontWeight": 400
+        },
+        "violations": []
+      },
+      "touch": null,
+      "overlay": {
+        "open": "palette",
+        "allowed": [
+          "#paletteLayer"
+        ],
+        "backgroundControls": 23,
+        "backgroundProtected": 23,
+        "coveredControls": 23,
+        "coveredProtected": 23,
+        "coveredUnprotected": 0,
+        "focusInside": true,
+        "activeElement": "#paletteInput",
+        "issues": 0,
+        "unprotectedSamples": []
+      }
+    },
+    {
+      "id": "palette-light-tablet",
+      "screen": "palette",
+      "theme": "light",
+      "viewport": "1024x768",
+      "viewportName": "tablet",
+      "externalRequests": 0,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "httpErrors": 0,
+      "overflow": {
+        "hasOverflow": false,
+        "root": "1024/1024",
+        "body": "1024/1024",
+        "app": "1024/1024"
+      },
+      "contrast": {
+        "textNodesChecked": 67,
+        "minRatio": 4.98,
+        "minSample": {
+          "ratio": 4.98,
+          "threshold": 4.5,
+          "text": "läuft · Run 05 · claude-sonnet-4-5",
+          "selector": "span.pi-sub",
+          "fg": "rgb(85, 100, 126)",
+          "bg": "rgb(227, 234, 255)",
+          "fontSize": 10.5,
+          "fontWeight": 400
+        },
+        "violations": []
+      },
+      "touch": null,
+      "overlay": {
+        "open": "palette",
+        "allowed": [
+          "#paletteLayer"
+        ],
+        "backgroundControls": 23,
+        "backgroundProtected": 23,
+        "coveredControls": 23,
+        "coveredProtected": 23,
+        "coveredUnprotected": 0,
+        "focusInside": true,
+        "activeElement": "#paletteInput",
+        "issues": 0,
+        "unprotectedSamples": []
+      }
+    },
+    {
+      "id": "palette-dark-mobile",
+      "screen": "palette",
+      "theme": "dark",
+      "viewport": "390x844",
+      "viewportName": "mobile",
+      "externalRequests": 0,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "httpErrors": 0,
+      "overflow": {
+        "hasOverflow": false,
+        "root": "390/390",
+        "body": "390/390",
+        "app": "390/390"
+      },
+      "contrast": {
+        "textNodesChecked": 52,
+        "minRatio": 4.63,
+        "minSample": {
+          "ratio": 4.63,
+          "threshold": 4.5,
+          "text": "läuft · Run 05 · claude-sonnet-4-5",
+          "selector": "span.pi-sub",
+          "fg": "rgb(132, 147, 173)",
+          "bg": "rgb(23, 42, 71)",
+          "fontSize": 10.5,
+          "fontWeight": 400
+        },
+        "violations": []
+      },
+      "touch": {
+        "minTarget": 44,
+        "controlsChecked": 16,
+        "minPassingWidth": 44,
+        "minPassingHeight": 44,
+        "violations": []
+      },
+      "overlay": {
+        "open": "palette",
+        "allowed": [
+          "#paletteLayer"
+        ],
+        "backgroundControls": 18,
+        "backgroundProtected": 18,
+        "coveredControls": 18,
+        "coveredProtected": 18,
+        "coveredUnprotected": 0,
+        "focusInside": true,
+        "activeElement": "#paletteInput",
+        "issues": 0,
+        "unprotectedSamples": []
+      }
+    },
+    {
+      "id": "palette-light-mobile",
+      "screen": "palette",
+      "theme": "light",
+      "viewport": "390x844",
+      "viewportName": "mobile",
+      "externalRequests": 0,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "httpErrors": 0,
+      "overflow": {
+        "hasOverflow": false,
+        "root": "390/390",
+        "body": "390/390",
+        "app": "390/390"
+      },
+      "contrast": {
+        "textNodesChecked": 52,
+        "minRatio": 4.98,
+        "minSample": {
+          "ratio": 4.98,
+          "threshold": 4.5,
+          "text": "läuft · Run 05 · claude-sonnet-4-5",
+          "selector": "span.pi-sub",
+          "fg": "rgb(85, 100, 126)",
+          "bg": "rgb(227, 234, 255)",
+          "fontSize": 10.5,
+          "fontWeight": 400
+        },
+        "violations": []
+      },
+      "touch": {
+        "minTarget": 44,
+        "controlsChecked": 16,
+        "minPassingWidth": 44,
+        "minPassingHeight": 44,
+        "violations": []
+      },
+      "overlay": {
+        "open": "palette",
+        "allowed": [
+          "#paletteLayer"
+        ],
+        "backgroundControls": 18,
+        "backgroundProtected": 18,
+        "coveredControls": 18,
+        "coveredProtected": 18,
+        "coveredUnprotected": 0,
+        "focusInside": true,
+        "activeElement": "#paletteInput",
+        "issues": 0,
+        "unprotectedSamples": []
+      }
+    },
+    {
+      "id": "login-dark-desktop",
+      "screen": "login",
+      "theme": "dark",
+      "viewport": "1440x900",
+      "viewportName": "desktop",
+      "externalRequests": 0,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "httpErrors": 0,
+      "overflow": {
+        "hasOverflow": false,
+        "root": "1440/1440",
+        "body": "1440/1440",
+        "app": "0/0"
+      },
+      "contrast": {
+        "textNodesChecked": 12,
+        "minRatio": 5.53,
+        "minSample": {
+          "ratio": 5.53,
+          "threshold": 4.5,
+          "text": "omp-web · Zugang",
+          "selector": "span",
+          "fg": "rgb(132, 147, 173)",
+          "bg": "rgb(20, 27, 44)",
+          "fontSize": 11.5,
+          "fontWeight": 400
+        },
+        "violations": []
+      },
+      "touch": null,
+      "overlay": null
+    },
+    {
+      "id": "login-light-desktop",
+      "screen": "login",
+      "theme": "light",
+      "viewport": "1440x900",
+      "viewportName": "desktop",
+      "externalRequests": 0,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "httpErrors": 0,
+      "overflow": {
+        "hasOverflow": false,
+        "root": "1440/1440",
+        "body": "1440/1440",
+        "app": "0/0"
+      },
+      "contrast": {
+        "textNodesChecked": 12,
+        "minRatio": 5.43,
+        "minSample": {
+          "ratio": 5.43,
+          "threshold": 4.5,
+          "text": "Lokale Instanz · Keine externen Requests",
+          "selector": "span",
+          "fg": "rgb(85, 100, 126)",
+          "bg": "rgb(241, 244, 250)",
+          "fontSize": 11,
+          "fontWeight": 400
+        },
+        "violations": []
+      },
+      "touch": null,
+      "overlay": null
+    },
+    {
+      "id": "login-dark-tablet",
+      "screen": "login",
+      "theme": "dark",
+      "viewport": "1024x768",
+      "viewportName": "tablet",
+      "externalRequests": 0,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "httpErrors": 0,
+      "overflow": {
+        "hasOverflow": false,
+        "root": "1024/1024",
+        "body": "1024/1024",
+        "app": "0/0"
+      },
+      "contrast": {
+        "textNodesChecked": 12,
+        "minRatio": 5.53,
+        "minSample": {
+          "ratio": 5.53,
+          "threshold": 4.5,
+          "text": "omp-web · Zugang",
+          "selector": "span",
+          "fg": "rgb(132, 147, 173)",
+          "bg": "rgb(20, 27, 44)",
+          "fontSize": 11.5,
+          "fontWeight": 400
+        },
+        "violations": []
+      },
+      "touch": null,
+      "overlay": null
+    },
+    {
+      "id": "login-light-tablet",
+      "screen": "login",
+      "theme": "light",
+      "viewport": "1024x768",
+      "viewportName": "tablet",
+      "externalRequests": 0,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "httpErrors": 0,
+      "overflow": {
+        "hasOverflow": false,
+        "root": "1024/1024",
+        "body": "1024/1024",
+        "app": "0/0"
+      },
+      "contrast": {
+        "textNodesChecked": 12,
+        "minRatio": 5.43,
+        "minSample": {
+          "ratio": 5.43,
+          "threshold": 4.5,
+          "text": "Lokale Instanz · Keine externen Requests",
+          "selector": "span",
+          "fg": "rgb(85, 100, 126)",
+          "bg": "rgb(241, 244, 250)",
+          "fontSize": 11,
+          "fontWeight": 400
+        },
+        "violations": []
+      },
+      "touch": null,
+      "overlay": null
+    },
+    {
+      "id": "login-dark-mobile",
+      "screen": "login",
+      "theme": "dark",
+      "viewport": "390x844",
+      "viewportName": "mobile",
+      "externalRequests": 0,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "httpErrors": 0,
+      "overflow": {
+        "hasOverflow": false,
+        "root": "390/390",
+        "body": "390/390",
+        "app": "0/0"
+      },
+      "contrast": {
+        "textNodesChecked": 12,
+        "minRatio": 5.53,
+        "minSample": {
+          "ratio": 5.53,
+          "threshold": 4.5,
+          "text": "omp-web · Zugang",
+          "selector": "span",
+          "fg": "rgb(132, 147, 173)",
+          "bg": "rgb(20, 27, 44)",
+          "fontSize": 11.5,
+          "fontWeight": 400
+        },
+        "violations": []
+      },
+      "touch": {
+        "minTarget": 44,
+        "controlsChecked": 4,
+        "minPassingWidth": 44,
+        "minPassingHeight": 44,
+        "violations": []
+      },
+      "overlay": null
+    },
+    {
+      "id": "login-light-mobile",
+      "screen": "login",
+      "theme": "light",
+      "viewport": "390x844",
+      "viewportName": "mobile",
+      "externalRequests": 0,
+      "consoleErrors": 0,
+      "pageErrors": 0,
+      "httpErrors": 0,
+      "overflow": {
+        "hasOverflow": false,
+        "root": "390/390",
+        "body": "390/390",
+        "app": "0/0"
+      },
+      "contrast": {
+        "textNodesChecked": 12,
+        "minRatio": 5.43,
+        "minSample": {
+          "ratio": 5.43,
+          "threshold": 4.5,
+          "text": "Lokale Instanz · Keine externen Requests",
+          "selector": "span",
+          "fg": "rgb(85, 100, 126)",
+          "bg": "rgb(241, 244, 250)",
+          "fontSize": 11,
+          "fontWeight": 400
+        },
+        "violations": []
+      },
+      "touch": {
+        "minTarget": 44,
+        "controlsChecked": 4,
+        "minPassingWidth": 44,
+        "minPassingHeight": 44,
+        "violations": []
+      },
+      "overlay": null
+    }
+  ]
+}

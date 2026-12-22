@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kairos — omp-web Tagesbuch</title>
+<script>
+(function(){try{var p=new URLSearchParams(location.search);document.documentElement.dataset.theme=(p.get('theme')==='light')?'light':'dark';}catch(e){document.documentElement.dataset.theme='dark';}})();
+</script>
+<link rel="stylesheet" href="kairos.css">
+</head>
+<body data-screen="chat">
+<a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4.5h9.5A2.5 2.5 0 0 1 17 7v13H7.5A2.5 2.5 0 0 1 5 17.5z"/><path d="M5 17.5A2.5 2.5 0 0 1 7.5 15H17"/><path d="M9 8.5h4.5"/></symbol>
+  <symbol id="i-chev-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-chev-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-chev-left" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="14" rx="3"/><path d="M8 3.5v4M16 3.5v4M4 10h16"/></symbol>
+  <symbol id="i-repeat" viewBox="0 0 24 24"><path d="M4 11a6 6 0 0 1 6-6h7"/><path d="M14.5 2.5L17 5l-2.5 2.5"/><path d="M20 13a6 6 0 0 1-6 6H7"/><path d="M9.5 21.5L7 19l2.5-2.5"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7.5A2.5 2.5 0 0 1 6 5h3.2l2 2.5H18A2.5 2.5 0 0 1 20.5 10v6.5A2.5 2.5 0 0 1 18 19H6a2.5 2.5 0 0 1-2.5-2.5z"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M7 3.5h6.5L18.5 8v11A1.5 1.5 0 0 1 17 20.5H7A1.5 1.5 0 0 1 5.5 19V5A1.5 1.5 0 0 1 7 3.5z"/><path d="M13.5 3.5V8h5"/></symbol>
+  <symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6.5" cy="6" r="2.2"/><circle cx="6.5" cy="18" r="2.2"/><circle cx="17.5" cy="8" r="2.2"/><path d="M6.5 8.2v7.6"/><path d="M17.5 10.2c0 3.8-5 3.5-11 4.8"/></symbol>
+  <symbol id="i-bot" viewBox="0 0 24 24"><rect x="5" y="8" width="14" height="11" rx="3.5"/><path d="M12 8V4.5M9.5 4.5h5"/><circle cx="9.5" cy="13" r="1"/><circle cx="14.5" cy="13" r="1"/><path d="M9.5 16.5h5"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 24 24"><path d="M4.5 7l5 5-5 5"/><path d="M12 17.5h7.5"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4.5 19.5l.8-4L16.1 4.7a2.1 2.1 0 0 1 3 3L8.3 18.5z"/><path d="M13.8 6.2l3.9 3.9"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.8 12 5.8 21.5 12 21.5 12 18 18.2 12 18.2 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3.5l1.9 5.2 5.1 1.8-5.1 1.8L12 17.5l-1.9-5.2L5 10.5l5.1-1.8z"/><path d="M18.5 16.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 19.5h16"/><path d="M7 16V11M12 16V6.5M17 16v-3"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="M4.5 7.5l7.5 5.5 7.5-5.5"/></symbol>
+  <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3.5v5M15 3.5v5"/><path d="M6.5 8.5h11v3a5.5 5.5 0 0 1-11 0z"/><path d="M12 17v3.5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><circle cx="12" cy="15.2" r="1.1"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M9.5 7V4.5h5V7M7 7l.8 12A1.5 1.5 0 0 0 9.3 20.5h5.4a1.5 1.5 0 0 0 1.5-1.5L17 7"/><path d="M10.2 11v5.5M13.8 11v5.5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5"/><path d="M6 11l6-6 6 6"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l2.8-2.8a4 4 0 0 0-5.7-5.7L11.5 6.8"/><path d="M14 10a4 4 0 0 0-5.7 0l-2.8 2.8a4 4 0 0 0 5.7 5.7l1.3-1.3"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><path d="M15.5 6a3 3 0 0 1 0 5.8M17 14.2a5 5 0 0 1 3.5 4.8"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/><path d="M12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20a7 7 0 0 1 14 0"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3.5l8.5 4.5L12 12.5 3.5 8z"/><path d="M4.5 12.5L12 16.5l7.5-4"/><path d="M4.5 16.5L12 20.5l7.5-4"/></symbol>
+</svg>
+
+<div class="app" id="app">
+  <header class="topbar">
+    <div class="brand" aria-label="Kairos — omp-web Tagesbuch">
+      <svg class="brand-svg" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M16 6.5v19" stroke="currentColor" stroke-width="1.6"/><circle cx="16" cy="11.5" r="3.1" fill="currentColor"/><circle cx="16" cy="20.2" r="2.1" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
+      <div>
+        <div class="brand-name">Kairos</div>
+        <div class="brand-sub">OMP-WEB · TAGESBUCH</div>
+      </div>
+    </div>
+
+    <div class="project-wrap">
+      <button class="project-switch" id="projectBtn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="projectMenu" aria-label="Projekt wechseln: omp-web">
+        <span class="dot" aria-hidden="true"></span><span class="pname">omp-web</span>
+        <svg class="ic" aria-hidden="true"><use href="#i-chev-down"/></svg>
+      </button>
+      <div class="project-menu" id="projectMenu" role="listbox" aria-label="Projekt wählen" hidden>
+        <div class="pm-head mono eyebrow">Projekte</div>
+        <button class="pm-item" type="button" role="option" aria-selected="true" data-project="omp-web">
+          <span><span class="pm-name">omp-web</span><span class="pm-meta" style="display:block">main · 12 Sitzungen · aktiv</span></span>
+          <svg class="ic pm-check" aria-hidden="true"><use href="#i-check"/></svg>
+        </button>
+        <button class="pm-item" type="button" role="option" aria-selected="false" data-project="StarSearch">
+          <span><span class="pm-name">StarSearch</span><span class="pm-meta" style="display:block">feat/ranking · 4 Sitzungen</span></span>
+          <svg class="ic pm-check" aria-hidden="true"><use href="#i-check"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="zeitraum" aria-label="Zeitraum-Sprung">
+      <span class="zr-arrow" aria-hidden="true"><svg class="ic ic--sm"><use href="#i-chev-left"/></svg></span>
+      <button class="date-jump" type="button" data-nav="calendar" aria-label="Tagesbuch öffnen: Heute, Montag 21. Dezember">
+        <span class="mono">Heute</span><span class="dj-date">Mo, 21. Dez</span>
+      </button>
+      <span class="zr-arrow" aria-hidden="true"><svg class="ic ic--sm"><use href="#i-chev-right"/></svg></span>
+    </div>
+
+    <label class="search" for="searchInput">
+      <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+      <input id="searchInput" type="search" placeholder="Sitzungen, Dateien, Termine …" autocomplete="off" aria-label="Durchsuchen">
+      <kbd>⌘K</kbd>
+    </label>
+
+    <div class="top-actions">
+      <button class="icon-btn" id="searchToggle" type="button" aria-label="Suche öffnen" aria-expanded="false" aria-controls="mobileSearch">
+        <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+      </button>
+      <button class="icon-btn" id="themeToggle" type="button" aria-label="Zu Leinen (hell) wechseln" title="Theme wechseln">
+        <svg class="ic" id="iconSun" aria-hidden="true"><use href="#i-sun"/></svg>
+        <svg class="ic" id="iconMoon" aria-hidden="true"><use href="#i-moon"/></svg>
+      </button>
+      <button class="register-btn" type="button" data-nav="nav" aria-label="Register öffnen">
+        <svg class="ic ic--sm" aria-hidden="true"><use href="#i-book"/></svg>
+        <span class="rb-label">Register</span><span class="rb-count">12</span>
+      </button>
+      <span class="avatar" aria-label="Angemeldet als Benjamin Steimer" title="Benjamin Steimer">BS</span>
+    </div>
+  </header>
+
+  <div class="mobile-search" id="mobileSearch" hidden>
+    <label class="search" for="mobileSearchInput">
+      <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+      <input id="mobileSearchInput" type="search" placeholder="Sitzungen durchsuchen …" autocomplete="off" aria-label="Sitzungen durchsuchen">
+    </label>
+  </div>
+
+  <main class="workspace" id="main">
+    <!-- ================= CHAT / SITZUNG ================= -->
+    <section class="screen screen-chat" data-screen="chat" aria-label="Sitzung: Sidebar Split-Pane">
+      <div class="layout layout--chat">
+        <aside class="date-rail" aria-label="Zeitraum: Dezember 2026, KW 52">
+          <div class="rail-head">
+            <div class="eyebrow">Dezember 2026</div>
+            <div class="rail-kw">KW 52</div>
+          </div>
+          <ol class="rail-days">
+            <li class="rail-day is-today" aria-current="date" style="--i:0">
+              <span class="rd-wd mono">Mo</span><span class="rd-num serif">21</span>
+              <span class="rd-side"><span class="rd-tag">Heute</span><span class="rd-dots"><i class="on"></i><i class="on"></i><i class="on"></i></span></span>
+            </li>
+            <li class="rail-day is-future" style="--i:1">
+              <span class="rd-wd mono">Di</span><span class="rd-num serif">22</span>
+              <span class="rd-side"><span class="rd-dots"><i class="on"></i><i class="on"></i></span></span>
+            </li>
+            <li class="rail-day is-future" style="--i:2">
+              <span class="rd-wd mono">Mi</span><span class="rd-num serif">23</span>
+              <span class="rd-side"><span class="rd-dots"><i class="on"></i></span></span>
+            </li>
+            <li class="rail-day is-future" style="--i:3">
+              <span class="rd-wd mono">Do</span><span class="rd-num serif">24</span>
+              <span class="rd-side"><span class="rd-dots"><i></i></span></span>
+            </li>
+            <li class="rail-day is-future" style="--i:4">
+              <span class="rd-wd mono">Fr</span><span class="rd-num serif">25</span>
+              <span class="rd-side"><span class="rd-dots"><i></i></span></span>
+            </li>
+            <li class="rail-day is-future" style="--i:5">
+              <span class="rd-wd mono">Sa</span><span class="rd-num serif">26</span>
+              <span class="rd-side"><span class="rd-dots"><i></i></span></span>
+            </li>
+            <li class="rail-day is-future" style="--i:6">
+              <span class="rd-wd mono">So</span><span class="rd-num serif">27</span>
+              <span class="rd-side"><span class="rd-dots"><i class="on"></i></span></span>
+            </li>
+          </ol>
+          <div class="rail-foot">
+            <div class="eyebrow">Diese Woche</div>
+            <div class="rail-stat"><b>9</b><span>Einträge</span></div>
+            <div class="rail-stat"><b>4</b><span>Runs</span></div>
+            <div class="rail-stat"><b>3</b><span>Termine</span></div>
+            <div class="rail-legend" aria-label="Legende">
+              <span><i></i>Agent-Run</span>
+              <span><i class="lg-event"></i>Termin</span>
+              <span><i class="lg-sched"></i>Geplanter Lauf</span>
+            </div>
+          </div>
+        </aside>
+
+        <div class="stream-col">
+          <div class="stream-scroll" id="streamScroll">
+            <header class="day-head">
+              <div>
+                <div class="eyebrow">Sitzung · KW 52 · 21. Dezember 2026</div>
+                <h1 class="day-title">Montag, 21. Dezember</h1>
+              </div>
+              <div class="day-meta">
+                <span class="badge-soft">Heute</span>
+                <span class="mono">6 Einträge · 2 Runs</span>
+              </div>
+            </header>
+
+            <div class="timeline" id="chatTimeline">
+              <article class="entry" style="--i:0">
+                <div class="e-time">08:00</div>
+                <div class="e-axis"><span class="marker marker-sched" aria-hidden="true"></span></div>
+                <div class="e-body">
+                  <button class="sched-card" type="button" data-event="newsletter">
+                    <span class="sched-rep"><svg class="ic" aria-hidden="true"><use href="#i-repeat"/></svg>Wiederholung · Mo 08:00</span>
+                    <span class="sched-line"><span class="sched-title">Newsletter KI-Tools</span><span class="status-ok">erledigt 08:02</span></span>
+                    <span class="sched-sub" style="display:block">Ausgabe 42 · 128 Abonnenten · nächster Lauf Mo, 28. Dez</span>
+                  </button>
+                </div>
+              </article>
+
+              <article class="entry" style="--i:1">
+                <div class="e-time">09:12</div>
+                <div class="e-axis"><span class="marker marker-user" aria-hidden="true"></span></div>
+                <div class="e-body">
+                  <div class="user-note">
+                    <div class="note-label">Du · Sitzung „Sidebar Split-Pane“</div>
+                    <p>Der Explorer soll auf dem Handy nicht den halben Chat verdecken. Bitte unter 480 px als Slide-over lösen, Split-Pane ab 900 px behalten und Fokusfalle mit Esc prüfen.</p>
+                  </div>
+                </div>
+              </article>
+
+              <article class="entry" style="--i:2">
+                <div class="e-time">09:12</div>
+                <div class="e-axis"><span class="marker marker-run" aria-hidden="true"></span></div>
+                <div class="e-body">
+                  <div class="run-card" id="runCard1">
+                    <div class="run-head">
+                      <div class="run-head-main">
+                        <div class="run-kicker">Agent-Run · 5 Schritte · 3m 42s</div>
+                        <h2 class="run-title">Sidebar Split-Pane: Explorer-Overlay mobil</h2>
+                        <div class="run-meta">
+                          <span class="pill-mini">claude-sonnet-4-5</span>
+                          <span class="pill-mini">default</span>
+                          <span>feat/sidebar-split</span>
+                        </div>
+                      </div>
+                      <button class="collapse-btn" type="button" data-toggle-run aria-expanded="true" aria-controls="runBody1" aria-label="Agent-Run zuklappen">
+                        <svg class="ic" aria-hidden="true"><use href="#i-chev-down"/></svg><span class="cl-label">Zuklappen</span>
+                      </button>
+                    </div>
+                    <p class="run-oneline">Overlay mobil umgesetzt, Split-Pane ab 900 px erhalten, Fokusfalle und Esc-Handling getestet.</p>
+                    <div class="run-body" id="runBody1">
+                      <p class="run-summary">Explorer wechselt unter 480 px in ein Slide-over mit Fokusfalle; ab 900 px bleibt das Split-Pane. Kontrast und 44-px-Ziele geprüft.</p>
+                      <ol class="steps">
+                        <li class="step"><span class="step-time">09:12</span><span class="tool tool-bash">bash</span><span class="step-text">bun run test -- sidebar-split</span><span class="step-res ok">3/3 ✓</span></li>
+                        <li class="step"><span class="step-time">09:12</span><span class="tool tool-read">read</span><span class="step-text">components/sidebar/split-pane.tsx</span><span class="step-res">214 Z.</span></li>
+                        <li class="step"><span class="step-time">09:13</span><span class="tool tool-edit">edit</span><span class="step-text">split-pane.tsx · Overlay-Zweig mobil</span><span class="step-res">+42 −7</span></li>
+                        <li class="step"><span class="step-time">09:14</span><span class="tool tool-task">task</span><span class="step-text">qa-validator · Fokusfalle &amp; Escape</span><span class="step-res ok">✓ 1m 12s</span></li>
+                        <li class="step"><span class="step-time">09:15</span><span class="tool tool-edit">edit</span><span class="step-text">app/globals.css · Sheet-Transition</span><span class="step-res">+18 −3</span></li>
+                      </ol>
+                      <div class="run-answer"><p><strong>Fertig:</strong> Der Explorer öffnet mobil als Slide-over mit Fokusfalle und Esc-Handling; ab 900 px bleibt das Split-Pane. 3 Tests grün, Kontrast 4,9:1.</p></div>
+                      <div class="run-foot">
+                        <span class="file-chip">components/sidebar/split-pane.tsx <b class="plus">+42</b> <b class="minus">−7</b></span>
+                        <span class="file-chip">app/globals.css <b class="plus">+18</b> <b class="minus">−3</b></span>
+                        <span class="file-chip">lib/sidebar/prefs.ts <b class="plus">+24</b></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="entry" style="--i:3">
+                <div class="e-time">10:04</div>
+                <div class="e-axis"><span class="marker marker-user" aria-hidden="true"></span></div>
+                <div class="e-body">
+                  <div class="user-note">
+                    <div class="note-label">Du · Sitzung „Sidebar Split-Pane“</div>
+                    <p>Danach bitte den Kalender-Wafer prüfen: 6-Wochen-Raster, aktive Woche KW 52 klar markiert, mobil ohne horizontales Überlaufen.</p>
+                  </div>
+                </div>
+              </article>
+
+              <article class="entry" style="--i:4">
+                <div class="e-time">10:04</div>
+                <div class="e-axis"><span class="marker marker-run" aria-hidden="true"></span></div>
+                <div class="e-body">
+                  <div class="run-card is-collapsed" id="runCard2">
+                    <div class="run-head">
+                      <div class="run-head-main">
+                        <div class="run-kicker">Agent-Run · 4 Schritte · 1m 08s</div>
+                        <h2 class="run-title">Kalender-Wafer: 6-Wochen-Raster</h2>
+                        <p class="run-oneline">Streifen mit KW 48–53 ergänzt, aktive Woche KW 52 markiert, Mobile-Scroll auf aktive Woche gesetzt.</p>
+                        <div class="run-meta">
+                          <span class="pill-mini">gpt-5.2-codex</span>
+                          <span class="pill-mini">plan</span>
+                          <span>feat/kalender-wafer</span>
+                        </div>
+                      </div>
+                      <button class="collapse-btn" type="button" data-toggle-run aria-expanded="false" aria-controls="runBody2" aria-label="Agent-Run aufklappen">
+                        <svg class="ic" aria-hidden="true"><use href="#i-chev-down"/></svg><span class="cl-label">Aufklappen</span>
+                      </button>
+                    </div>
+                    <div class="run-body" id="runBody2" hidden>
+                      <p class="run-summary">Monatsstreifen zeigt sechs Wochen (KW 48–53) mit Tageszahlen und Auslastungspunkten; die aktive Woche wird auf Mobil automatisch in den sichtbaren Bereich gescrollt.</p>
+                      <ol class="steps">
+                        <li class="step"><span class="step-time">10:04</span><span class="tool tool-read">read</span><span class="step-text">lib/kalender/wafer.ts</span><span class="step-res">96 Z.</span></li>
+                        <li class="step"><span class="step-time">10:04</span><span class="tool tool-edit">edit</span><span class="step-text">components/kalender/MonthStrip.tsx</span><span class="step-res">+76 −12</span></li>
+                        <li class="step"><span class="step-time">10:05</span><span class="tool tool-bash">bash</span><span class="step-text">bun run test -- kalender-wafer</span><span class="step-res ok">5/5 ✓</span></li>
+                        <li class="step"><span class="step-time">10:05</span><span class="tool tool-edit">edit</span><span class="step-text">app/globals.css · Mobile-Scroll</span><span class="step-res">+14 −2</span></li>
+                      </ol>
+                      <div class="run-answer"><p><strong>Fertig:</strong> Der Monatsstreifen läuft ohne Seiten-Overflow; aktive Woche KW 52 ist auf 390 px vollständig sichtbar.</p></div>
+                      <div class="run-foot">
+                        <span class="file-chip">components/kalender/MonthStrip.tsx <b class="plus">+76</b> <b class="minus">−12</b></span>
+                        <span class="file-chip">lib/kalender/wafer.ts <b class="plus">+9</b></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="entry" style="--i:5">
+                <div class="e-time">14:00</div>
+                <div class="e-axis"><span class="marker marker-event" aria-hidden="true"></span></div>
+                <div class="e-body">
+                  <button class="event-row" type="button" data-event="design-review">
+                    <span class="er-dot" aria-hidden="true"></span>
+                    <span class="er-title">Design-Review omp-web</span>
+                    <span class="er-meta">14:00–15:00 · Videocall</span>
+                  </button>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <form class="composer" id="composer" aria-label="Nachricht an omp schreiben">
+            <div class="goal-bar">
+              <span class="goal-label"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg>Goal</span>
+              <span class="goal-text">Item #114 · Kairos Tagesbuch – Kalender &amp; Mobile</span>
+              <span class="goal-prog"><span class="meter" aria-hidden="true"><i style="width:62%"></i></span>3/5 · 62 %</span>
+              <button class="vibe-toggle" type="button" role="switch" aria-checked="false" data-switch="vibe" aria-label="Vibe-Modus umschalten">
+                <span class="sw" aria-hidden="true"></span>Vibe
+              </button>
+            </div>
+            <div class="composer-input">
+              <textarea id="composerText" rows="1" aria-label="Nachricht" placeholder="Nachricht an omp schreiben …">Kalender-Wafer mobil testen und Release-Check vorbereiten.</textarea>
+              <button class="send-btn" id="sendBtn" type="submit" aria-label="Nachricht senden">
+                <svg class="ic ic--lg" aria-hidden="true"><use href="#i-send"/></svg>
+              </button>
+            </div>
+            <div class="composer-row">
+              <button class="cc cc--mono" type="button" data-cycle="model" data-values="claude-sonnet-4-5|gpt-5.2-codex|deepseek-v4" aria-label="Modell wechseln: claude-sonnet-4-5"><span class="dot" aria-hidden="true"></span><span class="cc-val">claude-sonnet-4-5</span></button>
+              <button class="cc cc--mono" type="button" data-cycle="role" data-values="default|smol|plan|task" aria-label="Rolle wechseln: default">Rolle <span class="cc-val">default</span></button>
+              <button class="cc cc--mono" type="button" data-cycle="tools" data-values="bash · read · edit|read only|voller Zugriff" aria-label="Tool-Preset wechseln: bash, read, edit"><span class="cc-val">bash · read · edit</span></button>
+              <button class="cc cc--mono" type="button" role="switch" aria-checked="true" data-switch="thinking" aria-label="Thinking umschalten">Thinking <span class="cc-state">an</span></button>
+              <span class="ctx-meter"><span class="meter" aria-hidden="true"><i style="width:62%"></i></span>Kontext 62 %</span>
+            </div>
+          </form>
+        </div>
+
+        <aside class="context" aria-label="Kontext zur Sitzung">
+          <div class="ctx-sheet">
+            <div class="eyebrow">Kontext · Sitzung</div>
+            <h2 class="ctx-title">Sidebar Split-Pane</h2>
+            <dl class="ctx-facts">
+              <div class="ctx-fact"><dt>Projekt</dt><dd>omp-web</dd></div>
+              <div class="ctx-fact"><dt>Branch</dt><dd>feat/sidebar-split</dd></div>
+              <div class="ctx-fact"><dt>Modell</dt><dd>claude-sonnet-4-5</dd></div>
+              <div class="ctx-fact"><dt>Rolle</dt><dd>default</dd></div>
+              <div class="ctx-fact"><dt>Kontext</dt><dd><span class="meter-wrap"><span class="meter" aria-hidden="true"><i style="width:62%"></i></span>62 % · 124k/200k</span></dd></div>
+              <div class="ctx-fact"><dt>Nachrichten</dt><dd>42 · seit 09:12</dd></div>
+            </dl>
+
+            <div class="ctx-sec">
+              <div class="ctx-sec-head"><span class="eyebrow">Nächste Termine</span><span class="mono muted">2</span></div>
+              <button class="mini-event" type="button" data-event="design-review">
+                <span class="me-time">14:00</span><span class="me-title">Design-Review omp-web</span><span class="me-dur">45 Min.</span>
+              </button>
+              <button class="mini-event" type="button" data-event="sprint">
+                <span class="me-time">16:30</span><span class="me-title">Sprint-Planung</span><span class="me-dur">60 Min.</span>
+              </button>
+              <a class="inline-link" href="?screen=calendar&amp;theme=dark" data-nav="calendar">Tagesbuch öffnen →</a>
+            </div>
+
+            <div class="ctx-sec">
+              <div class="ctx-sec-head"><span class="eyebrow">Geänderte Dateien</span><span class="mono muted">3</span></div>
+              <div class="file-row"><span class="fr-path">components/sidebar/split-pane.tsx</span><span class="plus">+42</span><span class="minus">−7</span></div>
+              <div class="file-row"><span class="fr-path">app/globals.css</span><span class="plus">+18</span><span class="minus">−3</span></div>
+              <div class="file-row"><span class="fr-path">lib/sidebar/prefs.ts</span><span class="plus">+24</span><span class="minus">−0</span></div>
+            </div>
+
+            <div class="ctx-sec">
+              <div class="ctx-sec-head"><span class="eyebrow">Subagenten</span><span class="mono muted">3</span></div>
+              <div class="agent-row"><span class="dot ok" aria-hidden="true"></span><span>qa-validator · Fokusfalle</span><span class="agent-meta">fertig · 1m 12s</span></div>
+              <div class="agent-row"><span class="dot on" aria-hidden="true"></span><span>explorer · Dateibaum</span><span class="agent-meta">läuft · read-only</span></div>
+              <div class="agent-row"><span class="dot ok" aria-hidden="true"></span><span>plan-step · Raster</span><span class="agent-meta">fertig · gpt-5.2-codex</span></div>
+            </div>
+
+            <div class="ctx-sec">
+              <div class="ctx-sec-head"><span class="eyebrow">Geplante Läufe</span><span class="mono muted">heute</span></div>
+              <button class="ctx-sched" type="button" data-event="newsletter">
+                <span class="me-time">08:00</span><span class="cs-title">Newsletter KI-Tools</span><span class="cs-state">erledigt</span>
+              </button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+    <!-- ================= CALENDAR / TAGESBUCH ================= -->
+    <section class="screen screen-calendar" data-screen="calendar" aria-label="Tagesbuch: Montag, 21. Dezember">
+      <div class="layout layout--calendar">
+        <aside class="date-rail" aria-label="Zeitraum: Dezember 2026, KW 52">
+          <div class="rail-head">
+            <div class="eyebrow">Dezember 2026</div>
+            <div class="rail-kw">KW 52</div>
+          </div>
+          <ol class="rail-days">
+            <li class="rail-day is-today" aria-current="date" style="--i:0">
+              <span class="rd-wd mono">Mo</span><span class="rd-num serif">21</span>
+              <span class="rd-side"><span class="rd-tag">Heute</span><span class="rd-dots"><i class="on"></i><i class="on"></i><i class="on"></i></span></span>
+            </li>
+            <li class="rail-day is-future" style="--i:1">
+              <span class="rd-wd mono">Di</span><span class="rd-num serif">22</span>
+              <span class="rd-side"><span class="rd-dots"><i class="on"></i><i class="on"></i></span></span>
+            </li>
+            <li class="rail-day is-future" style="--i:2">
+              <span class="rd-wd mono">Mi</span><span class="rd-num serif">23</span>
+              <span class="rd-side"><span class="rd-dots"><i class="on"></i></span></span>
+            </li>
+            <li class="rail-day is-future" style="--i:3">
+              <span class="rd-wd mono">Do</span><span class="rd-num serif">24</span>
+              <span class="rd-side"><span class="rd-dots"><i></i></span></span>
+            </li>
+            <li class="rail-day is-future" style="--i:4">
+              <span class="rd-wd mono">Fr</span><span class="rd-num serif">25</span>
+              <span class="rd-side"><span class="rd-dots"><i></i></span></span>
+            </li>
+            <li class="rail-day is-future" style="--i:5">
+              <span class="rd-wd mono">Sa</span><span class="rd-num serif">26</span>
+              <span class="rd-side"><span class="rd-dots"><i></i></span></span>
+            </li>
+            <li class="rail-day is-future" style="--i:6">
+              <span class="rd-wd mono">So</span><span class="rd-num serif">27</span>
+              <span class="rd-side"><span class="rd-dots"><i class="on"></i></span></span>
+            </li>
+          </ol>
+          <div class="rail-foot">
+            <div class="eyebrow">Diese Woche</div>
+            <div class="rail-stat"><b>6</b><span>Termine</span></div>
+            <div class="rail-stat"><b>5</b><span>geplante Läufe</span></div>
+            <div class="rail-stat"><b>2</b><span>Sitzungen</span></div>
+            <div class="rail-legend" aria-label="Legende">
+              <span><i class="lg-event"></i>Termin</span>
+              <span><i class="lg-sched"></i>Geplanter Lauf</span>
+              <span><i></i>Heute</span>
+            </div>
+          </div>
+        </aside>
+
+        <div class="stream-col">
+          <div class="cal-scroll">
+            <header class="day-head">
+              <div>
+                <div class="eyebrow">Tagesbuch · Kalender · KW 52</div>
+                <h1 class="day-title">Montag, 21. Dezember</h1>
+              </div>
+              <div class="day-meta">
+                <span class="badge-soft">Heute</span>
+                <span class="mono">2 Termine · 2 geplante Läufe</span>
+              </div>
+            </header>
+
+            <div class="month-strip" aria-label="Monatsstreifen Dezember 2026">
+              <div class="ms-head">
+                <span class="mono">Dezember 2026 · Kalenderstreifen</span>
+                <span class="mono">6-Wochen-Raster · KW 48–53</span>
+              </div>
+              <div class="ms-weeks" id="msWeeks">
+                <div class="ms-week">
+                  <span class="ms-kw">KW 48</span>
+                  <div class="ms-days">
+                    <span class="ms-day is-out">23</span><span class="ms-day is-out">24</span><span class="ms-day is-out is-busy">25</span><span class="ms-day is-out is-busy">26</span><span class="ms-day is-out">27</span><span class="ms-day is-out">28</span><span class="ms-day is-out">29</span>
+                  </div>
+                </div>
+                <div class="ms-week">
+                  <span class="ms-kw">KW 49</span>
+                  <div class="ms-days">
+                    <span class="ms-day is-out">30</span><span class="ms-day is-busy">1</span><span class="ms-day is-busy">2</span><span class="ms-day">3</span><span class="ms-day is-busy">4</span><span class="ms-day is-busy">5</span><span class="ms-day">6</span>
+                  </div>
+                </div>
+                <div class="ms-week">
+                  <span class="ms-kw">KW 50</span>
+                  <div class="ms-days">
+                    <span class="ms-day is-busy">7</span><span class="ms-day">8</span><span class="ms-day is-busy">9</span><span class="ms-day is-busy">10</span><span class="ms-day is-busy">11</span><span class="ms-day">12</span><span class="ms-day is-busy">13</span>
+                  </div>
+                </div>
+                <div class="ms-week">
+                  <span class="ms-kw">KW 51</span>
+                  <div class="ms-days">
+                    <span class="ms-day is-busy">14</span><span class="ms-day is-busy">15</span><span class="ms-day is-busy">16</span><span class="ms-day is-busy">17</span><span class="ms-day is-busy">18</span><span class="ms-day">19</span><span class="ms-day is-busy">20</span>
+                  </div>
+                </div>
+                <div class="ms-week is-current">
+                  <span class="ms-kw">KW 52 · jetzt</span>
+                  <div class="ms-days">
+                    <span class="ms-day is-today is-busy">21</span><span class="ms-day is-busy">22</span><span class="ms-day is-busy">23</span><span class="ms-day">24</span><span class="ms-day">25</span><span class="ms-day">26</span><span class="ms-day is-busy">27</span>
+                  </div>
+                </div>
+                <div class="ms-week">
+                  <span class="ms-kw">KW 53</span>
+                  <div class="ms-days">
+                    <span class="ms-day is-busy">28</span><span class="ms-day">29</span><span class="ms-day">30</span><span class="ms-day is-busy">31</span><span class="ms-day is-out">1</span><span class="ms-day is-out">2</span><span class="ms-day is-out">3</span>
+                  </div>
+                </div>
+              </div>
+              <div class="ms-legend" aria-hidden="true">
+                <span><i class="lg-today"></i>Heute</span><span><i></i>Einträge</span><span>KW 52 aktiv</span>
+              </div>
+            </div>
+
+            <div class="timeline" id="calTimeline">
+              <article class="entry" style="--i:0">
+                <div class="e-time">03:30</div>
+                <div class="e-axis"><span class="marker marker-sched" aria-hidden="true"></span></div>
+                <div class="e-body">
+                  <button class="sched-card" type="button" data-event="cleanup">
+                    <span class="sched-rep"><svg class="ic" aria-hidden="true"><use href="#i-repeat"/></svg>Wiederholung · täglich 03:30</span>
+                    <span class="sched-line"><span class="sched-title">Session-Cleanup</span><span class="status-ok">erledigt 03:31</span></span>
+                    <span class="sched-sub" style="display:block">Alte Sitzungen &amp; Logs aufräumen · nächster Lauf Di, 22. Dez · 03:30</span>
+                  </button>
+                </div>
+              </article>
+
+              <article class="entry" style="--i:1">
+                <div class="e-time">08:00</div>
+                <div class="e-axis"><span class="marker marker-sched" aria-hidden="true"></span></div>
+                <div class="e-body">
+                  <button class="sched-card" type="button" data-event="newsletter">
+                    <span class="sched-rep"><svg class="ic" aria-hidden="true"><use href="#i-repeat"/></svg>Wiederholung · jeden Montag 08:00</span>
+                    <span class="sched-line"><span class="sched-title">Newsletter KI-Tools</span><span class="status-ok">erledigt 08:02</span></span>
+                    <span class="sched-sub" style="display:block">Ausgabe 42 an 128 Abonnenten · nächster Lauf Mo, 28. Dez · 08:00</span>
+                  </button>
+                </div>
+              </article>
+
+              <article class="entry" style="--i:2">
+                <div class="e-time">14:00</div>
+                <div class="e-axis"><span class="marker marker-event" aria-hidden="true"></span></div>
+                <div class="e-body">
+                  <button class="event-card" type="button" data-event="design-review">
+                    <span class="event-main">
+                      <span class="event-kicker">Termin · 14:00–15:00 · Arbeit</span>
+                      <span class="event-title">Design-Review omp-web</span>
+                      <span class="event-meta">Videocall · Jitsi · Benjamin, Ada, qa-validator</span>
+                    </span>
+                    <span class="event-go" aria-hidden="true"><svg class="ic"><use href="#i-chev-right"/></svg></span>
+                  </button>
+                </div>
+              </article>
+
+              <article class="entry" style="--i:3">
+                <div class="e-time">16:30</div>
+                <div class="e-axis"><span class="marker marker-event" aria-hidden="true"></span></div>
+                <div class="e-body">
+                  <button class="event-card is-olive" type="button" data-event="sprint">
+                    <span class="event-main">
+                      <span class="event-kicker">Termin · 16:30–17:30 · Planung</span>
+                      <span class="event-title">Sprint-Planung</span>
+                      <span class="event-meta">Meetingraum 2 / Jitsi · Benjamin, Ada, ops</span>
+                    </span>
+                    <span class="event-go" aria-hidden="true"><svg class="ic"><use href="#i-chev-right"/></svg></span>
+                  </button>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <aside class="context context--cal" aria-label="Tag im Überblick">
+          <div class="ctx-sheet">
+            <div class="eyebrow">Tagesbuch · KW 52</div>
+            <h2 class="ctx-title">Montag, 21. Dez</h2>
+            <div class="cal-stats">
+              <div><span class="stat-num serif">2</span><span class="mono">Termine</span></div>
+              <div><span class="stat-num serif">2</span><span class="mono">Läufe</span></div>
+              <div><span class="stat-num serif">3,5</span><span class="mono">h Fokus</span></div>
+            </div>
+
+            <div class="ctx-sec">
+              <div class="ctx-sec-head"><span class="eyebrow">Nächste Termine</span><span class="mono muted">2</span></div>
+              <button class="mini-event" type="button" data-event="design-review">
+                <span class="me-time">14:00</span><span class="me-title">Design-Review omp-web</span><span class="me-dur">45 Min.</span>
+              </button>
+              <button class="mini-event" type="button" data-event="sprint">
+                <span class="me-time">16:30</span><span class="me-title">Sprint-Planung</span><span class="me-dur">60 Min.</span>
+              </button>
+              <a class="inline-link" href="?screen=chat&amp;theme=dark" data-nav="chat">Aktuelle Sitzung öffnen →</a>
+            </div>
+
+            <div class="ctx-sec">
+              <div class="ctx-sec-head"><span class="eyebrow">Geplante Läufe</span><span class="mono muted">2 aktiv · 1 pausiert</span></div>
+              <div class="sched-row">
+                <div><div class="sr-name">Newsletter KI-Tools</div><div class="sr-meta">Mo 08:00 · nächster 28. Dez</div></div>
+                <button class="switch" type="button" role="switch" aria-checked="true" data-task="newsletter" aria-label="Newsletter KI-Tools aktiv"></button>
+              </div>
+              <div class="sched-row">
+                <div><div class="sr-name">Session-Cleanup</div><div class="sr-meta">täglich 03:30</div></div>
+                <button class="switch" type="button" role="switch" aria-checked="true" data-task="cleanup" aria-label="Session-Cleanup aktiv"></button>
+              </div>
+              <div class="sched-row">
+                <div><div class="sr-name">StarSearch Digest</div><div class="sr-meta">Fr 17:00 · pausiert</div></div>
+                <button class="switch" type="button" role="switch" aria-checked="false" data-task="digest" aria-label="StarSearch Digest aktiv"></button>
+              </div>
+              <div class="ctx-actions">
+                <a class="inline-link" href="?screen=settings&amp;theme=dark" data-nav="settings">Aufgaben verwalten →</a>
+                <a class="inline-link" href="?screen=nav&amp;theme=dark" data-nav="nav">Register öffnen →</a>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= SETTINGS / EINSTELLUNGS-SHEET ================= -->
+    <section class="screen screen-settings" data-screen="settings" aria-label="Einstellungen">
+      <div class="settings-wrap">
+        <div class="settings-sheet">
+          <aside class="set-nav">
+            <div class="eyebrow">omp-web · Kairos</div>
+            <h1 class="set-title">Einstellungen</h1>
+            <nav class="set-nav-list" aria-label="Einstellungsabschnitte">
+              <button class="set-nav-item is-active" type="button" data-set-tab="models"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg>Modelle &amp; Rollen</button>
+              <button class="set-nav-item" type="button" data-set-tab="appearance"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg>Darstellung</button>
+              <button class="set-nav-item" type="button" data-set-tab="phrases"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg>Quick Phrases</button>
+              <button class="set-nav-item" type="button" data-set-tab="access"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>Zugang</button>
+              <button class="set-nav-item" type="button" data-set-tab="accounts"><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg>Accounts</button>
+              <button class="set-nav-item" type="button" data-set-tab="skills"><svg class="ic" aria-hidden="true"><use href="#i-plug"/></svg>Skills &amp; Plugins</button>
+              <button class="set-nav-item" type="button" data-set-tab="tagesbuch"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg>Tagesbuch</button>
+            </nav>
+            <div class="set-nav-foot">
+              <button class="btn btn-primary btn-block" type="button" data-nav="chat"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Fertig</button>
+            </div>
+          </aside>
+
+          <div class="set-main" id="setMain">
+            <header class="set-head">
+              <div>
+                <div class="eyebrow">Einstellungs-Sheet · 7 Abschnitte</div>
+                <h2 class="set-panel-title" id="setPanelTitle">Modelle &amp; Rollen</h2>
+              </div>
+              <button class="icon-btn icon-btn--bordered" type="button" data-nav="chat" aria-label="Einstellungen schließen">
+                <svg class="ic" aria-hidden="true"><use href="#i-close"/></svg>
+              </button>
+            </header>
+
+            <section class="set-panel is-active" data-set-panel="models" aria-label="Modelle und Rollen">
+              <p class="set-lead">Welche Modelle omp für Haupt-Dialog, schnelle Hilfsläufe, Planung und Subagenten verwendet. Ein Klick auf ein Modellfeld wechselt das Modell in diesem Dummy.</p>
+              <div class="set-section-label">Rollen</div>
+              <div class="set-rows">
+                <div class="set-row">
+                  <div class="row-key"><span class="row-tag row-tag--accent">default</span><div><div class="row-title">Haupt-Dialog</div><div class="row-sub">Sitzungen, Composer, Antworten · Thinking an</div></div></div>
+                  <div class="row-ctl"><button class="select-like" type="button" data-cycle="set-model" data-values="claude-sonnet-4-5|gpt-5.2-codex|deepseek-v4" aria-label="Modell für Rolle default wechseln"><span class="val">claude-sonnet-4-5</span><svg class="ic" aria-hidden="true"><use href="#i-chev-down"/></svg></button></div>
+                </div>
+                <div class="set-row">
+                  <div class="row-key"><span class="row-tag">smol</span><div><div class="row-title">Schnelle Hilfsläufe</div><div class="row-sub">Titel, Zusammenfassungen, Klassifikation</div></div></div>
+                  <div class="row-ctl"><button class="select-like" type="button" data-cycle="set-model" data-values="claude-sonnet-4-5|gpt-5.2-codex|deepseek-v4" aria-label="Modell für Rolle smol wechseln"><span class="val">deepseek-v4</span><svg class="ic" aria-hidden="true"><use href="#i-chev-down"/></svg></button></div>
+                </div>
+                <div class="set-row">
+                  <div class="row-key"><span class="row-tag row-tag--olive">plan</span><div><div class="row-title">Planung &amp; Architektur</div><div class="row-sub">Mehrschrittige Aufgaben, Kalender-Raster, Review</div></div></div>
+                  <div class="row-ctl"><button class="select-like" type="button" data-cycle="set-model" data-values="claude-sonnet-4-5|gpt-5.2-codex|deepseek-v4" aria-label="Modell für Rolle plan wechseln"><span class="val">gpt-5.2-codex</span><svg class="ic" aria-hidden="true"><use href="#i-chev-down"/></svg></button></div>
+                </div>
+                <div class="set-row">
+                  <div class="row-key"><span class="row-tag">task</span><div><div class="row-title">Subagenten</div><div class="row-sub">Recherche, QA, Dateiarbeit, Explorer</div></div></div>
+                  <div class="row-ctl"><button class="select-like" type="button" data-cycle="set-model" data-values="claude-sonnet-4-5|gpt-5.2-codex|deepseek-v4" aria-label="Modell für Rolle task wechseln"><span class="val">claude-sonnet-4-5</span><svg class="ic" aria-hidden="true"><use href="#i-chev-down"/></svg></button></div>
+                </div>
+              </div>
+              <div class="set-section-label">Standardwerte</div>
+              <div class="set-rows">
+                <div class="set-row">
+                  <div class="row-key"><div><div class="row-title">Thinking</div><div class="row-sub">Erweiterte Überlegungen vor der Antwort</div></div></div>
+                  <div class="row-ctl"><button class="switch" type="button" role="switch" aria-checked="true" data-switch="thinking-setting" aria-label="Thinking standardmäßig aktiv"></button></div>
+                </div>
+                <div class="set-row">
+                  <div class="row-key"><div><div class="row-title">Kontextlimit</div><div class="row-sub">Maximaler Kontext pro Sitzung</div></div></div>
+                  <div class="row-ctl"><button class="select-like" type="button" data-cycle="context-limit" data-values="200k|400k|1M" aria-label="Kontextlimit wechseln"><span class="val">200k</span><svg class="ic" aria-hidden="true"><use href="#i-chev-down"/></svg></button></div>
+                </div>
+                <div class="set-row">
+                  <div class="row-key"><div><div class="row-title">Fallback bei Fehler</div><div class="row-sub">Wird genutzt, wenn das Hauptmodell nicht antwortet</div></div></div>
+                  <div class="row-ctl"><button class="select-like" type="button" data-cycle="fallback" data-values="deepseek-v4|gpt-5.2-codex|claude-sonnet-4-5" aria-label="Fallback-Modell wechseln"><span class="val">deepseek-v4</span><svg class="ic" aria-hidden="true"><use href="#i-chev-down"/></svg></button></div>
+                </div>
+              </div>
+              <div class="set-section-label">Verfügbare Modelle</div>
+              <div class="model-grid">
+                <div class="mini-card"><div class="mono">Anthropic</div><h3>claude-sonnet-4-5</h3><p>200k Kontext · Thinking an · Standard für Dialog und Subagenten</p></div>
+                <div class="mini-card"><div class="mono">OpenAI</div><h3>gpt-5.2-codex</h3><p>400k Kontext · Reasoning hoch · Planung und Architektur</p></div>
+                <div class="mini-card"><div class="mono">DeepSeek</div><h3>deepseek-v4</h3><p>128k Kontext · schnelle Hilfsläufe und Fallback</p></div>
+              </div>
+            </section>
+
+            <section class="set-panel" data-set-panel="appearance" aria-label="Darstellung">
+              <p class="set-lead">Zwei Papierwelten: „Leinen“ am Tag, „Espresso“ am Abend. Die Zeitachse bleibt in beiden Welten das tragende Element.</p>
+              <div class="set-rows">
+                <div class="set-row">
+                  <div class="row-key"><div><div class="row-title">Theme</div><div class="row-sub">Leinen (hell) oder Espresso (dunkel)</div></div></div>
+                  <div class="row-ctl">
+                    <div class="seg" role="group" aria-label="Theme wählen">
+                      <button type="button" data-theme-set="light" aria-pressed="false">Leinen</button>
+                      <button type="button" data-theme-set="dark" aria-pressed="true">Espresso</button>
+                      <button type="button" data-theme-set="auto" aria-pressed="false">System</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="set-row">
+                  <div class="row-key"><div><div class="row-title">Dichte</div><div class="row-sub">Abstand der Einträge im Activity-Stream</div></div></div>
+                  <div class="row-ctl">
+                    <div class="seg" role="group" aria-label="Dichte wählen">
+                      <button type="button" data-density-set="compact" aria-pressed="false">Kompakt</button>
+                      <button type="button" data-density-set="mid" aria-pressed="true">Mittel</button>
+                      <button type="button" data-density-set="luftig" aria-pressed="false">Luftig</button>
+                    </div>
+                  </div>
+                </div>
+                <div class="set-row">
+                  <div class="row-key"><div><div class="row-title">Serif-Display</div><div class="row-sub">Tages- und Run-Überschriften in Noto Serif Display</div></div></div>
+                  <div class="row-ctl"><button class="switch" type="button" role="switch" aria-checked="true" data-switch="serif" aria-label="Serif-Display aktiv"></button></div>
+                </div>
+                <div class="set-row">
+                  <div class="row-key"><div><div class="row-title">Motion</div><div class="row-sub">Eintrags-Reveals 340 ms · cubic-bezier(.22,1,.36,1) · prefers-reduced-motion wird respektiert</div></div></div>
+                  <div class="row-ctl"><span class="row-tag">System</span></div>
+                </div>
+              </div>
+            </section>
+
+            <section class="set-panel" data-set-panel="phrases" aria-label="Quick Phrases">
+              <p class="set-lead">Häufige Anweisungen, die im Composer mit einem Kürzel eingefügt werden.</p>
+              <div class="set-rows" id="phraseList">
+                <div class="phrase-row"><span class="phrase-text">Fasse den aktuellen Run in drei Sätzen zusammen.</span><span class="phrase-key">⌘1</span><button class="icon-btn icon-btn--sm icon-btn--danger" type="button" data-phrase-del aria-label="Quick Phrase löschen"><svg class="ic ic--sm" aria-hidden="true"><use href="#i-trash"/></svg></button></div>
+                <div class="phrase-row"><span class="phrase-text">Prüfe offene TODOs im Projekt omp-web.</span><span class="phrase-key">⌘2</span><button class="icon-btn icon-btn--sm icon-btn--danger" type="button" data-phrase-del aria-label="Quick Phrase löschen"><svg class="ic ic--sm" aria-hidden="true"><use href="#i-trash"/></svg></button></div>
+                <div class="phrase-row"><span class="phrase-text">Schreibe Tests für die geänderte Datei.</span><span class="phrase-key">⌘3</span><button class="icon-btn icon-btn--sm icon-btn--danger" type="button" data-phrase-del aria-label="Quick Phrase löschen"><svg class="ic ic--sm" aria-hidden="true"><use href="#i-trash"/></svg></button></div>
+                <div class="phrase-row"><span class="phrase-text">Erstelle eine Commit-Nachricht nach Repo-Konvention.</span><span class="phrase-key">⌘4</span><button class="icon-btn icon-btn--sm icon-btn--danger" type="button" data-phrase-del aria-label="Quick Phrase löschen"><svg class="ic ic--sm" aria-hidden="true"><use href="#i-trash"/></svg></button></div>
+                <div class="phrase-row"><span class="phrase-text">Fasse den Diff für den Owner zusammen.</span><span class="phrase-key">⌘5</span><button class="icon-btn icon-btn--sm icon-btn--danger" type="button" data-phrase-del aria-label="Quick Phrase löschen"><svg class="ic ic--sm" aria-hidden="true"><use href="#i-trash"/></svg></button></div>
+              </div>
+              <button class="btn set-add" id="addPhrase" type="button"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Quick Phrase hinzufügen</button>
+            </section>
+
+            <section class="set-panel" data-set-panel="access" aria-label="Zugang">
+              <p class="set-lead">Zugang zur lokalen omp-web-Instanz. Kein Cloud-Login, keine externen Identitätsanbieter.</p>
+              <div class="set-rows">
+                <div class="set-row">
+                  <div class="row-key"><div><div class="row-title">Access-Passwort</div><div class="row-sub">Wird für die Anmeldung an /login verwendet</div></div></div>
+                  <div class="row-ctl"><span class="pw-dots" id="pwDots">••••••••••••</span><span class="mono muted" id="pwSaved" hidden>gespeichert</span><button class="select-like" id="pwChange" type="button" aria-expanded="false" aria-controls="pwFormRow">Ändern<svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg></button></div>
+                </div>
+                <div class="set-row" id="pwFormRow" hidden>
+                  <div class="row-key"><div><div class="row-title">Neues Passwort</div><div class="row-sub">Mindestens 12 Zeichen, lokal gehasht</div></div></div>
+                  <div class="row-ctl pw-form"><input type="password" id="pwInput" placeholder="Neues Access-Passwort" aria-label="Neues Access-Passwort" autocomplete="new-password"><button class="btn btn-primary" type="button" id="pwSave">Speichern</button></div>
+                </div>
+                <div class="set-row">
+                  <div class="row-key"><div><div class="row-title">Sitzungsdauer</div><div class="row-sub">Automatische Abmeldung nach Inaktivität</div></div></div>
+                  <div class="row-ctl"><button class="select-like" type="button" data-cycle="session-duration" data-values="4 Stunden|12 Stunden|24 Stunden" aria-label="Sitzungsdauer wechseln"><span class="val">12 Stunden</span><svg class="ic" aria-hidden="true"><use href="#i-chev-down"/></svg></button></div>
+                </div>
+                <div class="set-row">
+                  <div class="row-key"><div><div class="row-title">Nur lokales Netz</div><div class="row-sub">Zugriff auf 192.168.179.0/24 beschränken</div></div></div>
+                  <div class="row-ctl"><button class="switch" type="button" role="switch" aria-checked="true" data-switch="lan-only" aria-label="Nur lokales Netz aktiv"></button></div>
+                </div>
+                <div class="set-row">
+                  <div class="row-key"><div><div class="row-title">Anmeldung erforderlich</div><div class="row-sub">Ohne gültige Session zur Login-Seite umleiten</div></div></div>
+                  <div class="row-ctl"><button class="switch" type="button" role="switch" aria-checked="true" data-switch="login-required" aria-label="Anmeldung erforderlich aktiv"></button></div>
+                </div>
+              </div>
+              <p class="note-soft">Tipp: Das Access-Passwort wird ausschließlich lokal in der Instanz gespeichert. Änderungen greifen ab der nächsten Anmeldung.</p>
+            </section>
+
+            <section class="set-panel" data-set-panel="accounts" aria-label="Accounts">
+              <p class="set-lead">Verbundene Konten für Modellzugriff, Repository und Newsletter-Versand.</p>
+              <div class="set-rows">
+                <div class="set-row">
+                  <div class="row-key"><span class="row-tag row-tag--olive">omp</span><div><div class="row-title">Benjamin Steimer</div><div class="row-sub">benjamin@steimercloud.xyz · Owner</div></div></div>
+                  <div class="row-ctl"><span class="row-tag row-tag--olive">verbunden</span></div>
+                </div>
+                <div class="set-row">
+                  <div class="row-key"><span class="row-tag">GitHub</span><div><div class="row-title">steimerbyte</div><div class="row-sub">14 Repositories · omp-web, StarSearch</div></div></div>
+                  <div class="row-ctl"><span class="row-tag row-tag--olive">verbunden</span></div>
+                </div>
+                <div class="set-row">
+                  <div class="row-key"><span class="row-tag">StarSearch</span><div><div class="row-title">Ranking-API</div><div class="row-sub">Produktionsschlüssel · rotiert am 12. Dez 2026</div></div></div>
+                  <div class="row-ctl"><span class="row-tag row-tag--accent">aktiv</span></div>
+                </div>
+                <div class="set-row">
+                  <div class="row-key"><span class="row-tag">Newsletter</span><div><div class="row-title">KI-Tools Versand</div><div class="row-sub">128 Abonnenten · letzter Versand heute 08:02</div></div></div>
+                  <div class="row-ctl"><span class="row-tag row-tag--olive">verbunden</span></div>
+                </div>
+              </div>
+            </section>
+
+            <section class="set-panel" data-set-panel="skills" aria-label="Skills und Plugins">
+              <p class="set-lead">Skills erweitern omp um Arbeitsweisen, Plugins um Werkzeuge und Anbindungen.</p>
+              <div class="set-section-label">Skills</div>
+              <div class="set-rows">
+                <div class="set-row">
+                  <div class="row-key"><span class="row-tag row-tag--accent">skill</span><div><div class="row-title">functional-design</div><div class="row-sub">Design-Qualität, Kontrast, Motion, Offline-Fähigkeit</div></div></div>
+                  <div class="row-ctl"><button class="switch" type="button" role="switch" aria-checked="true" data-switch="skill-functional" aria-label="Skill functional-design aktiv"></button></div>
+                </div>
+                <div class="set-row">
+                  <div class="row-key"><span class="row-tag row-tag--accent">skill</span><div><div class="row-title">deep-research-v008</div><div class="row-sub">Mehrstufige Recherche mit Quellen-Gate</div></div></div>
+                  <div class="row-ctl"><button class="switch" type="button" role="switch" aria-checked="true" data-switch="skill-research" aria-label="Skill deep-research-v008 aktiv"></button></div>
+                </div>
+                <div class="set-row">
+                  <div class="row-key"><span class="row-tag row-tag--accent">skill</span><div><div class="row-title">sdd-apply</div><div class="row-sub">Spec-getriebene Umsetzung mit TDD-Evidenz</div></div></div>
+                  <div class="row-ctl"><button class="switch" type="button" role="switch" aria-checked="false" data-switch="skill-sdd" aria-label="Skill sdd-apply aktiv"></button></div>
+                </div>
+              </div>
+              <div class="set-section-label">Plugins</div>
+              <div class="set-rows">
+                <div class="set-row">
+                  <div class="row-key"><span class="row-tag row-tag--olive">plugin</span><div><div class="row-title">core-tools</div><div class="row-sub">bash, read, edit, task · v2.4.0</div></div></div>
+                  <div class="row-ctl"><button class="switch" type="button" role="switch" aria-checked="true" data-switch="plugin-core" aria-label="Plugin core-tools aktiv"></button></div>
+                </div>
+                <div class="set-row">
+                  <div class="row-key"><span class="row-tag row-tag--olive">plugin</span><div><div class="row-title">browser-relay</div><div class="row-sub">Chrome-Steuerung, Tabs und Screenshots · v1.1.2</div></div></div>
+                  <div class="row-ctl"><button class="switch" type="button" role="switch" aria-checked="true" data-switch="plugin-browser" aria-label="Plugin browser-relay aktiv"></button></div>
+                </div>
+                <div class="set-row">
+                  <div class="row-key"><span class="row-tag row-tag--olive">plugin</span><div><div class="row-title">minimax</div><div class="row-sub">Bild-, Audio- und Videoerzeugung · v0.9.7</div></div></div>
+                  <div class="row-ctl"><button class="switch" type="button" role="switch" aria-checked="false" data-switch="plugin-minimax" aria-label="Plugin minimax aktiv"></button></div>
+                </div>
+              </div>
+            </section>
+
+            <section class="set-panel" data-set-panel="tagesbuch" aria-label="Tagesbuch">
+              <p class="set-lead">Wie Kalender, Aufgaben und Sitzungen auf der Zeitachse zusammenlaufen.</p>
+              <div class="set-rows">
+                <div class="set-row">
+                  <div class="row-key"><div><div class="row-title">Wochenstart</div><div class="row-sub">Erster Tag der Datums-Schiene</div></div></div>
+                  <div class="row-ctl"><button class="select-like" type="button" data-cycle="week-start" data-values="Montag|Sonntag" aria-label="Wochenstart wechseln"><span class="val">Montag</span><svg class="ic" aria-hidden="true"><use href="#i-chev-down"/></svg></button></div>
+                </div>
+                <div class="set-row">
+                  <div class="row-key"><div><div class="row-title">Monatsstreifen</div><div class="row-sub">Anzahl Wochen im Kalenderstreifen</div></div></div>
+                  <div class="row-ctl"><button class="select-like" type="button" data-cycle="month-strip" data-values="6 Wochen|5 Wochen" aria-label="Monatsstreifen wechseln"><span class="val">6 Wochen</span><svg class="ic" aria-hidden="true"><use href="#i-chev-down"/></svg></button></div>
+                </div>
+                <div class="set-row">
+                  <div class="row-key"><div><div class="row-title">Feiertage anzeigen</div><div class="row-sub">Feiertage in Datums-Schiene und Streifen markieren</div></div></div>
+                  <div class="row-ctl"><button class="switch" type="button" role="switch" aria-checked="true" data-switch="holidays" aria-label="Feiertage anzeigen"></button></div>
+                </div>
+                <div class="set-row">
+                  <div class="row-key"><div><div class="row-title">Geplante Läufe im Tagesbuch</div><div class="row-sub">Wiederkehrende Aufgaben als Marker auf der Zeitachse zeigen</div></div></div>
+                  <div class="row-ctl"><button class="switch" type="button" role="switch" aria-checked="true" data-task="tasks-in-ledger" aria-label="Geplante Läufe im Tagesbuch zeigen"></button></div>
+                </div>
+                <div class="set-row">
+                  <div class="row-key"><div><div class="row-title">Newsletter KI-Tools</div><div class="row-sub">Aufgabe · jeden Montag 08:00 · nächster Lauf 28. Dez</div></div></div>
+                  <div class="row-ctl"><button class="switch" type="button" role="switch" aria-checked="true" data-task="newsletter" aria-label="Newsletter KI-Tools aktiv"></button></div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= LOGIN ================= -->
+    <section class="screen screen-login" data-screen="login" aria-label="Anmeldung">
+      <div class="login">
+        <div class="login-art">
+          <div class="eyebrow">omp-web · Kairos</div>
+          <h1 class="login-title">Jeder Lauf hinterlässt eine Spur.</h1>
+          <p class="login-sub">Sitzungen, Termine und geplante Läufe in einem Tagesbuch – ruhig, chronologisch, nachvollziehbar.</p>
+          <div class="login-timeline" aria-hidden="true">
+            <div class="lt-row">
+              <span class="lt-time">08:00</span>
+              <span class="lt-axis"><span class="lt-dot"></span></span>
+              <div><div class="lt-title">Newsletter KI-Tools</div><div class="lt-sub">Geplanter Lauf · jeden Montag 08:00</div></div>
+            </div>
+            <div class="lt-row">
+              <span class="lt-time">09:12</span>
+              <span class="lt-axis"><span class="lt-dot"></span></span>
+              <div><div class="lt-title">Sidebar Split-Pane: Explorer-Overlay mobil</div><div class="lt-sub">Agent-Run · 5 Schritte · 3m 42s</div></div>
+            </div>
+            <div class="lt-row is-event">
+              <span class="lt-time">14:00</span>
+              <span class="lt-axis"><span class="lt-dot"></span></span>
+              <div><div class="lt-title">Design-Review omp-web</div><div class="lt-sub">Termin · Videocall · Jitsi</div></div>
+            </div>
+          </div>
+          <div class="login-foot">Lokal · kein Cloud-Konto · omp-web 0.9</div>
+        </div>
+        <div class="login-form-wrap">
+          <form class="login-card" id="loginForm" novalidate>
+            <div class="eyebrow">Zugang</div>
+            <h2 class="login-h2">Willkommen zurück</h2>
+            <p class="login-hint">Melde dich mit dem Access-Passwort deiner Instanz an.</p>
+            <label class="field" for="loginPw">
+              <span class="field-label">Access-Passwort</span>
+              <span class="pw-wrap">
+                <input id="loginPw" type="password" value="kairos-demo" autocomplete="current-password">
+                <button class="icon-btn pw-toggle" type="button" id="loginPwToggle" aria-label="Passwort anzeigen" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></button>
+              </span>
+            </label>
+            <label class="check-row"><input type="checkbox" checked><span>Angemeldet bleiben (12 Stunden)</span></label>
+            <button class="btn btn-primary btn-block" type="submit">Anmelden</button>
+            <div class="login-footnote mono">Nur im lokalen Netz · 192.168.179.78</div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ================= REGISTER DRAWER (SLIDE-OVER) ================= -->
+<div class="overlay overlay--register" id="registerOverlay" hidden>
+  <div class="overlay-backdrop" data-close-register></div>
+  <aside class="register-drawer" role="dialog" aria-modal="true" aria-labelledby="registerTitle" tabindex="-1">
+    <header class="reg-head">
+      <div>
+        <div class="eyebrow">Navigation · omp-web</div>
+        <h2 id="registerTitle">Register</h2>
+      </div>
+      <button class="icon-btn icon-btn--bordered" type="button" data-close-register aria-label="Register schließen">
+        <svg class="ic" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </header>
+    <div class="reg-body">
+      <nav class="reg-nav" aria-label="Register-Bereiche">
+        <div class="reg-nav-label">Arbeitsraum</div>
+        <button class="reg-nav-item is-active" type="button" data-reg-tab="sessions"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>Sitzungen<span class="nav-count">7</span></button>
+        <button class="reg-nav-item" type="button" data-reg-tab="explorer"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg>Explorer<span class="nav-count">12</span></button>
+        <button class="reg-nav-item" type="button" data-reg-tab="projects"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg>Projekte<span class="nav-count">2</span></button>
+        <button class="reg-nav-item" type="button" data-reg-tab="bots"><svg class="ic" aria-hidden="true"><use href="#i-bot"/></svg>Bots<span class="nav-count">4</span></button>
+        <button class="reg-nav-item" type="button" data-reg-tab="worktrees"><svg class="ic" aria-hidden="true"><use href="#i-branch"/></svg>Worktrees<span class="nav-count">3</span></button>
+        <button class="reg-nav-item" type="button" data-reg-tab="terminal"><svg class="ic" aria-hidden="true"><use href="#i-terminal"/></svg>Terminal<span class="nav-count">1</span></button>
+        <div class="reg-nav-label">Zeit &amp; Übersicht</div>
+        <button class="reg-nav-item" type="button" data-reg-tab="tasks"><svg class="ic" aria-hidden="true"><use href="#i-repeat"/></svg>Aufgaben<span class="nav-count">3</span></button>
+        <button class="reg-nav-item" type="button" data-nav="calendar"><svg class="ic" aria-hidden="true"><use href="#i-calendar"/></svg>Kalender</button>
+        <button class="reg-nav-item" type="button" data-reg-tab="stats"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg>Statistik</button>
+        <button class="reg-nav-item" type="button" data-reg-tab="newsletter"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>Newsletter</button>
+        <div class="reg-nav-label">System</div>
+        <button class="reg-nav-item" type="button" data-reg-tab="skills"><svg class="ic" aria-hidden="true"><use href="#i-plug"/></svg>Skills &amp; Plugins</button>
+        <button class="reg-nav-item" type="button" data-nav="settings"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg>Einstellungen</button>
+      </nav>
+
+      <div class="reg-content" id="regContent">
+        <section class="reg-panel is-active" data-reg-panel="sessions" aria-label="Sitzungen">
+          <div class="reg-panel-head"><h3>Sitzungen</h3><span class="mono muted">7 · zuletzt heute</span></div>
+          <div class="reg-session-group">
+            <div class="reg-group-label">Heute · Mo, 21. Dez</div>
+            <button class="session-row is-active" type="button" data-nav="chat">
+              <span class="session-time">09:12</span>
+              <span><span class="session-title" style="display:block">Sidebar Split-Pane: Explorer-Overlay mobil</span><span class="session-meta" style="display:block">omp-web · claude-sonnet-4-5 · 42 Nachrichten</span></span>
+              <span class="session-side"><span class="active-badge">● Aktiv</span><br>3m 42s</span>
+            </button>
+            <button class="session-row" type="button" data-nav="chat">
+              <span class="session-time">10:04</span>
+              <span><span class="session-title" style="display:block">Kalender-Wafer: 6-Wochen-Raster</span><span class="session-meta" style="display:block">omp-web · gpt-5.2-codex · 18 Nachrichten</span></span>
+              <span class="session-side">1m 08s</span>
+            </button>
+            <button class="session-row" type="button" data-nav="chat">
+              <span class="session-time">12:20</span>
+              <span><span class="session-title" style="display:block">Release-Check KW 52 vorbereiten</span><span class="session-meta" style="display:block">omp-web · claude-sonnet-4-5 · 9 Nachrichten</span></span>
+              <span class="session-side">offen</span>
+            </button>
+          </div>
+          <div class="reg-session-group">
+            <div class="reg-group-label">Gestern · So, 20. Dez</div>
+            <button class="session-row" type="button" data-nav="chat">
+              <span class="session-time">08:02</span>
+              <span><span class="session-title" style="display:block">Newsletter KI-Tools: Ausgabe 42</span><span class="session-meta" style="display:block">omp-web · claude-sonnet-4-5 · 24 Nachrichten</span></span>
+              <span class="session-side">2m 10s</span>
+            </button>
+            <button class="session-row" type="button" data-nav="chat">
+              <span class="session-time">17:35</span>
+              <span><span class="session-title" style="display:block">StarSearch: Ranking-Pipeline evaluieren</span><span class="session-meta" style="display:block">StarSearch · deepseek-v4 · 31 Nachrichten</span></span>
+              <span class="session-side">4m 05s</span>
+            </button>
+          </div>
+          <div class="reg-session-group">
+            <div class="reg-group-label">Diese Woche</div>
+            <button class="session-row" type="button" data-nav="chat">
+              <span class="session-time">Fr 18</span>
+              <span><span class="session-title" style="display:block">Sprint-Planung Q1: Kapazität &amp; Meilensteine</span><span class="session-meta" style="display:block">omp-web · gpt-5.2-codex · 27 Nachrichten</span></span>
+              <span class="session-side">3m 51s</span>
+            </button>
+            <button class="session-row" type="button" data-nav="chat">
+              <span class="session-time">Do 17</span>
+              <span><span class="session-title" style="display:block">Terminal-Pane: Fokus &amp; Tastenkürzel</span><span class="session-meta" style="display:block">omp-web · claude-sonnet-4-5 · 15 Nachrichten</span></span>
+              <span class="session-side">1m 44s</span>
+            </button>
+          </div>
+          <div class="search-empty" id="searchEmpty" hidden>Keine Sitzung passt zu deiner Suche. Filter zurücksetzen oder anderes Stichwort versuchen.</div>
+        </section>
+
+        <section class="reg-panel" data-reg-panel="explorer" aria-label="Explorer">
+          <div class="reg-panel-head"><h3>Explorer · omp-web</h3><span class="mono muted">main · 5 geändert</span></div>
+          <div class="tree-row is-dir"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg><span class="tr-name">app/</span><span class="tr-tag">4</span></div>
+          <div class="tree-row ind-1"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg><span class="tr-name">globals.css</span><span class="tr-tag mod">M</span></div>
+          <div class="tree-row ind-1"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg><span class="tr-name">layout.tsx</span><span class="tr-tag">—</span></div>
+          <div class="tree-row is-dir"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg><span class="tr-name">components/</span><span class="tr-tag">9</span></div>
+          <div class="tree-row ind-1"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg><span class="tr-name">sidebar/split-pane.tsx</span><span class="tr-tag mod">M</span></div>
+          <div class="tree-row ind-1"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg><span class="tr-name">kalender/MonthStrip.tsx</span><span class="tr-tag new">U</span></div>
+          <div class="tree-row is-dir"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg><span class="tr-name">lib/</span><span class="tr-tag">6</span></div>
+          <div class="tree-row ind-1"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg><span class="tr-name">kalender/wafer.ts</span><span class="tr-tag mod">M</span></div>
+          <div class="tree-row ind-1"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg><span class="tr-name">sidebar/prefs.ts</span><span class="tr-tag mod">M</span></div>
+          <div class="tree-row is-dir"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg><span class="tr-name">docs/design/2026-12-full-reset/</span><span class="tr-tag new">U</span></div>
+          <p class="note-soft">Der Explorer ist auf Mobil als Slide-over „Register“ verfügbar und teilt sich auf Desktop das Split-Pane mit der Sitzung.</p>
+        </section>
+
+        <section class="reg-panel" data-reg-panel="projects" aria-label="Projekte">
+          <div class="reg-panel-head"><h3>Projekte</h3><span class="mono muted">2 aktiv</span></div>
+          <div class="proj-row">
+            <span class="row-tag row-tag--accent">omp</span>
+            <div class="pr-main"><div class="pr-name">omp-web</div><div class="pr-meta">Web-UI für den Coding-Agenten omp · 12 Sitzungen · zuletzt heute 09:12</div></div>
+            <div class="pr-side"><span class="active-badge">● Aktiv</span><br>main</div>
+          </div>
+          <div class="proj-row">
+            <span class="row-tag row-tag--olive">ss</span>
+            <div class="pr-main"><div class="pr-name">StarSearch</div><div class="pr-meta">Ranking-Pipeline &amp; Digest · 4 Sitzungen · zuletzt So 17:35</div></div>
+            <div class="pr-side">feat/ranking</div>
+          </div>
+          <p class="note-soft">Der Projekt-Switcher in der Top-Bar wechselt das aktive Projekt für Sitzungen, Dateibaum und Aufgaben.</p>
+        </section>
+
+        <section class="reg-panel" data-reg-panel="bots" aria-label="Bots">
+          <div class="reg-panel-head"><h3>Bots</h3><span class="mono muted">3 online</span></div>
+          <div class="agent-row" style="padding:9px 2px;border-bottom:1px solid var(--line)"><span class="dot ok" aria-hidden="true"></span><span><span class="row-title" style="display:block">Ada</span><span class="row-sub" style="display:block">Master · koordiniert Leads und Worker</span></span><span class="agent-meta">online</span></div>
+          <div class="agent-row" style="padding:9px 2px;border-bottom:1px solid var(--line)"><span class="dot on" aria-hidden="true"></span><span><span class="row-title" style="display:block">ops</span><span class="row-sub" style="display:block">Toolchain, Browser, Builds</span></span><span class="agent-meta">läuft</span></div>
+          <div class="agent-row" style="padding:9px 2px;border-bottom:1px solid var(--line)"><span class="dot ok" aria-hidden="true"></span><span><span class="row-title" style="display:block">qa-validator</span><span class="row-sub" style="display:block">Fokusfalle, Kontrast, Touch-Ziele</span></span><span class="agent-meta">fertig · 1m 12s</span></div>
+          <div class="agent-row" style="padding:9px 2px"><span class="dot" aria-hidden="true"></span><span><span class="row-title" style="display:block">m4-worker</span><span class="row-sub" style="display:block">Bereit für Implementierungs-Slices</span></span><span class="agent-meta">idle</span></div>
+        </section>
+
+        <section class="reg-panel" data-reg-panel="worktrees" aria-label="Worktrees">
+          <div class="reg-panel-head"><h3>Worktrees</h3><span class="mono muted">3</span></div>
+          <div class="proj-row">
+            <svg class="ic" aria-hidden="true" style="color:var(--ink-2)"><use href="#i-branch"/></svg>
+            <div class="pr-main"><div class="pr-name" style="font-size:16px">main</div><div class="pr-meta">/workspace/omp-web-steimerbyte · sauber</div></div>
+            <div class="pr-side"><span class="active-badge">● Aktiv</span></div>
+          </div>
+          <div class="proj-row">
+            <svg class="ic" aria-hidden="true" style="color:var(--ink-2)"><use href="#i-branch"/></svg>
+            <div class="pr-main"><div class="pr-name" style="font-size:16px">feat/sidebar-split</div><div class="pr-meta">/workspace/omp-web-sidebar · 3 Dateien geändert</div></div>
+            <div class="pr-side">+84 −10</div>
+          </div>
+          <div class="proj-row">
+            <svg class="ic" aria-hidden="true" style="color:var(--ink-2)"><use href="#i-branch"/></svg>
+            <div class="pr-main"><div class="pr-name" style="font-size:16px">docs/full-reset</div><div class="pr-meta">/workspace/omp-web-design · Konzept Kairos</div></div>
+            <div class="pr-side">nicht committet</div>
+          </div>
+        </section>
+
+        <section class="reg-panel" data-reg-panel="terminal" aria-label="Terminal">
+          <div class="reg-panel-head"><h3>Terminal · omp-web</h3><span class="mono muted">main · bash</span></div>
+          <pre class="panel-pre"><span class="dim">$</span> bun run test -- sidebar-split
+<span class="ok">✓ 3 passed</span> <span class="dim">(0.8s)</span>
+<span class="dim">$</span> bun run test -- kalender-wafer
+<span class="ok">✓ 5 passed</span> <span class="dim">(1.1s)</span>
+<span class="dim">$</span> git status --short
+ <span class="acc">M</span> components/sidebar/split-pane.tsx
+ <span class="acc">M</span> app/globals.css
+<span class="ok">??</span> components/kalender/MonthStrip.tsx</pre>
+        </section>
+
+        <section class="reg-panel" data-reg-panel="tasks" aria-label="Aufgaben">
+          <div class="reg-panel-head"><h3>Geplante Aufgaben</h3><a class="inline-link" style="margin-top:0" href="?screen=calendar&amp;theme=dark" data-nav="calendar">Im Tagesbuch öffnen →</a></div>
+          <div class="sched-row">
+            <div><div class="sr-name">Newsletter KI-Tools</div><div class="sr-meta">jeden Montag 08:00 · nächster Lauf 28. Dez · Ausgabe 43</div></div>
+            <button class="switch" type="button" role="switch" aria-checked="true" data-task="newsletter" aria-label="Newsletter KI-Tools aktiv"></button>
+          </div>
+          <div class="sched-row">
+            <div><div class="sr-name">Session-Cleanup</div><div class="sr-meta">täglich 03:30 · alte Logs und Sitzungen entfernen</div></div>
+            <button class="switch" type="button" role="switch" aria-checked="true" data-task="cleanup" aria-label="Session-Cleanup aktiv"></button>
+          </div>
+          <div class="sched-row">
+            <div><div class="sr-name">StarSearch Digest</div><div class="sr-meta">jeden Freitag 17:00 · Ranking-Zusammenfassung</div></div>
+            <button class="switch" type="button" role="switch" aria-checked="false" data-task="digest" aria-label="StarSearch Digest aktiv"></button>
+          </div>
+        </section>
+
+        <section class="reg-panel" data-reg-panel="stats" aria-label="Statistik">
+          <div class="reg-panel-head"><h3>Aktivität · letzte 7 Tage</h3><span class="mono muted">14 Runs · 6 h 20m</span></div>
+          <div class="stat-bars" aria-hidden="true">
+            <div class="stat-bar"><span class="sb-fill" style="height:62%"></span><span class="sb-label">Mo</span></div>
+            <div class="stat-bar"><span class="sb-fill" style="height:44%"></span><span class="sb-label">Di</span></div>
+            <div class="stat-bar is-peak"><span class="sb-fill" style="height:88%"></span><span class="sb-label">Mi</span></div>
+            <div class="stat-bar"><span class="sb-fill" style="height:36%"></span><span class="sb-label">Do</span></div>
+            <div class="stat-bar"><span class="sb-fill" style="height:70%"></span><span class="sb-label">Fr</span></div>
+            <div class="stat-bar"><span class="sb-fill" style="height:24%"></span><span class="sb-label">Sa</span></div>
+            <div class="stat-bar is-peak"><span class="sb-fill" style="height:80%"></span><span class="sb-label">So</span></div>
+          </div>
+          <div class="set-rows">
+            <div class="set-row"><div class="row-key"><span class="row-tag row-tag--accent">heute</span><div class="row-title">4 Einträge · 2 Runs · 2 Termine</div></div><div class="row-ctl"><span class="mono muted">09:12–16:30</span></div></div>
+            <div class="set-row"><div class="row-key"><span class="row-tag row-tag--olive">woche</span><div class="row-title">KW 52 · 9 Einträge · 3,5 h Fokuszeit</div></div><div class="row-ctl"><span class="mono muted">62 % Kontext</span></div></div>
+          </div>
+        </section>
+
+        <section class="reg-panel" data-reg-panel="newsletter" aria-label="Newsletter">
+          <div class="reg-panel-head"><h3>Newsletter KI-Tools</h3><span class="mono muted">Ausgabe 42</span></div>
+          <div class="mini-card">
+            <div class="mono">Versandt · Mo, 21. Dez · 08:02</div>
+            <h3 style="margin-top:4px">Ausgabe 42: Agentische Kalender &amp; ruhige Oberflächen</h3>
+            <p>128 Abonnenten · Öffnungsrate 61 % · 9 Beiträge aus Modell-Releases, Tooling und Regulierung.</p>
+          </div>
+          <div class="set-rows" style="margin-top:10px">
+            <div class="set-row"><div class="row-key"><div class="row-title">Nächster Lauf</div><div class="row-sub">Mo, 28. Dez · 08:00 · Ausgabe 43</div></div><div class="row-ctl"><span class="row-tag row-tag--olive">geplant</span></div></div>
+            <div class="set-row"><div class="row-key"><div class="row-title">Entwurf</div><div class="row-sub">5 Beiträge recherchiert · 2 offene Quellen</div></div><div class="row-ctl"><span class="row-tag">in Arbeit</span></div></div>
+          </div>
+        </section>
+
+        <section class="reg-panel" data-reg-panel="skills" aria-label="Skills und Plugins">
+          <div class="reg-panel-head"><h3>Skills &amp; Plugins</h3><a class="inline-link" style="margin-top:0" href="?screen=settings&amp;theme=dark" data-nav="settings">Verwalten →</a></div>
+          <div class="set-rows">
+            <div class="set-row"><div class="row-key"><span class="row-tag row-tag--accent">skill</span><div><div class="row-title">functional-design</div><div class="row-sub">Kontrast, Motion, Offline-Fähigkeit</div></div></div><div class="row-ctl"><span class="row-tag row-tag--olive">aktiv</span></div></div>
+            <div class="set-row"><div class="row-key"><span class="row-tag row-tag--accent">skill</span><div><div class="row-title">deep-research-v008</div><div class="row-sub">Mehrstufige Recherche mit Quellen-Gate</div></div></div><div class="row-ctl"><span class="row-tag row-tag--olive">aktiv</span></div></div>
+            <div class="set-row"><div class="row-key"><span class="row-tag row-tag--olive">plugin</span><div><div class="row-title">core-tools</div><div class="row-sub">bash, read, edit, task · v2.4.0</div></div></div><div class="row-ctl"><span class="row-tag row-tag--olive">aktiv</span></div></div>
+            <div class="set-row"><div class="row-key"><span class="row-tag row-tag--olive">plugin</span><div><div class="row-title">browser-relay</div><div class="row-sub">Chrome-Steuerung · v1.1.2</div></div></div><div class="row-ctl"><span class="row-tag row-tag--olive">aktiv</span></div></div>
+            <div class="set-row"><div class="row-key"><span class="row-tag row-tag--olive">plugin</span><div><div class="row-title">minimax</div><div class="row-sub">Bild, Audio, Video · v0.9.7</div></div></div><div class="row-ctl"><span class="row-tag">aus</span></div></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<!-- ================= EVENT / TASK DIALOG ================= -->
+<div class="overlay overlay--dialog" id="eventOverlay" hidden>
+  <div class="overlay-backdrop" data-close-dialog></div>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlgTitle" tabindex="-1">
+    <div class="dlg-head">
+      <div>
+        <div class="eyebrow" id="dlgKicker">Termin</div>
+        <h2 class="dlg-title" id="dlgTitle">Design-Review omp-web</h2>
+      </div>
+      <button class="icon-btn icon-btn--bordered" type="button" id="dlgClose" data-close-dialog aria-label="Dialog schließen">
+        <svg class="ic" aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+    <dl class="dlg-list" id="dlgRows"></dl>
+    <div class="dlg-toggle">
+      <span id="dlgToggleLabel">Erinnerung 15 Minuten vorher</span>
+      <button class="switch" type="button" role="switch" aria-checked="true" id="dlgToggle" aria-label="Option im Dialog umschalten"></button>
+    </div>
+    <div class="dlg-foot">
+      <button class="btn btn-ghost" type="button" data-close-dialog>Schließen</button>
+      <button class="btn btn-primary" type="button" data-nav="calendar" id="dlgCta">Zum Tagesbuch</button>
+    </div>
+  </div>
+</div>
+
+<script src="kairos.js"></script>
+</body>
+</html>

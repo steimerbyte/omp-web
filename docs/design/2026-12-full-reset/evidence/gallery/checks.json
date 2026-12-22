@@ -1,0 +1,1796 @@
+{
+  "$schema": "gallery-check/v1",
+  "tool": {
+    "name": "gallery-check",
+    "version": "1.0.0",
+    "node": "v22.24.0",
+    "playwrightCore": "1.65.1",
+    "browser": "Chromium (Chrome for Testing)",
+    "browserVersion": "157.0.8103.78",
+    "chromePath": "/home/steimerbyte/.omp/puppeteer/chrome/linux-157.0.8103.78/chrome-linux64/chrome",
+    "headless": true
+  },
+  "startedAt": "2026-12-21T23:18:14.250Z",
+  "finishedAt": "2026-12-21T23:18:27.793Z",
+  "subject": {
+    "url": "http://127.0.0.1:46281/index.html",
+    "root": "docs/design/2026-12-full-reset",
+    "offline": true,
+    "viewports": [
+      "1440x900",
+      "1024x768",
+      "390x844"
+    ],
+    "themes": [
+      "dark",
+      "light"
+    ]
+  },
+  "summary": {
+    "passed": true,
+    "checksTotal": 18,
+    "checksPassed": 18,
+    "checksFailed": 0,
+    "scenarios": 6,
+    "externalRequests": 0,
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "failedRequests": 0,
+    "httpErrors": 0,
+    "overflowViolations": 0,
+    "maxOverflowPx": 0,
+    "textNodesChecked": 10656,
+    "contrastMin": 5.42,
+    "contrastMinPair": {
+      "text": "Konzeptstand: 2026-12-21 · Galerie: 2026-12-22",
+      "ratio": 5.42,
+      "required": 4.5,
+      "fontSize": 14.5,
+      "fontWeight": 400,
+      "color": "rgb(101, 90, 76)",
+      "background": "rgb(236, 230, 218)",
+      "tag": "span",
+      "cls": "",
+      "section": "header"
+    },
+    "contrastViolations": 0,
+    "touchTargetsChecked": 650,
+    "touchViolations": 0,
+    "imagesExpected": 212,
+    "imagesLoaded": 212,
+    "linksChecked": 308,
+    "linksBroken": 0,
+    "externalLinks": 0,
+    "reducedMotionMaxMs": 0,
+    "reducedMotionViolations": 0,
+    "screenshots": [
+      {
+        "file": "png/gallery-desktop-dark-1440x900.png",
+        "width": 1440,
+        "height": 900,
+        "bytes": 213231,
+        "viewport": "1440x900",
+        "theme": "dark"
+      },
+      {
+        "file": "png/gallery-mobile-light-390x844.png",
+        "width": 390,
+        "height": 844,
+        "bytes": 81323,
+        "viewport": "390x844",
+        "theme": "light"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "id": "offline",
+      "label": "Offline: 0 externe Requests (Galerie)",
+      "passed": true,
+      "detail": "0 externe Requests blockiert/gezählt; nur 127.0.0.1:46281, data:, blob:, about: erlaubt"
+    },
+    {
+      "id": "console-errors",
+      "label": "Konsole: 0 Errors",
+      "passed": true,
+      "detail": "0 console.error-Einträge"
+    },
+    {
+      "id": "page-errors",
+      "label": "Page: 0 uncaught Errors",
+      "passed": true,
+      "detail": "0 pageerror-Events"
+    },
+    {
+      "id": "requests",
+      "label": "Laden: 0 fehlgeschlagene Requests / HTTP ≥ 400",
+      "passed": true,
+      "detail": "0 requestfailed, 0 HTTP-Fehler"
+    },
+    {
+      "id": "overflow",
+      "label": "Kein horizontaler Overflow (1440×900, 1024×768, 390×844)",
+      "passed": true,
+      "detail": "max. Overflow 0.00 px über 6 Szenarien"
+    },
+    {
+      "id": "images",
+      "label": "Alle 212 Screenshots im DOM und geladen",
+      "passed": true,
+      "detail": "desktop-dark:212/212, desktop-light:212/212, tablet-dark:212/212, tablet-light:212/212, mobile-dark:212/212, mobile-light:212/212"
+    },
+    {
+      "id": "semantics",
+      "label": "Semantik: lang=de, ein h1, 8 Konzept-H2, Skip-Link, Alt-Texte, benannte Controls",
+      "passed": true,
+      "detail": "h1=\"omp-web Komplett-Redesign\", 8 Sektionen, 0 unbeschriftete Controls"
+    },
+    {
+      "id": "contrast",
+      "label": "WCAG AA Textkontrast (≥4,5:1 normal, ≥3:1 groß)",
+      "passed": true,
+      "detail": "10656 Textknoten über 6 Szenarien geprüft, min. 5.42:1, 0 Verstöße"
+    },
+    {
+      "id": "touch",
+      "label": "Touch-Ziele ≥44×44 px bei 390×844",
+      "passed": true,
+      "detail": "650 Controls in 2 mobilen Szenarien geprüft, 0 Verstöße, min. 83.6×44 px"
+    },
+    {
+      "id": "links",
+      "label": "Interne Links/Dateien/Anker gültig, keine externen Links",
+      "passed": true,
+      "detail": "308 eindeutige Referenzen geprüft (DOM href/src inkl. CSS/JS/212 PNGs und Markdown-Links), 0 defekt, 0 extern"
+    },
+    {
+      "id": "theme-toggle",
+      "label": "Galerie-Theme-Umschalter (dark ↔ light, Label, aria-label)",
+      "passed": true,
+      "detail": "{\"initialDark\":true,\"toggledLight\":true,\"labelLight\":\"Galerie-Theme: Hell\",\"toggledBackDark\":true,\"labelDark\":\"Galerie-Theme: Dunkel\",\"ariaLight\":\"Theme der Galerie wechseln (aktuell: Hell)\"}"
+    },
+    {
+      "id": "filter",
+      "label": "Screenshot-Filter Alle/Desktop/Mobil (212/127/85, aria-pressed, Status)",
+      "passed": true,
+      "detail": "{\"initialStatus\":\"212 von 212 Screenshots sichtbar.\",\"initialVisible\":212,\"mobile\":[85,\"85 von 212 Screenshots sichtbar.\"],\"desktop\":[127,\"127 von 212 Screenshots sichtbar.\"],\"all\":[212,\"212 von 212 Screenshots sichtbar.\"]}"
+    },
+    {
+      "id": "lightbox",
+      "label": "Lightbox: öffnen, Bild/Titel/Alt, Esc/Button/Backdrop, Fokusrückgabe, Pfeiltasten, Fokusfalle",
+      "passed": true,
+      "detail": "{\"opened\":true,\"titleMatches\":true,\"srcMatches\":true,\"altMatches\":true,\"captionMatches\":true,\"imgLoaded\":true,\"closeRect\":{\"width\":48,\"height\":48},\"focusOnClose\":true,\"closedByEsc\":true,\"escFocusRestored\":true,\"closedByButton\":true,\"buttonFocusRestored\":true,\"disappearedByBackdrop\":true,\"arrowTitleMatches\":true,\"arrowFocusRestored\":true,\"focusTrapOk\":true}"
+    },
+    {
+      "id": "lightbox-contrast",
+      "label": "Lightbox-Textkontraste (Titel, Beschreibung, Schließen)",
+      "passed": true,
+      "detail": "[{\"id\":\"lightboxTitle\",\"ratio\":15.66,\"required\":4.5,\"fontSize\":16,\"color\":\"rgb(238, 243, 250)\",\"background\":\"rgb(18, 26, 39)\"},{\"id\":\"lightboxCaption\",\"ratio\":9.8,\"required\":4.5,\"fontSize\":14.5,\"color\":\"rgb(183, 195, 214)\",\"background\":\"rgb(18, 26, 39)\"},{\"id\":\"lightboxClose\",\"ratio\":15.66,\"required\":3,\"fontSize\":26,\"color\":\"rgb(238, 243, 250)\",\"background\":\"rgb(18, 26, 39)\"}]"
+    },
+    {
+      "id": "skip-link",
+      "label": "Skip-Link per Tab erreichbar, sichtbar fokussiert, Fokusring",
+      "passed": true,
+      "detail": "{\"focused\":{\"tag\":\"a\",\"cls\":\"skip-link\",\"top\":8,\"left\":8,\"width\":185.3,\"height\":45.6,\"outlineStyle\":\"solid\",\"outlineWidth\":3},\"visibleOnFocus\":true,\"focusRingVisible\":true,\"secondFocus\":{\"tag\":\"button\",\"cls\":\"theme-toggle\",\"text\":\"Galerie-Theme: Dunkel\"}}"
+    },
+    {
+      "id": "mobile-flow",
+      "label": "Mobil (390×844, Light): Theme, Filter Mobil, Lightbox geöffnet/geschlossen, kein Overflow",
+      "passed": true,
+      "detail": "{\"theme\":\"light\",\"themeLabel\":\"Galerie-Theme: Hell\",\"filter\":{\"visible\":85,\"desktopHidden\":true,\"mobileShown\":true,\"status\":\"85 von 212 Screenshots sichtbar.\"},\"trigger\":{\"title\":\"Atelier v2 — Chat / Sitzung (Mobil, Dark)\",\"src\":\"concepts/atelier-v2/png/mobile-chat-dark.png\",\"caption\":\"Chat mit Session · Zustand ?view=chat&theme=dark\"},\"opened\":true,\"title\":\"Atelier v2 — Chat / Sitzung (Mobil, Dark)\",\"titleMatches\":true,\"srcMatches\":true,\"imgLoaded\":true,\"closeRect\":{\"width\":48,\"height\":48},\"closeInViewport\":true,\"overflowPxOpen\":0,\"closedByEsc\":true,\"focusRestored\":true}"
+    },
+    {
+      "id": "reduced-motion",
+      "label": "prefers-reduced-motion: Animationen/Transitions ≤50 ms, scroll-behavior auto",
+      "passed": true,
+      "detail": "{\"motionMax\":0,\"motionViolations\":0,\"results\":[{\"key\":\"desktop-dark\",\"maxMs\":0,\"violations\":[],\"violatingElements\":0,\"scrollBehavior\":\"auto\",\"animations\":0},{\"key\":\"mobile-light\",\"maxMs\":0,\"violations\":[],\"violatingElements\":0,\"scrollBehavior\":\"auto\",\"animations\":0}]}"
+    },
+    {
+      "id": "screenshots",
+      "label": "2 Galerie-Screenshots erzeugt und PNG-Maße geprüft",
+      "passed": true,
+      "detail": "[{\"file\":\"png/gallery-desktop-dark-1440x900.png\",\"width\":1440,\"height\":900,\"bytes\":213231,\"viewport\":\"1440x900\",\"theme\":\"dark\"},{\"file\":\"png/gallery-mobile-light-390x844.png\",\"width\":390,\"height\":844,\"bytes\":81323,\"viewport\":\"390x844\",\"theme\":\"light\"}]"
+    }
+  ],
+  "scenarios": [
+    {
+      "label": "desktop-dark",
+      "viewport": "1440x900",
+      "theme": "dark",
+      "themeApplied": "dark",
+      "overflowPx": 0,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "imagesTotal": 212,
+      "imagesLoaded": 212,
+      "imagesBroken": [],
+      "contrastChecked": 1776,
+      "contrastMin": 6.72,
+      "contrastMinPair": {
+        "text": "1440×900, 1024×768, 390×844, dark/light, Overlays",
+        "ratio": 6.72,
+        "required": 4.5,
+        "fontSize": 13,
+        "fontWeight": 400,
+        "color": "rgb(156, 170, 194)",
+        "background": "rgb(25, 35, 52)",
+        "tag": "span",
+        "cls": "metric-note",
+        "section": "konzept-atelier-v2"
+      },
+      "contrastViolations": 0,
+      "contrastViolationSamples": [],
+      "touchChecked": 0,
+      "touchViolations": 0,
+      "touchViolationSamples": [],
+      "touchMinWidth": null,
+      "touchMinHeight": null,
+      "unnamedControls": 0,
+      "imgsWithoutAlt": 0,
+      "semantic": {
+        "lang": "de",
+        "title": "omp-web Komplett-Redesign — Item #114 · Root-Galerie",
+        "h1Count": 1,
+        "h1Text": "omp-web Komplett-Redesign",
+        "conceptSections": 8,
+        "conceptHeadings": 8,
+        "skipLink": true
+      }
+    },
+    {
+      "label": "desktop-light",
+      "viewport": "1440x900",
+      "theme": "light",
+      "themeApplied": "light",
+      "overflowPx": 0,
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "imagesTotal": 212,
+      "imagesLoaded": 212,
+      "imagesBroken": [],
+      "contrastChecked": 1776,
+      "contrastMin": 5.42,
+      "contrastMinPair": {
+        "text": "Konzeptstand: 2026-12-21 · Galerie: 2026-12-22",
+        "ratio": 5.42,
+        "required": 4.5,
+        "fontSize": 14.5,
+        "fontWeight": 400,
+        "color": "rgb(101, 90, 76)",
+        "background": "rgb(236, 230, 218)",
+        "tag": "span",
+        "cls": "",
+        "section": "header"
+      },
+      "contrastViolations": 0,
+      "contrastViolationSamples": [],
+      "touchChecked": 0,
+      "touchViolations": 0,
+      "touchViolationSamples": [],
+      "touchMinWidth": null,
+      "touchMinHeight": null,
+      "unnamedControls": 0,
+      "imgsWithoutAlt": 0,
+      "semantic": {
+        "lang": "de",
+        "title": "omp-web Komplett-Redesign — Item #114 · Root-Galerie",
+        "h1Count": 1,
+        "h1Text": "omp-web Komplett-Redesign",
+        "conceptSections": 8,
+        "conceptHeadings": 8,
+        "skipLink": true
+      }
+    },
+    {
+      "label": "tablet-dark",
+      "viewport": "1024x768",
+      "theme": "dark",
+      "themeApplied": "dark",
+      "overflowPx": 0,
+      "scrollWidth": 1024,
+      "innerWidth": 1024,
+      "imagesTotal": 212,
+      "imagesLoaded": 212,
+      "imagesBroken": [],
+      "contrastChecked": 1776,
+      "contrastMin": 6.72,
+      "contrastMinPair": {
+        "text": "1440×900, 1024×768, 390×844, dark/light, Overlays",
+        "ratio": 6.72,
+        "required": 4.5,
+        "fontSize": 13,
+        "fontWeight": 400,
+        "color": "rgb(156, 170, 194)",
+        "background": "rgb(25, 35, 52)",
+        "tag": "span",
+        "cls": "metric-note",
+        "section": "konzept-atelier-v2"
+      },
+      "contrastViolations": 0,
+      "contrastViolationSamples": [],
+      "touchChecked": 0,
+      "touchViolations": 0,
+      "touchViolationSamples": [],
+      "touchMinWidth": null,
+      "touchMinHeight": null,
+      "unnamedControls": 0,
+      "imgsWithoutAlt": 0,
+      "semantic": {
+        "lang": "de",
+        "title": "omp-web Komplett-Redesign — Item #114 · Root-Galerie",
+        "h1Count": 1,
+        "h1Text": "omp-web Komplett-Redesign",
+        "conceptSections": 8,
+        "conceptHeadings": 8,
+        "skipLink": true
+      }
+    },
+    {
+      "label": "tablet-light",
+      "viewport": "1024x768",
+      "theme": "light",
+      "themeApplied": "light",
+      "overflowPx": 0,
+      "scrollWidth": 1024,
+      "innerWidth": 1024,
+      "imagesTotal": 212,
+      "imagesLoaded": 212,
+      "imagesBroken": [],
+      "contrastChecked": 1776,
+      "contrastMin": 5.42,
+      "contrastMinPair": {
+        "text": "Konzeptstand: 2026-12-21 · Galerie: 2026-12-22",
+        "ratio": 5.42,
+        "required": 4.5,
+        "fontSize": 14.5,
+        "fontWeight": 400,
+        "color": "rgb(101, 90, 76)",
+        "background": "rgb(236, 230, 218)",
+        "tag": "span",
+        "cls": "",
+        "section": "header"
+      },
+      "contrastViolations": 0,
+      "contrastViolationSamples": [],
+      "touchChecked": 0,
+      "touchViolations": 0,
+      "touchViolationSamples": [],
+      "touchMinWidth": null,
+      "touchMinHeight": null,
+      "unnamedControls": 0,
+      "imgsWithoutAlt": 0,
+      "semantic": {
+        "lang": "de",
+        "title": "omp-web Komplett-Redesign — Item #114 · Root-Galerie",
+        "h1Count": 1,
+        "h1Text": "omp-web Komplett-Redesign",
+        "conceptSections": 8,
+        "conceptHeadings": 8,
+        "skipLink": true
+      }
+    },
+    {
+      "label": "mobile-dark",
+      "viewport": "390x844",
+      "theme": "dark",
+      "themeApplied": "dark",
+      "overflowPx": 0,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "imagesTotal": 212,
+      "imagesLoaded": 212,
+      "imagesBroken": [],
+      "contrastChecked": 1776,
+      "contrastMin": 6.72,
+      "contrastMinPair": {
+        "text": "1440×900, 1024×768, 390×844, dark/light, Overlays",
+        "ratio": 6.72,
+        "required": 4.5,
+        "fontSize": 13,
+        "fontWeight": 400,
+        "color": "rgb(156, 170, 194)",
+        "background": "rgb(25, 35, 52)",
+        "tag": "span",
+        "cls": "metric-note",
+        "section": "konzept-atelier-v2"
+      },
+      "contrastViolations": 0,
+      "contrastViolationSamples": [],
+      "touchChecked": 325,
+      "touchViolations": 0,
+      "touchViolationSamples": [],
+      "touchMinWidth": 83.6,
+      "touchMinHeight": 44,
+      "unnamedControls": 0,
+      "imgsWithoutAlt": 0,
+      "semantic": {
+        "lang": "de",
+        "title": "omp-web Komplett-Redesign — Item #114 · Root-Galerie",
+        "h1Count": 1,
+        "h1Text": "omp-web Komplett-Redesign",
+        "conceptSections": 8,
+        "conceptHeadings": 8,
+        "skipLink": true
+      }
+    },
+    {
+      "label": "mobile-light",
+      "viewport": "390x844",
+      "theme": "light",
+      "themeApplied": "light",
+      "overflowPx": 0,
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "imagesTotal": 212,
+      "imagesLoaded": 212,
+      "imagesBroken": [],
+      "contrastChecked": 1776,
+      "contrastMin": 5.42,
+      "contrastMinPair": {
+        "text": "Konzeptstand: 2026-12-21 · Galerie: 2026-12-22",
+        "ratio": 5.42,
+        "required": 4.5,
+        "fontSize": 14.5,
+        "fontWeight": 400,
+        "color": "rgb(101, 90, 76)",
+        "background": "rgb(236, 230, 218)",
+        "tag": "span",
+        "cls": "",
+        "section": "header"
+      },
+      "contrastViolations": 0,
+      "contrastViolationSamples": [],
+      "touchChecked": 325,
+      "touchViolations": 0,
+      "touchViolationSamples": [],
+      "touchMinWidth": 83.6,
+      "touchMinHeight": 44,
+      "unnamedControls": 0,
+      "imgsWithoutAlt": 0,
+      "semantic": {
+        "lang": "de",
+        "title": "omp-web Komplett-Redesign — Item #114 · Root-Galerie",
+        "h1Count": 1,
+        "h1Text": "omp-web Komplett-Redesign",
+        "conceptSections": 8,
+        "conceptHeadings": 8,
+        "skipLink": true
+      }
+    }
+  ],
+  "manifestExpectations": {
+    "atelier-v2": {
+      "count": 79,
+      "files": [
+        "concepts/atelier-v2/png/desktop-chat-dark.png",
+        "concepts/atelier-v2/png/desktop-chat-light.png",
+        "concepts/atelier-v2/png/desktop-chat-empty-dark.png",
+        "concepts/atelier-v2/png/desktop-chat-empty-light.png",
+        "concepts/atelier-v2/png/desktop-explorer-open-dark.png",
+        "concepts/atelier-v2/png/desktop-explorer-open-light.png",
+        "concepts/atelier-v2/png/desktop-calendar-month-dark.png",
+        "concepts/atelier-v2/png/desktop-calendar-month-light.png",
+        "concepts/atelier-v2/png/desktop-calendar-week-dark.png",
+        "concepts/atelier-v2/png/desktop-calendar-week-light.png",
+        "concepts/atelier-v2/png/desktop-calendar-day-dark.png",
+        "concepts/atelier-v2/png/desktop-calendar-day-sheet-light.png",
+        "concepts/atelier-v2/png/desktop-calendar-day-sheet-dark.png",
+        "concepts/atelier-v2/png/desktop-calendar-event-dialog-light.png",
+        "concepts/atelier-v2/png/desktop-calendar-event-dialog-dark.png",
+        "concepts/atelier-v2/png/desktop-scheduled-dark.png",
+        "concepts/atelier-v2/png/desktop-scheduled-light.png",
+        "concepts/atelier-v2/png/desktop-task-dialog-dark.png",
+        "concepts/atelier-v2/png/desktop-projects-dark.png",
+        "concepts/atelier-v2/png/desktop-projects-light.png",
+        "concepts/atelier-v2/png/desktop-skills-dark.png",
+        "concepts/atelier-v2/png/desktop-skills-light.png",
+        "concepts/atelier-v2/png/desktop-newsletter-dark.png",
+        "concepts/atelier-v2/png/desktop-newsletter-light.png",
+        "concepts/atelier-v2/png/desktop-stats-dark.png",
+        "concepts/atelier-v2/png/desktop-stats-light.png",
+        "concepts/atelier-v2/png/desktop-settings-models-dark.png",
+        "concepts/atelier-v2/png/desktop-settings-models-light.png",
+        "concepts/atelier-v2/png/desktop-settings-themes-dark.png",
+        "concepts/atelier-v2/png/desktop-settings-themes-light.png",
+        "concepts/atelier-v2/png/desktop-login-dark.png",
+        "concepts/atelier-v2/png/desktop-login-light.png",
+        "concepts/atelier-v2/png/desktop-recover-dark.png",
+        "concepts/atelier-v2/png/desktop-recover-light.png",
+        "concepts/atelier-v2/png/desktop-image-lightbox-dark.png",
+        "concepts/atelier-v2/png/desktop-search-dark.png",
+        "concepts/atelier-v2/png/desktop-stats-popover-dark.png",
+        "concepts/atelier-v2/png/desktop-sidebar-collapsed-dark.png",
+        "concepts/atelier-v2/png/desktop-files-tab-edit-light.png",
+        "concepts/atelier-v2/png/desktop-1024-chat-dark.png",
+        "concepts/atelier-v2/png/desktop-1024-chat-light.png",
+        "concepts/atelier-v2/png/desktop-1024-calendar-dark.png",
+        "concepts/atelier-v2/png/desktop-1024-explorer-open-dark.png",
+        "concepts/atelier-v2/png/desktop-1024-settings-dark.png",
+        "concepts/atelier-v2/png/mobile-chat-dark.png",
+        "concepts/atelier-v2/png/mobile-chat-light.png",
+        "concepts/atelier-v2/png/mobile-chat-empty-dark.png",
+        "concepts/atelier-v2/png/mobile-chat-empty-light.png",
+        "concepts/atelier-v2/png/mobile-explorer-dark.png",
+        "concepts/atelier-v2/png/mobile-calendar-month-dark.png",
+        "concepts/atelier-v2/png/mobile-calendar-month-light.png",
+        "concepts/atelier-v2/png/mobile-calendar-week-dark.png",
+        "concepts/atelier-v2/png/mobile-calendar-day-dark.png",
+        "concepts/atelier-v2/png/mobile-day-sheet-dark.png",
+        "concepts/atelier-v2/png/mobile-day-sheet-light.png",
+        "concepts/atelier-v2/png/mobile-event-dialog-dark.png",
+        "concepts/atelier-v2/png/mobile-event-dialog-light.png",
+        "concepts/atelier-v2/png/mobile-nav-grid-dark.png",
+        "concepts/atelier-v2/png/mobile-nav-grid-light.png",
+        "concepts/atelier-v2/png/mobile-sidebar-drawer-dark.png",
+        "concepts/atelier-v2/png/mobile-sidebar-drawer-light.png",
+        "concepts/atelier-v2/png/mobile-sidebar-drawer-files-dark.png",
+        "concepts/atelier-v2/png/mobile-scheduled-dark.png",
+        "concepts/atelier-v2/png/mobile-scheduled-light.png",
+        "concepts/atelier-v2/png/mobile-task-dialog-dark.png",
+        "concepts/atelier-v2/png/mobile-settings-models-dark.png",
+        "concepts/atelier-v2/png/mobile-settings-models-light.png",
+        "concepts/atelier-v2/png/mobile-settings-themes-dark.png",
+        "concepts/atelier-v2/png/mobile-settings-themes-light.png",
+        "concepts/atelier-v2/png/mobile-login-dark.png",
+        "concepts/atelier-v2/png/mobile-login-light.png",
+        "concepts/atelier-v2/png/mobile-recover-dark.png",
+        "concepts/atelier-v2/png/mobile-projects-light.png",
+        "concepts/atelier-v2/png/mobile-skills-dark.png",
+        "concepts/atelier-v2/png/mobile-newsletter-light.png",
+        "concepts/atelier-v2/png/mobile-stats-light.png",
+        "concepts/atelier-v2/png/mobile-image-lightbox-dark.png",
+        "concepts/atelier-v2/png/mobile-search-dark.png",
+        "concepts/atelier-v2/png/mobile-model-popover-dark.png"
+      ],
+      "sizes": {
+        "concepts/atelier-v2/png/desktop-chat-dark.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/atelier-v2/png/desktop-chat-light.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/atelier-v2/png/desktop-chat-empty-dark.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/atelier-v2/png/desktop-chat-empty-light.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/atelier-v2/png/desktop-explorer-open-dark.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/atelier-v2/png/desktop-explorer-open-light.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/atelier-v2/png/desktop-calendar-month-dark.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/atelier-v2/png/desktop-calendar-month-light.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/atelier-v2/png/desktop-calendar-week-dark.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/atelier-v2/png/desktop-calendar-week-light.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/atelier-v2/png/desktop-calendar-day-dark.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/atelier-v2/png/desktop-calendar-day-sheet-light.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/atelier-v2/png/desktop-calendar-day-sheet-dark.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/atelier-v2/png/desktop-calendar-event-dialog-light.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/atelier-v2/png/desktop-calendar-event-dialog-dark.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/atelier-v2/png/desktop-scheduled-dark.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/atelier-v2/png/desktop-scheduled-light.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/atelier-v2/png/desktop-task-dialog-dark.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/atelier-v2/png/desktop-projects-dark.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/atelier-v2/png/desktop-projects-light.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/atelier-v2/png/desktop-skills-dark.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/atelier-v2/png/desktop-skills-light.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/atelier-v2/png/desktop-newsletter-dark.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/atelier-v2/png/desktop-newsletter-light.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/atelier-v2/png/desktop-stats-dark.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/atelier-v2/png/desktop-stats-light.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/atelier-v2/png/desktop-settings-models-dark.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/atelier-v2/png/desktop-settings-models-light.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/atelier-v2/png/desktop-settings-themes-dark.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/atelier-v2/png/desktop-settings-themes-light.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/atelier-v2/png/desktop-login-dark.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/atelier-v2/png/desktop-login-light.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/atelier-v2/png/desktop-recover-dark.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/atelier-v2/png/desktop-recover-light.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/atelier-v2/png/desktop-image-lightbox-dark.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/atelier-v2/png/desktop-search-dark.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/atelier-v2/png/desktop-stats-popover-dark.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/atelier-v2/png/desktop-sidebar-collapsed-dark.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/atelier-v2/png/desktop-files-tab-edit-light.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/atelier-v2/png/desktop-1024-chat-dark.png": {
+          "width": 1024,
+          "height": 768
+        },
+        "concepts/atelier-v2/png/desktop-1024-chat-light.png": {
+          "width": 1024,
+          "height": 768
+        },
+        "concepts/atelier-v2/png/desktop-1024-calendar-dark.png": {
+          "width": 1024,
+          "height": 768
+        },
+        "concepts/atelier-v2/png/desktop-1024-explorer-open-dark.png": {
+          "width": 1024,
+          "height": 768
+        },
+        "concepts/atelier-v2/png/desktop-1024-settings-dark.png": {
+          "width": 1024,
+          "height": 768
+        },
+        "concepts/atelier-v2/png/mobile-chat-dark.png": {
+          "width": 390,
+          "height": 844
+        },
+        "concepts/atelier-v2/png/mobile-chat-light.png": {
+          "width": 390,
+          "height": 844
+        },
+        "concepts/atelier-v2/png/mobile-chat-empty-dark.png": {
+          "width": 390,
+          "height": 844
+        },
+        "concepts/atelier-v2/png/mobile-chat-empty-light.png": {
+          "width": 390,
+          "height": 844
+        },
+        "concepts/atelier-v2/png/mobile-explorer-dark.png": {
+          "width": 390,
+          "height": 844
+        },
+        "concepts/atelier-v2/png/mobile-calendar-month-dark.png": {
+          "width": 390,
+          "height": 844
+        },
+        "concepts/atelier-v2/png/mobile-calendar-month-light.png": {
+          "width": 390,
+          "height": 844
+        },
+        "concepts/atelier-v2/png/mobile-calendar-week-dark.png": {
+          "width": 390,
+          "height": 844
+        },
+        "concepts/atelier-v2/png/mobile-calendar-day-dark.png": {
+          "width": 390,
+          "height": 844
+        },
+        "concepts/atelier-v2/png/mobile-day-sheet-dark.png": {
+          "width": 390,
+          "height": 844
+        },
+        "concepts/atelier-v2/png/mobile-day-sheet-light.png": {
+          "width": 390,
+          "height": 844
+        },
+        "concepts/atelier-v2/png/mobile-event-dialog-dark.png": {
+          "width": 390,
+          "height": 844
+        },
+        "concepts/atelier-v2/png/mobile-event-dialog-light.png": {
+          "width": 390,
+          "height": 844
+        },
+        "concepts/atelier-v2/png/mobile-nav-grid-dark.png": {
+          "width": 390,
+          "height": 844
+        },
+        "concepts/atelier-v2/png/mobile-nav-grid-light.png": {
+          "width": 390,
+          "height": 844
+        },
+        "concepts/atelier-v2/png/mobile-sidebar-drawer-dark.png": {
+          "width": 390,
+          "height": 844
+        },
+        "concepts/atelier-v2/png/mobile-sidebar-drawer-light.png": {
+          "width": 390,
+          "height": 844
+        },
+        "concepts/atelier-v2/png/mobile-sidebar-drawer-files-dark.png": {
+          "width": 390,
+          "height": 844
+        },
+        "concepts/atelier-v2/png/mobile-scheduled-dark.png": {
+          "width": 390,
+          "height": 844
+        },
+        "concepts/atelier-v2/png/mobile-scheduled-light.png": {
+          "width": 390,
+          "height": 844
+        },
+        "concepts/atelier-v2/png/mobile-task-dialog-dark.png": {
+          "width": 390,
+          "height": 844
+        },
+        "concepts/atelier-v2/png/mobile-settings-models-dark.png": {
+          "width": 390,
+          "height": 844
+        },
+        "concepts/atelier-v2/png/mobile-settings-models-light.png": {
+          "width": 390,
+          "height": 844
+        },
+        "concepts/atelier-v2/png/mobile-settings-themes-dark.png": {
+          "width": 390,
+          "height": 844
+        },
+        "concepts/atelier-v2/png/mobile-settings-themes-light.png": {
+          "width": 390,
+          "height": 844
+        },
+        "concepts/atelier-v2/png/mobile-login-dark.png": {
+          "width": 390,
+          "height": 844
+        },
+        "concepts/atelier-v2/png/mobile-login-light.png": {
+          "width": 390,
+          "height": 844
+        },
+        "concepts/atelier-v2/png/mobile-recover-dark.png": {
+          "width": 390,
+          "height": 844
+        },
+        "concepts/atelier-v2/png/mobile-projects-light.png": {
+          "width": 390,
+          "height": 844
+        },
+        "concepts/atelier-v2/png/mobile-skills-dark.png": {
+          "width": 390,
+          "height": 844
+        },
+        "concepts/atelier-v2/png/mobile-newsletter-light.png": {
+          "width": 390,
+          "height": 844
+        },
+        "concepts/atelier-v2/png/mobile-stats-light.png": {
+          "width": 390,
+          "height": 844
+        },
+        "concepts/atelier-v2/png/mobile-image-lightbox-dark.png": {
+          "width": 390,
+          "height": 844
+        },
+        "concepts/atelier-v2/png/mobile-search-dark.png": {
+          "width": 390,
+          "height": 844
+        },
+        "concepts/atelier-v2/png/mobile-model-popover-dark.png": {
+          "width": 390,
+          "height": 844
+        }
+      }
+    },
+    "atelier-original-mosaik": {
+      "count": 41,
+      "files": [
+        "concepts/atelier-original-mosaik/png/desktop-chat-dark.png",
+        "concepts/atelier-original-mosaik/png/desktop-chat-light.png",
+        "concepts/atelier-original-mosaik/png/desktop-chat-empty-dark.png",
+        "concepts/atelier-original-mosaik/png/desktop-explorer-dark.png",
+        "concepts/atelier-original-mosaik/png/desktop-calendar-month-dark.png",
+        "concepts/atelier-original-mosaik/png/desktop-calendar-month-light.png",
+        "concepts/atelier-original-mosaik/png/desktop-calendar-week-dark.png",
+        "concepts/atelier-original-mosaik/png/desktop-calendar-day-dark.png",
+        "concepts/atelier-original-mosaik/png/desktop-day-sheet-dark.png",
+        "concepts/atelier-original-mosaik/png/desktop-day-sheet-light.png",
+        "concepts/atelier-original-mosaik/png/desktop-event-dialog-dark.png",
+        "concepts/atelier-original-mosaik/png/desktop-projects-dark.png",
+        "concepts/atelier-original-mosaik/png/desktop-projects-light.png",
+        "concepts/atelier-original-mosaik/png/desktop-stats-dark.png",
+        "concepts/atelier-original-mosaik/png/desktop-stats-light.png",
+        "concepts/atelier-original-mosaik/png/desktop-scheduled-dark.png",
+        "concepts/atelier-original-mosaik/png/desktop-scheduled-light.png",
+        "concepts/atelier-original-mosaik/png/desktop-skills-dark.png",
+        "concepts/atelier-original-mosaik/png/desktop-newsletter-dark.png",
+        "concepts/atelier-original-mosaik/png/desktop-settings-models-dark.png",
+        "concepts/atelier-original-mosaik/png/desktop-settings-themes-light.png",
+        "concepts/atelier-original-mosaik/png/desktop-login-dark.png",
+        "concepts/atelier-original-mosaik/png/desktop-login-light.png",
+        "concepts/atelier-original-mosaik/png/desktop-recover-dark.png",
+        "concepts/atelier-original-mosaik/png/desktop-lightbox-dark.png",
+        "concepts/atelier-original-mosaik/png/mobile-chat-dark.png",
+        "concepts/atelier-original-mosaik/png/mobile-chat-light.png",
+        "concepts/atelier-original-mosaik/png/mobile-chat-empty-dark.png",
+        "concepts/atelier-original-mosaik/png/mobile-calendar-dark.png",
+        "concepts/atelier-original-mosaik/png/mobile-day-sheet-dark.png",
+        "concepts/atelier-original-mosaik/png/mobile-projects-dark.png",
+        "concepts/atelier-original-mosaik/png/mobile-projects-light.png",
+        "concepts/atelier-original-mosaik/png/mobile-stats-dark.png",
+        "concepts/atelier-original-mosaik/png/mobile-stats-light.png",
+        "concepts/atelier-original-mosaik/png/mobile-scheduled-dark.png",
+        "concepts/atelier-original-mosaik/png/mobile-scheduled-light.png",
+        "concepts/atelier-original-mosaik/png/mobile-nav-dark.png",
+        "concepts/atelier-original-mosaik/png/mobile-drawer-dark.png",
+        "concepts/atelier-original-mosaik/png/mobile-settings-dark.png",
+        "concepts/atelier-original-mosaik/png/mobile-login-dark.png",
+        "concepts/atelier-original-mosaik/png/mobile-login-light.png"
+      ],
+      "sizes": {
+        "concepts/atelier-original-mosaik/png/desktop-chat-dark.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/atelier-original-mosaik/png/desktop-chat-light.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/atelier-original-mosaik/png/desktop-chat-empty-dark.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/atelier-original-mosaik/png/desktop-explorer-dark.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/atelier-original-mosaik/png/desktop-calendar-month-dark.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/atelier-original-mosaik/png/desktop-calendar-month-light.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/atelier-original-mosaik/png/desktop-calendar-week-dark.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/atelier-original-mosaik/png/desktop-calendar-day-dark.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/atelier-original-mosaik/png/desktop-day-sheet-dark.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/atelier-original-mosaik/png/desktop-day-sheet-light.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/atelier-original-mosaik/png/desktop-event-dialog-dark.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/atelier-original-mosaik/png/desktop-projects-dark.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/atelier-original-mosaik/png/desktop-projects-light.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/atelier-original-mosaik/png/desktop-stats-dark.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/atelier-original-mosaik/png/desktop-stats-light.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/atelier-original-mosaik/png/desktop-scheduled-dark.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/atelier-original-mosaik/png/desktop-scheduled-light.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/atelier-original-mosaik/png/desktop-skills-dark.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/atelier-original-mosaik/png/desktop-newsletter-dark.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/atelier-original-mosaik/png/desktop-settings-models-dark.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/atelier-original-mosaik/png/desktop-settings-themes-light.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/atelier-original-mosaik/png/desktop-login-dark.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/atelier-original-mosaik/png/desktop-login-light.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/atelier-original-mosaik/png/desktop-recover-dark.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/atelier-original-mosaik/png/desktop-lightbox-dark.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/atelier-original-mosaik/png/mobile-chat-dark.png": {
+          "width": 390,
+          "height": 844
+        },
+        "concepts/atelier-original-mosaik/png/mobile-chat-light.png": {
+          "width": 390,
+          "height": 844
+        },
+        "concepts/atelier-original-mosaik/png/mobile-chat-empty-dark.png": {
+          "width": 390,
+          "height": 844
+        },
+        "concepts/atelier-original-mosaik/png/mobile-calendar-dark.png": {
+          "width": 390,
+          "height": 844
+        },
+        "concepts/atelier-original-mosaik/png/mobile-day-sheet-dark.png": {
+          "width": 390,
+          "height": 844
+        },
+        "concepts/atelier-original-mosaik/png/mobile-projects-dark.png": {
+          "width": 390,
+          "height": 844
+        },
+        "concepts/atelier-original-mosaik/png/mobile-projects-light.png": {
+          "width": 390,
+          "height": 844
+        },
+        "concepts/atelier-original-mosaik/png/mobile-stats-dark.png": {
+          "width": 390,
+          "height": 844
+        },
+        "concepts/atelier-original-mosaik/png/mobile-stats-light.png": {
+          "width": 390,
+          "height": 844
+        },
+        "concepts/atelier-original-mosaik/png/mobile-scheduled-dark.png": {
+          "width": 390,
+          "height": 844
+        },
+        "concepts/atelier-original-mosaik/png/mobile-scheduled-light.png": {
+          "width": 390,
+          "height": 844
+        },
+        "concepts/atelier-original-mosaik/png/mobile-nav-dark.png": {
+          "width": 390,
+          "height": 844
+        },
+        "concepts/atelier-original-mosaik/png/mobile-drawer-dark.png": {
+          "width": 390,
+          "height": 844
+        },
+        "concepts/atelier-original-mosaik/png/mobile-settings-dark.png": {
+          "width": 390,
+          "height": 844
+        },
+        "concepts/atelier-original-mosaik/png/mobile-login-dark.png": {
+          "width": 390,
+          "height": 844
+        },
+        "concepts/atelier-original-mosaik/png/mobile-login-light.png": {
+          "width": 390,
+          "height": 844
+        }
+      }
+    },
+    "kommandobruecke": {
+      "count": 18,
+      "files": [
+        "concepts/kommandobruecke/png/desktop-chat-dark.png",
+        "concepts/kommandobruecke/png/desktop-chat-light.png",
+        "concepts/kommandobruecke/png/desktop-nav-dark.png",
+        "concepts/kommandobruecke/png/desktop-nav-light.png",
+        "concepts/kommandobruecke/png/desktop-calendar-dark.png",
+        "concepts/kommandobruecke/png/desktop-calendar-light.png",
+        "concepts/kommandobruecke/png/desktop-settings-dark.png",
+        "concepts/kommandobruecke/png/desktop-settings-light.png",
+        "concepts/kommandobruecke/png/desktop-login-dark.png",
+        "concepts/kommandobruecke/png/desktop-login-light.png",
+        "concepts/kommandobruecke/png/mobile-chat-dark.png",
+        "concepts/kommandobruecke/png/mobile-chat-light.png",
+        "concepts/kommandobruecke/png/mobile-calendar-dark.png",
+        "concepts/kommandobruecke/png/mobile-calendar-light.png",
+        "concepts/kommandobruecke/png/mobile-palette-dark.png",
+        "concepts/kommandobruecke/png/mobile-palette-light.png",
+        "concepts/kommandobruecke/png/mobile-settings-dark.png",
+        "concepts/kommandobruecke/png/mobile-settings-light.png"
+      ],
+      "sizes": {
+        "concepts/kommandobruecke/png/desktop-chat-dark.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/kommandobruecke/png/desktop-chat-light.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/kommandobruecke/png/desktop-nav-dark.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/kommandobruecke/png/desktop-nav-light.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/kommandobruecke/png/desktop-calendar-dark.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/kommandobruecke/png/desktop-calendar-light.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/kommandobruecke/png/desktop-settings-dark.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/kommandobruecke/png/desktop-settings-light.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/kommandobruecke/png/desktop-login-dark.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/kommandobruecke/png/desktop-login-light.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/kommandobruecke/png/mobile-chat-dark.png": {
+          "width": 390,
+          "height": 844
+        },
+        "concepts/kommandobruecke/png/mobile-chat-light.png": {
+          "width": 390,
+          "height": 844
+        },
+        "concepts/kommandobruecke/png/mobile-calendar-dark.png": {
+          "width": 390,
+          "height": 844
+        },
+        "concepts/kommandobruecke/png/mobile-calendar-light.png": {
+          "width": 390,
+          "height": 844
+        },
+        "concepts/kommandobruecke/png/mobile-palette-dark.png": {
+          "width": 390,
+          "height": 844
+        },
+        "concepts/kommandobruecke/png/mobile-palette-light.png": {
+          "width": 390,
+          "height": 844
+        },
+        "concepts/kommandobruecke/png/mobile-settings-dark.png": {
+          "width": 390,
+          "height": 844
+        },
+        "concepts/kommandobruecke/png/mobile-settings-light.png": {
+          "width": 390,
+          "height": 844
+        }
+      }
+    },
+    "atelier": {
+      "count": 12,
+      "files": [
+        "concepts/atelier/png/desktop-chat-dark.png",
+        "concepts/atelier/png/desktop-chat-light.png",
+        "concepts/atelier/png/desktop-nav-dark.png",
+        "concepts/atelier/png/desktop-nav-light.png",
+        "concepts/atelier/png/desktop-calendar-dark.png",
+        "concepts/atelier/png/desktop-calendar-light.png",
+        "concepts/atelier/png/desktop-settings-dark.png",
+        "concepts/atelier/png/desktop-settings-light.png",
+        "concepts/atelier/png/mobile-chat-dark.png",
+        "concepts/atelier/png/mobile-chat-light.png",
+        "concepts/atelier/png/mobile-calendar-dark.png",
+        "concepts/atelier/png/mobile-calendar-light.png"
+      ],
+      "sizes": {
+        "concepts/atelier/png/desktop-chat-dark.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/atelier/png/desktop-chat-light.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/atelier/png/desktop-nav-dark.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/atelier/png/desktop-nav-light.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/atelier/png/desktop-calendar-dark.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/atelier/png/desktop-calendar-light.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/atelier/png/desktop-settings-dark.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/atelier/png/desktop-settings-light.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/atelier/png/mobile-chat-dark.png": {
+          "width": 390,
+          "height": 844
+        },
+        "concepts/atelier/png/mobile-chat-light.png": {
+          "width": 390,
+          "height": 844
+        },
+        "concepts/atelier/png/mobile-calendar-dark.png": {
+          "width": 390,
+          "height": 844
+        },
+        "concepts/atelier/png/mobile-calendar-light.png": {
+          "width": 390,
+          "height": 844
+        }
+      }
+    },
+    "broadsheet": {
+      "count": 14,
+      "files": [
+        "concepts/broadsheet/png/desktop-chat-dark.png",
+        "concepts/broadsheet/png/desktop-chat-light.png",
+        "concepts/broadsheet/png/desktop-nav-dark.png",
+        "concepts/broadsheet/png/desktop-nav-light.png",
+        "concepts/broadsheet/png/desktop-calendar-dark.png",
+        "concepts/broadsheet/png/desktop-calendar-light.png",
+        "concepts/broadsheet/png/desktop-settings-dark.png",
+        "concepts/broadsheet/png/desktop-settings-light.png",
+        "concepts/broadsheet/png/desktop-login-dark.png",
+        "concepts/broadsheet/png/desktop-login-light.png",
+        "concepts/broadsheet/png/mobile-chat-dark.png",
+        "concepts/broadsheet/png/mobile-chat-light.png",
+        "concepts/broadsheet/png/mobile-calendar-dark.png",
+        "concepts/broadsheet/png/mobile-calendar-light.png"
+      ],
+      "sizes": {
+        "concepts/broadsheet/png/desktop-chat-dark.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/broadsheet/png/desktop-chat-light.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/broadsheet/png/desktop-nav-dark.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/broadsheet/png/desktop-nav-light.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/broadsheet/png/desktop-calendar-dark.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/broadsheet/png/desktop-calendar-light.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/broadsheet/png/desktop-settings-dark.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/broadsheet/png/desktop-settings-light.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/broadsheet/png/desktop-login-dark.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/broadsheet/png/desktop-login-light.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/broadsheet/png/mobile-chat-dark.png": {
+          "width": 390,
+          "height": 844
+        },
+        "concepts/broadsheet/png/mobile-chat-light.png": {
+          "width": 390,
+          "height": 844
+        },
+        "concepts/broadsheet/png/mobile-calendar-dark.png": {
+          "width": 390,
+          "height": 844
+        },
+        "concepts/broadsheet/png/mobile-calendar-light.png": {
+          "width": 390,
+          "height": 844
+        }
+      }
+    },
+    "studio-noir": {
+      "count": 14,
+      "files": [
+        "concepts/studio-noir/png/desktop-chat-dark.png",
+        "concepts/studio-noir/png/desktop-chat-light.png",
+        "concepts/studio-noir/png/desktop-nav-dark.png",
+        "concepts/studio-noir/png/desktop-nav-light.png",
+        "concepts/studio-noir/png/desktop-calendar-dark.png",
+        "concepts/studio-noir/png/desktop-calendar-light.png",
+        "concepts/studio-noir/png/desktop-settings-dark.png",
+        "concepts/studio-noir/png/desktop-settings-light.png",
+        "concepts/studio-noir/png/desktop-login-dark.png",
+        "concepts/studio-noir/png/desktop-login-light.png",
+        "concepts/studio-noir/png/mobile-chat-dark.png",
+        "concepts/studio-noir/png/mobile-chat-light.png",
+        "concepts/studio-noir/png/mobile-calendar-dark.png",
+        "concepts/studio-noir/png/mobile-calendar-light.png"
+      ],
+      "sizes": {
+        "concepts/studio-noir/png/desktop-chat-dark.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/studio-noir/png/desktop-chat-light.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/studio-noir/png/desktop-nav-dark.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/studio-noir/png/desktop-nav-light.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/studio-noir/png/desktop-calendar-dark.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/studio-noir/png/desktop-calendar-light.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/studio-noir/png/desktop-settings-dark.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/studio-noir/png/desktop-settings-light.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/studio-noir/png/desktop-login-dark.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/studio-noir/png/desktop-login-light.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/studio-noir/png/mobile-chat-dark.png": {
+          "width": 390,
+          "height": 844
+        },
+        "concepts/studio-noir/png/mobile-chat-light.png": {
+          "width": 390,
+          "height": 844
+        },
+        "concepts/studio-noir/png/mobile-calendar-dark.png": {
+          "width": 390,
+          "height": 844
+        },
+        "concepts/studio-noir/png/mobile-calendar-light.png": {
+          "width": 390,
+          "height": 844
+        }
+      }
+    },
+    "mosaik": {
+      "count": 18,
+      "files": [
+        "concepts/mosaik/png/desktop-chat-dark.png",
+        "concepts/mosaik/png/desktop-chat-light.png",
+        "concepts/mosaik/png/desktop-nav-dark.png",
+        "concepts/mosaik/png/desktop-nav-light.png",
+        "concepts/mosaik/png/desktop-calendar-dark.png",
+        "concepts/mosaik/png/desktop-calendar-light.png",
+        "concepts/mosaik/png/desktop-settings-dark.png",
+        "concepts/mosaik/png/desktop-settings-light.png",
+        "concepts/mosaik/png/desktop-login-dark.png",
+        "concepts/mosaik/png/desktop-login-light.png",
+        "concepts/mosaik/png/mobile-chat-dark.png",
+        "concepts/mosaik/png/mobile-chat-light.png",
+        "concepts/mosaik/png/mobile-calendar-dark.png",
+        "concepts/mosaik/png/mobile-calendar-light.png",
+        "concepts/mosaik/png/mobile-nav-dark.png",
+        "concepts/mosaik/png/mobile-nav-light.png",
+        "concepts/mosaik/png/mobile-settings-dark.png",
+        "concepts/mosaik/png/mobile-settings-light.png"
+      ],
+      "sizes": {
+        "concepts/mosaik/png/desktop-chat-dark.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/mosaik/png/desktop-chat-light.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/mosaik/png/desktop-nav-dark.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/mosaik/png/desktop-nav-light.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/mosaik/png/desktop-calendar-dark.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/mosaik/png/desktop-calendar-light.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/mosaik/png/desktop-settings-dark.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/mosaik/png/desktop-settings-light.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/mosaik/png/desktop-login-dark.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/mosaik/png/desktop-login-light.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/mosaik/png/mobile-chat-dark.png": {
+          "width": 390,
+          "height": 844
+        },
+        "concepts/mosaik/png/mobile-chat-light.png": {
+          "width": 390,
+          "height": 844
+        },
+        "concepts/mosaik/png/mobile-calendar-dark.png": {
+          "width": 390,
+          "height": 844
+        },
+        "concepts/mosaik/png/mobile-calendar-light.png": {
+          "width": 390,
+          "height": 844
+        },
+        "concepts/mosaik/png/mobile-nav-dark.png": {
+          "width": 390,
+          "height": 844
+        },
+        "concepts/mosaik/png/mobile-nav-light.png": {
+          "width": 390,
+          "height": 844
+        },
+        "concepts/mosaik/png/mobile-settings-dark.png": {
+          "width": 390,
+          "height": 844
+        },
+        "concepts/mosaik/png/mobile-settings-light.png": {
+          "width": 390,
+          "height": 844
+        }
+      }
+    },
+    "kairos": {
+      "count": 16,
+      "files": [
+        "concepts/kairos/png/desktop-chat-dark.png",
+        "concepts/kairos/png/desktop-chat-light.png",
+        "concepts/kairos/png/desktop-nav-dark.png",
+        "concepts/kairos/png/desktop-nav-light.png",
+        "concepts/kairos/png/desktop-calendar-dark.png",
+        "concepts/kairos/png/desktop-calendar-light.png",
+        "concepts/kairos/png/desktop-settings-dark.png",
+        "concepts/kairos/png/desktop-settings-light.png",
+        "concepts/kairos/png/desktop-login-dark.png",
+        "concepts/kairos/png/desktop-login-light.png",
+        "concepts/kairos/png/mobile-chat-dark.png",
+        "concepts/kairos/png/mobile-chat-light.png",
+        "concepts/kairos/png/mobile-calendar-dark.png",
+        "concepts/kairos/png/mobile-calendar-light.png",
+        "concepts/kairos/png/mobile-register-dark.png",
+        "concepts/kairos/png/mobile-register-light.png"
+      ],
+      "sizes": {
+        "concepts/kairos/png/desktop-chat-dark.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/kairos/png/desktop-chat-light.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/kairos/png/desktop-nav-dark.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/kairos/png/desktop-nav-light.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/kairos/png/desktop-calendar-dark.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/kairos/png/desktop-calendar-light.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/kairos/png/desktop-settings-dark.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/kairos/png/desktop-settings-light.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/kairos/png/desktop-login-dark.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/kairos/png/desktop-login-light.png": {
+          "width": 1440,
+          "height": 900
+        },
+        "concepts/kairos/png/mobile-chat-dark.png": {
+          "width": 390,
+          "height": 844
+        },
+        "concepts/kairos/png/mobile-chat-light.png": {
+          "width": 390,
+          "height": 844
+        },
+        "concepts/kairos/png/mobile-calendar-dark.png": {
+          "width": 390,
+          "height": 844
+        },
+        "concepts/kairos/png/mobile-calendar-light.png": {
+          "width": 390,
+          "height": 844
+        },
+        "concepts/kairos/png/mobile-register-dark.png": {
+          "width": 390,
+          "height": 844
+        },
+        "concepts/kairos/png/mobile-register-light.png": {
+          "width": 390,
+          "height": 844
+        }
+      }
+    }
+  },
+  "interactions": {
+    "themeToggle": {
+      "initialDark": true,
+      "toggledLight": true,
+      "labelLight": "Galerie-Theme: Hell",
+      "toggledBackDark": true,
+      "labelDark": "Galerie-Theme: Dunkel",
+      "ariaLight": "Theme der Galerie wechseln (aktuell: Hell)"
+    },
+    "filter": {
+      "initialStatus": "212 von 212 Screenshots sichtbar.",
+      "initialVisible": 212,
+      "mobileVisible": 85,
+      "mobileStatus": "85 von 212 Screenshots sichtbar.",
+      "mobilePressed": {
+        "all": "false",
+        "desktop": "false",
+        "mobile": "true"
+      },
+      "desktopVisible": 127,
+      "desktopStatus": "127 von 212 Screenshots sichtbar.",
+      "desktopPressed": {
+        "all": "false",
+        "desktop": "true",
+        "mobile": "false"
+      },
+      "allVisible": 212,
+      "allStatus": "212 von 212 Screenshots sichtbar.",
+      "allPressed": {
+        "all": "true",
+        "desktop": "false",
+        "mobile": "false"
+      },
+      "counts": {
+        "atelier-v2": 79,
+        "atelier-original-mosaik": 41,
+        "kommandobruecke": 18,
+        "atelier": 12,
+        "broadsheet": 14,
+        "studio-noir": 14,
+        "mosaik": 18,
+        "kairos": 16
+      },
+      "mobileCounts": {
+        "atelier-v2": 79,
+        "atelier-original-mosaik": 41,
+        "kommandobruecke": 18,
+        "atelier": 12,
+        "broadsheet": 14,
+        "studio-noir": 14,
+        "mosaik": 18,
+        "kairos": 16
+      }
+    },
+    "lightbox": {
+      "triggerInfo": [
+        {
+          "title": "Original ↔ Atelier v2 — Chat (Desktop 1024 · Dark)",
+          "caption": "Original links, Atelier v2 rechts · unskaliert (2056×794), Stand 2026-12-22.",
+          "src": "concepts/atelier-v2/compare/png/desktop-1024-chat-dark.png",
+          "alt": "Side-by-Side: Original links, Atelier v2 rechts — Chat (Desktop 1024 · Dark)"
+        },
+        {
+          "title": "Original ↔ Atelier v2 — Chat (Desktop 1440 · Dark)",
+          "caption": "Original links, Atelier v2 rechts · unskaliert (2888×926), Stand 2026-12-22.",
+          "src": "concepts/atelier-v2/compare/png/desktop-1440-chat-dark.png",
+          "alt": "Side-by-Side: Original links, Atelier v2 rechts — Chat (Desktop 1440 · Dark)"
+        }
+      ],
+      "opened": true,
+      "title": "Original ↔ Atelier v2 — Chat (Desktop 1024 · Dark)",
+      "captionMatches": true,
+      "imgSrc": "concepts/atelier-v2/compare/png/desktop-1024-chat-dark.png",
+      "imgAlt": "Side-by-Side: Original links, Atelier v2 rechts — Chat (Desktop 1024 · Dark)",
+      "imgLoaded": true,
+      "imgNaturalWidth": 2056,
+      "activeIdAtOpen": "lightboxClose",
+      "closeRect": {
+        "width": 48,
+        "height": 48
+      },
+      "openOverflowPx": 0,
+      "contrast": [
+        {
+          "id": "lightboxTitle",
+          "ratio": 15.66,
+          "required": 4.5,
+          "fontSize": 16,
+          "color": "rgb(238, 243, 250)",
+          "background": "rgb(18, 26, 39)"
+        },
+        {
+          "id": "lightboxCaption",
+          "ratio": 9.8,
+          "required": 4.5,
+          "fontSize": 14.5,
+          "color": "rgb(183, 195, 214)",
+          "background": "rgb(18, 26, 39)"
+        },
+        {
+          "id": "lightboxClose",
+          "ratio": 15.66,
+          "required": 3,
+          "fontSize": 26,
+          "color": "rgb(238, 243, 250)",
+          "background": "rgb(18, 26, 39)"
+        }
+      ],
+      "titleMatches": true,
+      "srcMatches": true,
+      "altMatches": true,
+      "focusOnClose": true,
+      "closedByEsc": true,
+      "escFocusClass": "shot-btn",
+      "escFocusTitle": "Original ↔ Atelier v2 — Chat (Desktop 1024 · Dark)",
+      "escFocusRestored": true,
+      "closedByButton": true,
+      "buttonFocusRestored": true,
+      "disappearedByBackdrop": true,
+      "arrowTitleMatches": true,
+      "arrowTitle": "Original ↔ Atelier v2 — Chat (Desktop 1440 · Dark)",
+      "arrowFocusReturnTitle": "Original ↔ Atelier v2 — Chat (Desktop 1440 · Dark)",
+      "arrowFocusRestored": true,
+      "closedAfterArrowEsc": true,
+      "focusTrapOk": true
+    },
+    "skipLink": {
+      "focused": {
+        "tag": "a",
+        "cls": "skip-link",
+        "top": 8,
+        "left": 8,
+        "width": 185.3,
+        "height": 45.6,
+        "outlineStyle": "solid",
+        "outlineWidth": 3
+      },
+      "visibleOnFocus": true,
+      "focusRingVisible": true,
+      "secondFocus": {
+        "tag": "button",
+        "cls": "theme-toggle",
+        "text": "Galerie-Theme: Dunkel"
+      }
+    },
+    "focusTrap": {},
+    "mobileLightbox": {
+      "theme": "light",
+      "themeLabel": "Galerie-Theme: Hell",
+      "filter": {
+        "visible": 85,
+        "desktopHidden": true,
+        "mobileShown": true,
+        "status": "85 von 212 Screenshots sichtbar."
+      },
+      "trigger": {
+        "title": "Atelier v2 — Chat / Sitzung (Mobil, Dark)",
+        "src": "concepts/atelier-v2/png/mobile-chat-dark.png",
+        "caption": "Chat mit Session · Zustand ?view=chat&theme=dark"
+      },
+      "opened": true,
+      "title": "Atelier v2 — Chat / Sitzung (Mobil, Dark)",
+      "titleMatches": true,
+      "srcMatches": true,
+      "imgLoaded": true,
+      "closeRect": {
+        "width": 48,
+        "height": 48
+      },
+      "closeInViewport": true,
+      "overflowPxOpen": 0,
+      "closedByEsc": true,
+      "focusRestored": true
+    }
+  },
+  "reducedMotion": [
+    {
+      "key": "desktop-dark",
+      "maxMs": 0,
+      "violations": [],
+      "violatingElements": 0,
+      "scrollBehavior": "auto",
+      "animations": 0
+    },
+    {
+      "key": "mobile-light",
+      "maxMs": 0,
+      "violations": [],
+      "violatingElements": 0,
+      "scrollBehavior": "auto",
+      "animations": 0
+    }
+  ],
+  "links": {
+    "checked": 308,
+    "broken": [],
+    "external": []
+  },
+  "issues": [],
+  "pngChecks": [
+    {
+      "file": "png/gallery-desktop-dark-1440x900.png",
+      "width": 1440,
+      "height": 900,
+      "bytes": 213231,
+      "viewport": "1440x900",
+      "theme": "dark"
+    },
+    {
+      "file": "png/gallery-mobile-light-390x844.png",
+      "width": 390,
+      "height": 844,
+      "bytes": 81323,
+      "viewport": "390x844",
+      "theme": "light"
+    }
+  ]
+}

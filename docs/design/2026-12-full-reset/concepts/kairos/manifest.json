@@ -1,0 +1,178 @@
+{
+  "slug": "kairos",
+  "name": "Kairos",
+  "paradigm": "Timeline / Activity Ledger („Tagesbuch“)",
+  "thesis": "Der Workspace ist ein chronologisches Protokoll: Datums-Schiene links, Activity-Stream mit Zeitachse und Run-Blöcken in der Mitte, kontextuelle Karte rechts. Kalender-Events und Scheduled Tasks sind Einträge auf demselben Tages-Ledger; Navigation als Slide-over „Register“, Settings als Einstellungs-Sheet.",
+  "entry": "index.html",
+  "query": "?screen=chat|nav|calendar|settings|login&theme=dark|light",
+  "browser": {
+    "name": "Google Chrome for Testing",
+    "version": "157.0.8103.78",
+    "engine": "Chromium",
+    "executablePath": "/home/steimerbyte/.omp/puppeteer/chrome/linux-157.0.8103.78/chrome-linux64/chrome"
+  },
+  "generatedAt": "2026-12-21T21:08:43.548Z",
+  "count": 16,
+  "files": [
+    {
+      "file": "png/desktop-chat-dark.png",
+      "screen": "chat",
+      "viewport": "desktop",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "bytes": 237897,
+      "description": "Chat/Session-Workspace: Datums-Schiene, Activity-Stream mit User-Einträgen, aufgeklapptem Agent-Run (bash/read/edit/task) und eingeklapptem zweiten Run, Kontextkarte rechts, Composer mit Goal-/Vibe-Bar."
+    },
+    {
+      "file": "png/desktop-chat-light.png",
+      "screen": "chat",
+      "viewport": "desktop",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "bytes": 241108,
+      "description": "Chat/Session-Workspace im Leinen-Theme (hell)."
+    },
+    {
+      "file": "png/desktop-nav-dark.png",
+      "screen": "nav",
+      "viewport": "desktop",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "bytes": 208710,
+      "description": "Navigation als Slide-over „Register“ über der Sitzung: Sitzungsliste nach Tagen, Register-Schiene mit Explorer, Projekten, Bots, Worktrees, Terminal, Aufgaben, Kalender, Statistik, Newsletter, Skills & Plugins, Einstellungen."
+    },
+    {
+      "file": "png/desktop-nav-light.png",
+      "screen": "nav",
+      "viewport": "desktop",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "bytes": 223381,
+      "description": "Register-Slide-over im Leinen-Theme."
+    },
+    {
+      "file": "png/desktop-calendar-dark.png",
+      "screen": "calendar",
+      "viewport": "desktop",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "bytes": 178392,
+      "description": "Tagesbuch: Kalenderstreifen mit 6-Wochen-Raster (KW 48–53, aktive KW 52), Tages-Ledger mit geplanten Läufen und Terminen, rechte Tagesübersicht mit Aufgaben-Schaltern."
+    },
+    {
+      "file": "png/desktop-calendar-light.png",
+      "screen": "calendar",
+      "viewport": "desktop",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "bytes": 181453,
+      "description": "Tagesbuch/Kalender im Leinen-Theme."
+    },
+    {
+      "file": "png/desktop-settings-dark.png",
+      "screen": "settings",
+      "viewport": "desktop",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "bytes": 156519,
+      "description": "Einstellungs-Sheet: Abschnittsnavigation und Modell-/Rollen-Zeilen (default, smol, plan, task)."
+    },
+    {
+      "file": "png/desktop-settings-light.png",
+      "screen": "settings",
+      "viewport": "desktop",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "bytes": 155953,
+      "description": "Einstellungs-Sheet im Leinen-Theme."
+    },
+    {
+      "file": "png/desktop-login-dark.png",
+      "screen": "login",
+      "viewport": "desktop",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "bytes": 122375,
+      "description": "Login (/login): linke Tagesbuch-Bühne mit Timeline-Auszug, rechts Access-Passwort-Formular."
+    },
+    {
+      "file": "png/desktop-login-light.png",
+      "screen": "login",
+      "viewport": "desktop",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "bytes": 124039,
+      "description": "Login im Leinen-Theme."
+    },
+    {
+      "file": "png/mobile-chat-dark.png",
+      "screen": "chat",
+      "viewport": "mobile",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "bytes": 88684,
+      "description": "Mobile Chat-Ansicht (390×844): kompakte Top-Bar, Sticky-Tageskopf, Timeline-Feed mit Run-Karte, fixierter Bottom-Composer."
+    },
+    {
+      "file": "png/mobile-chat-light.png",
+      "screen": "chat",
+      "viewport": "mobile",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "bytes": 90477,
+      "description": "Mobile Chat-Ansicht im Leinen-Theme."
+    },
+    {
+      "file": "png/mobile-calendar-dark.png",
+      "screen": "calendar",
+      "viewport": "mobile",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "bytes": 79743,
+      "description": "Mobile Tagesbuch-Ansicht: Sticky-Tageskopf, horizontaler Kalenderstreifen mit aktiver KW 52, Ledger mit geplanten Läufen und Terminen."
+    },
+    {
+      "file": "png/mobile-calendar-light.png",
+      "screen": "calendar",
+      "viewport": "mobile",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "bytes": 80253,
+      "description": "Mobile Tagesbuch-Ansicht im Leinen-Theme."
+    },
+    {
+      "file": "png/mobile-register-dark.png",
+      "screen": "nav",
+      "viewport": "mobile",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "bytes": 69436,
+      "description": "Mobiles Register als Vollbild-Slide-over: horizontale Bereichs-Tabs, Sitzungsliste."
+    },
+    {
+      "file": "png/mobile-register-light.png",
+      "screen": "nav",
+      "viewport": "mobile",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "bytes": 68896,
+      "description": "Mobiles Register im Leinen-Theme."
+    }
+  ]
+}

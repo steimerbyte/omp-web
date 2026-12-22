@@ -1,0 +1,126 @@
+$ bun run scripts/run-next.mjs build --webpack
+⚠ No build cache found. Please configure build caching for faster rebuilds. Read more: https://nextjs.org/docs/messages/no-cache
+▲ Next.js 16.2.12 (webpack)
+- Experiments (use with caution):
+  · proxyClientMaxBodySize: "104mb"
+
+  Creating an optimized production build ...
+⚠ Compiled with warnings in 52s
+
+./app/api/sessions/[id]/export/route.ts
+Critical dependency: the request of a dependency is an expression
+
+Import trace for requested module:
+./app/api/sessions/[id]/export/route.ts
+
+  Running TypeScript ...
+
+  We detected TypeScript in your project and reconfigured your tsconfig.json file for you.
+  The following suggested values were added to your tsconfig.json. These values can be changed to fit your project's needs:
+
+  	- include was updated to add '.next-design-audit/types/**/*.ts'
+  	- include was updated to add '.next-design-audit/dev/types/**/*.ts'
+
+  Finished TypeScript in 21.8s ...
+  Collecting page data using 7 workers ...
+  Generating static pages using 7 workers (0/15) ...
+  Generating static pages using 7 workers (3/15) 
+  Generating static pages using 7 workers (7/15) 
+  Generating static pages using 7 workers (11/15) 
+✓ Generating static pages using 7 workers (15/15) in 3.6s
+  Finalizing page optimization ...
+  Collecting build traces ...
+
+Route (app)
+┌ ○ /
+├ ○ /_not-found
+├ ƒ /api/agent/[id]
+├ ƒ /api/agent/[id]/bash-output
+├ ƒ /api/agent/[id]/events
+├ ƒ /api/agent/new
+├ ƒ /api/agent/running
+├ ƒ /api/agent/running/events
+├ ƒ /api/auth/all-providers
+├ ƒ /api/auth/api-key/[provider]
+├ ƒ /api/auth/login/[provider]
+├ ƒ /api/auth/logout/[provider]
+├ ƒ /api/auth/providers
+├ ƒ /api/bots
+├ ƒ /api/bots/[id]
+├ ƒ /api/calendar
+├ ƒ /api/calendar/[id]
+├ ƒ /api/calendar/events
+├ ƒ /api/calendar/import
+├ ƒ /api/cwd/browse
+├ ƒ /api/cwd/validate
+├ ƒ /api/default-cwd
+├ ƒ /api/display-settings
+├ ƒ /api/file-actions/[...path]
+├ ƒ /api/file-index
+├ ƒ /api/files/[...path]
+├ ƒ /api/git/diff
+├ ƒ /api/git/status
+├ ƒ /api/home
+├ ƒ /api/mcp
+├ ƒ /api/model-roles
+├ ƒ /api/models
+├ ƒ /api/models-config
+├ ƒ /api/models-config/catalog
+├ ƒ /api/models-config/discover
+├ ƒ /api/models-config/test
+├ ƒ /api/newsletters
+├ ƒ /api/newsletters/[id]
+├ ƒ /api/newsletters/[id]/run
+├ ƒ /api/plugins
+├ ƒ /api/project-trust
+├ ƒ /api/projects
+├ ƒ /api/projects/[...root]
+├ ƒ /api/projects/sizes
+├ ƒ /api/quick-phrases
+├ ƒ /api/scheduled-settings
+├ ƒ /api/scheduled-tasks
+├ ƒ /api/scheduled-tasks/[id]
+├ ƒ /api/scheduled-tasks/[id]/run
+├ ƒ /api/sessions
+├ ƒ /api/sessions/[id]
+├ ƒ /api/sessions/[id]/auto-name
+├ ƒ /api/sessions/[id]/context
+├ ƒ /api/sessions/[id]/entries/[entryId]/thinking
+├ ƒ /api/sessions/[id]/export
+├ ƒ /api/sessions/[id]/state
+├ ƒ /api/sessions/search
+├ ƒ /api/settings
+├ ƒ /api/skills
+├ ƒ /api/skills/check
+├ ƒ /api/skills/install
+├ ƒ /api/skills/search
+├ ƒ /api/skills/update
+├ ƒ /api/skills/user
+├ ƒ /api/skills/user/[name]
+├ ƒ /api/stats
+├ ƒ /api/system-stats
+├ ƒ /api/terminal
+├ ƒ /api/terminal/[id]
+├ ƒ /api/terminal/[id]/input
+├ ƒ /api/terminal/[id]/resize
+├ ƒ /api/terminal/[id]/stream
+├ ƒ /api/theme
+├ ƒ /api/updates
+├ ƒ /api/web-access
+├ ƒ /api/web-access/login
+├ ƒ /api/web-access/recovery
+├ ƒ /api/web-access/users
+├ ƒ /api/whoami
+├ ƒ /api/worktrees
+├ ○ /login
+├ ○ /manifest.webmanifest
+├ ○ /recover
+└ ƒ /upload/[token]
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
+BUILD_EXIT=0

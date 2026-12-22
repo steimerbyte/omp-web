@@ -1,0 +1,1174 @@
+{
+  "slug": "mosaik",
+  "generatedAt": "2026-12-21T21:10:57.659Z",
+  "browser": {
+    "name": "Google Chrome for Testing (headless, Playwright-core)",
+    "version": "157.0.8103.78",
+    "executable": "/home/steimerbyte/.omp/puppeteer/chrome/linux-157.0.8103.78/chrome-linux64/chrome"
+  },
+  "method": "Playwright-core 1.65.1, file:// offline, 360 ms settle, computed colors via WCAG 2.x relative luminance; backgrounds alpha-composited up the DOM chain; large text >=24px (or >=18.66px bold): 3:1, else 4.5:1.",
+  "viewports": [
+    "1440x900",
+    "1024x768",
+    "390x844"
+  ],
+  "themes": [
+    "dark",
+    "light"
+  ],
+  "screens": [
+    "chat",
+    "nav",
+    "calendar",
+    "settings",
+    "login"
+  ],
+  "summary": {
+    "pagesChecked": 30,
+    "externalRequests": 0,
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "overflowViolations": 0,
+    "clippedTexts": 0,
+    "ellipsisTruncations": 8,
+    "contrastPairsChecked": 1898,
+    "minContrast": 4.78,
+    "contrastFailures": 0,
+    "touchTargetsChecked": 144,
+    "touchTargetViolations": 0,
+    "unnamedControls": 0,
+    "reducedMotionRespected": true,
+    "focusVisiblePassed": true,
+    "focusTrapsPassed": true,
+    "pngCount": 18,
+    "pngAllValid": true,
+    "fontsLoaded": true,
+    "themeToggleWorks": true,
+    "tabNavWorks": true
+  },
+  "matrices": [
+    {
+      "viewport": "1440x900",
+      "theme": "dark",
+      "screen": "chat",
+      "externalRequests": 0,
+      "errors": 0,
+      "overflow": true,
+      "scrollWidth": 1440,
+      "minContrast": 5.26,
+      "contrastFailures": 0,
+      "touchViolations": 0,
+      "clippedTexts": 0,
+      "ellipsisTruncations": 0
+    },
+    {
+      "viewport": "1440x900",
+      "theme": "dark",
+      "screen": "nav",
+      "externalRequests": 0,
+      "errors": 0,
+      "overflow": true,
+      "scrollWidth": 1440,
+      "minContrast": 5.26,
+      "contrastFailures": 0,
+      "touchViolations": 0,
+      "clippedTexts": 0,
+      "ellipsisTruncations": 0
+    },
+    {
+      "viewport": "1440x900",
+      "theme": "dark",
+      "screen": "calendar",
+      "externalRequests": 0,
+      "errors": 0,
+      "overflow": true,
+      "scrollWidth": 1440,
+      "minContrast": 5.26,
+      "contrastFailures": 0,
+      "touchViolations": 0,
+      "clippedTexts": 0,
+      "ellipsisTruncations": 0
+    },
+    {
+      "viewport": "1440x900",
+      "theme": "dark",
+      "screen": "settings",
+      "externalRequests": 0,
+      "errors": 0,
+      "overflow": true,
+      "scrollWidth": 1440,
+      "minContrast": 5.26,
+      "contrastFailures": 0,
+      "touchViolations": 0,
+      "clippedTexts": 0,
+      "ellipsisTruncations": 0
+    },
+    {
+      "viewport": "1440x900",
+      "theme": "dark",
+      "screen": "login",
+      "externalRequests": 0,
+      "errors": 0,
+      "overflow": true,
+      "scrollWidth": 1440,
+      "minContrast": 6,
+      "contrastFailures": 0,
+      "touchViolations": 0,
+      "clippedTexts": 0,
+      "ellipsisTruncations": 0
+    },
+    {
+      "viewport": "1440x900",
+      "theme": "light",
+      "screen": "chat",
+      "externalRequests": 0,
+      "errors": 0,
+      "overflow": true,
+      "scrollWidth": 1440,
+      "minContrast": 4.78,
+      "contrastFailures": 0,
+      "touchViolations": 0,
+      "clippedTexts": 0,
+      "ellipsisTruncations": 0
+    },
+    {
+      "viewport": "1440x900",
+      "theme": "light",
+      "screen": "nav",
+      "externalRequests": 0,
+      "errors": 0,
+      "overflow": true,
+      "scrollWidth": 1440,
+      "minContrast": 4.78,
+      "contrastFailures": 0,
+      "touchViolations": 0,
+      "clippedTexts": 0,
+      "ellipsisTruncations": 0
+    },
+    {
+      "viewport": "1440x900",
+      "theme": "light",
+      "screen": "calendar",
+      "externalRequests": 0,
+      "errors": 0,
+      "overflow": true,
+      "scrollWidth": 1440,
+      "minContrast": 4.78,
+      "contrastFailures": 0,
+      "touchViolations": 0,
+      "clippedTexts": 0,
+      "ellipsisTruncations": 0
+    },
+    {
+      "viewport": "1440x900",
+      "theme": "light",
+      "screen": "settings",
+      "externalRequests": 0,
+      "errors": 0,
+      "overflow": true,
+      "scrollWidth": 1440,
+      "minContrast": 4.78,
+      "contrastFailures": 0,
+      "touchViolations": 0,
+      "clippedTexts": 0,
+      "ellipsisTruncations": 0
+    },
+    {
+      "viewport": "1440x900",
+      "theme": "light",
+      "screen": "login",
+      "externalRequests": 0,
+      "errors": 0,
+      "overflow": true,
+      "scrollWidth": 1440,
+      "minContrast": 5.36,
+      "contrastFailures": 0,
+      "touchViolations": 0,
+      "clippedTexts": 0,
+      "ellipsisTruncations": 0
+    },
+    {
+      "viewport": "1024x768",
+      "theme": "dark",
+      "screen": "chat",
+      "externalRequests": 0,
+      "errors": 0,
+      "overflow": true,
+      "scrollWidth": 1024,
+      "minContrast": 5.26,
+      "contrastFailures": 0,
+      "touchViolations": 0,
+      "clippedTexts": 0,
+      "ellipsisTruncations": 0
+    },
+    {
+      "viewport": "1024x768",
+      "theme": "dark",
+      "screen": "nav",
+      "externalRequests": 0,
+      "errors": 0,
+      "overflow": true,
+      "scrollWidth": 1024,
+      "minContrast": 5.26,
+      "contrastFailures": 0,
+      "touchViolations": 0,
+      "clippedTexts": 0,
+      "ellipsisTruncations": 0
+    },
+    {
+      "viewport": "1024x768",
+      "theme": "dark",
+      "screen": "calendar",
+      "externalRequests": 0,
+      "errors": 0,
+      "overflow": true,
+      "scrollWidth": 1024,
+      "minContrast": 5.26,
+      "contrastFailures": 0,
+      "touchViolations": 0,
+      "clippedTexts": 0,
+      "ellipsisTruncations": 0
+    },
+    {
+      "viewport": "1024x768",
+      "theme": "dark",
+      "screen": "settings",
+      "externalRequests": 0,
+      "errors": 0,
+      "overflow": true,
+      "scrollWidth": 1024,
+      "minContrast": 5.26,
+      "contrastFailures": 0,
+      "touchViolations": 0,
+      "clippedTexts": 0,
+      "ellipsisTruncations": 0
+    },
+    {
+      "viewport": "1024x768",
+      "theme": "dark",
+      "screen": "login",
+      "externalRequests": 0,
+      "errors": 0,
+      "overflow": true,
+      "scrollWidth": 1024,
+      "minContrast": 6,
+      "contrastFailures": 0,
+      "touchViolations": 0,
+      "clippedTexts": 0,
+      "ellipsisTruncations": 0
+    },
+    {
+      "viewport": "1024x768",
+      "theme": "light",
+      "screen": "chat",
+      "externalRequests": 0,
+      "errors": 0,
+      "overflow": true,
+      "scrollWidth": 1024,
+      "minContrast": 4.78,
+      "contrastFailures": 0,
+      "touchViolations": 0,
+      "clippedTexts": 0,
+      "ellipsisTruncations": 0
+    },
+    {
+      "viewport": "1024x768",
+      "theme": "light",
+      "screen": "nav",
+      "externalRequests": 0,
+      "errors": 0,
+      "overflow": true,
+      "scrollWidth": 1024,
+      "minContrast": 4.78,
+      "contrastFailures": 0,
+      "touchViolations": 0,
+      "clippedTexts": 0,
+      "ellipsisTruncations": 0
+    },
+    {
+      "viewport": "1024x768",
+      "theme": "light",
+      "screen": "calendar",
+      "externalRequests": 0,
+      "errors": 0,
+      "overflow": true,
+      "scrollWidth": 1024,
+      "minContrast": 4.78,
+      "contrastFailures": 0,
+      "touchViolations": 0,
+      "clippedTexts": 0,
+      "ellipsisTruncations": 0
+    },
+    {
+      "viewport": "1024x768",
+      "theme": "light",
+      "screen": "settings",
+      "externalRequests": 0,
+      "errors": 0,
+      "overflow": true,
+      "scrollWidth": 1024,
+      "minContrast": 4.78,
+      "contrastFailures": 0,
+      "touchViolations": 0,
+      "clippedTexts": 0,
+      "ellipsisTruncations": 0
+    },
+    {
+      "viewport": "1024x768",
+      "theme": "light",
+      "screen": "login",
+      "externalRequests": 0,
+      "errors": 0,
+      "overflow": true,
+      "scrollWidth": 1024,
+      "minContrast": 5.36,
+      "contrastFailures": 0,
+      "touchViolations": 0,
+      "clippedTexts": 0,
+      "ellipsisTruncations": 0
+    },
+    {
+      "viewport": "390x844",
+      "theme": "dark",
+      "screen": "chat",
+      "externalRequests": 0,
+      "errors": 0,
+      "overflow": true,
+      "scrollWidth": 390,
+      "minContrast": 5.26,
+      "contrastFailures": 0,
+      "touchViolations": 0,
+      "clippedTexts": 0,
+      "ellipsisTruncations": 3
+    },
+    {
+      "viewport": "390x844",
+      "theme": "dark",
+      "screen": "nav",
+      "externalRequests": 0,
+      "errors": 0,
+      "overflow": true,
+      "scrollWidth": 390,
+      "minContrast": 5.26,
+      "contrastFailures": 0,
+      "touchViolations": 0,
+      "clippedTexts": 0,
+      "ellipsisTruncations": 1
+    },
+    {
+      "viewport": "390x844",
+      "theme": "dark",
+      "screen": "calendar",
+      "externalRequests": 0,
+      "errors": 0,
+      "overflow": true,
+      "scrollWidth": 390,
+      "minContrast": 5.26,
+      "contrastFailures": 0,
+      "touchViolations": 0,
+      "clippedTexts": 0,
+      "ellipsisTruncations": 0
+    },
+    {
+      "viewport": "390x844",
+      "theme": "dark",
+      "screen": "settings",
+      "externalRequests": 0,
+      "errors": 0,
+      "overflow": true,
+      "scrollWidth": 390,
+      "minContrast": 5.26,
+      "contrastFailures": 0,
+      "touchViolations": 0,
+      "clippedTexts": 0,
+      "ellipsisTruncations": 0
+    },
+    {
+      "viewport": "390x844",
+      "theme": "dark",
+      "screen": "login",
+      "externalRequests": 0,
+      "errors": 0,
+      "overflow": true,
+      "scrollWidth": 390,
+      "minContrast": 7.15,
+      "contrastFailures": 0,
+      "touchViolations": 0,
+      "clippedTexts": 0,
+      "ellipsisTruncations": 0
+    },
+    {
+      "viewport": "390x844",
+      "theme": "light",
+      "screen": "chat",
+      "externalRequests": 0,
+      "errors": 0,
+      "overflow": true,
+      "scrollWidth": 390,
+      "minContrast": 4.78,
+      "contrastFailures": 0,
+      "touchViolations": 0,
+      "clippedTexts": 0,
+      "ellipsisTruncations": 3
+    },
+    {
+      "viewport": "390x844",
+      "theme": "light",
+      "screen": "nav",
+      "externalRequests": 0,
+      "errors": 0,
+      "overflow": true,
+      "scrollWidth": 390,
+      "minContrast": 4.78,
+      "contrastFailures": 0,
+      "touchViolations": 0,
+      "clippedTexts": 0,
+      "ellipsisTruncations": 1
+    },
+    {
+      "viewport": "390x844",
+      "theme": "light",
+      "screen": "calendar",
+      "externalRequests": 0,
+      "errors": 0,
+      "overflow": true,
+      "scrollWidth": 390,
+      "minContrast": 4.78,
+      "contrastFailures": 0,
+      "touchViolations": 0,
+      "clippedTexts": 0,
+      "ellipsisTruncations": 0
+    },
+    {
+      "viewport": "390x844",
+      "theme": "light",
+      "screen": "settings",
+      "externalRequests": 0,
+      "errors": 0,
+      "overflow": true,
+      "scrollWidth": 390,
+      "minContrast": 4.78,
+      "contrastFailures": 0,
+      "touchViolations": 0,
+      "clippedTexts": 0,
+      "ellipsisTruncations": 0
+    },
+    {
+      "viewport": "390x844",
+      "theme": "light",
+      "screen": "login",
+      "externalRequests": 0,
+      "errors": 0,
+      "overflow": true,
+      "scrollWidth": 390,
+      "minContrast": 5.69,
+      "contrastFailures": 0,
+      "touchViolations": 0,
+      "clippedTexts": 0,
+      "ellipsisTruncations": 0
+    }
+  ],
+  "contrast": {
+    "min": {
+      "sel": "button.tool-chip.cobalt.press",
+      "text": "task",
+      "fg": "#2F5BE0",
+      "bg": "#E6EBFB",
+      "size": 12.5,
+      "weight": 650,
+      "ratio": 4.78,
+      "req": 4.5,
+      "gradient": false,
+      "key": "desktop/1440x900/light/chat"
+    },
+    "lowest": [
+      {
+        "sel": "button.tool-chip.cobalt.press",
+        "text": "task",
+        "fg": "#2F5BE0",
+        "bg": "#E6EBFB",
+        "size": 12.5,
+        "weight": 650,
+        "ratio": 4.78,
+        "req": 4.5,
+        "gradient": false,
+        "key": "desktop/1440x900/light/chat"
+      },
+      {
+        "sel": "button.link-btn.press",
+        "text": "Workspace wechseln",
+        "fg": "#2F5BE0",
+        "bg": "#E6EBFB",
+        "size": 13,
+        "weight": 650,
+        "ratio": 4.78,
+        "req": 4.5,
+        "gradient": false,
+        "key": "desktop/1440x900/light/nav"
+      },
+      {
+        "sel": "span.em-time",
+        "text": "14:00",
+        "fg": "#2F5BE0",
+        "bg": "#E6EBFB",
+        "size": 11,
+        "weight": 600,
+        "ratio": 4.78,
+        "req": 4.5,
+        "gradient": false,
+        "key": "desktop/1440x900/light/nav"
+      },
+      {
+        "sel": "span.chip.cobalt",
+        "text": "Online",
+        "fg": "#2F5BE0",
+        "bg": "#E6EBFB",
+        "size": 11,
+        "weight": 650,
+        "ratio": 4.78,
+        "req": 4.5,
+        "gradient": false,
+        "key": "desktop/1440x900/light/nav"
+      },
+      {
+        "sel": "button.event-pill.cobalt.press",
+        "text": "Bento-Konzept",
+        "fg": "#2F5BE0",
+        "bg": "#E6EBFB",
+        "size": 11,
+        "weight": 650,
+        "ratio": 4.78,
+        "req": 4.5,
+        "gradient": false,
+        "key": "desktop/1440x900/light/calendar"
+      },
+      {
+        "sel": "span.de-time",
+        "text": "14:00",
+        "fg": "#2F5BE0",
+        "bg": "#E6EBFB",
+        "size": 11.5,
+        "weight": 600,
+        "ratio": 4.78,
+        "req": 4.5,
+        "gradient": false,
+        "key": "desktop/1440x900/light/calendar"
+      },
+      {
+        "sel": "button.link-btn.press",
+        "text": "Rollen bearbeiten",
+        "fg": "#2F5BE0",
+        "bg": "#E6EBFB",
+        "size": 13,
+        "weight": 650,
+        "ratio": 4.78,
+        "req": 4.5,
+        "gradient": false,
+        "key": "desktop/1440x900/light/settings"
+      },
+      {
+        "sel": "button.tool-chip.cobalt.press",
+        "text": "task",
+        "fg": "#2F5BE0",
+        "bg": "#E6EBFB",
+        "size": 12.5,
+        "weight": 650,
+        "ratio": 4.78,
+        "req": 4.5,
+        "gradient": false,
+        "key": "laptop/1024x768/light/chat"
+      },
+      {
+        "sel": "button.link-btn.press",
+        "text": "Workspace wechseln",
+        "fg": "#2F5BE0",
+        "bg": "#E6EBFB",
+        "size": 13,
+        "weight": 650,
+        "ratio": 4.78,
+        "req": 4.5,
+        "gradient": false,
+        "key": "laptop/1024x768/light/nav"
+      },
+      {
+        "sel": "span.em-time",
+        "text": "14:00",
+        "fg": "#2F5BE0",
+        "bg": "#E6EBFB",
+        "size": 11,
+        "weight": 600,
+        "ratio": 4.78,
+        "req": 4.5,
+        "gradient": false,
+        "key": "laptop/1024x768/light/nav"
+      },
+      {
+        "sel": "span.chip.cobalt",
+        "text": "Online",
+        "fg": "#2F5BE0",
+        "bg": "#E6EBFB",
+        "size": 11,
+        "weight": 650,
+        "ratio": 4.78,
+        "req": 4.5,
+        "gradient": false,
+        "key": "laptop/1024x768/light/nav"
+      },
+      {
+        "sel": "button.event-pill.cobalt.press",
+        "text": "Bento-Konzept",
+        "fg": "#2F5BE0",
+        "bg": "#E6EBFB",
+        "size": 11,
+        "weight": 650,
+        "ratio": 4.78,
+        "req": 4.5,
+        "gradient": false,
+        "key": "laptop/1024x768/light/calendar"
+      }
+    ],
+    "failures": []
+  },
+  "touchTargets": {
+    "viewport": "390x844",
+    "checked": 144,
+    "violations": []
+  },
+  "unnamedControls": [],
+  "overflow": {
+    "violations": []
+  },
+  "clippedTexts": [],
+  "ellipsisTruncations": [
+    {
+      "sel": "h1.chat-title",
+      "sw": 314,
+      "cw": 183,
+      "text": "Sidebar Split-Pane: Explorer-Ove",
+      "key": "mobile/390x844/dark/chat"
+    },
+    {
+      "sel": "span.mono",
+      "sw": 207,
+      "cw": 184,
+      "text": "components/ExplorerOverlay.tsx",
+      "key": "mobile/390x844/dark/chat"
+    },
+    {
+      "sel": "div.diff-line.add",
+      "sw": 320,
+      "cw": 308,
+      "text": "<Sheet side=\"bottom\" open={explo",
+      "key": "mobile/390x844/dark/chat"
+    },
+    {
+      "sel": "span.fname",
+      "sw": 125,
+      "cw": 89,
+      "text": "ExplorerOverlay.tsx",
+      "key": "mobile/390x844/dark/nav"
+    },
+    {
+      "sel": "h1.chat-title",
+      "sw": 314,
+      "cw": 183,
+      "text": "Sidebar Split-Pane: Explorer-Ove",
+      "key": "mobile/390x844/light/chat"
+    },
+    {
+      "sel": "span.mono",
+      "sw": 207,
+      "cw": 184,
+      "text": "components/ExplorerOverlay.tsx",
+      "key": "mobile/390x844/light/chat"
+    },
+    {
+      "sel": "div.diff-line.add",
+      "sw": 320,
+      "cw": 308,
+      "text": "<Sheet side=\"bottom\" open={explo",
+      "key": "mobile/390x844/light/chat"
+    },
+    {
+      "sel": "span.fname",
+      "sw": 125,
+      "cw": 89,
+      "text": "ExplorerOverlay.tsx",
+      "key": "mobile/390x844/light/nav"
+    }
+  ],
+  "focus": {
+    "samples": [
+      {
+        "viewport": "desktop",
+        "steps": [
+          {
+            "sel": "a.brand",
+            "focusVisible": true,
+            "outline": "solid 3px",
+            "indicator": true
+          },
+          {
+            "sel": "button.switcher",
+            "focusVisible": true,
+            "outline": "solid 3px",
+            "indicator": true
+          },
+          {
+            "sel": "input",
+            "focusVisible": true,
+            "outline": "wrapper solid 3px",
+            "indicator": true
+          },
+          {
+            "sel": "button.tab",
+            "focusVisible": true,
+            "outline": "solid 3px",
+            "indicator": true
+          },
+          {
+            "sel": "button.tab",
+            "focusVisible": true,
+            "outline": "solid 3px",
+            "indicator": true
+          },
+          {
+            "sel": "button.tab",
+            "focusVisible": true,
+            "outline": "solid 3px",
+            "indicator": true
+          },
+          {
+            "sel": "button.tab",
+            "focusVisible": true,
+            "outline": "solid 3px",
+            "indicator": true
+          },
+          {
+            "sel": "button.theme-btn",
+            "focusVisible": true,
+            "outline": "solid 3px",
+            "indicator": true
+          },
+          {
+            "sel": "button.avatar-btn",
+            "focusVisible": true,
+            "outline": "solid 3px",
+            "indicator": true
+          },
+          {
+            "sel": "button.icon-btn",
+            "focusVisible": true,
+            "outline": "solid 3px",
+            "indicator": true
+          }
+        ],
+        "allIndicated": true,
+        "allFocusVisible": true
+      },
+      {
+        "viewport": "mobile",
+        "steps": [
+          {
+            "sel": "a.brand",
+            "focusVisible": true,
+            "outline": "solid 3px",
+            "indicator": true
+          },
+          {
+            "sel": "button.switcher",
+            "focusVisible": true,
+            "outline": "solid 3px",
+            "indicator": true
+          },
+          {
+            "sel": "button.theme-btn",
+            "focusVisible": true,
+            "outline": "solid 3px",
+            "indicator": true
+          },
+          {
+            "sel": "button.avatar-btn",
+            "focusVisible": true,
+            "outline": "solid 3px",
+            "indicator": true
+          },
+          {
+            "sel": "button.icon-btn",
+            "focusVisible": true,
+            "outline": "solid 3px",
+            "indicator": true
+          },
+          {
+            "sel": "div.transcript",
+            "focusVisible": true,
+            "outline": "solid 3px",
+            "indicator": true
+          },
+          {
+            "sel": "button.tool-chip",
+            "focusVisible": true,
+            "outline": "solid 3px",
+            "indicator": true
+          },
+          {
+            "sel": "button.tool-chip",
+            "focusVisible": true,
+            "outline": "solid 3px",
+            "indicator": true
+          },
+          {
+            "sel": "button.tool-chip",
+            "focusVisible": true,
+            "outline": "solid 3px",
+            "indicator": true
+          },
+          {
+            "sel": "button.tool-chip",
+            "focusVisible": true,
+            "outline": "solid 3px",
+            "indicator": true
+          }
+        ],
+        "allIndicated": true,
+        "allFocusVisible": true
+      }
+    ],
+    "overlays": [
+      {
+        "label": "desktop: eventDialog",
+        "trigger": ".event-pill[data-event=\"review\"]",
+        "overlay": "#eventDialog",
+        "opened": true,
+        "focusInsideOnOpen": true,
+        "tabTrapHeld": true,
+        "closedOnEscape": true,
+        "focusReturned": true,
+        "passed": true
+      },
+      {
+        "label": "desktop: projectSwitcher",
+        "trigger": ".project-row[data-open-overlay=\"projectSwitcher\"]",
+        "overlay": "#projectSwitcher",
+        "opened": true,
+        "focusInsideOnOpen": true,
+        "tabTrapHeld": true,
+        "closedOnEscape": true,
+        "focusReturned": true,
+        "passed": true
+      },
+      {
+        "label": "desktop: settingsSheet",
+        "trigger": "[data-sheet=\"models\"]",
+        "overlay": "#settingsSheet",
+        "opened": true,
+        "focusInsideOnOpen": true,
+        "tabTrapHeld": true,
+        "closedOnEscape": true,
+        "focusReturned": true,
+        "passed": true
+      },
+      {
+        "label": "mobile: eventDialog",
+        "trigger": ".day-event[data-event=\"review\"]",
+        "overlay": "#eventDialog",
+        "opened": true,
+        "focusInsideOnOpen": true,
+        "tabTrapHeld": true,
+        "closedOnEscape": true,
+        "focusReturned": true,
+        "passed": true
+      },
+      {
+        "label": "mobile: projectSwitcher",
+        "trigger": ".project-row[data-open-overlay=\"projectSwitcher\"]",
+        "overlay": "#projectSwitcher",
+        "opened": true,
+        "focusInsideOnOpen": true,
+        "tabTrapHeld": true,
+        "closedOnEscape": true,
+        "focusReturned": true,
+        "passed": true
+      },
+      {
+        "label": "mobile: settingsSheet",
+        "trigger": "[data-sheet=\"models\"]",
+        "overlay": "#settingsSheet",
+        "opened": true,
+        "focusInsideOnOpen": true,
+        "tabTrapHeld": true,
+        "closedOnEscape": true,
+        "focusReturned": true,
+        "passed": true
+      }
+    ]
+  },
+  "reducedMotion": {
+    "mediaMatches": true,
+    "samples": [
+      {
+        "sel": ".card",
+        "animationName": "none",
+        "animationDuration": "0s",
+        "transitionDuration": "0s"
+      },
+      {
+        "sel": ".btn",
+        "animationName": "none",
+        "animationDuration": "0s",
+        "transitionDuration": "0s"
+      },
+      {
+        "sel": ".tab",
+        "animationName": "none",
+        "animationDuration": "0s",
+        "transitionDuration": "0s"
+      },
+      {
+        "sel": ".session-tile",
+        "animationName": "none",
+        "animationDuration": "0s",
+        "transitionDuration": "0s"
+      }
+    ],
+    "respected": true
+  },
+  "interactions": {
+    "themeToggle": {
+      "before": "dark",
+      "after": "light",
+      "urlSearch": "?screen=chat&theme=light",
+      "changed": true
+    },
+    "tabNav": {
+      "calendarVisible": true,
+      "chatHidden": true,
+      "urlSearch": "?screen=calendar&theme=light",
+      "ariaCurrent": "page"
+    }
+  },
+  "fonts": {
+    "loaded": [
+      "Space Grotesk 300 700",
+      "Inter 100 900",
+      "Geist Mono 100 900"
+    ],
+    "checks": {
+      "Space Grotesk": true,
+      "Inter": true,
+      "Geist Mono": true
+    }
+  },
+  "assets": {
+    "png": {
+      "count": 18,
+      "allValid": true,
+      "items": [
+        {
+          "file": "png/desktop-chat-dark.png",
+          "screen": "chat",
+          "viewport": "desktop",
+          "theme": "dark",
+          "exists": true,
+          "width": 1440,
+          "height": 900,
+          "bytes": 202047,
+          "ok": true
+        },
+        {
+          "file": "png/desktop-chat-light.png",
+          "screen": "chat",
+          "viewport": "desktop",
+          "theme": "light",
+          "exists": true,
+          "width": 1440,
+          "height": 900,
+          "bytes": 200989,
+          "ok": true
+        },
+        {
+          "file": "png/desktop-nav-dark.png",
+          "screen": "nav",
+          "viewport": "desktop",
+          "theme": "dark",
+          "exists": true,
+          "width": 1440,
+          "height": 900,
+          "bytes": 217285,
+          "ok": true
+        },
+        {
+          "file": "png/desktop-nav-light.png",
+          "screen": "nav",
+          "viewport": "desktop",
+          "theme": "light",
+          "exists": true,
+          "width": 1440,
+          "height": 900,
+          "bytes": 212851,
+          "ok": true
+        },
+        {
+          "file": "png/desktop-calendar-dark.png",
+          "screen": "calendar",
+          "viewport": "desktop",
+          "theme": "dark",
+          "exists": true,
+          "width": 1440,
+          "height": 900,
+          "bytes": 136300,
+          "ok": true
+        },
+        {
+          "file": "png/desktop-calendar-light.png",
+          "screen": "calendar",
+          "viewport": "desktop",
+          "theme": "light",
+          "exists": true,
+          "width": 1440,
+          "height": 900,
+          "bytes": 141609,
+          "ok": true
+        },
+        {
+          "file": "png/desktop-settings-dark.png",
+          "screen": "settings",
+          "viewport": "desktop",
+          "theme": "dark",
+          "exists": true,
+          "width": 1440,
+          "height": 900,
+          "bytes": 168483,
+          "ok": true
+        },
+        {
+          "file": "png/desktop-settings-light.png",
+          "screen": "settings",
+          "viewport": "desktop",
+          "theme": "light",
+          "exists": true,
+          "width": 1440,
+          "height": 900,
+          "bytes": 165250,
+          "ok": true
+        },
+        {
+          "file": "png/desktop-login-dark.png",
+          "screen": "login",
+          "viewport": "desktop",
+          "theme": "dark",
+          "exists": true,
+          "width": 1440,
+          "height": 900,
+          "bytes": 64955,
+          "ok": true
+        },
+        {
+          "file": "png/desktop-login-light.png",
+          "screen": "login",
+          "viewport": "desktop",
+          "theme": "light",
+          "exists": true,
+          "width": 1440,
+          "height": 900,
+          "bytes": 62102,
+          "ok": true
+        },
+        {
+          "file": "png/mobile-chat-dark.png",
+          "screen": "chat",
+          "viewport": "mobile",
+          "theme": "dark",
+          "exists": true,
+          "width": 390,
+          "height": 844,
+          "bytes": 92256,
+          "ok": true
+        },
+        {
+          "file": "png/mobile-chat-light.png",
+          "screen": "chat",
+          "viewport": "mobile",
+          "theme": "light",
+          "exists": true,
+          "width": 390,
+          "height": 844,
+          "bytes": 92279,
+          "ok": true
+        },
+        {
+          "file": "png/mobile-calendar-dark.png",
+          "screen": "calendar",
+          "viewport": "mobile",
+          "theme": "dark",
+          "exists": true,
+          "width": 390,
+          "height": 844,
+          "bytes": 68687,
+          "ok": true
+        },
+        {
+          "file": "png/mobile-calendar-light.png",
+          "screen": "calendar",
+          "viewport": "mobile",
+          "theme": "light",
+          "exists": true,
+          "width": 390,
+          "height": 844,
+          "bytes": 68837,
+          "ok": true
+        },
+        {
+          "file": "png/mobile-nav-dark.png",
+          "screen": "nav",
+          "viewport": "mobile",
+          "theme": "dark",
+          "exists": true,
+          "width": 390,
+          "height": 844,
+          "bytes": 93265,
+          "ok": true
+        },
+        {
+          "file": "png/mobile-nav-light.png",
+          "screen": "nav",
+          "viewport": "mobile",
+          "theme": "light",
+          "exists": true,
+          "width": 390,
+          "height": 844,
+          "bytes": 91749,
+          "ok": true
+        },
+        {
+          "file": "png/mobile-settings-dark.png",
+          "screen": "settings",
+          "viewport": "mobile",
+          "theme": "dark",
+          "exists": true,
+          "width": 390,
+          "height": 844,
+          "bytes": 74904,
+          "ok": true
+        },
+        {
+          "file": "png/mobile-settings-light.png",
+          "screen": "settings",
+          "viewport": "mobile",
+          "theme": "light",
+          "exists": true,
+          "width": 390,
+          "height": 844,
+          "bytes": 73284,
+          "ok": true
+        }
+      ]
+    },
+    "manifestValid": true
+  },
+  "errors": {
+    "console": [],
+    "page": [],
+    "external": []
+  }
+}

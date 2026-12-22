@@ -1,0 +1,156 @@
+{
+  "slug": "broadsheet",
+  "name": "Broadsheet",
+  "paradigm": "Dense Pro Console / Newsroom Ops",
+  "thesis": "Informationsdichtes professionelles Arbeitspult: drei Panes gleichzeitig, tabellarische Zahlen, Inter 12–13 px + Geist Mono, Slate/Newsprint mit Vermilion-Akzent, 1-px-Rahmen und Radii 2–6 px.",
+  "generatedAt": "2026-12-21T20:47:16.653Z",
+  "browser": {
+    "name": "Chrome for Testing",
+    "version": "157.0.8103.78",
+    "engine": "Chromium",
+    "executable": "/home/steimerbyte/.omp/puppeteer/chrome/linux-157.0.8103.78/chrome-linux64/chrome"
+  },
+  "mobileSecondView": "mobile-calendar",
+  "images": [
+    {
+      "file": "png/desktop-chat-dark.png",
+      "screen": "chat",
+      "viewport": "desktop",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "bytes": 246317,
+      "description": "Sitzungs-Workspace: links Projekt-/Sitzungsbaum (236 px), Mitte Transkript mit Run-Struktur und Tool-Call-Zeilen, rechts Kontext-Rail (308 px) mit Sitzungsfakten, Subagenten, geänderten Dateien und nächsten Terminen; Composer mit Modell-/Rollen-/Tool-Chips, Thinking, Kontext-Meter und Vibe-/Goal-Bar."
+    },
+    {
+      "file": "png/desktop-chat-light.png",
+      "screen": "chat",
+      "viewport": "desktop",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "bytes": 246518,
+      "description": "Sitzungs-Workspace: links Projekt-/Sitzungsbaum (236 px), Mitte Transkript mit Run-Struktur und Tool-Call-Zeilen, rechts Kontext-Rail (308 px) mit Sitzungsfakten, Subagenten, geänderten Dateien und nächsten Terminen; Composer mit Modell-/Rollen-/Tool-Chips, Thinking, Kontext-Meter und Vibe-/Goal-Bar."
+    },
+    {
+      "file": "png/desktop-nav-dark.png",
+      "screen": "nav",
+      "viewport": "desktop",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "bytes": 244612,
+      "description": "Arbeitspult: KPI-Streifen, dichte Sitzungstabelle (8 Sitzungen), Scheduled-Tasks-Tabelle mit Aktiv-Toggles, rechte Rail mit Projektfakten, Worktrees, Bots und Skills/Plugins."
+    },
+    {
+      "file": "png/desktop-nav-light.png",
+      "screen": "nav",
+      "viewport": "desktop",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "bytes": 243134,
+      "description": "Arbeitspult: KPI-Streifen, dichte Sitzungstabelle (8 Sitzungen), Scheduled-Tasks-Tabelle mit Aktiv-Toggles, rechte Rail mit Projektfakten, Worktrees, Bots und Skills/Plugins."
+    },
+    {
+      "file": "png/desktop-calendar-dark.png",
+      "screen": "calendar",
+      "viewport": "desktop",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "bytes": 210653,
+      "description": "Kalender: Wochen-Ressourcenraster Mo–Fr 08:00–18:00 mit Zeit-Slots, Jetzt-Linie 11:42, Feiertagsspalten, Aufgaben-/Cron-Spalte und Tagesübersicht in der Rail."
+    },
+    {
+      "file": "png/desktop-calendar-light.png",
+      "screen": "calendar",
+      "viewport": "desktop",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "bytes": 210689,
+      "description": "Kalender: Wochen-Ressourcenraster Mo–Fr 08:00–18:00 mit Zeit-Slots, Jetzt-Linie 11:42, Feiertagsspalten, Aufgaben-/Cron-Spalte und Tagesübersicht in der Rail."
+    },
+    {
+      "file": "png/desktop-settings-dark.png",
+      "screen": "settings",
+      "viewport": "desktop",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "bytes": 185161,
+      "description": "Einstellungen: zweigeteiltes Formular-Pane mit Kategorien links und Rollen-/Modell-Tabelle, Providern und Formularzeilen rechts; Konfigurations- und Kontrast-Rail."
+    },
+    {
+      "file": "png/desktop-settings-light.png",
+      "screen": "settings",
+      "viewport": "desktop",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "bytes": 186390,
+      "description": "Einstellungen: zweigeteiltes Formular-Pane mit Kategorien links und Rollen-/Modell-Tabelle, Providern und Formularzeilen rechts; Konfigurations- und Kontrast-Rail."
+    },
+    {
+      "file": "png/desktop-login-dark.png",
+      "screen": "login",
+      "viewport": "desktop",
+      "theme": "dark",
+      "width": 1440,
+      "height": 900,
+      "bytes": 54815,
+      "description": "Bonus: Login mit Broadsheet-Masthead, Passwortfeld, Angemeldet-bleiben-Schalter und lokalem Hinweis."
+    },
+    {
+      "file": "png/desktop-login-light.png",
+      "screen": "login",
+      "viewport": "desktop",
+      "theme": "light",
+      "width": 1440,
+      "height": 900,
+      "bytes": 55404,
+      "description": "Bonus: Login mit Broadsheet-Masthead, Passwortfeld, Angemeldet-bleiben-Schalter und lokalem Hinweis."
+    },
+    {
+      "file": "png/mobile-chat-dark.png",
+      "screen": "chat",
+      "viewport": "mobile",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "bytes": 93688,
+      "description": "Sitzungs-Workspace: links Projekt-/Sitzungsbaum (236 px), Mitte Transkript mit Run-Struktur und Tool-Call-Zeilen, rechts Kontext-Rail (308 px) mit Sitzungsfakten, Subagenten, geänderten Dateien und nächsten Terminen; Composer mit Modell-/Rollen-/Tool-Chips, Thinking, Kontext-Meter und Vibe-/Goal-Bar. Mobil 390×844: Topbar, Feed, Composer und 4er-Bottom-Tab-Bar (Kalender als Tages-Feed mit Wochenstreifen)."
+    },
+    {
+      "file": "png/mobile-chat-light.png",
+      "screen": "chat",
+      "viewport": "mobile",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "bytes": 93593,
+      "description": "Sitzungs-Workspace: links Projekt-/Sitzungsbaum (236 px), Mitte Transkript mit Run-Struktur und Tool-Call-Zeilen, rechts Kontext-Rail (308 px) mit Sitzungsfakten, Subagenten, geänderten Dateien und nächsten Terminen; Composer mit Modell-/Rollen-/Tool-Chips, Thinking, Kontext-Meter und Vibe-/Goal-Bar. Mobil 390×844: Topbar, Feed, Composer und 4er-Bottom-Tab-Bar (Kalender als Tages-Feed mit Wochenstreifen)."
+    },
+    {
+      "file": "png/mobile-calendar-dark.png",
+      "screen": "calendar",
+      "viewport": "mobile",
+      "theme": "dark",
+      "width": 390,
+      "height": 844,
+      "bytes": 63981,
+      "description": "Kalender: Wochen-Ressourcenraster Mo–Fr 08:00–18:00 mit Zeit-Slots, Jetzt-Linie 11:42, Feiertagsspalten, Aufgaben-/Cron-Spalte und Tagesübersicht in der Rail. Mobil 390×844: Topbar, Feed, Composer und 4er-Bottom-Tab-Bar (Kalender als Tages-Feed mit Wochenstreifen)."
+    },
+    {
+      "file": "png/mobile-calendar-light.png",
+      "screen": "calendar",
+      "viewport": "mobile",
+      "theme": "light",
+      "width": 390,
+      "height": 844,
+      "bytes": 63426,
+      "description": "Kalender: Wochen-Ressourcenraster Mo–Fr 08:00–18:00 mit Zeit-Slots, Jetzt-Linie 11:42, Feiertagsspalten, Aufgaben-/Cron-Spalte und Tagesübersicht in der Rail. Mobil 390×844: Topbar, Feed, Composer und 4er-Bottom-Tab-Bar (Kalender als Tages-Feed mit Wochenstreifen)."
+    }
+  ]
+}

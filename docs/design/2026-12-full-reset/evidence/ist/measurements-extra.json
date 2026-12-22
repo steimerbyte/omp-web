@@ -1,0 +1,690 @@
+{
+  "chat_1440x900": {
+    "viewport": [
+      1440,
+      900
+    ],
+    "topbar": {
+      "rect": {
+        "x": 392,
+        "y": 0,
+        "w": 1048,
+        "h": 48
+      },
+      "scrollWidth": 1048,
+      "clientWidth": 1048,
+      "controls": [
+        {
+          "label": "Dunkler Modus (zum Systemmodus kli",
+          "x": 666,
+          "y": 6,
+          "w": 36,
+          "h": 36,
+          "offscreen": false,
+          "clipped": false
+        },
+        {
+          "label": "Sprache",
+          "x": 702,
+          "y": 6,
+          "w": 36,
+          "h": 36,
+          "offscreen": false,
+          "clipped": false
+        },
+        {
+          "label": "Session-Werkzeuge",
+          "x": 738,
+          "y": 0,
+          "w": 36,
+          "h": 36,
+          "offscreen": false,
+          "clipped": false
+        },
+        {
+          "label": "CPU 47% 8c RAM 44% 31.3 GB GPU 48%",
+          "x": 774,
+          "y": 0,
+          "w": 295,
+          "h": 48,
+          "offscreen": false,
+          "clipped": false
+        },
+        {
+          "label": "14k 2k 84k <$0.01 11% · 14k/128k",
+          "x": 1091,
+          "y": 0,
+          "w": 313,
+          "h": 48,
+          "offscreen": false,
+          "clipped": false
+        }
+      ]
+    },
+    "chatColumn": {
+      "x": 392,
+      "y": 48,
+      "w": 1048,
+      "h": 852
+    },
+    "chatScroll": {
+      "x": 392,
+      "y": 48,
+      "w": 1048,
+      "h": 718
+    },
+    "chatHistory": {
+      "x": 531,
+      "y": 62,
+      "w": 760,
+      "h": 703
+    },
+    "tabOrder": {
+      "focusable": 76,
+      "indexOfTextarea": 67
+    }
+  },
+  "chat_1024x768": {
+    "viewport": [
+      1024,
+      768
+    ],
+    "topbar": {
+      "rect": {
+        "x": 392,
+        "y": 0,
+        "w": 632,
+        "h": 48
+      },
+      "scrollWidth": 706,
+      "clientWidth": 632,
+      "controls": [
+        {
+          "label": "Dunkler Modus (zum Systemmodus kli",
+          "x": 666,
+          "y": 6,
+          "w": 36,
+          "h": 36,
+          "offscreen": false,
+          "clipped": false
+        },
+        {
+          "label": "Sprache",
+          "x": 702,
+          "y": 6,
+          "w": 36,
+          "h": 36,
+          "offscreen": false,
+          "clipped": false
+        },
+        {
+          "label": "Session-Werkzeuge",
+          "x": 738,
+          "y": 0,
+          "w": 36,
+          "h": 36,
+          "offscreen": false,
+          "clipped": false
+        },
+        {
+          "label": "CPU 60% 8c RAM 45% 31.3 GB GPU 7% ",
+          "x": 774,
+          "y": 0,
+          "w": 289,
+          "h": 48,
+          "offscreen": false,
+          "clipped": true
+        }
+      ]
+    },
+    "chatColumn": {
+      "x": 392,
+      "y": 48,
+      "w": 632,
+      "h": 720
+    },
+    "chatScroll": null,
+    "chatHistory": null,
+    "tabOrder": {
+      "focusable": 37,
+      "indexOfTextarea": -1
+    }
+  },
+  "chat_390x844": {
+    "viewport": [
+      390,
+      844
+    ],
+    "topbar": {
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 390,
+        "h": 44
+      },
+      "scrollWidth": 770,
+      "clientWidth": 390,
+      "controls": [
+        {
+          "label": "Navigation öffnen",
+          "x": 0,
+          "y": 0,
+          "w": 44,
+          "h": 44,
+          "offscreen": false,
+          "clipped": false
+        },
+        {
+          "label": "Sidebar anzeigen",
+          "x": 44,
+          "y": 0,
+          "w": 44,
+          "h": 44,
+          "offscreen": false,
+          "clipped": false
+        },
+        {
+          "label": "Dunkler Modus (zum Systemmodus kli",
+          "x": 438,
+          "y": 0,
+          "w": 44,
+          "h": 44,
+          "offscreen": true,
+          "clipped": true
+        },
+        {
+          "label": "Sprache",
+          "x": 482,
+          "y": 0,
+          "w": 44,
+          "h": 44,
+          "offscreen": true,
+          "clipped": true
+        },
+        {
+          "label": "Session-Werkzeuge",
+          "x": 526,
+          "y": 0,
+          "w": 44,
+          "h": 44,
+          "offscreen": true,
+          "clipped": true
+        },
+        {
+          "label": "CPU 60% RAM 44%",
+          "x": 88,
+          "y": 0,
+          "w": 130,
+          "h": 44,
+          "offscreen": false,
+          "clipped": false
+        },
+        {
+          "label": "11% · 14k/128k",
+          "x": 570,
+          "y": 0,
+          "w": 156,
+          "h": 44,
+          "offscreen": true,
+          "clipped": true
+        }
+      ]
+    },
+    "chatColumn": {
+      "x": 0,
+      "y": 44,
+      "w": 390,
+      "h": 800
+    },
+    "chatScroll": {
+      "x": 0,
+      "y": 44,
+      "w": 390,
+      "h": 604
+    },
+    "chatHistory": {
+      "x": 16,
+      "y": -238,
+      "w": 358,
+      "h": 914
+    },
+    "tabOrder": {
+      "focusable": 32,
+      "indexOfTextarea": 26
+    }
+  },
+  "explorer_open_1440": {
+    "chatColumn": {
+      "x": 392,
+      "y": 48,
+      "w": 473,
+      "h": 852
+    },
+    "filePanel": {
+      "x": 866,
+      "y": 36,
+      "w": 575,
+      "h": 864
+    },
+    "composerWrap": {
+      "x": 408,
+      "y": 766,
+      "w": 441,
+      "h": 126,
+      "scrollWidth": 476,
+      "clientWidth": 441
+    },
+    "bottomButtons": [
+      {
+        "label": "KOPIEREN",
+        "x": 408,
+        "y": 841,
+        "w": 76,
+        "h": 20
+      },
+      {
+        "label": "AB HIER BEARBEITEN",
+        "x": 487,
+        "y": 841,
+        "w": 139,
+        "h": 20
+      },
+      {
+        "label": "NEUE SESSION",
+        "x": 630,
+        "y": 841,
+        "w": 102,
+        "h": 20
+      },
+      {
+        "label": "Bild anhängen",
+        "x": 408,
+        "y": 852,
+        "w": 40,
+        "h": 40
+      },
+      {
+        "label": "Datei anhängen",
+        "x": 450,
+        "y": 852,
+        "w": 40,
+        "h": 40
+      },
+      {
+        "label": "DEMO PRO",
+        "x": 492,
+        "y": 858,
+        "w": 94,
+        "h": 28
+      },
+      {
+        "label": "HIGH",
+        "x": 478,
+        "y": 858,
+        "w": 62,
+        "h": 28
+      },
+      {
+        "label": "DEFAULT",
+        "x": 543,
+        "y": 858,
+        "w": 82,
+        "h": 28
+      },
+      {
+        "label": "KOMPRIMIEREN",
+        "x": 627,
+        "y": 858,
+        "w": 115,
+        "h": 28
+      },
+      {
+        "label": "Signalton bei Abschluss ",
+        "x": 744,
+        "y": 858,
+        "w": 28,
+        "h": 28
+      }
+    ],
+    "boxOverlapModelHighPx": 1344,
+    "boxOverlapModelDefaultPx": 1204,
+    "hitAtOverlap": {
+      "x": 516,
+      "y": 872,
+      "element": {
+        "tag": "SPAN",
+        "text": "HIGH",
+        "cls": ""
+      }
+    }
+  },
+  "calendar_week_1440": {
+    "title": {
+      "text": "KW 52 · 21.12.2026 – 27.12.2026",
+      "x": 546,
+      "y": 62,
+      "w": 224,
+      "h": 23,
+      "scrollWidth": 279,
+      "clientWidth": 224,
+      "overflow": "hidden"
+    },
+    "dayheads": [
+      {
+        "x": 448,
+        "y": 115,
+        "w": 142,
+        "h": 48
+      },
+      {
+        "x": 590,
+        "y": 115,
+        "w": 142,
+        "h": 48
+      },
+      {
+        "x": 731,
+        "y": 115,
+        "w": 142,
+        "h": 48
+      },
+      {
+        "x": 873,
+        "y": 115,
+        "w": 142,
+        "h": 48
+      },
+      {
+        "x": 1015,
+        "y": 115,
+        "w": 142,
+        "h": 48
+      },
+      {
+        "x": 1157,
+        "y": 115,
+        "w": 142,
+        "h": 48
+      },
+      {
+        "x": 1298,
+        "y": 115,
+        "w": 142,
+        "h": 48
+      }
+    ],
+    "fifteenMinEvent": {
+      "title": "Adventskalender Türchen 21 · 08:00–08:15",
+      "x": 450,
+      "y": 548,
+      "w": 137,
+      "h": 12,
+      "fontSize": "11px"
+    },
+    "allDayChip": {
+      "title": "Audit-Abgabe · 21.12.2026",
+      "x": 454,
+      "y": 139,
+      "w": 129,
+      "h": 19
+    }
+  },
+  "calendar_month_390": {
+    "title": null,
+    "firstCells": [],
+    "chipCount": 0,
+    "firstChips": []
+  },
+  "settings_1440": {
+    "window": {
+      "x": 130,
+      "y": 23,
+      "w": 1180,
+      "h": 855
+    },
+    "sidebar": {
+      "x": 131,
+      "y": 24,
+      "w": 238,
+      "h": 853
+    },
+    "navButtons": 22,
+    "navLabels": [
+      "Models",
+      "Themes",
+      "Skills",
+      "Plugins",
+      "MCP",
+      "Access",
+      "Accounts",
+      "Quick phrases",
+      "Scheduled tasks",
+      "Chat",
+      "Animations",
+      "Appearance",
+      "Model",
+      "Interaction",
+      "Context",
+      "Memory",
+      "Files",
+      "Shell",
+      "Tools",
+      "Tasks",
+      "Providers",
+      "CLOSE SETTINGS×"
+    ],
+    "controlCount": 57,
+    "controlsUnder44": 57,
+    "sampleSmallControls": [
+      {
+        "label": "",
+        "x": 143,
+        "y": 114,
+        "w": 213,
+        "h": 34
+      },
+      {
+        "label": "Models",
+        "x": 139,
+        "y": 188,
+        "w": 221,
+        "h": 34
+      },
+      {
+        "label": "Themes",
+        "x": 139,
+        "y": 222,
+        "w": 221,
+        "h": 34
+      },
+      {
+        "label": "Skills",
+        "x": 139,
+        "y": 256,
+        "w": 221,
+        "h": 34
+      },
+      {
+        "label": "Plugins",
+        "x": 139,
+        "y": 290,
+        "w": 221,
+        "h": 34
+      },
+      {
+        "label": "MCP",
+        "x": 139,
+        "y": 324,
+        "w": 221,
+        "h": 34
+      },
+      {
+        "label": "Access",
+        "x": 139,
+        "y": 358,
+        "w": 221,
+        "h": 34
+      },
+      {
+        "label": "Accounts",
+        "x": 139,
+        "y": 392,
+        "w": 221,
+        "h": 34
+      }
+    ],
+    "fontNodes": 203,
+    "fontNodesUnder12": 72,
+    "minFont": 8,
+    "navFontSizes": [
+      "14px",
+      "20px",
+      "12px",
+      "10px",
+      "16px",
+      "8px",
+      "11px",
+      "9px"
+    ]
+  },
+  "settings_390": {
+    "window": {
+      "x": 10,
+      "y": 21,
+      "w": 371,
+      "h": 802
+    },
+    "sidebar": {
+      "x": 11,
+      "y": 22,
+      "w": 96,
+      "h": 800
+    },
+    "navButtons": 22,
+    "navLabels": [
+      "Models",
+      "Themes",
+      "Skills",
+      "Plugins",
+      "MCP",
+      "Access",
+      "Accounts",
+      "Quick phrases",
+      "Scheduled tasks",
+      "Chat",
+      "Animations",
+      "Appearance",
+      "Model",
+      "Interaction",
+      "Context",
+      "Memory",
+      "Files",
+      "Shell",
+      "Tools",
+      "Tasks",
+      "Providers",
+      "×"
+    ],
+    "controlCount": 56,
+    "controlsUnder44": 4,
+    "sampleSmallControls": [
+      {
+        "label": "off",
+        "x": 263,
+        "y": 782,
+        "w": 38,
+        "h": 44
+      },
+      {
+        "label": "off",
+        "x": 263,
+        "y": 953,
+        "w": 38,
+        "h": 44
+      },
+      {
+        "label": "off",
+        "x": 263,
+        "y": 1124,
+        "w": 38,
+        "h": 44
+      },
+      {
+        "label": "off",
+        "x": 263,
+        "y": 1815,
+        "w": 38,
+        "h": 44
+      }
+    ],
+    "fontNodes": 195,
+    "fontNodesUnder12": 87,
+    "minFont": 8,
+    "navFontSizes": [
+      "14px",
+      "12px",
+      "9px",
+      "10px",
+      "16px",
+      "8px",
+      "11px"
+    ]
+  },
+  "login_1440": [
+    {
+      "tag": "input",
+      "label": "text",
+      "x": 536,
+      "y": 450,
+      "w": 368,
+      "h": 36,
+      "fontSize": "13px",
+      "color": "rgb(237, 237, 237)",
+      "background": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "tag": "input",
+      "label": "password",
+      "x": 536,
+      "y": 525,
+      "w": 316,
+      "h": 36,
+      "fontSize": "13px",
+      "color": "rgb(237, 237, 237)",
+      "background": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "tag": "button",
+      "label": "SHOW",
+      "x": 852,
+      "y": 525,
+      "w": 52,
+      "h": 36,
+      "fontSize": "10px",
+      "color": "rgb(122, 122, 122)",
+      "background": "rgba(0, 0, 0, 0)"
+    },
+    {
+      "tag": "button",
+      "label": "Sign in",
+      "x": 535,
+      "y": 606,
+      "w": 370,
+      "h": 40,
+      "fontSize": "14px",
+      "color": "rgb(122, 122, 122)",
+      "background": "rgb(26, 26, 26)"
+    },
+    {
+      "tag": "a",
+      "label": "Forgot password?",
+      "x": 667,
+      "y": 663,
+      "w": 106,
+      "h": 15,
+      "fontSize": "12.5px",
+      "color": "rgb(138, 138, 138)",
+      "background": "rgba(0, 0, 0, 0)"
+    }
+  ]
+}

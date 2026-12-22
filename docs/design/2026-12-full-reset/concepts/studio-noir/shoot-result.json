@@ -1,0 +1,152 @@
+{
+  "browser": {
+    "name": "Google Chrome for Testing",
+    "version": "157.0.8103.78",
+    "headless": true,
+    "playwright_core": "1.65.1"
+  },
+  "generatedAt": "2026-12-21T21:18:49.322Z",
+  "results": [
+    {
+      "file": "desktop-chat-dark.png",
+      "screen": "chat",
+      "viewport": "desktop",
+      "theme": "dark",
+      "description": "Chat/Session-Workspace: zentrale Glasplatte mit Transkript, Tool-Calls (bash/read/edit/task), Composer und kontextueller Glasplatte (Dateien, Subagenten, Session-Fakten).",
+      "width": 1440,
+      "height": 900,
+      "bytes": 445726
+    },
+    {
+      "file": "desktop-chat-light.png",
+      "screen": "chat",
+      "viewport": "desktop",
+      "theme": "light",
+      "description": "Chat/Session-Workspace: zentrale Glasplatte mit Transkript, Tool-Calls (bash/read/edit/task), Composer und kontextueller Glasplatte (Dateien, Subagenten, Session-Fakten).",
+      "width": 1440,
+      "height": 900,
+      "bytes": 419379
+    },
+    {
+      "file": "desktop-nav-dark.png",
+      "screen": "nav",
+      "viewport": "desktop",
+      "theme": "dark",
+      "description": "Sitzungen als Deck: gestapelte Hero-Karte mit Vibe-Ziel, weitere Sitzungen, Projekte, Werkzeuge, Bots und Heute-Statistiken.",
+      "width": 1440,
+      "height": 900,
+      "bytes": 558373
+    },
+    {
+      "file": "desktop-nav-light.png",
+      "screen": "nav",
+      "viewport": "desktop",
+      "theme": "light",
+      "description": "Sitzungen als Deck: gestapelte Hero-Karte mit Vibe-Ziel, weitere Sitzungen, Projekte, Werkzeuge, Bots und Heute-Statistiken.",
+      "width": 1440,
+      "height": 900,
+      "bytes": 551460
+    },
+    {
+      "file": "desktop-calendar-dark.png",
+      "screen": "calendar",
+      "viewport": "desktop",
+      "theme": "dark",
+      "description": "Kalender: schwebendes 6-Wochen-Glasraster Dezember 2026 mit Tageskarte (21. Dez) und Scheduled-Task-Liste.",
+      "width": 1440,
+      "height": 900,
+      "bytes": 398468
+    },
+    {
+      "file": "desktop-calendar-light.png",
+      "screen": "calendar",
+      "viewport": "desktop",
+      "theme": "light",
+      "description": "Kalender: schwebendes 6-Wochen-Glasraster Dezember 2026 mit Tageskarte (21. Dez) und Scheduled-Task-Liste.",
+      "width": 1440,
+      "height": 900,
+      "bytes": 375030
+    },
+    {
+      "file": "desktop-settings-dark.png",
+      "screen": "settings",
+      "viewport": "desktop",
+      "theme": "dark",
+      "description": "Einstellungen als rechte Slide-over-Schicht über abgedimmtem Canvas: Rollen default/smol/plan/task, Tabs, Modellwahl.",
+      "width": 1440,
+      "height": 900,
+      "bytes": 309989
+    },
+    {
+      "file": "desktop-settings-light.png",
+      "screen": "settings",
+      "viewport": "desktop",
+      "theme": "light",
+      "description": "Einstellungen als rechte Slide-over-Schicht über abgedimmtem Canvas: Rollen default/smol/plan/task, Tabs, Modellwahl.",
+      "width": 1440,
+      "height": 900,
+      "bytes": 358783
+    },
+    {
+      "file": "desktop-login-dark.png",
+      "screen": "login",
+      "viewport": "desktop",
+      "theme": "dark",
+      "description": "Login /login (Bonus): zentrale Glaskarte mit Access-Passwort über atmosphärischem Canvas.",
+      "width": 1440,
+      "height": 900,
+      "bytes": 578168
+    },
+    {
+      "file": "desktop-login-light.png",
+      "screen": "login",
+      "viewport": "desktop",
+      "theme": "light",
+      "description": "Login /login (Bonus): zentrale Glaskarte mit Access-Passwort über atmosphärischem Canvas.",
+      "width": 1440,
+      "height": 900,
+      "bytes": 538176
+    },
+    {
+      "file": "mobile-chat-dark.png",
+      "screen": "chat",
+      "viewport": "mobile",
+      "theme": "dark",
+      "description": "Mobiles Chat-Layout (390×844): gestapelte Glasplatte, kompakter Composer als Glas-Pille, schwebendes Bottom-Dock.",
+      "width": 390,
+      "height": 844,
+      "bytes": 163315
+    },
+    {
+      "file": "mobile-chat-light.png",
+      "screen": "chat",
+      "viewport": "mobile",
+      "theme": "light",
+      "description": "Mobiles Chat-Layout (390×844): gestapelte Glasplatte, kompakter Composer als Glas-Pille, schwebendes Bottom-Dock.",
+      "width": 390,
+      "height": 844,
+      "bytes": 148671
+    },
+    {
+      "file": "mobile-calendar-dark.png",
+      "screen": "calendar",
+      "viewport": "mobile",
+      "theme": "dark",
+      "description": "Mobile Kalenderansicht (390×844): 6-Wochen-Raster mit Event-Punkten, Tageskarte, runder FAB, schwebendes Bottom-Dock.",
+      "width": 390,
+      "height": 844,
+      "bytes": 163858
+    },
+    {
+      "file": "mobile-calendar-light.png",
+      "screen": "calendar",
+      "viewport": "mobile",
+      "theme": "light",
+      "description": "Mobile Kalenderansicht (390×844): 6-Wochen-Raster mit Event-Punkten, Tageskarte, runder FAB, schwebendes Bottom-Dock.",
+      "width": 390,
+      "height": 844,
+      "bytes": 155347
+    }
+  ],
+  "problems": []
+}

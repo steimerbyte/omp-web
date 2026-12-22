@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>omp-web · Studio Noir</title>
+<link rel="stylesheet" href="studio-noir.css">
+</head>
+<body data-screen="chat" data-canvas="chat">
+
+<!-- ===== Icon sprite (rounded, soft glyphs) ===== -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true" focusable="false">
+  <symbol id="i-logo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3.4a8.6 8.6 0 0 1 0 17.2c2.7-1.3 4.3-4.2 4.3-8.6S14.7 4.7 12 3.4Z" fill="currentColor"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.4 14.5A8.4 8.4 0 0 1 9.5 3.6 7.2 7.2 0 1 0 20.4 14.5Z" fill="currentColor"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.1" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"><path d="M12 2.8v2.1M12 19.1v2.1M2.8 12h2.1M19.1 12h2.1M5.5 5.5l1.5 1.5M17 17l1.5 1.5M18.5 5.5 17 7M7 17l-1.5 1.5"/></g></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.2" fill="none" stroke="currentColor" stroke-width="2.1"/><path d="m15.6 15.6 4.2 4.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4.5 8A4 4 0 0 1 8.5 4h7a4 4 0 0 1 4 4v4.5a4 4 0 0 1-4 4H11l-4.6 3.4c-.6.4-1.4 0-1.4-.8V16A3.5 3.5 0 0 1 4.5 13V8Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="9" cy="10.2" r="1.15" fill="currentColor"/><circle cx="12.5" cy="10.2" r="1.15" fill="currentColor"/><circle cx="16" cy="10.2" r="1.15" fill="currentColor"/></symbol>
+  <symbol id="i-deck" viewBox="0 0 24 24"><rect x="7.5" y="4" width="12.5" height="12.5" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 8.5A4 4 0 0 0 4 11.5v3.5A5 5 0 0 0 9 20h3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="7.4" y="13" width="3.6" height="3.6" rx="1.3" fill="currentColor"/><circle cx="15" cy="14.8" r="1.3" fill="currentColor"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7.5h6.5M16.5 7.5H20M4 16.5h4M14 16.5h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="13.5" cy="7.5" r="2.7" fill="currentColor"/><circle cx="11" cy="16.5" r="2.7" fill="currentColor"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5.5v13M5.5 12h13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5.5M6.2 11.3 12 5.5l5.8 5.8" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><path d="M20 11.5 11.6 19.9a5 5 0 0 1-7-7l8.6-8.6a3.4 3.4 0 0 1 4.8 4.8l-8.4 8.4a1.8 1.8 0 0 1-2.6-2.6l7.6-7.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M10.5 3.5c.6 3.9 2.6 5.9 6.5 6.5-3.9.6-5.9 2.6-6.5 6.5-.6-3.9-2.6-5.9-6.5-6.5 3.9-.6 5.9-2.6 6.5-6.5Z" fill="currentColor"/><path d="M18.2 14.8c.3 1.9 1.3 2.9 3.2 3.2-1.9.3-2.9 1.3-3.2 3.2-.3-1.9-1.3-2.9-3.2-3.2 1.9-.3 2.9-1.3 3.2-3.2Z" fill="currentColor"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M7 3.5h6.5L18.5 8.5v10a2 2 0 0 1-2 2h-9.5a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M13.5 3.5v5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7.5A2.5 2.5 0 0 1 6 5h3.4c.7 0 1.3.3 1.8.8l1 1.2H18a2.5 2.5 0 0 1 2.5 2.5v6.5A2.5 2.5 0 0 1 18 18.5H6a2.5 2.5 0 0 1-2.5-2.5V7.5Z" fill="currentColor"/></symbol>
+  <symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6.5" cy="5.5" r="2.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6.5" cy="18.5" r="2.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="8.5" r="2.3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6.5 7.8v8.4M17.5 10.8c0 3.2-2.6 4.7-5.6 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-bot" viewBox="0 0 24 24"><rect x="4.5" y="8" width="15" height="11" rx="4.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="13.2" r="1.3" fill="currentColor"/><circle cx="15" cy="13.2" r="1.3" fill="currentColor"/><path d="M9.5 16.4h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-term" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="m7.5 10 2.6 2.4-2.6 2.4M12.5 15h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 19.5h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M7 16v-4M12 16V7M17 16v-6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="m4.5 8.5 7.5 5 7.5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M10 4.5a2.2 2.2 0 0 1 4.3 0c0 .8.5 1.2 1.3 1.2h2.2a1.6 1.6 0 0 1 1.6 1.6v2.1c0 .8.5 1.3 1.2 1.3a2.2 2.2 0 0 1 0 4.3c-.7 0-1.2.5-1.2 1.3v2.1a1.6 1.6 0 0 1-1.6 1.6h-2.2c-.8 0-1.3-.5-1.3-1.2a2.2 2.2 0 0 0-4.3 0c0 .7-.5 1.2-1.3 1.2H6.5a1.6 1.6 0 0 1-1.6-1.6v-2.1c0-.8-.5-1.3-1.2-1.3a2.2 2.2 0 0 1 0-4.3c.7 0 1.2-.5 1.2-1.3V7.3a1.6 1.6 0 0 1 1.6-1.6h2.2c.8 0 1.3-.4 1.3-1.2Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="15.5" r="1.4" fill="currentColor"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.8 12S6.2 6.2 12 6.2 21.2 12 21.2 12 17.8 17.8 12 17.8 2.8 12 2.8 12Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.8" fill="currentColor"/></symbol>
+  <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M2.8 12S6.2 6.2 12 6.2 21.2 12 21.2 12 17.8 17.8 12 17.8 2.8 12 2.8 12Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.8" fill="currentColor"/><path d="M4.5 4.5l15 15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 4 8.5 4.5L12 13 3.5 8.5 12 4Z" fill="currentColor"/><path d="m4 12.5 8 4.3 8-4.3M4 16.3l8 4.3 8-4.3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7.5h14M9.5 7.5V5.5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v2M7 7.5l.8 11a2 2 0 0 0 2 1.8h4.4a2 2 0 0 0 2-1.8l.8-11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5 19 6v5.6c0 4.2-2.8 7.3-7 8.9-4.2-1.6-7-4.7-7-8.9V6l7-2.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m9 12 2.2 2.2L15.2 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l1-4.5L16.5 4a2.1 2.1 0 0 1 3 0l.5.5a2.1 2.1 0 0 1 0 3L8.5 19 4 20Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="m14.5 6 3.5 3.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="7" height="7" rx="2.5" fill="currentColor"/><rect x="13" y="4" width="7" height="7" rx="2.5" fill="currentColor"/><rect x="4" y="13" width="7" height="7" rx="2.5" fill="currentColor"/><rect x="13" y="13" width="7" height="7" rx="2.5" fill="currentColor"/></symbol>
+</svg>
+
+<!-- ===== Atmospheric canvas ===== -->
+<div class="atmos" aria-hidden="true">
+  <span class="orb orb-a"></span>
+  <span class="orb orb-b"></span>
+  <span class="orb orb-c"></span>
+</div>
+
+<!-- ===== Scrim for settings sheet & mobile facts sheet ===== -->
+<div class="scrim" id="scrim" aria-hidden="true"></div>
+
+<!-- ===== Floating pill dock ===== -->
+<nav class="dock" aria-label="Hauptnavigation">
+  <button class="dock-logo" type="button" data-nav="chat" aria-label="omp-web Startseite"><svg class="ic" aria-hidden="true"><use href="#i-logo"/></svg></button>
+  <span class="dock-sep" aria-hidden="true"></span>
+  <button class="dock-btn" type="button" data-nav="chat" data-label="Chat" aria-label="Chat" aria-current="page"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></button>
+  <button class="dock-btn" type="button" data-nav="nav" data-label="Sitzungen" aria-label="Sitzungen"><svg class="ic" aria-hidden="true"><use href="#i-deck"/></svg></button>
+  <button class="dock-btn" type="button" data-nav="calendar" data-label="Kalender" aria-label="Kalender"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg></button>
+  <button class="dock-btn" type="button" data-action="palette" data-label="Befehlspalette (⌘K)" aria-label="Befehlspalette öffnen"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></button>
+  <span class="dock-spacer" aria-hidden="true"></span>
+  <button class="dock-btn" type="button" data-nav="settings" data-label="Einstellungen" aria-label="Einstellungen"><svg class="ic" aria-hidden="true"><use href="#i-sliders"/></svg></button>
+  <span class="dock-avatar" role="img" aria-label="Angemeldet als Benjamin Steimer">BS</span>
+</nav>
+
+<!-- ===== Theme utility ===== -->
+<div class="utility">
+  <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Theme wechseln, aktuell Mitternacht">
+    <svg class="ic ic-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+    <svg class="ic ic-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+    <span class="theme-label" data-theme-name>Mitternacht</span>
+  </button>
+</div>
+
+<main class="stage" id="stage">
+
+  <!-- =========================================================
+       SCREEN 1 — CHAT
+       ========================================================= -->
+  <section class="screen" data-view="chat" aria-label="Chat-Sitzung">
+    <div class="chat-plate panel">
+      <header class="chat-head">
+        <div class="chat-title">
+          <p class="eyebrow">Sitzung · <span data-session-project>omp-web</span></p>
+          <h1><span data-session-title>Sidebar Split-Pane: Explorer-Overlay mobil</span></h1>
+          <div class="chat-meta">
+            <span class="meta-item"><svg class="ic" aria-hidden="true"><use href="#i-branch"/></svg>feature/sidebar-split</span>
+            <span class="meta-item hide-mobile"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg>12 Nachrichten</span>
+            <span class="pill pill-success"><span class="dot"></span>Läuft</span>
+            <button class="chip-btn only-mobile" type="button" id="facts-toggle" aria-haspopup="dialog" aria-expanded="false">
+              <svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg><span class="facts-long">Fakten &amp; Dateien</span><span class="facts-short">Fakten</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="vibe">
+        <span class="vibe-ico" aria-hidden="true"><svg class="ic"><use href="#i-spark"/></svg></span>
+        <div class="vibe-copy">
+          <span class="vibe-label">Vibe-Ziel</span>
+          <span class="vibe-text">Explorer-Overlay mobil als Sheet, auf Desktop als Split-Pane</span>
+        </div>
+        <div class="vibe-prog" role="img" aria-label="Vibe-Ziel zu 72 Prozent erreicht"><span style="width:72%"></span></div>
+        <span class="vibe-pct">72 %</span>
+      </div>
+
+      <div class="transcript" id="transcript" tabindex="0" aria-label="Transkript">
+        <div class="msg">
+          <div class="bubble-user">Explorer-Overlay mobil als Bottom-Sheet, auf Desktop als Split-Pane. Dateibaum links andocken, Sitzungsliste im Deck lassen.</div>
+          <p class="msg-meta">Du · 21:04</p>
+        </div>
+
+        <div class="run">
+          <span class="avatar-ai" aria-hidden="true"><svg class="ic"><use href="#i-logo"/></svg></span>
+          <div class="run-body">
+            <div class="run-meta">
+              <span class="run-name">omp</span>
+              <span class="model-tag" data-session-model>claude-sonnet-4-5</span>
+              <span class="run-time">21:04</span>
+            </div>
+            <p class="run-text">Drei Schritte: Layout-Weiche, Bottom-Sheet mit Fokus-Trap, Tests bei 1024 px.</p>
+
+            <div class="tool open" data-tool>
+              <button class="tool-head" type="button" aria-expanded="true">
+                <span class="tool-ico t-bash" aria-hidden="true"><svg class="ic"><use href="#i-term"/></svg></span>
+                <span class="tool-name">bash</span>
+                <span class="tool-arg">rg -n "Explorer|SplitPane" components app</span>
+                <span class="tool-state ok">fertig · 0,4 s</span>
+                <svg class="ic chev" aria-hidden="true"><use href="#i-down"/></svg>
+              </button>
+              <div class="tool-body">
+                <pre class="code-out">components/explorer-pane.tsx:12  ExplorerPane
+components/sidebar-split.tsx:8   SplitPane<span class="hide-mobile">
+→ 6 Treffer in 2 Dateien</span></pre>
+              </div>
+            </div>
+
+            <div class="tool hide-mobile" data-tool>
+              <button class="tool-head" type="button" aria-expanded="false">
+                <span class="tool-ico t-read" aria-hidden="true"><svg class="ic"><use href="#i-file"/></svg></span>
+                <span class="tool-name">read</span>
+                <span class="tool-arg">components/explorer-pane.tsx · Zeilen 1–48</span>
+                <span class="tool-state ok">fertig · 0,1 s</span>
+                <svg class="ic chev" aria-hidden="true"><use href="#i-down"/></svg>
+              </button>
+              <div class="tool-body">
+                <pre class="code-out">export function ExplorerPane({ mobile }: Props) {
+  const tree = useFileTree(worktree);
+  return &lt;aside className="explorer"&gt;…&lt;/aside&gt;;
+}</pre>
+              </div>
+            </div>
+
+            <div class="tool open" data-tool>
+              <button class="tool-head" type="button" aria-expanded="true">
+                <span class="tool-ico t-edit" aria-hidden="true"><svg class="ic"><use href="#i-pen"/></svg></span>
+                <span class="tool-name">edit</span>
+                <span class="tool-arg">components/explorer-pane.tsx</span>
+                <span class="tool-state ok">+18 −6</span>
+                <svg class="ic chev" aria-hidden="true"><use href="#i-down"/></svg>
+              </button>
+              <div class="tool-body">
+                <pre class="diff"><span class="dl"><span class="ln">24</span><span class="del">-  return &lt;aside className="explorer"&gt;</span></span><span class="dl"><span class="ln">24</span><span class="add">+  return isMobile ? &lt;Sheet&gt; : &lt;aside&gt;</span></span></pre>
+              </div>
+            </div>
+
+            <div class="tool open" data-tool>
+              <button class="tool-head" type="button" aria-expanded="true">
+                <span class="tool-ico t-task" aria-hidden="true"><svg class="ic"><use href="#i-bot"/></svg></span>
+                <span class="tool-name">task</span>
+                <span class="tool-arg">Subagent: Tests für Sheet-Fokus</span>
+                <span class="tool-state live">läuft · 62 %</span>
+                <svg class="ic chev" aria-hidden="true"><use href="#i-down"/></svg>
+              </button>
+              <div class="tool-body">
+                <div class="prog-row">
+                  <div class="prog" role="img" aria-label="Subagent zu 62 Prozent fertig"><span style="width:62%"></span></div>
+                  <span class="prog-meta">gpt-5.2-codex · 14 von 22 Prüfungen</span>
+                </div>
+              </div>
+            </div>
+
+            <p class="run-text hide-mobile">Die Layout-Weiche steht. Als Nächstes ergänze ich den Fokus-Trap im mobilen Sheet und prüfe die Breakpoints bei 1024 px.</p>
+          </div>
+        </div>
+      </div>
+
+      <form class="composer" id="composer" autocomplete="off">
+        <textarea id="composer-input" rows="1" aria-label="Nachricht an omp" placeholder="Nachricht an omp schreiben …">Bitte den Fokus-Trap im mobilen Sheet ergänzen und bei 1024 px prüfen.</textarea>
+        <div class="composer-foot">
+          <div class="composer-opts">
+            <div class="menu-wrap">
+              <button class="chip-btn" type="button" id="opt-model" aria-haspopup="listbox" aria-expanded="false">
+                <span class="dot violet"></span><span class="pick-label">claude-sonnet-4-5</span>
+                <svg class="ic" aria-hidden="true"><use href="#i-down"/></svg>
+              </button>
+              <div class="menu" role="listbox" aria-label="Modell wählen" hidden>
+                <button class="menu-item" type="button" role="option" aria-selected="true" data-value="claude-sonnet-4-5">claude-sonnet-4-5 <small>200k · Standard</small></button>
+                <button class="menu-item" type="button" role="option" aria-selected="false" data-value="gpt-5.2-codex">gpt-5.2-codex <small>Planung · Review</small></button>
+                <button class="menu-item" type="button" role="option" aria-selected="false" data-value="deepseek-v4">deepseek-v4 <small>schnell · günstig</small></button>
+              </div>
+            </div>
+            <div class="menu-wrap opt-role">
+              <button class="chip-btn" type="button" id="opt-role" aria-haspopup="listbox" aria-expanded="false">
+                <span>Rolle:</span><span class="pick-label">task</span>
+                <svg class="ic" aria-hidden="true"><use href="#i-down"/></svg>
+              </button>
+              <div class="menu" role="listbox" aria-label="Rolle wählen" hidden>
+                <button class="menu-item" type="button" role="option" aria-selected="false" data-value="default">default <small>Standard-Sitzung</small></button>
+                <button class="menu-item" type="button" role="option" aria-selected="false" data-value="smol">smol <small>schnelle Aufgaben</small></button>
+                <button class="menu-item" type="button" role="option" aria-selected="false" data-value="plan">plan <small>Planung &amp; Review</small></button>
+                <button class="menu-item" type="button" role="option" aria-selected="true" data-value="task">task <small>Subagenten</small></button>
+              </div>
+            </div>
+            <div class="menu-wrap opt-preset">
+              <button class="chip-btn" type="button" id="opt-preset" aria-haspopup="listbox" aria-expanded="false">
+                <span>Tools:</span><span class="pick-label">Standard</span>
+                <svg class="ic" aria-hidden="true"><use href="#i-down"/></svg>
+              </button>
+              <div class="menu" role="listbox" aria-label="Tool-Preset wählen" hidden>
+                <button class="menu-item" type="button" role="option" aria-selected="true" data-value="Standard">Standard <small>bash, read, edit, task</small></button>
+                <button class="menu-item" type="button" role="option" aria-selected="false" data-value="Nur Lesen">Nur Lesen <small>read, search, web</small></button>
+                <button class="menu-item" type="button" role="option" aria-selected="false" data-value="Alles">Alles <small>inkl. Deploy &amp; MCP</small></button>
+              </div>
+            </div>
+            <button class="chip-btn opt-toggle" type="button" id="thinking-toggle" aria-pressed="true">
+              <span class="mini-switch" aria-hidden="true"></span>Denken
+            </button>
+            <span class="meter" aria-label="Kontextauslastung 38 Prozent von 200.000 Tokens">
+              <span>Kontext</span>
+              <span class="meter-track" aria-hidden="true"><span style="width:38%"></span></span>
+              <span>38 %</span>
+            </span>
+          </div>
+          <div class="composer-end">
+            <button class="ic-btn" type="button" aria-label="Datei anhängen" data-toast="Anhang geöffnet (Demo)"><svg class="ic" aria-hidden="true"><use href="#i-clip"/></svg></button>
+            <button class="send-btn" type="submit" aria-label="Nachricht senden"><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg></button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <aside class="context-rail" id="facts-sheet" aria-label="Kontext: Dateien, Subagenten, Session-Fakten">
+      <div class="rail-scroll">
+      <section class="rail-plate panel rail-explorer" aria-labelledby="rail-files-title">
+        <div class="rail-head">
+          <h2 class="rail-title" id="rail-files-title"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg>Dateien</h2>
+          <span class="rail-count">6 geändert</span>
+        </div>
+        <div class="file-list">
+          <div class="file-row is-active"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg><span class="fname">explorer-pane.tsx</span><span class="fstat m" aria-label="geändert">M</span></div>
+          <div class="file-row"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg><span class="fname">sidebar-split.tsx</span><span class="fstat m" aria-label="geändert">M</span></div>
+          <div class="file-row"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg><span class="fname">mobile-sheet.tsx</span><span class="fstat a" aria-label="neu">A</span></div>
+          <div class="file-row"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg><span class="fname">use-media-query.ts</span><span class="fstat a" aria-label="neu">A</span></div>
+          <div class="file-row"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg><span class="fname">globals.css</span><span class="fstat m" aria-label="geändert">M</span></div>
+          <div class="file-row"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg><span class="fname">explorer.spec.ts</span><span class="fstat m" aria-label="geändert">M</span></div>
+        </div>
+        <button class="chip-btn rail-btn" type="button" data-toast="Explorer-Overlay geöffnet (Demo)"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg>Explorer öffnen</button>
+      </section>
+
+      <section class="rail-plate panel rail-subagents" aria-labelledby="rail-sub-title">
+        <div class="rail-head">
+          <h2 class="rail-title" id="rail-sub-title"><svg class="ic" aria-hidden="true"><use href="#i-bot"/></svg>Subagenten</h2>
+          <span class="rail-count">2 aktiv</span>
+        </div>
+        <div class="sub-card">
+          <div class="sub-top">
+            <span class="sub-ico" aria-hidden="true"><svg class="ic"><use href="#i-bot"/></svg></span>
+            <span class="sub-name">Tests für Sheet-Fokus</span>
+            <span class="sub-status live">läuft</span>
+          </div>
+          <div class="sub-meta-row">
+            <div class="prog" role="img" aria-label="62 Prozent"><span style="width:62%"></span></div>
+            <span class="prog-meta">gpt-5.2-codex · 62 %</span>
+          </div>
+        </div>
+        <div class="sub-card">
+          <div class="sub-top">
+            <span class="sub-ico coral" aria-hidden="true"><svg class="ic"><use href="#i-shield"/></svg></span>
+            <span class="sub-name">A11y-Audit Kontraste</span>
+            <span class="sub-status">wartet</span>
+          </div>
+          <div class="sub-meta-row">
+            <div class="prog" role="img" aria-label="0 Prozent"><span style="width:0%"></span></div>
+            <span class="prog-meta">deepseek-v4 · 0 %</span>
+          </div>
+        </div>
+        <button class="chip-btn rail-btn" type="button" data-toast="Subagent starten ist im Dummy nicht ausgebaut"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Subagent starten</button>
+      </section>
+
+      <section class="rail-plate panel rail-facts" aria-labelledby="rail-facts-title">
+        <div class="rail-head">
+          <h2 class="rail-title" id="rail-facts-title"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg>Session-Fakten</h2>
+          <span class="rail-count">seit 21:04</span>
+        </div>
+        <dl class="facts-grid">
+          <div class="fact"><dt>Branch</dt><dd>feature/sidebar-split</dd></div>
+          <div class="fact"><dt>Worktree</dt><dd>omp-web-steimerbyte</dd></div>
+          <div class="fact"><dt>Modell</dt><dd>claude-sonnet-4-5</dd></div>
+          <div class="fact"><dt>Tokens</dt><dd>74.208 / 200k</dd></div>
+          <div class="fact"><dt>Kosten</dt><dd>$0,41</dd></div>
+          <div class="fact"><dt>Diff</dt><dd>+184 −37</dd></div>
+        </dl>
+      </section>
+      </div>
+    </aside>
+  </section>
+
+  <!-- =========================================================
+       SCREEN 2 — SITZUNGEN / DECK
+       ========================================================= -->
+  <section class="screen" data-view="nav" aria-label="Sitzungen">
+    <header class="page-head">
+      <div>
+        <p class="eyebrow">Deck · Montag, 21. Dezember</p>
+        <h1>Sitzungen</h1>
+        <p class="sub">4 laufende Sitzungen in 2 Projekten · zuletzt bearbeitet vor 2 Minuten</p>
+      </div>
+      <div class="page-actions">
+        <button class="btn" type="button" data-action="palette"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>Sitzungen durchsuchen <span class="mono" style="font-size:11px;color:var(--ink-3)">⌘K</span></button>
+      </div>
+    </header>
+
+    <div class="nav-main">
+      <div class="deck-stack">
+        <article class="session-card" aria-labelledby="hero-title">
+          <div class="session-top">
+            <span class="chip chip-soft-violet"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg>omp-web</span>
+            <span class="pill pill-success"><span class="dot"></span>Läuft</span>
+            <span class="chip">Vibe-Modus</span>
+            <span class="time">vor 2 Min</span>
+          </div>
+          <h2 id="hero-title">Sidebar Split-Pane: Explorer-Overlay mobil</h2>
+          <p class="session-desc">Explorer-Overlay mobil als Bottom-Sheet, auf Desktop als Split-Pane. Fokus-Trap und Breakpoints stehen, die Tests für das Sheet laufen noch.</p>
+          <div class="session-meta">
+            <span><svg class="ic" aria-hidden="true"><use href="#i-branch"/></svg>feature/sidebar-split</span>
+            <span><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg>claude-sonnet-4-5</span>
+            <span><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg>12 Nachrichten</span>
+            <span><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg>+184 −37</span>
+          </div>
+          <div class="session-foot">
+            <div class="session-vibe">
+              <span class="vibe-label">Vibe-Ziel</span>
+              <div class="prog" role="img" aria-label="Vibe-Ziel zu 72 Prozent erreicht"><span style="width:72%"></span></div>
+              <span class="pct">72 %</span>
+            </div>
+            <button class="btn btn-primary" type="button" data-session-open="side">Sitzung öffnen <svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button>
+          </div>
+        </article>
+      </div>
+
+      <div class="list-head">
+        <h3>Weitere Sitzungen</h3>
+        <span class="rail-count">4 Einträge</span>
+      </div>
+
+      <div class="session-list">
+        <button class="session-row" type="button" data-session-open="cal">
+          <span class="srow-tile violet" aria-hidden="true"><svg class="ic"><use href="#i-cal"/></svg></span>
+          <span class="srow-body">
+            <span class="srow-title">Kalender-Wafer: 6-Wochen-Raster</span>
+            <span class="srow-meta">omp-web · gpt-5.2-codex · 14 Nachrichten</span>
+          </span>
+          <span class="srow-end"><span class="chip chip-soft-violet">Review</span><span class="srow-time">vor 18 Min</span><svg class="ic chev" aria-hidden="true"><use href="#i-right"/></svg></span>
+        </button>
+        <button class="session-row" type="button" data-session-open="set">
+          <span class="srow-tile coral" aria-hidden="true"><svg class="ic"><use href="#i-sliders"/></svg></span>
+          <span class="srow-body">
+            <span class="srow-title">Richtung C Werkhalle: Settings-Slide-over</span>
+            <span class="srow-meta">omp-web · deepseek-v4 · 9 Nachrichten</span>
+          </span>
+          <span class="srow-end"><span class="chip">Entwurf</span><span class="srow-time">vor 1 Std</span><svg class="ic chev" aria-hidden="true"><use href="#i-right"/></svg></span>
+        </button>
+        <button class="session-row" type="button" data-session-open="search">
+          <span class="srow-tile success" aria-hidden="true"><svg class="ic"><use href="#i-search"/></svg></span>
+          <span class="srow-body">
+            <span class="srow-title">StarSearch: Kandidaten-Dedup prüfen</span>
+            <span class="srow-meta">StarSearch · claude-sonnet-4-5 · 21 Nachrichten</span>
+          </span>
+          <span class="srow-end"><span class="chip chip-soft-coral">Pausiert</span><span class="srow-time">vor 3 Std</span><svg class="ic chev" aria-hidden="true"><use href="#i-right"/></svg></span>
+        </button>
+        <button class="session-row" type="button" data-session-open="news">
+          <span class="srow-tile violet" aria-hidden="true"><svg class="ic"><use href="#i-mail"/></svg></span>
+          <span class="srow-body">
+            <span class="srow-title">Newsletter KI-Tools: Ausgabe 42</span>
+            <span class="srow-meta">StarSearch · deepseek-v4 · 6 Nachrichten</span>
+          </span>
+          <span class="srow-end"><span class="chip">Geplant</span><span class="srow-time">gestern</span><svg class="ic chev" aria-hidden="true"><use href="#i-right"/></svg></span>
+        </button>
+      </div>
+      <div class="nav-fab-space" aria-hidden="true"></div>
+      <button class="fab" type="button" aria-label="Neue Sitzung starten" data-toast="Neue Sitzung würde hier starten (Demo)"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button>
+    </div>
+
+    <div class="page-rail">
+      <section class="rail-plate panel rail-projects" aria-labelledby="rail-proj-title">
+        <div class="rail-head">
+          <h2 class="rail-title" id="rail-proj-title"><svg class="ic" aria-hidden="true"><use href="#i-folder"/></svg>Projekte</h2>
+          <span class="rail-count">2 aktiv</span>
+        </div>
+        <div class="project-row">
+          <span class="project-ico" aria-hidden="true">o</span>
+          <span class="project-body">
+            <span class="project-name">omp-web</span>
+            <span class="project-meta">main · 3 Sitzungen · 2 Worktrees</span>
+          </span>
+          <span class="project-state">aktiv</span>
+        </div>
+        <div class="project-row">
+          <span class="project-ico coral" aria-hidden="true">S</span>
+          <span class="project-body">
+            <span class="project-name">StarSearch</span>
+            <span class="project-meta">feature/dedup · 1 Sitzung</span>
+          </span>
+          <span class="project-state">1 Bot</span>
+        </div>
+      </section>
+
+      <section class="rail-plate panel" aria-labelledby="rail-tools-title">
+        <div class="rail-head">
+          <h2 class="rail-title" id="rail-tools-title"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg>Werkzeuge</h2>
+          <span class="rail-count">6 Orte</span>
+        </div>
+        <div class="tools-grid">
+          <button class="tool-tile" type="button" data-toast="Worktrees sind im Dummy nicht ausgebaut"><span class="tile-ico" aria-hidden="true"><svg class="ic"><use href="#i-branch"/></svg></span>Worktrees</button>
+          <button class="tool-tile" type="button" data-toast="Terminal ist im Dummy nicht ausgebaut"><span class="tile-ico coral" aria-hidden="true"><svg class="ic"><use href="#i-term"/></svg></span>Terminal</button>
+          <button class="tool-tile" type="button" data-toast="Statistiken sind im Dummy nicht ausgebaut"><span class="tile-ico success" aria-hidden="true"><svg class="ic"><use href="#i-chart"/></svg></span>Statistiken</button>
+          <button class="tool-tile" type="button" data-toast="Newsletter ist im Dummy nicht ausgebaut"><span class="tile-ico" aria-hidden="true"><svg class="ic"><use href="#i-mail"/></svg></span>Newsletter</button>
+          <button class="tool-tile" type="button" data-goto="calendar"><span class="tile-ico coral" aria-hidden="true"><svg class="ic"><use href="#i-clock"/></svg></span>Scheduled Tasks</button>
+          <button class="tool-tile" type="button" data-goto="settings"><span class="tile-ico success" aria-hidden="true"><svg class="ic"><use href="#i-puzzle"/></svg></span>Skills &amp; Plugins</button>
+        </div>
+      </section>
+
+      <section class="rail-plate panel" aria-labelledby="rail-bots-title">
+        <div class="rail-head">
+          <h2 class="rail-title" id="rail-bots-title"><svg class="ic" aria-hidden="true"><use href="#i-bot"/></svg>Bots</h2>
+          <span class="rail-count">2 online</span>
+        </div>
+        <div>
+          <div class="bot-row">
+            <span class="bot-ava" aria-hidden="true">ad</span>
+            <span class="bot-body"><span class="bot-name">ada</span><br><span class="bot-meta">Master · Orchestrierung</span></span>
+            <span class="bot-on"><span class="dot"></span>online</span>
+          </div>
+          <div class="bot-row">
+            <span class="bot-ava coral" aria-hidden="true">op</span>
+            <span class="bot-body"><span class="bot-name">ops</span><br><span class="bot-meta">Toolchain · Rendering</span></span>
+            <span class="bot-on"><span class="dot"></span>online</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="rail-plate panel" aria-labelledby="rail-today-title">
+        <div class="rail-head">
+          <h2 class="rail-title" id="rail-today-title"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg>Heute</h2>
+          <span class="rail-count">21. Dez</span>
+        </div>
+        <div class="stats-row">
+          <div class="stat"><b>4</b><span>Sitzungen</span></div>
+          <div class="stat"><b>312k</b><span>Tokens</span></div>
+          <div class="stat"><b>$1,84</b><span>Kosten</span></div>
+        </div>
+      </section>
+    </div>
+
+  </section>
+
+  <!-- =========================================================
+       SCREEN 3 — KALENDER
+       ========================================================= -->
+  <section class="screen" data-view="calendar" aria-label="Kalender">
+    <header class="page-head">
+      <div>
+        <p class="eyebrow">Kalender · Dezember 2026</p>
+        <h1>Kalender</h1>
+        <p class="sub">5 Termine und 2 Scheduled Tasks · 6-Wochen-Raster</p>
+      </div>
+      <div class="page-actions">
+        <div class="seg" role="group" aria-label="Kalenderansicht">
+          <button type="button" aria-pressed="true">Monat</button>
+          <button type="button" aria-pressed="false" data-toast="Wochenansicht ist im Dummy nicht ausgebaut">Woche</button>
+          <button type="button" aria-pressed="false" data-toast="Agenda ist im Dummy nicht ausgebaut">Agenda</button>
+        </div>
+        <button class="btn btn-today" type="button" id="cal-today-btn">Heute</button>
+        <button class="btn btn-primary" type="button" data-new-event><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Neuer Termin</button>
+      </div>
+    </header>
+
+    <div class="cal-plate panel">
+      <div class="cal-top">
+        <h2>Dezember 2026</h2>
+        <span class="chip cal-chip">6-Wochen-Raster</span>
+        <button class="chip-btn cal-today-inline only-mobile" type="button" data-today>Heute</button>
+        <div class="cal-nav">
+          <button class="ic-btn" type="button" aria-label="Vorheriger Monat" data-toast="Monatswechsel ist im Dummy deaktiviert"><svg class="ic" aria-hidden="true"><use href="#i-left"/></svg></button>
+          <button class="ic-btn" type="button" aria-label="Nächster Monat" data-toast="Monatswechsel ist im Dummy deaktiviert"><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button>
+        </div>
+      </div>
+      <div class="weekdays" aria-hidden="true">
+        <span>Mo</span><span>Di</span><span>Mi</span><span>Do</span><span>Fr</span><span>Sa</span><span>So</span>
+      </div>
+      <div class="cal-grid" id="cal-grid" role="group" aria-label="Monat Dezember 2026"></div>
+    </div>
+
+    <div class="page-rail">
+      <section class="day-plate panel" aria-labelledby="day-title">
+        <div class="day-head">
+          <div>
+            <h2 id="day-title">Montag, 21. Dezember</h2>
+            <p class="sub" id="day-sub">2 Termine · 1 Scheduled Task</p>
+          </div>
+          <span class="chip chip-soft-violet" id="day-chip">Heute</span>
+        </div>
+        <div class="day-events" id="day-events" aria-live="polite"></div>
+        <div class="week-focus hide-mobile" aria-label="Fokus dieser Woche">
+          <div class="focus-row"><span class="focus-check" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span><span><b>Explorer-Overlay mobil</b><small>Umsetzung · Session läuft</small></span><span class="chip chip-soft-success">72 %</span></div>
+          <div class="focus-row"><span class="focus-check wait" aria-hidden="true"><span class="dot"></span></span><span><b>Kalender-Wafer: 6-Wochen-Raster</b><small>Review · wartet auf Freigabe</small></span><span class="chip chip-soft-violet">Review</span></div>
+        </div>
+        <p class="day-note"><svg class="ic" aria-hidden="true"><use href="#i-spark"/></svg><span>Tagesfokus: Explorer-Overlay mobil und Kalender-Wafer.</span></p>
+      </section>
+
+      <section class="sched-plate panel" aria-labelledby="sched-title">
+        <div class="rail-head">
+          <h2 class="rail-title" id="sched-title"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>Scheduled Tasks</h2>
+          <span class="rail-count">2 aktiv</span>
+        </div>
+        <div>
+          <div class="sched-row">
+            <span class="sched-ico coral" aria-hidden="true"><svg class="ic"><use href="#i-mail"/></svg></span>
+            <span class="sched-body"><span class="sched-name">Newsletter KI-Tools</span><br><span class="sched-meta">Mo 08:00 · nächster Lauf 28. Dez</span></span>
+            <button class="switch sm" type="button" role="switch" aria-checked="true" aria-label="Newsletter KI-Tools aktiv" data-switch><span class="switch-track"><span class="switch-knob"></span></span></button>
+          </div>
+          <div class="sched-row">
+            <span class="sched-ico violet" aria-hidden="true"><svg class="ic"><use href="#i-search"/></svg></span>
+            <span class="sched-body"><span class="sched-name">Montags-Check omp-web</span><br><span class="sched-meta">Mo 07:30 · pausiert</span></span>
+            <button class="switch sm" type="button" role="switch" aria-checked="false" aria-label="Montags-Check omp-web aktiv" data-switch><span class="switch-track"><span class="switch-knob"></span></span></button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <button class="fab" type="button" aria-label="Neuer Termin" data-new-event><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button>
+  </section>
+
+  <!-- =========================================================
+       SCREEN 4 — LOGIN (Bonus)
+       ========================================================= -->
+  <section class="screen" data-view="login" aria-label="Anmeldung">
+    <div class="login-wrap">
+      <div class="login-card panel">
+        <span class="login-logo" aria-hidden="true"><svg class="ic"><use href="#i-logo"/></svg></span>
+        <div>
+          <p class="eyebrow">omp-web · Studio Noir</p>
+          <h1>Willkommen zurück im Studio.</h1>
+        </div>
+        <p class="sub">Melde dich mit dem Access-Passwort an, um Sitzungen, Kalender und Einstellungen auf deinem Host zu öffnen.</p>
+        <form class="login-form" id="login-form" autocomplete="off">
+          <label class="field-label" for="login-pw">Access-Passwort</label>
+          <div class="pw-wrap">
+            <input class="field" id="login-pw" type="password" value="studio-noir-demo" autocomplete="current-password">
+            <button class="ic-btn" type="button" data-pw-toggle="login-pw" aria-label="Passwort anzeigen" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></button>
+          </div>
+          <div class="login-row">
+            <span class="login-opt"><span class="mini-check" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span>Angemeldet bleiben</span>
+            <button class="chip-btn" type="button" data-toast="Passwort-Zurücksetzen ist im Dummy nicht ausgebaut">Passwort vergessen?</button>
+          </div>
+          <button class="btn btn-primary" type="submit">Anmelden <svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button>
+        </form>
+        <p class="login-foot"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>Lokal auf deinem Host · keine Cloud-Anmeldung</p>
+      </div>
+    </div>
+
+    <div class="login-peek peek-a panel" aria-hidden="true">
+      <p class="peek-title">Dezember 2026</p>
+      <div class="peek-line"><span class="dot"></span>Newsletter KI-Tools · Mo 08:00</div>
+      <div class="peek-line coral"><span class="dot"></span>Design-Review omp-web · 10:00</div>
+      <div class="peek-line"><span class="dot"></span>Sprint-Planung · 14:00</div>
+    </div>
+    <div class="login-peek peek-b panel" aria-hidden="true">
+      <p class="peek-title">Sitzungen</p>
+      <div class="peek-line success"><span class="dot"></span>Sidebar Split-Pane · läuft</div>
+      <div class="peek-line"><span class="dot"></span>Kalender-Wafer · Review</div>
+      <div class="peek-line coral"><span class="dot"></span>StarSearch Dedup · pausiert</div>
+    </div>
+  </section>
+</main>
+
+<!-- =========================================================
+     SETTINGS — right slide-over layer
+     ========================================================= -->
+<aside class="settings-layer panel" data-view="settings" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+  <header class="settings-head">
+    <div>
+      <p class="eyebrow">Einstellungen</p>
+      <h2 id="settings-title">Studio einrichten</h2>
+      <p class="sub">Modelle, Rollen, Darstellung und Zugänge für omp-web.</p>
+    </div>
+    <div class="settings-head-actions">
+      <button class="ic-btn" type="button" data-theme-toggle aria-label="Theme wechseln">
+        <svg class="ic ic-moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        <svg class="ic ic-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+      </button>
+      <button class="ic-btn" type="button" id="settings-close" aria-label="Einstellungen schließen"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+  </header>
+
+  <div class="tabs" role="tablist" aria-label="Einstellungsbereiche">
+    <button class="tab" type="button" role="tab" id="tab-models" aria-selected="true" aria-controls="panel-models" data-tab="models">Modelle &amp; Rollen</button>
+    <button class="tab" type="button" role="tab" id="tab-appearance" aria-selected="false" aria-controls="panel-appearance" data-tab="appearance" tabindex="-1">Darstellung</button>
+    <button class="tab" type="button" role="tab" id="tab-phrases" aria-selected="false" aria-controls="panel-phrases" data-tab="phrases" tabindex="-1">Quick Phrases</button>
+    <button class="tab" type="button" role="tab" id="tab-access" aria-selected="false" aria-controls="panel-access" data-tab="access" tabindex="-1">Zugang</button>
+    <button class="tab" type="button" role="tab" id="tab-plugins" aria-selected="false" aria-controls="panel-plugins" data-tab="plugins" tabindex="-1">Skills &amp; Plugins</button>
+  </div>
+
+  <div class="settings-body">
+    <!-- Models -->
+    <section class="tab-panel is-active" id="panel-models" role="tabpanel" aria-labelledby="tab-models" data-panel="models">
+      <div class="sec-label"><h3>Rollen &amp; Modelle</h3><span>4 Rollen zugeordnet</span></div>
+
+      <div class="role-card">
+        <span class="role-ico" aria-hidden="true"><svg class="ic"><use href="#i-spark"/></svg></span>
+        <div class="role-info">
+          <div class="role-top"><span class="role-code">default</span><span class="role-name">Standard-Sitzung</span></div>
+          <p class="role-desc">Ausgewogen für Chat, Tools und längere Runs.</p>
+        </div>
+        <div class="menu-wrap">
+          <button class="chip-btn model-pick" type="button" data-role="default" aria-haspopup="listbox" aria-expanded="false"><span class="dot violet"></span><span class="pick-label">claude-sonnet-4-5</span><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></button>
+          <div class="menu" role="listbox" aria-label="Modell für default" hidden>
+            <button class="menu-item" type="button" role="option" aria-selected="true" data-value="claude-sonnet-4-5">claude-sonnet-4-5 <small>200k · Standard</small></button>
+            <button class="menu-item" type="button" role="option" aria-selected="false" data-value="gpt-5.2-codex">gpt-5.2-codex <small>Planung · Review</small></button>
+            <button class="menu-item" type="button" role="option" aria-selected="false" data-value="deepseek-v4">deepseek-v4 <small>schnell · günstig</small></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="role-card">
+        <span class="role-ico coral" aria-hidden="true"><svg class="ic"><use href="#i-term"/></svg></span>
+        <div class="role-info">
+          <div class="role-top"><span class="role-code">smol</span><span class="role-name">Schnelle Aufgaben</span></div>
+          <p class="role-desc">Kurze Klassifikationen, Umbenennungen und Statusfragen.</p>
+        </div>
+        <div class="menu-wrap">
+          <button class="chip-btn model-pick" type="button" data-role="smol" aria-haspopup="listbox" aria-expanded="false"><span class="dot coral"></span><span class="pick-label">deepseek-v4</span><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></button>
+          <div class="menu" role="listbox" aria-label="Modell für smol" hidden>
+            <button class="menu-item" type="button" role="option" aria-selected="true" data-value="deepseek-v4">deepseek-v4 <small>schnell · günstig</small></button>
+            <button class="menu-item" type="button" role="option" aria-selected="false" data-value="claude-sonnet-4-5">claude-sonnet-4-5 <small>200k · Standard</small></button>
+            <button class="menu-item" type="button" role="option" aria-selected="false" data-value="gpt-5.2-codex">gpt-5.2-codex <small>Planung · Review</small></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="role-card">
+        <span class="role-ico" aria-hidden="true"><svg class="ic"><use href="#i-grid"/></svg></span>
+        <div class="role-info">
+          <div class="role-top"><span class="role-code">plan</span><span class="role-name">Planung &amp; Review</span></div>
+          <p class="role-desc">Architektur, Arbeitszerlegung und Code-Review.</p>
+        </div>
+        <div class="menu-wrap">
+          <button class="chip-btn model-pick" type="button" data-role="plan" aria-haspopup="listbox" aria-expanded="false"><span class="dot violet"></span><span class="pick-label">gpt-5.2-codex</span><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></button>
+          <div class="menu" role="listbox" aria-label="Modell für plan" hidden>
+            <button class="menu-item" type="button" role="option" aria-selected="true" data-value="gpt-5.2-codex">gpt-5.2-codex <small>Planung · Review</small></button>
+            <button class="menu-item" type="button" role="option" aria-selected="false" data-value="claude-sonnet-4-5">claude-sonnet-4-5 <small>200k · Standard</small></button>
+            <button class="menu-item" type="button" role="option" aria-selected="false" data-value="deepseek-v4">deepseek-v4 <small>schnell · günstig</small></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="role-card">
+        <span class="role-ico success" aria-hidden="true"><svg class="ic"><use href="#i-bot"/></svg></span>
+        <div class="role-info">
+          <div class="role-top"><span class="role-code">task</span><span class="role-name">Subagenten</span></div>
+          <p class="role-desc">Parallele Workstreams mit eigenem Kontext und Werkzeugen.</p>
+        </div>
+        <div class="menu-wrap">
+          <button class="chip-btn model-pick" type="button" data-role="task" aria-haspopup="listbox" aria-expanded="false"><span class="dot violet"></span><span class="pick-label">claude-sonnet-4-5</span><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></button>
+          <div class="menu" role="listbox" aria-label="Modell für task" hidden>
+            <button class="menu-item" type="button" role="option" aria-selected="true" data-value="claude-sonnet-4-5">claude-sonnet-4-5 <small>200k · Standard</small></button>
+            <button class="menu-item" type="button" role="option" aria-selected="false" data-value="gpt-5.2-codex">gpt-5.2-codex <small>Planung · Review</small></button>
+            <button class="menu-item" type="button" role="option" aria-selected="false" data-value="deepseek-v4">deepseek-v4 <small>schnell · günstig</small></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sec-label"><h3>Sitzungsstart</h3><span>gilt für neue Sitzungen</span></div>
+      <div class="pref-row">
+        <div class="pref-copy">
+          <p class="pref-title">Standardmodus</p>
+          <p class="pref-desc">Fragen beantwortet omp direkt, Umsetzen plant und editiert im Worktree.</p>
+        </div>
+        <div class="seg" role="group" aria-label="Standardmodus">
+          <button type="button" aria-pressed="false" data-mode="ask">Fragen</button>
+          <button type="button" aria-pressed="true" data-mode="act">Umsetzen</button>
+        </div>
+      </div>
+      <div class="pref-row">
+        <div class="pref-copy">
+          <p class="pref-title">Thinking standardmäßig aktiv</p>
+          <p class="pref-desc">Erweiterte Überlegung vor Tool-Aufrufen; pro Sitzung umschaltbar.</p>
+        </div>
+        <button class="switch" type="button" role="switch" aria-checked="true" aria-label="Thinking standardmäßig aktiv" data-switch><span class="switch-track"><span class="switch-knob"></span></span></button>
+      </div>
+    </section>
+
+    <!-- Appearance -->
+    <section class="tab-panel" id="panel-appearance" role="tabpanel" aria-labelledby="tab-appearance" data-panel="appearance">
+      <div class="sec-label"><h3>Theme</h3><span>wirkt sofort</span></div>
+      <div class="theme-cards">
+        <button class="theme-card" type="button" data-theme-choice="dark" aria-pressed="true">
+          <span class="swatch sw-dark" aria-hidden="true"><span class="sw-glass"></span></span>
+          <span class="theme-copy"><span class="theme-name">Mitternacht</span><span class="theme-desc">Indigo-Schwarz mit Plasma-Violett und Koralle.</span></span>
+          <span class="theme-check" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span>
+        </button>
+        <button class="theme-card" type="button" data-theme-choice="light" aria-pressed="false">
+          <span class="swatch sw-light" aria-hidden="true"><span class="sw-glass"></span></span>
+          <span class="theme-copy"><span class="theme-name">Tageslicht</span><span class="theme-desc">Lilaviolett und Elfenbein mit weißen Glasflächen.</span></span>
+          <span class="theme-check" aria-hidden="true"><svg class="ic"><use href="#i-check"/></svg></span>
+        </button>
+      </div>
+
+      <div class="sec-label"><h3>Atmosphäre &amp; Bewegung</h3><span>spatial canvas</span></div>
+      <div class="pref-row">
+        <div class="pref-copy">
+          <p class="pref-title">Atmosphäre langsam atmen lassen</p>
+          <p class="pref-desc">Das Farbfeld driftet über 26–38 Sekunden. Bei reduzierter Bewegung automatisch aus.</p>
+        </div>
+        <button class="switch" type="button" role="switch" aria-checked="true" aria-label="Atmosphäre langsam atmen lassen" data-switch="breath"><span class="switch-track"><span class="switch-knob"></span></span></button>
+      </div>
+      <div class="pref-row">
+        <div class="pref-copy">
+          <p class="pref-title">Bewegung reduzieren</p>
+          <p class="pref-desc">Deaktiviert Panel-Reveals, Dock-Scale und Atmung; der Verlauf bleibt statisch.</p>
+        </div>
+        <button class="switch" type="button" role="switch" aria-checked="false" aria-label="Bewegung reduzieren" data-switch="reduce"><span class="switch-track"><span class="switch-knob"></span></span></button>
+      </div>
+      <div class="pref-row">
+        <div class="pref-copy">
+          <p class="pref-title">Glasflächen kräftiger abdecken</p>
+          <p class="pref-desc">Mehr Trägerfläche hinter dem Frosted Glass für ruhigere Kontraste auf hellen Displays.</p>
+        </div>
+        <button class="switch" type="button" role="switch" aria-checked="false" aria-label="Glasflächen kräftiger abdecken" data-switch="glass"><span class="switch-track"><span class="switch-knob"></span></span></button>
+      </div>
+      <div class="pref-row">
+        <div class="pref-copy">
+          <p class="pref-title">Akzentfarbe</p>
+          <p class="pref-desc">Plasma-Violett ist der Studio-Anker; Koralle bleibt für Termine und Hinweise reserviert.</p>
+        </div>
+        <span class="chip chip-soft-violet"><span class="dot"></span>Plasma-Violett</span>
+      </div>
+    </section>
+
+    <!-- Quick phrases -->
+    <section class="tab-panel" id="panel-phrases" role="tabpanel" aria-labelledby="tab-phrases" data-panel="phrases">
+      <div class="sec-label"><h3>Quick Phrases</h3><span>4 gespeichert</span></div>
+      <div id="phrase-list" style="display:flex;flex-direction:column;gap:8px">
+        <div class="phrase-row"><span class="phrase-key">⌘1</span><input class="phrase-input" value="Fasse den aktuellen Diff zusammen." aria-label="Quick Phrase 1"><button class="ic-btn" type="button" aria-label="Quick Phrase löschen" data-del-phrase><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg></button></div>
+        <div class="phrase-row"><span class="phrase-key">⌘2</span><input class="phrase-input" value="Prüfe Kontraste, Fokus-Zustände und Touch-Targets." aria-label="Quick Phrase 2"><button class="ic-btn" type="button" aria-label="Quick Phrase löschen" data-del-phrase><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg></button></div>
+        <div class="phrase-row"><span class="phrase-key">⌘3</span><input class="phrase-input" value="Führe die betroffenen Tests aus und zeige die Messwerte." aria-label="Quick Phrase 3"><button class="ic-btn" type="button" aria-label="Quick Phrase löschen" data-del-phrase><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg></button></div>
+        <div class="phrase-row"><span class="phrase-key">⌘4</span><input class="phrase-input" value="Erstelle Screenshots in 1440×900 und 390×844." aria-label="Quick Phrase 4"><button class="ic-btn" type="button" aria-label="Quick Phrase löschen" data-del-phrase><svg class="ic" aria-hidden="true"><use href="#i-trash"/></svg></button></div>
+      </div>
+      <button class="btn" type="button" id="add-phrase"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Phrase hinzufügen</button>
+      <p class="sub" style="font-size:12.5px">Quick Phrases erscheinen im Chat über der Composer-Leiste und lassen sich per ⌘1–⌘4 einfügen.</p>
+    </section>
+
+    <!-- Access -->
+    <section class="tab-panel" id="panel-access" role="tabpanel" aria-labelledby="tab-access" data-panel="access">
+      <div class="sec-label"><h3>Access-Passwort</h3><span>schützt /login</span></div>
+      <div class="role-card" style="align-items:flex-start;flex-direction:column;gap:10px">
+        <div style="display:flex;align-items:center;gap:10px;width:100%">
+          <span class="role-ico" aria-hidden="true"><svg class="ic"><use href="#i-lock"/></svg></span>
+          <div class="role-info">
+            <div class="role-top"><span class="role-name">Zugriff auf omp-web</span></div>
+            <p class="role-desc">Gilt für /login, Sitzungen, Kalender und Einstellungen auf deinem Host.</p>
+          </div>
+        </div>
+        <div class="pw-wrap" style="width:100%">
+          <input class="field" id="access-pw" type="password" value="studio-noir-demo" aria-label="Access-Passwort">
+          <button class="ic-btn" type="button" data-pw-toggle="access-pw" aria-label="Passwort anzeigen" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg></button>
+        </div>
+      </div>
+      <div class="pref-row">
+        <div class="pref-copy">
+          <p class="pref-title">Anmeldung erforderlich</p>
+          <p class="pref-desc">Ohne gültiges Access-Passwort bleibt die Oberfläche auf /login.</p>
+        </div>
+        <button class="switch" type="button" role="switch" aria-checked="true" aria-label="Anmeldung erforderlich" data-switch><span class="switch-track"><span class="switch-knob"></span></span></button>
+      </div>
+      <div class="sec-label"><h3>Accounts</h3><span>3 angelegt</span></div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div class="account-row">
+          <span class="account-ava coral" aria-hidden="true">BS</span>
+          <span class="account-body"><span class="account-name">Benjamin Steimer</span><br><span class="account-meta">benjamin@omp.local · Owner</span></span>
+          <span class="chip chip-soft-violet">Owner</span>
+        </div>
+        <div class="account-row">
+          <span class="account-ava" aria-hidden="true">ad</span>
+          <span class="account-body"><span class="account-name">ada</span><br><span class="account-meta">Bot · Master-Orchestrierung</span></span>
+          <span class="chip">Bot</span>
+        </div>
+        <div class="account-row">
+          <span class="account-ava success" aria-hidden="true">op</span>
+          <span class="account-body"><span class="account-name">ops</span><br><span class="account-meta">Bot · Toolchain &amp; Rendering</span></span>
+          <span class="chip">Bot</span>
+        </div>
+      </div>
+      <button class="btn" type="button" data-toast="Konto hinzufügen ist im Dummy nicht ausgebaut"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Konto hinzufügen</button>
+    </section>
+
+    <!-- Skills & plugins -->
+    <section class="tab-panel" id="panel-plugins" role="tabpanel" aria-labelledby="tab-plugins" data-panel="plugins">
+      <div class="sec-label"><h3>Skills &amp; Plugins</h3><span>4 installiert</span></div>
+      <div class="plugin-row">
+        <span class="plugin-ico" aria-hidden="true"><svg class="ic"><use href="#i-spark"/></svg></span>
+        <span class="plugin-body"><span class="plugin-name">functional-design</span><br><span class="plugin-desc">Design-Tokens, Motion und Kontrast-Hinweise für omp-web.</span></span>
+        <button class="switch sm" type="button" role="switch" aria-checked="true" aria-label="functional-design aktiv" data-switch><span class="switch-track"><span class="switch-knob"></span></span></button>
+      </div>
+      <div class="plugin-row">
+        <span class="plugin-ico success" aria-hidden="true"><svg class="ic"><use href="#i-term"/></svg></span>
+        <span class="plugin-body"><span class="plugin-name">playwright-core</span><br><span class="plugin-desc">Headless-Rendering, Screenshots und Browser-Checks.</span></span>
+        <button class="switch sm" type="button" role="switch" aria-checked="true" aria-label="playwright-core aktiv" data-switch><span class="switch-track"><span class="switch-knob"></span></span></button>
+      </div>
+      <div class="plugin-row">
+        <span class="plugin-ico coral" aria-hidden="true"><svg class="ic"><use href="#i-shield"/></svg></span>
+        <span class="plugin-body"><span class="plugin-name">steimercloud-deploy</span><br><span class="plugin-desc">DNS, Proxy-Host und Live-Verifikation für steimercloud.xyz.</span></span>
+        <button class="switch sm" type="button" role="switch" aria-checked="false" aria-label="steimercloud-deploy aktiv" data-switch><span class="switch-track"><span class="switch-knob"></span></span></button>
+      </div>
+      <div class="plugin-row">
+        <span class="plugin-ico" aria-hidden="true"><svg class="ic"><use href="#i-layers"/></svg></span>
+        <span class="plugin-body"><span class="plugin-name">memory-mcp</span><br><span class="plugin-desc">Projektwissen und Notizen als MCP-Ressourcen.</span></span>
+        <button class="switch sm" type="button" role="switch" aria-checked="true" aria-label="memory-mcp aktiv" data-switch><span class="switch-track"><span class="switch-knob"></span></span></button>
+      </div>
+      <button class="btn" type="button" data-toast="Plugin installieren ist im Dummy nicht ausgebaut"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg>Plugin installieren</button>
+    </section>
+  </div>
+
+  <footer class="settings-foot">
+    <span class="save-note"><span class="dot"></span>Änderungen automatisch gespeichert</span>
+    <button class="btn btn-primary" type="button" id="settings-done">Fertig</button>
+  </footer>
+</aside>
+
+<!-- =========================================================
+     EVENT DIALOG
+     ========================================================= -->
+<div class="overlay" id="event-overlay" hidden>
+  <div class="modal panel" role="dialog" aria-modal="true" aria-labelledby="event-title">
+    <div class="modal-head">
+      <div>
+        <p class="eyebrow" id="event-eyebrow">Termin bearbeiten</p>
+        <h2 id="event-title">Design-Review omp-web</h2>
+        <p class="sub" id="event-date">Montag, 21. Dezember 2026</p>
+      </div>
+      <button class="ic-btn" type="button" data-close-overlay aria-label="Dialog schließen" data-autofocus><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <form class="form-grid" id="event-form" autocomplete="off">
+      <div>
+        <label class="field-label" for="ev-title">Titel</label>
+        <input class="field" id="ev-title" type="text" value="Design-Review omp-web" placeholder="Titel des Termins">
+      </div>
+      <div class="field-row">
+        <div>
+          <label class="field-label" for="ev-start">Beginn</label>
+          <input class="field" id="ev-start" type="time" value="10:00">
+        </div>
+        <div>
+          <label class="field-label" for="ev-end">Ende</label>
+          <input class="field" id="ev-end" type="time" value="10:45">
+        </div>
+      </div>
+      <div>
+        <span class="field-label" id="ev-cal-label">Kalender</span>
+        <div class="cal-picks" role="group" aria-labelledby="ev-cal-label">
+          <button class="cal-pick" type="button" data-cal="violet" aria-pressed="true"><span class="dot"></span>Arbeit</button>
+          <button class="cal-pick" type="button" data-cal="coral" aria-pressed="false"><span class="dot"></span>Persönlich</button>
+          <button class="cal-pick" type="button" data-cal="success" aria-pressed="false"><span class="dot"></span>Scheduled Task</button>
+        </div>
+      </div>
+      <div>
+        <label class="field-label" for="ev-loc">Ort / Kontext</label>
+        <input class="field" id="ev-loc" type="text" value="Worktree feature/sidebar-split · Raum Studio">
+      </div>
+      <div>
+        <label class="field-label" for="ev-desc">Beschreibung</label>
+        <textarea class="field" id="ev-desc" rows="3">Studio-Noir-Konzept, Kontraste und Mobile-Touch-Targets prüfen.</textarea>
+      </div>
+    </form>
+    <div class="modal-foot">
+      <button class="btn" type="button" data-close-overlay>Abbrechen</button>
+      <button class="btn btn-primary" type="submit" form="event-form" id="event-save">Termin speichern</button>
+    </div>
+  </div>
+</div>
+
+<!-- =========================================================
+     COMMAND PALETTE
+     ========================================================= -->
+<div class="overlay palette-overlay" id="palette-overlay" hidden>
+  <div class="modal palette panel" role="dialog" aria-modal="true" aria-label="Befehlspalette">
+    <div class="pal-search">
+      <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+      <input id="palette-input" type="text" placeholder="Sitzungen, Ansichten, Aktionen durchsuchen …" aria-label="Befehlspalette durchsuchen" autocomplete="off">
+      <span class="chip">Esc</span>
+    </div>
+    <div class="pal-list" id="palette-list" role="listbox" aria-label="Befehle"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="studio-noir.js"></script>
+</body>
+</html>

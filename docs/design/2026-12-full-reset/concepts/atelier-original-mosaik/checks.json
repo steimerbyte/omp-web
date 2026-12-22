@@ -1,0 +1,2201 @@
+{
+  "slug": "atelier-original-mosaik",
+  "item": 114,
+  "generatedAt": "2026-12-21T22:53:29.432Z",
+  "startedAt": "2026-12-21T22:51:46.309Z",
+  "durationMs": 103130,
+  "command": "flock /tmp/omp-global-build.lock -c 'taskset -c 0,1 node docs/design/2026-12-full-reset/concepts/atelier-original-mosaik/verify.mjs'",
+  "overall": "PASS",
+  "summary": {
+    "total": 20,
+    "passed": 20,
+    "failed": 0,
+    "pending": 0
+  },
+  "metrics": {
+    "secrets": 0,
+    "pngCount": 41,
+    "mosaikShowcaseShots": 14,
+    "conceptBytes": 16554,
+    "documentedDeviations": 14,
+    "browser": "chromium headless",
+    "loads": 106,
+    "loadsFailed": 0,
+    "externalRequests": 0,
+    "websockets": 0,
+    "consoleErrors": 0,
+    "pageErrors": 0,
+    "failedLocalRequests": 0,
+    "themeMismatches": 0,
+    "viewMismatches": 0,
+    "overlayMismatches": 0,
+    "overflowLoads": 0,
+    "maxOverflowPx": 0,
+    "offscreenControls": 0,
+    "clippedTexts": 0,
+    "overlaps": 0,
+    "brokenImages": 0,
+    "contrastNodesChecked": 6228,
+    "placeholderChecked": 112,
+    "contrastViolations": 0,
+    "contrastUncertain": 0,
+    "contrastMinRatio": 5.02,
+    "touchChecked": 772,
+    "touchViolations": 0,
+    "guardedMixElements": 0,
+    "layoutInvariants": "11/11",
+    "settingsResponsive": [
+      {
+        "vpKey": "1024x768",
+        "theme": "dark",
+        "w": 972.8,
+        "x": 25.6,
+        "h": 729.6,
+        "y": 19.2,
+        "sw": 1024,
+        "iw": 1024,
+        "errors": 0
+      },
+      {
+        "vpKey": "390x844",
+        "theme": "dark",
+        "w": 374,
+        "x": 8,
+        "h": 828,
+        "y": 8,
+        "sw": 390,
+        "iw": 390,
+        "errors": 0
+      },
+      {
+        "vpKey": "390x844",
+        "theme": "light",
+        "w": 374,
+        "x": 8,
+        "h": 828,
+        "y": 8,
+        "sw": 390,
+        "iw": 390,
+        "errors": 0
+      }
+    ],
+    "focusTests": 5,
+    "focusFailed": 0,
+    "motionTests": 6,
+    "motionFailed": 0,
+    "mosaikGuards": {
+      "protectedMix": 0,
+      "presence": {
+        "widgets": 5,
+        "projectCards": 2,
+        "kpis": 7,
+        "bentoTasks": 3,
+        "dsRows": 3
+      }
+    },
+    "buttonParity": "PASS",
+    "buttonParitySummary": "9/9 Regionen ok; akzeptierte Abweichungen=0; FAIL: -",
+    "totalLoads": 106,
+    "totalChecks": 20,
+    "passed": 20,
+    "failed": 0,
+    "durationMs": 103130
+  },
+  "checks": [
+    {
+      "id": "files_required",
+      "label": "Pflichtdateien vorhanden",
+      "status": "PASS",
+      "detail": "16/16 vorhanden"
+    },
+    {
+      "id": "offline_static",
+      "label": "0 externe URLs in HTML/CSS/JS/MJS",
+      "status": "PASS",
+      "detail": "keine externen Referenzen",
+      "evidence": {
+        "hits": []
+      }
+    },
+    {
+      "id": "secrets",
+      "label": "Keine Secret-Muster in Quellen",
+      "status": "PASS",
+      "detail": "0 Treffer"
+    },
+    {
+      "id": "fonts_local",
+      "label": "Lokale Schriften (keine Remote-Fonts, alle Dateien vorhanden)",
+      "status": "PASS",
+      "detail": "woff2=4, urls=4, remote=0, fehlend=0"
+    },
+    {
+      "id": "html_integrity",
+      "label": "HTML integrität (keine doppelten IDs, Icons definiert, mix.css nach styles.css, keine Remote-Assets)",
+      "status": "PASS",
+      "detail": "dupIds=0, missingIcons=0, mixAfterStyles=true, remoteAssets=false",
+      "evidence": {
+        "dupIds": [],
+        "missingIcons": []
+      }
+    },
+    {
+      "id": "manifest_pngs",
+      "label": "manifest.json + PNGs (Bytes/SHA-256/Dimensionen, nicht leer, Mosaik-Showcase, Themes/Viewports)",
+      "status": "PASS",
+      "detail": "shots=41, diskPngs=41, mosaikShots=14, mosaikScreens=4/4, themes=dark/light, viewports=1440x900+390x844, errors=0",
+      "evidence": {
+        "manifestErrors": [],
+        "pngErrors": [],
+        "count": 41
+      }
+    },
+    {
+      "id": "concept_md",
+      "label": "CONCEPT.md (Sektionen Original/Atelier v2/Mosaik, Unverändert-Aussage, additiv, Abweichungen, verify-Verweis)",
+      "status": "PASS",
+      "detail": "bytes=16554, headings=10, original=true, atelier=true, mosaik=true, noMove=true, additive=true, deviations=14"
+    },
+    {
+      "id": "offline_runtime",
+      "label": "0 externe Requests/WebSockets über alle Läufe",
+      "status": "PASS",
+      "detail": "loads=106, external=0"
+    },
+    {
+      "id": "runtime_errors",
+      "label": "0 Console-/Page-Errors, 0 fehlgeschlagene lokale Requests",
+      "status": "PASS",
+      "detail": "console=0, page=0, failedLocal=0, loadsFailed=0"
+    },
+    {
+      "id": "themes",
+      "label": "Dark/Light korrekt gesetzt (Root, Body, Hintergrund-Luminanz)",
+      "status": "PASS",
+      "detail": "loads=106, mismatches=0"
+    },
+    {
+      "id": "views",
+      "label": "Jeder Screen zeigt die erwartete View bzw. Auth-Screen",
+      "status": "PASS",
+      "detail": "loads=106, mismatches=0"
+    },
+    {
+      "id": "overlay_states",
+      "label": "URL-Overlay-Zustände öffnen wie erwartet",
+      "status": "PASS",
+      "detail": "loads=106, mismatches=0"
+    },
+    {
+      "id": "overflow_viewport",
+      "label": "Kein horizontaler Overflow / keine offscreen Controls / keine abgeschnittenen Texte / keine Overlaps / keine kaputten Bilder",
+      "status": "PASS",
+      "detail": "overflowLoads=0 (maxPx=0), offscreen=0, clipped=0, overlaps=0, brokenImgs=0",
+      "evidence": {
+        "allOffscreenSamples": [],
+        "allClipped": [],
+        "allOverlapSamples": []
+      }
+    },
+    {
+      "id": "contrast",
+      "label": "WCAG-AA-Kontrast Textknoten + Placeholder (0 Verstöße, 0 unbestimmt)",
+      "status": "PASS",
+      "detail": "nodes=6228, placeholders=112, violations=0, uncertain=0, minRatio=5.02",
+      "evidence": {
+        "allContrastViolations": []
+      }
+    },
+    {
+      "id": "touch",
+      "label": "Touch-Ziele ≥44×44 px bei 390×844",
+      "status": "PASS",
+      "detail": "checked=772, violations=0",
+      "evidence": {
+        "allTouchViolations": []
+      }
+    },
+    {
+      "id": "layout_fidelity",
+      "label": "Layout-Invarianten gegen Original-Vertrag",
+      "status": "PASS",
+      "detail": "11/11 ok",
+      "evidence": {
+        "invariants": [
+          {
+            "id": "rail_72",
+            "label": "Rail 72 px links (1440/1024 × dark/light)",
+            "pass": true,
+            "detail": "1440x900/dark/chat:72@0 1440x900/light/chat:72@0 1024x768/dark/chat:72@0 1024x768/dark/calendar-month:72@0"
+          },
+          {
+            "id": "sidebar_320",
+            "label": "Sidebar 320 px ab x=72 (1440/1024)",
+            "pass": true,
+            "detail": "1440x900/dark/chat:320@72 1440x900/light/chat:320@72 1024x768/dark/chat:320@72 1024x768/dark/calendar-month:320@72"
+          },
+          {
+            "id": "topbar_48",
+            "label": "Topbar 48 px hoch (1440/1024)",
+            "pass": true,
+            "detail": "1440x900/dark/chat:48 1440x900/light/chat:48 1024x768/dark/chat:48 1024x768/dark/calendar-month:48"
+          },
+          {
+            "id": "chat_column_760",
+            "label": "Chat-Spalte 760 px zentriert + Composer bis 840 px zentriert (1440 dark/light)",
+            "pass": true,
+            "detail": "1440x900/dark/chat: transcript=760 composer=840 centered=true | 1440x900/light/chat: transcript=760 composer=840 centered=true",
+            "measured": [
+              {
+                "key": "1440x900/dark/chat",
+                "tr": {
+                  "x": 536,
+                  "y": -329,
+                  "w": 760,
+                  "h": 1049
+                },
+                "main": {
+                  "x": 392,
+                  "y": 48,
+                  "w": 1048,
+                  "h": 852
+                },
+                "comp": {
+                  "x": 496,
+                  "y": 772,
+                  "w": 840,
+                  "h": 116
+                },
+                "centered": true
+              },
+              {
+                "key": "1440x900/light/chat",
+                "tr": {
+                  "x": 536,
+                  "y": -329,
+                  "w": 760,
+                  "h": 1049
+                },
+                "main": {
+                  "x": 392,
+                  "y": 48,
+                  "w": 1048,
+                  "h": 852
+                },
+                "comp": {
+                  "x": 496,
+                  "y": 772,
+                  "w": 840,
+                  "h": 116
+                },
+                "centered": true
+              }
+            ]
+          },
+          {
+            "id": "main_after_chrome",
+            "label": "Main beginnt bei x=392 und füllt Restbreite",
+            "pass": true,
+            "detail": "1440x900/dark/chat: x=392 w=1048 | 1024x768/dark/chat: x=392 w=632",
+            "measured": [
+              {
+                "key": "1440x900/dark/chat",
+                "main": {
+                  "x": 392,
+                  "y": 48,
+                  "w": 1048,
+                  "h": 852
+                }
+              },
+              {
+                "key": "1024x768/dark/chat",
+                "main": {
+                  "x": 392,
+                  "y": 48,
+                  "w": 632,
+                  "h": 720
+                }
+              }
+            ]
+          },
+          {
+            "id": "calendar_7x6",
+            "label": "Kalender Monatsraster 7×6 (42 Zellen, Mo–So, gleiche Spalten/Zeilen)",
+            "pass": true,
+            "detail": "5 Läufe; 1440x900/dark: cells=42 7×6 spread=0.1/0 | 1440x900/light: cells=42 7×6 spread=0.1/0 | 1024x768/dark: cells=42 7×6 spread=0/0 | 1024x768/light: cells=42 7×6 spread=0/0 | 390x844/dark: cells=42 7×6 spread=0/0",
+            "measured": [
+              {
+                "key": "1440x900/dark",
+                "cells": 42,
+                "cols": 7,
+                "rows": 6,
+                "colSpread": 0.1,
+                "rowSpread": 0,
+                "headers": "mo di mi do fr sa so",
+                "colWidths": [
+                  143.8,
+                  143.9,
+                  143.9,
+                  143.9,
+                  143.9,
+                  143.9,
+                  143.9
+                ],
+                "rowHeights": [
+                  122.8,
+                  122.8,
+                  122.8,
+                  122.8,
+                  122.8,
+                  122.8
+                ]
+              },
+              {
+                "key": "1440x900/light",
+                "cells": 42,
+                "cols": 7,
+                "rows": 6,
+                "colSpread": 0.1,
+                "rowSpread": 0,
+                "headers": "mo di mi do fr sa so",
+                "colWidths": [
+                  143.8,
+                  143.9,
+                  143.9,
+                  143.9,
+                  143.9,
+                  143.9,
+                  143.9
+                ],
+                "rowHeights": [
+                  122.8,
+                  122.8,
+                  122.8,
+                  122.8,
+                  122.8,
+                  122.8
+                ]
+              },
+              {
+                "key": "1024x768/dark",
+                "cells": 42,
+                "cols": 7,
+                "rows": 6,
+                "colSpread": 0,
+                "rowSpread": 0,
+                "headers": "mo di mi do fr sa so",
+                "colWidths": [
+                  85.6,
+                  85.6,
+                  85.6,
+                  85.6,
+                  85.6,
+                  85.6,
+                  85.6
+                ],
+                "rowHeights": [
+                  90,
+                  90,
+                  90,
+                  90,
+                  90,
+                  90
+                ]
+              },
+              {
+                "key": "1024x768/light",
+                "cells": 42,
+                "cols": 7,
+                "rows": 6,
+                "colSpread": 0,
+                "rowSpread": 0,
+                "headers": "mo di mi do fr sa so",
+                "colWidths": [
+                  85.6,
+                  85.6,
+                  85.6,
+                  85.6,
+                  85.6,
+                  85.6,
+                  85.6
+                ],
+                "rowHeights": [
+                  90,
+                  90,
+                  90,
+                  90,
+                  90,
+                  90
+                ]
+              },
+              {
+                "key": "390x844/dark",
+                "cells": 42,
+                "cols": 7,
+                "rows": 6,
+                "colSpread": 0,
+                "rowSpread": 0,
+                "headers": "mo di mi do fr sa so",
+                "colWidths": [
+                  53.3,
+                  53.3,
+                  53.3,
+                  53.3,
+                  53.3,
+                  53.3,
+                  53.3
+                ],
+                "rowHeights": [
+                  90.4,
+                  90.4,
+                  90.4,
+                  90.4,
+                  90.4,
+                  90.4
+                ]
+              }
+            ]
+          },
+          {
+            "id": "explorer_file_pane",
+            "label": "Explorer: Datei-Panel rechts (575 px), Chatspalte 473 px, Composer überlappt Panel nicht",
+            "pass": true,
+            "detail": "filePane={\"x\":865,\"y\":48,\"w\":575,\"h\":852} main={\"x\":392,\"y\":48,\"w\":473,\"h\":852} composer={\"x\":416,\"y\":718.2,\"w\":425,\"h\":169.8}",
+            "measured": {
+              "fp": {
+                "x": 865,
+                "y": 48,
+                "w": 575,
+                "h": 852
+              },
+              "main": {
+                "x": 392,
+                "y": 48,
+                "w": 473,
+                "h": 852
+              },
+              "comp": {
+                "x": 416,
+                "y": 718.2,
+                "w": 425,
+                "h": 169.8
+              }
+            }
+          },
+          {
+            "id": "login_card",
+            "label": "Login-Karte ~460 px (mobil volle Breite) zentriert, Auth-Screen aktiv (1440/390)",
+            "pass": true,
+            "detail": "1440x900/dark/login: card={\"x\":490,\"y\":374.3,\"w\":460,\"h\":283.6} | 1440x900/light/login: card={\"x\":490,\"y\":374.3,\"w\":460,\"h\":283.6} | 390x844/dark/login: card={\"x\":12,\"y\":311,\"w\":366,\"h\":326.8}",
+            "measured": [
+              {
+                "key": "1440x900/dark/login",
+                "g": {
+                  "rail": null,
+                  "sidebar": null,
+                  "topbar": null,
+                  "main": null,
+                  "transcriptScroll": null,
+                  "transcript": null,
+                  "emptyCard": null,
+                  "composer": null,
+                  "composerArea": null,
+                  "filePane": null,
+                  "authCard": {
+                    "x": 490,
+                    "y": 374.3,
+                    "w": 460,
+                    "h": 283.6
+                  },
+                  "authScreen": {
+                    "x": 0,
+                    "y": 0,
+                    "w": 1440,
+                    "h": 900
+                  },
+                  "settings": null,
+                  "settingsNav": null,
+                  "settingsBody": null,
+                  "daySheet": null,
+                  "eventDialog": null,
+                  "lightbox": null,
+                  "navGrid": null,
+                  "sidebarDrawer": null,
+                  "projectWidgets": null,
+                  "filterRow": null,
+                  "statsBento": null,
+                  "taskList": null,
+                  "calToolbar": null,
+                  "calMonthGrid": null,
+                  "styles": {
+                    "railDisplay": "flex",
+                    "sidebarDisplay": "flex",
+                    "taskListDisplay": "grid",
+                    "taskListCols": 3,
+                    "statsBentoDisplay": "grid",
+                    "statsBentoCols": 3,
+                    "widgetsDisplay": "grid",
+                    "widgetsCols": 3
+                  }
+                },
+                "view": {
+                  "sections": [],
+                  "authVisible": true,
+                  "bodyView": "login"
+                },
+                "vp": {
+                  "name": "desktop",
+                  "width": 1440,
+                  "height": 900
+                }
+              },
+              {
+                "key": "1440x900/light/login",
+                "g": {
+                  "rail": null,
+                  "sidebar": null,
+                  "topbar": null,
+                  "main": null,
+                  "transcriptScroll": null,
+                  "transcript": null,
+                  "emptyCard": null,
+                  "composer": null,
+                  "composerArea": null,
+                  "filePane": null,
+                  "authCard": {
+                    "x": 490,
+                    "y": 374.3,
+                    "w": 460,
+                    "h": 283.6
+                  },
+                  "authScreen": {
+                    "x": 0,
+                    "y": 0,
+                    "w": 1440,
+                    "h": 900
+                  },
+                  "settings": null,
+                  "settingsNav": null,
+                  "settingsBody": null,
+                  "daySheet": null,
+                  "eventDialog": null,
+                  "lightbox": null,
+                  "navGrid": null,
+                  "sidebarDrawer": null,
+                  "projectWidgets": null,
+                  "filterRow": null,
+                  "statsBento": null,
+                  "taskList": null,
+                  "calToolbar": null,
+                  "calMonthGrid": null,
+                  "styles": {
+                    "railDisplay": "flex",
+                    "sidebarDisplay": "flex",
+                    "taskListDisplay": "grid",
+                    "taskListCols": 3,
+                    "statsBentoDisplay": "grid",
+                    "statsBentoCols": 3,
+                    "widgetsDisplay": "grid",
+                    "widgetsCols": 3
+                  }
+                },
+                "view": {
+                  "sections": [],
+                  "authVisible": true,
+                  "bodyView": "login"
+                },
+                "vp": {
+                  "name": "desktop",
+                  "width": 1440,
+                  "height": 900
+                }
+              },
+              {
+                "key": "390x844/dark/login",
+                "g": {
+                  "rail": null,
+                  "sidebar": null,
+                  "topbar": null,
+                  "main": null,
+                  "transcriptScroll": null,
+                  "transcript": null,
+                  "emptyCard": null,
+                  "composer": null,
+                  "composerArea": null,
+                  "filePane": null,
+                  "authCard": {
+                    "x": 12,
+                    "y": 311,
+                    "w": 366,
+                    "h": 326.8
+                  },
+                  "authScreen": {
+                    "x": 0,
+                    "y": 0,
+                    "w": 390,
+                    "h": 844
+                  },
+                  "settings": null,
+                  "settingsNav": null,
+                  "settingsBody": null,
+                  "daySheet": null,
+                  "eventDialog": null,
+                  "lightbox": null,
+                  "navGrid": null,
+                  "sidebarDrawer": null,
+                  "projectWidgets": null,
+                  "filterRow": null,
+                  "statsBento": null,
+                  "taskList": null,
+                  "calToolbar": null,
+                  "calMonthGrid": null,
+                  "styles": {
+                    "railDisplay": "none",
+                    "sidebarDisplay": "flex",
+                    "taskListDisplay": "grid",
+                    "taskListCols": 2,
+                    "statsBentoDisplay": "grid",
+                    "statsBentoCols": 3,
+                    "widgetsDisplay": "grid",
+                    "widgetsCols": 3
+                  }
+                },
+                "view": {
+                  "sections": [],
+                  "authVisible": true,
+                  "bodyView": "login"
+                },
+                "vp": {
+                  "name": "mobile",
+                  "width": 390,
+                  "height": 844
+                }
+              }
+            ]
+          },
+          {
+            "id": "settings_geometry",
+            "label": "Settings-Fenster: Breite min(1180, 95vw) bzw. 100vw-16 mobil, zentriert, linke Nav-Spalte (1440/1024/390)",
+            "pass": true,
+            "detail": "1440x900/dark/settings-models: 1180x855@130 nav=223 exp=1180 | 1440x900/light/settings-models: 1180x855@130 nav=223 exp=1180 | 1024x768/dark/settings-models: 972.8x729.6@25.6 nav=223 exp=972.8 | 390x844/dark/settings-models: 374x828@8 nav=83 exp=374",
+            "measured": [
+              {
+                "key": "1440x900/dark/settings-models",
+                "s": {
+                  "x": 130,
+                  "y": 22.5,
+                  "w": 1180,
+                  "h": 855
+                },
+                "nav": {
+                  "x": 143,
+                  "y": 164.2,
+                  "w": 223,
+                  "h": 658.3
+                },
+                "expW": 1180,
+                "centered": true
+              },
+              {
+                "key": "1440x900/light/settings-models",
+                "s": {
+                  "x": 130,
+                  "y": 22.5,
+                  "w": 1180,
+                  "h": 855
+                },
+                "nav": {
+                  "x": 143,
+                  "y": 164.2,
+                  "w": 223,
+                  "h": 658.3
+                },
+                "expW": 1180,
+                "centered": true
+              },
+              {
+                "key": "1024x768/dark/settings-models",
+                "s": {
+                  "x": 25.6,
+                  "y": 19.2,
+                  "w": 972.8,
+                  "h": 729.6
+                },
+                "nav": {
+                  "x": 38.6,
+                  "y": 160.9,
+                  "w": 223,
+                  "h": 532.9
+                },
+                "expW": 972.8,
+                "centered": true
+              },
+              {
+                "key": "390x844/dark/settings-models",
+                "s": {
+                  "x": 8,
+                  "y": 8,
+                  "w": 374,
+                  "h": 828
+                },
+                "nav": {
+                  "x": 15,
+                  "y": 51.9,
+                  "w": 83,
+                  "h": 724.9
+                },
+                "expW": 374,
+                "centered": true
+              }
+            ]
+          },
+          {
+            "id": "calendar_toolbar_order",
+            "label": "Kalender-Toolbar Reihenfolge/Beschriftung unverändert",
+            "pass": true,
+            "detail": "dom=Zurück|Heute|Weiter|Monat|Woche|Tag|ICS importieren|Erinnerungen erlauben|+ Neuer Termin rowSpread=1",
+            "measured": {
+              "ok": true,
+              "detail": "dom=Zurück|Heute|Weiter|Monat|Woche|Tag|ICS importieren|Erinnerungen erlauben|+ Neuer Termin rowSpread=1",
+              "items": [
+                "Zurück",
+                "Heute",
+                "Weiter",
+                "Monat",
+                "Woche",
+                "Tag",
+                "ICS importieren",
+                "Erinnerungen erlauben",
+                "+ Neuer Termin"
+              ]
+            }
+          },
+          {
+            "id": "mobile_shell",
+            "label": "Mobil: Rail/Sidebar ausgeblendet, Nav-Grid 390 px, Drawer 320 px",
+            "pass": true,
+            "detail": "railHidden=true, sidebarHidden=true, navGrid={\"x\":0,\"y\":89,\"w\":390,\"h\":307}, drawer={\"x\":-0.3,\"y\":0,\"w\":320,\"h\":844}",
+            "measured": {
+              "nav": {
+                "x": 0,
+                "y": 89,
+                "w": 390,
+                "h": 307
+              },
+              "drawer": {
+                "x": -0.3,
+                "y": 0,
+                "w": 320,
+                "h": 844
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "focus_visible",
+      "label": "Sichtbarer Tastaturfokus (Tab-Stops auf Chat/Projekte/Geplant/Statistik/Kalender)",
+      "status": "PASS",
+      "detail": "chat: 14/14 ok, got 14 stops | projects: 14/14 ok, got 14 stops | scheduled: 13/13 ok, got 14 stops | stats: 14/14 ok, got 14 stops | calendar: 14/14 ok, got 14 stops",
+      "evidence": {
+        "focusResults": [
+          {
+            "screen": "chat",
+            "stops": 14,
+            "visible": 14,
+            "bad": 0,
+            "badList": [],
+            "samples": [
+              "a.skip-link:Zum Inhalt springen",
+              "button.rail-btn:Neu",
+              "button.rail-btn:Projekte",
+              "button.rail-btn:Kalender",
+              "button.rail-btn:Geplant",
+              "button.rail-btn:Skills"
+            ],
+            "errors": 0
+          },
+          {
+            "screen": "projects",
+            "stops": 14,
+            "visible": 14,
+            "bad": 0,
+            "badList": [],
+            "samples": [
+              "a.skip-link:Zum Inhalt springen",
+              "button.rail-btn:Neu",
+              "button.rail-btn:Projekte",
+              "button.rail-btn:Kalender",
+              "button.rail-btn:Geplant",
+              "button.rail-btn:Skills"
+            ],
+            "errors": 0
+          },
+          {
+            "screen": "scheduled",
+            "stops": 14,
+            "visible": 13,
+            "bad": 0,
+            "badList": [],
+            "samples": [
+              "button.rail-btn:Neu",
+              "button.rail-btn:Projekte",
+              "button.rail-btn:Kalender",
+              "button.rail-btn:Geplant",
+              "button.rail-btn:Skills",
+              "button.rail-btn:Newsletter"
+            ],
+            "errors": 0
+          },
+          {
+            "screen": "stats",
+            "stops": 14,
+            "visible": 14,
+            "bad": 0,
+            "badList": [],
+            "samples": [
+              "a.skip-link:Zum Inhalt springen",
+              "button.rail-btn:Neu",
+              "button.rail-btn:Projekte",
+              "button.rail-btn:Kalender",
+              "button.rail-btn:Geplant",
+              "button.rail-btn:Skills"
+            ],
+            "errors": 0
+          },
+          {
+            "screen": "calendar",
+            "stops": 14,
+            "visible": 14,
+            "bad": 0,
+            "badList": [],
+            "samples": [
+              "a.skip-link:Zum Inhalt springen",
+              "button.rail-btn:Neu",
+              "button.rail-btn:Projekte",
+              "button.rail-btn:Kalender",
+              "button.rail-btn:Geplant",
+              "button.rail-btn:Skills"
+            ],
+            "errors": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "reduced_motion",
+      "label": "prefers-reduced-motion:reduce → keine Transition/Animation >0,05 s (6 Screens) + Motion-Kontrolle normal",
+      "status": "PASS",
+      "detail": "tests=6, failed=0, controlTransition=0.18s, 0.18s, 0.18s",
+      "evidence": {
+        "motionResults": [
+          {
+            "screen": "chat",
+            "group": "reduce",
+            "reduced": true,
+            "slowA": 0,
+            "slowT": 0,
+            "running": 0,
+            "samples": [],
+            "errors": 0
+          },
+          {
+            "screen": "projects",
+            "group": "reduce",
+            "reduced": true,
+            "slowA": 0,
+            "slowT": 0,
+            "running": 0,
+            "samples": [],
+            "errors": 0
+          },
+          {
+            "screen": "scheduled",
+            "group": "reduce",
+            "reduced": true,
+            "slowA": 0,
+            "slowT": 0,
+            "running": 0,
+            "samples": [],
+            "errors": 0
+          },
+          {
+            "screen": "stats",
+            "group": "reduce",
+            "reduced": true,
+            "slowA": 0,
+            "slowT": 0,
+            "running": 0,
+            "samples": [],
+            "errors": 0
+          },
+          {
+            "screen": "calendar",
+            "group": "reduce",
+            "reduced": true,
+            "slowA": 0,
+            "slowT": 0,
+            "running": 0,
+            "samples": [],
+            "errors": 0
+          },
+          {
+            "screen": "calendar-day-sheet",
+            "group": "reduce",
+            "reduced": true,
+            "slowA": 0,
+            "slowT": 0,
+            "running": 0,
+            "samples": [],
+            "errors": 0
+          },
+          {
+            "screen": "normal-control",
+            "kpi": "0.18s, 0.18s, 0.18s",
+            "widget": "0.18s, 0.18s, 0.18s",
+            "reduced": false,
+            "errors": 0
+          },
+          {
+            "screen": "normal-projects-widget",
+            "widget": "0.18s, 0.18s, 0.18s",
+            "errors": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "mosaik_additive",
+      "label": "Mosaik-Guards: 0 mix-*-Elemente in Rail/Sidebar/Topbar/Composer/Kalenderraster/Toolbar/MobileNav; Bento nur additiv in Content-Bereichen",
+      "status": "PASS",
+      "detail": "protectedMix=0; presence widgets=5/5 projectCards=2/2 kpis=7/7 bentoTasks=3/3 dsRows=3/3",
+      "evidence": {
+        "guardedMixSamples": [],
+        "mosaikPresence": {
+          "widgets": 5,
+          "projectCards": 2,
+          "kpis": 7,
+          "bentoTasks": 3,
+          "dsRows": 3
+        }
+      }
+    },
+    {
+      "id": "button_parity",
+      "label": "Button-/Control-Parity gegen layout-contract.json (mit dokumentierten Abweichungen aus CONCEPT.md)",
+      "status": "PASS",
+      "detail": "9/9 Regionen ok; akzeptierte Abweichungen=0; FAIL: -",
+      "evidence": {
+        "regions": [
+          {
+            "region": "explorer",
+            "regionRaw": "explorer-file-open",
+            "status": "PASS",
+            "expectedCount": 18,
+            "expected": [
+              "README.md",
+              "Close (Tab)",
+              "Source",
+              "Preview",
+              "Edit",
+              "Download",
+              "Close",
+              "KOPIEREN",
+              "AB HIER BEARBEITEN",
+              "NEUE SESSION",
+              "Bild anhaengen",
+              "Datei anhaengen",
+              "DEMO PRO",
+              "HIGH",
+              "DEFAULT",
+              "KOMPRIMIEREN",
+              "Signalton bei Abschluss",
+              "Senden"
+            ],
+            "missing": [],
+            "acceptedDeviations": [],
+            "orderViolations": [],
+            "orderOk": true,
+            "matches": [
+              "README.md→README.md",
+              "Close (Tab)→Close (Tab)",
+              "Source→Source",
+              "Preview→Preview",
+              "Edit→Edit",
+              "Download→Download",
+              "Close→Close",
+              "KOPIEREN→Kopieren",
+              "AB HIER BEARBEITEN→Ab hier bearbeiten",
+              "NEUE SESSION→Neue Session",
+              "Bild anhaengen→Bild anhängen",
+              "Datei anhaengen→Datei anhängen",
+              "DEMO PRO→DEMO PRO",
+              "HIGH→HIGH",
+              "DEFAULT→DEFAULT",
+              "KOMPRIMIEREN→KOMPRIMIEREN",
+              "Signalton bei Abschluss→Signalton bei Abschluss deaktivieren",
+              "Senden→Senden"
+            ]
+          },
+          {
+            "region": "daySheet",
+            "regionRaw": "calendar-day-sheet",
+            "status": "PASS",
+            "expectedCount": 2,
+            "expected": [
+              "+ Termin hinzufuegen",
+              "SCHLIESSEN"
+            ],
+            "missing": [],
+            "acceptedDeviations": [],
+            "orderViolations": [],
+            "orderOk": true,
+            "matches": [
+              "+ Termin hinzufuegen→+ Termin hinzufügen",
+              "SCHLIESSEN→Schließen"
+            ]
+          },
+          {
+            "region": "eventDialog",
+            "regionRaw": "calendar-event-dialog",
+            "status": "PASS",
+            "expectedCount": 4,
+            "expected": [
+              "GANZTAEGIG",
+              "BENUTZERDEFINIERT",
+              "ABBRECHEN",
+              "Termin speichern"
+            ],
+            "missing": [],
+            "acceptedDeviations": [],
+            "orderViolations": [],
+            "orderOk": true,
+            "matches": [
+              "GANZTAEGIG→Ganztägig",
+              "BENUTZERDEFINIERT→Benutzerdefiniert",
+              "ABBRECHEN→Abbrechen",
+              "Termin speichern→Termin speichern"
+            ]
+          },
+          {
+            "region": "scheduledCards",
+            "regionRaw": "scheduled",
+            "status": "PASS",
+            "expectedCount": 5,
+            "expected": [
+              "Neue geplante Aufgabe",
+              "AKTIV",
+              "Bearbeiten",
+              "Jetzt ausfuehren",
+              "Kebab (…)"
+            ],
+            "missing": [],
+            "acceptedDeviations": [],
+            "orderViolations": [],
+            "orderOk": true,
+            "matches": [
+              "Neue geplante Aufgabe→Neue geplante Aufgabe",
+              "AKTIV→AKTIV",
+              "Bearbeiten→Bearbeiten",
+              "Jetzt ausfuehren→Jetzt ausführen",
+              "Kebab (…)→[DOM taskKebabs=3]"
+            ]
+          },
+          {
+            "region": "settings",
+            "regionRaw": "settings-models",
+            "status": "PASS",
+            "expectedCount": 14,
+            "expected": [
+              "Models",
+              "Themes",
+              "Skills",
+              "Plugins",
+              "MCP",
+              "Access",
+              "Accounts",
+              "Quick phrases",
+              "Scheduled tasks",
+              "Chat",
+              "Animations",
+              "×",
+              "Abbrechen",
+              "Speichern"
+            ],
+            "missing": [],
+            "acceptedDeviations": [],
+            "orderViolations": [],
+            "orderOk": true,
+            "matches": [
+              "Models→Models",
+              "Themes→Themes",
+              "Skills→Skills",
+              "Plugins→Plugins",
+              "MCP→MCP",
+              "Access→Access",
+              "Accounts→Accounts",
+              "Quick phrases→Quick phrases",
+              "Scheduled tasks→Scheduled tasks",
+              "Chat→Chat",
+              "Animations→Animations",
+              "×→CLOSE SETTINGS ×",
+              "Abbrechen→Abbrechen",
+              "Speichern→Speichern"
+            ]
+          },
+          {
+            "region": "settings",
+            "regionRaw": "settings-themes",
+            "status": "PASS",
+            "expectedCount": 14,
+            "expected": [
+              "Models",
+              "Themes",
+              "Skills",
+              "Plugins",
+              "MCP",
+              "Access",
+              "Accounts",
+              "Quick phrases",
+              "Scheduled tasks",
+              "Chat",
+              "Animations",
+              "×",
+              "Abbrechen",
+              "Speichern"
+            ],
+            "missing": [],
+            "acceptedDeviations": [],
+            "orderViolations": [],
+            "orderOk": true,
+            "matches": [
+              "Models→Models",
+              "Themes→Themes",
+              "Skills→Skills",
+              "Plugins→Plugins",
+              "MCP→MCP",
+              "Access→Access",
+              "Accounts→Accounts",
+              "Quick phrases→Quick phrases",
+              "Scheduled tasks→Scheduled tasks",
+              "Chat→Chat",
+              "Animations→Animations",
+              "×→CLOSE SETTINGS ×",
+              "Abbrechen→Abbrechen",
+              "Speichern→Speichern"
+            ]
+          },
+          {
+            "region": "login",
+            "regionRaw": "login",
+            "status": "PASS",
+            "expectedCount": 3,
+            "expected": [
+              "SHOW",
+              "Sign in",
+              "Forgot password?"
+            ],
+            "missing": [],
+            "acceptedDeviations": [],
+            "orderViolations": [],
+            "orderOk": true,
+            "matches": [
+              "SHOW→Show",
+              "Sign in→Sign in",
+              "Forgot password?→Forgot password?"
+            ]
+          },
+          {
+            "region": "navGrid",
+            "regionRaw": "mobile-nav-grid",
+            "status": "PASS",
+            "expectedCount": 9,
+            "expected": [
+              "CHAT",
+              "PROJEKTE",
+              "KALENDER",
+              "GEPLANT",
+              "SKILLS",
+              "NEWSLETTER",
+              "STATS",
+              "EINSTELLUNGEN",
+              "+ NEU"
+            ],
+            "missing": [],
+            "acceptedDeviations": [],
+            "orderViolations": [],
+            "orderOk": true,
+            "matches": [
+              "CHAT→Chat",
+              "PROJEKTE→Projekte",
+              "KALENDER→Kalender",
+              "GEPLANT→Geplant",
+              "SKILLS→Skills",
+              "NEWSLETTER→Newsletter",
+              "STATS→Stats",
+              "EINSTELLUNGEN→Einstellungen",
+              "+ NEU→+ Neu"
+            ]
+          },
+          {
+            "region": "sidebar",
+            "regionRaw": "sidebar-drawer",
+            "status": "PASS",
+            "expectedCount": 2,
+            "expected": [
+              "CHATS",
+              "DATEIEN"
+            ],
+            "missing": [],
+            "acceptedDeviations": [],
+            "orderViolations": [],
+            "orderOk": true,
+            "matches": [
+              "CHATS→CHATS",
+              "DATEIEN→DATEIEN"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "interactions": [
+    {
+      "id": "theme_toggle",
+      "label": "Theme-Umschalter (Topbar) dark↔light + URL-Sync",
+      "pass": true,
+      "detail": "light=light/rgb(250, 246, 238) url1=?view=chat&theme=light dark=dark url2=?view=chat&theme=dark errors=0"
+    },
+    {
+      "id": "rail_navigation",
+      "label": "Rail-Navigation (Projekte/Kalender/Geplant/Skills/Newsletter/Statistik), Neu-Session, Sidebar-Collapse, Session-Klick",
+      "pass": true,
+      "detail": "nav=6/6 empty=true collapse=true({\"collapsed\":true,\"exp\":\"false\",\"w\":0}→{\"collapsed\":false,\"exp\":\"true\",\"w\":320}) session=true({\"title\":\"Kalender Dezember planen\",\"active\":\"chat\",\"url\":\"?view=chat&theme=dark&session=calendar\"}) errors=0"
+    },
+    {
+      "id": "explorer_file_pane",
+      "label": "Explorer: Datei-Pane rechts, Modi Source/Preview/Edit, Download/Close, Panel-Toggle",
+      "pass": true,
+      "detail": "init={\"fileVisible\":true,\"tab\":\"README.md\",\"modes\":[\"Source\",\"Preview\",\"Edit\"],\"fp\":{\"x\":865,\"w\":575},\"main\":{\"x\":392,\"w\":473},\"compRight\":841,\"buttons\":[\"Download\",\"Close\"],\"bodyClass\":true} src=true edit=true close={\"hidden\":true,\"bodyClass\":false,\"active\":\"chat\",\"pressed\":\"false\"} reopen={\"visible\":true,\"pressed\":\"true\"} errors=0"
+    },
+    {
+      "id": "calendar_interactions",
+      "label": "Kalender: Raster 7×6, Navigation, Monat/Woche/Tag, Event-Dialog, Day-Sheet (Karten), Fokusfalle/Esc/Fokus-Rückgabe, Toolbar-Reihenfolge",
+      "pass": true,
+      "detail": "cells=42 today=2026-12-21 toolbar=true(Zurück|Heute|Weiter|Monat|Woche|Tag|ICS importieren|Erinnerungen erlauben|+ Neuer Termin) titles=Januar 2027/November 2026/Dezember 2026 modes=true/true/true ev={\"visible\":true,\"role\":\"dialog\",\"modal\":\"true\",\"appInert\":true,\"appHidden\":\"true\",\"labels\":[\"// Neuer Termin //\",\"Titel\",\"Titel\",\"Ganztägig\",\"Beginn\",\"Beginn\",\"Ende\",\"Ende\",\"Ort\",\"Ort\",\"Farbe\",\"Notiz\",\"Notiz\"],\"foot\":[\"Löschen\",\"Abbrechen\",\"Termin speichern\"],\"inputs\":[\"input#ev-title-input\",\"input#ev-allday\",\"input#ev-start-date\",\"input#ev-start-time\",\"input#ev-end-date\",\"input#ev-end-time\",\"input#ev-location\",\"textarea#ev-notes\"],\"active\":\"ev-title-input\",\"title\":\"Neuer Termin\"} evTraps=true/true/true evClose={\"hidden\":true,\"active\":\"cal-new\",\"appInert\":false} ds={\"visible\":true,\"title\":\"Montag, 21. Dezember 2026\",\"count\":\"3 Termine\",\"foot\":[\"+ Termin hinzufügen\",\"Schließen\"],\"appInert\":true,\"active\":\"btn btn-primary\",\"role\":\"dialog\",\"rowsN\":3,\"tints\":3} dsTrap=true dsClose={\"hidden\":true,\"activeDay\":\"2026-12-21\",\"appInert\":false} toast=ICS-Import ist im Click-Dummy deaktiviert errors=0"
+    },
+    {
+      "id": "scheduled_interactions",
+      "label": "Geplante Aufgaben: Kopf/Buttons, Switch-Toggle, Kebab-Menü, Bearbeiten-Dialog, Jetzt ausführen, Neue Aufgabe, Bento-Kacheln (7/5/12 + Sub-Zellen)",
+      "pass": true,
+      "detail": "summary=\"3 Aufgaben · 2 aktiv · 1 pausiert\" cards=Täglicher Build-Check:566.7x251.3@412 btns=[Aktiv,Bearbeiten,Jetzt ausführen,Weitere Aktionen (…) für Täglicher Build-Check] | Wochen-Newsletter KI:401.3x357.2@990.7 btns=[Aktiv,Bearbeiten,Jetzt ausführen,Weitere Aktionen (…) für Wochen-Newsletter KI] | Monatliches Backup-Protokoll:980x219.4@412 btns=[Aktivieren,Bearbeiten,Jetzt ausführen,Weitere Aktionen (…) für Monatliches Backup-Protokoll] bento=true toggle=false,true,false→true,true,false subAfter=3 Aufgaben · 1 aktiv · 2 pausiert kebab={\"popHidden\":false,\"items\":[\"Jetzt ausführen\",\"Verlauf ansehen\",\"Duplizieren\",\"Löschen\"]}→{\"hidden\":true,\"active\":\"icon-btn square bordered task-kebab\"} edit={\"vis\":true,\"title\":\"Geplante Aufgabe bearbeiten\",\"appInert\":true,\"active\":\"task-name\"}→{\"hidden\":true,\"active\":\"btn\"} new={\"vis\":true,\"title\":\"Neue geplante Aufgabe\"} runToast=Aufgabe „Täglicher Build-Check“ aktiviert orderOk=true errors=0"
+    },
+    {
+      "id": "projects_interactions",
+      "label": "Projekte: Kopf, Filter (Alle/Sofort/Nice), Suche, Öffnen/Trash, Bento-Widget-Reihe (5, 3/2-Spannen) + Bento-Projektkarten (Sub-Zellen)",
+      "pass": true,
+      "detail": "h1=Projekte tabs=true(Alle 2|Sofort 1|Nice to have 1) widgets=true(gridCols=12, top=190.4 filterBottom=175.4, ws=Heute:244.5x149.3@412,190.4 Sitzungen:159.7x149.3@666.5,190.4 Offene Tasks:159.7x149.3@836.2,190.4 Nächster Termin:244.5x149.3@1005.8,190.4 Status:159.7x149.3@1260.3,190.4) cards=true(omp-audit-project:328x255.9 metrics=[Aufgaben3,Chats3,Größe236 B] path=/tmp/omp-audit-project btns=[Öffnen →|Trash] | omp-audit-project-2:328x255.9 metrics=[Aufgaben0,Chats0,Größe23 B] path=/tmp/omp-audit-project-2 btns=[Öffnen →|Trash]) filter=true([{\"vis\":true,\"cards\":1},{\"vis\":false,\"cards\":1}]→[{\"vis\":false,\"cards\":1},{\"vis\":true,\"cards\":1}]) search=1/2 toast=Projekt öffnen ist im Click-Dummy deaktiviert trash=Projekt löschen ist im Click-Dummy deaktiviert errors=0"
+    },
+    {
+      "id": "stats_interactions",
+      "label": "Statistik: Kopf + Zeitraum-Tabs unverändert, KPI-Bento 7 Kacheln (3/3/4/2 + 5/4/3), Balken 4/2/6, Meter 11%, Demo-Hinweis, Fokus",
+      "pass": true,
+      "detail": "h1=Nutzung & Statistik ranges=true(24 Std.|7 Tage|30 Tage|90 Tage) grid=grid/12 tiles=true(spans=3,3,4,2,5,4,3 tints=5 widths=244.5,244.5,329.3,159.7,414.2,329.3,244.5) content=true bars=true([{\"label\":\"Werkhalle\",\"val\":\"4\",\"ratio\":0.67},{\"label\":\"Kalender\",\"val\":\"2\",\"ratio\":0.33},{\"label\":\"Lang\",\"val\":\"6\",\"ratio\":1}]) meter=true(0.11) note=true bento={\"x\":412,\"y\":157.3,\"w\":1008,\"h\":365.6} headBottom=139.3 errors=0"
+    },
+    {
+      "id": "settings_overlay",
+      "label": "Settings-Fenster: Klick vom Rail, Rolle/aria-modal, #app inert+aria-hidden, Geometrie 1180×855, Nav-Reihenfolge, Themes-Tab, Fokusfalle, Esc + Fokus-Rückgabe",
+      "pass": true,
+      "detail": "st={\"provW\":212,\"provVisible\":true,\"vis\":true,\"role\":\"dialog\",\"modal\":\"true\",\"appInert\":true,\"appHidden\":\"true\",\"rect\":{\"x\":130,\"y\":22.5,\"w\":1180,\"h\":855},\"navLabels\":[\"Models\",\"Themes\",\"Skills\",\"Plugins\",\"MCP\",\"Access\",\"Accounts\",\"Quick phrases\",\"Scheduled tasks\",\"Chat\",\"Animations\",\"Appearance\",\"Model\",\"Interaction\",\"Context\",\"Memory\",\"Files\",\"Shell\",\"Tools\",\"Tasks\",\"Providers\"],\"navW\":223,\"bodyX\":591,\"foot\":[\"Abbrechen\",\"Speichern\"],\"closeAria\":\"Close settings\"} focus=true/true/true themes={\"cards\":2,\"previews\":2,\"themesPressed\":\"true\"} closed={\"hidden\":true,\"appInert\":false,\"appHidden\":null,\"focusReturned\":true,\"active\":\"open-settings\"} errors=0"
+    },
+    {
+      "id": "settings_geometry_responsive",
+      "label": "Settings-Fenster responsive: 95vw auf 1024, 100vw-16 auf 390, zentriert, kein Overflow",
+      "pass": true,
+      "detail": "[{\"vpKey\":\"1024x768\",\"theme\":\"dark\",\"w\":972.8,\"x\":25.6,\"h\":729.6,\"y\":19.2,\"sw\":1024,\"iw\":1024,\"errors\":0},{\"vpKey\":\"390x844\",\"theme\":\"dark\",\"w\":374,\"x\":8,\"h\":828,\"y\":8,\"sw\":390,\"iw\":390,\"errors\":0},{\"vpKey\":\"390x844\",\"theme\":\"light\",\"w\":374,\"x\":8,\"h\":828,\"y\":8,\"sw\":390,\"iw\":390,\"errors\":0}]"
+    },
+    {
+      "id": "lightbox_quick_search",
+      "label": "Lightbox (Klick auf Bild, Rolle, inert, Fokusfalle, Esc + Fokus-Rückgabe) + Quick Search (Ctrl+K-Trigger, Filter, Esc + Fokus-Rückgabe)",
+      "pass": true,
+      "detail": "trig=true lb={\"vis\":true,\"role\":\"dialog\",\"modal\":\"true\",\"appInert\":true,\"appHidden\":\"true\",\"active\":\"lightbox-close\",\"caption\":\"Screenshot · Topbar bei 390 px · Original\"} trap=true lbClosed={\"hidden\":true,\"appInert\":false,\"activeLightbox\":\"true\"} qs={\"vis\":true,\"appInert\":true,\"active\":\"qs-input\",\"role\":\"dialog\"}→{\"items\":2,\"all\":8}→{\"hidden\":true,\"focusReturned\":true,\"appInert\":false} errors=0"
+    },
+    {
+      "id": "mobile_nav_grid",
+      "label": "Mobile Nav-Grid: 9 Zellen 3×3, ≥44 px, Reihenfolge CHAT…+ NEU, Fokus, Esc + Rückgabe, Navigation zu Projekte",
+      "pass": true,
+      "detail": "visible=true close=true inert=true/true cells=9 grid=3×3 labels=Chat|Projekte|Kalender|Geplant|Skills|Newsletter|Statistik|Einstellungen|+ Neu min=84 activeInside=true closed={\"hidden\":true,\"exp\":\"false\",\"focusReturned\":true,\"topInert\":false,\"mainInert\":false} to={\"hidden\":true,\"view\":\"projects\",\"pressed\":\"true\",\"url\":\"?view=projects&theme=dark\"} errors=0"
+    },
+    {
+      "id": "mobile_drawer",
+      "label": "Mobile Drawer: 320 px, inert/aria-hidden auf Rail+Main, Scrim, Tabs Chats/Dateien, Fokusfalle, Esc + Fokus-Rückgabe",
+      "pass": true,
+      "detail": "open={\"open\":true,\"visible\":true,\"rect\":{\"x\":0,\"w\":320},\"railInert\":true,\"railHidden\":\"true\",\"mainInert\":true,\"mainHidden\":\"true\",\"scrim\":true,\"active\":\"drawer-close\",\"tabs\":[\"Chats\",\"Dateien\"]} trap=true files={\"files\":true,\"selected\":\"true\",\"cls\":true} closed={\"cls\":false,\"scrim\":true,\"railInert\":false,\"mainInert\":false,\"focusReturned\":true,\"active\":\"mobile-sidebar-trigger\"} errors=0"
+    }
+  ],
+  "parity": {
+    "status": "PASS",
+    "summary": "9/9 Regionen ok; akzeptierte Abweichungen=0; FAIL: -",
+    "regions": [
+      {
+        "region": "explorer",
+        "regionRaw": "explorer-file-open",
+        "status": "PASS",
+        "expectedCount": 18,
+        "expected": [
+          "README.md",
+          "Close (Tab)",
+          "Source",
+          "Preview",
+          "Edit",
+          "Download",
+          "Close",
+          "KOPIEREN",
+          "AB HIER BEARBEITEN",
+          "NEUE SESSION",
+          "Bild anhaengen",
+          "Datei anhaengen",
+          "DEMO PRO",
+          "HIGH",
+          "DEFAULT",
+          "KOMPRIMIEREN",
+          "Signalton bei Abschluss",
+          "Senden"
+        ],
+        "missing": [],
+        "acceptedDeviations": [],
+        "orderViolations": [],
+        "orderOk": true,
+        "matches": [
+          "README.md→README.md",
+          "Close (Tab)→Close (Tab)",
+          "Source→Source",
+          "Preview→Preview",
+          "Edit→Edit",
+          "Download→Download",
+          "Close→Close",
+          "KOPIEREN→Kopieren",
+          "AB HIER BEARBEITEN→Ab hier bearbeiten",
+          "NEUE SESSION→Neue Session",
+          "Bild anhaengen→Bild anhängen",
+          "Datei anhaengen→Datei anhängen",
+          "DEMO PRO→DEMO PRO",
+          "HIGH→HIGH",
+          "DEFAULT→DEFAULT",
+          "KOMPRIMIEREN→KOMPRIMIEREN",
+          "Signalton bei Abschluss→Signalton bei Abschluss deaktivieren",
+          "Senden→Senden"
+        ]
+      },
+      {
+        "region": "daySheet",
+        "regionRaw": "calendar-day-sheet",
+        "status": "PASS",
+        "expectedCount": 2,
+        "expected": [
+          "+ Termin hinzufuegen",
+          "SCHLIESSEN"
+        ],
+        "missing": [],
+        "acceptedDeviations": [],
+        "orderViolations": [],
+        "orderOk": true,
+        "matches": [
+          "+ Termin hinzufuegen→+ Termin hinzufügen",
+          "SCHLIESSEN→Schließen"
+        ]
+      },
+      {
+        "region": "eventDialog",
+        "regionRaw": "calendar-event-dialog",
+        "status": "PASS",
+        "expectedCount": 4,
+        "expected": [
+          "GANZTAEGIG",
+          "BENUTZERDEFINIERT",
+          "ABBRECHEN",
+          "Termin speichern"
+        ],
+        "missing": [],
+        "acceptedDeviations": [],
+        "orderViolations": [],
+        "orderOk": true,
+        "matches": [
+          "GANZTAEGIG→Ganztägig",
+          "BENUTZERDEFINIERT→Benutzerdefiniert",
+          "ABBRECHEN→Abbrechen",
+          "Termin speichern→Termin speichern"
+        ]
+      },
+      {
+        "region": "scheduledCards",
+        "regionRaw": "scheduled",
+        "status": "PASS",
+        "expectedCount": 5,
+        "expected": [
+          "Neue geplante Aufgabe",
+          "AKTIV",
+          "Bearbeiten",
+          "Jetzt ausfuehren",
+          "Kebab (…)"
+        ],
+        "missing": [],
+        "acceptedDeviations": [],
+        "orderViolations": [],
+        "orderOk": true,
+        "matches": [
+          "Neue geplante Aufgabe→Neue geplante Aufgabe",
+          "AKTIV→AKTIV",
+          "Bearbeiten→Bearbeiten",
+          "Jetzt ausfuehren→Jetzt ausführen",
+          "Kebab (…)→[DOM taskKebabs=3]"
+        ]
+      },
+      {
+        "region": "settings",
+        "regionRaw": "settings-models",
+        "status": "PASS",
+        "expectedCount": 14,
+        "expected": [
+          "Models",
+          "Themes",
+          "Skills",
+          "Plugins",
+          "MCP",
+          "Access",
+          "Accounts",
+          "Quick phrases",
+          "Scheduled tasks",
+          "Chat",
+          "Animations",
+          "×",
+          "Abbrechen",
+          "Speichern"
+        ],
+        "missing": [],
+        "acceptedDeviations": [],
+        "orderViolations": [],
+        "orderOk": true,
+        "matches": [
+          "Models→Models",
+          "Themes→Themes",
+          "Skills→Skills",
+          "Plugins→Plugins",
+          "MCP→MCP",
+          "Access→Access",
+          "Accounts→Accounts",
+          "Quick phrases→Quick phrases",
+          "Scheduled tasks→Scheduled tasks",
+          "Chat→Chat",
+          "Animations→Animations",
+          "×→CLOSE SETTINGS ×",
+          "Abbrechen→Abbrechen",
+          "Speichern→Speichern"
+        ]
+      },
+      {
+        "region": "settings",
+        "regionRaw": "settings-themes",
+        "status": "PASS",
+        "expectedCount": 14,
+        "expected": [
+          "Models",
+          "Themes",
+          "Skills",
+          "Plugins",
+          "MCP",
+          "Access",
+          "Accounts",
+          "Quick phrases",
+          "Scheduled tasks",
+          "Chat",
+          "Animations",
+          "×",
+          "Abbrechen",
+          "Speichern"
+        ],
+        "missing": [],
+        "acceptedDeviations": [],
+        "orderViolations": [],
+        "orderOk": true,
+        "matches": [
+          "Models→Models",
+          "Themes→Themes",
+          "Skills→Skills",
+          "Plugins→Plugins",
+          "MCP→MCP",
+          "Access→Access",
+          "Accounts→Accounts",
+          "Quick phrases→Quick phrases",
+          "Scheduled tasks→Scheduled tasks",
+          "Chat→Chat",
+          "Animations→Animations",
+          "×→CLOSE SETTINGS ×",
+          "Abbrechen→Abbrechen",
+          "Speichern→Speichern"
+        ]
+      },
+      {
+        "region": "login",
+        "regionRaw": "login",
+        "status": "PASS",
+        "expectedCount": 3,
+        "expected": [
+          "SHOW",
+          "Sign in",
+          "Forgot password?"
+        ],
+        "missing": [],
+        "acceptedDeviations": [],
+        "orderViolations": [],
+        "orderOk": true,
+        "matches": [
+          "SHOW→Show",
+          "Sign in→Sign in",
+          "Forgot password?→Forgot password?"
+        ]
+      },
+      {
+        "region": "navGrid",
+        "regionRaw": "mobile-nav-grid",
+        "status": "PASS",
+        "expectedCount": 9,
+        "expected": [
+          "CHAT",
+          "PROJEKTE",
+          "KALENDER",
+          "GEPLANT",
+          "SKILLS",
+          "NEWSLETTER",
+          "STATS",
+          "EINSTELLUNGEN",
+          "+ NEU"
+        ],
+        "missing": [],
+        "acceptedDeviations": [],
+        "orderViolations": [],
+        "orderOk": true,
+        "matches": [
+          "CHAT→Chat",
+          "PROJEKTE→Projekte",
+          "KALENDER→Kalender",
+          "GEPLANT→Geplant",
+          "SKILLS→Skills",
+          "NEWSLETTER→Newsletter",
+          "STATS→Stats",
+          "EINSTELLUNGEN→Einstellungen",
+          "+ NEU→+ Neu"
+        ]
+      },
+      {
+        "region": "sidebar",
+        "regionRaw": "sidebar-drawer",
+        "status": "PASS",
+        "expectedCount": 2,
+        "expected": [
+          "CHATS",
+          "DATEIEN"
+        ],
+        "missing": [],
+        "acceptedDeviations": [],
+        "orderViolations": [],
+        "orderOk": true,
+        "matches": [
+          "CHATS→CHATS",
+          "DATEIEN→DATEIEN"
+        ]
+      }
+    ]
+  },
+  "layoutInvariants": [
+    {
+      "id": "rail_72",
+      "label": "Rail 72 px links (1440/1024 × dark/light)",
+      "pass": true,
+      "detail": "1440x900/dark/chat:72@0 1440x900/light/chat:72@0 1024x768/dark/chat:72@0 1024x768/dark/calendar-month:72@0"
+    },
+    {
+      "id": "sidebar_320",
+      "label": "Sidebar 320 px ab x=72 (1440/1024)",
+      "pass": true,
+      "detail": "1440x900/dark/chat:320@72 1440x900/light/chat:320@72 1024x768/dark/chat:320@72 1024x768/dark/calendar-month:320@72"
+    },
+    {
+      "id": "topbar_48",
+      "label": "Topbar 48 px hoch (1440/1024)",
+      "pass": true,
+      "detail": "1440x900/dark/chat:48 1440x900/light/chat:48 1024x768/dark/chat:48 1024x768/dark/calendar-month:48"
+    },
+    {
+      "id": "chat_column_760",
+      "label": "Chat-Spalte 760 px zentriert + Composer bis 840 px zentriert (1440 dark/light)",
+      "pass": true,
+      "detail": "1440x900/dark/chat: transcript=760 composer=840 centered=true | 1440x900/light/chat: transcript=760 composer=840 centered=true",
+      "measured": [
+        {
+          "key": "1440x900/dark/chat",
+          "tr": {
+            "x": 536,
+            "y": -329,
+            "w": 760,
+            "h": 1049
+          },
+          "main": {
+            "x": 392,
+            "y": 48,
+            "w": 1048,
+            "h": 852
+          },
+          "comp": {
+            "x": 496,
+            "y": 772,
+            "w": 840,
+            "h": 116
+          },
+          "centered": true
+        },
+        {
+          "key": "1440x900/light/chat",
+          "tr": {
+            "x": 536,
+            "y": -329,
+            "w": 760,
+            "h": 1049
+          },
+          "main": {
+            "x": 392,
+            "y": 48,
+            "w": 1048,
+            "h": 852
+          },
+          "comp": {
+            "x": 496,
+            "y": 772,
+            "w": 840,
+            "h": 116
+          },
+          "centered": true
+        }
+      ]
+    },
+    {
+      "id": "main_after_chrome",
+      "label": "Main beginnt bei x=392 und füllt Restbreite",
+      "pass": true,
+      "detail": "1440x900/dark/chat: x=392 w=1048 | 1024x768/dark/chat: x=392 w=632",
+      "measured": [
+        {
+          "key": "1440x900/dark/chat",
+          "main": {
+            "x": 392,
+            "y": 48,
+            "w": 1048,
+            "h": 852
+          }
+        },
+        {
+          "key": "1024x768/dark/chat",
+          "main": {
+            "x": 392,
+            "y": 48,
+            "w": 632,
+            "h": 720
+          }
+        }
+      ]
+    },
+    {
+      "id": "calendar_7x6",
+      "label": "Kalender Monatsraster 7×6 (42 Zellen, Mo–So, gleiche Spalten/Zeilen)",
+      "pass": true,
+      "detail": "5 Läufe; 1440x900/dark: cells=42 7×6 spread=0.1/0 | 1440x900/light: cells=42 7×6 spread=0.1/0 | 1024x768/dark: cells=42 7×6 spread=0/0 | 1024x768/light: cells=42 7×6 spread=0/0 | 390x844/dark: cells=42 7×6 spread=0/0",
+      "measured": [
+        {
+          "key": "1440x900/dark",
+          "cells": 42,
+          "cols": 7,
+          "rows": 6,
+          "colSpread": 0.1,
+          "rowSpread": 0,
+          "headers": "mo di mi do fr sa so",
+          "colWidths": [
+            143.8,
+            143.9,
+            143.9,
+            143.9,
+            143.9,
+            143.9,
+            143.9
+          ],
+          "rowHeights": [
+            122.8,
+            122.8,
+            122.8,
+            122.8,
+            122.8,
+            122.8
+          ]
+        },
+        {
+          "key": "1440x900/light",
+          "cells": 42,
+          "cols": 7,
+          "rows": 6,
+          "colSpread": 0.1,
+          "rowSpread": 0,
+          "headers": "mo di mi do fr sa so",
+          "colWidths": [
+            143.8,
+            143.9,
+            143.9,
+            143.9,
+            143.9,
+            143.9,
+            143.9
+          ],
+          "rowHeights": [
+            122.8,
+            122.8,
+            122.8,
+            122.8,
+            122.8,
+            122.8
+          ]
+        },
+        {
+          "key": "1024x768/dark",
+          "cells": 42,
+          "cols": 7,
+          "rows": 6,
+          "colSpread": 0,
+          "rowSpread": 0,
+          "headers": "mo di mi do fr sa so",
+          "colWidths": [
+            85.6,
+            85.6,
+            85.6,
+            85.6,
+            85.6,
+            85.6,
+            85.6
+          ],
+          "rowHeights": [
+            90,
+            90,
+            90,
+            90,
+            90,
+            90
+          ]
+        },
+        {
+          "key": "1024x768/light",
+          "cells": 42,
+          "cols": 7,
+          "rows": 6,
+          "colSpread": 0,
+          "rowSpread": 0,
+          "headers": "mo di mi do fr sa so",
+          "colWidths": [
+            85.6,
+            85.6,
+            85.6,
+            85.6,
+            85.6,
+            85.6,
+            85.6
+          ],
+          "rowHeights": [
+            90,
+            90,
+            90,
+            90,
+            90,
+            90
+          ]
+        },
+        {
+          "key": "390x844/dark",
+          "cells": 42,
+          "cols": 7,
+          "rows": 6,
+          "colSpread": 0,
+          "rowSpread": 0,
+          "headers": "mo di mi do fr sa so",
+          "colWidths": [
+            53.3,
+            53.3,
+            53.3,
+            53.3,
+            53.3,
+            53.3,
+            53.3
+          ],
+          "rowHeights": [
+            90.4,
+            90.4,
+            90.4,
+            90.4,
+            90.4,
+            90.4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "explorer_file_pane",
+      "label": "Explorer: Datei-Panel rechts (575 px), Chatspalte 473 px, Composer überlappt Panel nicht",
+      "pass": true,
+      "detail": "filePane={\"x\":865,\"y\":48,\"w\":575,\"h\":852} main={\"x\":392,\"y\":48,\"w\":473,\"h\":852} composer={\"x\":416,\"y\":718.2,\"w\":425,\"h\":169.8}",
+      "measured": {
+        "fp": {
+          "x": 865,
+          "y": 48,
+          "w": 575,
+          "h": 852
+        },
+        "main": {
+          "x": 392,
+          "y": 48,
+          "w": 473,
+          "h": 852
+        },
+        "comp": {
+          "x": 416,
+          "y": 718.2,
+          "w": 425,
+          "h": 169.8
+        }
+      }
+    },
+    {
+      "id": "login_card",
+      "label": "Login-Karte ~460 px (mobil volle Breite) zentriert, Auth-Screen aktiv (1440/390)",
+      "pass": true,
+      "detail": "1440x900/dark/login: card={\"x\":490,\"y\":374.3,\"w\":460,\"h\":283.6} | 1440x900/light/login: card={\"x\":490,\"y\":374.3,\"w\":460,\"h\":283.6} | 390x844/dark/login: card={\"x\":12,\"y\":311,\"w\":366,\"h\":326.8}",
+      "measured": [
+        {
+          "key": "1440x900/dark/login",
+          "g": {
+            "rail": null,
+            "sidebar": null,
+            "topbar": null,
+            "main": null,
+            "transcriptScroll": null,
+            "transcript": null,
+            "emptyCard": null,
+            "composer": null,
+            "composerArea": null,
+            "filePane": null,
+            "authCard": {
+              "x": 490,
+              "y": 374.3,
+              "w": 460,
+              "h": 283.6
+            },
+            "authScreen": {
+              "x": 0,
+              "y": 0,
+              "w": 1440,
+              "h": 900
+            },
+            "settings": null,
+            "settingsNav": null,
+            "settingsBody": null,
+            "daySheet": null,
+            "eventDialog": null,
+            "lightbox": null,
+            "navGrid": null,
+            "sidebarDrawer": null,
+            "projectWidgets": null,
+            "filterRow": null,
+            "statsBento": null,
+            "taskList": null,
+            "calToolbar": null,
+            "calMonthGrid": null,
+            "styles": {
+              "railDisplay": "flex",
+              "sidebarDisplay": "flex",
+              "taskListDisplay": "grid",
+              "taskListCols": 3,
+              "statsBentoDisplay": "grid",
+              "statsBentoCols": 3,
+              "widgetsDisplay": "grid",
+              "widgetsCols": 3
+            }
+          },
+          "view": {
+            "sections": [],
+            "authVisible": true,
+            "bodyView": "login"
+          },
+          "vp": {
+            "name": "desktop",
+            "width": 1440,
+            "height": 900
+          }
+        },
+        {
+          "key": "1440x900/light/login",
+          "g": {
+            "rail": null,
+            "sidebar": null,
+            "topbar": null,
+            "main": null,
+            "transcriptScroll": null,
+            "transcript": null,
+            "emptyCard": null,
+            "composer": null,
+            "composerArea": null,
+            "filePane": null,
+            "authCard": {
+              "x": 490,
+              "y": 374.3,
+              "w": 460,
+              "h": 283.6
+            },
+            "authScreen": {
+              "x": 0,
+              "y": 0,
+              "w": 1440,
+              "h": 900
+            },
+            "settings": null,
+            "settingsNav": null,
+            "settingsBody": null,
+            "daySheet": null,
+            "eventDialog": null,
+            "lightbox": null,
+            "navGrid": null,
+            "sidebarDrawer": null,
+            "projectWidgets": null,
+            "filterRow": null,
+            "statsBento": null,
+            "taskList": null,
+            "calToolbar": null,
+            "calMonthGrid": null,
+            "styles": {
+              "railDisplay": "flex",
+              "sidebarDisplay": "flex",
+              "taskListDisplay": "grid",
+              "taskListCols": 3,
+              "statsBentoDisplay": "grid",
+              "statsBentoCols": 3,
+              "widgetsDisplay": "grid",
+              "widgetsCols": 3
+            }
+          },
+          "view": {
+            "sections": [],
+            "authVisible": true,
+            "bodyView": "login"
+          },
+          "vp": {
+            "name": "desktop",
+            "width": 1440,
+            "height": 900
+          }
+        },
+        {
+          "key": "390x844/dark/login",
+          "g": {
+            "rail": null,
+            "sidebar": null,
+            "topbar": null,
+            "main": null,
+            "transcriptScroll": null,
+            "transcript": null,
+            "emptyCard": null,
+            "composer": null,
+            "composerArea": null,
+            "filePane": null,
+            "authCard": {
+              "x": 12,
+              "y": 311,
+              "w": 366,
+              "h": 326.8
+            },
+            "authScreen": {
+              "x": 0,
+              "y": 0,
+              "w": 390,
+              "h": 844
+            },
+            "settings": null,
+            "settingsNav": null,
+            "settingsBody": null,
+            "daySheet": null,
+            "eventDialog": null,
+            "lightbox": null,
+            "navGrid": null,
+            "sidebarDrawer": null,
+            "projectWidgets": null,
+            "filterRow": null,
+            "statsBento": null,
+            "taskList": null,
+            "calToolbar": null,
+            "calMonthGrid": null,
+            "styles": {
+              "railDisplay": "none",
+              "sidebarDisplay": "flex",
+              "taskListDisplay": "grid",
+              "taskListCols": 2,
+              "statsBentoDisplay": "grid",
+              "statsBentoCols": 3,
+              "widgetsDisplay": "grid",
+              "widgetsCols": 3
+            }
+          },
+          "view": {
+            "sections": [],
+            "authVisible": true,
+            "bodyView": "login"
+          },
+          "vp": {
+            "name": "mobile",
+            "width": 390,
+            "height": 844
+          }
+        }
+      ]
+    },
+    {
+      "id": "settings_geometry",
+      "label": "Settings-Fenster: Breite min(1180, 95vw) bzw. 100vw-16 mobil, zentriert, linke Nav-Spalte (1440/1024/390)",
+      "pass": true,
+      "detail": "1440x900/dark/settings-models: 1180x855@130 nav=223 exp=1180 | 1440x900/light/settings-models: 1180x855@130 nav=223 exp=1180 | 1024x768/dark/settings-models: 972.8x729.6@25.6 nav=223 exp=972.8 | 390x844/dark/settings-models: 374x828@8 nav=83 exp=374",
+      "measured": [
+        {
+          "key": "1440x900/dark/settings-models",
+          "s": {
+            "x": 130,
+            "y": 22.5,
+            "w": 1180,
+            "h": 855
+          },
+          "nav": {
+            "x": 143,
+            "y": 164.2,
+            "w": 223,
+            "h": 658.3
+          },
+          "expW": 1180,
+          "centered": true
+        },
+        {
+          "key": "1440x900/light/settings-models",
+          "s": {
+            "x": 130,
+            "y": 22.5,
+            "w": 1180,
+            "h": 855
+          },
+          "nav": {
+            "x": 143,
+            "y": 164.2,
+            "w": 223,
+            "h": 658.3
+          },
+          "expW": 1180,
+          "centered": true
+        },
+        {
+          "key": "1024x768/dark/settings-models",
+          "s": {
+            "x": 25.6,
+            "y": 19.2,
+            "w": 972.8,
+            "h": 729.6
+          },
+          "nav": {
+            "x": 38.6,
+            "y": 160.9,
+            "w": 223,
+            "h": 532.9
+          },
+          "expW": 972.8,
+          "centered": true
+        },
+        {
+          "key": "390x844/dark/settings-models",
+          "s": {
+            "x": 8,
+            "y": 8,
+            "w": 374,
+            "h": 828
+          },
+          "nav": {
+            "x": 15,
+            "y": 51.9,
+            "w": 83,
+            "h": 724.9
+          },
+          "expW": 374,
+          "centered": true
+        }
+      ]
+    },
+    {
+      "id": "calendar_toolbar_order",
+      "label": "Kalender-Toolbar Reihenfolge/Beschriftung unverändert",
+      "pass": true,
+      "detail": "dom=Zurück|Heute|Weiter|Monat|Woche|Tag|ICS importieren|Erinnerungen erlauben|+ Neuer Termin rowSpread=1",
+      "measured": {
+        "ok": true,
+        "detail": "dom=Zurück|Heute|Weiter|Monat|Woche|Tag|ICS importieren|Erinnerungen erlauben|+ Neuer Termin rowSpread=1",
+        "items": [
+          "Zurück",
+          "Heute",
+          "Weiter",
+          "Monat",
+          "Woche",
+          "Tag",
+          "ICS importieren",
+          "Erinnerungen erlauben",
+          "+ Neuer Termin"
+        ]
+      }
+    },
+    {
+      "id": "mobile_shell",
+      "label": "Mobil: Rail/Sidebar ausgeblendet, Nav-Grid 390 px, Drawer 320 px",
+      "pass": true,
+      "detail": "railHidden=true, sidebarHidden=true, navGrid={\"x\":0,\"y\":89,\"w\":390,\"h\":307}, drawer={\"x\":-0.3,\"y\":0,\"w\":320,\"h\":844}",
+      "measured": {
+        "nav": {
+          "x": 0,
+          "y": 89,
+          "w": 390,
+          "h": 307
+        },
+        "drawer": {
+          "x": -0.3,
+          "y": 0,
+          "w": 320,
+          "h": 844
+        }
+      }
+    }
+  ],
+  "loads": {
+    "count": 106,
+    "failed": 0,
+    "failures": []
+  },
+  "environment": {
+    "node": "v22.24.0",
+    "browser": "chromium headless",
+    "chrome": "/home/steimerbyte/.omp/puppeteer/chrome/linux-157.0.8103.78/chrome-linux64/chrome",
+    "viewports": [
+      "1440x900",
+      "1024x768",
+      "390x844"
+    ],
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "offline": true
+  }
+}

@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="de" data-theme="dark" data-screen="chat">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>OMP Broadsheet — Dense Pro Console</title>
+<link rel="icon" href="data:,">
+<script>
+(function () {
+  var p = new URLSearchParams(location.search);
+  var s = p.get('screen');
+  var ok = ['chat', 'nav', 'calendar', 'settings', 'login'];
+  if (ok.indexOf(s) < 0) s = 'chat';
+  var t = p.get('theme') === 'light' ? 'light' : 'dark';
+  var d = document.documentElement;
+  d.dataset.screen = s;
+  d.dataset.theme = t;
+})();
+</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" aria-label="Projekte und Sitzungen">
+    <div class="masthead">
+      <div class="brand-mark" aria-hidden="true">O</div>
+      <div class="brand-text">
+        <div class="brand-title">OMP <span>Broadsheet</span></div>
+        <div class="brand-sub">Arbeitspult · omp-web</div>
+      </div>
+    </div>
+    <div class="side-scroll">
+      <div class="side-group" role="navigation" aria-label="Hauptbereiche">
+        <button class="side-link" data-go="nav" data-match="nav"><span class="ic" data-ic="grid"></span><span>Arbeitspult</span></button>
+        <button class="side-link" data-go="chat" data-match="chat"><span class="ic" data-ic="chat"></span><span>Sitzungen</span><span class="side-count">4</span></button>
+        <button class="side-link" data-go="calendar" data-match="calendar"><span class="ic" data-ic="calendar"></span><span>Kalender</span><span class="side-count">7</span></button>
+        <button class="side-link" data-go="nav"><span class="ic" data-ic="tasks"></span><span>Aufgaben</span><span class="side-count">7</span></button>
+        <button class="side-link" data-go="nav"><span class="ic" data-ic="bot"></span><span>Bots</span><span class="side-count">4</span></button>
+        <button class="side-link" data-go="nav"><span class="ic" data-ic="folder"></span><span>Dateien</span></button>
+        <button class="side-link" data-go="nav"><span class="ic" data-ic="terminal"></span><span>Terminal</span></button>
+        <button class="side-link" data-go="nav"><span class="ic" data-ic="stats"></span><span>Stats</span></button>
+        <button class="side-link" data-go="nav"><span class="ic" data-ic="mail"></span><span>Newsletter</span></button>
+        <button class="side-link" data-go="nav"><span class="ic" data-ic="bolt"></span><span>Skills &amp; Plugins</span><span class="side-count">17</span></button>
+        <button class="side-link" data-go="settings" data-match="settings"><span class="ic" data-ic="sliders"></span><span>Einstellungen</span></button>
+      </div>
+      <div class="side-group">
+        <div class="side-label"><span>Projekte</span><span class="mono">3</span></div>
+        <div id="projectTree"></div>
+      </div>
+    </div>
+    <div class="side-foot">
+      <span class="avatar" aria-hidden="true">BS</span>
+      <div class="u-info">
+        <div class="u-name">B. Steimer</div>
+        <div class="u-role">Owner · <span id="sideTheme">Slate</span></div>
+      </div>
+      <button class="icon-btn" data-go="login" aria-label="Abmelden" title="Abmelden"><span class="ic" data-ic="logout"></span></button>
+    </div>
+  </aside>
+
+  <div class="workspace">
+    <header class="topbar">
+      <div class="m-brand">
+        <div class="brand-mark sm" aria-hidden="true">O</div>
+        <div>
+          <div class="m-brand-name">Broadsheet</div>
+          <div class="m-screen-label" id="mScreenLabel">Chat</div>
+        </div>
+      </div>
+      <div class="crumb">
+        <span class="crumb-proj">omp-web</span>
+        <span class="crumb-sep">/</span>
+        <span id="crumbScreen">Sitzungen</span>
+        <span class="crumb-sep last">/</span>
+        <span class="crumb-item" id="crumbItem">#248 Sidebar Split-Pane</span>
+      </div>
+      <button class="cmd" id="cmdBtn" aria-label="Befehl oder Sitzung suchen (Strg+K)">
+        <span class="ic" data-ic="search"></span>
+        <span class="cmd-txt">Befehl oder Sitzung suchen…</span>
+        <span class="kbd">Strg K</span>
+      </button>
+      <div class="top-spacer"></div>
+      <span class="top-chip d-only"><span class="dot c-info"></span>BUILD LÄUFT</span>
+      <span class="top-chip d-only"><span class="ic" data-ic="branch"></span>main</span>
+      <button class="btn-icon rail-toggle" id="railToggle" aria-label="Kontext-Rail öffnen" aria-controls="rail" aria-expanded="false"><span class="ic" data-ic="panel"></span></button>
+      <button class="theme-toggle btn" id="themeToggle" aria-label="Theme wechseln"><span class="ic i-moon" data-ic="moon"></span><span class="ic i-sun" data-ic="sun"></span><span class="theme-label" id="themeLabel">Slate</span></button>
+    </header>
+
+    <div class="stage">
+      <main class="center" id="main">
+        <!-- CHAT -->
+        <section class="view" data-view="chat" aria-label="Sitzung">
+          <div class="session-head">
+            <div class="sh-row">
+              <div class="sh-title-wrap">
+                <h1 class="sh-title" id="sessionTitle">Sidebar Split-Pane: Explorer-Overlay mobil</h1>
+                <span class="chip accent"><span class="dot"></span>Aktiv</span>
+                <span class="tag-pill d-only">#ui</span>
+                <span class="tag-pill d-only">#mobil</span>
+              </div>
+              <span class="sh-id mono d-only">#248 · RUN 04/04</span>
+            </div>
+            <div class="sh-meta mono d-only">
+              <span>omp-web</span><span>main</span><span>Rolle default</span><span>claude-sonnet-4-5</span><span>11:34–11:37</span><span>2m 41s</span><span>14,8k Tokens</span>
+            </div>
+            <div class="sh-meta-m mono">
+              <span>#248</span><span>claude-sonnet-4-5</span><span>RUN 04</span><span>2m 41s</span>
+            </div>
+          </div>
+          <div class="transcript" id="transcript" tabindex="0" aria-label="Transkript">
+            <div class="run-rule">
+              <span class="rr-tag">RUN 04</span>
+              <span class="rr-meta">11:34–11:37 · claude-sonnet-4-5 · 2m 41s · 14,8k Tokens</span>
+              <span class="rr-line"></span>
+              <span>#ui #mobil</span>
+            </div>
+
+            <article class="msg user">
+              <div class="msg-head"><span class="who">USER</span><span class="msg-meta">11:34 · Rolle default</span></div>
+              <p>Der Explorer springt auf 390&nbsp;px aus dem Layout, sobald ein Projekt mehr als 8 Sitzungen hat. Bitte das Overlay mobil sauber schließen, den Fokus zurück auf den Auslöser legen und die Split-Pane-Höhe an <code>dvh</code> binden. Danach die Build-Ausgabe prüfen.</p>
+            </article>
+
+            <article class="msg agent">
+              <div class="msg-head"><span class="who">OMP</span><span class="msg-meta">11:34 · claude-sonnet-4-5 · Thinking an</span></div>
+              <p>Reproduziert: <code>ProjectExplorer</code> rendert unter 480&nbsp;px als festes Seitenpanel und schiebt das Grid über 390&nbsp;px. Ich stelle auf ein Slide-over mit Fokusfalle um und binde die Split-Pane an <code>100dvh</code>.</p>
+              <ul>
+                <li><code>ProjectExplorer.tsx</code>: Slide-over + Fokus-Rückgabe</li>
+                <li><code>SplitPane.tsx</code>: <code>100dvh</code>, <code>min-height: 0</code></li>
+              </ul>
+            </article>
+
+            <div class="tool">
+              <span class="t-ic"><span class="ic" data-ic="file"></span></span>
+              <span class="t-name c-info">read</span>
+              <span class="t-cmd">components/sidebar/ProjectExplorer.tsx</span>
+              <span class="t-dur">0,4s</span>
+              <span class="t-stat c-success"><span class="ic" data-ic="check"></span>OK</span>
+            </div>
+            <div class="tool">
+              <span class="t-ic"><span class="ic" data-ic="pencil"></span></span>
+              <span class="t-name c-success">edit</span>
+              <span class="t-cmd">components/sidebar/ProjectExplorer.tsx   +38 -12</span>
+              <span class="t-dur">0,9s</span>
+              <span class="t-stat c-success"><span class="ic" data-ic="check"></span>OK</span>
+            </div>
+            <div class="tool">
+              <span class="t-ic"><span class="ic" data-ic="pencil"></span></span>
+              <span class="t-name c-success">edit</span>
+              <span class="t-cmd">components/chat/SplitPane.tsx   +6 -4</span>
+              <span class="t-dur">0,3s</span>
+              <span class="t-stat c-success"><span class="ic" data-ic="check"></span>OK</span>
+            </div>
+            <div class="tool">
+              <span class="t-ic"><span class="ic" data-ic="terminal"></span></span>
+              <span class="t-name c-accent">bash</span>
+              <span class="t-cmd">bun run test -- sidebar</span>
+              <span class="t-dur">6,2s</span>
+              <span class="t-stat c-success"><span class="ic" data-ic="check"></span>EXIT 0</span>
+            </div>
+            <div class="tool-out" aria-label="Testausgabe">
+              <span class="to-line"><span class="c-success">OK</span> 24 passed · 0 failed · 6,2s</span>
+              <span class="to-line">  sidebar/ProjectExplorer.test.tsx    <span class="c-success">12 passed</span></span>
+              <span class="to-line">  sidebar/Sidebar.test.tsx            <span class="c-success">8 passed</span></span>
+              <span class="to-line">  layout/SplitPane.test.tsx           <span class="c-success">4 passed</span></span>
+            </div>
+            <div class="tool">
+              <span class="t-ic"><span class="ic" data-ic="bot"></span></span>
+              <span class="t-name c-warn">task</span>
+              <span class="t-cmd">Subagent · Kalender-Wafer bei 390 px prüfen</span>
+              <span class="t-dur">01:12</span>
+              <span class="t-stat c-info"><span class="ic" data-ic="clock"></span>LÄUFT</span>
+            </div>
+            <div class="tool">
+              <span class="t-ic"><span class="ic" data-ic="terminal"></span></span>
+              <span class="t-name c-accent">bash</span>
+              <span class="t-cmd">bun run build</span>
+              <span class="t-dur">18,4s</span>
+              <span class="t-stat c-info"><span class="ic" data-ic="clock"></span>LÄUFT</span>
+            </div>
+
+            <article class="msg agent">
+              <div class="msg-head"><span class="who">OMP</span><span class="msg-meta">11:37 · claude-sonnet-4-5</span></div>
+              <p>Sidebar-Tests grün (24/24). Der Explorer schließt mobil per Esc und gibt den Fokus zurück. Offen: Produktions-Build (18,4&nbsp;s) und der Subagent zum Kalender-Wafer bei 390&nbsp;px.</p>
+            </article>
+            <div class="run-summary">
+              <span>6 TOOL-CALLS</span><span>·</span><span>3 DATEIEN</span><span>·</span><span>+45 -16</span><span>·</span><span class="c-info">2 LÄUFT</span>
+            </div>
+          </div>
+
+          <div class="goal-bar">
+            <span class="g-label">VIBE</span>
+            <span class="g-goal">Ziel: Explorer-Overlay mobil schließen, Fokus zurück auf Auslöser</span>
+            <span class="g-segs" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></span>
+            <span class="g-count mono">3/4</span>
+            <span class="g-next mono">Nächstes: Build-Ausgabe prüfen</span>
+          </div>
+
+          <div class="composer">
+            <textarea class="composer-input" id="composerInput" rows="2" aria-label="Nachricht an omp">Bitte prüfe die Build-Ausgabe und committe nur die drei geänderten Dateien. Keine Änderungen an docs/.</textarea>
+            <div class="composer-row">
+              <button class="c-chip" id="chipModel" data-cycle="model" title="Modell wechseln" aria-label="Modell wechseln, aktuell claude-sonnet-4-5"><span class="ic" data-ic="bolt"></span><span class="c-k">Modell</span><span class="c-v" id="valModel">claude-sonnet-4-5</span><span class="ic chev" data-ic="chev-d"></span></button>
+              <button class="c-chip" id="chipRole" data-cycle="role" title="Rolle wechseln" aria-label="Rolle wechseln, aktuell default"><span class="c-k">Rolle</span><span class="c-v" id="valRole">default</span><span class="ic chev" data-ic="chev-d"></span></button>
+              <button class="c-chip hide-m" id="chipTools" data-cycle="tools" title="Tool-Preset wechseln" aria-label="Tool-Preset wechseln, aktuell Workspace"><span class="c-k">Tools</span><span class="c-v" id="valTools">Workspace</span><span class="ic chev" data-ic="chev-d"></span></button>
+              <button class="c-chip" id="chipThink" aria-pressed="true" title="Thinking umschalten"><span class="c-k">Thinking</span><span class="c-v" id="valThink">an</span></button>
+              <span class="c-spacer"></span>
+              <span class="ctx-meter" title="Kontextauslastung 61 %">
+                <span class="c-k">Kontext</span>
+                <span class="meter"><i style="width:61%"></i></span>
+                <span class="ctx-long mono">61 % · 121,4k/200k</span>
+                <span class="ctx-short mono">61 %</span>
+              </span>
+              <button class="btn btn-primary send-btn" id="sendBtn"><span class="ic" data-ic="send"></span><span class="send-label">Senden</span></button>
+            </div>
+          </div>
+        </section>
+
+        <!-- NAV / ARBEITSPULT -->
+        <section class="view" data-view="nav" aria-label="Arbeitspult">
+          <div class="view-head">
+            <div>
+              <h1>Arbeitspult</h1>
+              <div class="vh-sub mono">OMP-WEB · 8 SITZUNGEN · 5 SCHEDULED TASKS · STAND 21.12. 11:42</div>
+            </div>
+            <div class="vh-actions d-only">
+              <button class="btn" id="refreshNav"><span class="ic" data-ic="refresh"></span>Aktualisieren</button>
+            </div>
+          </div>
+          <div class="view-scroll">
+            <div class="kpis">
+              <div class="kpi"><div class="label">Aktive Sitzungen</div><div class="kpi-v">4<small>/ 11</small></div><div class="kpi-d ok">+2 seit 08:00</div></div>
+              <div class="kpi"><div class="label">Aufgaben heute</div><div class="kpi-v">7</div><div class="kpi-d">5 erledigt · 2 offen</div></div>
+              <div class="kpi"><div class="label">Kontext-Pool</div><div class="kpi-v">61<small>%</small></div><div class="kpi-d">743k / 1,2 M Tokens</div></div>
+              <div class="kpi"><div class="label">Build main</div><div class="kpi-v c-success" style="font-size:17px;padding-top:3px">GRÜN</div><div class="kpi-d ok">18,4 s · 21.12. 11:18</div></div>
+            </div>
+
+            <div class="sec-head"><h2 class="label">Sitzungen · omp-web</h2><span class="sec-meta mono">8 von 11 · sortiert nach Aktivität</span></div>
+            <div class="tbl-wrap d-only">
+              <table class="tbl" id="sessionTable">
+                <thead>
+                  <tr>
+                    <th class="col-id">#</th><th>Sitzung</th><th>Status</th><th>Rolle</th><th>Modell</th><th>Kontext</th><th class="num hide-md">Tokens</th><th>Zeit</th><th class="hide-md">Tags</th>
+                  </tr>
+                </thead>
+                <tbody id="sessionTbody"></tbody>
+              </table>
+            </div>
+            <div class="m-only" id="sessionFeed"></div>
+
+            <div class="sec-head"><h2 class="label">Scheduled Tasks</h2><span class="sec-meta mono">5 Jobs · 4 aktiv · nächster Lauf Di 22.12. 06:00</span></div>
+            <div class="tbl-wrap d-only">
+              <table class="tbl" id="taskTable">
+                <thead>
+                  <tr>
+                    <th class="col-id">Aktiv</th><th>Aufgabe</th><th>Cron</th><th class="hide-md">Letzter Lauf</th><th>Nächster Lauf</th><th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="taskTbody"></tbody>
+              </table>
+            </div>
+            <div class="m-only" id="taskFeed"></div>
+          </div>
+        </section>
+
+        <!-- CALENDAR -->
+        <section class="view" data-view="calendar" aria-label="Kalender">
+          <div class="view-head">
+            <div>
+              <h1>Kalender</h1>
+              <div class="vh-sub mono">WOCHE 52 · MO 21.12. – FR 25.12.2026 · 7 TERMINE · 6,75 H BELEGT</div>
+            </div>
+            <div class="vh-actions d-only">
+              <button class="btn btn-icon" id="dayPrev" aria-label="Vorheriger Tag"><span class="ic" data-ic="chev-l"></span></button>
+              <button class="btn" id="calToday">Heute</button>
+              <button class="btn btn-icon" id="dayNext" aria-label="Nächster Tag"><span class="ic" data-ic="chev-r"></span></button>
+              <button class="btn btn-primary" id="newEventBtn"><span class="ic" data-ic="plus"></span>Termin</button>
+            </div>
+          </div>
+          <div class="cal-desktop d-only">
+            <div class="cal-main">
+              <div class="cal-head" id="calHead"></div>
+              <div class="cal-body" id="calBody"></div>
+            </div>
+            <aside class="tasks-col" aria-label="Aufgaben und Cron">
+              <div class="tc-head"><span class="label">Aufgaben &amp; Cron</span><span class="mono">5 JOBS</span></div>
+              <div class="tc-group">
+                <div class="label tc-label">Heute · Mo 21.12.</div>
+                <div id="todayTasks"></div>
+              </div>
+              <div class="tc-group">
+                <div class="label tc-label">Geplante Läufe</div>
+                <div id="cronTasks"></div>
+              </div>
+              <div class="tc-foot mono">Nächster Lauf: Di 22.12. 06:00<br>Kalender-Sync · täglich 06:00</div>
+            </aside>
+          </div>
+          <div class="cal-mobile m-only" id="calMobile"></div>
+        </section>
+
+        <!-- SETTINGS -->
+        <section class="view" data-view="settings" aria-label="Einstellungen">
+          <div class="view-head">
+            <div>
+              <h1>Einstellungen</h1>
+              <div class="vh-sub mono">OMP-WEB · KONFIGURATION · LOKAL GESPEICHERT</div>
+            </div>
+            <div class="vh-actions d-only">
+              <span class="save-note" id="saveNote" role="status" aria-live="polite"></span>
+              <button class="btn" id="resetSettings">Zurücksetzen</button>
+              <button class="btn btn-primary" id="saveSettings"><span class="ic" data-ic="check"></span>Speichern</button>
+            </div>
+          </div>
+          <div class="settings-body">
+            <nav class="cat-pane" role="tablist" aria-label="Einstellungs-Kategorien" aria-orientation="vertical">
+              <button class="cat-btn active" role="tab" aria-selected="true" data-cat="modelle"><span class="ic" data-ic="bolt"></span>Modelle &amp; Rollen</button>
+              <button class="cat-btn" role="tab" aria-selected="false" data-cat="darstellung"><span class="ic" data-ic="sun"></span>Darstellung</button>
+              <button class="cat-btn" role="tab" aria-selected="false" data-cat="phrases"><span class="ic" data-ic="chat"></span>Quick Phrases</button>
+              <button class="cat-btn" role="tab" aria-selected="false" data-cat="zugriff"><span class="ic" data-ic="lock"></span>Zugriff &amp; Passwort</button>
+              <button class="cat-btn" role="tab" aria-selected="false" data-cat="accounts"><span class="ic" data-ic="user"></span>Accounts</button>
+              <button class="cat-btn" role="tab" aria-selected="false" data-cat="skills"><span class="ic" data-ic="bolt"></span>Skills</button>
+              <button class="cat-btn" role="tab" aria-selected="false" data-cat="plugins"><span class="ic" data-ic="grid"></span>Plugins</button>
+            </nav>
+            <div class="form-pane" id="formPane">
+              <section class="cat-panel active" data-panel="modelle" role="tabpanel" aria-label="Modelle und Rollen">
+                <div class="panel-head">
+                  <h2>Modelle &amp; Rollen</h2>
+                  <p class="hint">Rollen bestimmen, welches Modell eine Aufgabe übernimmt. Änderungen gelten für neue Runs; laufende Sitzungen behalten ihr Modell.</p>
+                </div>
+                <div class="tbl-wrap">
+                  <table class="tbl role-tbl">
+                    <thead><tr><th>Rolle</th><th>Modell</th><th>Thinking</th><th class="num">Max. Tokens</th><th>Status</th></tr></thead>
+                    <tbody id="roleTbody"></tbody>
+                  </table>
+                </div>
+                <div class="fgrid">
+                  <div class="frow">
+                    <div><div class="f-label">Standardrolle</div><div class="hint">Wird für neue Sitzungen vorausgewählt.</div></div>
+                    <select class="select" id="defaultRole" aria-label="Standardrolle">
+                      <option value="default" selected>default</option><option value="plan">plan</option><option value="smol">smol</option><option value="task">task</option>
+                    </select>
+                  </div>
+                  <div class="frow">
+                    <div><div class="f-label">Kontextlimit</div><div class="hint">Budget pro Run; ältere Tool-Ausgaben werden verdichtet.</div></div>
+                    <div class="seg" role="group" aria-label="Kontextlimit">
+                      <button class="seg-btn" aria-pressed="true">200k</button><button class="seg-btn" aria-pressed="false">1M</button>
+                    </div>
+                  </div>
+                  <div class="frow">
+                    <div><div class="f-label">Thinking global erzwingen</div><div class="hint">Überschreibt die Rollen-Einstellung.</div></div>
+                    <button class="switch" role="switch" aria-checked="false" aria-label="Thinking global erzwingen"><span class="track"><i></i></span></button>
+                  </div>
+                </div>
+                <div class="sec-head"><h2 class="label">Provider</h2><span class="sec-meta mono">3 VERBUNDEN</span></div>
+                <div class="row-list" id="providerList"></div>
+              </section>
+
+              <section class="cat-panel" data-panel="darstellung" role="tabpanel" aria-label="Darstellung">
+                <div class="panel-head">
+                  <h2>Darstellung</h2>
+                  <p class="hint">Theme, Dichte und Bewegung. Beide Themes sind auf WCAG-AA-Kontrast geprüft; Fokusringe bleiben immer sichtbar.</p>
+                </div>
+                <div class="fgrid">
+                  <div class="frow">
+                    <div><div class="f-label">Theme</div><div class="hint">Slate (Dunkel) oder Newsprint (Hell); wird sofort angewendet.</div></div>
+                    <div class="seg" role="group" aria-label="Theme">
+                      <button class="seg-btn" data-theme-set="dark" aria-pressed="true">Slate</button>
+                      <button class="seg-btn" data-theme-set="light" aria-pressed="false">Newsprint</button>
+                      <button class="seg-btn" data-theme-set="system" aria-pressed="false">System</button>
+                    </div>
+                  </div>
+                  <div class="frow">
+                    <div><div class="f-label">Dichte</div><div class="hint">Kompakt: 27–30 px Zeilen, 11,5–13 px Text.</div></div>
+                    <div class="seg" role="group" aria-label="Dichte">
+                      <button class="seg-btn" aria-pressed="true">Kompakt</button><button class="seg-btn" aria-pressed="false">Standard</button>
+                    </div>
+                  </div>
+                  <div class="frow">
+                    <div><div class="f-label">Schriftgröße</div><div class="hint">Basis für Transkript und Tabellen.</div></div>
+                    <div class="seg" role="group" aria-label="Schriftgröße">
+                      <button class="seg-btn" aria-pressed="false">12 px</button><button class="seg-btn" aria-pressed="true">13 px</button>
+                    </div>
+                  </div>
+                  <div class="frow">
+                    <div><div class="f-label">Bewegung reduzieren</div><div class="hint">Deaktiviert Übergänge (100–150 ms) und Dialog-Animationen sofort.</div></div>
+                    <button class="switch" role="switch" aria-checked="false" id="motionSwitch" aria-label="Bewegung reduzieren"><span class="track"><i></i></span></button>
+                  </div>
+                  <div class="frow">
+                    <div><div class="f-label">Akzentfarbe</div><div class="hint">Vermilion ist auf beiden Themes AA-geprüft; im Hellmodus dunkleres Orange.</div></div>
+                    <span class="swatch"><i aria-hidden="true"></i>Vermilion</span>
+                  </div>
+                  <div class="frow">
+                    <div><div class="f-label">Tabellarische Zahlen</div><div class="hint">Geist Mono mit <code>tabular-nums</code> für Zeiten, Token und Diffs.</div></div>
+                    <button class="switch" role="switch" aria-checked="true" aria-label="Tabellarische Zahlen"><span class="track"><i></i></span></button>
+                  </div>
+                </div>
+              </section>
+
+              <section class="cat-panel" data-panel="phrases" role="tabpanel" aria-label="Quick Phrases">
+                <div class="panel-head">
+                  <h2>Quick Phrases</h2>
+                  <p class="hint">Kürzel im Composer (beginnend mit <code>/</code>) expandieren zu festen Anweisungen mit Rollenbindung.</p>
+                </div>
+                <div class="phrase-list" id="phraseList"></div>
+                <div class="inline-actions">
+                  <button class="btn" id="addPhrase"><span class="ic" data-ic="plus"></span>Phrase hinzufügen</button>
+                  <span class="hint">5 von 12 Slots belegt</span>
+                </div>
+                <div class="fgrid">
+                  <div class="frow">
+                    <div><div class="f-label">Vorschläge im Composer anzeigen</div><div class="hint">Öffnet die Kürzel-Liste bei Eingabe von <code>/</code> am Zeilenanfang.</div></div>
+                    <button class="switch" role="switch" aria-checked="true" aria-label="Vorschläge im Composer anzeigen"><span class="track"><i></i></span></button>
+                  </div>
+                  <div class="frow">
+                    <div><div class="f-label">Rolle automatisch setzen</div><div class="hint">Übernimmt die Rolle der Phrase beim Einfügen in den Composer.</div></div>
+                    <button class="switch" role="switch" aria-checked="true" aria-label="Rolle automatisch setzen"><span class="track"><i></i></span></button>
+                  </div>
+                </div>
+              </section>
+
+              <section class="cat-panel" data-panel="zugriff" role="tabpanel" aria-label="Zugriff und Passwort">
+                <div class="panel-head">
+                  <h2>Zugriff &amp; Passwort</h2>
+                  <p class="hint">Lokaler Zugangsschutz für das Arbeitspult. Passwörter werden ausschließlich lokal gehasht (PBKDF2-SHA256).</p>
+                </div>
+                <div class="fgrid">
+                  <div class="frow">
+                    <div><div class="f-label">Zugriffspasswort</div><div class="hint">Gesetzt am 12.12.2026 · zuletzt verwendet 21.12. 08:12.</div></div>
+                    <span class="chip ok"><span class="dot"></span>Gesetzt</span>
+                  </div>
+                  <div class="frow">
+                    <div><div class="f-label">Neues Passwort</div><div class="hint">Mindestens 12 Zeichen; wird erst nach Klick auf „Passwort aktualisieren“ übernommen.</div></div>
+                    <input class="input" type="password" id="newPassword" value="broadsheet-2026" aria-label="Neues Passwort" autocomplete="new-password">
+                  </div>
+                  <div class="frow">
+                    <div><div class="f-label">Sitzungsdauer</div><div class="hint">Automatische Abmeldung nach Inaktivität.</div></div>
+                    <select class="select" aria-label="Sitzungsdauer"><option>1 Tag</option><option selected>7 Tage</option><option>30 Tage</option></select>
+                  </div>
+                  <div class="frow">
+                    <div><div class="f-label">Nur im lokalen Netz</div><div class="hint">Lehnt Anfragen außerhalb von 192.168.179.0/24 ab.</div></div>
+                    <button class="switch" role="switch" aria-checked="true" aria-label="Nur im lokalen Netz"><span class="track"><i></i></span></button>
+                  </div>
+                  <div class="frow">
+                    <div><div class="f-label">Weitere Geräte abmelden</div><div class="hint">Beendet alle aktiven Sitzungen außer diesem Browser.</div></div>
+                    <button class="btn" id="logoutOthers">Alle abmelden</button>
+                  </div>
+                </div>
+                <div class="inline-actions">
+                  <button class="btn btn-primary" id="updatePw"><span class="ic" data-ic="check"></span>Passwort aktualisieren</button>
+                  <span class="save-note" id="pwNote" role="status" aria-live="polite"></span>
+                </div>
+                <div class="sec-head"><h2 class="label">Login-Versuche · 7 Tage</h2><span class="sec-meta mono">3 EINTRÄGE</span></div>
+                <div class="login-list" id="attemptList"></div>
+              </section>
+
+              <section class="cat-panel" data-panel="accounts" role="tabpanel" aria-label="Accounts">
+                <div class="panel-head">
+                  <h2>Accounts</h2>
+                  <p class="hint">Verbundene Dienste für Git, Deploy und Modell-Provider. Tokens liegen lokal in der verschlüsselten Konfiguration.</p>
+                </div>
+                <div class="row-list" id="accountList"></div>
+              </section>
+
+              <section class="cat-panel" data-panel="skills" role="tabpanel" aria-label="Skills">
+                <div class="panel-head">
+                  <h2>Skills</h2>
+                  <p class="hint">Skills liefern Prozeduren und Regeln für Runs. Projekt-Skills überschreiben globale Skills gleichen Namens.</p>
+                </div>
+                <div class="row-list" id="skillList"></div>
+              </section>
+
+              <section class="cat-panel" data-panel="plugins" role="tabpanel" aria-label="Plugins">
+                <div class="panel-head">
+                  <h2>Plugins</h2>
+                  <p class="hint">Plugins erweitern Tools und Provider. Änderungen werden beim nächsten Start einer Sitzung geladen.</p>
+                </div>
+                <div class="row-list" id="pluginList"></div>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <!-- LOGIN (bonus) -->
+        <section class="view" data-view="login" aria-label="Anmelden">
+          <div class="login-wrap">
+            <div class="login-card">
+              <div class="login-mast">
+                <div class="label">OMP · Arbeitspult</div>
+                <div class="lm-title">Broadsheet</div>
+                <p class="lm-lead">Dense Pro Console für den Coding-Agenten omp: Sitzungen, Tool-Calls, Kalender und Scheduled Tasks gleichzeitig auf einem Arbeitspult.</p>
+                <dl class="lm-facts">
+                  <div><dt>Layout</dt><dd>3 Panes · 236 / 896 / 308 px</dd></div>
+                  <div><dt>Dichte</dt><dd>13 px Inter · 10 px Geist-Mono-Labels</dd></div>
+                  <div><dt>Themes</dt><dd>Slate &amp; Newsprint · WCAG AA</dd></div>
+                  <div><dt>Betrieb</dt><dd>lokal · offline · keine externen Requests</dd></div>
+                </dl>
+                <div class="lm-note">OMP-WEB 0.9 · SESSION 248 · BUILD 18,4 S</div>
+              </div>
+              <form class="login-form" id="loginForm" novalidate>
+                <h1>Anmelden</h1>
+                <p class="hint">Zugang zum Arbeitspult. Das Passwort bleibt in dieser Demo lokal.</p>
+                <label class="f-label" for="loginPw">Zugriffspasswort</label>
+                <input class="input" id="loginPw" type="password" value="broadsheet-2026" autocomplete="current-password">
+                <div class="login-row">
+                  <button class="switch" type="button" role="switch" aria-checked="true" aria-label="Angemeldet bleiben"><span class="track"><i></i></span></button>
+                  <span class="f-label">Angemeldet bleiben</span>
+                </div>
+                <button class="btn btn-primary login-submit" type="submit">Arbeitspult öffnen <span class="ic" data-ic="chev-r"></span></button>
+                <div class="login-foot mono">ZUGANG NUR ÜBER 192.168.179.0/24 · LETZTER LOGIN 21.12. 08:12</div>
+              </form>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <aside class="rail" id="rail" aria-label="Kontext-Rail">
+        <div class="rail-head">
+          <span class="label">Kontext</span>
+          <button class="icon-btn rail-close" id="railClose" aria-label="Kontext-Rail schließen"><span class="ic" data-ic="close"></span></button>
+        </div>
+        <div class="rail-body" data-rail="chat" id="railChat"></div>
+        <div class="rail-body" data-rail="nav" id="railNav"></div>
+        <div class="rail-body" data-rail="calendar" id="railCalendar"></div>
+        <div class="rail-body" data-rail="settings" id="railSettings">
+          <section class="rsec">
+            <div class="rsec-head"><h2 class="label">Konfiguration</h2><span class="mono muted">Lokal</span></div>
+            <dl class="kv">
+              <dt>Theme</dt><dd id="railTheme">Slate (Dunkel)</dd>
+              <dt>Rolle default</dt><dd class="mono" id="railDefaultModel">claude-sonnet-4-5</dd>
+              <dt>Thinking</dt><dd id="railDefaultThink">an</dd>
+              <dt>Kontextlimit</dt><dd class="mono">200k</dd>
+              <dt>Zugriff</dt><dd>Passwort gesetzt</dd>
+              <dt>Gespeichert</dt><dd class="mono">21.12. 11:20</dd>
+            </dl>
+          </section>
+          <section class="rsec">
+            <div class="rsec-head"><h2 class="label">Kontrast · WCAG AA</h2><span class="mono muted">Berechnet</span></div>
+            <dl class="contrast-list">
+              <dt>Text auf Grund</dt><dd id="railContraText">14,55:1</dd>
+              <dt>Akzent auf Grund</dt><dd id="railContraAccent">6,11:1</dd>
+              <dt>Sekundär auf Grund</dt><dd id="railContraMuted">7,05:1</dd>
+              <dt>Akzent-Text auf Soft</dt><dd id="railContraSoft">8,48:1</dd>
+            </dl>
+            <p class="rail-note">Kleine Texte (10–12 px) liegen alle über 4,5:1; Fokusringe: 2 px Outline (Offset 2 px, in Listen innen).</p>
+          </section>
+          <section class="rsec">
+            <div class="rsec-head"><h2 class="label">Tastaturkürzel</h2><span class="mono muted">Global</span></div>
+            <dl class="kbd-list">
+              <dt>Befehlspalette</dt><dd><span class="kbd">Strg K</span></dd>
+              <dt>Senden</dt><dd><span class="kbd">Strg Enter</span></dd>
+              <dt>Overlay schließen</dt><dd><span class="kbd">Esc</span></dd>
+              <dt>Fokus sichtbar</dt><dd><span class="kbd">Tab</span></dd>
+            </dl>
+          </section>
+          <section class="rsec">
+            <div class="rsec-head"><h2 class="label">Hinweise</h2><span class="mono muted">Demo</span></div>
+            <p class="rail-note">Der Click-Dummy speichert nichts dauerhaft. Screen- und Theme-Wechsel laufen über die URL-Parameter <code>?screen=</code> und <code>?theme=</code>.</p>
+          </section>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="statusbar">
+      <span class="sb-item"><span class="dot c-info"></span>Build läuft · 18,4 s</span>
+      <span class="sb-item">main · 3 geändert · +45 -16</span>
+      <span class="sb-item">Kontext 61 % · 121,4k/200k</span>
+      <span class="sb-item">Run 04 · 6 Tool-Calls</span>
+      <span class="sb-item sb-right">Mo 21.12.2026 · 11:42 CET</span>
+    </footer>
+
+    <nav class="tabbar" aria-label="Hauptnavigation">
+      <button class="tab-btn" data-go="chat"><span class="ic" data-ic="chat"></span><span>Chat</span></button>
+      <button class="tab-btn" data-go="calendar"><span class="ic" data-ic="calendar"></span><span>Kalender</span></button>
+      <button class="tab-btn" data-go="nav"><span class="ic" data-ic="grid"></span><span>Arbeitspult</span></button>
+      <button class="tab-btn" data-go="settings"><span class="ic" data-ic="sliders"></span><span>Einstellungen</span></button>
+    </nav>
+  </div>
+
+  <div class="rail-scrim" id="railScrim"></div>
+
+  <div class="overlay" id="overlay" hidden>
+    <div class="scrim" data-close-overlay></div>
+    <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle" tabindex="-1">
+      <div class="dlg-head">
+        <span class="label" id="dialogKicker">Termin</span>
+        <button class="icon-btn" data-close-overlay aria-label="Dialog schließen"><span class="ic" data-ic="close"></span></button>
+      </div>
+      <div id="dialogBody"></div>
+    </div>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
