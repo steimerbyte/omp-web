@@ -803,6 +803,10 @@ test("breit: die Kopfzeile behaelt ihr einzeiliges Desktop-Layout", async () => 
     assert.ok(chip, "der Termin-Chip fehlt auf dem Desktop");
     assert.ok(chip.textContent.includes("15:00"), "desktop zeigt den Chip ohne Uhrzeit");
     assert.equal(chip.style.padding, "1px 5px");
+    assert.equal(chip.style.borderLeft, "", "der Desktop-Chip traegt keine linke Klammer mehr");
+    const chipDot = chip.querySelector('[data-cal-color-dot="true"]');
+    assert.ok(chipDot, "die Farbscheibe des Desktop-Chips fehlt");
+    assert.equal(chipDot.style.background, "var(--chip-accent-bar)");
   } finally {
     await act(async () => { root.unmount(); });
   }
@@ -848,7 +852,10 @@ test("schmal: Monatszellen passen in die Breite, Titel-Chips kuerzen sauber und 
     assert.equal(monthChip.style.minHeight, "19px", "der schmale Chip ist nicht 19 px hoch");
     assert.equal(monthChip.style.fontSize, "11px");
     assert.equal(monthChip.style.background, "var(--chip-accent-bg)");
-    assert.equal(monthChip.style.borderLeft, "3px solid var(--chip-accent-bar)");
+    assert.equal(monthChip.style.borderLeft, "", "der Monats-Chip traegt keine linke Klammer mehr");
+    const monthDot = monthChip.querySelector('[data-cal-color-dot="true"]');
+    assert.ok(monthDot, "die Farbscheibe des Monats-Chips fehlt");
+    assert.equal(monthDot.style.background, "var(--chip-accent-bar)");
     assert.ok(["0", "0px"].includes(monthChip.style.minWidth), `minWidth: ${monthChip.style.minWidth}`);
     assert.equal(monthChip.style.maxWidth, "100%");
     const monthTitle = monthChip.lastElementChild;

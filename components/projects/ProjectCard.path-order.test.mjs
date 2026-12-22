@@ -229,6 +229,38 @@ test("the card's path keeps its glyph order inside the RTL truncation box", asyn
   await act(async () => root.unmount());
 });
 
+test("the priority chip carries a colour dot instead of an open left bracket", async () => {
+  const jiti = await loader();
+  const { ProjectCard } = await jiti.import("./ProjectCard.tsx");
+
+  const { root, container } = await mount(
+    React.createElement(ProjectCard, {
+      project: PROJECT,
+      priorityColor: "var(--danger)",
+      priorityName: "Sofort",
+      onTodosChange() {},
+      onOpen() {},
+      onDelete() {},
+    }),
+  );
+
+  const pill = container.querySelector('[data-project-priority-pill="true"]');
+  assert.ok(pill, "the card no longer renders the priority pill with its marker attribute");
+  assert.equal(
+    pill.style.borderLeft,
+    "",
+    "the priority pill carries a left border again, which reads as an open bracket",
+  );
+  assert.match(pill.getAttribute("style") ?? "", /border:\s*1px solid var\(--border-strong\)/);
+  const dot = pill.querySelector('[data-project-priority-dot="true"]');
+  assert.ok(dot, "the priority colour dot is missing");
+  assert.equal(dot.style.background, "var(--danger)");
+  assert.match(dot.getAttribute("style") ?? "", /border:\s*1px solid var\(--text-dim\)/);
+  assert.equal(pill.textContent.trim(), "Sofort");
+
+  await act(async () => root.unmount());
+});
+
 test("the skeleton and the real grid lay their cards out identically", async () => {
   const jiti = await loader();
   const cardModule = await jiti.import("./ProjectCard.tsx");

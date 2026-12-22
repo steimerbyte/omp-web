@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/dialog";
 import { useIsMobile } from "@/hooks/useIsMobile";
 import { formatGermanLongDate, type CalendarEvent } from "@/lib/calendar";
-import { eventChipPalette } from "./calendar-chip";
+import { eventChipPalette, eventColorMarkerStyle } from "./calendar-chip";
 import { useCalendarText } from "./useCalendarText";
 import styles from "./calendar.module.css";
 
@@ -211,17 +211,15 @@ export function DayEventsSheet({
               style={{
                 display: "flex",
                 alignItems: "center",
-                justifyContent: "space-between",
                 gap: 10,
                 minHeight: compact ? 56 : 48,
                 width: "100%",
                 boxSizing: "border-box",
-                padding: "8px 12px 8px 10px",
+                padding: "8px 12px",
                 // Hairline-Trenner zwischen Zeilen, kein Kasten pro Zeile:
                 // die Liste ist eine Platte, nicht eine Reihe von Karten.
                 border: "none",
                 borderTop: index === 0 ? "none" : "1px solid var(--border)",
-                borderLeft: `3px solid ${palette.bar}`,
                 borderRadius: "var(--radius-control)",
                 background: "transparent",
                 color: "var(--text)",
@@ -231,7 +229,12 @@ export function DayEventsSheet({
                 transition: "background-color var(--duration-hover) var(--ease-standard)",
               }}
             >
-              <span style={{ minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", fontSize: 14, fontWeight: 500 }}>
+              <span
+                data-cal-color-dot="true"
+                aria-hidden="true"
+                style={eventColorMarkerStyle(palette, 8)}
+              />
+              <span style={{ minWidth: 0, flex: "1 1 auto", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", fontSize: 14, fontWeight: 500 }}>
                 {event.title}
               </span>
               <span

@@ -703,8 +703,12 @@ auch mit `#ffffff` lesbar bleibt: eine gefüllte weiße Fläche im hellen Theme
 wäre ein weißes Rechteck auf weißem Grund. Der Text bleibt `var(--text)`, die
 Theme-Farbe — nicht die Terminfarbe. Nur so tragen *alle* Terminfarben
 denselben Text; der Kontrast hängt am Theme, nicht an der Wahl des Nutzers.
-Der linke Rand bleibt die volle Terminfarbe: er ist das, was den Termin auf
-einen Blick erkennbar macht.
+Die volle Terminfarbe trägt eine Farbscheibe (Punkt) am Zeilenanfang in
+Monats-Chip, Zeitblock, Agenda und Tagesübersicht. Ihr neutraler Ring
+(`--text-dim`) hält auch extreme Hex-Werte wie `#000000` im dunklen und
+`#f0f8ff` im hellen Theme sichtbar, ohne die gespeicherte Farbe zu ersetzen.
+Eine linke Farbkante gibt es nicht mehr: an der abgerundeten Pille las sie
+sich wie eine offene Klammer.
 
 ### Ziehen zum Verschieben
 
